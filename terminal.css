@@ -587,13 +587,8 @@ html.term #eventCalendar .evl { max-height: none; overflow: visible; }
   [data-view="wires"] .wire-status .wire-details { display: none; }
   [data-view="wires"] .wire-status { flex-wrap: nowrap; justify-content: space-between; }
   .wire-feed-note { display: block; }
-  [data-view="wires"] #since { margin-block: 4px; flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
-  [data-view="wires"] #since::-webkit-scrollbar { display: none; }
-  [data-view="wires"] #since > * { flex: 0 0 auto; }
-  [data-view="wires"] #since { margin-block: 2px 0; padding-block: 2px; }
   [data-view="wires"] .workspace-head { padding-block-end: 2px; }
   [data-view="wires"] .workspace-head > .wire-status { padding-block: 0; margin-block: 0; }
-  [data-view="wires"] #since > a { display: none; }
 }
 .view-banner { margin: 0 0 var(--desk-gap, 8px); padding: 6px var(--sp-3, 12px); border-inline-start: 3px solid var(--warn, var(--data)); background: var(--panel2); color: var(--ink); font-size: var(--fs-md,14px); line-height: var(--lh-snug, 1.35); }
 
@@ -610,10 +605,6 @@ html.term #eventCalendar .evl { max-height: none; overflow: visible; }
   /* Methodology: two-column masonry */
   .view[data-view="method"] .mgrid { display: block; columns: 2 560px; column-gap: var(--desk-gap); }
   .view[data-view="method"] .mgrid > .card { break-inside: avoid; margin: 0 0 var(--desk-gap); display: block; }
-  /* Situation: Developments takes the height of the right column and scrolls inside it */
-  .sit-grid .sit-developments { contain: size; align-self: stretch; display: flex; flex-direction: column; min-block-size: 36rem; }
-  .sit-grid .sit-developments > .ch { flex: none; }
-  .sit-grid .sit-developments > .sit-news { flex: 1 1 auto; min-block-size: 0; overflow: auto; overscroll-behavior: contain; }
 }
 
 /* ---------- Today visuals: intro, trust line, risk-level strip, market tiles, scenario drift, map key ---------- */

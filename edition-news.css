@@ -87,8 +87,7 @@ html.term:not([data-density="compact"]) [data-view="wires"] #feed .sc-lead .sc-s
   font-weight: 600;
 }
 
-html.term [data-view="wires"] #feed .sc :is(.sc-title, .sc-act-btn):hover,
-html.term [data-view="wires"] #feed .sc .sc-read {
+html.term [data-view="wires"] #feed .sc :is(.sc-title, .sc-act-btn):hover {
   color: var(--en-teal);
   text-decoration: underline;
   text-underline-offset: .2em;

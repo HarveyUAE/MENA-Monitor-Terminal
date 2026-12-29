@@ -258,7 +258,7 @@
     else if (state.primaryOnly) { empty = "No stories with a linked primary record match these filters."; emptyAction = { key: "clear", label: "Clear filters" }; }
     else if (state.triage === "unread") { empty = "You have read every story that matches. New reports will show here as unread."; emptyAction = nFilters ? { key: "clear", label: "Clear filters" } : { key: "triage-all", label: "Show all stories" }; }
     else { empty = "No stories match the current filters."; emptyAction = nFilters || q ? { key: "clear", label: "Clear filters" } : null; }
-    return { live, signalOn, pool, L, cl, shown, groups, leadRows, count, empty, emptyAction, hiddenBySignal, theatreRows: allRows, eventTheatre,
+    return { live, signalOn, pool, L, cl, shown, groups, leadRows, count, empty, emptyAction, hiddenBySignal, theatreRows: allRows, eventTheatre, isConfirmed,
       withPublicRow: !!(groups && leadRows.length && unfiltered) };
   }
 

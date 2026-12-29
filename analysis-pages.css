@@ -184,3 +184,14 @@ html.term #mainc#mainc#mainc#mainc#mainc :is(#mkIss, #freightRates) .num { text-
   #mkIss tbody th { grid-area: 1 / 1; } #mkIss td:nth-child(4) { grid-area: 1 / 2; } #mkIss td:nth-child(3) { grid-area: 2 / 1; } #mkIss td:nth-child(1) { grid-area: 2 / 2; text-align: end; } #mkIss td:nth-child(5) { grid-area: 3 / 1; } #mkIss td:nth-child(8) { grid-area: 3 / 2; text-align: end; }
   #mkCredit th:nth-child(n) { inline-size: auto; } #mkCredit :is(th, td):nth-child(2) { display: none; }
 }
+/* The News pages: the section bar, then the answer, then one row of controls. */
+html.term #mainc#mainc#mainc .analysis-nav > :is(.wire-status, #osBack) { margin-inline-start: auto; }
+html.term #mainc#mainc#mainc#mainc#mainc .an-view #feed .sc-lead:nth-child(2) .sc-title:not(.btn):not(.more) { font: 600 16px/1.35 var(--font-reading); letter-spacing: 0; }
+.view[data-view="wires"] #newsSub:empty::before, .view[data-view="situation"] #situationSub:empty::before { content: "\00a0"; }
+html.term #mainc#mainc#mainc .situation .workspace-head { border: 0; } html.term #mainc#mainc#mainc .situation .sit-toolbar { flex: 1 0 100%; padding: 4px 12px; border-radius: 4px; } html.term #mainc#mainc#mainc .situation .sit-toolbar .timeline-link { margin-inline-start: auto; }
+html.term #mainc#mainc#mainc .situation :is(#sitNewsTitle, #sitInsightTitle) { flex: 1; } html.term #mainc#mainc#mainc #sitList .sit-row { padding: 6px 12px; }
+html.term #mainc#mainc#mainc #sitInsight { padding: 8px 12px 12px; } html.term #mainc#mainc#mainc #sitInsight h3 { margin: 0 0 4px; font: 600 var(--fs-md)/1.35 var(--font-reading); } html.term #mainc#mainc#mainc #sitInsight p { margin: 0 0 8px; } html.term #mainc#mainc#mainc #sitInsight .sit-label { margin: 0; color: var(--mute); font: 500 var(--fs-sm)/1.35 var(--font-reading); letter-spacing: 0; text-transform: none; }
+@media (min-width: 840px) { html.term #mainc#mainc#mainc .sit-context { position: sticky; inset-block-start: calc(var(--terminal-height, 44px) + var(--sp-2)); } }
+@media (max-width: 839px) {
+  html.term #mainc#mainc#mainc .analysis-nav > .news-modes { flex: 1 0 100%; order: 1; } html.term #mainc#mainc#mainc .situation .sit-toolbar .timeline-link { margin-inline-start: 0; }
+}

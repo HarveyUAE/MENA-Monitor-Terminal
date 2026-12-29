@@ -71,3 +71,26 @@ test("budgets, straits and dates read as one sentence and drop what is not known
   assert.equal(calendar([{title: "OPEC+ meeting", when: "3 Jan"}]), "Next on the calendar: OPEC+ meeting, 3 Jan.");
   assert.equal(calendar([]), "");
 });
+
+test("the News pages open on what is in the list below", () => {
+  const {news, wire, saved, timeline, sources, notice, calm} = globalThis.MenaAnswers;
+  const rows = [["Hormuz", true], ["Hormuz", false], ["Iran", true], ["Iraq", false]].map(([place, confirmed], i) => ({place, confirmed, at: Date.UTC(2026, 11, 29, 10, 50 - i * 20)}));
+  assert.equal(news(rows), "4 stories, led by Hormuz with 2 and Iran with 1; 2 are confirmed by two or more newsrooms or an official record.");
+  assert.equal(news(rows.slice(1, 2), {place: "Hormuz"}), "Hormuz: 1 story; none is confirmed by two or more newsrooms or an official record yet.");
+  assert.equal(news(rows, {narrowed: true}), "4 stories with these filters; 2 are confirmed by two or more newsrooms or an official record.", "a filtered list claims no leader");
+  assert.equal(news([]), "");
+  const clock = at => new Date(at).toISOString().slice(11, 16), now = Date.UTC(2026, 11, 29, 11);
+  assert.equal(wire(rows, {now, clock}), "3 stories updated in the past hour, 2 of them on Hormuz; the newest came at 10:50.");
+  assert.equal(wire(rows, {now: now + 9e7, clock}), "No story updated in the past hour; the newest came at 10:50.");
+  assert.equal(saved([{kept: true}, {}]), "2 saved stories, 1 of them no longer on the wire.");
+  assert.equal(timeline([{place: "Hormuz", at: now}, {place: "Hormuz", at: 1}, {place: "Red Sea and the Houthis", at: 2}], {span: "the past 7 days", clock}), "3 developments in the past 7 days, 2 of them on Hormuz; the latest at 11:00.");
+  assert.equal(timeline([{place: "Hormuz", at: now}], {span: "the past hour", clock}), "1 development in the past hour on Hormuz; the latest at 11:00.");
+  assert.equal(sources({ships: 6, warnings: 1}), "6 ships on a sanctions list crossed Hormuz in the past 7 days; 1 security warning is in force at sea.");
+  assert.equal(sources({ships: null, warnings: 0}), "No security warnings are in force at sea.", "a file that could not be read is left out, not counted as none");
+  assert.equal(sources({ships: null, warnings: null}), "");
+  assert.deepEqual(notice("UKMTO #276 \u00b7 Attack \u00b7 Central Arabian Gulf"), {title: "Attack on a ship reported in the central Arabian Gulf", number: "276"});
+  assert.equal(notice("UKMTO #9 \u00b7 Suspicious Activity \u00b7 Gulf of Aden").title, "Suspicious activity reported in the Gulf of Aden");
+  assert.equal(notice("Tanker struck off Oman"), null);
+  assert.equal(calm("M/V AL TARF SUFFERED A SECURITY INCIDENT, AND IS ON FIRE IN 24-52.56N 056-32.83E."), "M/V Al Tarf suffered a security incident, and is on fire in 24-52.56N 056-32.83E.");
+  assert.equal(calm("VESSEL ADRIFT IN GULF OF ADEN."), "Vessel adrift in Gulf of Aden.");
+});

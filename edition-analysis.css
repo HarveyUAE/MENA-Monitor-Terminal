@@ -181,13 +181,6 @@ html.term #mainc .analysis-tabs a:is(:hover,[aria-current]) {
   html.term #mainc .workspace-head .news-modes {flex:1 0 100%;justify-content:space-between;order:2}
   html.term #mainc .workspace-head .news-modes .btn {font-size:14px;padding-inline:4px;min-height:40px;flex:auto}
 }
-@media(min-width:840px){
-  html.term #mainc .situation .workspace-title {flex:0 0 auto}
-  html.term #mainc .situation #timelineMap {margin-inline-start:auto}
-}
-@media(max-width:839px){
-  html.term #mainc .situation .sit-toolbar {order:3}
-}
 
 /* The terminal scheme keeps its own black panels. */
 html.term[data-skin="terminal"] .view:is([data-view="markets"], [data-view="scenarios"], [data-view="scorecards"], [data-view="countries"], [data-view="exposure"], [data-view="theatres"]) {

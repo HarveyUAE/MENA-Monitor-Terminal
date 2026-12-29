@@ -29,24 +29,6 @@ try {
     down=false;
     await page.click('#osHealth button');
     await page.waitForSelector('#osRows li');
-    await page.waitForSelector(".os-side .portwatch tbody tr");
-    assert.match(await page.innerText(".os-side .portwatch"),/Last available/);
-    assert.deepEqual(await page.locator(".os-side .portwatch tbody td:last-child").allTextContents(),["—","+20.0%"]);
-    const rows=await page.locator(".os-side .portwatch .ship-est > ul > li").allInnerTexts();
-    assert.equal(rows.length,3,"a Bab el-Mandeb count nine days old is not shown");
-    assert.match(rows[0],/small vessels included[^]*Last 24 hours: 30 \(13 in, 17 out\)[^]*162 a week/);
-    assert.match(rows[1],/^Oil out through Hormuz, a low estimate[^]*8 tankers found to have left\. Most large tankers hide their signal[^]*1\.1m barrels a day/);
-    assert.match(rows[2],/^Crude loaded at Fujairah, outside Hormuz[^]*7 tankers, against 2\.9m on 12 the week before; the source gives 1\.2m as the 2025 average[^]*1\.4m barrels a day/);
-    const split=await page.locator(".os-side .portwatch .ship-est > ul > li b").evaluateAll(figures=>figures.flatMap(figure=>[...figure.firstChild.data.matchAll(/\S+/g)].filter(word=>{
-      const range=document.createRange();range.setStart(figure.firstChild,word.index);range.setEnd(figure.firstChild,word.index+word[0].length);
-      return new Set([...range.getClientRects()].map(box=>Math.round(box.top))).size>1}).map(word=>word[0])));
-    assert.deepEqual(split,[],"no word of a figure is broken over two lines");
-    const note=page.locator(".os-side .portwatch .ship-est-note");
-    assert.match(await note.innerText(),/Not comparable with PortWatch or with total exports[^]*CC BY 4\.0/);
-    assert.equal(await note.locator('a[href="https://hormuz.data-tracking.net/"]').count(),1);
-    await page.click(".os-side .portwatch summary");
-    assert.deepEqual((await page.locator(".os-side .portwatch details li").allInnerTexts()).map(t=>t.replace(/\s+/g," ")).map(t=>t.replace(/Left \d+ \w+/,"Left D")),
-      ["SESTREA Liberia flag, bound for Indonesia (IDBPN). Left D. 1.1m barrels if full","<b>LONG SAIL</b> destination not updated. Left D. 1.0m barrels if full"]);
     // Nothing is shown for a missing, malformed, future or old figure, and each page gets only its own waters.
     assert.deepEqual(await page.evaluate(()=>{const f=(d,o)=>(MenaTodayHub.pure.trackerTable(d,o).match(/<li>/g)||[]).length,at=n=>new Date(Date.now()+n*864e5).toISOString().slice(0,10);
       const bab=(current,n)=>({babCrossings:{current,through:at(n)}});
@@ -91,9 +73,23 @@ try {
     await page.locator("#chokepointDetails .pw-ports tbody tr").first().waitFor({state:"attached"});
     // On a phone the later panels start closed.
     await page.locator('#chokepointDetails > [data-pf="closed"] .pf-btn').evaluateAll(folds=>folds.filter(fold=>fold.offsetWidth).forEach(fold=>fold.click()));
+    const rows=await page.locator("#chokepointDetails .ship-est > ul > li").allInnerTexts();
+    assert.equal(rows.length,3,"a Bab el-Mandeb count nine days old is not shown");
+    assert.match(rows[0],/small vessels included[^]*Last 24 hours: 30 \(13 in, 17 out\)[^]*162 a week/);
+    assert.match(rows[1],/^Oil out through Hormuz, a low estimate[^]*8 tankers found to have left\. Most large tankers hide their signal[^]*1\.1m barrels a day/);
+    assert.match(rows[2],/^Crude loaded at Fujairah, outside Hormuz[^]*7 tankers, against 2\.9m on 12 the week before; the source gives 1\.2m as the 2025 average[^]*1\.4m barrels a day/);
+    const split=await page.locator("#chokepointDetails .ship-est > ul > li b").evaluateAll(figures=>figures.flatMap(figure=>[...figure.firstChild.data.matchAll(/\S+/g)].filter(word=>{
+      const range=document.createRange();range.setStart(figure.firstChild,word.index);range.setEnd(figure.firstChild,word.index+word[0].length);
+      return new Set([...range.getClientRects()].map(box=>Math.round(box.top))).size>1}).map(word=>word[0])));
+    assert.deepEqual(split,[],"no word of a figure is broken over two lines");
+    const note=page.locator("#chokepointDetails .ship-est-note");
+    assert.match(await note.innerText(),/Not comparable with PortWatch or with total exports[^]*CC BY 4\.0/);
+    assert.equal(await note.locator('a[href="https://hormuz.data-tracking.net/"]').count(),1);
+    await page.click("#chokepointDetails summary");
+    assert.deepEqual((await page.locator("#chokepointDetails details li").allInnerTexts()).map(t=>t.replace(/\s+/g," ")).map(t=>t.replace(/Left \d+ \w+/,"Left D")),
+      ["SESTREA Liberia flag, bound for Indonesia (IDBPN). Left D. 1.1m barrels if full","<b>LONG SAIL</b> destination not updated. Left D. 1.0m barrels if full"]);
     const ports=page.locator('#marketChokepoints table[aria-label="Estimated weekly ship calls at ports"]').first();
     assert.deepEqual((await ports.locator("tr").allInnerTexts()).map(t=>t.replace(/\s+/g," ").trim().toLowerCase()),["port latest week week before usual week in 2025","inside hormuz","jebel ali 39 28 177","red sea","<b>yanbu</b> 0 0 25"]);
-    assert.equal(await page.locator('.os-side table[aria-label="Estimated weekly ship calls at ports"]').count(),0);
     const ways=page.locator("#marketChokepoints .pw-bypass"); await ways.locator("tbody tr").first().waitFor();
     const routes=ways.locator("tbody tr:has(td)");
     assert.equal(await routes.count(),6);

@@ -119,7 +119,9 @@
       return (state.scope === "all" || ev.scope === state.scope) &&
         (latest >= earliest || ev.precision === "day" && latest + 24*36e5 > earliest);
     });
-    const sourceTitle = row => `<span${row.language==="ar"?' lang="ar" dir="rtl"':""}>${esc(row.title)}</span>`;
+    // "UKMTO #276 · Attack · Strait of Hormuz" is a filing name; the row says what was reported and keeps the number under it.
+    const notice = row => window.MenaAnswers?.notice(row.title);
+    const sourceTitle = row => `<span${row.language==="ar"?' lang="ar" dir="rtl"':""}>${esc(notice(row)?.title || row.title)}</span>`;
     const primary = ev => ev.reports.find(row => row.id === ev.leadId);
     const refLinks = (ids, ev) => (ids || []).map(id => ev.reports.find(row=>row.id===id))
       .filter(Boolean).map(row => evidenceLink(row.publisher, row.url)).join(" · ");
@@ -240,11 +242,10 @@
       if (!state.active) return;
       $scope.value=state.scope;
       $window.value=state.window;
-      // The map and News links follow the scope: a topic that is a theatre centres the map on it and filters News to it.
+      // The map link follows the scope: a topic that is a theatre centres the map on it.
       const theatre = window.MenaTaxonomy.data.scopes[state.scope]?.theatre;
       const places = theatre && window.MenaTaxonomy.theatre(theatre);
       byId("timelineMap").href = places ? `#map/${state.window}/${places.map.layer}/${places.map.lat},${places.map.lon},${places.map.zoom}` : "#map/"+state.window;
-      byId("timelineNews").href = theatre ? "#wires?theatre="+theatre : state.scope==="sanctions" ? "#wires?topic=Sanctions" : "#wires";
       const health = coverage(state.scope);
       const {relevant, limited} = health;
       const status=byId("sitStatus");
@@ -269,6 +270,9 @@
       const current = events.find(ev=>ev.id===(state.id || selected)) || events[0];
       selected = current?.id;
       const {kept, under} = repeats(events), again = events.length - kept.length;
+      const spans = {"1h":"the past hour", "6h":"the past 6 hours", "24h":"the past 24 hours", "48h":"the past 48 hours", "72h":"the past 72 hours", "7d":"the past 7 days"};
+      byId("situationTitle").textContent = window.MenaAnswers?.timeline(events.map(ev => ({place:scopeNames[ev.scope]?.replace(/^Strait of /,"") || "", at:Date.parse(activity(ev))})), {span:spans[state.window], clock:at => date(at)}) || "Timeline";
+      byId("situationSub").textContent = "Dated reports and official notices on Hormuz, the Red Sea and Gulf sanctions, newest first. Times are Dubai time.";
       byId("sitCount").textContent = snapshot ? `${events.length} ${events.length===1?"entry":"entries"}${again ? `, ${again} likely the same incident as another` : ""}` : "";
       let lastDay;
       window.MenaTerminalFlow.updateList($list, events.length ? kept.map(ev=> {
@@ -280,22 +284,18 @@
         const lead=primary(ev);
         return heading+`<a class="sit-row" data-news-key="${esc(ev.id)}" href="${window.MenaBriefings.situationHref(ev.id)}" data-sit-event="${esc(ev.id)}" aria-current="${ev.id===selected}">
           <span class="sit-row-title">${sourceTitle(lead || ev)}</span>
-          <span class="sit-meta">${state.scope==="all"?`<span>${esc(scopeNames[ev.scope])}</span>`:""}<span>${updated?"Updated ":ev.clockLabel==="Notice record created"?"Notice ":""}${esc(stamp.split(", ")[1]||"Date only")}</span>
+          <span class="sit-meta">${state.scope==="all"?`<span>${esc(scopeNames[ev.scope])}</span>`:""}<span>${updated?"Updated ":""}${esc((stamp.split(", ")[1]||"Date only").replace(" Dubai",""))}</span>${notice(ev)?`<span>UKMTO notice ${notice(ev).number}</span>`:""}
           ${evidenceLabel[ev.status] ? `<span class="sit-evidence-label">${esc(evidenceLabel[ev.status])}</span>` : ""}${ev.reports.length>1 ? `<span>${ev.reports.length} records</span>` : ""}</span>
         </a>`+under.get(ev.id).map(other => `<a class="sit-row sit-same" data-news-key="${esc(other.id)}" href="${window.MenaBriefings.situationHref(other.id)}" data-sit-event="${esc(other.id)}" aria-current="${other.id===selected}">
-          <span class="sit-meta"><span>Likely the same incident</span><span>${esc(date(activity(other),other.precision).split(", ")[1]||"Date only")}</span></span>
+          <span class="sit-meta"><span>Likely the same incident</span><span>${esc((date(activity(other),other.precision).split(", ")[1]||"Date only").replace(" Dubai",""))}</span></span>
           <span class="sit-row-title">${sourceTitle(primary(other) || other)}</span></a>`).join("");
       }).join("") : `<p class="empty">${snapshot ? limited ? "No matching events in the available coverage." : "No matching events in this window." : loadFailed ? "The event snapshot is unavailable." : "Loading developments…"}</p>`);
       if (landing) setTimeout(() => $list.querySelector(`[data-sit-event="${CSS.escape(landing.id)}"]`)?.scrollIntoView({block:"center"}), 60);
       byId("sitJump").hidden=!current;
       byId("sitInsightAge").textContent = "";
-      rendering(byId("sitInsight"), current ? `${assessmentText(current,false)}<div class="impl-slot" data-impl-event="${esc(current.id)}"></div><a class="btn sm" href="${window.MenaBriefings.situationHref(current.id)}">Full coverage</a>` :
+      // Who and what it touches is on the event's own page, one tap away.
+      rendering(byId("sitInsight"), current ? `<h3>${sourceTitle(primary(current) || current)}</h3>${assessmentText(current,false)}<a class="btn sm" href="${window.MenaBriefings.situationHref(current.id)}">Full coverage, exposure and markets</a>` :
         '<p class="mute">Select a development to see its evidence and implications.</p>');
-      const slot = current && byId("sitInsight").querySelector("[data-impl-event]");
-      if (slot && !slot._implInput) {
-        ensureImplications();
-        window.MenaImplications?.fill(slot, implInput(current), {compact:true});
-      }
       rendering(byId("sitCoverage"), relevant.length ? `<ul class="sit-sources">${relevant.map(info=>
         `<li>${evidenceLink(info.name,info.url)} · ${esc(sourceLabels[info.status])}
         <div class="sit-meta">${info.lastSuccessAt ? "Last success "+esc(date(info.lastSuccessAt)) : "No successful check yet"}</div></li>`).join("")}</ul>` :

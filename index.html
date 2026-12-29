@@ -96,7 +96,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <meta name="mena-worker" content="https://mena-desk.mena-terminal.workers.dev">
 <meta name="mena-turnstile" content="">
 <!-- styles: situation.css map.css base.css terminal.css overlays.css reading.css theatre-guides.css changes.css tv.css compact.css news-nav.css story.css markets.css workspace.css news.css today-dense.css today-hub.css edition.css edition-today.css edition-news.css edition-analysis.css navigation-refine.css pulse.css redesign-news.css redesign-reader.css today-layout.css today-glance.css design-system.css compact-pages.css today-lead.css analysis-pages.css -->
-<link rel="stylesheet" href="site.css?v=d2644201">
+<link rel="stylesheet" href="site.css?v=a60c35eb">
 <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -284,18 +284,17 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
   <div id="followingContent"></div>
 </section>
 
-<section class="view situation" data-view="situation" hidden>
+<section class="view an-view situation" data-view="situation" hidden>
   <header class="workspace-head">
-    <div class="workspace-title"><h1 tabindex="-1">News<span class="sr-only">: situation timeline</span></h1></div>
-    <nav class="news-modes" aria-label="News view">
-      <a class="btn sm" href="#wires/stories">Stories</a>
-      <a class="btn sm" href="#wires/wire">Wire</a>
-      <a class="btn sm" href="#situation" aria-current="page">Timeline</a>
-      <a class="btn sm" href="#wires/saved">Saved</a>
-      <a class="btn sm" href="#signals">Sources</a>
-    </nav>
-    <a class="timeline-link" id="timelineMap" href="#map">Regional map →</a>
-    <a class="timeline-link" id="timelineNews" href="#wires">News stories →</a>
+    <div class="analysis-nav"><p class="section-label">News</p>
+      <nav class="news-modes" aria-label="News view">
+        <a class="btn sm" href="#wires/stories">Stories</a>
+        <a class="btn sm" href="#wires/wire">Wire</a>
+        <a class="btn sm" href="#situation" aria-current="page">Timeline</a>
+        <a class="btn sm" href="#wires/saved">Saved</a>
+        <a class="btn sm" href="#signals">Sources</a>
+      </nav></div>
+    <div class="workspace-title"><h1 tabindex="-1" id="situationTitle">Timeline</h1><p class="an-sub" id="situationSub"></p></div>
     <div class="sit-toolbar workspace-controls">
     <label for="sitScope" class="watch-sr">Coverage</label>
     <select class="btn" id="sitScope"><option value="all">All topics</option><option value="hormuz">Strait of Hormuz</option><option value="redsea">Red Sea and the Houthis</option><option value="sanctions">Gulf sanctions</option></select>
@@ -303,6 +302,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
     <select class="btn" id="sitWindow"><option value="1h">Past hour</option><option value="6h">Past 6 hours</option><option value="24h">Past 24 hours</option><option value="48h">Past 48 hours</option><option value="72h">Past 72 hours</option><option value="7d" selected>Past 7 days</option></select>
     <button class="btn sm" id="sitCheck" type="button">Check now</button>
     <button type="button" id="sitSources" aria-controls="sitCoverage" aria-expanded="false"><span id="sitStatus" role="status"></span></button>
+    <a class="timeline-link" id="timelineMap" href="#map">Show on the map</a>
   </div>
   </header>
   <details class="card sit-coverage">
@@ -312,11 +312,11 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
   <p class="note pad stale" id="sitSanctionsWarning" role="status" hidden></p>
   <div class="sit-grid">
     <section class="card sit-developments" aria-labelledby="sitNewsTitle">
-      <div class="ch"><h2 id="sitNewsTitle">Developments</h2><button class="btn sm" id="sitJump">Assessment ↓</button><span id="sitCount" class="mute"></span></div>
+      <div class="ch"><h2 id="sitNewsTitle">Developments</h2><button class="btn sm" id="sitJump">What it means ↓</button><span id="sitCount" class="mute"></span></div>
       <div class="sit-news" id="sitList"><p class="empty">Loading developments…</p></div>
     </section>
     <section class="card sit-context" data-desk="sitassess" aria-labelledby="sitInsightTitle">
-      <div class="ch"><h2 id="sitInsightTitle">Event assessment</h2><span id="sitInsightAge" class="mute"></span></div>
+      <div class="ch"><h2 id="sitInsightTitle">What it means</h2><span id="sitInsightAge" class="mute"></span></div>
       <div id="sitInsight" class="sit-assessment pad"><p class="mute">Loading assessment…</p></div>
     </section>
   </div>
@@ -437,7 +437,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
     </div></div>
     <div class="c12" id="marketChokepoints" hidden>
       <section class="card an-p" id="straitStatus" aria-labelledby="straitStatusTitle"><div class="ch"><h2 id="straitStatusTitle">The three straits</h2></div><div id="cpLadder" data-desk="snapshot"></div></section>
-      <div id="chokepointDetails" data-portwatch></div>
+      <div id="chokepointDetails"></div>
       <section class="card an-p" id="freightCard" aria-labelledby="freightTitle"><div class="ch"><h2 id="freightTitle">Container freight rates</h2></div><div id="freightRates" aria-live="polite">Loading rates…</div></section>
       <details class="card dcard" id="trHolder" hidden><summary class="ch"><h2>Ship counts by source</h2><small id="trSum"></small></summary><p class="note" id="trNote"></p><div class="scroll" tabindex="0" role="region" aria-label="Chokepoint transits by source"><table class="t" id="trTable"></table></div></details>
     </div>
@@ -459,21 +459,23 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
   <div id="eventBriefBody"></div>
 </section>
 
-<section class="view" data-view="signals" hidden>
+<section class="view an-view" data-view="signals" hidden>
   <header class="workspace-head">
-    <div class="workspace-title"><h1 tabindex="-1">News</h1></div>
-    <div class="news-modes" role="group" aria-label="News view">
-      <a class="btn sm" href="#wires" data-news-return="stories">Stories</a>
-      <a class="btn sm" href="#wires/wire" data-news-return="live">Wire</a>
-      <a class="btn sm" href="#situation">Timeline</a>
-      <a class="btn sm" href="#wires/saved">Saved</a>
-      <a class="btn sm" href="#signals" aria-current="page">Sources</a>
-    </div>
-    <a id="osBack" class="btn sm" hidden>Back to coverage</a>
+    <div class="analysis-nav"><p class="section-label">News</p>
+      <div class="news-modes" role="group" aria-label="News view">
+        <a class="btn sm" href="#wires" data-news-return="stories">Stories</a>
+        <a class="btn sm" href="#wires/wire" data-news-return="live">Wire</a>
+        <a class="btn sm" href="#situation">Timeline</a>
+        <a class="btn sm" href="#wires/saved">Saved</a>
+        <a class="btn sm" href="#signals" aria-current="page">Sources</a>
+      </div>
+      <a id="osBack" class="btn sm" hidden>Back to coverage</a></div>
+    <div class="workspace-title"><h1 tabindex="-1" id="sourcesTitle">Sources</h1><p class="an-sub" id="sourcesSub"></p></div>
   </header>
   <div class="official-grid" id="officialRecords" hidden></div>
   <div class="os-grid">
-    <section class="card os-feed" aria-label="Regional source updates">
+    <section class="card os-feed" aria-labelledby="osFeedTitle">
+      <div class="ch"><h2 id="osFeedTitle">Posts and reports from the sources we follow</h2><small>Last 14 days</small><a class="more" href="#method/sources">Source directory</a></div>
       <div class="os-tools">
         <select class="btn sm" id="osTypes" aria-label="Source type">
           <option value="">All sources</option>
@@ -484,14 +486,14 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
         <select class="btn sm" id="osArea" aria-label="Area"><option value="">All areas</option></select>
         <button class="btn sm" id="osReset">Reset</button>
       </div>
-      <div class="os-info"><span id="osCount" role="status">Checking sources…</span><button class="btn sm" id="osJump">Source checks ↓</button><a href="#method/sources">Source directory</a></div>
-      <p class="os-policy">Last 14 days. Social posts are leads only. They never confirm stories or affect risk scores.</p>
+      <div class="os-info"><span id="osCount" role="status">Checking sources…</span><button class="btn sm" id="osJump">Source checks ↓</button></div>
+      <p class="os-policy">Social posts are leads only. They never confirm a story or change a score.</p>
       <ol id="osRows"></ol>
     </section>
     <aside class="os-side">
-      <section class="card portwatch" data-portwatch aria-label="Shipping trends"></section>
-      <section class="card"><h2 id="osHeading" tabindex="-1">Source checks</h2><p id="osHealth"></p><div id="osSources"></div></section>
-      <section class="card os-links"><h2>Cross-check the evidence</h2>
+      <section class="card"><div class="ch"><h2 id="osHeading" tabindex="-1">Source checks</h2></div><p id="osHealth"></p><div id="osSources"></div></section>
+      <section class="card os-links"><div class="ch"><h2>Cross-check the evidence</h2></div>
+        <a href="#markets/chokepoints">Ships through the straits <span>In Markets</span></a>
         <a href="https://portwatch.imf.org/" target="_blank" rel="noopener">IMF PortWatch <span>Shipping flows ↗</span></a>
         <a href="https://radar.cloudflare.com/outage-center" target="_blank" rel="noopener">Cloudflare Radar <span>Internet outages ↗</span></a>
         <a href="https://data.humdata.org/" target="_blank" rel="noopener">UN data exchange <span>Humanitarian data ↗</span></a>
@@ -515,22 +517,22 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
   </div>
   <div id="coverageBody"></div>
 </dialog>
-<section class="view" data-view="wires" hidden>
+<section class="view an-view" data-view="wires" hidden>
   <header class="workspace-head news-head">
-    <div class="workspace-title"><h1 tabindex="-1">News</h1></div>
-    <div class="news-modes" role="group" aria-label="News view">
-      <button type="button" class="btn sm" id="newsBriefingMode" aria-describedby="newsModeNote" aria-pressed="true">Stories</button>
-      <button type="button" class="btn sm" id="newsHeadlineMode" aria-describedby="newsModeNote" aria-pressed="false" title="Every story, newest update first, with its outlets">Wire</button>
-      <a class="btn sm" href="#situation">Timeline</a>
-      <a class="btn sm" id="newsSaved" href="#wires/saved">Saved</a>
-      <a class="btn sm" href="#signals">Sources</a>
-    </div>
+    <div class="analysis-nav"><p class="section-label">News</p>
+      <div class="news-modes" role="group" aria-label="News view">
+        <button type="button" class="btn sm" id="newsBriefingMode" aria-describedby="newsModeNote" aria-pressed="true">Stories</button>
+        <button type="button" class="btn sm" id="newsHeadlineMode" aria-describedby="newsModeNote" aria-pressed="false" title="Every story, newest update first, with its outlets">Wire</button>
+        <a class="btn sm" href="#situation">Timeline</a>
+        <a class="btn sm" id="newsSaved" href="#wires/saved">Saved</a>
+        <a class="btn sm" href="#signals">Sources</a>
+      </div>
+      <div class="wire-status" data-wire-status>
+        <span data-wire-state role="status">Checking the wire…</span>
+        <details class="wire-details" id="wireFeedDetails" hidden><summary>Feed issues</summary><ul></ul></details>
+      </div></div>
     <p class="sr-only" id="newsModeNote" aria-live="polite"></p>
-    <div class="wire-status" data-wire-status>
-      <span data-wire-state role="status">Checking the wire…</span>
-      
-      <details class="wire-details" id="wireFeedDetails" hidden><summary>Feed issues</summary><ul></ul></details>
-    </div>
+    <div class="workspace-title"><h1 tabindex="-1" id="newsTitle">News</h1><p class="an-sub" id="newsSub"></p></div>
   </header>
   <p class="wire-feed-note" id="wireFeedNote" role="status"></p>
   <div class="topmeta" id="topMeta"><div class="fresh" id="freshBar"><span id="fresh"></span><span id="freshMeta" style="display:contents"></span></div></div>
@@ -545,13 +547,6 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
           <button type="button" class="btn sm" data-triage="unread" aria-pressed="false">Unread</button>
         </div>
         <button class="btn sm" type="button" id="summarizePanel" title="Three stories from this view. AI can select from up to five headlines and excerpts." disabled aria-controls="panelReadout" aria-expanded="false">Brief me</button>
-        <div class="news-lenses" id="newsLenses" role="group" aria-label="Quick lenses">
-          <button type="button" class="lens-pill" data-lens="gulf" aria-pressed="false" title="Direct Gulf state or maritime chokepoint exposure">Gulf Direct</button>
-          <button type="button" class="lens-pill" data-lens="energy" aria-pressed="false" title="Energy, shipping, Hormuz, Red Sea and OPEC+">Energy &amp; Shipping</button>
-          <button type="button" class="lens-pill" data-lens="confirmed" aria-pressed="false" title="Confirmed by two or more independent newsrooms, or on the official record">Confirmed only</button>
-          <button type="button" class="lens-pill" data-lens="6h" aria-pressed="false" title="Stories updated in the last 6 hours">Last 6h</button>
-          <button type="button" class="lens-pill" data-lens="primary" aria-pressed="false" title="Stories citing an official notice or primary record">Primary records</button>
-        </div>
         <p id="newsCount" role="status"></p>
         <details class="news-more" id="nMore">
           <summary class="btn sm" aria-label="More actions: timeline, mark caught up, mark visible read, saved searches" title="More actions">⋯</summary>
@@ -582,10 +577,11 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
         <label>Country <select class="btn sm" id="nctry"></select></label>
         <label>Source type <select class="btn sm" id="nlab"></select></label>
         <label>Evidence <select class="btn sm" id="nevid"><option value="any">Any</option><option value="confirmed">Confirmed by 2 or more newsrooms</option><option value="multi">Several independent outlets</option><option value="primary">Has a primary record</option></select></label>
+        <label class="news-check"><input type="checkbox" id="nGulf"> Gulf states and the straits only</label>
+        <label class="news-check"><input type="checkbox" id="nEnergy"> Energy and shipping only</label>
         <label class="news-check"><input type="checkbox" id="nHideAgg"> Hide reports that arrive only through Google News</label>
       </div>
       <div class="news-active" id="newsActive" aria-label="Active filters" hidden></div>
-      <div class="since" id="since" hidden></div>
       <div class="wire-layout">
         <div class="news-rail">
           <button type="button" id="newsPulse" aria-haspopup="dialog" aria-controls="newsCoverage">Coverage &amp; languages</button>
@@ -935,7 +931,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <link rel="preload" href="english-coverage.js?v=8c613f1a" as="script">
 <link rel="preload" href="changes.js?v=17baed07" as="script">
 <link rel="preload" href="events.js?v=80fe550f" as="script">
-<link rel="preload" href="implications.js?v=f54832bb" as="script">
+<link rel="preload" href="implications.js?v=041639d7" as="script">
 <link rel="preload" href="tv.js?v=1d7f9cb4" as="script">
 <link rel="preload" href="exposure.js?v=36feefec" as="script">
 <link rel="preload" href="storylines.js?v=af1e7986" as="script">
@@ -947,14 +943,14 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <link rel="preload" href="story-model.js?v=9ab28419" as="script">
 <link rel="preload" href="site-data.js?v=8fed1c13" as="script">
 <link rel="preload" href="story-helpers.js?v=5bd09ac2" as="script">
-<link rel="preload" href="story-card.js?v=841a4ce2" as="script">
+<link rel="preload" href="story-card.js?v=32b9ad1a" as="script">
 <link rel="preload" href="story-links.js?v=932f4e4d" as="script">
 <link rel="preload" href="saved-searches.js?v=cc30fe13" as="script">
 <link rel="preload" href="news-triage.js?v=c11240c2" as="script">
-<link rel="preload" href="news-state.js?v=c238e36e" as="script">
-<link rel="preload" href="news-coverage.js?v=4bb198fc" as="script">
-<link rel="preload" href="news-view.js?v=5d945b3f" as="script">
-<link rel="preload" href="story-reader.js?v=01990284" as="script">
+<link rel="preload" href="news-state.js?v=f1cee54d" as="script">
+<link rel="preload" href="news-coverage.js?v=6000dc03" as="script">
+<link rel="preload" href="news-view.js?v=fcf042fe" as="script">
+<link rel="preload" href="story-reader.js?v=722b7c2e" as="script">
 <link rel="preload" href="briefings.js?v=2eb17b70" as="script">
 <link rel="preload" href="theatre-guides.js?v=28ea26ca" as="script">
 <link rel="preload" href="research-citations.js?v=0d0d427d" as="script">
@@ -968,17 +964,17 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <link rel="preload" href="market-observations.js?v=516c5248" as="script">
 <link rel="preload" href="commodities.js?v=7cbdc358" as="script">
 <link rel="preload" href="data-health.js?v=e7413124" as="script">
-<link rel="preload" href="situation.js?v=626f0d01" as="script">
+<link rel="preload" href="situation.js?v=bc086124" as="script">
 <link rel="preload" href="map-data.js?v=fc071ce5" as="script">
 <link rel="preload" href="map.js?v=e54033d4" as="script">
 <link rel="preload" href="today-hub.js?v=6134ee26" as="script">
-<link rel="preload" href="page-answers.js?v=0175a1e4" as="script">
+<link rel="preload" href="page-answers.js?v=925563c9" as="script">
 <link rel="preload" href="today-more.js?v=41915ff3" as="script">
 <link rel="preload" href="start-view.js?v=20034652" as="script">
 <link rel="preload" href="situation-map.js?v=ecc0688f" as="script">
 <link rel="preload" href="situation-now.js?v=d44f5c8a" as="script">
-<link rel="preload" href="signals.js?v=a80d4994" as="script">
-<link rel="preload" href="official.js?v=c624980f" as="script">
+<link rel="preload" href="signals.js?v=b7e6c6e2" as="script">
+<link rel="preload" href="official.js?v=e9978c60" as="script">
 <link rel="preload" href="mobile-nav.js?v=1f9fbcd8" as="script">
 <link rel="preload" href="phone-folds.js?v=656cd435" as="script">
 <link rel="preload" href="freight.js?v=13bedee8" as="script">
@@ -999,7 +995,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <script src="english-coverage.js?v=8c613f1a"></script>
 <script src="changes.js?v=17baed07" defer onerror="this.remove()"></script>
 <script src="events.js?v=80fe550f" defer onerror="this.remove()"></script>
-<script src="implications.js?v=f54832bb" defer onerror="this.remove()"></script>
+<script src="implications.js?v=041639d7" defer onerror="this.remove()"></script>
 <script src="tv.js?v=1d7f9cb4" defer onerror="this.remove()"></script>
 <script src="exposure.js?v=36feefec" defer onerror="this.remove()"></script>
 <script src="storylines.js?v=af1e7986"></script>
@@ -1011,14 +1007,14 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <script src="story-model.js?v=9ab28419"></script>
 <script src="site-data.js?v=8fed1c13"></script>
 <script src="story-helpers.js?v=5bd09ac2"></script>
-<script src="story-card.js?v=841a4ce2"></script>
+<script src="story-card.js?v=32b9ad1a"></script>
 <script src="story-links.js?v=932f4e4d"></script>
 <script src="saved-searches.js?v=cc30fe13"></script>
 <script src="news-triage.js?v=c11240c2"></script>
-<script src="news-state.js?v=c238e36e"></script>
-<script src="news-coverage.js?v=4bb198fc"></script>
-<script src="news-view.js?v=5d945b3f"></script>
-<script src="story-reader.js?v=01990284"></script>
+<script src="news-state.js?v=f1cee54d"></script>
+<script src="news-coverage.js?v=6000dc03"></script>
+<script src="news-view.js?v=fcf042fe"></script>
+<script src="story-reader.js?v=722b7c2e"></script>
 <script src="briefings.js?v=2eb17b70"></script>
 <script src="theatre-guides.js?v=28ea26ca"></script>
 <script src="research-citations.js?v=0d0d427d"></script>
@@ -1032,17 +1028,17 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <script src="market-observations.js?v=516c5248"></script>
 <script src="commodities.js?v=7cbdc358"></script>
 <script src="data-health.js?v=e7413124"></script>
-<script src="situation.js?v=626f0d01"></script>
+<script src="situation.js?v=bc086124"></script>
 <script src="map-data.js?v=fc071ce5"></script>
 <script src="map.js?v=e54033d4"></script>
 <script src="today-hub.js?v=6134ee26"></script>
-<script src="page-answers.js?v=0175a1e4"></script>
+<script src="page-answers.js?v=925563c9"></script>
 <script src="today-more.js?v=41915ff3"></script>
 <script src="start-view.js?v=20034652" defer onerror="this.remove()"></script>
 <script src="situation-map.js?v=ecc0688f" defer></script>
 <script src="situation-now.js?v=d44f5c8a" defer></script>
-<script src="signals.js?v=a80d4994" defer></script>
-<script src="official.js?v=c624980f" defer></script>
+<script src="signals.js?v=b7e6c6e2" defer></script>
+<script src="official.js?v=e9978c60" defer></script>
 <script src="mobile-nav.js?v=1f9fbcd8" defer onerror="this.remove()"></script>
 <script src="phone-folds.js?v=656cd435" defer onerror="this.remove()"></script>
 
@@ -1755,14 +1751,10 @@ function renderTopNews(){
   }
   renderTodayLinks();
 }
-function renderSince(){const bt=briefs[0]?new Date(briefs[0].date+"T02:40:00Z").getTime():null;const nN=prevVisit?news.filter(x=>isNew(x.t)):[];const nR=prevVisit?research.filter(x=>isNew(x.date+"T23:00:00")):[];const nB=bt?news.filter(x=>!x.auto&&new Date(x.t).getTime()>bt):[];const nb=prevVisit&&briefs[0]&&isNew(briefs[0].date+"T03:00:00");
-  const h0=scenarioHistory(scen);let sc="";if(h0.length>1){const a=h0[h0.length-2].p,b=h0[h0.length-1].p;sc=arr(scen.cases).map(c=>{const d=(b?.[c.id]??0)-(a?.[c.id]??0);return d?`${c.name} ${d>0?"+":""}${d}`:""}).filter(Boolean).join(", ")}
+function renderSince(){const nN=prevVisit?news.filter(x=>isNew(x.t)):[];const nR=prevVisit?research.filter(x=>isNew(x.date+"T23:00:00")):[];const nb=prevVisit&&briefs[0]&&isNew(briefs[0].date+"T03:00:00");
   badges.wires=nN.length+nR.length||0;badges.brief=nb?1:0;
-  const chip=(key,L,lab)=>L.length?`<button class="btn sm" type="button" data-newlist="${key}" aria-haspopup="dialog">${L.length} ${lab}</button>`:"";
-  const parts=[chip("news",nN,"new reports"),chip("research",nR,"research"),chip("brief",nB,"curated"),nb?'<a class="t-body" href="#brief">New brief</a>':"",sc?`<a class="t-body" href="#scenarios">Scenario moves: ${esc(sc)}</a>`:""].filter(Boolean);
-  $("markCaughtUp").hidden=!parts.length;$("since").hidden=!parts.length;$("since").innerHTML=parts.length?`<span class="lbl2">${prevVisit?"Since "+esc(fmtAgo(prevVisit).replace(/^on /,"")):"Since the brief"}</span>${parts.join('<span class="mute">·</span>')}`:"";renderNav()}
-function openNewList(kind){const bt=briefs[0]?new Date(briefs[0].date+"T02:40:00Z").getTime():0;const L=kind==="brief"?news.map((x,i)=>[x,i]).filter(([x])=>!x.auto&&new Date(x.t).getTime()>bt):kind==="news"?news.map((x,i)=>[x,i]).filter(([x])=>isNew(x.t)):research.map((x,i)=>[x,i]).filter(([x])=>isNew(x.date+"T23:00:00"));if(kind==="brief")kind="news";openDrawer(kind==="news"?"What\u2019s new":"New research",`<h2 class="rt" id="drT">${L.length} new ${kind==="news"?"report":"research piece"}${L.length===1?"":"s"}</h2><ul class="rel">${L.map(([x,i])=>`<li><button data-rd="${kind==="news"?"n":"t"}:${i}">${esc(x.title)}</button><div class="mute">${esc(x.source||x.org||"")} · ${esc(x.t?fmtT(x.t):fmtD(x.date))} </div></li>`).join("")||"<li>Nothing new.</li>"}</ul><div class="acts2"><a class="btn" href="#wires" data-go="wires">Open the full wire</a></div>`)}
-document.addEventListener("click",e=>{const b=e.target.closest("[data-newlist]");if(b){openNewList(b.dataset.newlist);return}if(e.target.closest("#markCaughtUp")){$("nMore").open=false;prevVisit=Date.now();store.set("menaLastVisit",prevVisit);renderSince();renderNews();renderResearch();toast("Caught up — baseline updated to now")}});
+  $("markCaughtUp").hidden=!(nN.length||nR.length||nb);renderNav()}
+document.addEventListener("click",e=>{if(e.target.closest("#markCaughtUp")){$("nMore").open=false;prevVisit=Date.now();store.set("menaLastVisit",prevVisit);renderSince();renderNews();renderResearch();toast("Caught up — baseline updated to now")}});
 
 /* ---------- layout manager ---------- */
 const LDEF={implications:[4,1],scen:[4,1],rank:[4,1],choke:[4,1],signals:[4,1],brief:[4,1],developments:[4,1],alerts:[4,1],"live-news":[4,1],impact:[12,1],wire:[12,1]};
@@ -3309,7 +3301,7 @@ const NV=window.MenaNewsView.create({
   markRead:markReadMany,markUnread,readVersion:()=>readVersion,feedVersion:()=>wireEvents(),singleKeys:()=>singleKeysOn(),
   modalOpen:()=>!!activeModal()||!$("drawer").hidden||!$("cmd").hidden,reviewUndoActive:()=>!!reviewUndo&&Date.now()<reviewUndo.until,
   setBadge:n=>{if(badges.news!==n){badges.news=n;renderNav()}},
-  publisherPreview,reportUpdate,approvedNews,inCtry,topicOf,eventPrimaryRecords,filteredEvents,eventTheatre:c=>{const t=c.ranked?.theatre;return t&&TM[t]?t:c.lead.theatre},
+  publisherPreview,reportUpdate,approvedNews,inCtry,topicOf,eventPrimaryRecords,filteredEvents,theatreName:id=>MenaTaxonomy.short(id,""),eventTheatre:c=>{const t=c.ranked?.theatre;return t&&TM[t]?t:c.lead.theatre},
   visibleEventUpdate:c=>window.MenaNewsEvidence.visibleEventUpdate(c.items,feedEvent(c.lead.eventKey),approvedNews,c.lead),
   relatedModel:c=>storyModel(c,{summary:false,reader:true}),
   card:(c,variant,extra)=>storyCard(c,variant,{...extra,reader:true})});

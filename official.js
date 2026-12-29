@@ -38,6 +38,22 @@
     li.append(box);
     return li;
   }
+  /* One frame for the three cards: what it is, the limit that matters most, the rows, and how the rows were made behind a tap. */
+  function frame(id, title, small, first) {
+    const card = node("section", "", "card"), head = node("div", "", "ch");
+    card.setAttribute("aria-labelledby", id);
+    head.append(Object.assign(node("h2", title), {id}), node("small", small));
+    card.append(head);
+    if (first) card.append(node("p", first, "official-note official-first"));
+    return card;
+  }
+  function method(card, ...parts) {
+    const box = node("details", "", "official-more official-how"), text = node("p", "", "official-note");
+    text.append(...parts);
+    box.append(node("summary", "How to read this"), text);
+    card.append(box);
+  }
+  const alert = (card, text) => { if (text) card.append(node("p", text, "official-note official-stale")); };
   function list(rows, label) {
     const out = document.createDocumentFragment(), first = node("ol");
     first.append(...rows.slice(0, SHOWN));
@@ -54,9 +70,7 @@
   const late = checkedAt => !(Date.now() - Date.parse(checkedAt) < 26 * HOUR);
 
   function sanctions(data) {
-    const card = node("section", "", "card");
-    card.setAttribute("aria-labelledby", "officialSanctions");
-    card.append(Object.assign(node("h2", "Sanctions list changes"), {id:"officialSanctions"}));
+    const card = frame("officialSanctions", "Sanctions list changes", `Last ${data.days} days`, "Names tied to the region, not a screening list.");
     const make = g => {
       const by = data.lists[g.list]?.by || g.list;
       const types = Object.entries(g.types).sort((a, b) => b[1] - a[1]).map(([t, n]) => n + " " + (TYPE[t] || TYPE.unspecified)[n === 1 ? 0 : 1]).join(", ");
@@ -73,22 +87,23 @@
       if (text) card.append(node("p", text, "official-note"));
     }
     if (edits.length) card.append(more(`Show edits to older entries (${edits.reduce((n, g) => n + g.count, 0)} names)`, edits.map(make)));
-    const note = node("p", "", "official-note");
-    note.append("Entries linked to the region. Check a name on the official list: ");
+    const note = [], late1 = [];
+    note.push("Check a name on the official list: ");
     const pages = new Map(Object.values(data.lists).map(l => [l.by, l.url]));
-    [...pages].forEach(([by, url], i) => note.append(i ? ", " : "", link(by, url)));
-    note.append(".");
+    [...pages].forEach(([by, url], i) => note.push(i ? ", " : "", link(by, url)));
+    note.push(".");
     const about = title => /\bin view of (.+)$|\bagainst (.+)$/.exec(title || "")?.slice(1).find(Boolean)?.slice(0, 90);
     const eu = Object.values(data.lists).find(l => l.additionsOnly);
-    if (eu) note.append(" EU rows are names that a law adds and ties to this region. EU removals are not covered, and this is not a screening list.");
-    if (eu?.unread) note.append(node("span", ` ${eu.unread.length === 1 ? "One recent EU law" : eu.unread.length + " recent EU laws"} could not be read: ${eu.unread.map(u => about(u.title) || u.celex).join("; ")}.`, "official-stale"));
+    if (eu) note.push(" EU rows are names that a law adds and ties to this region. EU removals are not covered.");
+    if (eu?.unread) late1.push(`${eu.unread.length === 1 ? "One recent EU law" : eu.unread.length + " recent EU laws"} could not be read: ${eu.unread.map(u => about(u.title) || u.celex).join("; ")}.`);
     const old = Object.values(data.lists).filter(l => late(l.checkedAt));
-    if (old.length) note.append(node("span", " " + old.map(l => l.name + (l.checkedAt ? " last read " + when(l.checkedAt) : " not available")).join("; ") + ".", "official-stale"));
+    if (old.length) late1.push(old.map(l => l.name + (l.checkedAt ? " last read " + when(l.checkedAt) : " not available")).join("; ") + ".");
     const failed = Object.values(data.lists).filter(l => !l.ok && !l.unread && !late(l.checkedAt));
-    if (failed.length) note.append(node("span", " " + failed.map(l => `${l.name} could not be read at the last check; last read ${when(l.checkedAt)}`).join("; ") + ".", "official-stale"));
+    if (failed.length) late1.push(failed.map(l => `${l.name} could not be read at the last check; last read ${when(l.checkedAt)}`).join("; ") + ".");
     const held = Object.values(data.lists).filter(l => l.held);
-    if (held.length) note.append(node("span", " " + held.map(l => `${l.name}: ${l.held} removals are being confirmed`).join("; ") + ".", "official-stale"));
-    card.append(note);
+    if (held.length) late1.push(held.map(l => `${l.name}: ${l.held} removals are being confirmed`).join("; ") + ".");
+    alert(card, late1.join(" "));
+    method(card, ...note);
     return card;
   }
 
@@ -96,15 +111,15 @@
   const gist = text => {
     const lines = text.split("\n").map(l => l.trim()).filter(Boolean);
     while (lines.length > 1 && /^[A-Z.' -]+(?: \d+)?\.$/.test(lines[0]) && lines[0].length < 40) lines.shift();
-    const line = lines.join(" ").replace(/^1\. /, "").replace(/ \d\. CANCEL (?:THIS|HYDRO|NAVAREA)[^]*$/, "").replace(/ VESSELS ARE ADVISED TO [^]*$/, "");
-    return line.length > 120 ? line.slice(0, 117).trimEnd() + "..." : line;
+    const line = window.MenaAnswers.calm(lines.join(" ").replace(/^1\. /, "").replace(/ \d\. CANCEL (?:THIS|HYDRO|NAVAREA)[^]*$/, "").replace(/ VESSELS ARE ADVISED TO [^]*$/, ""));
+    // One position goes under the sentence; an area with many corners stays in the full text.
+    const at = line.match(/\d{1,3}-[\d.]+[NS] \d{1,3}-[\d.]+[EW]/g) || [], says = line.replace(/(?: in| in vicinity(?: of)?)?[: (]*\d{1,3}-[\d.]+[NS] \d{1,3}-[\d.]+[EW][^]*$/, "").replace(/[ .,:]+$/, "").replace(/ in areas? bound by$/, "");
+    return {title:says.length > 110 ? says.slice(0, 107).trimEnd() + "..." : says, at:at.length === 1 ? at[0] : ""};
   };
   function warnings(data) {
-    const card = node("section", "", "card");
-    card.setAttribute("aria-labelledby", "officialWarnings");
-    card.append(Object.assign(node("h2", "Navigation warnings"), {id:"officialWarnings"}));
+    const card = frame("officialWarnings", "Navigation warnings", data.checkedAt ? "In force on " + when(data.asOf || data.checkedAt) : "", "Not for navigation.");
     const live = data.items.filter(i => !i.until || Date.parse(i.until) > Date.now());
-    const make = i => row(i.areaName + " · " + KIND[i.kind], i.issuedAt, gist(i.text), node("p", i.id + (i.until ? " · Until " + when(i.until) : "") + "\n" + i.text, "official-text"));
+    const make = i => { const g = gist(i.text); return row(g.title, i.issuedAt, [i.areaName, KIND[i.kind], g.at].filter(Boolean).join(" · "), node("p", i.id + (i.until ? " · Until " + when(i.until) : "") + "\n" + i.text, "official-text")); };
     const main = live.filter(i => i.kind !== "hazard"), routine = live.filter(i => i.kind === "hazard");
     if (!data.checkedAt) {
       const failed = node("p", "Warnings could not be read. Check the ", "official-note official-stale");
@@ -114,10 +129,8 @@
     }
     card.append(main.length ? list(main.map(make), n => `Show ${n} more`) : node("p", "No security warnings in the last list read.", "official-note"));
     if (routine.length) card.append(more(`Show ${routine.length} routine ${routine.length === 1 ? "notice" : "notices"}`, routine.map(make)));
-    const note = node("p", "", "official-note");
-    note.append(`In force on ${when(data.asOf || data.checkedAt)}, from the `, link(data.name, data.url), ". Not for navigation.");
-    if (late(data.checkedAt)) note.append(node("span", " Last read " + when(data.checkedAt) + ".", "official-stale"));
-    card.append(note);
+    if (late(data.checkedAt)) alert(card, "Last read " + when(data.checkedAt) + ".");
+    method(card, "The list comes from the ", link(data.name, data.url), ". Open a row for the notice as it was sent.");
     return card;
   }
 
@@ -129,9 +142,8 @@
     "tracker-mmsi": () => "Matched on radio number (MMSI) by the tracker. Such numbers can be reused or faked.",
   };
   function ships(data) {
-    const card = node("section", "", "card official-ships");
-    card.setAttribute("aria-labelledby", "officialShips");
-    card.append(Object.assign(node("h2", "Ships on a sanctions list near Hormuz, last 7 days"), {id:"officialShips"}));
+    const card = frame("officialShips", "Ships on a sanctions list near Hormuz", `Last ${data.days || 7} days`, "Partial coverage, not a screening result.");
+    card.classList.add("official-ships");
     // A file that has not been replaced for days must not go on naming ships.
     const recent = p => p && {...p, rows: (p.rows || []).filter(r => Date.now() - Date.parse(r.at) < 8 * 24 * HOUR)};
     const [crossings, transfers, loadings, area] = [data.crossings, data.transfers, data.loadings, late(data.area?.checkedAt) ? data.area && {...data.area, rows: []} : data.area].map(recent);
@@ -153,28 +165,34 @@
     const could = (part, one, many) => part && part.checked + part.unchecked ? `${part.checked.toLocaleString("en-GB")} of ${count(part.checked + part.unchecked, one, many)}` : "";
     const checked = [could(crossings, "ship that crossed", "ships that crossed"), could(transfers, "ship in oil transfers", "ships in oil transfers"),
       could(loadings, "tanker loading at Fujairah", "tankers loading at Fujairah"), could(area, "ship in the area", "ships in the area")].filter(Boolean);
-    card.append(node("p", "Partial coverage, not a screening result." + (checked.length ? " Checked by number: " + checked.join(", ") + "." : ""), "official-note official-first"));
     if (rows.length) card.append(list(rows, n => `Show ${n} more`));
     else if ([crossings, transfers, loadings].some(p => p?.checkedAt)) card.append(node("p", "No listed ship was matched by number in what could be read.", "official-note"));
     if (area?.rows?.length) card.append(more(`Show ${count(area.total, "listed ship", "listed ships")} in the area on ${when(area.checkedAt)}`, area.rows.map(s => make([s], s.at, s.area))));
 
-    const note = node("p", "", "official-note"), text = [];
+    const note = [], text = checked.length ? ["Checked by number: " + checked.join(", ") + "."] : [];
     const t = crossings?.tracker;
     if (t?.nameOnly) text.push(`${count(t.nameOnly, "ship that shares", "ships that share")} only a name with a listed one ${t.nameOnly === 1 ? "is" : "are"} left out.`);
     if (t?.untied?.length) text.push(`Left open: ${t.untied.join(", ")}, which could not be tied to one listing with certainty.`);
     text.push("Ships with their signal off or a changed number are missed.");
-    note.append(text.join(" ") + " Lists read: ");
-    data.listsRead.forEach((l, i) => note.append(i ? ", " : "", link(l.by, l.url), " on " + when(l.readOn)));
-    note.append(". Ship data: ", link("hormuz.data-tracking.net", data.source), " (CC BY 4.0)");
-    if (t) note.append(`; some crossing matches are the tracker's, from `, link("OpenSanctions", "https://www.opensanctions.org/"), ` listings to ${when(t.listingsTo)} (CC BY-NC 4.0)`);
-    note.append(".");
+    note.push(text.join(" ") + " Lists read: ");
+    data.listsRead.forEach((l, i) => note.push(i ? ", " : "", link(l.by, l.url), " on " + when(l.readOn)));
+    note.push(". Ship data: ", link("hormuz.data-tracking.net", data.source), " (CC BY 4.0)");
+    if (t) note.push(`; some crossing matches are the tracker's, from `, link("OpenSanctions", "https://www.opensanctions.org/"), ` listings to ${when(t.listingsTo)} (CC BY-NC 4.0)`);
+    note.push(".");
     const bad = [["crossings", crossings], ["oil transfers", transfers], ["Fujairah loadings", loadings], ["ships in the area", area]].filter(([, p]) => !p || late(p.checkedAt))
       .map(([k, p]) => p ? `${k} last read ${when(p.checkedAt)}` : `${k} could not be read`);
     if (t === null) bad.push("the tracker's own matches could not be read");
     for (const l of data.listsRead) if (!(Date.now() - Date.parse(l.readOn) < 72 * HOUR)) bad.push(`the ${l.by} list was last read ${when(l.readOn)}`);
-    if (bad.length) note.append(node("span", " " + bad.join("; ").replace(/^./, c => c.toUpperCase()) + ".", "official-stale"));
-    card.append(note);
+    if (bad.length) alert(card, bad.join("; ").replace(/^./, c => c.toUpperCase()) + ".");
+    method(card, ...note);
     return card;
+  }
+  /* The page's title counts what the cards list, and leaves out a file that could not be read or is a day old. */
+  function answer(data, near) {
+    const crossed = near?.version === 2 && near.crossings && !late(near.crossings.checkedAt || near.generatedAt) ? new Set(near.crossings.rows.filter(r => Date.now() - Date.parse(r.at) < 8 * 24 * HOUR).map(r => r.name)).size : null;
+    const live = data.warnings.checkedAt && !late(data.warnings.checkedAt) ? data.warnings.items.filter(i => i.kind === "threat" && (!i.until || Date.parse(i.until) > Date.now())).length : null;
+    document.getElementById("sourcesTitle").textContent = window.MenaAnswers.sources({ships:crossed, warnings:live, days:near?.days}) || "Sources";
+    document.getElementById("sourcesSub").textContent = "From the official lists and notices themselves. Below them, posts and reports from the sources we follow.";
   }
 
   let shown = "", busy = false;
@@ -191,6 +209,7 @@
       if (near?.version === 2 && Array.isArray(near.listsRead)) try { cards.unshift(ships(near)); } catch { /* the other two still show */ }
       mount.replaceChildren(...cards);
       mount.hidden = false;
+      answer(data, near);
       shown = version;
     } catch { /* the rest of the page does not depend on these cards */ } finally { busy = false; }
   }

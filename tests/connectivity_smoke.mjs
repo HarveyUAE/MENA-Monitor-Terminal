@@ -147,7 +147,7 @@ for (const width of [1440, 390]) {
   // ---- Reader to Situation (position) ----
   await viaReader("reader to the Situation timeline at the story's position", '.rd-impact a[href^="#situation/"]', /^#situation\/redsea\/7d\?at=2026-12-16T/, async () => {
     await page.waitForSelector('.view[data-view="situation"]:not([hidden])');
-    assert.ok(await page.locator("#timelineNews").getAttribute("href").then(h => h === "#wires?theatre=redsea"), "Situation links back to the filtered News list");
+    assert.match(await page.locator("#timelineMap").getAttribute("href"), /^#map\/\w+\/\w+\/[\d.]+,[\d.]+/, "the timeline links to the map of its topic");
   });
 
   // ---- Reader to Live TV (scope) ----

@@ -96,5 +96,55 @@
     const known = list(rows).filter(r => says[r.status] || counted(r)), first = known.find(counted);
     return known.length ? known.map(r => `${r.name} is ${[says[r.status], counted(r) ? `at ${r.share}%${r === first ? " of a usual week's ships" : ""}` : ""].filter(Boolean).join(", ")}`).join("; ") + "." : "";
   }
-  root.MenaAnswers = {exposure, scores, weakest, scenarios, since, theatres, levels, markets, month, indices, leaders, commodities, above, calendar, fiscal, straits, words, day};
+  const stories = n => `${n} ${n === 1 ? "story" : "stories"}`;
+  const TWICE = "by two or more newsrooms or an official record";
+  /** The places with the most stories: [["Hormuz", 18], ["Iran", 17]]. */
+  function places(rows) {
+    const n = new Map(); for (const r of rows) if (r.place) n.set(r.place, (n.get(r.place) || 0) + 1);
+    return [...n].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+  }
+  /** rows: [{place, confirmed, at, kept}], one for each story in the list; place and narrowed say how the reader filtered it. */
+  function news(rows, {place = "", narrowed = false} = {}) {
+    const all = list(rows); if (!all.length) return "";
+    const ok = all.filter(r => r.confirmed).length, sure = ok ? `${ok === all.length ? all.length === 1 ? "it is" : "all" : ok}${ok === all.length && all.length === 1 ? "" : ok === 1 ? " is" : " are"} confirmed ${TWICE}` : `none is confirmed ${TWICE} yet`;
+    const top = place || narrowed ? [] : places(all).slice(0, 2);
+    return `${place ? place + ": " : ""}${stories(all.length)}${narrowed ? " with these filters" : ""}${top.length === 2 ? `, led by ${top[0][0]} with ${top[0][1]} and ${top[1][0]} with ${top[1][1]}` : ""}; ${sure}.`;
+  }
+  function wire(rows, {now, clock, place = "", narrowed = false}) {
+    const all = list(rows).filter(r => r.at > 0); if (!all.length) return "";
+    const hour = all.filter(r => now - r.at < 36e5), top = place ? [] : places(hour), last = Math.max(...all.map(r => r.at));
+    return `${place ? place + ": " : ""}${hour.length ? stories(hour.length) : "No story"} updated in the past hour${narrowed ? " with these filters" : ""}${hour.length > 2 && top[0]?.[1] > 1 ? `, ${top[0][1]} of them on ${top[0][0]}` : ""}; the newest came at ${clock(last)}.`;
+  }
+  function saved(rows) {
+    const all = list(rows), kept = all.filter(r => r.kept).length;
+    return all.length ? `${all.length} saved ${all.length === 1 ? "story" : "stories"}${kept ? `, ${kept} of them no longer on the wire` : ""}.` : "";
+  }
+  /** rows: [{place, at}]; span: "the past 7 days". */
+  function timeline(rows, {span, clock}) {
+    const all = list(rows); if (!all.length) return "";
+    const top = places(all), one = top.length === 1;
+    return `${all.length} ${all.length === 1 ? "development" : "developments"} in ${span}${one ? ` on ${top[0][0]}` : top.length ? `, ${top[0][1]} of them on ${top[0][0]}` : ""}; the latest at ${clock(Math.max(...all.map(r => r.at)))}.`;
+  }
+  /** ships and warnings are counts, or null when their file could not be read. */
+  function sources({ships, warnings, days = 7}) {
+    const said = [Number.isInteger(ships) ? `${ships || "No"} ${ships === 1 ? "ship" : "ships"} on a sanctions list crossed Hormuz in the past ${days} days` : "",
+      Number.isInteger(warnings) ? `${warnings || "no"} security ${warnings === 1 ? "warning is" : "warnings are"} in force at sea` : ""].filter(Boolean);
+    return said.length ? said.join("; ").replace(/^./, c => c.toUpperCase()) + "." : "";
+  }
+  /** "UKMTO #276 · Attack · Strait of Hormuz" in plain words, or null for any other title. */
+  function notice(title) {
+    const m = /^UKMTO #(\d+) · ([^·]+) · (.+)$/.exec(title || ""); if (!m) return null;
+    const what = {Attack:"Attack on a ship reported", Advisory:"Advisory to ships"}[m[2]] || m[2][0] + m[2].slice(1).toLowerCase() + " reported";
+    return {title:`${what} in the ${m[3].replace(/^(Central|Northern|Southern)/, w => w.toLowerCase())}`, number:m[1]};
+  }
+  /** A sea notice arrives in capitals: words go to sentence case, a ship keeps its name, a position stays as it is. */
+  function calm(text) {
+    const name = s => s.toLowerCase().replace(/(^|[ '-])[a-z]/g, c => c.toUpperCase()).replace(/\b\w*\d\w*\b/g, w => w.toUpperCase());
+    return String(text || "").toLowerCase().replace(/(^|[.] )([a-z])/g, (_, a, b) => a + b.toUpperCase())
+      .replace(/\b(m\/[vt]|vessel|tanker|barge) ([a-z0-9' -]+?)(?=,| (?:suffered|is|was|has|reported|sank|in|and|along|unlit|adrift)\b|\.|$)/gi, (all, kind, ship) => /^(adrift|in|is|was)\b/i.test(ship) ? all : (/\//.test(kind) ? kind.toUpperCase() : kind) + " " + name(ship))
+      .replace(/\b\d{1,3}-[\d.]+[nsew]\b/g, p => p.toUpperCase()).replace(/\b(?:gps|gnss|ais|racon|odas)\b/gi, w => w.toUpperCase())
+      .replace(/\b\d{4}z\b/g, t => t.toUpperCase()).replace(/\b(\d{1,2} )(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\b/g, (_, d, m) => d + m[0].toUpperCase() + m.slice(1))
+      .replace(/\b(?:oman|iran|iraq|hormuz|fujairah|kuwait|qatar|bahrain|pakistan|yemen|djibouti|saudi arabia|red sea|gulf of [a-z]+|strait of [a-z]+|[a-z]+ gulf)\b/gi, w => w.replace(/(^| )(?!of\b)[a-z]/g, c => c.toUpperCase()));
+  }
+  root.MenaAnswers = {calm, news, wire, saved, timeline, sources, notice, exposure, scores, weakest, scenarios, since, theatres, levels, markets, month, indices, leaders, commodities, above, calendar, fiscal, straits, words, day};
 })(typeof window === "undefined" ? globalThis : window);
