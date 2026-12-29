@@ -94,12 +94,12 @@
         <td class="ex-acts"><a href="#scenarios?set=${set}">${set==="iran"?"Iran":"Red Sea"} scenarios</a>${state.value?` <button type="button" class="ex-chip" data-route-alert="choke:${id}" aria-label="Set alert for ${esc(name)}">Set alert</button>`:""}</td></tr>
         ${more(id,4,`<p>${esc(channel)}</p>
         ${point?.figure&&state.value?`<p>${esc(point.figure)}</p>`:""}
-        ${sources.length?`<p>${sources.join(" · ")}</p>`:""}
+        ${sources.length?`<ul class="ex-evidence">${sources.map(s=>`<li>${s}</li>`).join("")}</ul>`:""}
         ${diversion?`<p><b>${esc(diversion.name)}</b>, ${esc(diversion.carries)}, ${date(diversion.asOf)}. ${esc(diversion.limit)} ${arr(diversion.sources).map(r=>link(r?.[1],r?.[0])).join(" · ")}</p>`:""}
         <h3>${stories.length?`${stories.length} ${stories.length===1?"story":"stories"} naming it in 72 hours`:"No story names it in the last 72 hours"}</h3>${stories.length?storyList(stories):""}`)}`;
     }).join("");
     const obs=MenaObservations.evaluate(MenaObservations.futures(MenaObservations.quote(null,quotes?.BZ)));
-    const quote=Number.isFinite(obs.value)?`${obs.usable?"Delayed":esc(obs.status)} · ${obs.value.toFixed(2)} USD/bbl · ${date(obs.observedAt)}`:"Unavailable";
+    const quote=Number.isFinite(obs.value)?`${obs.usable?"Delayed":esc(MenaObservations.shownStatus(obs.status))} · ${obs.value.toFixed(2)} USD/bbl · ${date(obs.observedAt)}`:"Unavailable";
     const years=unique(routes().map(id=>strait(id)?.usualYear).filter(Boolean)).sort(), at=reviewed.sort((a,b)=>parseDate(a)-parseDate(b)).at(-1);
     return `<section class="ex-sec card an-p ex-path"><div class="ch"><h2>${routes().length===1?"The strait":"The straits"}</h2><small>${at?`Status reviewed ${date(at)}`:"Status review unavailable"}</small><a class="more" href="#markets/chokepoints">All shipping measures</a></div>
       <table class="ex-straits an-table"><thead><tr><th scope="col">Strait</th><th scope="col">Status</th><th scope="col">Ships, of a usual week</th><th scope="col"><span class="watch-sr">Actions</span></th></tr></thead><tbody>${rows}</tbody></table>
@@ -117,7 +117,7 @@
     else if(!text||ev?.status==="unavailable")text="No assessment";
     else if(!Number.isFinite(parseDate(basis))||parseDate(basis)>Date.now()||
       Date.now()-parseDate(basis)>30*864e5)text="Profile unavailable for current use";
-    return `<div><b>${label}</b> ${esc(text)}${ev?.status==="carried"?" · Carried forward · "+date(ev.basisAt):""}
+    return `<div><b>${label}</b> ${esc(String(text).replace(/\s*\(prior judgment unchanged\)/gi,""))}${ev?.status==="carried"?" · Carried forward · "+date(ev.basisAt):""}
       ${refs.length&&["carried","cited"].includes(ev?.status)?`<small>${date(ev.supportedOn)} · ${refs.join(" · ")}</small>`:""}</div>`;
   }
   function baseline(id){

@@ -118,7 +118,7 @@ try {
 
     await page.goto(new URL("#exposure?route=suez",base).href);
     await route("suez").waitFor();
-    await root.locator(".ex-filters > summary").click();
+    await root.locator('[data-ex-act="filter"]').click();
     await root.locator('[data-ex-act="clear"]').click();
     await page.goto(new URL("#markets/chokepoints",base).href);
     await page.goto(new URL("#exposure?route=suez",base).href);
