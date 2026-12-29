@@ -19,11 +19,11 @@ html.term .view:is([data-view="markets"], [data-view="scenarios"], [data-view="s
   min-width: 0;
 }
 html.term .view:is([data-view="markets"], [data-view="scenarios"], [data-view="scorecards"], [data-view="exposure"], [data-view="theatres"])
-  :is(.market-rows, .market-study table, #ranges, #impact, #heat, #dimt, #cmpTable, .thtab, .ex-table, .case-estimate, .futures-strip) {
+  :is(.market-rows, .market-study table, #ranges, #impact, #heat, #dimt, #cmpTable, .ex-table, .case-estimate, .futures-strip) {
   font-variant-numeric: tabular-nums lining-nums;
 }
 html.term .view:is([data-view="markets"], [data-view="scenarios"], [data-view="scorecards"], [data-view="exposure"], [data-view="theatres"])
-  :is(.market-rows, .market-study table, #impact, #dimt, #cmpTable, .thtab, .ex-table) thead th {
+  :is(.market-rows, .market-study table, #impact, #dimt, #cmpTable, .ex-table) thead th {
   background: var(--analysis-inset);
   color: var(--analysis-muted);
   border-block-end: 1px solid var(--analysis-rule);
@@ -31,7 +31,7 @@ html.term .view:is([data-view="markets"], [data-view="scenarios"], [data-view="s
   letter-spacing: .055em;
 }
 html.term .view:is([data-view="markets"], [data-view="scenarios"], [data-view="scorecards"], [data-view="exposure"], [data-view="theatres"])
-  :is(.market-rows, .market-study table, #impact, #dimt, #cmpTable, .thtab, .ex-table) tbody > tr:nth-child(even) {
+  :is(.market-rows, .market-study table, #impact, #dimt, #cmpTable, .ex-table) tbody > tr:nth-child(even) {
   background: color-mix(in srgb, var(--analysis-inset) 66%, transparent);
 }
 

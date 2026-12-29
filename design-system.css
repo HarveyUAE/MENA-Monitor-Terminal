@@ -32,8 +32,8 @@ html.term #mainc#mainc#mainc#mainc thead th :is(button, a) {
 html.term #mainc#mainc#mainc thead th { white-space: nowrap; }
 html.term #mainc#mainc#mainc .today-idx :is(th, td) { vertical-align: middle; }
 /* The outer cells of a table that fills its panel line up with the panel title */
-html.term #mainc#mainc#mainc .card :is(.today-idx, .market-rows, .thtab, .mtable) :is(th, td):first-child { padding-inline-start: var(--sp-3); }
-html.term #mainc#mainc#mainc .card :is(.today-idx, .market-rows, .thtab, .mtable) :is(th, td):last-child { padding-inline-end: var(--sp-3); }
+html.term #mainc#mainc#mainc .card :is(.today-idx, .market-rows, .mtable) :is(th, td):first-child { padding-inline-start: var(--sp-3); }
+html.term #mainc#mainc#mainc .card :is(.today-idx, .market-rows, .mtable) :is(th, td):last-child { padding-inline-end: var(--sp-3); }
 
 /* Touch: 44px header rows, so the controls inside them stay easy to hit */
 @media (pointer: coarse) {

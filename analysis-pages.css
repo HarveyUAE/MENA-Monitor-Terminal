@@ -100,3 +100,5 @@ html.term #mainc#mainc#mainc#mainc #scGrid > .card > .ch > .more + .more { margi
   html.term #mainc#mainc#mainc#mainc #heat.single :is(thead th, thead th button) { padding-inline: 0; font-size: var(--fs-xs); letter-spacing: 0; text-transform: none; } html.term #mainc#mainc#mainc#mainc #heat.single thead th:last-child { padding-inline-start: 8px; }
 }
 html.term #mainc#mainc#mainc#mainc#mainc [data-view="scorecards"] :is(th, th button, h3, h4, .advice-head, dt) { letter-spacing: 0; text-transform: none; }
+@media (pointer: coarse) { #theatrePanel .tp-more a, .an-rows a, html.term #mainc#mainc#mainc #scCases .case-review a { display: inline-flex; align-items: center; min-block-size: 44px; } }
+html.term #mainc#mainc#mainc#mainc#mainc #scHistCard > .ch { padding-block: 0; }
