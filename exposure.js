@@ -228,13 +228,13 @@
   }
   function storyList(list){
     const rows=list.map(({it,t,hit})=>`<li><a href="${MenaStoryLinks.storyHref(it.eventId)}">${esc(it.title)}</a>
-      <small>${date(new Date(t).toISOString())} · ${esc(it.evidence?.label||"Reported")}${hit?" · "+esc(hit.join(", ")):""}</small></li>`);
+      <small>${date(new Date(t).toISOString())} · ${esc(window.MenaGulfNow?.trust(it)[0]||it.evidence?.label||"Reported")}${hit?" · "+esc(hit.join(", ")):""}</small></li>`);
     return `<ul class="ex-list">${rows.slice(0,5).join("")}</ul>`+(rows.length>5?`<details><summary>Show ${rows.length-5} more</summary><ul class="ex-list">${rows.slice(5).join("")}</ul></details>`:"");
   }
   function eventSection(cs){
-    const list=wireRows().map(r=>({...r,hit:cs.filter(c=>arr(r.it.countries).includes(c.id)).map(c=>c.id)})).filter(r=>r.hit.length);
+    const list=wireRows().map(r=>({...r,hit:cs.filter(c=>arr(r.it.countries).includes(c.id)).map(c=>c.name)})).filter(r=>r.hit.length);
     return `<section class="ex-sec ex-wire card an-p"><div class="ch"><h2>News on these countries</h2><small>${list.length} in 72 hours</small></div>
-      <p class="ex-note">${wireHealth()}. Latest new facts on the available wire. Country tags include reactions abroad. Reports may overlap.</p>
+      <p class="ex-note">${wireHealth()}. Newest first. A country is listed when a report names it, so some are reactions from abroad.</p>
       ${list.length?storyList(list):"<p>No matching stories in the available data.</p>"}</section>`;
   }
   function triggerSection(cs,profs){
@@ -250,15 +250,15 @@
         parseDate(item.date)>parseDate(today)+30*864e5||["cancelled","canceled"].includes(item.status))continue;
       const title=item.title, key=item.date+title.toLowerCase().trim();
       if(seen.has(key))continue;
-      const hits=cs.filter(c=>nameHit(title,c,profs[c.id])).map(c=>c.id);
+      const hits=cs.filter(c=>nameHit(title,c,profs[c.id])).map(c=>c.name);
       const route=routes().find(id=>routeTerms[id].test(title));
-      const why=hits.length?"Country match · "+hits.join(", "):route?routeInfo[route][0]:
-        selected.has(item.theatre)?"Regional · "+item.theatre:"";
+      const why=hits.length?hits.join(", "):route?routeInfo[route][0]:
+        selected.has(item.theatre)?window.MenaTaxonomy?.short(item.theatre)||"Region":"";
       if(!why)continue;
       seen.add(key);
       list.push({...item,why});
     }
-    const rows=list.sort((a,b)=>a.date.localeCompare(b.date)).slice(0,8).map(o=>`<li>${date(o.date)} · ${esc(o.status||"Date to verify")} · ${link(o.url,o.title)||esc(o.title)}
+    const rows=list.sort((a,b)=>a.date.localeCompare(b.date)).slice(0,8).map(o=>`<li>${date(o.date)} · ${["confirmed","scheduled"].includes(o.status)?"":esc(o.status||"Date to verify")+" · "}${link(o.url,o.title)||esc(o.title)}
       <small>${esc(o.source||"Desk calendar")} · ${esc(o.why)}</small></li>`).join("");
     return `<section class="ex-sec card an-p" data-desk="events"><div class="ch"><h2>Dates to check</h2><small>Next 30 days</small></div>
       <p class="ex-note">${calendarFeed?.checkedAt?"Calendar checked "+date(calendarFeed.checkedAt):"Calendar check unavailable"}${!Array.isArray(regional)?" · regional data unavailable":""} · <a href="#markets/calendar">Full calendar</a></p>

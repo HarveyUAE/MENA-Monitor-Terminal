@@ -458,7 +458,7 @@
     if (v.status === "disputed" || against) return [v.contest?.state === "unresolved" ? "Unresolved" : "Disputed", "bad", against ? `Another report disputes this: ${against.title} (${against.source})` : v.label];
     if (v.official) return ["Official record", "ok", v.label];
     if (v.status === "confirmed") return [`Confirmed by ${n}`, "ok", v.label];
-    if (v.partisanOnly || /state media|partisan/i.test(v.label || "")) return ["State media only", "bad", v.label];
+    if (v.partisanOnly || /state media|partisan/i.test(v.label || "")) return [v.sourceScope || "Partisan or state media only", "bad", v.label];
     if (v.status === "claimed") return ["Unconfirmed claim", "bad", v.label];
     if (v.status === "attributed") return ["One side's account", "mid", v.label];
     return n > 1 ? [`${n} newsrooms, unconfirmed`, "mid", v.label] : [arr(e?.sources).length > 1 ? "One original report" : "Single source", "mid", v.label];
@@ -541,7 +541,7 @@
     return {id, name:s.name, oil:Number.isFinite(total) ? total : 0, way:id === "OM" ? "Not needed" : roundOf(s), rank:["none", "almost none"].includes(s.route) ? 0 : id === "IR" ? 1 : s.route ? 2 : 3,
       ports:fresh && usual ? Math.round(ports.reduce((n, r) => n + r.current, 0) / usual * 100) : null, detail:ports.map(r => `${portName(r)} ${r.current}, usually ${r.usual}`).join("; "), through:fresh ? day(t) : ""};
   }
-  window.MenaGulfNow = {render, exposure, attacks, gates, verdict, level, threat, listed:() => listed, strikeAt, pick:id => pick(id)};
+  window.MenaGulfNow = {render, trust, exposure, attacks, gates, verdict, level, threat, listed:() => listed, strikeAt, pick:id => pick(id)};
   $("gulfNow")?.addEventListener("click", e => {
     const look = e.target.closest("[data-maplens]"), date = e.target.closest("[data-day]"), tab = e.target.closest("[data-set]"), side = e.target.closest("[data-reach]"), spot = e.target.closest("[data-pick]");
     if (look) { lens = look.dataset.maplens; glance(""); for (const b of $("gnLens").children) b.setAttribute("aria-pressed", b === look); $("gnDays").hidden = lens !== "conflict"; drawMap(gates()); want(lens); }
