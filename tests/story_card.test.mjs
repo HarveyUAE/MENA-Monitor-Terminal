@@ -51,7 +51,7 @@ test("evidence wording never invents verification", () => {
   assert.equal(e("claimed", { partisanOnly: true }), "Partisan or state media only");
   assert.equal(e("claimed", { partisanOnly: true, sourceScope: "State media only" }), "State media only");
   assert.equal(SC.evidenceShort({ status: "reported", newsrooms: 1 }, 1).text, "Single source");
-  assert.equal(SC.evidenceShort({ status: "reported", newsrooms: 1 }, 3).text, "1 origin · 3 outlets");
+  assert.equal(SC.evidenceShort({ status: "reported", newsrooms: 1 }, 3).text, "One original report");
   assert.equal(SC.evidenceShort(null, 1).text, "1 report");
   assert.equal(SC.evidenceShort(null, 5).text, "5 reports");
   assert.equal(SC.severityLabel(5), "Critical");
