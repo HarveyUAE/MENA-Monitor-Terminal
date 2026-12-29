@@ -256,7 +256,7 @@ test("the reader links the counted family and distinguishes shared, secondary an
   const html=SR.countsHtml({sources,event:{publisherCoverage:{families:["Reuters","Other"]}},
      evidence:{provenance:true,independentCount:1,status:"attributed"}},h);
   assert.match(html,/publisher families across the story/);
-  assert.match(html,/1<\/b> eligible newsroom/);
+  assert.match(html,/1<\/b> independent newsroom/);
   assert.match(html,/href="https:\/\/e.test\/1">Reuters via Outlet 1/);
   assert.match(html,/Same family or repeated text/);
   assert.match(html,/Cites other coverage/);

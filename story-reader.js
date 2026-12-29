@@ -374,9 +374,9 @@
       const limit = ev.status === "disputed"
         ? " The number of reports cannot resolve the disputed detail."
         : ev.unverifiedFigures?.length
-        ? " Fewer than two eligible newsrooms give the same " + esc(ev.unverifiedFigures.map(k=>({injured:"injury count",deaths:"death toll",missing:"missing person count"})[k] || "figure").join(" and ")) + " in their headlines."
+        ? " Fewer than two independent newsrooms give the same " + esc(ev.unverifiedFigures.map(k=>({injured:"injury count",deaths:"death toll",missing:"missing person count"})[k] || "figure").join(" and ")) + " in their headlines."
         : ev.status === "attributed" ? " Coverage of an account does not independently establish the incident." : "";
-      rows.push([one(rooms, "eligible newsroom"), "One report per eligible reporting family covering the headline." + limit +
+      rows.push([one(rooms, "independent newsroom"), "One report per independent reporting family covering the headline." + limit +
         (names.length ? `<div class="rd-origins">${names.join(" · ")}</div>` : "") +
         (names.length !== rooms ? " Some counted reports are unavailable in this view." : "")]);
       const reasons = new Map([["shared","Same family or repeated text"], ["secondary","Cites other coverage"],

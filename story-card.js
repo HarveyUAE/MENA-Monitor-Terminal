@@ -46,6 +46,7 @@
 
   const clipWord = (s, max) => { const t = String(s || "").trim(); return t.length > max ? t.slice(0, max - 1).trimEnd() + "\u2026" : t; };
 
+  /* How far a report can be trusted, in the words Today uses (trust() in situation-now.js), so one story never carries two labels. */
   function evidenceShort(ev, n) {
     ev = normalizeEvidence(ev);
     const k = Number(n) || 1;
@@ -59,20 +60,17 @@
     switch (ev.status) {
       case "confirmed":
         if (ev.official) return { text: "Official record", status: "confirmed" };
-        return { text: rooms > 1 ? "Corroborated \u00b7 " + rooms + " newsrooms" : "Confirmed", status: "confirmed" };
+        return { text: rooms > 1 ? "Confirmed by " + rooms : "Confirmed", status: "confirmed" };
       case "attributed":
-        return { text: ev.speaker ? "Attributed \u00b7 " + clipWord(ev.speaker, 16) : "Attributed", status: "attributed" };
+        return { text: "One side\u2019s account", status: "attributed" };
       case "claimed": {
-        if (!ev.partisanOnly) return { text: "Claim \u00b7 unconfirmed", status: "claimed" };
-        const scope = ev.sourceScope === "State media only" ? "State only"
-          : ev.sourceScope === "Partisan media only" ? "Partisan only" : "State/partisan";
-        return { text: "Unverified \u00b7 " + scope, status: "claimed" };
+        return { text: ev.partisanOnly ? ev.sourceScope || "Partisan or state media only" : "Unconfirmed claim", status: "claimed" };
       }
       default:
         if (ev.unverifiedFigures?.length) return { text:"Figures unconfirmed", status:"reported" };
-        if (ev.provenance && rooms <= 1) return {text:rooms ? "1 eligible newsroom" : "No independent reporting",status:"reported"};
-        if (rooms > 1) return { text: rooms + " newsrooms \u00b7 unconfirmed", status: "reported" };
-        if (k > 1) return { text: "1 origin \u00b7 " + k + " outlets", status: "reported" };
+        if (rooms > 1) return { text: rooms + " newsrooms, unconfirmed", status: "reported" };
+        if (ev.provenance && !rooms) return { text: "No independent report", status: "reported" };
+        if (k > 1) return { text: "One original report", status: "reported" };
         return { text: "Single source", status: "reported" };
     }
   }
@@ -133,7 +131,7 @@
     const ev = normalizeEvidence(m.evidence);
     const tip = ev?.partisanOnly
       ? `Unverified claim \u00b7 ${ev.sourceScope || "Partisan or state media only"} \u00b7 0 independent reporting origins. Repeated coverage does not establish the incident.`
-      : ev?.tip || "How many reports carry this story. No independent confirmation is computed for it.";
+      : (ev?.status === "attributed" && ev.speaker ? `Attributed to ${clipWord(ev.speaker, 60)}. ` : "") + (ev?.tip || "") || "How many reports carry this story. No independent confirmation is computed for it.";
     return `<span class="ev-chip sc-ev${e.status ? " ev-" + e.status : ""}" title="${esc(tip)}">${esc(e.text)}</span>`;
   }
 

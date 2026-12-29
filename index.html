@@ -548,7 +548,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
         <div class="news-lenses" id="newsLenses" role="group" aria-label="Quick lenses">
           <button type="button" class="lens-pill" data-lens="gulf" aria-pressed="false" title="Direct Gulf state or maritime chokepoint exposure">Gulf Direct</button>
           <button type="button" class="lens-pill" data-lens="energy" aria-pressed="false" title="Energy, shipping, Hormuz, Red Sea and OPEC+">Energy &amp; Shipping</button>
-          <button type="button" class="lens-pill" data-lens="confirmed" aria-pressed="false" title="Corroborated by 2+ independent newsrooms, or on the official record">Corroborated only</button>
+          <button type="button" class="lens-pill" data-lens="confirmed" aria-pressed="false" title="Confirmed by two or more independent newsrooms, or on the official record">Confirmed only</button>
           <button type="button" class="lens-pill" data-lens="6h" aria-pressed="false" title="Stories updated in the last 6 hours">Last 6h</button>
           <button type="button" class="lens-pill" data-lens="primary" aria-pressed="false" title="Stories citing an official notice or primary record">Primary records</button>
         </div>
@@ -581,7 +581,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
         <label>Topic <select class="btn sm" id="ntag"></select></label>
         <label>Country <select class="btn sm" id="nctry"></select></label>
         <label>Source type <select class="btn sm" id="nlab"></select></label>
-        <label>Evidence <select class="btn sm" id="nevid"><option value="any">Any</option><option value="confirmed">Corroborated (2+ newsrooms)</option><option value="multi">Several independent outlets</option><option value="primary">Has a primary record</option></select></label>
+        <label>Evidence <select class="btn sm" id="nevid"><option value="any">Any</option><option value="confirmed">Confirmed by 2 or more newsrooms</option><option value="multi">Several independent outlets</option><option value="primary">Has a primary record</option></select></label>
         <label class="news-check"><input type="checkbox" id="nHideAgg"> Hide reports that arrive only through Google News</label>
       </div>
       <div class="news-active" id="newsActive" aria-label="Active filters" hidden></div>
@@ -766,7 +766,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <li><b>Evidence.</b> The criterion must rest on dated reporting with at least one source graded B3 or better, or two independent sources. Partisan or state media alone cannot raise a level.</li>
 <li><b>Event severity.</b> Routine, Notable, Significant, Serious and Critical describe one event. Theatre levels describe the broader situation. The last change can predate an unchanged review.</li>
 <li><b>News evidence.</b> Severity estimates consequences if the report is accurate. Explicit claim or allegation wording without casualties caps severity at 3. A state outlet can still report a Serious incident. Signal includes eligible events at 3–5 even when unverified. Automated brief and market summaries require separate source approval.</li>
-<li><b>Publisher coverage.</b> “Corroborated by N newsrooms” counts independent reporting origins after grouping known wire copies and repeated reports. Multiple publishers can repeat one claim. Official records are labelled separately. Social leads do not count.</li>
+<li><b>Publisher coverage.</b> “Confirmed by N” counts independent reporting origins after grouping known wire copies and repeated reports. Multiple publishers can repeat one claim. Official records are labelled separately. Social leads do not count.</li>
 <li><b>Inside the theatre.</b> Only events in the area count. A price rise, a statement or a war next door does not raise a level.</li>
 <li><b>Breadth.</b> Level 4 needs reports from at least two days and level 5 from at least three, with two independent sources or an official record. A claim that falls short is lowered.</li>
 <li><b>Chokepoint floor.</b> A theatre is never rated below the status of its chokepoint: Conditional 3, Restricted 4, Closed 5. The Gulf states lie on Hormuz or behind it, so none is rated more than one level below that minimum. Other criteria can raise the theatre above this minimum.</li>
@@ -3278,7 +3278,7 @@ function evidenceTip(ev){
     :ev.status==="confirmed"?(ev.official?"Official record.":"Independent newsrooms confirm the reported "+(ev.claim==="result"?"result.":"event."))
     :"The incident remains unverified.";
   if(ev.provenance)return what+(out?" "+out+" publisher"+(out===1?" covers":"s cover")+" the headline.":"")+
-    (Number.isInteger(nr)?" "+nr+" eligible newsroom"+(nr===1?"":"s")+" counted for this headline.":"")+
+    (Number.isInteger(nr)?" "+nr+" independent newsroom"+(nr===1?"":"s")+" counted for this headline.":"")+
     " Distinct newsrooms can rely on the same witness or statement.";
   return what+(out?" "+out+" publisher"+(out===1?" reports":"s report")+" this.":"")+
     (Number.isInteger(nr)?" "+nr+" independent reporting origin"+(nr===1?"":"s")+".":"")+
