@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-28T23:30:51Z",
+ "generatedAt": "2026-12-29T03:30:43Z",
  "model": "openai/gpt-6.1-terra",
  "facts": [
   {
@@ -10,7 +10,7 @@
    "status": "disputed",
    "firm": true,
    "since": "2026-12-28T19:30:40Z",
-   "now": "On 28 December, Sudan recalled its ambassador to Ethiopia and closed the Galabat crossing, Radio Dabanga reported. Sudan's army said the RSF attacked from Ethiopia on 25 December; Ethiopia denied this.",
+   "now": "Sudan's army said it repelled an RSF attack from Ethiopia on 25 December; Ethiopia denied the RSF launched an attack from its territory. On 28 December, Radio Dabanga reported Sudan had recalled its ambassador and closed the Galabat crossing.",
    "before": "",
    "changedAt": "2026-12-28T11:36:00Z",
    "refs": [
@@ -38,80 +38,13 @@
    ]
   },
   {
-   "id": "d90adf85",
-   "theatre": "iran",
-   "topic": "Conditions for US talks",
-   "status": "confirmed",
-   "firm": true,
-   "since": "2026-12-28T11:30:38Z",
-   "now": "On 28 December, Iran's Foreign Ministry said it would not negotiate with the US unless sanctions were lifted and the US naval blockade ended, Reuters reported.",
-   "before": "",
-   "changedAt": "2026-12-28T11:22:35Z",
-   "refs": [
-    {
-     "title": "Iran says no talks with US unless sanctions lifted, naval blockade ended",
-     "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQV2NoR0FWcDU3VlM0RDZZTllLRmNYWHJpTnhzWTdOMXF0VlVhWS1IU2JXYXlFUm1kNU0zSnd5aTZ6VlFfTk9WUHBBZkdIeU05OE9GNFdncnY0ME1XTFVaVlRsWlFrYnlQYnZsbkVjMGZmdXFnUnhnWnlybmcwZmFKNjBJUmlXQWRoWE5uSVQ2WTIwOWpZV0h5T0tBTnd4QnBPUFQ5LVhKUmdRN1FXRmUzLTNobUJrc3FmcUROY1VDVkpjODQ?oc=5",
-     "publisher": "Reuters (via Google News)",
-     "publishedAt": "2026-12-28T11:22:35Z",
-     "grade": "B3"
-    }
-   ]
-  },
-  {
-   "id": "2e7755a4",
-   "theatre": "levant",
-   "topic": "Gaza war death toll",
-   "status": "confirmed",
-   "firm": true,
-   "since": "2026-12-28T23:30:51Z",
-   "now": "On 28 December, Gaza's Health Ministry said the war death toll had reached 75,000, Asharq Al-Awsat reported. Al Jazeera said the toll covered the war since October 2023.",
-   "before": "",
-   "changedAt": "2026-12-28T21:59:32Z",
-   "refs": [
-    {
-     "title": "75,000 Palestinians killed in Israel’s genocidal war on Gaza",
-     "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/75000-palestinians-killed-in-israels-genocidal-war-on-gaza?traffic_source=rss",
-     "publisher": "Al Jazeera English",
-     "publishedAt": "2026-12-28T21:59:32Z",
-     "grade": "B3"
-    },
-    {
-     "title": "Gaza War Death Toll Reaches 75,000, Says Health Ministry",
-     "url": "https://english.aawsat.com/node/5357860",
-     "publisher": "Asharq Al-Awsat",
-     "publishedAt": "2026-12-28T18:21:26Z",
-     "grade": "B3"
-    }
-   ]
-  },
-  {
-   "id": "9b2aeeef",
-   "theatre": "levant",
-   "topic": "Gaza aid blockade",
-   "status": "confirmed",
-   "firm": true,
-   "since": "2026-12-24T16:30:43Z",
-   "now": "On 22 December, the UN said Israel had not lifted its aid blockade on Gaza, The Guardian reported.",
-   "before": "",
-   "changedAt": "2026-12-22T18:01:51Z",
-   "refs": [
-    {
-     "title": "Israel has not lifted Gaza aid blockade, says UN, as fifth child dies of hypothermia",
-     "url": "https://www.theguardian.com/world/2026/dec/22/israel-gaza-aid-blockade-un-hypothermia-cold-children",
-     "publisher": "The Guardian",
-     "publishedAt": "2026-12-22T18:01:51Z",
-     "grade": "B3"
-    }
-   ]
-  },
-  {
    "id": "9c6a32e2",
    "theatre": "iraq",
    "topic": "Basra oil exports",
    "status": "confirmed",
    "firm": true,
    "since": "2026-12-24T12:20:51Z",
-   "now": "On 23 December, Iraq halted oil exports after drone attacks targeted three tankers near Basra port, Al Jazeera reported.",
+   "now": "Iraq halted oil exports after drone attacks targeted three tankers near Basra port on 23 December, Al Jazeera reported.",
    "before": "",
    "changedAt": "2026-12-23T19:50:40Z",
    "refs": [
@@ -125,21 +58,55 @@
    ]
   },
   {
-   "id": "878e1139",
-   "theatre": "redsea",
-   "topic": "Taiz market strike",
-   "status": "claimed",
+   "id": "d90adf85",
+   "theatre": "iran",
+   "topic": "Conditions for US talks",
+   "status": "confirmed",
    "firm": true,
    "since": "2026-12-28T11:30:38Z",
-   "now": "By 28 December, Yemeni government forces had blamed a Houthi missile for at least 18 deaths at a market in Taiz, The National reported.",
+   "now": "On 28 December, Iran's Foreign Ministry said it would not negotiate with the US unless sanctions were lifted and the US naval blockade ended, Reuters reported.",
    "before": "",
-   "changedAt": "2026-12-28T09:09:20Z",
+   "changedAt": "2026-12-28T23:42:23Z",
    "refs": [
     {
-     "title": "Yemeni government says Houthi missile killed 18 people in Taiz market",
-     "url": "https://www.thenationalnews.com/news/gulf/2026/12/28/houthis-and-yemen-government-forces-trade-blame-over-deadly-market-strike/",
-     "publisher": "The National",
-     "publishedAt": "2026-12-28T09:09:20Z",
+     "title": "Iran says no talks with US unless sanctions lifted, naval blockade ended",
+     "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQV2NoR0FWcDU3VlM0RDZZTllLRmNYWHJpTnhzWTdOMXF0VlVhWS1IU2JXYXlFUm1kNU0zSnd5aTZ6VlFfTk9WUHBBZkdIeU05OE9GNFdncnY0ME1XTFVaVlRsWlFrYnlQYnZsbkVjMGZmdXFnUnhnWnlybmcwZmFKNjBJUmlXQWRoWE5uSVQ2WTIwOWpZV0h5T0tBTnd4QnBPUFQ5LVhKUmdRN1FXRmUzLTNobUJrc3FmcUROY1VDVkpjODQ?oc=5",
+     "publisher": "Reuters (via Google News)",
+     "publishedAt": "2026-12-28T23:42:23Z",
+     "grade": "B3"
+    },
+    {
+     "title": "Iran Says No Talks With Washington Until Naval Blockade Ends",
+     "url": "https://gcaptain.com/iran-says-no-talks-with-washington-until-naval-blockade-ends/",
+     "publisher": "gCaptain",
+     "publishedAt": "2026-12-28T15:23:51Z",
+     "grade": "B3"
+    }
+   ]
+  },
+  {
+   "id": "2e7755a4",
+   "theatre": "levant",
+   "topic": "Gaza war death toll",
+   "status": "confirmed",
+   "firm": true,
+   "since": "2026-12-29T03:30:43Z",
+   "now": "On 28 December, Gaza's Health Ministry said the war death toll had reached 75,000, France 24 reported. Al Jazeera said the count covered the war since October 2023.",
+   "before": "",
+   "changedAt": "2026-12-29T00:47:40Z",
+   "refs": [
+    {
+     "title": "Death toll in Gaza Strip reaches 75,000, health ministry says",
+     "url": "https://www.france24.com/en/middle-east/20261229-death-toll-in-gaza-strip-reaches-75-000-health-ministry-says",
+     "publisher": "France 24",
+     "publishedAt": "2026-12-29T00:47:40Z",
+     "grade": "B2"
+    },
+    {
+     "title": "75,000 Palestinians killed in Israel’s genocidal war on Gaza",
+     "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/75000-palestinians-killed-in-israels-genocidal-war-on-gaza?traffic_source=rss",
+     "publisher": "Al Jazeera English",
+     "publishedAt": "2026-12-28T21:59:32Z",
      "grade": "B3"
     }
    ]
@@ -172,55 +139,61 @@
    ]
   },
   {
-   "id": "1c180999",
+   "id": "58287a5e",
    "theatre": "hormuz",
-   "topic": "Musandam tanker strike",
-   "status": "confirmed",
+   "topic": "Gulf of Oman tug",
+   "status": "corrected",
    "firm": true,
-   "since": "2026-12-28T23:30:51Z",
-   "now": "A tanker was struck by an unidentified projectile off Oman's Musandam Peninsula on 28 December, UKMTO said, according to The Jerusalem Post. One crew member was injured in one of two separate tanker strikes that day.",
-   "before": "",
-   "changedAt": "2026-12-28T22:39:35Z",
+   "since": "2026-12-24T12:20:51Z",
+   "now": "By 24 December, a tug attached to a tanker had been struck in the Gulf of Oman. UKMTO said the tanker itself was not hit.",
+   "before": "UKMTO initially reported that the tanker was hit.",
+   "changedAt": "2026-12-24T09:56:38Z",
    "refs": [
     {
-     "title": "Two tankers struck by projectiles near Oman while transiting Hormuz, UKMTO says",
-     "url": "https://www.jpost.com/middle-east/iran-news/article-919633",
-     "publisher": "The Jerusalem Post",
-     "publishedAt": "2026-12-28T22:39:35Z",
-     "grade": "B3"
-    },
+     "title": "UKMTO #267 · Attack · Gulf of Oman",
+     "url": "https://www.ukmto.org/recent-incidents?incident=9ab667fe-666c-46f7-9c98-b8874197cabd",
+     "publisher": "UKMTO",
+     "publishedAt": "2026-12-24T09:56:38Z",
+     "grade": "A1"
+    }
+   ]
+  },
+  {
+   "id": "10f57496",
+   "theatre": "redsea",
+   "topic": "Mocha attack claim",
+   "status": "claimed",
+   "firm": true,
+   "since": "2026-12-28T23:30:51Z",
+   "now": "By 28 December, Houthi-run Saba said at least 15 people had been killed in a Saudi strike on Mocha, Yemen, The Jerusalem Post reported. The Saudi government media office did not immediately respond to a request for comment.",
+   "before": "",
+   "changedAt": "2026-12-28T22:59:48Z",
+   "refs": [
     {
-     "title": "Two tankers struck off Oman in single day as Hormuz tensions escalate",
-     "url": "https://gulfnews.com/world/mena/two-tankers-struck-off-oman-in-single-day-as-hormuz-tensions-escalate-1.500798892",
-     "publisher": "Gulf News",
-     "publishedAt": "2026-12-28T22:33:29Z",
+     "title": "Houthi-run Saba says at least 15 killed in Saudi strike on Yemen's Mocha",
+     "url": "https://www.jpost.com/middle-east/article-919634",
+     "publisher": "The Jerusalem Post",
+     "publishedAt": "2026-12-28T22:59:48Z",
      "grade": "B3"
     }
    ]
   },
   {
-   "id": "e5d09e75",
-   "theatre": "hormuz",
-   "topic": "Other Musandam tanker strike",
-   "status": "confirmed",
+   "id": "878e1139",
+   "theatre": "redsea",
+   "topic": "Taiz market strike",
+   "status": "claimed",
    "firm": true,
-   "since": "2026-12-28T23:30:51Z",
-   "now": "Another tanker was struck by an unidentified projectile in a separate incident off Oman's Musandam Peninsula on 28 December, UKMTO said, according to Gulf News and The Jerusalem Post.",
+   "since": "2026-12-28T11:30:38Z",
+   "now": "By 28 December, Yemen's government said a Houthi missile had killed 18 people at a market in Taiz, The National reported.",
    "before": "",
-   "changedAt": "2026-12-28T22:39:35Z",
+   "changedAt": "2026-12-28T09:09:20Z",
    "refs": [
     {
-     "title": "Two tankers struck by projectiles near Oman while transiting Hormuz, UKMTO says",
-     "url": "https://www.jpost.com/middle-east/iran-news/article-919633",
-     "publisher": "The Jerusalem Post",
-     "publishedAt": "2026-12-28T22:39:35Z",
-     "grade": "B3"
-    },
-    {
-     "title": "Two tankers struck off Oman in single day as Hormuz tensions escalate",
-     "url": "https://gulfnews.com/world/mena/two-tankers-struck-off-oman-in-single-day-as-hormuz-tensions-escalate-1.500798892",
-     "publisher": "Gulf News",
-     "publishedAt": "2026-12-28T22:33:29Z",
+     "title": "Yemeni government says Houthi missile killed 18 people in Taiz market",
+     "url": "https://www.thenationalnews.com/news/gulf/2026/12/28/houthis-and-yemen-government-forces-trade-blame-over-deadly-market-strike/",
+     "publisher": "The National",
+     "publishedAt": "2026-12-28T09:09:20Z",
      "grade": "B3"
     }
    ]
@@ -273,14 +246,68 @@
    ]
   },
   {
+   "id": "1c180999",
+   "theatre": "hormuz",
+   "topic": "Musandam tanker strike",
+   "status": "confirmed",
+   "firm": true,
+   "since": "2026-12-28T23:30:51Z",
+   "now": "A tanker was struck by an unidentified projectile off Oman's Musandam Peninsula on 28 December, UKMTO said, according to The Jerusalem Post. One crew member was injured in one of two tanker strikes that day.",
+   "before": "",
+   "changedAt": "2026-12-28T22:39:35Z",
+   "refs": [
+    {
+     "title": "Two tankers struck by projectiles near Oman while transiting Hormuz, UKMTO says",
+     "url": "https://www.jpost.com/middle-east/iran-news/article-919633",
+     "publisher": "The Jerusalem Post",
+     "publishedAt": "2026-12-28T22:39:35Z",
+     "grade": "B3"
+    },
+    {
+     "title": "Two tankers struck off Oman in single day as Hormuz tensions escalate",
+     "url": "https://gulfnews.com/world/mena/two-tankers-struck-off-oman-in-single-day-as-hormuz-tensions-escalate-1.500798892",
+     "publisher": "Gulf News",
+     "publishedAt": "2026-12-28T22:33:29Z",
+     "grade": "B3"
+    }
+   ]
+  },
+  {
+   "id": "e5d09e75",
+   "theatre": "hormuz",
+   "topic": "Other Musandam tanker strike",
+   "status": "confirmed",
+   "firm": true,
+   "since": "2026-12-28T23:30:51Z",
+   "now": "A second tanker was struck by an unidentified projectile in a separate incident off Oman's Musandam Peninsula on 28 December, UKMTO said, according to Gulf News and The Jerusalem Post.",
+   "before": "",
+   "changedAt": "2026-12-28T22:39:35Z",
+   "refs": [
+    {
+     "title": "Two tankers struck by projectiles near Oman while transiting Hormuz, UKMTO says",
+     "url": "https://www.jpost.com/middle-east/iran-news/article-919633",
+     "publisher": "The Jerusalem Post",
+     "publishedAt": "2026-12-28T22:39:35Z",
+     "grade": "B3"
+    },
+    {
+     "title": "Two tankers struck off Oman in single day as Hormuz tensions escalate",
+     "url": "https://gulfnews.com/world/mena/two-tankers-struck-off-oman-in-single-day-as-hormuz-tensions-escalate-1.500798892",
+     "publisher": "Gulf News",
+     "publishedAt": "2026-12-28T22:33:29Z",
+     "grade": "B3"
+    }
+   ]
+  },
+  {
    "id": "e83f72bc",
    "theatre": "lebanon",
    "topic": "Beirut airport protests",
    "status": "confirmed",
    "firm": true,
    "since": "2026-12-28T23:30:51Z",
-   "now": "By 27 December, Hezbollah supporters had renewed road blockades in Beirut, The National reported. On 28 December, L'Orient Today said road blockades were disrupting airport access.",
-   "before": "Hezbollah had paused the protests for Christmas.",
+   "now": "By 28 December, road blockades were disrupting access to Beirut airport, L'Orient Today reported. The National said Hezbollah supporters had renewed blockades.",
+   "before": "Hezbollah had paused protests for Christmas.",
    "changedAt": "2026-12-28T07:14:36Z",
    "refs": [
     {
@@ -313,17 +340,10 @@
    "status": "confirmed",
    "firm": true,
    "since": "2026-12-28T19:30:40Z",
-   "now": "By 26 December, debris from an intercepted missile had killed two women and injured 24 people in Riyadh. Khaleej Times described it as a Houthi missile.",
+   "now": "By 26 December, debris from an intercepted missile had killed two women and injured 24 people in Riyadh, Khaleej Times reported. It described the missile as Houthi.",
    "before": "",
-   "changedAt": "2026-12-27T16:29:10Z",
+   "changedAt": "2026-12-26T14:39:44Z",
    "refs": [
-    {
-     "title": "Debris from intercepted missile kills 2 women in Saudi capital as Houthis are blamed",
-     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQZ2EzWk4xZlU4Z2dmTEl0TU45cXpzZHhpUWt6Vm9abVJmOEd2TVpsbzZiX0xQWTdNUXMyVkVHODZfVkxDS0FRUHowTkUwakNZeTNiUFFlUno3N2R4cmJRMmo4YnpFZWt4eC1tTHJ5eUpSZ3ZCbVdteUNIX1BoY2UzQVVNVm9wSnJoMHBNZE9CNEhLc2NMNjlZOVIxcUlVV2cwSFlF?oc=5",
-     "publisher": "AP News (via Google News)",
-     "publishedAt": "2026-12-27T16:29:10Z",
-     "grade": "B3"
-    },
     {
      "title": "2 women killed, 24 injured after debris from Houthi missile falls in Saudi Arabia's Riyadh",
      "url": "https://www.khaleejtimes.com/world/gulf/saudi-arabia-riyadh-houthi-missile-debris-dead-injured",
@@ -334,42 +354,96 @@
    ]
   },
   {
-   "id": "10f57496",
-   "theatre": "redsea",
-   "topic": "Mocha attack claim",
-   "status": "claimed",
+   "id": "11eafe18",
+   "theatre": "libya",
+   "topic": "Eastern Libyan army command",
+   "status": "confirmed",
    "firm": true,
-   "since": "2026-12-28T23:30:51Z",
-   "now": "By 28 December, Houthi-run Saba said a reported Saudi attack on Mocha, Yemen, had killed at least 10 people, The Jerusalem Post reported. The Saudi government media office did not immediately respond to a request for comment.",
+   "since": "2026-12-28T19:30:40Z",
+   "now": "By 28 December, Saddam Haftar had been sworn in as commander-in-chief of the eastern Libyan National Army, Asharq Al-Awsat reported.",
    "before": "",
-   "changedAt": "2026-12-28T22:59:48Z",
+   "changedAt": "2026-12-29T01:57:06Z",
    "refs": [
     {
-     "title": "Houthi-run Saba says at least 10 killed in reported Saudi attack on Yemen's Mocha",
-     "url": "https://www.jpost.com/middle-east/article-919634",
-     "publisher": "The Jerusalem Post",
-     "publishedAt": "2026-12-28T22:59:48Z",
+     "title": "Eastern Libya’s new military commander Saddam Haftar takes oath",
+     "url": "https://www.aljazeera.com/video/newsfeed/2026/12/29/eastern-libyas-new-military-commander-saddam-haftar-takes-oath?traffic_source=rss",
+     "publisher": "Al Jazeera English",
+     "publishedAt": "2026-12-29T01:57:06Z",
+     "grade": "B3"
+    },
+    {
+     "title": "Saddam Haftar Sworn in as Commander-in-Chief of Eastern Libyan National Army",
+     "url": "https://english.aawsat.com/node/5357830",
+     "publisher": "Asharq Al-Awsat",
+     "publishedAt": "2026-12-28T16:58:01Z",
      "grade": "B3"
     }
    ]
   },
   {
-   "id": "58287a5e",
-   "theatre": "hormuz",
-   "topic": "Gulf of Oman tug",
-   "status": "corrected",
+   "id": "9661247b",
+   "theatre": "turkey",
+   "topic": "S-400 transfer plans",
+   "status": "confirmed",
    "firm": true,
-   "since": "2026-12-24T12:20:51Z",
-   "now": "By 24 December, a tug attached to a tanker had been struck in the Gulf of Oman; the tanker itself was not hit, UKMTO said.",
-   "before": "An earlier account said the tanker was struck.",
-   "changedAt": "2026-12-24T09:56:38Z",
+   "since": "2026-12-26T10:30:40Z",
+   "now": "On 26 December, Indonesia denied planning to buy S-400 air defences from Turkey, Reuters reported. On 24 December, Al Jazeera reported Turkey had begun transferring the systems.",
+   "before": "",
+   "changedAt": "2026-12-26T09:26:14Z",
    "refs": [
     {
-     "title": "UKMTO #267 · Attack · Gulf of Oman",
-     "url": "https://www.ukmto.org/recent-incidents?incident=9ab667fe-666c-46f7-9c98-b8874197cabd",
-     "publisher": "UKMTO",
-     "publishedAt": "2026-12-24T09:56:38Z",
-     "grade": "A1"
+     "title": "Indonesia denies planning to buy S-400 air defence from Turkey",
+     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNQmVSMG1yS2V5X3pPQmJZcEZJWE12WjZIZ3NQS0g3TnFQQ3dvWXA0TE5ab0NTeXdiSDlnLVZES1RzUVNYZU4xVXQ5VWZKRGV0RkY4aEEzNEhhVTlOXzNGSmxiaGRsQklZa2IxYU9HY1JTWGZBNWRwOFRaZklxckx0V1NxN2tUSFJpc00yWEd3NFl1eGdhZW9BNjctVk5pVk93dW5pVmY0WlJJckVJNkE?oc=5",
+     "publisher": "Reuters (via Google News)",
+     "publishedAt": "2026-12-26T09:26:14Z",
+     "grade": "B3"
+    },
+    {
+     "title": "Turkiye begins transfer of Russian S-400 missile systems",
+     "url": "https://www.aljazeera.com/news/2026/12/24/turkiye-begins-transfer-of-russian-s-400-missile-systems?traffic_source=rss",
+     "publisher": "Al Jazeera English",
+     "publishedAt": "2026-12-24T11:43:44Z",
+     "grade": "B3"
+    }
+   ]
+  },
+  {
+   "id": "b8999eaa",
+   "theatre": "libya",
+   "topic": "Tripoli airport reopening",
+   "status": "confirmed",
+   "firm": true,
+   "since": "2026-12-28T11:30:38Z",
+   "now": "By 24 December, Libyan authorities had reopened Tripoli International Airport, Reuters reported.",
+   "before": "The airport had been closed for 12 years.",
+   "changedAt": "2026-12-24T23:03:13Z",
+   "refs": [
+    {
+     "title": "Libyan authorities reopen Tripoli International Airport after 12 years of closure",
+     "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNS0dISUpoUk1PN2liSGdFZjgwY3FvQzE3bVlCcHYzX2xwcnZ6RVVBYktrRWdwbllSbVBBWTVoeGtUUFA2ZVlEV2tOVW1qd21vTzFPNEd5bFRXYmJ1ZnBPMHBXZ0wxR0ROMnVERHhFZlFXRUJJTUlDT0c2WTNLYXZQNVh2a3FDeHlQZk9mTG1yN3hmN2ROUmNKcU9DVjhocDVySXZMSWM1a2RBOEhnN1p0SDF2UEVOZWxTejdUNHdyNTB2ckgxQlE?oc=5",
+     "publisher": "Reuters (via Google News)",
+     "publishedAt": "2026-12-24T23:03:13Z",
+     "grade": "B3"
+    }
+   ]
+  },
+  {
+   "id": "4b7ba356",
+   "theatre": "iraq",
+   "topic": "Basrah terminal tanker",
+   "status": "confirmed",
+   "firm": true,
+   "since": "2026-12-29T03:30:43Z",
+   "now": "By 22 December, a tanker had been hit near Iraq's Basrah Oil Terminal, UKMTO said, according to Arab News.",
+   "before": "",
+   "changedAt": "2026-12-22T22:12:09Z",
+   "refs": [
+    {
+     "title": "Tanker hit near Iraq’s Basrah Oil Terminal, UKMTO says",
+     "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNU0ZEem5jYWpZVlA1N3FyY0o0bmhPckxrZFF4NWhZLTN0OWNzdHdWNHFRVk5Kd0t4X3p3RG1Oejl6dXBCNzFPVFJpTDVweDI0d3JCMVkxeHBwdjlEUGtpRU1Na21FVDBnZ05WQW9OaWM5VGdQUllKVzFrZWIyS2s3S1JnN2YxN2xBMXI3S183OXBlRTBxdy1vOHQ2VFV5dw?oc=5",
+     "publisher": "Arab News (via Google News)",
+     "publishedAt": "2026-12-22T22:12:09Z",
+     "grade": "B3"
     }
    ]
   },
@@ -414,88 +488,41 @@
    ]
   },
   {
-   "id": "851ca09f",
-   "theatre": "hormuz",
-   "topic": "Khor Fakkan cargo ship",
+   "id": "9b2aeeef",
+   "theatre": "levant",
+   "topic": "Gaza aid blockade",
    "status": "confirmed",
    "firm": true,
-   "since": "2026-12-28T11:30:38Z",
-   "now": "On 22 December, UKMTO reported that an unknown projectile had struck a cargo ship 10 nautical miles east of Khor Fakkan, UAE. The crew were safe and accounted for.",
+   "since": "2026-12-24T16:30:43Z",
+   "now": "On 22 December, the UN said Israel had not lifted its aid blockade on Gaza, The Guardian reported.",
    "before": "",
-   "changedAt": "2026-12-22T11:16:11Z",
+   "changedAt": "2026-12-22T18:01:51Z",
    "refs": [
     {
-     "title": "UKMTO #262 · Attack · Gulf of Oman",
-     "url": "https://www.ukmto.org/recent-incidents?incident=1cbea1f8-0e6b-4620-a396-c630f41baeda",
-     "publisher": "UKMTO",
-     "publishedAt": "2026-12-22T11:16:11Z",
-     "grade": "A1"
-    }
-   ]
-  },
-  {
-   "id": "9661247b",
-   "theatre": "turkey",
-   "topic": "S-400 transfer plans",
-   "status": "confirmed",
-   "firm": true,
-   "since": "2026-12-26T10:30:40Z",
-   "now": "On 26 December, Indonesia denied planning to buy S-400 air defences from Turkey, Reuters reported. The National had separately reported that Turkey was beginning to relinquish ownership of the systems.",
-   "before": "",
-   "changedAt": "2026-12-26T09:26:14Z",
-   "refs": [
-    {
-     "title": "Indonesia denies planning to buy S-400 air defence from Turkey",
-     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNQmVSMG1yS2V5X3pPQmJZcEZJWE12WjZIZ3NQS0g3TnFQQ3dvWXA0TE5ab0NTeXdiSDlnLVZES1RzUVNYZU4xVXQ5VWZKRGV0RkY4aEEzNEhhVTlOXzNGSmxiaGRsQklZa2IxYU9HY1JTWGZBNWRwOFRaZklxckx0V1NxN2tUSFJpc00yWEd3NFl1eGdhZW9BNjctVk5pVk93dW5pVmY0WlJJckVJNkE?oc=5",
-     "publisher": "Reuters (via Google News)",
-     "publishedAt": "2026-12-26T09:26:14Z",
-     "grade": "B3"
-    },
-    {
-     "title": "Turkey begins process of relinquishing ownership of Russian air-defence systems",
-     "url": "https://www.thenationalnews.com/news/mena/2026/12/25/turkey-begins-process-of-relinquishing-ownership-of-russias-s-400-systems/",
-     "publisher": "The National",
-     "publishedAt": "2026-12-25T05:13:40Z",
+     "title": "Israel has not lifted Gaza aid blockade, says UN, as fifth child dies of hypothermia",
+     "url": "https://www.theguardian.com/world/2026/dec/22/israel-gaza-aid-blockade-un-hypothermia-cold-children",
+     "publisher": "The Guardian",
+     "publishedAt": "2026-12-22T18:01:51Z",
      "grade": "B3"
     }
    ]
   },
   {
-   "id": "11eafe18",
-   "theatre": "libya",
-   "topic": "Eastern Libyan army command",
+   "id": "29f2a302",
+   "theatre": "iraq",
+   "topic": "Kataib Hezbollah arrests",
    "status": "confirmed",
    "firm": true,
    "since": "2026-12-28T19:30:40Z",
-   "now": "By 28 December, Saddam Haftar had been sworn in as commander-in-chief of the eastern Libyan National Army, Asharq Al-Awsat reported.",
+   "now": "By 28 December, Baghdad had arrested Kataib Hezbollah Shura Council members, Asharq Al-Awsat reported. The outlet said confessions shed light on tanker attacks.",
    "before": "",
-   "changedAt": "2026-12-28T16:58:01Z",
+   "changedAt": "2026-12-28T15:45:39Z",
    "refs": [
     {
-     "title": "Saddam Haftar Sworn in as Commander-in-Chief of Eastern Libyan National Army",
-     "url": "https://english.aawsat.com/node/5357830",
+     "title": "Baghdad Arrests Kataib Hezbollah Shura Council Members as Confessions Shed Light on Tanker Attacks",
+     "url": "https://english.aawsat.com/node/5357791",
      "publisher": "Asharq Al-Awsat",
-     "publishedAt": "2026-12-28T16:58:01Z",
-     "grade": "B3"
-    }
-   ]
-  },
-  {
-   "id": "b8999eaa",
-   "theatre": "libya",
-   "topic": "Tripoli airport reopening",
-   "status": "confirmed",
-   "firm": true,
-   "since": "2026-12-28T11:30:38Z",
-   "now": "By 24 December, Libyan authorities had reopened Tripoli International Airport, Reuters reported.",
-   "before": "The airport had been closed for 12 years.",
-   "changedAt": "2026-12-24T23:03:13Z",
-   "refs": [
-    {
-     "title": "Libyan authorities reopen Tripoli International Airport after 12 years of closure",
-     "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNS0dISUpoUk1PN2liSGdFZjgwY3FvQzE3bVlCcHYzX2xwcnZ6RVVBYktrRWdwbllSbVBBWTVoeGtUUFA2ZVlEV2tOVW1qd21vTzFPNEd5bFRXYmJ1ZnBPMHBXZ0wxR0ROMnVERHhFZlFXRUJJTUlDT0c2WTNLYXZQNVh2a3FDeHlQZk9mTG1yN3hmN2ROUmNKcU9DVjhocDVySXZMSWM1a2RBOEhnN1p0SDF2UEVOZWxTejdUNHdyNTB2ckgxQlE?oc=5",
-     "publisher": "Reuters (via Google News)",
-     "publishedAt": "2026-12-24T23:03:13Z",
+     "publishedAt": "2026-12-28T15:45:39Z",
      "grade": "B3"
     }
    ]
@@ -521,41 +548,21 @@
    ]
   },
   {
-   "id": "cbd17aaa",
-   "theatre": "sudan",
-   "topic": "Gedaref displacement",
-   "status": "confirmed",
+   "id": "266ee99a",
+   "theatre": "turkey",
+   "topic": "Iran oil deal report",
+   "status": "disputed",
    "firm": true,
-   "since": "2026-12-28T07:30:38Z",
-   "now": "On 27 December, UN News reported that escalating violence was forcing thousands to flee in Sudan's Gedaref state.",
+   "since": "2026-12-29T03:30:43Z",
+   "now": "By 28 December, Iranian reformist Hossein Marashi had denied meeting US envoy Steve Witkoff in Turkey, Gulf News reported. Tasnim had reported that the two discussed a 1-million-barrel oil deal there.",
    "before": "",
-   "changedAt": "2026-12-27T12:00:00Z",
+   "changedAt": "2026-12-28T23:04:39Z",
    "refs": [
     {
-     "title": "Escalating violence forces thousands to flee in Sudan",
-     "url": "https://news.un.org/feed/view/en/story/2026/12/1169076",
-     "publisher": "UN News",
-     "publishedAt": "2026-12-27T12:00:00Z",
-     "grade": "A2"
-    }
-   ]
-  },
-  {
-   "id": "29f2a302",
-   "theatre": "iraq",
-   "topic": "Kataib Hezbollah arrests",
-   "status": "confirmed",
-   "firm": true,
-   "since": "2026-12-28T19:30:40Z",
-   "now": "By 28 December, Baghdad had arrested Kataib Hezbollah Shura Council members, Asharq Al-Awsat reported. The outlet said confessions shed light on tanker attacks.",
-   "before": "",
-   "changedAt": "2026-12-28T15:45:39Z",
-   "refs": [
-    {
-     "title": "Baghdad Arrests Kataib Hezbollah Shura Council Members as Confessions Shed Light on Tanker Attacks",
-     "url": "https://english.aawsat.com/node/5357791",
-     "publisher": "Asharq Al-Awsat",
-     "publishedAt": "2026-12-28T15:45:39Z",
+     "title": "'Secret' Iran oil deal: Reformist leader Marashi denies meeting US envoy in Turkey",
+     "url": "https://gulfnews.com/world/mena/secret-iran-oil-deal-reformist-leader-marashi-denies-meeting-us-envoy-in-turkey-1.500798894",
+     "publisher": "Gulf News",
+     "publishedAt": "2026-12-28T23:04:39Z",
      "grade": "B3"
     }
    ]
