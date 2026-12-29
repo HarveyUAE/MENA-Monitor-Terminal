@@ -1,31 +1,18 @@
 {
  "shots": [
   {
-   "hash": "markets/commodities",
-   "w": 1024,
-   "h": 800,
-   "name": "m-com-1024",
-   "wait": 4000
-  },
-  {
-   "hash": "markets/commodities",
+   "hash": "markets/breakevens",
    "w": 320,
    "h": 700,
-   "name": "m-com-320",
+   "name": "m-fis-320",
    "wait": 4000
-  },
-  {
-   "hash": "markets",
-   "w": 320,
-   "h": 700,
-   "name": "m-over-320",
-   "wait": 4000,
-   "full": true
   }
  ],
  "smokes": [
-  "workspaces_smoke"
+  "workspaces_smoke",
+  "sources_smoke",
+  "signals_smoke"
  ],
  "ref": "claude/markets-overview",
- "id": "1798545181b"
+ "id": "1798545278b"
 }
