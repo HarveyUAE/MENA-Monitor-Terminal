@@ -92,8 +92,9 @@
   }
   /** rows: [{name, status, share}] for the three straits, share as a percentage of a usual week. */
   function straits(rows) {
-    const says = {Open:"open", Conditional:"open with conditions", Restricted:"restricted", Closed:"closed"}, known = list(rows).filter(r => says[r.status]);
-    return known.length ? known.map((r, i) => `${r.name} is ${says[r.status]}${Number.isFinite(r.share) ? `, at ${r.share}%${i ? "" : " of a usual week's ships"}` : ""}`).join("; ") + "." : "";
+    const says = {Open:"open", Conditional:"open with conditions", Restricted:"restricted", Closed:"closed"}, counted = r => Number.isFinite(r.share);
+    const known = list(rows).filter(r => says[r.status] || counted(r)), first = known.find(counted);
+    return known.length ? known.map(r => `${r.name} is ${[says[r.status], counted(r) ? `at ${r.share}%${r === first ? " of a usual week's ships" : ""}` : ""].filter(Boolean).join(", ")}`).join("; ") + "." : "";
   }
   root.MenaAnswers = {exposure, scores, weakest, scenarios, since, theatres, levels, markets, month, indices, leaders, commodities, above, calendar, fiscal, straits, words, day};
 })(typeof window === "undefined" ? globalThis : window);

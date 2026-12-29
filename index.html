@@ -96,7 +96,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <meta name="mena-worker" content="https://mena-desk.mena-terminal.workers.dev">
 <meta name="mena-turnstile" content="">
 <!-- styles: situation.css map.css base.css terminal.css overlays.css reading.css theatre-guides.css changes.css tv.css compact.css news-nav.css story.css markets.css workspace.css news.css today-dense.css today-hub.css edition.css edition-today.css edition-news.css edition-analysis.css navigation-refine.css pulse.css redesign-news.css redesign-reader.css today-layout.css today-glance.css design-system.css compact-pages.css today-lead.css analysis-pages.css -->
-<link rel="stylesheet" href="site.css?v=9fe09537">
+<link rel="stylesheet" href="site.css?v=d2644201">
 <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -972,7 +972,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <link rel="preload" href="map-data.js?v=fc071ce5" as="script">
 <link rel="preload" href="map.js?v=e54033d4" as="script">
 <link rel="preload" href="today-hub.js?v=6134ee26" as="script">
-<link rel="preload" href="page-answers.js?v=d847e77e" as="script">
+<link rel="preload" href="page-answers.js?v=0175a1e4" as="script">
 <link rel="preload" href="today-more.js?v=41915ff3" as="script">
 <link rel="preload" href="start-view.js?v=20034652" as="script">
 <link rel="preload" href="situation-map.js?v=ecc0688f" as="script">
@@ -1036,7 +1036,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <script src="map-data.js?v=fc071ce5"></script>
 <script src="map.js?v=e54033d4"></script>
 <script src="today-hub.js?v=6134ee26"></script>
-<script src="page-answers.js?v=d847e77e"></script>
+<script src="page-answers.js?v=0175a1e4"></script>
 <script src="today-more.js?v=41915ff3"></script>
 <script src="start-view.js?v=20034652" defer onerror="this.remove()"></script>
 <script src="situation-map.js?v=ecc0688f" defer></script>
@@ -2307,7 +2307,7 @@ function drawBreakevens(){
     return `<tr><th scope="row"><button class="fiscal-country" type="button" data-prof="${r.id}">${esc(r.name)}</button></th><td class="mk-be-bar">${r.be==null?"":`<span class="mk-be-track" aria-hidden="true"><i class="mk-be-fill${gap!=null&&gap<0?" over":""}" style="inline-size:${at(r.be)}"></i>${known?`<i class="mk-be-line" style="inset-inline-start:${at(brent)}"></i>`:""}</span>`}</td>
       <td class="num">${r.be==null?'<span class="mute">No estimate</span>':"$"+r.be.toFixed(1)}</td><td class="num">${gap==null?'<span class="mute">–</span>':`<span class="${gap<0?"pct-neg":"pct-pos"}">$${Math.abs(gap).toFixed(1)} ${gap<0?"short":"above"}</span>`}</td><td>${ship(r.way)}</td></tr>`;
   }).join("")}</tbody>`;
-  $("mkBeNote").innerHTML=fiscalData?`The line marks Brent. A hatched bar is a breakeven above it. ${link(fiscalData.sourceUrl,fiscalData.source)}, ${esc(fmtP(fiscalData.vintage))}: annual projections for ${esc(fiscalData.year)}. A budget also depends on how much oil is sold, at what price, and on spending.`:"Breakeven estimates are unavailable.";
+  $("mkBeNote").innerHTML=fiscalData?`<span class="mk-be-key">The line marks Brent. A hatched bar is a breakeven above it. </span>${link(fiscalData.sourceUrl,fiscalData.source)}, ${esc(fmtP(fiscalData.vintage))}: annual projections for ${esc(fiscalData.year)}. A budget also depends on how much oil is sold, at what price, and on spending.`:"Breakeven estimates are unavailable.";
   renderMarketHead();
 }
 let mk=null;const pct=v=>v==null||!isFinite(Number(v))?'<span class="mute">—</span>':`<span class="t-data ${Number(v)<0?"pct-neg":"pct-pos"}">${Number(v)>0?"+":""}${Number(v).toFixed(1)}%</span>`;

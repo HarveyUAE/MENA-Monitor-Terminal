@@ -67,7 +67,7 @@ test("each Markets section states its two ends, whichever way they point", () =>
 test("budgets, straits and dates read as one sentence and drop what is not known", () => {
   assert.equal(fiscal(91.19, [{name: "Iran", value: 164.8, stuck: true}, {name: "Kuwait", value: 76.7, stuck: true}, {name: "Oman", value: 53.5}, {name: "Libya", value: null}]), "At $91 Brent is above the budget breakeven of 2 of 3 exporters, on price alone; Kuwait cannot ship its usual volumes.");
   assert.equal(fiscal(null, [{name: "Iran", value: 164.8}]), "");
-  assert.equal(straits([{name: "Hormuz", status: "Restricted", share: 4}, {name: "Bab el-Mandeb", status: "", share: 39}, {name: "Suez", status: "Open", share: null}]), "Hormuz is restricted, at 4% of a usual week's ships; Suez is open.");
+  assert.equal(straits([{name: "Hormuz", status: "Restricted", share: 4}, {name: "Bab el-Mandeb", status: "", share: 39}, {name: "Suez", status: "Open", share: null}]), "Hormuz is restricted, at 4% of a usual week's ships; Bab el-Mandeb is at 39%; Suez is open.", "a strait whose status is out of date still gives its ships");
   assert.equal(calendar([{title: "OPEC+ meeting", when: "3 Jan"}]), "Next on the calendar: OPEC+ meeting, 3 Jan.");
   assert.equal(calendar([]), "");
 });

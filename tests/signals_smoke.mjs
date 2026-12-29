@@ -90,7 +90,7 @@ try {
     await page.goto(new URL("#markets/chokepoints",base).href);
     await page.locator("#chokepointDetails .pw-ports tbody tr").first().waitFor({state:"attached"});
     // On a phone the later panels start closed.
-    for(const fold of await page.locator('#chokepointDetails > [data-pf="closed"] .pf-btn:visible').all())await fold.click();
+    await page.locator('#chokepointDetails > [data-pf="closed"] .pf-btn').evaluateAll(folds=>folds.filter(fold=>fold.offsetWidth).forEach(fold=>fold.click()));
     const ports=page.locator('#marketChokepoints table[aria-label="Estimated weekly ship calls at ports"]').first();
     assert.deepEqual((await ports.locator("tr").allInnerTexts()).map(t=>t.replace(/\s+/g," ").trim().toLowerCase()),["port latest week week before usual week in 2025","inside hormuz","jebel ali 39 28 177","red sea","<b>yanbu</b> 0 0 25"]);
     assert.equal(await page.locator('.os-side table[aria-label="Estimated weekly ship calls at ports"]').count(),0);
