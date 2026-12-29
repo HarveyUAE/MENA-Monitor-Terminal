@@ -142,7 +142,7 @@
   function timeline(rows, {span, clock}) {
     const all = list(rows); if (!all.length) return "";
     const top = places(all), one = top.length === 1;
-    return `${all.length} ${all.length === 1 ? "development" : "developments"} in ${span}${one ? ` on ${top[0][0]}` : top.length ? `, ${top[0][1]} of them on ${top[0][0]}` : ""}; the latest at ${clock(Math.max(...all.map(r => r.at)))}.`;
+    return `${all.length} ${all.length === 1 ? "development" : "developments"} in ${span}${one ? ` on ${top[0][0]}` : top.length ? `, ${top[0][1]} of them on ${top[0][0]}` : ""}; the latest on ${clock(Math.max(...all.map(r => r.at)))}.`;
   }
   /** tags: the topic of each item on the map. */
   function map(tags, span) {
@@ -183,10 +183,12 @@
     const pct = v => (v < 0 ? "\u2212" : "") + Math.abs(v).toFixed(1) + "%", low = known.at(-1), top = known[0];
     return `${top.name} grows fastest in ${year}, at ${pct(top.value)}, and ${low.name} ${low.value < 0 ? "shrinks most" : "slowest"}, at ${pct(low.value)}, in IMF projections.`;
   }
-  /** rows: [{place, date}] of outside research, newest first. */
-  function research(rows) {
-    const all = list(rows), top = places(all).slice(0, 2), last = Math.max(...all.map(r => Date.parse(r.date)).filter(Number.isFinite)); if (!all.length || !Number.isFinite(last)) return "";
-    return `${all.length} ${all.length === 1 ? "piece" : "pieces"} of outside research${top.length === 2 ? `, led by ${top[0][0]} with ${top[0][1]} and ${top[1][0]} with ${top[1][1]}` : ""}; the newest from ${day(last)}.`;
+  /** rows: [{place, date}] of outside research; today: "2026-12-29". What came out in the past seven days, and on which place most. */
+  function research(rows, today) {
+    const all = list(rows).filter(r => Number.isFinite(Date.parse(r.date))); if (!all.length || !Number.isFinite(Date.parse(today))) return "";
+    const week = all.filter(r => { const age = Date.parse(today) - Date.parse(r.date); return age >= 0 && age < 7 * DAY; }), top = places(week), pieces = n => `${n} ${n === 1 ? "piece" : "pieces"} of outside research`;
+    if (!week.length) return `${pieces(all.length)}, the newest from ${day(Math.max(...all.map(r => Date.parse(r.date))))}.`;
+    return `${pieces(week.length)} came out in the past 7 days${top[0]?.[1] > 1 ? `, most on ${words(top.filter(([, n]) => n === top[0][1]).slice(0, 2).map(([name]) => name))}` : ""}.`;
   }
   root.MenaAnswers = {map, economies, growth, research, calm, news, wire, saved, timeline, sources, notice, exposure, scores, weakest, scenarios, since, theatres, levels, markets, price, indices, leaders, commodities, above, calendar, fiscal, dubai, hormuz, strait, finance, straits, words, day};
 })(typeof window === "undefined" ? globalThis : window);

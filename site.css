@@ -1506,16 +1506,10 @@ html.term #eventCalendar .evl { max-height: none; overflow: visible; }
 }
 .wire-feed-note { display: none; margin: 0; padding: 4px var(--sp-3, 12px); font-size: var(--fs-sm,12px); color: var(--mute); }
 @media (max-width: 839px) {
-  [data-view="wires"] .workspace-title > p { display: none; }
-  [data-view="wires"] .workspace-head { gap: 0 8px; flex-wrap: wrap; align-items: center; }
-  [data-view="wires"] .workspace-head > .workspace-title { flex: 0 0 auto; }
-  [data-view="wires"] .workspace-head > .wire-status { flex: 1 1 0; min-width: 0; }
   [data-view="wires"] .wire-status [data-wire-state] { font-size: var(--fs-sm,12px); overflow-wrap: anywhere; }
   [data-view="wires"] .wire-status .wire-details { display: none; }
   [data-view="wires"] .wire-status { flex-wrap: nowrap; justify-content: space-between; }
   .wire-feed-note { display: block; }
-  [data-view="wires"] .workspace-head { padding-block-end: 2px; }
-  [data-view="wires"] .workspace-head > .wire-status { padding-block: 0; margin-block: 0; }
 }
 .view-banner { margin: 0 0 var(--desk-gap, 8px); padding: 6px var(--sp-3, 12px); border-inline-start: 3px solid var(--warn, var(--data)); background: var(--panel2); color: var(--ink); font-size: var(--fs-md,14px); line-height: var(--lh-snug, 1.35); }
 @media (min-width: 1200px) {
@@ -5966,7 +5960,7 @@ html.term #mainc#mainc#mainc .mkt tbody th { font: 400 var(--fs-md)/1.35 var(--f
 html.term #mainc#mainc#mainc#mainc .mkt small { display: inline; margin: 0 0 0 4px; } html.term #mainc#mainc#mainc#mainc .mkt .mkt-before small { margin: 0 4px 0 0; } html.term #mainc#mainc#mainc#mainc .mkt .mkt-day { display: block; margin: 0; color: var(--mute); white-space: normal; } .mkt .age-badge { white-space: nowrap; } html.term #mainc#mainc#mainc#mainc .mkt:has(td.mkt-when) .mkt-day { display: none; } .mkt .mkt-move span { display: inline-block; min-inline-size: 7ch; text-align: end; } .mkt .mkt-now b { font-weight: 600; } html.term #mainc#mainc#mainc .mkt .mkt-before { color: var(--mute); }
 html.term #mainc#mainc#mainc .mkt .market-name { min-block-size: 24px; padding: 0; border: 0; background: none; color: var(--ink); font: 500 var(--fs-md)/1.35 var(--font-reading); text-align: start; white-space: normal; cursor: pointer; } html.term #mainc#mainc#mainc .mkt .market-name:hover { color: var(--data); text-decoration: underline; }
 html.term #mainc#mainc#mainc .mkt .mkt-group th { padding-block: 8px 2px; color: var(--mute); font: 500 var(--fs-sm)/1.35 var(--font-reading); } html.term #mainc#mainc#mainc .mkt .mkt-group + tr > * { border-top: 0; } #marketNews[data-off] { display: none; } 
-html.term #mainc#mainc#mainc .an-view[data-market] .ch > small { margin-inline: 0 auto; }
+html.term #mainc#mainc#mainc#mainc#mainc .an-view[data-market] .ch:has(> .more, > .tools, > select) > small { margin-inline: 0 auto; }
 .view[data-market] #marketSub:empty::before { content: "\00a0"; } .view[data-market="overview"] #mkCom td.empty { block-size: 424px; vertical-align: top; } .view[data-market="overview"] #mkIdx td.empty { block-size: 292px; vertical-align: top; } .view[data-market="overview"] #marketAlso { min-block-size: 176px; }
 html.term #mainc#mainc#mainc .mkt .mkt-group:hover { background: none; }
 .mkt .mkt-move .mk-bar { inline-size: 64px; } html.term #mainc#mainc#mainc .mkt .mkt-when { color: var(--mute); font-size: var(--fs-sm); } .mkt .age-badge { color: var(--amber); }
@@ -5984,7 +5978,7 @@ html.term #mainc#mainc#mainc #chokepointDetails .ship-est { margin: 0; padding: 
 html.term #mainc#mainc#mainc #freightRates { padding: 0; } html.term #mainc#mainc#mainc #freightRates :is(th, td) { font-size: var(--fs-md); } html.term #mainc#mainc#mainc #freightRates thead th { font-size: var(--fs-sm); }
 html.term #mainc#mainc#mainc #chokepointDetails .ship-est li > b { flex: 0 0 auto; white-space: nowrap; text-align: end; }
 html.term #mainc#mainc#mainc :is(.cp-more, .mk-notes) .fn { font: 400 var(--fs-sm)/1.4 var(--font-reading); vertical-align: baseline; }
-html.term #mainc#mainc#mainc #marketFinance .scroll { max-block-size: none; overflow: visible; } html.term #mainc#mainc#mainc :is(#mkIss, #mkCredit) tbody :is(th, td) { padding-block: 6px; } #mkIss th:nth-child(1) { inline-size: 6%; } #mkIss th:nth-child(2) { inline-size: 20%; } #mkIss th:nth-child(4) { inline-size: 10%; } #mkIss th:nth-child(5) { inline-size: 20%; } #mkCredit th:nth-child(1) { inline-size: 26%; } #mkCredit th:nth-child(2) { inline-size: 30%; } #mkCredit th:nth-child(3) { inline-size: 26%; } #mkCredit small { color: var(--mute); } html.term #mainc#mainc#mainc #mkCredit .mk-older { display: inline; margin: 0 0 0 4px; }
+html.term #mainc#mainc#mainc #marketFinance .scroll { max-block-size: none; overflow: visible; } html.term #mainc#mainc#mainc :is(#mkIss, #mkCredit) tbody :is(th, td) { padding-block: 6px; } #mkIss th:nth-child(1) { inline-size: 6%; } #mkIss th:nth-child(2) { inline-size: 20%; } #mkIss th:nth-child(4) { inline-size: 10%; } #mkIss th:nth-child(5) { inline-size: 20%; } #mkCredit th:nth-child(1) { inline-size: 26%; } #mkCredit th:nth-child(2) { inline-size: 30%; } #mkCredit th:nth-child(3) { inline-size: 26%; } #mkCredit small { color: var(--mute); } html.term #mainc#mainc#mainc#mainc#mainc #mkCredit .mk-older { display: inline; margin: 0 0 0 4px; }
 html.term #mainc#mainc#mainc#mainc#mainc :is(#mkIss, #freightRates) .num { text-align: end; } html.term #mainc#mainc#mainc :is(#mkIss, #mkCredit) .fn-link { font-weight: 400; text-align: start; }
 .mk-notes { margin: 0; padding: 0; list-style: none; } .mk-notes li { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 12px; padding: 8px 12px; font: 400 var(--fs-md)/1.4 var(--font-reading); } .mk-notes li + li { border-top: 1px solid var(--line); } .mk-notes b { font-weight: 500; } .mk-notes b small { display: block; color: var(--mute); font-weight: 400; }
 @media (min-width: 1200px) { html.term #mainc#mainc#mainc #marketFinance > .grid > .c7 { grid-column: span 7; } html.term #mainc#mainc#mainc #marketFinance > .grid > .c5 { grid-column: span 5; } } html.term #mainc#mainc#mainc #freightRates > :is(div, small) { padding: 4px 12px; }
@@ -6025,12 +6019,13 @@ html.term #mainc#mainc#mainc #sitInsight { padding: 8px 12px 12px; } html.term #
   html.term #mainc#mainc#mainc .analysis-nav > .news-modes { flex: 1 0 100%; order: 1; } html.term #mainc#mainc#mainc .situation .sit-toolbar .timeline-link { margin-inline-start: 0; }
 }
 html.term #mainc#mainc#mainc #blocs { display: flex; flex-wrap: wrap; gap: 4px; margin-inline-end: var(--sp-2); }
-html.term #mainc#mainc#mainc #countryMatrix { max-block-size: none; overflow: visible; }
+html.term #mainc#mainc#mainc #countryMatrix { max-block-size: none; overflow: visible; } html.term #mainc#mainc#mainc #countryHead small { display: block; letter-spacing: 0; text-transform: none; }
 html.term #mainc#mainc#mainc#mainc #countryHead th { inset-block-start: var(--terminal-height, 44px); padding: 6px 12px; background: var(--panel); color: var(--mute); font: 500 var(--fs-sm)/1.35 var(--font-reading); letter-spacing: 0; text-transform: none; vertical-align: bottom; }
 html.term #mainc#mainc#mainc#mainc #cty :is(th, td) { padding: 4px 12px; vertical-align: middle; } html.term #mainc#mainc#mainc#mainc #cty tr:nth-child(even) { background: none; } html.term #mainc#mainc#mainc#mainc #cty td .btn { min-block-size: 24px; padding: 0 8px; border-radius: 4px; }
 html.term #mainc#mainc#mainc #countryDates { margin: 0; padding: 8px 12px; border-top: 1px solid var(--line); font-size: var(--fs-sm); }
+@media (max-width: 839px) { html.term #mainc#mainc#mainc#mainc #cty :is(th, td) { inline-size: auto; min-inline-size: 0; padding: 0; } html.term #mainc#mainc#mainc#mainc #cty th { overflow-wrap: normal; } }
 html.term #mainc#mainc#mainc .an-view :is(#bBody .bsec h3, #guideLibrary h2, #researchLibrary h2) { font: 600 var(--fs-md)/1.35 var(--font-reading); letter-spacing: 0; }
-html.term #mainc#mainc#mainc .an-view .side .ch h3 { margin: 0; font: 600 var(--fs-md)/1.2 var(--font-reading); letter-spacing: 0; text-transform: none; } html.term #mainc#mainc#mainc .brief .side :is(ul, ol).pad { margin: 0; padding: 4px 12px 8px 32px; } html.term #mainc#mainc#mainc .brief .side .rh.pad { padding-inline-start: 12px; } html.term #mainc#mainc#mainc .brief .side .arch.pad { padding: 8px 12px; }
+html.term #mainc#mainc#mainc .an-view .side .ch h3 { margin: 0; font: 600 var(--fs-md)/1.2 var(--font-reading); letter-spacing: 0; text-transform: none; } html.term #mainc#mainc#mainc .brief .side > .card { padding: 0; } html.term #mainc#mainc#mainc #bBody h4 { margin: 0 0 4px; color: var(--ink); font: 600 var(--fs-md)/1.35 var(--font-reading); letter-spacing: 0; text-transform: none; } html.term #mainc#mainc#mainc .brief .side :is(ul, ol).pad { margin: 0; padding: 4px 12px 8px 32px; } html.term #mainc#mainc#mainc .brief .side .rh.pad { padding-inline-start: 12px; } html.term #mainc#mainc#mainc .brief .side .arch.pad { padding: 8px 12px; }
 html.term #mainc#mainc#mainc #bBody .bt-h { color: var(--mute); font: 500 var(--fs-sm)/1.35 var(--font-reading); letter-spacing: 0; text-transform: none; } html.term #mainc#mainc#mainc #bBody .note { margin: 0 0 8px; font-size: var(--fs-sm); }
 #exportBrief:not([hidden]) { display: grid; gap: 8px; } .export-options h3 { margin: 8px 0 0; font: 600 var(--fs-md)/1.35 var(--font-reading); }
 html.term #mainc#mainc#mainc .an-view .guide-grid strong { font: 500 var(--fs-md)/1.35 var(--font-reading); letter-spacing: 0; } html.term #mainc#mainc#mainc .an-view #libraryTools:not([hidden]) { margin: 0 0 8px; padding: 4px 12px; border-radius: 4px; } html.term #mainc#mainc#mainc .an-view #guideLibrary { padding: 8px 12px; } html.term #mainc#mainc#mainc #issueDossiers { margin-block-start: 8px; }

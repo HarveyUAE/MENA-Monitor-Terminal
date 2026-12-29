@@ -577,16 +577,10 @@ html.term #eventCalendar .evl { max-height: none; overflow: visible; }
 }
 .wire-feed-note { display: none; margin: 0; padding: 4px var(--sp-3, 12px); font-size: var(--fs-sm,12px); color: var(--mute); }
 @media (max-width: 839px) {
-  [data-view="wires"] .workspace-title > p { display: none; }
-  [data-view="wires"] .workspace-head { gap: 0 8px; flex-wrap: wrap; align-items: center; }
-  [data-view="wires"] .workspace-head > .workspace-title { flex: 0 0 auto; }
-  [data-view="wires"] .workspace-head > .wire-status { flex: 1 1 0; min-width: 0; }
   [data-view="wires"] .wire-status [data-wire-state] { font-size: var(--fs-sm,12px); overflow-wrap: anywhere; }
   [data-view="wires"] .wire-status .wire-details { display: none; }
   [data-view="wires"] .wire-status { flex-wrap: nowrap; justify-content: space-between; }
   .wire-feed-note { display: block; }
-  [data-view="wires"] .workspace-head { padding-block-end: 2px; }
-  [data-view="wires"] .workspace-head > .wire-status { padding-block: 0; margin-block: 0; }
 }
 .view-banner { margin: 0 0 var(--desk-gap, 8px); padding: 6px var(--sp-3, 12px); border-inline-start: 3px solid var(--warn, var(--data)); background: var(--panel2); color: var(--ink); font-size: var(--fs-md,14px); line-height: var(--lh-snug, 1.35); }
 

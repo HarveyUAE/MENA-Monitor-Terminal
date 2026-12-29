@@ -96,7 +96,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <meta name="mena-worker" content="https://mena-desk.mena-terminal.workers.dev">
 <meta name="mena-turnstile" content="">
 <!-- styles: situation.css map.css base.css terminal.css overlays.css reading.css theatre-guides.css changes.css tv.css compact.css news-nav.css story.css markets.css workspace.css news.css today-dense.css today-hub.css edition.css edition-today.css edition-news.css edition-analysis.css navigation-refine.css pulse.css redesign-news.css redesign-reader.css today-layout.css today-glance.css design-system.css compact-pages.css today-lead.css analysis-pages.css -->
-<link rel="stylesheet" href="site.css?v=a934bbd1">
+<link rel="stylesheet" href="site.css?v=0a0f21b9">
 <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -599,7 +599,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 
 <section class="view an-view" data-view="brief" data-desk="briefs" hidden>
   <header class="workspace-head">
-    <div class="workspace-title"><h1 tabindex="-1" id="bTitle">Daily brief</h1><p class="an-sub"><span id="bTag" hidden></span> <time id="bDate"></time> <span id="bReview"></span> <span role="status" id="briefNotice"></span></p></div><div class="acts workspace-actions" role="group" aria-label="Brief navigation">
+    <div class="workspace-title"><h1 tabindex="-1" id="bTitle">Daily brief</h1><p class="an-sub"><span id="bTag" hidden></span> <time id="bDate"></time>. <span id="bReview"></span> <span role="status" id="briefNotice"></span></p></div><div class="acts workspace-actions" role="group" aria-label="Brief navigation">
       <select id="briefEdition" class="btn sm" aria-label="Brief edition"></select>
       <select id="briefJump" class="btn sm" aria-label="Go to a section of the brief"></select>
       <button type="button" class="btn sm" id="briefSources">Sources</button>
@@ -967,12 +967,12 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <link rel="preload" href="weekly-pack.js?v=9b825fd7" as="script">
 <link rel="preload" href="market-observations.js?v=516c5248" as="script">
 <link rel="preload" href="commodities.js?v=295d9db3" as="script">
-<link rel="preload" href="data-health.js?v=e7413124" as="script">
-<link rel="preload" href="situation.js?v=986f3c79" as="script">
+<link rel="preload" href="data-health.js?v=a2d2c01e" as="script">
+<link rel="preload" href="situation.js?v=02e10130" as="script">
 <link rel="preload" href="map-data.js?v=fc071ce5" as="script">
 <link rel="preload" href="map.js?v=e54033d4" as="script">
 <link rel="preload" href="today-hub.js?v=1768b369" as="script">
-<link rel="preload" href="page-answers.js?v=f8770f88" as="script">
+<link rel="preload" href="page-answers.js?v=2c995eff" as="script">
 <link rel="preload" href="today-more.js?v=41915ff3" as="script">
 <link rel="preload" href="start-view.js?v=20034652" as="script">
 <link rel="preload" href="situation-map.js?v=ecc0688f" as="script">
@@ -1031,12 +1031,12 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <script src="weekly-pack.js?v=9b825fd7"></script>
 <script src="market-observations.js?v=516c5248"></script>
 <script src="commodities.js?v=295d9db3"></script>
-<script src="data-health.js?v=e7413124"></script>
-<script src="situation.js?v=986f3c79"></script>
+<script src="data-health.js?v=a2d2c01e"></script>
+<script src="situation.js?v=02e10130"></script>
 <script src="map-data.js?v=fc071ce5"></script>
 <script src="map.js?v=e54033d4"></script>
 <script src="today-hub.js?v=1768b369"></script>
-<script src="page-answers.js?v=f8770f88"></script>
+<script src="page-answers.js?v=2c995eff"></script>
 <script src="today-more.js?v=41915ff3"></script>
 <script src="start-view.js?v=20034652" defer onerror="this.remove()"></script>
 <script src="situation-map.js?v=ecc0688f" defer></script>
@@ -3430,7 +3430,7 @@ function renderResearch({reset=false}={}){
     matchesLibrary([x.title,x.org,x.author,x.summary,TM[x.theatre]?.[1],...arr(x.topics)].join(" ")));
   const entries=curateResearch(candidates).filter(([item])=>!select.value||(select.value==="__background"?item.label==="background":item.org===select.value));
   $("researchCount").dataset.count=entries.length;
-  if(!select.value&&!$("librarySearch").value.trim()&&location.hash==="#reports")$("researchHeading").textContent=MenaAnswers.research(entries.map(([x])=>({place:MenaTaxonomy.short(x.theatre,""),date:x.date})))||"Research";
+  if(!select.value&&!$("librarySearch").value.trim()&&location.hash==="#reports")$("researchHeading").textContent=MenaAnswers.research(entries.map(([x])=>({place:MenaTaxonomy.short(x.theatre,""),date:x.date})),calendarDate(new Date()))||"Research";
   const citations=researchRIS(entries.map(([item])=>item));
   $("researchExport").disabled=!citations;
   $("researchExport").onclick=()=>{
@@ -4168,7 +4168,7 @@ function renderBrief(){const list=allBriefs();const b=list.find(x=>x.date===selD
   $("bTitle").innerHTML=esc(title)+updMark(b,"title");
   $("bTag").textContent=kind;
   $("bTag").hidden=title===kind;
-  $("bReview").textContent=note+". No human review, so check the dated sources.";
+  $("bReview").textContent=note+", with no human review: check the dated sources.";
   {const bd=$("bDate");bd.textContent=(b.date?new Date(b.date+"T06:00:00").toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"}):"");b.date?bd.setAttribute("datetime",b.date):bd.removeAttribute("datetime")}
   const sources=arr(b.sources);
   $("briefEdition").replaceChildren(...list.map((item,i)=>new Option((i?"":"Latest · ")+fmtD(item.date),i?"brief/"+item.date:"brief",false,item===b)));
