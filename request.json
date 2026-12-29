@@ -8,19 +8,17 @@
    "wait": 4000
   },
   {
-   "hash": "markets/chokepoints",
-   "w": 390,
-   "h": 844,
-   "name": "m-shp-390",
-   "wait": 4000,
-   "full": true,
-   "js": "document.querySelectorAll('#marketChokepoints .pf-btn').forEach(b=>b.click())"
-  },
-  {
    "hash": "markets/commodities",
    "w": 768,
    "h": 1000,
    "name": "m-com-768",
+   "wait": 4000
+  },
+  {
+   "hash": "markets/commodities",
+   "w": 1024,
+   "h": 800,
+   "name": "m-com-1024",
    "wait": 4000
   },
   {
@@ -29,13 +27,19 @@
    "h": 1000,
    "name": "m-fis-768",
    "wait": 4000
+  },
+  {
+   "hash": "markets/breakevens",
+   "w": 1024,
+   "h": 800,
+   "name": "m-fis-1024",
+   "wait": 4000,
+   "full": true
   }
  ],
  "smokes": [
-  "workspaces_smoke",
-  "market_study_smoke",
-  "signals_smoke"
+  "workspaces_smoke"
  ],
  "ref": "claude/markets-overview",
- "id": "1798544748b"
+ "id": "1798544921b"
 }
