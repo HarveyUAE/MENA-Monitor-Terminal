@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-29T04:31:00Z",
+ "generated": "2026-12-29T04:46:07Z",
  "alerts": [
   {
    "key": "640cd3d863",
@@ -171,39 +171,71 @@
    "url": "https://gulfnews.com/business/energy/53-iranian-oil-tankers-stranded-off-coast-as-us-blockade-squeezes-tehran-report-1.500798947"
   },
   {
-   "key": "8a8251faaa",
+   "key": "1dbcab8d0b",
    "eventId": "c5c0851888",
-   "title": "Saudi Arabia accused of deadly strike on Yemen market as 11 killed, 21 wounded",
+   "title": "11 Civilians Killed, Over 20 Injured in Deadly Strike on Market in Yemen’s Taiz",
    "theatre": "redsea",
    "tag": "Conflict",
    "countries": [
-    "YE",
-    "SA"
+    "YE"
    ],
    "severity": 4,
    "evidence": {
-    "status": "claimed",
-    "newsrooms": 2,
+    "status": "reported",
+    "newsrooms": 1,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "The Jerusalem Post",
      "Yemen Online"
     ],
     "outlets": 2,
     "origins": 0,
-    "speaker": "Saudi Arabia",
-    "independentCount": 2,
+    "independentCount": 1,
     "provenance": true,
     "contestChecked": true,
-    "label": "Claim, not confirmed"
+    "label": "One eligible newsroom"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-28T12:38:03Z",
+   "updated": "2026-12-29T02:22:17Z",
+   "url": "https://yemenonline.info/special-reports/15054"
+  },
+  {
+   "key": "7e8950c8c0",
+   "eventId": "7e8950c8c0",
+   "title": "Houthi-run Saba says at least 15 killed in Saudi strike on Yemen's Mocha",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The National",
+     "Reuters"
+    ],
+    "outlets": 4,
+    "origins": 1,
+    "speaker": "Houthi-run Saba",
+    "independentCount": 3,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to Houthi-run Saba, not independently confirmed"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-27T15:36:55Z",
-   "updated": "2026-12-29T02:22:17Z",
-   "url": "https://www.jpost.com/middle-east/article-919508"
+   "first": "2026-12-28T03:47:19Z",
+   "updated": "2026-12-29T02:18:37Z",
+   "url": "https://www.jpost.com/middle-east/article-919634"
   },
   {
    "key": "f4a390a3fe",
@@ -239,41 +271,6 @@
    "first": "2026-12-28T10:26:49Z",
    "updated": "2026-12-28T23:42:23Z",
    "url": "https://www.jpost.com/middle-east/iran-news/article-919585"
-  },
-  {
-   "key": "7e8950c8c0",
-   "eventId": "7e8950c8c0",
-   "title": "Houthi-run Saba says at least 15 killed in Saudi strike on Yemen's Mocha",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 3,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Jerusalem Post",
-     "The National"
-    ],
-    "outlets": 3,
-    "origins": 0,
-    "speaker": "Houthi-run Saba",
-    "independentCount": 3,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to Houthi-run Saba, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-28T03:47:19Z",
-   "updated": "2026-12-28T23:02:47Z",
-   "url": "https://www.jpost.com/middle-east/article-919634"
   },
   {
    "key": "99f9604411",
