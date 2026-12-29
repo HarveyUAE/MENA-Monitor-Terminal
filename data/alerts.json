@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-29T00:16:09Z",
+ "generated": "2026-12-29T00:31:05Z",
  "alerts": [
   {
    "key": "f57bee2e92",
@@ -278,7 +278,7 @@
   {
    "key": "68e5c9a96a",
    "eventId": "68e5c9a96a",
-   "title": "Yemeni army commander leading troops against Houthis killed in Taiz",
+   "title": "Yemeni government says Houthi missile killed 18 people in Taiz market",
    "theatre": "redsea",
    "tag": "Conflict",
    "countries": [
@@ -287,7 +287,7 @@
    ],
    "severity": 4,
    "evidence": {
-    "status": "confirmed",
+    "status": "attributed",
     "newsrooms": 4,
     "partisanOnly": false,
     "official": false,
@@ -297,17 +297,18 @@
     ],
     "outlets": 4,
     "origins": 0,
+    "speaker": "Yemeni government",
     "independentCount": 4,
     "provenance": true,
     "contestChecked": true,
-    "label": "Corroborated by 4 newsrooms"
+    "label": "Attributed to Yemeni government, not independently confirmed"
    },
    "phase": "sustained",
    "reason": "severity",
-   "label": "",
+   "label": "Shipping and energy",
    "first": "2026-12-28T09:09:20Z",
    "updated": "2026-12-28T20:23:58Z",
-   "url": "https://www.aljazeera.com/news/2026/12/28/yemeni-army-commander-leading-troops-against-houthis-killed-in-taiz?traffic_source=rss"
+   "url": "https://www.thenationalnews.com/news/gulf/2026/12/28/houthis-and-yemen-government-forces-trade-blame-over-deadly-market-strike/"
   },
   {
    "key": "f4a390a3fe",
@@ -441,6 +442,42 @@
    "first": "2026-12-28T17:15:50Z",
    "updated": "2026-12-28T17:15:50Z",
    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQcjg4S29fZ3FGdVRreGpiUE1nSGhxSC11Ri1TM0lFenU2R3ViM19DRXdfRk9nZG5PX1ZORnJYc3pGenRkb3BNRjIxZzRYNHR6VlI5NEVGR0RnR3hFX3NEOFJ0R3U2dWRkQ2hnS3V6VWZCTHFpSlZmcjdEdlRQVXhCajk2dEJWSm9rNUdRV3AyaXpMU29CZ1RtcnNrR1R3UTBLbVRvTWJ1d0hmbnhIUXd5N1BYX1A?oc=5"
+  },
+  {
+   "key": "dc94b0bd74",
+   "eventId": "dc94b0bd74",
+   "title": "Saudi Arabia accused of deadly strike on Yemen market as 11 killed, 21 wounded",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "YE",
+    "IR",
+    "SA"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Jerusalem Post",
+     "Yemen Online"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "speaker": "Saudi Arabia",
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Claim, not confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-27T15:36:55Z",
+   "updated": "2026-12-28T12:38:03Z",
+   "url": "https://www.jpost.com/middle-east/article-919508"
   },
   {
    "key": "7472100d5a",
