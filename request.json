@@ -1,71 +1,30 @@
 {
  "shots": [
   {
-   "hash": "markets",
+   "hash": "exposure",
    "w": 1440,
-   "name": "m-ov-1440"
+   "name": "an-exp-open",
+   "js": "(()=>{document.querySelectorAll('#exposureMount details').forEach(d=>{const t=d.innerText.slice(0,40);if(/UAE|Oman|Saudi|Bab/.test(t))d.open=true});return document.querySelector('#exposureMount').innerText.slice(0,9000)})()"
   },
   {
-   "hash": "markets",
-   "w": 390,
-   "name": "m-ov-390"
-  },
-  {
-   "hash": "markets/indices",
+   "hash": "overview",
    "w": 1440,
-   "name": "m-ind-1440"
-  },
-  {
-   "hash": "markets/indices",
-   "w": 390,
-   "name": "m-ind-390"
-  },
-  {
-   "hash": "markets/commodities",
-   "w": 1440,
-   "name": "m-com-1440"
-  },
-  {
-   "hash": "markets/commodities",
-   "w": 390,
-   "name": "m-com-390"
-  },
-  {
-   "hash": "markets/calendar",
-   "w": 1440,
-   "name": "m-cal-1440"
-  },
-  {
-   "hash": "markets/calendar",
-   "w": 390,
-   "name": "m-cal-390"
-  },
-  {
-   "hash": "markets/breakevens",
-   "w": 1440,
-   "name": "m-brk-1440"
-  },
-  {
-   "hash": "markets/fiscal",
-   "w": 1440,
-   "name": "m-fis-1440"
-  },
-  {
-   "hash": "markets/fiscal",
-   "w": 390,
-   "name": "m-fis-390"
+   "noshot": true,
+   "js": "(()=>document.querySelector('main').innerText.slice(0,9000))()"
   },
   {
    "hash": "markets/chokepoints",
    "w": 1440,
-   "name": "m-chk-1440"
+   "wait": 3000,
+   "name": "an-mkchoke"
   },
   {
-   "hash": "markets/chokepoints",
-   "w": 390,
-   "name": "m-chk-390"
+   "hash": "markets/commodities",
+   "w": 1440,
+   "wait": 3000,
+   "name": "an-mkcom"
   }
  ],
- "ref": "claude/exposure-scores",
- "id": "1798540850"
+ "ref": "efe4af0b",
+ "id": "1798540930"
 }
