@@ -1,37 +1,102 @@
 {
- "generated": "2026-12-29T14:01:08Z",
+ "generated": "2026-12-29T14:16:02Z",
  "alerts": [
   {
-   "key": "2f98719b95",
+   "key": "95d9bac7f2",
+   "eventId": "95d9bac7f2",
+   "title": "Hezbollah Bars Lebanese Authorities From Inspecting Beirut Blast Site",
+   "theatre": "lebanon",
+   "tag": "Politics",
+   "countries": [
+    "LB"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Asharq Al-Awsat"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-29T14:15:40Z",
+   "updated": "2026-12-29T14:15:40Z",
+   "url": "https://english.aawsat.com/node/5358131"
+  },
+  {
+   "key": "4799921770",
+   "eventId": "4799921770",
+   "title": "Qatari gas carrier struck by unidentified objects in Strait of Hormuz",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "QA"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 8,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Al Jazeera English",
+     "Arab News"
+    ],
+    "outlets": 9,
+    "origins": 0,
+    "independentCount": 8,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 8 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-29T05:43:22Z",
+   "updated": "2026-12-29T13:55:00Z",
+   "url": "https://www.aljazeera.com/news/2026/12/29/qatari-gas-carrier-struck-by-unidentified-objects-in-strait-of-hormuz?traffic_source=rss"
+  },
+  {
+   "key": "c2233b2ccd",
    "eventId": "b4e3854c2b",
    "title": "Israeli Fire Kills 10-year-old in Gaza",
    "theatre": "levant",
    "tag": "Conflict",
    "countries": [
-    "PS",
-    "IL"
+    "IL",
+    "PS"
    ],
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 4,
+    "newsrooms": 3,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Asharq Al-Awsat",
-     "Associated Press"
+     "Arab News"
     ],
-    "outlets": 6,
-    "origins": 1,
-    "independentCount": 4,
+    "outlets": 5,
+    "origins": 0,
+    "independentCount": 3,
     "provenance": true,
     "contestChecked": true,
-    "label": "Corroborated by 4 newsrooms"
+    "label": "Corroborated by 3 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-29T08:13:04Z",
+   "first": "2026-12-28T21:45:14Z",
    "updated": "2026-12-29T13:47:18Z",
    "url": "https://english.aawsat.com/node/5358057"
   },
@@ -387,7 +452,7 @@
     "contestChecked": true,
     "label": "Reported by 2 newsrooms · unconfirmed"
    },
-   "phase": "developing",
+   "phase": "sustained",
    "reason": "severity",
    "label": "Shipping and energy",
    "first": "2026-12-29T12:14:45Z",
@@ -592,6 +657,38 @@
    "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQV2NoR0FWcDU3VlM0RDZZTllLRmNYWHJpTnhzWTdOMXF0VlVhWS1IU2JXYXlFUm1kNU0zSnd5aTZ6VlFfTk9WUHBBZkdIeU05OE9GNFdncnY0ME1XTFVaVlRsWlFrYnlQYnZsbkVjMGZmdXFnUnhnWnlybmcwZmFKNjBJUmlXQWRoWE5uSVQ2WTIwOWpZV0h5T0tBTnd4QnBPUFQ5LVhKUmdRN1FXRmUzLTNobUJrc3FmcUROY1VDVkpjODQ?oc=5"
   },
   {
+   "key": "8b72160718",
+   "eventId": "8b72160718",
+   "title": "Get The Total Crude Supply For December 2022 In Iran Resource Library Profile",
+   "theatre": "iran",
+   "tag": "Energy",
+   "countries": [
+    "IR"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "S&P Global Marketplace"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-29T12:54:31Z",
+   "updated": "2026-12-29T12:54:31Z",
+   "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPRjBydWRvbEdVZ015am9oZ2VFWDBqbjVRVzdvYmMzNkF5dVlKQ3RnT1dsdHd1aVcxQWI2cEd0OFZ4MHoyRDhpTndva2tNeVdoT2t2U3h0RFdfS0xyTXZrTS1OVmFfV2Y2WVpGcW5yQ1FwZE4tYVdvUkZWREZ5eGpidmVzOA?oc=5"
+  },
+  {
    "key": "77052879c6",
    "eventId": "77052879c6",
    "title": "Report: Factory Hezbollah says caused Dahieh blasts shut since 2024",
@@ -722,6 +819,37 @@
    "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxONTlhTmVaRERsRElfNlVKb3FxZ1drZGNVd2dRSzl2RFFiUTIzOWdKRUdjOWJ4SjdXRVVBa1BNU0lNWno2VnI1V1NONnpZLTlHUHdseGVxOEpHQ1d6N1JaSzhsaFZjTVl1dkVyRXhtR0d3YXhHcWFWZzlMV0xxOFdYMGZEeXRxZFV5V0ZwQ3hHNkhBb3E1aXVr0gGcAUFVX3lxTE9vY0FKSzlueVlRYXF2amV1TC1WVDFpWGIzU0JpUDVkaXdRQWVUcnYwMnowdi1FTUpnQ0I2UENzN0czNFBwanlpMDkxbHo0YnphbFpjWHRFTGxua1lCMjlnd3ZtS0J6RVo4TFl5WnZWeU9JMmdVcXR4YTJFTm1yQ0t1WXpUYURrX21yTVdCaDktY05FeEN5ZFBwbE5Obg?oc=5"
   },
   {
+   "key": "641b7df546",
+   "eventId": "641b7df546",
+   "title": "Economists expect Türkiye's annual inflation to fall below 30% in December",
+   "theatre": "turkey",
+   "tag": "Markets",
+   "countries": [
+    "TR"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "State media only",
+    "contestChecked": true,
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-29T12:38:14Z",
+   "updated": "2026-12-29T12:38:14Z",
+   "url": "https://www.aa.com.tr/en/economy/economists-expect-turkiyes-annual-inflation-to-fall-below-30-in-december/4174686"
+  },
+  {
    "key": "a34c887a83",
    "eventId": "a34c887a83",
    "title": "Sudan envoy presents new details to Security Council on attacks from Ethiopia",
@@ -820,71 +948,6 @@
    "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPTVh4Y2xZT0FXZ2J3WFRfWGxXdXdYZFU0OEc0NzhyaWtQNEowdTNFaEtCOGtQRmZfSWEtajhPUnV0YzFEYjdhTHY3UEpiU1hvYmdHZ2d6R2Q1V251c0JucjNJeFkwT1NxeTJBZFlHaHRWYW5OYzBRZWNFS0RHMXV2ZmlpX2Fsd2gwbjUtVlR1bzlCSUhKb1VYSm5lRVh0dENQWS1hZGJKOGcxSnE3SlgxSjJ6dS1xdThtaTJaVDFraw?oc=5"
   },
   {
-   "key": "4799921770",
-   "eventId": "4799921770",
-   "title": "Qatari gas carrier struck by unidentified objects in Strait of Hormuz",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "QA"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 5,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al Jazeera English",
-     "Arab News"
-    ],
-    "outlets": 6,
-    "origins": 0,
-    "independentCount": 5,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 5 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-29T05:43:22Z",
-   "updated": "2026-12-29T12:16:50Z",
-   "url": "https://www.aljazeera.com/news/2026/12/29/qatari-gas-carrier-struck-by-unidentified-objects-in-strait-of-hormuz?traffic_source=rss"
-  },
-  {
-   "key": "8ddb716c75",
-   "eventId": "8ddb716c75",
-   "title": "Israeli drone explodes over home in southern Lebanon as army shells outskirts of 2 towns",
-   "theatre": "lebanon",
-   "tag": "Other",
-   "countries": [
-    "IL",
-    "LB"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "State media only",
-    "contestChecked": true,
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-29T12:13:56Z",
-   "updated": "2026-12-29T12:13:56Z",
-   "url": "https://www.aa.com.tr/en/middle-east/israeli-drone-explodes-over-home-in-southern-lebanon-as-army-shells-outskirts-of-2-towns/4174645"
-  },
-  {
    "key": "2597259f18",
    "eventId": "2597259f18",
    "title": "Ghalibaf says Hezbollah has 'legitimate right' to retaliate for assassination of its military chief",
@@ -919,73 +982,6 @@
    "first": "2026-12-29T08:56:53Z",
    "updated": "2026-12-29T12:11:20Z",
    "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQaVFFUWlPeEJDUzREOVBpYXRtSEFac2UwdjJYRnQ0dkVMZHBNcG5WSUNaVGlVVVdGa2lsOTU5T3RwM19jNVI0VWY2NlhNSVJ0al9EVER0b3g5TXJEMlhuYS12d1cwYlFxa1J6b2FyVzhkdS1JMEczZTAtZlhlUmg0MDA3QWNrOEdrRGJ2SHRjZEpPV1VoNXRvZDRwUzZFY1JaZjlOX28yRUpVQTNEZVI0NWh4Q2xpaWJXeVAyaHAwNThPeW9ZTm04RTExRE1oUEx2SGFrSlZPc2NvSXhRczhHeDg1X2c?oc=5"
-  },
-  {
-   "key": "438be3c654",
-   "eventId": "438be3c654",
-   "title": "Advanced US drone discovered off coast of Qeshm: IRGC",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "IRGC",
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "State media only",
-    "contestChecked": true,
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-29T12:04:15Z",
-   "updated": "2026-12-29T12:04:15Z",
-   "url": "https://en.mehrnews.com/news/250455/Advanced-drone-discovered-off-coast-of-Qeshm-IRGC"
-  },
-  {
-   "key": "7b23e483ac",
-   "eventId": "7e8950c8c0",
-   "title": "Yemen's Houthis say Saudi airstrike kills 28 in Mocha",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters"
-    ],
-    "outlets": 2,
-    "origins": 1,
-    "speaker": "Yemen's Houthis",
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-28T22:59:48Z",
-   "updated": "2026-12-29T11:46:28Z",
-   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOV21raHNRM2VLTFpoX2h1MWhSc2FsdGRzc2lCMG5ra0JBM1lpMTk1Y3djNXBoVjNxeDVEVHVfeGg5bDR4elkyM29kamJMbHF5cVJIMUFOeVFYNC11aHE1S1gxcld6LXhJNjJ5cXd2UWwxY2U3ejJLb0xzNTdQelhjSlZreWpJS25WQ0M4Z1JaMjBoZXpsNUZZbURhUmdVeUd3MGV1dTd6WV9ZckpyWjZ1aThMQ1dNbGZqWWtibE9na3dXQmxheGtGcg?oc=5"
   }
  ]
 }
