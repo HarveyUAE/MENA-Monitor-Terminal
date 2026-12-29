@@ -88,7 +88,7 @@ async function run(width) {
   L("exposure states its scope");
 
   await open("#reports", "#guideLibraryTitle");
-  assert.match(await page.locator('.view:visible h1').innerText(), /pieces of outside research/);
+  assert.match(await page.locator('.view:visible h1').innerText(), /pieces? of outside research/);
   assert.deepEqual(await page.locator("#guideLibrary h2, #researchTitle").allInnerTexts(), ["Deep dives", "Theatre guides", "Research from other publishers"]);
   L("research separates our work from other publishers");
 

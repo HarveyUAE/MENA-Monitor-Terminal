@@ -61,7 +61,7 @@ try {
     assert.match(await nav.locator('summary').first().innerText(), /Mine reported[^]*Gulf and Hormuz · Security/, 'a notice in capitals reads as a sentence');
     assert.ok(!(await nav.textContent()).includes('EXPIRED'));
     await nav.getByText('Show 1 routine notice').click();
-    assert.ok(await nav.getByText('LIGHT UNLIT.').first().isVisible());
+    assert.ok(await nav.locator('summary').filter({hasText: 'Light unlit'}).first().isVisible(), 'a routine notice reads as a sentence too');
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'no sideways scrolling at ' + width);
     if (width < 840) for (const box of await page.locator('#officialRecords summary:visible').evaluateAll(all => all.map(s => s.getBoundingClientRect().height))) assert.ok(box >= 44, 'touch target ' + box);
     assert.deepEqual(errors, []);

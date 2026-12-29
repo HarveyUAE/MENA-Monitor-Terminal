@@ -94,8 +94,8 @@ test("the News pages open on what is in the list below", () => {
   assert.equal(wire(rows, {now, clock}), "3 stories updated in the past hour, 2 of them on Hormuz; the newest came at 10:50.");
   assert.equal(wire(rows, {now: now + 9e7, clock}), "No story updated in the past hour; the newest came at 10:50.");
   assert.equal(saved([{kept: true}, {}]), "2 saved stories, 1 of them no longer on the wire.");
-  assert.equal(timeline([{place: "Hormuz", at: now}, {place: "Hormuz", at: 1}, {place: "Red Sea and the Houthis", at: 2}], {span: "the past 7 days", clock}), "3 developments in the past 7 days, 2 of them on Hormuz; the latest at 11:00.");
-  assert.equal(timeline([{place: "Hormuz", at: now}], {span: "the past hour", clock}), "1 development in the past hour on Hormuz; the latest at 11:00.");
+  assert.equal(timeline([{place: "Hormuz", at: now}, {place: "Hormuz", at: 1}, {place: "Red Sea and the Houthis", at: 2}], {span: "the past 7 days", clock}), "3 developments in the past 7 days, 2 of them on Hormuz; the latest on 11:00.");
+  assert.equal(timeline([{place: "Hormuz", at: now}], {span: "the past hour", clock}), "1 development in the past hour on Hormuz; the latest on 11:00.");
   assert.equal(sources({ships: 6, warnings: 1}), "6 ships on a sanctions list crossed Hormuz in the past 7 days; 1 security warning is in force at sea.");
   assert.equal(sources({ships: null, warnings: 0}), "No security warnings are in force at sea.", "a file that could not be read is left out, not counted as none");
   assert.equal(sources({ships: null, warnings: null}), "");
@@ -112,6 +112,7 @@ test("Country data and Research open on what they hold", () => {
   assert.equal(economies([{exports: true, peg: true}]), "", "one country is not a comparison");
   assert.equal(growth([{name: "Libya", value: 7.04}, {name: "Iran", value: -6.1}, {name: "Syria", value: null}], 2026), "Libya grows fastest in 2026, at 7.0%, and Iran shrinks most, at \u22126.1%, in IMF projections.");
   assert.equal(growth([{name: "Libya", value: 7}, {name: "Oman", value: 1.2}], 2026), "Libya grows fastest in 2026, at 7.0%, and Oman slowest, at 1.2%, in IMF projections.");
-  assert.equal(research([{place: "Iran", date: "2026-12-29"}, {place: "Iran", date: "2026-12-28"}, {place: "Iraq", date: "2026-12-20"}]), "3 pieces of outside research, led by Iran with 2 and Iraq with 1; the newest from 29 Dec.");
+  assert.equal(research([{place: "Iran", date: "2026-12-29"}, {place: "Iran", date: "2026-12-28"}, {place: "Iraq", date: "2026-12-27"}, {place: "Iraq", date: "2026-12-20"}], "2026-12-29"), "3 pieces of outside research came out in the past 7 days, most on Iran.");
+  assert.equal(research([{place: "Iraq", date: "2026-12-20"}], "2026-12-29"), "1 piece of outside research, the newest from 20 Dec.");
   assert.equal(research([]), "");
 });

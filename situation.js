@@ -229,12 +229,12 @@
       const reasons = [
         missingPrimary.length ? `${missingPrimary.map(info=>info.name).join(", ")} unavailable` :
           feedGap ? `${relevant.length-healthy.length} feed${relevant.length-healthy.length===1?"":"s"} unavailable` : "",
-        delayed ? `snapshot ${ageText(Math.round(age/6e4))} old` : "",
+        delayed ? `${ageText(Math.round(age/6e4))} ago` : "",
         loadFailed ? "latest check failed" : "",
       ].filter(Boolean);
       const sanctions = scope === "all" || scope === "sanctions" ? window.MenaDataHealth.sanctions(snapshot,loadFailed) : "";
       return {relevant, limited:limited || Boolean(sanctions), sanctions, down:snapshot ? relevant.length>0 && healthy.length===0 : loadFailed, text:snapshot ?
-        `${limited?"Limited coverage: "+reasons.join(", "):"Coverage checked"} · ${healthy.length}/${relevant.length} feeds · ${date(snapshot.checkedAt)}` :
+        `${healthy.length} of ${relevant.length} feeds read ${date(snapshot.checkedAt)}${reasons.length?": "+reasons.join(", "):""}` :
         loadFailed ? "Coverage unavailable" : "Checking coverage…"};
     }
     function render() {

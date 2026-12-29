@@ -24,9 +24,10 @@
       !validTime(row.lastSuccessAt) || now - Date.parse(row.lastSuccessAt) > SITUATION_INTERVAL);
     if (!sources.length) return "No official sanctions feeds configured";
     if (!affected.length) return "";
-    return "Official sanctions coverage degraded · " + affected.map(row =>
-      row.name + (validTime(row.lastSuccessAt) ? " last succeeded " + formatTime(row.lastSuccessAt) :
-        " has no recorded successful check")).join(" · ");
+    const dubai = value => new Intl.DateTimeFormat("en-GB", {day:"numeric", month:"short", hour:"2-digit", minute:"2-digit", timeZone:"Asia/Dubai"}).format(Date.parse(value));
+    return "Some official sanctions notices may be missing: " + affected.map(row =>
+      row.name + (validTime(row.lastSuccessAt) ? " was last read on " + dubai(row.lastSuccessAt) + " Dubai" :
+        " has not been read yet")).join("; ") + ".";
   }
 
   function situation(snapshot, drafts, failed) {
