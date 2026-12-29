@@ -153,7 +153,7 @@ for (const width of [1440, 390]) {
   // ---- Reader to Live TV (scope) ----
   await viaReader("reader to Live TV, the theatre's scope", '.rd-impact a[href^="#tv?scope="]', /^#tv\?scope=redsea$/, async () => {
     await page.waitForFunction(() => window.MenaTV?.state().scope === "redsea");
-    assert.equal(await page.locator('[data-tv-scope="redsea"]').getAttribute("aria-pressed"), "true");
+    assert.match(await page.locator("#tvFor").innerText(), /Channels that follow Red Sea[\s\S]*Al/);
   });
 
   // ---- Reader to the Changes log ----
@@ -243,13 +243,11 @@ for (const width of [1440, 390]) {
   await page.waitForFunction(() => /^#(?:event|wires\/story)\//.test(location.hash));
   await returns("#scenarios?set=redsea&indicator=Aden", "Analysis scenario story opens the reader; Back returns to the scenario");
 
-  // Live TV: headlines open the reader; Back returns to the TV scope.
+  // Live TV: a topic names its channels and links to its stories; Back returns to the TV topic.
   await page.goto(new URL("#tv?scope=redsea", base).href);
-  await page.waitForSelector("#tvWallHeads a");
-  assert.equal(await page.locator("#tvNewsAll").getAttribute("href"), "#wires?theatre=redsea");
-  await page.click("#tvWallHeads a");
-  await page.waitForFunction(() => /^#(?:event|wires\/story)\//.test(location.hash));
-  await returns("#tv?scope=redsea", "Live TV headline opens the reader; Back returns to the TV scope");
+  await page.click('#tvFor a[href="#wires?theatre=redsea"]');
+  await page.waitForFunction(() => /^#wires\?/.test(location.hash));
+  await returns("#tv?scope=redsea", "Live TV links to the topic's stories; Back returns to the TV topic");
 
   // Situation: its rows open the reader.
   await page.goto(new URL("#situation/redsea/7d", base).href);

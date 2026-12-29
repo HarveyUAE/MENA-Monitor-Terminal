@@ -2696,8 +2696,8 @@ html.term .case .pp.pp-w { font-size: var(--fs-lg); white-space: nowrap; }
 .tv-stage iframe, .tv-stage video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #000; object-fit: contain; }
 .tv-cover { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 8px; text-align: center; color: #e9ece6; background: #101311; }
 .tv-cover > b { font-size: var(--fs-md,14px); }
-.tv-cover .tv-play { background: var(--data, #62d6c1); border-color: var(--data, #62d6c1); color: var(--onData, #06262b); }
-.tv-cover .tv-play:hover { background: var(--data, #62d6c1); filter: brightness(1.08); }
+.tv-cover .tv-play { background: rgba(8,16,28,.4); border-color: #61e0c8; color: #61e0c8; }
+.tv-cover .tv-play:hover { background: rgba(97,224,200,.16); }
 .tv-cover-msg { margin: 0; font-size: var(--fs-sm,12px); color: #b8beb4; max-width: 34ch; }
 .tv-cover .btn:not(.tv-play) { background: transparent; color: #e9ece6; border-color: #6b7268; }
 .tv-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
@@ -2770,18 +2770,8 @@ html.tv-modern #siteTV, html.tv-modern #tvTiles { display: none !important; }
  #tvDir .tv-slotname,#tvDir .tv-persp{display:none}
  #tvLanguage{max-width:39%}
 }
-.tv-news-card .tv-scopes { display: flex; flex-wrap: wrap; gap: 4px; padding: 6px 8px; }
-.tv-news-card .tv-hl { grid-template-columns: repeat(auto-fit,minmax(min(100%,360px),1fr)); gap: 0; }
-.tv-news-card .tv-hl li { min-width: 0; overflow-wrap: anywhere; padding: 8px 8px; align-content: start; gap: 4px; border-top: 1px solid var(--line); }
-.tv-news-card .tv-hl .empty { grid-column: 1/-1; color: var(--mute); }
-.tv-news-card .tv-src { font-size: var(--fs-sm,12px); }
-@media (min-width: 1200px) {
-  .tv-news-card .tv-hl { grid-template-columns: repeat(3,minmax(0,1fr)); }
-  .tv-news-card .tv-hl li:not(:nth-child(3n+1)) { border-inline-start: 1px solid var(--line); }
-  .tv-news-card { display: grid; grid-template-columns: 1fr auto; }
-  .tv-news-card :is(.ch,.tv-hl) { grid-column: 1/-1; }
-  .tv-news-card .desk-caption { align-self: center; }
-}
+.tv-for { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 0; padding: 6px 12px; border-bottom: 1px solid var(--line); color: var(--mute); font-size: var(--fs-sm,12px); }
+.tv-for[hidden] { display: none; }
 .today-tv .tv-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; }
 .today-tv .tv-quick { flex: 1 0 100%; }
 .today-tv .tv-credit { flex: 1 1 105px; min-width: 0; overflow-wrap: anywhere; }
@@ -4339,7 +4329,6 @@ html.term #mainc #sitInsight {padding:clamp(16px,2vw,32px);font-size:16px;line-h
 html.term #sitInsight .sit-label {color:var(--ed-gold);letter-spacing:.06em}
 html.term #mainc .sit-toolbar {padding:8px;background:var(--panel);border:1px solid var(--line);border-radius:8px}
 html.term #tvWallGrid .tv-cover {background:radial-gradient(ellipse at 50% 120%,#174454,#091522 75%);color:#f5f4ee}
-html.term #tvWallGrid .tv-cover>b {font:600 20px/1.2 var(--ed-serif)}
 html.term #tvWallGrid .tv-stage {border-radius:8px;overflow:hidden}
 html.term #mainc #followingContent .card>.ch h2 {font:600 20px/1.2 var(--ed-serif)}
 /* edition-today.css */
@@ -6032,3 +6021,5 @@ html.term #mainc#mainc#mainc .an-view .side .ch h3 { margin: 0; font: 600 var(--
 html.term #mainc#mainc#mainc #bBody .bt-h { color: var(--mute); font: 500 var(--fs-sm)/1.35 var(--font-reading); letter-spacing: 0; text-transform: none; } html.term #mainc#mainc#mainc #bBody .note { margin: 0 0 8px; font-size: var(--fs-sm); }
 #exportBrief:not([hidden]) { display: grid; gap: 8px; } .export-options h3 { margin: 8px 0 0; font: 600 var(--fs-md)/1.35 var(--font-reading); }
 html.term #mainc#mainc#mainc .an-view .guide-grid strong { font: 500 var(--fs-md)/1.35 var(--font-reading); letter-spacing: 0; } html.term #mainc#mainc#mainc .an-view #libraryTools:not([hidden]) { margin: 0 0 8px; padding: 4px 12px; border-radius: 4px; } html.term #mainc#mainc#mainc .an-view #guideLibrary { padding: 8px 12px; } html.term #mainc#mainc#mainc #issueDossiers { margin-block-start: 8px; }
+html.term #mainc#mainc#mainc [data-view="tv"] .tv-wall-bar { padding: 0; } html.term #mainc#mainc#mainc [data-view="tv"] #tvBrowse { margin-inline-start: auto; background: none; border: 0; } html.term #mainc#mainc#mainc [data-view="tv"] #tvWallMount > .card { margin-block-end: 8px; }
+html.term #mainc#mainc#mainc#mainc #tvDir :is(th, td) { padding: 6px 12px; } html.term #mainc#mainc#mainc#mainc #tvDir tbody th { font: 500 var(--fs-md)/1.35 var(--font-reading); letter-spacing: 0; text-transform: none; } html.term #mainc#mainc#mainc #tvDir .tv-slotname { color: var(--mute); font: 400 var(--fs-sm)/1.35 var(--font-reading); letter-spacing: 0; text-transform: none; }

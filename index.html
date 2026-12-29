@@ -96,7 +96,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <meta name="mena-worker" content="https://mena-desk.mena-terminal.workers.dev">
 <meta name="mena-turnstile" content="">
 <!-- styles: situation.css map.css base.css terminal.css overlays.css reading.css theatre-guides.css changes.css tv.css compact.css news-nav.css story.css markets.css workspace.css news.css today-dense.css today-hub.css edition.css edition-today.css edition-news.css edition-analysis.css navigation-refine.css pulse.css redesign-news.css redesign-reader.css today-layout.css today-glance.css design-system.css compact-pages.css today-lead.css analysis-pages.css -->
-<link rel="stylesheet" href="site.css?v=2523ff08">
+<link rel="stylesheet" href="site.css?v=84fa3ba4">
 <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -657,9 +657,10 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
   </div>
 </section>
 
-<section class="view" data-view="tv" hidden>
+<section class="view an-view" data-view="tv" hidden>
   <header class="workspace-head">
-    <div class="workspace-title"><h1 tabindex="-1">Live TV</h1><p id="tvLead" hidden></p></div><div class="acts workspace-actions" id="tvActs"></div>
+    <div class="analysis-nav"><p class="section-label">Live TV</p></div>
+    <div class="workspace-title"><h1 tabindex="-1" id="tvTitle">Live TV</h1><p class="an-sub">News channels on the region, muted until you turn the sound on. Each one says who owns or funds it.</p><p id="tvLead" hidden></p></div><div class="acts workspace-actions" id="tvActs"></div>
   </header>
   <p class="note workspace-note" id="tvAsOf"></p><div id="tvWallMount" data-mount="tv"></div><div id="siteTV" hidden></div><div class="tvtiles" id="tvTiles"></div>
   <div class="tvgrid workspace-split">
@@ -936,7 +937,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <link rel="preload" href="changes.js?v=17baed07" as="script">
 <link rel="preload" href="events.js?v=80fe550f" as="script">
 <link rel="preload" href="implications.js?v=041639d7" as="script">
-<link rel="preload" href="tv.js?v=1d7f9cb4" as="script">
+<link rel="preload" href="tv.js?v=019f5a64" as="script">
 <link rel="preload" href="exposure.js?v=36feefec" as="script">
 <link rel="preload" href="storylines.js?v=af1e7986" as="script">
 <link rel="preload" href="wire-context.js?v=ec3bfab5" as="script">
@@ -1000,7 +1001,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <script src="changes.js?v=17baed07" defer onerror="this.remove()"></script>
 <script src="events.js?v=80fe550f" defer onerror="this.remove()"></script>
 <script src="implications.js?v=041639d7" defer onerror="this.remove()"></script>
-<script src="tv.js?v=1d7f9cb4" defer onerror="this.remove()"></script>
+<script src="tv.js?v=019f5a64" defer onerror="this.remove()"></script>
 <script src="exposure.js?v=36feefec" defer onerror="this.remove()"></script>
 <script src="storylines.js?v=af1e7986"></script>
 <script src="wire-context.js?v=ec3bfab5"></script>

@@ -6,8 +6,8 @@
 .tv-stage iframe, .tv-stage video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #000; object-fit: contain; }
 .tv-cover { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 8px; text-align: center; color: #e9ece6; background: #101311; }
 .tv-cover > b { font-size: var(--fs-md,14px); }
-.tv-cover .tv-play { background: var(--data, #62d6c1); border-color: var(--data, #62d6c1); color: var(--onData, #06262b); }
-.tv-cover .tv-play:hover { background: var(--data, #62d6c1); filter: brightness(1.08); }
+.tv-cover .tv-play { background: rgba(8,16,28,.4); border-color: #61e0c8; color: #61e0c8; }
+.tv-cover .tv-play:hover { background: rgba(97,224,200,.16); }
 .tv-cover-msg { margin: 0; font-size: var(--fs-sm,12px); color: #b8beb4; max-width: 34ch; }
 .tv-cover .btn:not(.tv-play) { background: transparent; color: #e9ece6; border-color: #6b7268; }
 .tv-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
@@ -84,19 +84,8 @@ html.tv-modern #siteTV, html.tv-modern #tvTiles { display: none !important; }
  #tvLanguage{max-width:39%}
 }
 
-/* Keep the news topic controls separate from the player controls. */
-.tv-news-card .tv-scopes { display: flex; flex-wrap: wrap; gap: 4px; padding: 6px 8px; }
-.tv-news-card .tv-hl { grid-template-columns: repeat(auto-fit,minmax(min(100%,360px),1fr)); gap: 0; }
-.tv-news-card .tv-hl li { min-width: 0; overflow-wrap: anywhere; padding: 8px 8px; align-content: start; gap: 4px; border-top: 1px solid var(--line); }
-.tv-news-card .tv-hl .empty { grid-column: 1/-1; color: var(--mute); }
-.tv-news-card .tv-src { font-size: var(--fs-sm,12px); }
-@media (min-width: 1200px) {
-  .tv-news-card .tv-hl { grid-template-columns: repeat(3,minmax(0,1fr)); }
-  .tv-news-card .tv-hl li:not(:nth-child(3n+1)) { border-inline-start: 1px solid var(--line); }
-  .tv-news-card { display: grid; grid-template-columns: 1fr auto; }
-  .tv-news-card :is(.ch,.tv-hl) { grid-column: 1/-1; }
-  .tv-news-card .desk-caption { align-self: center; }
-}
+.tv-for { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 0; padding: 6px 12px; border-bottom: 1px solid var(--line); color: var(--mute); font-size: var(--fs-sm,12px); }
+.tv-for[hidden] { display: none; }
 
 /* Today keeps the channel list alongside its funding label. */
 .today-tv .tv-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; }
