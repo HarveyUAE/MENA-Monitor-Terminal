@@ -1,38 +1,70 @@
 {
- "generated": "2026-12-29T09:01:04Z",
+ "generated": "2026-12-29T09:16:09Z",
  "alerts": [
   {
-   "key": "00203270de",
-   "eventId": "00203270de",
-   "title": "Qatari gas carrier struck by unidentified objects in Strait of Hormuz",
-   "theatre": "hormuz",
-   "tag": "Shipping",
+   "key": "75d6b773b7",
+   "eventId": "75d6b773b7",
+   "title": "Indian seafarer’s death in Hormuz attack: Consulate in Dubai offers support to family",
+   "theatre": "gulf",
+   "tag": "Conflict",
    "countries": [
-    "QA"
+    "AE",
+    "IN"
    ],
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 6,
+    "newsrooms": 2,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Al Jazeera English",
-     "Doha News"
+     "Gulf News",
+     "The National"
     ],
-    "outlets": 7,
+    "outlets": 2,
     "origins": 0,
-    "independentCount": 6,
+    "independentCount": 2,
     "provenance": true,
     "contestChecked": true,
-    "label": "Corroborated by 6 newsrooms"
+    "label": "Corroborated by 2 newsrooms"
    },
-   "phase": "sustained",
+   "phase": "developing",
    "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-29T05:43:22Z",
-   "updated": "2026-12-29T08:45:55Z",
-   "url": "https://www.aljazeera.com/news/2026/12/29/qatari-gas-carrier-struck-by-unidentified-objects-in-strait-of-hormuz?traffic_source=rss"
+   "label": "GCC security",
+   "first": "2026-12-29T08:00:13Z",
+   "updated": "2026-12-29T09:06:13Z",
+   "url": "https://gulfnews.com/uae/indian-seafarers-death-in-hormuz-attack-consulate-in-dubai-offers-support-to-family-1.500799230"
+  },
+  {
+   "key": "d3f8c97def",
+   "eventId": "d3f8c97def",
+   "title": "Palestine voices solidarity with Cuba, calls for de-escalation",
+   "theatre": "levant",
+   "tag": "Other",
+   "countries": [
+    "PS"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "State media only",
+    "contestChecked": true,
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-29T09:02:50Z",
+   "updated": "2026-12-29T09:02:50Z",
+   "url": "https://www.aa.com.tr/en/middle-east/palestine-voices-solidarity-with-cuba-calls-for-de-escalation/4174378"
   },
   {
    "key": "2093fee648",
@@ -53,7 +85,7 @@
     "confirmers": [
      "Reuters"
     ],
-    "outlets": 2,
+    "outlets": 3,
     "origins": 1,
     "independentCount": 1,
     "provenance": true,
@@ -64,8 +96,108 @@
    "reason": "developing",
    "label": "",
    "first": "2026-12-29T07:46:32Z",
-   "updated": "2026-12-29T08:39:34Z",
+   "updated": "2026-12-29T09:01:32Z",
    "url": "https://www.al-monitor.com/originals/2026/12/south-korean-parliament-approves-expanded-naval-mission-near-hormuz"
+  },
+  {
+   "key": "2597259f18",
+   "eventId": "2597259f18",
+   "title": "Ghalibaf says Hezbollah has 'legitimate right' to retaliate for assassination of its military chief",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "LB"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "L'Orient Today"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "Ghalibaf",
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-29T08:56:53Z",
+   "updated": "2026-12-29T08:56:53Z",
+   "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQaVFFUWlPeEJDUzREOVBpYXRtSEFac2UwdjJYRnQ0dkVMZHBNcG5WSUNaVGlVVVdGa2lsOTU5T3RwM19jNVI0VWY2NlhNSVJ0al9EVER0b3g5TXJEMlhuYS12d1cwYlFxa1J6b2FyVzhkdS1JMEczZTAtZlhlUmg0MDA3QWNrOEdrRGJ2SHRjZEpPV1VoNXRvZDRwUzZFY1JaZjlOX28yRUpVQTNEZVI0NWh4Q2xpaWJXeVAyaHAwNThPeW9ZTm04RTExRE1oUEx2SGFrSlZPc2NvSXhRczhHeDg1X2c?oc=5"
+  },
+  {
+   "key": "ec0ccae5ef",
+   "eventId": "ec0ccae5ef",
+   "title": "Araghchi: Iran Ready To Help Resolve Iraq Disputes, Calls US 'Rogue' Over Cuba Strike",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IQ",
+    "IR",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Kurdistan24"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-29T08:49:06Z",
+   "updated": "2026-12-29T08:49:06Z",
+   "url": "https://www.kurdistan24.net/en/story/963618/araghchi-iran-ready-to-help-resolve-iraq-disputes-calls-us-rogue-over-cuba-strike"
+  },
+  {
+   "key": "00203270de",
+   "eventId": "00203270de",
+   "title": "Qatari gas carrier struck by unidentified objects in Strait of Hormuz",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "QA"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 6,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Al Jazeera English",
+     "Doha News"
+    ],
+    "outlets": 6,
+    "origins": 0,
+    "independentCount": 6,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 6 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-29T05:43:22Z",
+   "updated": "2026-12-29T08:45:55Z",
+   "url": "https://www.aljazeera.com/news/2026/12/29/qatari-gas-carrier-struck-by-unidentified-objects-in-strait-of-hormuz?traffic_source=rss"
   },
   {
    "key": "c9ed342c53",
@@ -134,17 +266,16 @@
   {
    "key": "55bb166c07",
    "eventId": "55bb166c07",
-   "title": "Iran’s Revolutionary Guard Navy says 3 tankers hit sea mines in Strait of Hormuz",
+   "title": "IRGC claims three tankers struck naval mines near Strait of Hormuz",
    "theatre": "hormuz",
    "tag": "Shipping",
    "countries": [
     "IR",
-    "QA",
-    "OM"
+    "QA"
    ],
    "severity": 4,
    "evidence": {
-    "status": "attributed",
+    "status": "claimed",
     "newsrooms": 2,
     "partisanOnly": false,
     "official": false,
@@ -152,20 +283,20 @@
      "Kurdistan24",
      "Arab Times"
     ],
-    "outlets": 4,
+    "outlets": 3,
     "origins": 0,
-    "speaker": "Iran’s Revolutionary Guard Navy",
+    "speaker": "IRGC",
     "independentCount": 2,
     "provenance": true,
     "contestChecked": true,
-    "label": "Attributed to Iran’s Revolutionary Guard Navy, not independently confirmed"
+    "label": "Claim, not confirmed"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2026-12-29T04:34:25Z",
    "updated": "2026-12-29T08:21:00Z",
-   "url": "https://www.aa.com.tr/en/middle-east/iran-s-revolutionary-guard-navy-says-3-tankers-hit-sea-mines-in-strait-of-hormuz/4174120"
+   "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBYY2dleVA0RmV2N3NmZTFuTGhvMEdtQTZWS1VKbWNlX3lyeHdvdjIxR0lBaXlxeGczanlET1djT1hiLWlmZ05aVG5yOV9rdUpFWHc?oc=5"
   },
   {
    "key": "b4e3854c2b",
@@ -201,39 +332,6 @@
    "url": "https://www.egyptindependent.com/israeli-occupation-forces-kill-10-year-old-palestinian-girl-in-gaza/"
   },
   {
-   "key": "75d6b773b7",
-   "eventId": "75d6b773b7",
-   "title": "Indian seafarer’s death in Hormuz attack: Consulate in Dubai offers support to family",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "AE",
-    "IN"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-29T08:00:13Z",
-   "updated": "2026-12-29T08:00:13Z",
-   "url": "https://gulfnews.com/uae/indian-seafarers-death-in-hormuz-attack-consulate-in-dubai-offers-support-to-family-1.500799230"
-  },
-  {
    "key": "cea8999b55",
    "eventId": "cffd0ba2a1",
    "title": "Death toll in Gaza Strip reaches 75,000, health ministry says",
@@ -247,17 +345,17 @@
    "severity": 5,
    "evidence": {
     "status": "attributed",
-    "newsrooms": 9,
+    "newsrooms": 10,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "France 24",
      "Haaretz"
     ],
-    "outlets": 14,
+    "outlets": 15,
     "origins": 1,
     "speaker": "health ministry",
-    "independentCount": 9,
+    "independentCount": 10,
     "provenance": true,
     "contestChecked": true,
     "label": "Attributed to health ministry, not independently confirmed"
@@ -399,40 +497,6 @@
    "first": "2026-12-29T07:57:27Z",
    "updated": "2026-12-29T07:57:27Z",
    "url": "https://www.khaleejtimes.com/world/gulf/kuwait-arrests-8-locking-up-18-domestic-workers-basement"
-  },
-  {
-   "key": "89abd0dc5f",
-   "eventId": "89abd0dc5f",
-   "title": "Hezbollah took advantage of Assad's fall to loot weapons, recruit Syrian chemical weapons experts -- NYT",
-   "theatre": "lebanon",
-   "tag": "Politics",
-   "countries": [
-    "LB",
-    "SY"
-   ],
-   "severity": 1,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Times of Israel",
-     "Ynetnews"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 2 newsrooms"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-29T07:11:52Z",
-   "updated": "2026-12-29T07:45:52Z",
-   "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPelBSN2dwekJDam5QSGI4UFg4MU9FSTN0dW5PZERlbldRaUhMbXFybGJWc29QMTJ2aUFFZ0paaVVRQWt1YjVnX0M5X0Z3akVsdXNMd0lLTERBNzFoclAzTzNqa1pTZkRhdEhKalN4OEFNN2s1X3c4aGNGUjJPcG9kUDZhYzRPZEJHcVNGZl9YbkZiN1I4ZUZwQUpzdU01ZUs0UmNldmpRT1ZZTktFUkVGb1hlaU1yY1NXNkpyLTMxUVUtT18ydGhqWjhTdnh5SENaMTJsRTFDOGIzWTBwRFE?oc=5"
   },
   {
    "key": "6d003888be",
@@ -600,38 +664,6 @@
    "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQV2NoR0FWcDU3VlM0RDZZTllLRmNYWHJpTnhzWTdOMXF0VlVhWS1IU2JXYXlFUm1kNU0zSnd5aTZ6VlFfTk9WUHBBZkdIeU05OE9GNFdncnY0ME1XTFVaVlRsWlFrYnlQYnZsbkVjMGZmdXFnUnhnWnlybmcwZmFKNjBJUmlXQWRoWE5uSVQ2WTIwOWpZV0h5T0tBTnd4QnBPUFQ5LVhKUmdRN1FXRmUzLTNobUJrc3FmcUROY1VDVkpjODQ?oc=5"
   },
   {
-   "key": "d1907f3e25",
-   "eventId": "d1907f3e25",
-   "title": "US seeking to cover up its failure on Iran by attacking Cuba",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "State media only",
-    "contestChecked": true,
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-29T07:08:04Z",
-   "updated": "2026-12-29T07:08:04Z",
-   "url": "https://en.mehrnews.com/news/250445/US-seeking-to-cover-up-its-failure-on-Iran-by-attacking-Cuba"
-  },
-  {
    "key": "4578d0e199",
    "eventId": "4578d0e199",
    "title": "Iran war latest: Drone attack kills Indian sailor on Antigua and Barbuda-flagged ship",
@@ -672,24 +704,25 @@
    "tag": "Shipping",
    "countries": [
     "IR",
-    "US"
+    "US",
+    "OM"
    ],
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 5,
+    "newsrooms": 6,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "gCaptain",
-     "Khaleej Times"
+     "Gulf News"
     ],
-    "outlets": 5,
+    "outlets": 6,
     "origins": 0,
-    "independentCount": 5,
+    "independentCount": 6,
     "provenance": true,
     "contestChecked": true,
-    "label": "Corroborated by 5 newsrooms"
+    "label": "Corroborated by 6 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
@@ -969,38 +1002,6 @@
    "first": "2026-12-28T17:33:00Z",
    "updated": "2026-12-28T17:33:00Z",
    "url": "https://www.middleeasteye.net/live-blog/live-blog-update/saudi-attacks-targeted-civilians-killed-children-yemen-houthis-say"
-  },
-  {
-   "key": "58cc04ce8c",
-   "eventId": "58cc04ce8c",
-   "title": "Fears mount over imminent execution of two Iranian prisoners",
-   "theatre": "iran",
-   "tag": "Other",
-   "countries": [
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Rudaw"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-28T17:15:50Z",
-   "updated": "2026-12-28T17:15:50Z",
-   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQcjg4S29fZ3FGdVRreGpiUE1nSGhxSC11Ri1TM0lFenU2R3ViM19DRXdfRk9nZG5PX1ZORnJYc3pGenRkb3BNRjIxZzRYNHR6VlI5NEVGR0RnR3hFX3NEOFJ0R3U2dWRkQ2hnS3V6VWZCTHFpSlZmcjdEdlRQVXhCajk2dEJWSm9rNUdRV3AyaXpMU29CZ1RtcnNrR1R3UTBLbVRvTWJ1d0hmbnhIUXd5N1BYX1A?oc=5"
   }
  ]
 }
