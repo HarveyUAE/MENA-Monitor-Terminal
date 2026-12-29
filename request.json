@@ -2,168 +2,280 @@
  "shots": [
   {
    "hash": "markets",
-   "w": 1440,
-   "js": "(()=>{const R=Date,off=40*864e5;class F extends R{constructor(...a){if(a.length)super(...a);else super(R.now()+off)}static now(){return R.now()+off}}window.Date=F;try{drawChoke()}catch(e){};document.dispatchEvent(new Event(\"mena:prices\"));return JSON.stringify({t:marketTitle.textContent,s:marketSub.textContent,also:marketAlsoList.innerText,ladder:document.querySelector(\"#cpLadder\")?.innerText.slice(0,500),row:document.querySelector(\"#commodityRows tr\")?.innerText})})()",
+   "w": 600,
+   "h": 900,
+   "name": "w-markets-600",
+   "js": "[...document.querySelectorAll('.mkt,.mk-be,.mk-straits,.an-table')].filter(t=>t.offsetWidth).map(t=>[t.id||t.className,Math.round(t.getBoundingClientRect().width),Math.round(t.closest('.card').getBoundingClientRect().width),Math.round(t.getBoundingClientRect().right-t.closest('.card').getBoundingClientRect().right)])",
    "noshot": true,
-   "name": "late-ov"
-  },
-  {
-   "hash": "markets/chokepoints",
-   "w": 1440,
-   "js": "(()=>{const R=Date,off=40*864e5;class F extends R{constructor(...a){if(a.length)super(...a);else super(R.now()+off)}static now(){return R.now()+off}}window.Date=F;try{drawChoke()}catch(e){};document.dispatchEvent(new Event(\"mena:prices\"));return JSON.stringify({t:marketTitle.textContent,s:marketSub.textContent,also:marketAlsoList.innerText,ladder:document.querySelector(\"#cpLadder\")?.innerText.slice(0,500),row:document.querySelector(\"#commodityRows tr\")?.innerText})})()",
-   "noshot": true,
-   "name": "late-cp"
+   "wait": 3500
   },
   {
    "hash": "markets/indices",
-   "w": 1440,
-   "js": "(()=>{const R=Date,off=40*864e5;class F extends R{constructor(...a){if(a.length)super(...a);else super(R.now()+off)}static now(){return R.now()+off}}window.Date=F;try{drawChoke()}catch(e){};document.dispatchEvent(new Event(\"mena:prices\"));return JSON.stringify({t:marketTitle.textContent,s:marketSub.textContent,also:marketAlsoList.innerText,ladder:document.querySelector(\"#cpLadder\")?.innerText.slice(0,500),row:document.querySelector(\"#commodityRows tr\")?.innerText})})()",
+   "w": 600,
+   "h": 900,
+   "name": "w-indices-600",
+   "js": "[...document.querySelectorAll('.mkt,.mk-be,.mk-straits,.an-table')].filter(t=>t.offsetWidth).map(t=>[t.id||t.className,Math.round(t.getBoundingClientRect().width),Math.round(t.closest('.card').getBoundingClientRect().width),Math.round(t.getBoundingClientRect().right-t.closest('.card').getBoundingClientRect().right)])",
    "noshot": true,
-   "name": "late-ix"
+   "wait": 3500
   },
   {
-   "hash": "markets/oil",
-   "w": 1440,
-   "js": "(()=>JSON.stringify({m:document.querySelector(\"[data-market]\")?.dataset.market,cur:document.querySelector(\"#marketNav [aria-current]\")?.textContent,pick:marketPicker.value,t:marketTitle.textContent,s:marketSub.textContent,loc:location.hash,drawer:document.querySelector(\"#drawer[open],#drawer:not([hidden])\")?.innerText?.slice(0,60)}))()",
+   "hash": "markets/commodities",
+   "w": 600,
+   "h": 900,
+   "name": "w-commodities-600",
+   "js": "[...document.querySelectorAll('.mkt,.mk-be,.mk-straits,.an-table')].filter(t=>t.offsetWidth).map(t=>[t.id||t.className,Math.round(t.getBoundingClientRect().width),Math.round(t.closest('.card').getBoundingClientRect().width),Math.round(t.getBoundingClientRect().right-t.closest('.card').getBoundingClientRect().right)])",
    "noshot": true,
-   "name": "markets-oil"
+   "wait": 3500
   },
   {
-   "hash": "markets/gas",
-   "w": 1440,
-   "js": "(()=>JSON.stringify({m:document.querySelector(\"[data-market]\")?.dataset.market,cur:document.querySelector(\"#marketNav [aria-current]\")?.textContent,pick:marketPicker.value,t:marketTitle.textContent,s:marketSub.textContent,loc:location.hash,drawer:document.querySelector(\"#drawer[open],#drawer:not([hidden])\")?.innerText?.slice(0,60)}))()",
+   "hash": "markets",
+   "w": 768,
+   "h": 900,
+   "name": "w-markets-768",
+   "js": "[...document.querySelectorAll('.mkt,.mk-be,.mk-straits,.an-table')].filter(t=>t.offsetWidth).map(t=>[t.id||t.className,Math.round(t.getBoundingClientRect().width),Math.round(t.closest('.card').getBoundingClientRect().width),Math.round(t.getBoundingClientRect().right-t.closest('.card').getBoundingClientRect().right)])",
    "noshot": true,
-   "name": "markets-gas"
+   "wait": 3500
   },
   {
-   "hash": "sources/chokepoints",
-   "w": 1440,
-   "js": "(()=>JSON.stringify({m:document.querySelector(\"[data-market]\")?.dataset.market,cur:document.querySelector(\"#marketNav [aria-current]\")?.textContent,pick:marketPicker.value,t:marketTitle.textContent,s:marketSub.textContent,loc:location.hash,drawer:document.querySelector(\"#drawer[open],#drawer:not([hidden])\")?.innerText?.slice(0,60)}))()",
+   "hash": "markets/indices",
+   "w": 768,
+   "h": 900,
+   "name": "w-indices-768",
+   "js": "[...document.querySelectorAll('.mkt,.mk-be,.mk-straits,.an-table')].filter(t=>t.offsetWidth).map(t=>[t.id||t.className,Math.round(t.getBoundingClientRect().width),Math.round(t.closest('.card').getBoundingClientRect().width),Math.round(t.getBoundingClientRect().right-t.closest('.card').getBoundingClientRect().right)])",
    "noshot": true,
-   "name": "sources-chokepoints"
+   "wait": 3500
   },
   {
-   "hash": "markets/shipping",
-   "w": 1440,
-   "js": "(()=>JSON.stringify({m:document.querySelector(\"[data-market]\")?.dataset.market,cur:document.querySelector(\"#marketNav [aria-current]\")?.textContent,pick:marketPicker.value,t:marketTitle.textContent,s:marketSub.textContent,loc:location.hash,drawer:document.querySelector(\"#drawer[open],#drawer:not([hidden])\")?.innerText?.slice(0,60)}))()",
+   "hash": "markets/commodities",
+   "w": 768,
+   "h": 900,
+   "name": "w-commodities-768",
+   "js": "[...document.querySelectorAll('.mkt,.mk-be,.mk-straits,.an-table')].filter(t=>t.offsetWidth).map(t=>[t.id||t.className,Math.round(t.getBoundingClientRect().width),Math.round(t.closest('.card').getBoundingClientRect().width),Math.round(t.getBoundingClientRect().right-t.closest('.card').getBoundingClientRect().right)])",
    "noshot": true,
-   "name": "markets-shipping"
+   "wait": 3500
   },
   {
-   "hash": "markets/credit",
-   "w": 1440,
-   "js": "(()=>JSON.stringify({m:document.querySelector(\"[data-market]\")?.dataset.market,cur:document.querySelector(\"#marketNav [aria-current]\")?.textContent,pick:marketPicker.value,t:marketTitle.textContent,s:marketSub.textContent,loc:location.hash,drawer:document.querySelector(\"#drawer[open],#drawer:not([hidden])\")?.innerText?.slice(0,60)}))()",
+   "hash": "markets",
+   "w": 840,
+   "h": 900,
+   "name": "w-markets-840",
+   "js": "[...document.querySelectorAll('.mkt,.mk-be,.mk-straits,.an-table')].filter(t=>t.offsetWidth).map(t=>[t.id||t.className,Math.round(t.getBoundingClientRect().width),Math.round(t.closest('.card').getBoundingClientRect().width),Math.round(t.getBoundingClientRect().right-t.closest('.card').getBoundingClientRect().right)])",
    "noshot": true,
-   "name": "markets-credit"
+   "wait": 3500
   },
   {
-   "hash": "markets/equities",
-   "w": 1440,
-   "js": "(()=>JSON.stringify({m:document.querySelector(\"[data-market]\")?.dataset.market,cur:document.querySelector(\"#marketNav [aria-current]\")?.textContent,pick:marketPicker.value,t:marketTitle.textContent,s:marketSub.textContent,loc:location.hash,drawer:document.querySelector(\"#drawer[open],#drawer:not([hidden])\")?.innerText?.slice(0,60)}))()",
+   "hash": "markets/indices",
+   "w": 840,
+   "h": 900,
+   "name": "w-indices-840",
+   "js": "[...document.querySelectorAll('.mkt,.mk-be,.mk-straits,.an-table')].filter(t=>t.offsetWidth).map(t=>[t.id||t.className,Math.round(t.getBoundingClientRect().width),Math.round(t.closest('.card').getBoundingClientRect().width),Math.round(t.getBoundingClientRect().right-t.closest('.card').getBoundingClientRect().right)])",
    "noshot": true,
-   "name": "markets-equities"
+   "wait": 3500
   },
   {
-   "hash": "commodities",
-   "w": 1440,
-   "js": "(()=>JSON.stringify({m:document.querySelector(\"[data-market]\")?.dataset.market,cur:document.querySelector(\"#marketNav [aria-current]\")?.textContent,pick:marketPicker.value,t:marketTitle.textContent,s:marketSub.textContent,loc:location.hash,drawer:document.querySelector(\"#drawer[open],#drawer:not([hidden])\")?.innerText?.slice(0,60)}))()",
+   "hash": "markets/commodities",
+   "w": 840,
+   "h": 900,
+   "name": "w-commodities-840",
+   "js": "[...document.querySelectorAll('.mkt,.mk-be,.mk-straits,.an-table')].filter(t=>t.offsetWidth).map(t=>[t.id||t.className,Math.round(t.getBoundingClientRect().width),Math.round(t.closest('.card').getBoundingClientRect().width),Math.round(t.getBoundingClientRect().right-t.closest('.card').getBoundingClientRect().right)])",
    "noshot": true,
-   "name": "commodities"
+   "wait": 3500
   },
   {
-   "hash": "scenarios/calendar",
-   "w": 1440,
-   "js": "(()=>JSON.stringify({m:document.querySelector(\"[data-market]\")?.dataset.market,cur:document.querySelector(\"#marketNav [aria-current]\")?.textContent,pick:marketPicker.value,t:marketTitle.textContent,s:marketSub.textContent,loc:location.hash,drawer:document.querySelector(\"#drawer[open],#drawer:not([hidden])\")?.innerText?.slice(0,60)}))()",
+   "hash": "markets",
+   "w": 1024,
+   "h": 900,
+   "name": "w-markets-1024",
+   "js": "[...document.querySelectorAll('.mkt,.mk-be,.mk-straits,.an-table')].filter(t=>t.offsetWidth).map(t=>[t.id||t.className,Math.round(t.getBoundingClientRect().width),Math.round(t.closest('.card').getBoundingClientRect().width),Math.round(t.getBoundingClientRect().right-t.closest('.card').getBoundingClientRect().right)])",
    "noshot": true,
-   "name": "scenarios-calendar"
+   "wait": 3500
   },
   {
-   "hash": "markets/chart/brent",
-   "w": 1440,
-   "js": "(()=>JSON.stringify({m:document.querySelector(\"[data-market]\")?.dataset.market,cur:document.querySelector(\"#marketNav [aria-current]\")?.textContent,pick:marketPicker.value,t:marketTitle.textContent,s:marketSub.textContent,loc:location.hash,drawer:document.querySelector(\"#drawer[open],#drawer:not([hidden])\")?.innerText?.slice(0,60)}))()",
+   "hash": "markets/indices",
+   "w": 1024,
+   "h": 900,
+   "name": "w-indices-1024",
+   "js": "[...document.querySelectorAll('.mkt,.mk-be,.mk-straits,.an-table')].filter(t=>t.offsetWidth).map(t=>[t.id||t.className,Math.round(t.getBoundingClientRect().width),Math.round(t.closest('.card').getBoundingClientRect().width),Math.round(t.getBoundingClientRect().right-t.closest('.card').getBoundingClientRect().right)])",
    "noshot": true,
-   "name": "markets-chart-brent"
+   "wait": 3500
   },
   {
-   "hash": "markets/chart/compare",
-   "w": 1440,
-   "js": "(()=>JSON.stringify({m:document.querySelector(\"[data-market]\")?.dataset.market,cur:document.querySelector(\"#marketNav [aria-current]\")?.textContent,pick:marketPicker.value,t:marketTitle.textContent,s:marketSub.textContent,loc:location.hash,drawer:document.querySelector(\"#drawer[open],#drawer:not([hidden])\")?.innerText?.slice(0,60)}))()",
+   "hash": "markets/commodities",
+   "w": 1024,
+   "h": 900,
+   "name": "w-commodities-1024",
+   "js": "[...document.querySelectorAll('.mkt,.mk-be,.mk-straits,.an-table')].filter(t=>t.offsetWidth).map(t=>[t.id||t.className,Math.round(t.getBoundingClientRect().width),Math.round(t.closest('.card').getBoundingClientRect().width),Math.round(t.getBoundingClientRect().right-t.closest('.card').getBoundingClientRect().right)])",
    "noshot": true,
-   "name": "markets-chart-compare"
+   "wait": 3500
+  },
+  {
+   "hash": "markets",
+   "w": 1200,
+   "h": 900,
+   "name": "w-markets-1200",
+   "js": "[...document.querySelectorAll('.mkt,.mk-be,.mk-straits,.an-table')].filter(t=>t.offsetWidth).map(t=>[t.id||t.className,Math.round(t.getBoundingClientRect().width),Math.round(t.closest('.card').getBoundingClientRect().width),Math.round(t.getBoundingClientRect().right-t.closest('.card').getBoundingClientRect().right)])",
+   "noshot": true,
+   "wait": 3500
+  },
+  {
+   "hash": "markets/indices",
+   "w": 1200,
+   "h": 900,
+   "name": "w-indices-1200",
+   "js": "[...document.querySelectorAll('.mkt,.mk-be,.mk-straits,.an-table')].filter(t=>t.offsetWidth).map(t=>[t.id||t.className,Math.round(t.getBoundingClientRect().width),Math.round(t.closest('.card').getBoundingClientRect().width),Math.round(t.getBoundingClientRect().right-t.closest('.card').getBoundingClientRect().right)])",
+   "noshot": true,
+   "wait": 3500
+  },
+  {
+   "hash": "markets/commodities",
+   "w": 1200,
+   "h": 900,
+   "name": "w-commodities-1200",
+   "js": "[...document.querySelectorAll('.mkt,.mk-be,.mk-straits,.an-table')].filter(t=>t.offsetWidth).map(t=>[t.id||t.className,Math.round(t.getBoundingClientRect().width),Math.round(t.closest('.card').getBoundingClientRect().width),Math.round(t.getBoundingClientRect().right-t.closest('.card').getBoundingClientRect().right)])",
+   "noshot": true,
+   "wait": 3500
+  },
+  {
+   "hash": "markets",
+   "w": 1280,
+   "h": 900,
+   "name": "w-markets-1280",
+   "js": "[...document.querySelectorAll('.mkt,.mk-be,.mk-straits,.an-table')].filter(t=>t.offsetWidth).map(t=>[t.id||t.className,Math.round(t.getBoundingClientRect().width),Math.round(t.closest('.card').getBoundingClientRect().width),Math.round(t.getBoundingClientRect().right-t.closest('.card').getBoundingClientRect().right)])",
+   "noshot": true,
+   "wait": 3500
+  },
+  {
+   "hash": "markets/indices",
+   "w": 1280,
+   "h": 900,
+   "name": "w-indices-1280",
+   "js": "[...document.querySelectorAll('.mkt,.mk-be,.mk-straits,.an-table')].filter(t=>t.offsetWidth).map(t=>[t.id||t.className,Math.round(t.getBoundingClientRect().width),Math.round(t.closest('.card').getBoundingClientRect().width),Math.round(t.getBoundingClientRect().right-t.closest('.card').getBoundingClientRect().right)])",
+   "noshot": true,
+   "wait": 3500
+  },
+  {
+   "hash": "markets/commodities",
+   "w": 1280,
+   "h": 900,
+   "name": "w-commodities-1280",
+   "js": "[...document.querySelectorAll('.mkt,.mk-be,.mk-straits,.an-table')].filter(t=>t.offsetWidth).map(t=>[t.id||t.className,Math.round(t.getBoundingClientRect().width),Math.round(t.closest('.card').getBoundingClientRect().width),Math.round(t.getBoundingClientRect().right-t.closest('.card').getBoundingClientRect().right)])",
+   "noshot": true,
+   "wait": 3500
+  },
+  {
+   "hash": "markets",
+   "w": 1366,
+   "h": 900,
+   "name": "w-markets-1366",
+   "js": "[...document.querySelectorAll('.mkt,.mk-be,.mk-straits,.an-table')].filter(t=>t.offsetWidth).map(t=>[t.id||t.className,Math.round(t.getBoundingClientRect().width),Math.round(t.closest('.card').getBoundingClientRect().width),Math.round(t.getBoundingClientRect().right-t.closest('.card').getBoundingClientRect().right)])",
+   "noshot": true,
+   "wait": 3500
+  },
+  {
+   "hash": "markets/indices",
+   "w": 1366,
+   "h": 900,
+   "name": "w-indices-1366",
+   "js": "[...document.querySelectorAll('.mkt,.mk-be,.mk-straits,.an-table')].filter(t=>t.offsetWidth).map(t=>[t.id||t.className,Math.round(t.getBoundingClientRect().width),Math.round(t.closest('.card').getBoundingClientRect().width),Math.round(t.getBoundingClientRect().right-t.closest('.card').getBoundingClientRect().right)])",
+   "noshot": true,
+   "wait": 3500
+  },
+  {
+   "hash": "markets/commodities",
+   "w": 1366,
+   "h": 900,
+   "name": "w-commodities-1366",
+   "js": "[...document.querySelectorAll('.mkt,.mk-be,.mk-straits,.an-table')].filter(t=>t.offsetWidth).map(t=>[t.id||t.className,Math.round(t.getBoundingClientRect().width),Math.round(t.closest('.card').getBoundingClientRect().width),Math.round(t.getBoundingClientRect().right-t.closest('.card').getBoundingClientRect().right)])",
+   "noshot": true,
+   "wait": 3500
   },
   {
    "hash": "markets",
    "w": 1440,
-   "js": "(()=>JSON.stringify({t:marketTitle.textContent,s:marketSub.textContent,over:document.documentElement.scrollWidth-innerWidth,heads:[...document.querySelectorAll(\".view:not([hidden]) :is(h1,h2,h3)\")].filter(h=>h.offsetWidth).map(h=>h.tagName+\":\"+h.textContent.trim().slice(0,60)),bars:[...document.querySelectorAll(\"#mkCom .mk-bar\")].map(b=>b.closest(\"tr\").querySelector(\"th\").textContent.trim().slice(0,24)+\" \"+b.style.getPropertyValue(\"--move\")+\" \"+b.parentElement.textContent.trim())}))()",
-   "name": "markets-1440"
+   "h": 900,
+   "name": "w-markets-1440",
+   "js": "[...document.querySelectorAll('.mkt,.mk-be,.mk-straits,.an-table')].filter(t=>t.offsetWidth).map(t=>[t.id||t.className,Math.round(t.getBoundingClientRect().width),Math.round(t.closest('.card').getBoundingClientRect().width),Math.round(t.getBoundingClientRect().right-t.closest('.card').getBoundingClientRect().right)])",
+   "noshot": true,
+   "wait": 3500
+  },
+  {
+   "hash": "markets/indices",
+   "w": 1440,
+   "h": 900,
+   "name": "w-indices-1440",
+   "js": "[...document.querySelectorAll('.mkt,.mk-be,.mk-straits,.an-table')].filter(t=>t.offsetWidth).map(t=>[t.id||t.className,Math.round(t.getBoundingClientRect().width),Math.round(t.closest('.card').getBoundingClientRect().width),Math.round(t.getBoundingClientRect().right-t.closest('.card').getBoundingClientRect().right)])",
+   "noshot": true,
+   "wait": 3500
+  },
+  {
+   "hash": "markets/commodities",
+   "w": 1440,
+   "h": 900,
+   "name": "w-commodities-1440",
+   "js": "[...document.querySelectorAll('.mkt,.mk-be,.mk-straits,.an-table')].filter(t=>t.offsetWidth).map(t=>[t.id||t.className,Math.round(t.getBoundingClientRect().width),Math.round(t.closest('.card').getBoundingClientRect().width),Math.round(t.getBoundingClientRect().right-t.closest('.card').getBoundingClientRect().right)])",
+   "noshot": true,
+   "wait": 3500
   },
   {
    "hash": "markets",
-   "w": 390,
-   "js": "(()=>JSON.stringify({t:marketTitle.textContent,s:marketSub.textContent,over:document.documentElement.scrollWidth-innerWidth,heads:[...document.querySelectorAll(\".view:not([hidden]) :is(h1,h2,h3)\")].filter(h=>h.offsetWidth).map(h=>h.tagName+\":\"+h.textContent.trim().slice(0,60)),bars:[...document.querySelectorAll(\"#mkCom .mk-bar\")].map(b=>b.closest(\"tr\").querySelector(\"th\").textContent.trim().slice(0,24)+\" \"+b.style.getPropertyValue(\"--move\")+\" \"+b.parentElement.textContent.trim())}))()",
-   "name": "markets-390"
+   "w": 1600,
+   "h": 900,
+   "name": "w-markets-1600",
+   "js": "[...document.querySelectorAll('.mkt,.mk-be,.mk-straits,.an-table')].filter(t=>t.offsetWidth).map(t=>[t.id||t.className,Math.round(t.getBoundingClientRect().width),Math.round(t.closest('.card').getBoundingClientRect().width),Math.round(t.getBoundingClientRect().right-t.closest('.card').getBoundingClientRect().right)])",
+   "noshot": true,
+   "wait": 3500
   },
   {
    "hash": "markets/indices",
-   "w": 1440,
-   "js": "(()=>JSON.stringify({t:marketTitle.textContent,s:marketSub.textContent,over:document.documentElement.scrollWidth-innerWidth,heads:[...document.querySelectorAll(\".view:not([hidden]) :is(h1,h2,h3)\")].filter(h=>h.offsetWidth).map(h=>h.tagName+\":\"+h.textContent.trim().slice(0,60)),bars:[...document.querySelectorAll(\"#mkCom .mk-bar\")].map(b=>b.closest(\"tr\").querySelector(\"th\").textContent.trim().slice(0,24)+\" \"+b.style.getPropertyValue(\"--move\")+\" \"+b.parentElement.textContent.trim())}))()",
-   "name": "markets-indices-1440"
+   "w": 1600,
+   "h": 900,
+   "name": "w-indices-1600",
+   "js": "[...document.querySelectorAll('.mkt,.mk-be,.mk-straits,.an-table')].filter(t=>t.offsetWidth).map(t=>[t.id||t.className,Math.round(t.getBoundingClientRect().width),Math.round(t.closest('.card').getBoundingClientRect().width),Math.round(t.getBoundingClientRect().right-t.closest('.card').getBoundingClientRect().right)])",
+   "noshot": true,
+   "wait": 3500
+  },
+  {
+   "hash": "markets/commodities",
+   "w": 1600,
+   "h": 900,
+   "name": "w-commodities-1600",
+   "js": "[...document.querySelectorAll('.mkt,.mk-be,.mk-straits,.an-table')].filter(t=>t.offsetWidth).map(t=>[t.id||t.className,Math.round(t.getBoundingClientRect().width),Math.round(t.closest('.card').getBoundingClientRect().width),Math.round(t.getBoundingClientRect().right-t.closest('.card').getBoundingClientRect().right)])",
+   "noshot": true,
+   "wait": 3500
+  },
+  {
+   "hash": "markets",
+   "w": 1920,
+   "h": 900,
+   "name": "w-markets-1920",
+   "js": "[...document.querySelectorAll('.mkt,.mk-be,.mk-straits,.an-table')].filter(t=>t.offsetWidth).map(t=>[t.id||t.className,Math.round(t.getBoundingClientRect().width),Math.round(t.closest('.card').getBoundingClientRect().width),Math.round(t.getBoundingClientRect().right-t.closest('.card').getBoundingClientRect().right)])",
+   "noshot": true,
+   "wait": 3500
   },
   {
    "hash": "markets/indices",
-   "w": 390,
-   "js": "(()=>JSON.stringify({t:marketTitle.textContent,s:marketSub.textContent,over:document.documentElement.scrollWidth-innerWidth,heads:[...document.querySelectorAll(\".view:not([hidden]) :is(h1,h2,h3)\")].filter(h=>h.offsetWidth).map(h=>h.tagName+\":\"+h.textContent.trim().slice(0,60)),bars:[...document.querySelectorAll(\"#mkCom .mk-bar\")].map(b=>b.closest(\"tr\").querySelector(\"th\").textContent.trim().slice(0,24)+\" \"+b.style.getPropertyValue(\"--move\")+\" \"+b.parentElement.textContent.trim())}))()",
-   "name": "markets-indices-390"
+   "w": 1920,
+   "h": 900,
+   "name": "w-indices-1920",
+   "js": "[...document.querySelectorAll('.mkt,.mk-be,.mk-straits,.an-table')].filter(t=>t.offsetWidth).map(t=>[t.id||t.className,Math.round(t.getBoundingClientRect().width),Math.round(t.closest('.card').getBoundingClientRect().width),Math.round(t.getBoundingClientRect().right-t.closest('.card').getBoundingClientRect().right)])",
+   "noshot": true,
+   "wait": 3500
   },
   {
    "hash": "markets/commodities",
-   "w": 1440,
-   "js": "(()=>JSON.stringify({t:marketTitle.textContent,s:marketSub.textContent,over:document.documentElement.scrollWidth-innerWidth,heads:[...document.querySelectorAll(\".view:not([hidden]) :is(h1,h2,h3)\")].filter(h=>h.offsetWidth).map(h=>h.tagName+\":\"+h.textContent.trim().slice(0,60)),bars:[...document.querySelectorAll(\"#mkCom .mk-bar\")].map(b=>b.closest(\"tr\").querySelector(\"th\").textContent.trim().slice(0,24)+\" \"+b.style.getPropertyValue(\"--move\")+\" \"+b.parentElement.textContent.trim())}))()",
-   "name": "markets-commodities-1440"
-  },
-  {
-   "hash": "markets/commodities",
-   "w": 390,
-   "js": "(()=>JSON.stringify({t:marketTitle.textContent,s:marketSub.textContent,over:document.documentElement.scrollWidth-innerWidth,heads:[...document.querySelectorAll(\".view:not([hidden]) :is(h1,h2,h3)\")].filter(h=>h.offsetWidth).map(h=>h.tagName+\":\"+h.textContent.trim().slice(0,60)),bars:[...document.querySelectorAll(\"#mkCom .mk-bar\")].map(b=>b.closest(\"tr\").querySelector(\"th\").textContent.trim().slice(0,24)+\" \"+b.style.getPropertyValue(\"--move\")+\" \"+b.parentElement.textContent.trim())}))()",
-   "name": "markets-commodities-390"
-  },
-  {
-   "hash": "markets/calendar",
-   "w": 1440,
-   "js": "(()=>JSON.stringify({t:marketTitle.textContent,s:marketSub.textContent,over:document.documentElement.scrollWidth-innerWidth,heads:[...document.querySelectorAll(\".view:not([hidden]) :is(h1,h2,h3)\")].filter(h=>h.offsetWidth).map(h=>h.tagName+\":\"+h.textContent.trim().slice(0,60)),bars:[...document.querySelectorAll(\"#mkCom .mk-bar\")].map(b=>b.closest(\"tr\").querySelector(\"th\").textContent.trim().slice(0,24)+\" \"+b.style.getPropertyValue(\"--move\")+\" \"+b.parentElement.textContent.trim())}))()",
-   "name": "markets-calendar-1440"
-  },
-  {
-   "hash": "markets/calendar",
-   "w": 390,
-   "js": "(()=>JSON.stringify({t:marketTitle.textContent,s:marketSub.textContent,over:document.documentElement.scrollWidth-innerWidth,heads:[...document.querySelectorAll(\".view:not([hidden]) :is(h1,h2,h3)\")].filter(h=>h.offsetWidth).map(h=>h.tagName+\":\"+h.textContent.trim().slice(0,60)),bars:[...document.querySelectorAll(\"#mkCom .mk-bar\")].map(b=>b.closest(\"tr\").querySelector(\"th\").textContent.trim().slice(0,24)+\" \"+b.style.getPropertyValue(\"--move\")+\" \"+b.parentElement.textContent.trim())}))()",
-   "name": "markets-calendar-390"
-  },
-  {
-   "hash": "markets/breakevens",
-   "w": 1440,
-   "js": "(()=>JSON.stringify({t:marketTitle.textContent,s:marketSub.textContent,over:document.documentElement.scrollWidth-innerWidth,heads:[...document.querySelectorAll(\".view:not([hidden]) :is(h1,h2,h3)\")].filter(h=>h.offsetWidth).map(h=>h.tagName+\":\"+h.textContent.trim().slice(0,60)),bars:[...document.querySelectorAll(\"#mkCom .mk-bar\")].map(b=>b.closest(\"tr\").querySelector(\"th\").textContent.trim().slice(0,24)+\" \"+b.style.getPropertyValue(\"--move\")+\" \"+b.parentElement.textContent.trim())}))()",
-   "name": "markets-breakevens-1440"
-  },
-  {
-   "hash": "markets/breakevens",
-   "w": 390,
-   "js": "(()=>JSON.stringify({t:marketTitle.textContent,s:marketSub.textContent,over:document.documentElement.scrollWidth-innerWidth,heads:[...document.querySelectorAll(\".view:not([hidden]) :is(h1,h2,h3)\")].filter(h=>h.offsetWidth).map(h=>h.tagName+\":\"+h.textContent.trim().slice(0,60)),bars:[...document.querySelectorAll(\"#mkCom .mk-bar\")].map(b=>b.closest(\"tr\").querySelector(\"th\").textContent.trim().slice(0,24)+\" \"+b.style.getPropertyValue(\"--move\")+\" \"+b.parentElement.textContent.trim())}))()",
-   "name": "markets-breakevens-390"
-  },
-  {
-   "hash": "markets/chokepoints",
-   "w": 1440,
-   "js": "(()=>JSON.stringify({t:marketTitle.textContent,s:marketSub.textContent,over:document.documentElement.scrollWidth-innerWidth,heads:[...document.querySelectorAll(\".view:not([hidden]) :is(h1,h2,h3)\")].filter(h=>h.offsetWidth).map(h=>h.tagName+\":\"+h.textContent.trim().slice(0,60)),bars:[...document.querySelectorAll(\"#mkCom .mk-bar\")].map(b=>b.closest(\"tr\").querySelector(\"th\").textContent.trim().slice(0,24)+\" \"+b.style.getPropertyValue(\"--move\")+\" \"+b.parentElement.textContent.trim())}))()",
-   "name": "markets-chokepoints-1440"
-  },
-  {
-   "hash": "markets/chokepoints",
-   "w": 390,
-   "js": "(()=>JSON.stringify({t:marketTitle.textContent,s:marketSub.textContent,over:document.documentElement.scrollWidth-innerWidth,heads:[...document.querySelectorAll(\".view:not([hidden]) :is(h1,h2,h3)\")].filter(h=>h.offsetWidth).map(h=>h.tagName+\":\"+h.textContent.trim().slice(0,60)),bars:[...document.querySelectorAll(\"#mkCom .mk-bar\")].map(b=>b.closest(\"tr\").querySelector(\"th\").textContent.trim().slice(0,24)+\" \"+b.style.getPropertyValue(\"--move\")+\" \"+b.parentElement.textContent.trim())}))()",
-   "name": "markets-chokepoints-390"
+   "w": 1920,
+   "h": 900,
+   "name": "w-commodities-1920",
+   "js": "[...document.querySelectorAll('.mkt,.mk-be,.mk-straits,.an-table')].filter(t=>t.offsetWidth).map(t=>[t.id||t.className,Math.round(t.getBoundingClientRect().width),Math.round(t.closest('.card').getBoundingClientRect().width),Math.round(t.getBoundingClientRect().right-t.closest('.card').getBoundingClientRect().right)])",
+   "noshot": true,
+   "wait": 3500
   }
  ],
- "ref": "2ed8832fd0e753cc5a946595dc0934269effdd07",
- "id": "1798545550"
+ "smokes": [
+  "market_study_smoke",
+  "market_provider_smoke",
+  "equity_integrity_smoke"
+ ],
+ "ref": "claude/markets-overview",
+ "id": "1798546175"
 }
