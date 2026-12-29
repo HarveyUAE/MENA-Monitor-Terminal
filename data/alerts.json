@@ -1,6 +1,72 @@
 {
- "generated": "2026-12-29T20:31:03Z",
+ "generated": "2026-12-29T20:46:25Z",
  "alerts": [
+  {
+   "key": "9e62156c28",
+   "eventId": "9e62156c28",
+   "title": "Houthis: Saudi Airstrike Kills at Least 35 in Red Sea Port City",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "OilPrice"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "developing",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-29T20:13:22Z",
+   "updated": "2026-12-29T20:39:00Z",
+   "url": "https://oilprice.com/Latest-Energy-News/World-News/Houthis-Saudi-Airstrike-Kills-at-Least-35-in-Red-Sea-Port-City.html"
+  },
+  {
+   "key": "415a3a52fd",
+   "eventId": "415a3a52fd",
+   "title": "Iran reportedly boosts support for Kataib Hezbollah after al-Zaidi's crackdown",
+   "theatre": "iraq",
+   "tag": "Politics",
+   "countries": [
+    "IQ",
+    "IR"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Shafaq News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-29T19:58:59Z",
+   "updated": "2026-12-29T20:33:38Z",
+   "url": "https://shafaq.com/en/Iraq/Iran-reportedly-boosts-support-for-Kataib-Hezbollah-after-al-Zaidi-s-crackdown"
+  },
   {
    "key": "d750b1125a",
    "eventId": "d750b1125a",
@@ -66,41 +132,6 @@
    "first": "2026-12-29T08:43:00Z",
    "updated": "2026-12-29T20:23:31Z",
    "url": "https://english.aawsat.com/node/5358131"
-  },
-  {
-   "key": "b59414f61d",
-   "eventId": "7e8950c8c0",
-   "title": "Yemen's Houthis say Saudi airstrike kills 37 in Mocha",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters",
-     "Yemen Online"
-    ],
-    "outlets": 4,
-    "origins": 1,
-    "speaker": "Yemen's Houthis",
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to Yemen's Houthis, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-29T10:24:20Z",
-   "updated": "2026-12-29T20:13:22Z",
-   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOV21raHNRM2VLTFpoX2h1MWhSc2FsdGRzc2lCMG5ra0JBM1lpMTk1Y3djNXBoVjNxeDVEVHVfeGg5bDR4elkyM29kamJMbHF5cVJIMUFOeVFYNC11aHE1S1gxcld6LXhJNjJ5cXd2UWwxY2U3ejJLb0xzNTdQelhjSlZreWpJS25WQ0M4Z1JaMjBoZXpsNUZZbURhUmdVeUd3MGV1dTd6WV9ZckpyWjZ1aThMQ1dNbGZqWWtibE9na3dXQmxheGtGcg?oc=5"
   },
   {
    "key": "e31ced10f2",
@@ -197,39 +228,6 @@
    "first": "2026-12-29T20:00:00Z",
    "updated": "2026-12-29T20:00:00Z",
    "url": "https://www.arabtimesonline.com/news/kuwaits-security-forces-descend-on-wafra-mahboula-and-fahaheel-in-massive-crackdown/"
-  },
-  {
-   "key": "415a3a52fd",
-   "eventId": "415a3a52fd",
-   "title": "Iran reportedly boosts support for Kataib Hezbollah after al-Zaidi's crackdown",
-   "theatre": "iraq",
-   "tag": "Politics",
-   "countries": [
-    "IQ",
-    "IR"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Shafaq News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-29T19:58:59Z",
-   "updated": "2026-12-29T19:58:59Z",
-   "url": "https://shafaq.com/en/Iraq/Iran-reportedly-boosts-support-for-Kataib-Hezbollah-after-al-Zaidi-s-crackdown"
   },
   {
    "key": "b9f471ce10",
@@ -431,6 +429,41 @@
    "url": "https://www.iranintl.com/en/202612291644"
   },
   {
+   "key": "7b23e483ac",
+   "eventId": "7e8950c8c0",
+   "title": "Yemen's Houthis say Saudi airstrike kills 28 in Mocha",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Jerusalem Post",
+     "Reuters"
+    ],
+    "outlets": 4,
+    "origins": 1,
+    "speaker": "Yemen's Houthis",
+    "independentCount": 3,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to Yemen's Houthis, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-28T22:59:48Z",
+   "updated": "2026-12-29T19:10:08Z",
+   "url": "https://www.al-monitor.com/originals/2026/12/yemens-houthis-say-saudi-airstrike-kills-28-mocha"
+  },
+  {
    "key": "31b7bb6361",
    "eventId": "31b7bb6361",
    "title": "US envoy likens Cuba to Houthis at emergency UN meeting",
@@ -499,69 +532,6 @@
    "url": "https://shafaq.com/en/Security/Projectile-explodes-near-tanker-off-Iraq-s-Faw"
   },
   {
-   "key": "f5ab653bad",
-   "eventId": "f5ab653bad",
-   "title": "Hezbollah supporters block Beirut’s Ring Bridge with burning tires in fresh protest",
-   "theatre": "lebanon",
-   "tag": "Politics",
-   "countries": [
-    "LB"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "State media only",
-    "contestChecked": true,
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-29T18:46:03Z",
-   "updated": "2026-12-29T18:46:03Z",
-   "url": "https://www.aa.com.tr/en/middle-east/hezbollah-supporters-block-beirut-s-ring-bridge-with-burning-tires-in-fresh-protest/4175036"
-  },
-  {
-   "key": "6b739e5511",
-   "eventId": "6b739e5511",
-   "title": "Israeli military launches robotics branch, aims for 1mln drones",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The New Arab"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-29T18:43:48Z",
-   "updated": "2026-12-29T18:43:48Z",
-   "url": "https://www.newarab.com/news/israeli-military-launches-robotics-branch-aims-1mln-drones"
-  },
-  {
    "key": "8bdaec8994",
    "eventId": "8bdaec8994",
    "title": "At least 69 die in Sudan’s RSF-run prison in a week, doctors group says",
@@ -587,82 +557,12 @@
     "contestChecked": true,
     "label": "One eligible newsroom"
    },
-   "phase": "breaking",
+   "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2026-12-29T18:43:30Z",
    "updated": "2026-12-29T18:43:30Z",
    "url": "https://www.aljazeera.com/news/2026/12/29/at-least-69-die-in-sudans-rsf-run-prison-in-a-week-doctors-group-says?traffic_source=rss"
-  },
-  {
-   "key": "0b64d4d1b1",
-   "eventId": "0b64d4d1b1",
-   "title": "US embassies in Kuwait, Bahrain, Saudi Arabia warn of heightened threats from Iran, Houthis",
-   "theatre": "gulf",
-   "tag": "Conflict",
-   "countries": [
-    "BH",
-    "IR",
-    "KW",
-    "SA",
-    "US",
-    "YE"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "State media only",
-    "contestChecked": true,
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-29T18:39:55Z",
-   "updated": "2026-12-29T18:39:55Z",
-   "url": "https://www.aa.com.tr/en/middle-east/us-embassies-in-kuwait-bahrain-saudi-arabia-warn-of-heightened-threats-from-iran-houthis/4175032"
-  },
-  {
-   "key": "786f2dff8c",
-   "eventId": "786f2dff8c",
-   "title": "Israel-Syria-US talks: Three sides, three objectives - analysis",
-   "theatre": "lebanon",
-   "tag": "Negotiations",
-   "countries": [
-    "IL",
-    "SY",
-    "US"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Jerusalem Post"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-29T18:37:01Z",
-   "updated": "2026-12-29T18:37:01Z",
-   "url": "https://www.jpost.com/middle-east/article-919736"
   },
   {
    "key": "233743915a",
@@ -997,6 +897,109 @@
    "first": "2026-12-29T12:54:34Z",
    "updated": "2026-12-29T12:54:34Z",
    "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9iVnV4LV9mRkg0WXNMMWplVkVnZEdnc3F5SG1lV2p3YjdwYVFzZk9Eel81VHlEb2FTNWJ3X1pvelF2aU1CZjB5NC1ZSEFLSmdwNmY5V3loYXdScUFiTnlfRHpoZTY2TGQtQnBVdmQtRQ?oc=5"
+  },
+  {
+   "key": "287c93eb2a",
+   "eventId": "287c93eb2a",
+   "title": "Oil Steadies With US-Iran Deadlock and Attacks on Ships in Focus",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Bloomberg"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-29T12:35:32Z",
+   "updated": "2026-12-29T12:35:32Z",
+   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxONkdNaURmRktGQVVBQnlJUTY5b3MySDY1WkhtZnBXTzItUUp1R19RRHV0bXNfVnN5alRXTDIyc0NYSV9pMk91VXUyQVZaRXRZalZHVmk4alVLR0J0U0FUMjN4NEE5bFl3MFM0MmNUZDFqRGNCVkdCZEpaMkR1Qm5EX2JXOG8yMWdxbnd2bTJoVmdrVFhiTUE5VnY2ckUxZw?oc=5"
+  },
+  {
+   "key": "2597259f18",
+   "eventId": "2597259f18",
+   "title": "Ghalibaf says Hezbollah has 'legitimate right' to retaliate for assassination of its military chief",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "LB",
+    "IL",
+    "IR"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "L'Orient Today",
+     "Naharnet"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "speaker": "Ghalibaf",
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to Ghalibaf, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-29T08:56:53Z",
+   "updated": "2026-12-29T12:11:20Z",
+   "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQaVFFUWlPeEJDUzREOVBpYXRtSEFac2UwdjJYRnQ0dkVMZHBNcG5WSUNaVGlVVVdGa2lsOTU5T3RwM19jNVI0VWY2NlhNSVJ0al9EVER0b3g5TXJEMlhuYS12d1cwYlFxa1J6b2FyVzhkdS1JMEczZTAtZlhlUmg0MDA3QWNrOEdrRGJ2SHRjZEpPV1VoNXRvZDRwUzZFY1JaZjlOX28yRUpVQTNEZVI0NWh4Q2xpaWJXeVAyaHAwNThPeW9ZTm04RTExRE1oUEx2SGFrSlZPc2NvSXhRczhHeDg1X2c?oc=5"
+  },
+  {
+   "key": "978f14cae8",
+   "eventId": "978f14cae8",
+   "title": "Iran Says 3 Oil Tankers Struck Mines in Strait of Hormuz",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Asharq Al-Awsat"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "Iran",
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-29T03:19:00Z",
+   "updated": "2026-12-29T11:34:59Z",
+   "url": "https://english.aawsat.com/node/5358062"
   }
  ]
 }
