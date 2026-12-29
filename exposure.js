@@ -62,7 +62,7 @@
   const snapshot = () => row("snapshot","latest");
   const routes = () => sel.chokes.length ? sel.chokes : CHOKES.map(([id])=>id);
   const routeInfo = {
-    hormuz:["Strait of Hormuz","Check loadings and usable pipeline access before inferring export losses. Importers face freight and energy costs.","iran"],
+    hormuz:["Strait of Hormuz","Few ships does not mean no exports: pipelines and hidden tankers carry some. Importers pay more for freight and energy.","iran"],
     babelmandeb:["Bab el-Mandeb Strait","Check diversions, freight and insurance. A voyage from Yanbu to Asia may still depend on the southern Red Sea.","redsea"],
     suez:["Suez Canal","Check transit receipts and vessel mix for Egypt. An open canal can still lose traffic to Cape diversions.","redsea"]
   };
@@ -92,8 +92,8 @@
         <td><b data-ladder="${state.value?esc(point.ladder):""}">${state.value?esc(point.ladder):"Unavailable"}</b>${state.reason?`<small>${esc(state.reason)}</small>`:""}</td>
         <td>${ship?`${share==null?`${ship.current} ships`:`<b>${share}%</b> <small>${ship.current} ships, usually ${Math.round(ship.usual)}</small>`}${bar(share,ladderTone[state.value?point.ladder:""])}`:'<span class="mute">Unavailable</span>'}</td>
         <td class="ex-acts"><a href="#scenarios?set=${set}">${set==="iran"?"Iran":"Red Sea"} scenarios</a>${state.value?` <button type="button" class="ex-chip" data-route-alert="choke:${id}" aria-label="Set alert for ${esc(name)}">Set alert</button>`:""}</td></tr>
-        ${more(id,4,`<p>${esc(channel)}</p>
-        ${point?.figure&&state.value?`<p>${esc(point.figure)}</p>`:""}
+        ${more(id,4,`${point?.figure&&state.value?`<p>${esc(point.figure)}</p>`:""}
+        <p>${esc(channel)}</p>
         ${sources.length?`<ul class="ex-evidence">${sources.map(s=>`<li>${s}</li>`).join("")}</ul>`:""}
         ${diversion?`<p><b>${esc(diversion.name)}</b>, ${esc(diversion.carries)}, ${date(diversion.asOf)}. ${esc(diversion.limit)} ${arr(diversion.sources).map(r=>link(r?.[1],r?.[0])).join(" · ")}</p>`:""}
         <h3>${stories.length?`${stories.length} ${stories.length===1?"story":"stories"} naming it in 72 hours`:"No story names it in the last 72 hours"}</h3>${stories.length?storyList(stories):""}`)}`;
@@ -103,7 +103,7 @@
     const years=unique(routes().map(id=>strait(id)?.usualYear).filter(Boolean)).sort(), at=reviewed.sort((a,b)=>parseDate(a)-parseDate(b)).at(-1);
     return `<section class="ex-sec card an-p ex-path"><div class="ch"><h2>${routes().length===1?"The strait":"The straits"}</h2><small>${at?`Status reviewed ${date(at)}`:"Status review unavailable"}</small><a class="more" href="#markets/chokepoints">All shipping measures</a></div>
       <table class="ex-straits an-table"><thead><tr><th scope="col">Strait</th><th scope="col">Status</th><th scope="col">Ships, of a usual week</th><th scope="col"><span class="watch-sr">Actions</span></th></tr></thead><tbody>${rows}</tbody></table>
-      <p class="ex-note">${flows?.through?`Ships with signals on, week to ${esc(sd(flows.through))}, against ${years.length>1?years.map(y=>`${y} for ${window.MenaAnswers.words(routes().filter(id=>strait(id)?.usualYear===y).map(id=>({hormuz:"Hormuz",babelmandeb:"Bab el-Mandeb",suez:"Suez"})[id]))}`).join(", "):years[0]||"a usual year"}, ${link("https://portwatch.imf.org/","IMF PortWatch")}. It misses ships with signals off and counts ships, not cargo.${failed?" Its latest check failed, so these are the last good figures.":""}`:"Ship counts are unavailable."}</p>
+      <p class="ex-note">${flows?.through?`Ships with signals on, week to ${esc(sd(flows.through))}, against ${years.length>1?years.map(y=>`${y} for ${(window.MenaAnswers?.words||(x=>x.join(" and ")))(routes().filter(id=>strait(id)?.usualYear===y).map(id=>({hormuz:"Hormuz",babelmandeb:"Bab el-Mandeb",suez:"Suez"})[id]))}`).join(", "):years[0]||"a usual year"}, ${link("https://portwatch.imf.org/","IMF PortWatch")}. It misses ships with signals off and counts ships, not cargo.${failed?" Its latest check failed, so these are the last good figures.":""}`:"Ship counts are unavailable."}</p>
       <details class="ex-market"><summary>Brent futures · ${quote}</summary>
       <p>${esc(obs.source)}. A higher futures price alone does not show that a state earns more: compare it with what was loaded.</p>
       <a href="#markets/commodities">Energy prices</a> · <a href="#markets/breakevens">Fiscal assumptions</a> · <a href="#markets/indices">Equities</a></details></section>`;
@@ -201,7 +201,7 @@
   function countryTable(cs, profs) {
     const files={oil,flows}, rows=cs.map(c=>({c,p:profs[c.id],gulf:window.MenaGulfNow?.exposure?.(c.id,files)||null}));
     // Least able to avoid the strait first, then by how much oil it sent through it.
-    const RED=["high","medium","low","none"], red0=p=>{const i=RED.indexOf(/^([a-z]+):/i.exec(p?.exposure?.redsea||"")?.[1]?.toLowerCase());return i<0?9:i};
+    const RED=["High","Medium","Low","None"], red0=p=>{const i=RED.findIndex(w=>rating(p,"redsea").includes(`>${w}<`));return i<0?9:i};
     rows.sort(routes().includes("hormuz")?(a,b)=>(a.gulf?.rank??9)-(b.gulf?.rank??9)||(b.gulf?.oil||0)-(a.gulf?.oil||0):(a,b)=>red0(a.p)-red0(b.p));
     // What the way round can take, from the route file.
     const way0=arr(arr(bypass?.groups).find(g=>g?.around==="Strait of Hormuz")?.routes), PIPE={SA:/about ([\d.]+) of it for export/.exec(way0.find(r=>r.carries==="Saudi crude")?.capacity||"")?.[1],AE:/([\d.]+) mb\/d$/.exec(way0.find(r=>r.carries==="UAE crude")?.capacity||"")?.[1]};
@@ -214,16 +214,16 @@
       const level=window.menaCountryLevel?.(c.id), lng=/(\d+)% of its LNG/.exec(arr(oil?.countries).find(x=>x?.id===c.id)?.lng||"")?.[1];
       const inGulf=GULF.includes(c.id), away="<span class=\"mute\">Not on the Gulf</span>";
       const cells=[level?`<b class="ex-lv" style="background:var(--lv${level.n});color:var(--lv${level.n}-ink)" title="${esc(level.title)}">${level.n}</b><span class="ex-wide"> ${esc(level.word)}</span>`:'<span class="mute">Not rated</span>',
-        ...(hormuz?[!inGulf?'<span class="mute">None</span>':!gulf||!arr(oil?.countries).length?gone:gulf.oil?`<span class="ex-fig"><span>${gulf.oil.toFixed(1)}<span class="ex-wide"> mb/d</span></span>${bar(gulf.oil/top*100,"var(--data)")}</span>${lng?`<small><span class="ex-wide">and ${lng}% of its LNG</span><span class="ex-brief">+${lng}% LNG</span></small>`:""}`:'<span class="mute">None</span>',
+        ...(hormuz?[!inGulf?'<span class="mute">None</span>':!gulf||!arr(oil?.countries).length?gone:gulf.oil?`<span class="ex-fig"><span>${gulf.oil.toFixed(1)}<span class="ex-wide"> mb/d</span></span>${bar(gulf.oil/top*100,"var(--data)")}</span>${lng?`<small><span class="ex-wide">and ${lng}% of its LNG</span><span class="ex-brief">${lng}% of LNG</span></small>`:""}`:'<span class="mute">None</span>',
           !inGulf?away:!gulf||!portsKnown?gone:gulf.ports==null?`<span class="mute"><span class="ex-wide">${c.id==="OM"?"Ports are outside":"Not tracked"}</span><span class="ex-brief">–</span></span>`:`<span class="ex-fig" title="${esc(gulf.detail)}"><span>${gulf.ports}%</span>${bar(gulf.ports)}</span>`,
-          gulf?`<span class="ex-word" data-tone="${wayTone(gulf.way)}">${esc(gulf.way.replace(/ pipeline$/,""))}<span class="ex-wide">${/ pipeline$/.test(gulf.way)?" pipeline":""}</span></span>${PIPE[c.id]?`<small class="ex-wide">${PIPE[c.id]}</small>`:""}`:inGulf?gone:'<span class="mute">Not needed</span>']:[]),
+          inGulf&&gulf?`<span class="ex-word" data-tone="${wayTone(gulf.way)}">${esc(gulf.way.replace(/ pipeline$/,""))}<span class="ex-wide">${/ pipeline$/.test(gulf.way)?" pipeline":""}</span></span>${PIPE[c.id]?`<small><span class="ex-wide">${PIPE[c.id]}</span></small>`:""}`:inGulf?gone:'<span class="mute">Not needed</span>']:[]),
         ...(red?[rating(p,"redsea")]:[]),rating(p,"oilPrice")];
       return `<tr data-country="${esc(c.id)}"><th scope="row">${opener(c.id,c.name,"Reasons, sources and news on")}<a href="#scorecards/${esc(c.id)}">${esc(c.name)}</a></th>${cells.map((x,i)=>`<td${i>(hormuz?3:0)?' class="ex-judged"':""}>${x}</td>`).join("")}</tr>
         ${more(c.id,span,exposureCell(c,p))}`;
     }).join("");
     const port=rows.find(r=>r.gulf?.through)?.gulf.through;
     return `<div class="ex-scroll"><table class="ex-table an-table"><thead><tr>${heads.map(([long,brief],i)=>`<th scope="col"${i>(hormuz?4:1)?' class="ex-judged"':""}>${brief?`<span class="ex-wide">${esc(long)}</span><span class="ex-brief">${esc(brief)}</span>`:esc(long)}</th>`).join("")}</tr></thead><tbody>${body}</tbody></table></div>
-      <p class="ex-note">${hormuz&&oil?.year?`Oil: million barrels a day in ${esc(oil.year)}, before the war, IEA. `:""}${hormuz&&port?`Ports: calls in the week to ${esc(port)}, against ${esc(flows?.ports?.year||"")}, IMF PortWatch. <span class="ex-brief">A dash means no tracked port inside. </span>`:""}<span class="ex-judged-note">A higher oil price: whether it outweighs lost sales and war costs.</span></p>`;
+      <p class="ex-note">${hormuz&&oil?.year?`Oil: million barrels a day in ${esc(oil.year)}, before the war, IEA. `:""}${hormuz&&port?`Ports: calls in the week to ${esc(port)}, against ${esc(flows?.ports?.year||"")}, IMF PortWatch. <span class="ex-brief">A dash means no tracked port inside. LNG: the share of its exports that crosses Hormuz. </span>`:""}<span class="ex-judged-note">A higher oil price: whether it outweighs lost sales and war costs.</span></p>`;
   }
   function countrySection(chosen,all,missing,profs,canWatch){
     const stamps=chosen.map(c=>profs[c.id]?.assessedAt||profs[c.id]?.asOf).filter(d=>Number.isFinite(parseDate(d))).sort((a,b)=>parseDate(a)-parseDate(b)), old=window.MenaProv?.stale("profiles",stamps[0])==="dated";
@@ -321,8 +321,8 @@
     document.getElementById("exposureTitle").textContent=window.MenaAnswers?.exposure(GULF.map(id=>window.MenaGulfNow?.exposure?.(id,{oil,flows})))||"Exposure";
     document.getElementById("exposureSub").textContent=ship?`${ship.current} ships with signals on crossed Hormuz in the week to ${sd(flows.through)}${share==null?"":`, ${share}% of a usual week in ${ship.usualYear}`}. IMF PortWatch and IEA.`:"";
     mount.innerHTML = `<div class="ex" data-ex-root>${countrySection(chosen,all,missing,profs,canWatch)}${routeSection()}${chosen.length?`<div class="ex-pair">${eventSection(chosen)}${triggerSection(chosen,profs)}</div>`:""}</div>`;
-    if(key)mount.querySelector(key)?.focus({preventScroll:true});   // a refresh leaves the keyboard where it was
     for(const el of mount.querySelectorAll("details>summary"))if(expanded.has(detailKey(el)))el.parentElement.open=true;
+    if(key)[...mount.querySelectorAll(key)].find(el=>el.getClientRects().length)?.focus({preventScroll:true});   // a refresh leaves the keyboard where it was
   }
   let filtersOpen=false;
   const phone=matchMedia("(max-width:599px)");

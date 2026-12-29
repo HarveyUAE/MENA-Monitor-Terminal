@@ -53,6 +53,12 @@ for (const [name, vp, mobile] of [['desktop',{width:1440,height:900},false],['mo
   await page.waitForTimeout(600);
   const K = await page.evaluate(() => ({kw:!document.getElementById('ex-KW').hidden, inner:!!document.querySelector('#ex-KW details[open]'), bh:!document.getElementById('ex-BH').hidden, bhInner:!!document.querySelector('#ex-BH details[open]'), at:document.activeElement?.dataset.open}));
   check(K.kw && K.inner && !K.bh && !K.bhInner && K.at === 'KW', `${name}: only the opened country stays open after a refresh (${JSON.stringify(K)})`);
+  await page.evaluate(() => { localStorage.setItem('menaExposure.v1', JSON.stringify({countries:['SA','YE'], chokes:['hormuz']})); });
+  await page.reload({waitUntil:'domcontentloaded'});
+  await page.waitForSelector('#exposureMount tr[data-country="YE"]');
+  const way = await page.evaluate(() => ['SA','YE'].map(id => document.querySelector(`#exposureMount tr[data-country="${id}"]`).cells[4].innerText.trim()));
+  check(mobile ? way[0] === 'Red Sea' : /^Red Sea pipeline\n*up to \d/.test(way[0]), `${name}: the way round is one name on a phone (${way[0]})`);
+  check(way[1] === 'Not needed', `${name}: Yemen is not on the Gulf (${way[1]})`);
   // A file that fails must not read as "none".
   await page.route(/portwatch\.json|hormuz-exposure\.json/, r => r.abort());
   await page.evaluate(() => { localStorage.setItem('menaExposure.v1', JSON.stringify({countries:['SA','QA'], chokes:[]})); });

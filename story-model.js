@@ -183,7 +183,7 @@
     }
     function renderTodayLinks(){
       const country=E.$("countryNewsAll");
-      if(country){country.href=E.ovCtry!=="all"&&E.CNAME[E.ovCtry]?window.MenaStoryLinks.feedHref({country:E.ovCtry}):"#wires";country.textContent=E.ovCtry!=="all"&&E.CNAME[E.ovCtry]?`All ${E.CNAME[E.ovCtry]} stories →`:"Full wire →"}
+      if(country){country.href=E.ovCtry!=="all"&&E.CNAME[E.ovCtry]?window.MenaStoryLinks.feedHref({country:E.ovCtry}):"#wires";country.textContent=E.ovCtry!=="all"&&E.CNAME[E.ovCtry]?`All ${E.CNAME[E.ovCtry]} stories`:"All news"}
     }
     function storyCard(c,variant="row",extra={}){const {reader,...opts}=extra;return MenaStoryCard.render(storyModel(c,{summary:variant==="lead"||variant==="row",reader:!!reader}),{variant,...opts})}
     return {reportUpdate, storySpark, previewText, storyModel, storiesWhere, storyListHtml, renderMarketNews, renderScenarioNews, renderTodayLinks, storyCard};

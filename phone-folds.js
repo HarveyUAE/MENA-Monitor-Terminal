@@ -10,7 +10,7 @@
     { sel: '[data-view="brief"] .side > .card' },
     { sel: "#scCases > .case", open: [0] },
     { sel: '[data-view="scenarios"] > .grid > div.card' },
-    { sel: '[data-view="scorecards"] > .grid > .card:not(:first-child, #profCard, #cmpCard)', open: [0] },
+    { sel: '[data-view="scorecards"] > .grid > div.card:not(:first-child, #profCard, #cmpCard)', open: [0] },
     { sel: '#exposureMount .ex-sec:not([data-desk="scores"], .ex-path)' },
     { sel: "#marketEventStudy" },
     { sel: "#methodStandards > .card", open: [0] },

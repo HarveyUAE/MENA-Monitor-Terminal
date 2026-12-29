@@ -103,6 +103,8 @@ try {
   await page.evaluate(() => { location.hash = "#scorecards"; });
   await page.locator("#detT").filter({hasText:/^Why .+ scores \d/}).waitFor();
   assert.equal(await page.locator("#detCard").getAttribute("data-pf"), "open", "the reasons stay open on a phone");
+  await page.locator("#scoreHistCard > summary").click();
+  await page.waitForFunction(() => document.querySelector("#scoreHist svg")?.getBoundingClientRect().width > 200);
   assert.equal(await page.locator("#scoreNews").getAttribute("data-pf"), "closed");
   await page.evaluate(() => { location.hash = "#method"; });
   await page.locator("#lvdefs .pf-btn").waitFor();
