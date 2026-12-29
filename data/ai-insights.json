@@ -1,82 +1,86 @@
 {
  "version": 1,
- "generatedAt": "2026-12-29T14:30:42Z",
- "expiresAt": "2026-12-29T17:30:42Z",
+ "generatedAt": "2026-12-29T16:31:36Z",
+ "expiresAt": "2026-12-29T19:31:36Z",
  "model": "openai/gpt-6-luna",
  "cards": {
   "watch": {
-   "headline": "State-authority tensions in Lebanon and Iraq bear watching",
+   "headline": "Iran diplomacy and Iraq militia pressure keep regional de-escalation in focus",
    "what": {
-    "text": "Asharq Al-Awsat reports Hezbollah barred Lebanese authorities from inspecting the Beirut blast site; The Jerusalem Post reports Iraq is moving to disarm Iran-allied groups amid Tehran-Baghdad misunderstandings.",
+    "text": "On 29 Dec, Kurdistan24 reported Trump blamed US political divisions for stalling an Iran deal.",
     "refs": [
-     0,
-     2
+     3
     ]
    },
    "why": {
-    "text": "If access remains blocked in Lebanon while Iraqi disarmament advances amid Iran-Iraq friction, security decisions could face sharper political resistance in both countries.",
+    "text": "If talks remain stalled while Iran boosts arms and cash to an Iraqi militia facing government pressure, as Reuters reports, regional de-escalation could become harder.",
     "refs": [
-     0,
-     2
+     2,
+     3
     ]
    },
    "watch": {
-    "text": "Whether Lebanese authorities gain access to the blast site and what decision Iraq takes on disarmament would test that risk; neither outcome is reported as settled.",
+    "text": "A further public US-Iran negotiating statement, alongside any Iraqi government response to pressure on the militia, would test this; Reuters reports the pressure and Kurdistan24 reports Trump's claim.",
     "refs": [
-     0,
-     2
+     2,
+     3
     ]
    }
   },
   "markets": {
-   "headline": "Visitor flows and airport plans put travel economies in focus",
+   "headline": "Hormuz shipping risk puts energy prices in focus",
    "what": {
-    "text": "Enab Baladi says Syria’s ministry counted 6.2 million visitors in nine months; Al Jazeera reports optimism over a potential economic boost from Lebanon’s second airport.",
+    "text": "The Peninsula reports oil prices rose after Hormuz shipping attacks; OilPrice says tensions kept Brent above $90 into year-end.",
     "refs": [
-     1,
-     3
+     4,
+     0
     ]
    },
    "why": {
-    "text": "If Syria’s visitor flow is sustained, it could support tourism-linked activity; if advanced, Lebanon’s second-airport plans could add travel capacity.",
+    "text": "If further attacks increase shipping risk, energy prices could remain exposed to concerns about trade through the Strait.",
     "refs": [
      1,
-     3
+     0
     ]
    },
    "watch": {
-    "text": "Further official visitor figures from Syria and a public status update or decision on Lebanon’s second airport would test whether these travel-economy signals persist.",
+    "text": "Further UKMTO notices of tanker incidents in the Strait would test whether shipping risk persists.",
     "refs": [
-     1,
-     3
+     1
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://english.aawsat.com/node/5358131",
-   "title": "Hezbollah Bars Lebanese Authorities From Inspecting Beirut Blast Site",
-   "publisher": "Asharq Al-Awsat",
-   "publishedAt": "2026-12-29T14:15:40Z"
+   "url": "https://oilprice.com/Energy/Crude-Oil/Hormuz-Tensions-Keep-Brent-Above-90-Into-Year-End.html",
+   "title": "Hormuz Tensions Keep Brent Above $90 Into Year-End",
+   "publisher": "OilPrice",
+   "publishedAt": "2026-12-29T16:15:00Z"
   },
   {
-   "url": "https://english.enabbaladi.net/archives/2026/12/6-2-million-visited-syria-in-nine-months-ministry-says/",
-   "title": "6.2 Million Visited Syria in Nine Months, Ministry Says",
-   "publisher": "Enab Baladi",
-   "publishedAt": "2026-12-29T14:11:19Z"
+   "url": "https://en.mehrnews.com/news/250462/Tanker-struck-by-projectile-in-Strait-of-Hormuz-UKMTO",
+   "title": "Tanker struck by projectile in Strait of Hormuz: UKMTO",
+   "publisher": "Mehr News",
+   "publishedAt": "2026-12-29T15:47:29Z"
   },
   {
-   "url": "https://www.jpost.com/middle-east/article-919695",
-   "title": "Tehran sees 'misunderstandings' with Baghdad as Iraq moves to disarm Iran-allied terror groups",
-   "publisher": "The Jerusalem Post",
-   "publishedAt": "2026-12-29T13:46:52Z"
+   "url": "https://www.al-monitor.com/originals/2026/12/exclusive-iran-boosts-arms-and-cash-iraqi-militia-ally-facing-government-pressure",
+   "title": "Exclusive-Iran boosts arms and cash to Iraqi militia ally facing government pressure",
+   "publisher": "Al-Monitor",
+   "publishedAt": "2026-12-29T15:46:31Z"
   },
   {
-   "url": "https://www.aljazeera.com/features/2026/12/29/lebanons-second-airport-brings-optimism-over-potential-economic-boost?traffic_source=rss",
-   "title": "Lebanon’s second airport brings optimism over potential economic boost",
-   "publisher": "Al Jazeera English",
-   "publishedAt": "2026-12-29T13:00:27Z"
+   "url": "https://www.kurdistan24.net/en/story/963727/trump-blames-us-political-divisions-for-stalling-iran-deal",
+   "title": "Trump Blames US Political Divisions For Stalling Iran Deal",
+   "publisher": "Kurdistan24",
+   "publishedAt": "2026-12-29T15:45:51Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOdmozaElIYXNmUmx2cXFuUUYyc19ZSW83QUNmXzZoeWZuRzFNTkp2eVRjdGN2eThPZE5pQlpFVml6ZzUtYllUYlRMU19HTVhuRVlBNEgxZFRoMkpZTmhMSGpscW5ZRUt6Z3d2NU84M2VEWWhQS3pMakEyNW9EUlR2X2xuTnVjSXFhaTc3d0laaWpHeDkyWVktUmVtX3gwSVE?oc=5",
+   "title": "Oil prices rise following Hormuz shipping attacks",
+   "publisher": "The Peninsula (via Google News)",
+   "publishedAt": "2026-12-29T14:38:20Z"
   }
  ]
 }
