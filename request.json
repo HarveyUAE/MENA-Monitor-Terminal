@@ -5,7 +5,7 @@
    "w": 1440,
    "h": 900,
    "name": "st-1440",
-   "js": "(()=>{const w=innerWidth;return [...document.querySelectorAll('.view:not([hidden]) *')].filter(e=>e.offsetWidth&&e.getBoundingClientRect().right>w+1).slice(0,14).map(e=>(e.id?'#'+e.id:e.tagName+'.'+String(e.className).slice(0,40))+' '+Math.round(e.getBoundingClientRect().left)+'-'+Math.round(e.getBoundingClientRect().right))})()",
+   "js": "(()=>{const w=innerWidth;return [...document.querySelectorAll('.view:not([hidden]) .workspace-title, .view:not([hidden]) table, .view:not([hidden]) .card')].filter(e=>e.offsetWidth&&e.getBoundingClientRect().right>w+1).slice(0,8).map(e=>(e.id?'#'+e.id:e.tagName+'.'+String(e.className).slice(0,40))+' '+Math.round(e.getBoundingClientRect().right))})()",
    "wait": 4500
   },
   {
@@ -13,7 +13,7 @@
    "w": 390,
    "h": 844,
    "name": "st-390",
-   "js": "(()=>{const w=innerWidth;return [...document.querySelectorAll('.view:not([hidden]) *')].filter(e=>e.offsetWidth&&e.getBoundingClientRect().right>w+1).slice(0,14).map(e=>(e.id?'#'+e.id:e.tagName+'.'+String(e.className).slice(0,40))+' '+Math.round(e.getBoundingClientRect().left)+'-'+Math.round(e.getBoundingClientRect().right))})()",
+   "js": "(()=>{const w=innerWidth;return [...document.querySelectorAll('.view:not([hidden]) .workspace-title, .view:not([hidden]) table, .view:not([hidden]) .card')].filter(e=>e.offsetWidth&&e.getBoundingClientRect().right>w+1).slice(0,8).map(e=>(e.id?'#'+e.id:e.tagName+'.'+String(e.className).slice(0,40))+' '+Math.round(e.getBoundingClientRect().right))})()",
    "wait": 4500
   },
   {
@@ -21,7 +21,7 @@
    "w": 1440,
    "h": 900,
    "name": "wi-1440",
-   "js": "(()=>{const w=innerWidth;return [...document.querySelectorAll('.view:not([hidden]) *')].filter(e=>e.offsetWidth&&e.getBoundingClientRect().right>w+1).slice(0,14).map(e=>(e.id?'#'+e.id:e.tagName+'.'+String(e.className).slice(0,40))+' '+Math.round(e.getBoundingClientRect().left)+'-'+Math.round(e.getBoundingClientRect().right))})()",
+   "js": "(()=>{const w=innerWidth;return [...document.querySelectorAll('.view:not([hidden]) .workspace-title, .view:not([hidden]) table, .view:not([hidden]) .card')].filter(e=>e.offsetWidth&&e.getBoundingClientRect().right>w+1).slice(0,8).map(e=>(e.id?'#'+e.id:e.tagName+'.'+String(e.className).slice(0,40))+' '+Math.round(e.getBoundingClientRect().right))})()",
    "wait": 4500
   },
   {
@@ -29,39 +29,7 @@
    "w": 390,
    "h": 844,
    "name": "wi-390",
-   "js": "(()=>{const w=innerWidth;return [...document.querySelectorAll('.view:not([hidden]) *')].filter(e=>e.offsetWidth&&e.getBoundingClientRect().right>w+1).slice(0,14).map(e=>(e.id?'#'+e.id:e.tagName+'.'+String(e.className).slice(0,40))+' '+Math.round(e.getBoundingClientRect().left)+'-'+Math.round(e.getBoundingClientRect().right))})()",
-   "wait": 4500
-  },
-  {
-   "hash": "situation",
-   "w": 1440,
-   "h": 900,
-   "name": "ti-1440",
-   "js": "(()=>{const w=innerWidth;return [...document.querySelectorAll('.view:not([hidden]) *')].filter(e=>e.offsetWidth&&e.getBoundingClientRect().right>w+1).slice(0,14).map(e=>(e.id?'#'+e.id:e.tagName+'.'+String(e.className).slice(0,40))+' '+Math.round(e.getBoundingClientRect().left)+'-'+Math.round(e.getBoundingClientRect().right))})()",
-   "wait": 4500
-  },
-  {
-   "hash": "situation",
-   "w": 390,
-   "h": 844,
-   "name": "ti-390",
-   "js": "(()=>{const w=innerWidth;return [...document.querySelectorAll('.view:not([hidden]) *')].filter(e=>e.offsetWidth&&e.getBoundingClientRect().right>w+1).slice(0,14).map(e=>(e.id?'#'+e.id:e.tagName+'.'+String(e.className).slice(0,40))+' '+Math.round(e.getBoundingClientRect().left)+'-'+Math.round(e.getBoundingClientRect().right))})()",
-   "wait": 4500
-  },
-  {
-   "hash": "signals",
-   "w": 1440,
-   "h": 900,
-   "name": "so-1440",
-   "js": "(()=>{const w=innerWidth;return [...document.querySelectorAll('.view:not([hidden]) *')].filter(e=>e.offsetWidth&&e.getBoundingClientRect().right>w+1).slice(0,14).map(e=>(e.id?'#'+e.id:e.tagName+'.'+String(e.className).slice(0,40))+' '+Math.round(e.getBoundingClientRect().left)+'-'+Math.round(e.getBoundingClientRect().right))})()",
-   "wait": 4500
-  },
-  {
-   "hash": "signals",
-   "w": 390,
-   "h": 844,
-   "name": "so-390",
-   "js": "(()=>{const w=innerWidth;return [...document.querySelectorAll('.view:not([hidden]) *')].filter(e=>e.offsetWidth&&e.getBoundingClientRect().right>w+1).slice(0,14).map(e=>(e.id?'#'+e.id:e.tagName+'.'+String(e.className).slice(0,40))+' '+Math.round(e.getBoundingClientRect().left)+'-'+Math.round(e.getBoundingClientRect().right))})()",
+   "js": "(()=>{const w=innerWidth;return [...document.querySelectorAll('.view:not([hidden]) .workspace-title, .view:not([hidden]) table, .view:not([hidden]) .card')].filter(e=>e.offsetWidth&&e.getBoundingClientRect().right>w+1).slice(0,8).map(e=>(e.id?'#'+e.id:e.tagName+'.'+String(e.className).slice(0,40))+' '+Math.round(e.getBoundingClientRect().right))})()",
    "wait": 4500
   },
   {
@@ -69,7 +37,7 @@
    "w": 1440,
    "h": 900,
    "name": "cd-1440",
-   "js": "(()=>{const w=innerWidth;return [...document.querySelectorAll('.view:not([hidden]) *')].filter(e=>e.offsetWidth&&e.getBoundingClientRect().right>w+1).slice(0,14).map(e=>(e.id?'#'+e.id:e.tagName+'.'+String(e.className).slice(0,40))+' '+Math.round(e.getBoundingClientRect().left)+'-'+Math.round(e.getBoundingClientRect().right))})()",
+   "js": "(()=>{const w=innerWidth;return [...document.querySelectorAll('.view:not([hidden]) .workspace-title, .view:not([hidden]) table, .view:not([hidden]) .card')].filter(e=>e.offsetWidth&&e.getBoundingClientRect().right>w+1).slice(0,8).map(e=>(e.id?'#'+e.id:e.tagName+'.'+String(e.className).slice(0,40))+' '+Math.round(e.getBoundingClientRect().right))})()",
    "wait": 4500
   },
   {
@@ -77,7 +45,7 @@
    "w": 390,
    "h": 844,
    "name": "cd-390",
-   "js": "(()=>{const w=innerWidth;return [...document.querySelectorAll('.view:not([hidden]) *')].filter(e=>e.offsetWidth&&e.getBoundingClientRect().right>w+1).slice(0,14).map(e=>(e.id?'#'+e.id:e.tagName+'.'+String(e.className).slice(0,40))+' '+Math.round(e.getBoundingClientRect().left)+'-'+Math.round(e.getBoundingClientRect().right))})()",
+   "js": "(()=>{const w=innerWidth;return [...document.querySelectorAll('.view:not([hidden]) .workspace-title, .view:not([hidden]) table, .view:not([hidden]) .card')].filter(e=>e.offsetWidth&&e.getBoundingClientRect().right>w+1).slice(0,8).map(e=>(e.id?'#'+e.id:e.tagName+'.'+String(e.className).slice(0,40))+' '+Math.round(e.getBoundingClientRect().right))})()",
    "wait": 4500
   },
   {
@@ -85,7 +53,7 @@
    "w": 1440,
    "h": 900,
    "name": "br-1440",
-   "js": "(()=>{const w=innerWidth;return [...document.querySelectorAll('.view:not([hidden]) *')].filter(e=>e.offsetWidth&&e.getBoundingClientRect().right>w+1).slice(0,14).map(e=>(e.id?'#'+e.id:e.tagName+'.'+String(e.className).slice(0,40))+' '+Math.round(e.getBoundingClientRect().left)+'-'+Math.round(e.getBoundingClientRect().right))})()",
+   "js": "(()=>{const w=innerWidth;return [...document.querySelectorAll('.view:not([hidden]) .workspace-title, .view:not([hidden]) table, .view:not([hidden]) .card')].filter(e=>e.offsetWidth&&e.getBoundingClientRect().right>w+1).slice(0,8).map(e=>(e.id?'#'+e.id:e.tagName+'.'+String(e.className).slice(0,40))+' '+Math.round(e.getBoundingClientRect().right))})()",
    "wait": 4500
   },
   {
@@ -93,7 +61,7 @@
    "w": 390,
    "h": 844,
    "name": "br-390",
-   "js": "(()=>{const w=innerWidth;return [...document.querySelectorAll('.view:not([hidden]) *')].filter(e=>e.offsetWidth&&e.getBoundingClientRect().right>w+1).slice(0,14).map(e=>(e.id?'#'+e.id:e.tagName+'.'+String(e.className).slice(0,40))+' '+Math.round(e.getBoundingClientRect().left)+'-'+Math.round(e.getBoundingClientRect().right))})()",
+   "js": "(()=>{const w=innerWidth;return [...document.querySelectorAll('.view:not([hidden]) .workspace-title, .view:not([hidden]) table, .view:not([hidden]) .card')].filter(e=>e.offsetWidth&&e.getBoundingClientRect().right>w+1).slice(0,8).map(e=>(e.id?'#'+e.id:e.tagName+'.'+String(e.className).slice(0,40))+' '+Math.round(e.getBoundingClientRect().right))})()",
    "wait": 4500
   },
   {
@@ -101,7 +69,7 @@
    "w": 1440,
    "h": 900,
    "name": "re-1440",
-   "js": "(()=>{const w=innerWidth;return [...document.querySelectorAll('.view:not([hidden]) *')].filter(e=>e.offsetWidth&&e.getBoundingClientRect().right>w+1).slice(0,14).map(e=>(e.id?'#'+e.id:e.tagName+'.'+String(e.className).slice(0,40))+' '+Math.round(e.getBoundingClientRect().left)+'-'+Math.round(e.getBoundingClientRect().right))})()",
+   "js": "(()=>{const w=innerWidth;return [...document.querySelectorAll('.view:not([hidden]) .workspace-title, .view:not([hidden]) table, .view:not([hidden]) .card')].filter(e=>e.offsetWidth&&e.getBoundingClientRect().right>w+1).slice(0,8).map(e=>(e.id?'#'+e.id:e.tagName+'.'+String(e.className).slice(0,40))+' '+Math.round(e.getBoundingClientRect().right))})()",
    "wait": 4500
   },
   {
@@ -109,7 +77,7 @@
    "w": 390,
    "h": 844,
    "name": "re-390",
-   "js": "(()=>{const w=innerWidth;return [...document.querySelectorAll('.view:not([hidden]) *')].filter(e=>e.offsetWidth&&e.getBoundingClientRect().right>w+1).slice(0,14).map(e=>(e.id?'#'+e.id:e.tagName+'.'+String(e.className).slice(0,40))+' '+Math.round(e.getBoundingClientRect().left)+'-'+Math.round(e.getBoundingClientRect().right))})()",
+   "js": "(()=>{const w=innerWidth;return [...document.querySelectorAll('.view:not([hidden]) .workspace-title, .view:not([hidden]) table, .view:not([hidden]) .card')].filter(e=>e.offsetWidth&&e.getBoundingClientRect().right>w+1).slice(0,8).map(e=>(e.id?'#'+e.id:e.tagName+'.'+String(e.className).slice(0,40))+' '+Math.round(e.getBoundingClientRect().right))})()",
    "wait": 4500
   },
   {
@@ -117,23 +85,37 @@
    "w": 820,
    "h": 900,
    "name": "st-820",
-   "js": "(()=>{const w=innerWidth;return [...document.querySelectorAll('.view:not([hidden]) *')].filter(e=>e.offsetWidth&&e.getBoundingClientRect().right>w+1).slice(0,14).map(e=>(e.id?'#'+e.id:e.tagName+'.'+String(e.className).slice(0,40))+' '+Math.round(e.getBoundingClientRect().left)+'-'+Math.round(e.getBoundingClientRect().right))})()",
+   "js": "(()=>{const w=innerWidth;return [...document.querySelectorAll('.view:not([hidden]) .workspace-title, .view:not([hidden]) table, .view:not([hidden]) .card')].filter(e=>e.offsetWidth&&e.getBoundingClientRect().right>w+1).slice(0,8).map(e=>(e.id?'#'+e.id:e.tagName+'.'+String(e.className).slice(0,40))+' '+Math.round(e.getBoundingClientRect().right))})()",
    "wait": 4500
   },
   {
-   "hash": "wires/wire",
+   "hash": "countries",
    "w": 820,
    "h": 900,
-   "name": "wi-820",
-   "js": "(()=>{const w=innerWidth;return [...document.querySelectorAll('.view:not([hidden]) *')].filter(e=>e.offsetWidth&&e.getBoundingClientRect().right>w+1).slice(0,14).map(e=>(e.id?'#'+e.id:e.tagName+'.'+String(e.className).slice(0,40))+' '+Math.round(e.getBoundingClientRect().left)+'-'+Math.round(e.getBoundingClientRect().right))})()",
+   "name": "cd-820",
+   "js": "(()=>{const w=innerWidth;return [...document.querySelectorAll('.view:not([hidden]) .workspace-title, .view:not([hidden]) table, .view:not([hidden]) .card')].filter(e=>e.offsetWidth&&e.getBoundingClientRect().right>w+1).slice(0,8).map(e=>(e.id?'#'+e.id:e.tagName+'.'+String(e.className).slice(0,40))+' '+Math.round(e.getBoundingClientRect().right))})()",
+   "wait": 4500
+  },
+  {
+   "hash": "brief",
+   "w": 820,
+   "h": 900,
+   "name": "br-820",
+   "js": "(()=>{const w=innerWidth;return [...document.querySelectorAll('.view:not([hidden]) .workspace-title, .view:not([hidden]) table, .view:not([hidden]) .card')].filter(e=>e.offsetWidth&&e.getBoundingClientRect().right>w+1).slice(0,8).map(e=>(e.id?'#'+e.id:e.tagName+'.'+String(e.className).slice(0,40))+' '+Math.round(e.getBoundingClientRect().right))})()",
    "wait": 4500
   }
  ],
  "smokes": [
   "official_records_smoke",
   "saved_stories_smoke",
-  "news_keyboard_smoke"
+  "news_keyboard_smoke",
+  "signals_smoke",
+  "wire_controls_smoke",
+  "news_layout_smoke",
+  "monitor_smoke",
+  "explanations_smoke",
+  "countries_smoke"
  ],
  "ref": "claude/news-tabs",
- "id": "1798546356"
+ "id": "1798546588"
 }
