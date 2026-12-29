@@ -2,297 +2,37 @@
  "shots": [
   {
    "hash": "markets",
-   "w": 1920,
-   "js": "(()=>{const v=document.querySelector('.view.on, .view:not([hidden])[data-market]')||document.querySelector('[data-view=\"markets\"]');const o=[];v.querySelectorAll('*').forEach(e=>{if(e.scrollWidth>e.clientWidth+1&&e.clientWidth>40&&getComputedStyle(e).overflowX!='visible'&&!e.closest('.watch-sr')&&!e.classList.contains('watch-sr')){o.push([e.tagName+'#'+e.id+'.'+String(e.className).slice(0,30),e.clientWidth,e.scrollWidth,getComputedStyle(e).overflowX])}});return o.slice(0,12)})()",
-   "name": "ov1920",
-   "noshot": true
-  },
-  {
-   "hash": "markets",
    "w": 1440,
-   "js": "(()=>{const v=document.querySelector('.view.on, .view:not([hidden])[data-market]')||document.querySelector('[data-view=\"markets\"]');const o=[];v.querySelectorAll('*').forEach(e=>{if(e.scrollWidth>e.clientWidth+1&&e.clientWidth>40&&getComputedStyle(e).overflowX!='visible'&&!e.closest('.watch-sr')&&!e.classList.contains('watch-sr')){o.push([e.tagName+'#'+e.id+'.'+String(e.className).slice(0,30),e.clientWidth,e.scrollWidth,getComputedStyle(e).overflowX])}});return o.slice(0,12)})()",
-   "name": "ov1440",
-   "noshot": true
+   "name": "ov",
+   "full": false,
+   "js": "(()=>{const o=[];for(const id of ['mkCom','mkIdx']){const t=document.getElementById(id),p=t.closest('section');o.push(id+' table '+Math.round(t.getBoundingClientRect().width)+' panel '+Math.round(p.getBoundingClientRect().width)+' overflow '+getComputedStyle(p).overflow+' | '+[...t.querySelectorAll('thead th')].map(x=>x.textContent+':'+Math.round(x.getBoundingClientRect().right)).join(',')+' panelRight '+Math.round(p.getBoundingClientRect().right)+' cols '+[...t.querySelectorAll('tbody tr')].slice(0,1).map(r=>r.innerText).join('/'));o.push([...t.querySelectorAll('.mk-bar')].map(b=>Math.round(b.getBoundingClientRect().left)+'-'+Math.round(b.getBoundingClientRect().right)).join(' '))}return o.join('\\n')})()"
   },
   {
    "hash": "markets",
    "w": 1366,
-   "js": "(()=>{const v=document.querySelector('.view.on, .view:not([hidden])[data-market]')||document.querySelector('[data-view=\"markets\"]');const o=[];v.querySelectorAll('*').forEach(e=>{if(e.scrollWidth>e.clientWidth+1&&e.clientWidth>40&&getComputedStyle(e).overflowX!='visible'&&!e.closest('.watch-sr')&&!e.classList.contains('watch-sr')){o.push([e.tagName+'#'+e.id+'.'+String(e.className).slice(0,30),e.clientWidth,e.scrollWidth,getComputedStyle(e).overflowX])}});return o.slice(0,12)})()",
    "name": "ov1366",
-   "noshot": true
-  },
-  {
-   "hash": "markets",
-   "w": 1280,
-   "js": "(()=>{const v=document.querySelector('.view.on, .view:not([hidden])[data-market]')||document.querySelector('[data-view=\"markets\"]');const o=[];v.querySelectorAll('*').forEach(e=>{if(e.scrollWidth>e.clientWidth+1&&e.clientWidth>40&&getComputedStyle(e).overflowX!='visible'&&!e.closest('.watch-sr')&&!e.classList.contains('watch-sr')){o.push([e.tagName+'#'+e.id+'.'+String(e.className).slice(0,30),e.clientWidth,e.scrollWidth,getComputedStyle(e).overflowX])}});return o.slice(0,12)})()",
-   "name": "ov1280"
-  },
-  {
-   "hash": "markets",
-   "w": 1200,
-   "js": "(()=>{const v=document.querySelector('.view.on, .view:not([hidden])[data-market]')||document.querySelector('[data-view=\"markets\"]');const o=[];v.querySelectorAll('*').forEach(e=>{if(e.scrollWidth>e.clientWidth+1&&e.clientWidth>40&&getComputedStyle(e).overflowX!='visible'&&!e.closest('.watch-sr')&&!e.classList.contains('watch-sr')){o.push([e.tagName+'#'+e.id+'.'+String(e.className).slice(0,30),e.clientWidth,e.scrollWidth,getComputedStyle(e).overflowX])}});return o.slice(0,12)})()",
-   "name": "ov1200",
-   "noshot": true
-  },
-  {
-   "hash": "markets",
-   "w": 1024,
-   "js": "(()=>{const v=document.querySelector('.view.on, .view:not([hidden])[data-market]')||document.querySelector('[data-view=\"markets\"]');const o=[];v.querySelectorAll('*').forEach(e=>{if(e.scrollWidth>e.clientWidth+1&&e.clientWidth>40&&getComputedStyle(e).overflowX!='visible'&&!e.closest('.watch-sr')&&!e.classList.contains('watch-sr')){o.push([e.tagName+'#'+e.id+'.'+String(e.className).slice(0,30),e.clientWidth,e.scrollWidth,getComputedStyle(e).overflowX])}});return o.slice(0,12)})()",
-   "name": "ov1024"
-  },
-  {
-   "hash": "markets",
-   "w": 840,
-   "js": "(()=>{const v=document.querySelector('.view.on, .view:not([hidden])[data-market]')||document.querySelector('[data-view=\"markets\"]');const o=[];v.querySelectorAll('*').forEach(e=>{if(e.scrollWidth>e.clientWidth+1&&e.clientWidth>40&&getComputedStyle(e).overflowX!='visible'&&!e.closest('.watch-sr')&&!e.classList.contains('watch-sr')){o.push([e.tagName+'#'+e.id+'.'+String(e.className).slice(0,30),e.clientWidth,e.scrollWidth,getComputedStyle(e).overflowX])}});return o.slice(0,12)})()",
-   "name": "ov840",
-   "noshot": true
-  },
-  {
-   "hash": "markets",
-   "w": 768,
-   "js": "(()=>{const v=document.querySelector('.view.on, .view:not([hidden])[data-market]')||document.querySelector('[data-view=\"markets\"]');const o=[];v.querySelectorAll('*').forEach(e=>{if(e.scrollWidth>e.clientWidth+1&&e.clientWidth>40&&getComputedStyle(e).overflowX!='visible'&&!e.closest('.watch-sr')&&!e.classList.contains('watch-sr')){o.push([e.tagName+'#'+e.id+'.'+String(e.className).slice(0,30),e.clientWidth,e.scrollWidth,getComputedStyle(e).overflowX])}});return o.slice(0,12)})()",
-   "name": "ov768"
-  },
-  {
-   "hash": "markets",
-   "w": 600,
-   "js": "(()=>{const v=document.querySelector('.view.on, .view:not([hidden])[data-market]')||document.querySelector('[data-view=\"markets\"]');const o=[];v.querySelectorAll('*').forEach(e=>{if(e.scrollWidth>e.clientWidth+1&&e.clientWidth>40&&getComputedStyle(e).overflowX!='visible'&&!e.closest('.watch-sr')&&!e.classList.contains('watch-sr')){o.push([e.tagName+'#'+e.id+'.'+String(e.className).slice(0,30),e.clientWidth,e.scrollWidth,getComputedStyle(e).overflowX])}});return o.slice(0,12)})()",
-   "name": "ov600",
-   "noshot": true
-  },
-  {
-   "hash": "markets",
-   "w": 390,
-   "js": "(()=>{const v=document.querySelector('.view.on, .view:not([hidden])[data-market]')||document.querySelector('[data-view=\"markets\"]');const o=[];v.querySelectorAll('*').forEach(e=>{if(e.scrollWidth>e.clientWidth+1&&e.clientWidth>40&&getComputedStyle(e).overflowX!='visible'&&!e.closest('.watch-sr')&&!e.classList.contains('watch-sr')){o.push([e.tagName+'#'+e.id+'.'+String(e.className).slice(0,30),e.clientWidth,e.scrollWidth,getComputedStyle(e).overflowX])}});return o.slice(0,12)})()",
-   "name": "ov390",
-   "noshot": true
-  },
-  {
-   "hash": "markets",
-   "w": 360,
-   "js": "(()=>{const v=document.querySelector('.view.on, .view:not([hidden])[data-market]')||document.querySelector('[data-view=\"markets\"]');const o=[];v.querySelectorAll('*').forEach(e=>{if(e.scrollWidth>e.clientWidth+1&&e.clientWidth>40&&getComputedStyle(e).overflowX!='visible'&&!e.closest('.watch-sr')&&!e.classList.contains('watch-sr')){o.push([e.tagName+'#'+e.id+'.'+String(e.className).slice(0,30),e.clientWidth,e.scrollWidth,getComputedStyle(e).overflowX])}});return o.slice(0,12)})()",
-   "name": "ov360"
-  },
-  {
-   "hash": "markets/indices",
-   "w": 1280,
-   "js": "(()=>{const v=document.querySelector('.view.on, .view:not([hidden])[data-market]')||document.querySelector('[data-view=\"markets\"]');const o=[];v.querySelectorAll('*').forEach(e=>{if(e.scrollWidth>e.clientWidth+1&&e.clientWidth>40&&getComputedStyle(e).overflowX!='visible'&&!e.closest('.watch-sr')&&!e.classList.contains('watch-sr')){o.push([e.tagName+'#'+e.id+'.'+String(e.className).slice(0,30),e.clientWidth,e.scrollWidth,getComputedStyle(e).overflowX])}});return o.slice(0,12)})()",
-   "name": "indices1280",
-   "noshot": true
-  },
-  {
-   "hash": "markets/indices",
-   "w": 1024,
-   "js": "(()=>{const v=document.querySelector('.view.on, .view:not([hidden])[data-market]')||document.querySelector('[data-view=\"markets\"]');const o=[];v.querySelectorAll('*').forEach(e=>{if(e.scrollWidth>e.clientWidth+1&&e.clientWidth>40&&getComputedStyle(e).overflowX!='visible'&&!e.closest('.watch-sr')&&!e.classList.contains('watch-sr')){o.push([e.tagName+'#'+e.id+'.'+String(e.className).slice(0,30),e.clientWidth,e.scrollWidth,getComputedStyle(e).overflowX])}});return o.slice(0,12)})()",
-   "name": "indices1024"
-  },
-  {
-   "hash": "markets/indices",
-   "w": 768,
-   "js": "(()=>{const v=document.querySelector('.view.on, .view:not([hidden])[data-market]')||document.querySelector('[data-view=\"markets\"]');const o=[];v.querySelectorAll('*').forEach(e=>{if(e.scrollWidth>e.clientWidth+1&&e.clientWidth>40&&getComputedStyle(e).overflowX!='visible'&&!e.closest('.watch-sr')&&!e.classList.contains('watch-sr')){o.push([e.tagName+'#'+e.id+'.'+String(e.className).slice(0,30),e.clientWidth,e.scrollWidth,getComputedStyle(e).overflowX])}});return o.slice(0,12)})()",
-   "name": "indices768"
-  },
-  {
-   "hash": "markets/indices",
-   "w": 360,
-   "js": "(()=>{const v=document.querySelector('.view.on, .view:not([hidden])[data-market]')||document.querySelector('[data-view=\"markets\"]');const o=[];v.querySelectorAll('*').forEach(e=>{if(e.scrollWidth>e.clientWidth+1&&e.clientWidth>40&&getComputedStyle(e).overflowX!='visible'&&!e.closest('.watch-sr')&&!e.classList.contains('watch-sr')){o.push([e.tagName+'#'+e.id+'.'+String(e.className).slice(0,30),e.clientWidth,e.scrollWidth,getComputedStyle(e).overflowX])}});return o.slice(0,12)})()",
-   "name": "indices360",
-   "noshot": true
-  },
-  {
-   "hash": "markets/commodities",
-   "w": 1280,
-   "js": "(()=>{const v=document.querySelector('.view.on, .view:not([hidden])[data-market]')||document.querySelector('[data-view=\"markets\"]');const o=[];v.querySelectorAll('*').forEach(e=>{if(e.scrollWidth>e.clientWidth+1&&e.clientWidth>40&&getComputedStyle(e).overflowX!='visible'&&!e.closest('.watch-sr')&&!e.classList.contains('watch-sr')){o.push([e.tagName+'#'+e.id+'.'+String(e.className).slice(0,30),e.clientWidth,e.scrollWidth,getComputedStyle(e).overflowX])}});return o.slice(0,12)})()",
-   "name": "commodities1280",
-   "noshot": true
-  },
-  {
-   "hash": "markets/commodities",
-   "w": 1024,
-   "js": "(()=>{const v=document.querySelector('.view.on, .view:not([hidden])[data-market]')||document.querySelector('[data-view=\"markets\"]');const o=[];v.querySelectorAll('*').forEach(e=>{if(e.scrollWidth>e.clientWidth+1&&e.clientWidth>40&&getComputedStyle(e).overflowX!='visible'&&!e.closest('.watch-sr')&&!e.classList.contains('watch-sr')){o.push([e.tagName+'#'+e.id+'.'+String(e.className).slice(0,30),e.clientWidth,e.scrollWidth,getComputedStyle(e).overflowX])}});return o.slice(0,12)})()",
-   "name": "commodities1024"
-  },
-  {
-   "hash": "markets/commodities",
-   "w": 768,
-   "js": "(()=>{const v=document.querySelector('.view.on, .view:not([hidden])[data-market]')||document.querySelector('[data-view=\"markets\"]');const o=[];v.querySelectorAll('*').forEach(e=>{if(e.scrollWidth>e.clientWidth+1&&e.clientWidth>40&&getComputedStyle(e).overflowX!='visible'&&!e.closest('.watch-sr')&&!e.classList.contains('watch-sr')){o.push([e.tagName+'#'+e.id+'.'+String(e.className).slice(0,30),e.clientWidth,e.scrollWidth,getComputedStyle(e).overflowX])}});return o.slice(0,12)})()",
-   "name": "commodities768"
-  },
-  {
-   "hash": "markets/commodities",
-   "w": 360,
-   "js": "(()=>{const v=document.querySelector('.view.on, .view:not([hidden])[data-market]')||document.querySelector('[data-view=\"markets\"]');const o=[];v.querySelectorAll('*').forEach(e=>{if(e.scrollWidth>e.clientWidth+1&&e.clientWidth>40&&getComputedStyle(e).overflowX!='visible'&&!e.closest('.watch-sr')&&!e.classList.contains('watch-sr')){o.push([e.tagName+'#'+e.id+'.'+String(e.className).slice(0,30),e.clientWidth,e.scrollWidth,getComputedStyle(e).overflowX])}});return o.slice(0,12)})()",
-   "name": "commodities360",
-   "noshot": true
-  },
-  {
-   "hash": "markets/breakevens",
-   "w": 1280,
-   "js": "(()=>{const v=document.querySelector('.view.on, .view:not([hidden])[data-market]')||document.querySelector('[data-view=\"markets\"]');const o=[];v.querySelectorAll('*').forEach(e=>{if(e.scrollWidth>e.clientWidth+1&&e.clientWidth>40&&getComputedStyle(e).overflowX!='visible'&&!e.closest('.watch-sr')&&!e.classList.contains('watch-sr')){o.push([e.tagName+'#'+e.id+'.'+String(e.className).slice(0,30),e.clientWidth,e.scrollWidth,getComputedStyle(e).overflowX])}});return o.slice(0,12)})()",
-   "name": "breakevens1280",
-   "noshot": true
-  },
-  {
-   "hash": "markets/breakevens",
-   "w": 1024,
-   "js": "(()=>{const v=document.querySelector('.view.on, .view:not([hidden])[data-market]')||document.querySelector('[data-view=\"markets\"]');const o=[];v.querySelectorAll('*').forEach(e=>{if(e.scrollWidth>e.clientWidth+1&&e.clientWidth>40&&getComputedStyle(e).overflowX!='visible'&&!e.closest('.watch-sr')&&!e.classList.contains('watch-sr')){o.push([e.tagName+'#'+e.id+'.'+String(e.className).slice(0,30),e.clientWidth,e.scrollWidth,getComputedStyle(e).overflowX])}});return o.slice(0,12)})()",
-   "name": "breakevens1024"
-  },
-  {
-   "hash": "markets/breakevens",
-   "w": 768,
-   "js": "(()=>{const v=document.querySelector('.view.on, .view:not([hidden])[data-market]')||document.querySelector('[data-view=\"markets\"]');const o=[];v.querySelectorAll('*').forEach(e=>{if(e.scrollWidth>e.clientWidth+1&&e.clientWidth>40&&getComputedStyle(e).overflowX!='visible'&&!e.closest('.watch-sr')&&!e.classList.contains('watch-sr')){o.push([e.tagName+'#'+e.id+'.'+String(e.className).slice(0,30),e.clientWidth,e.scrollWidth,getComputedStyle(e).overflowX])}});return o.slice(0,12)})()",
-   "name": "breakevens768"
-  },
-  {
-   "hash": "markets/breakevens",
-   "w": 360,
-   "js": "(()=>{const v=document.querySelector('.view.on, .view:not([hidden])[data-market]')||document.querySelector('[data-view=\"markets\"]');const o=[];v.querySelectorAll('*').forEach(e=>{if(e.scrollWidth>e.clientWidth+1&&e.clientWidth>40&&getComputedStyle(e).overflowX!='visible'&&!e.closest('.watch-sr')&&!e.classList.contains('watch-sr')){o.push([e.tagName+'#'+e.id+'.'+String(e.className).slice(0,30),e.clientWidth,e.scrollWidth,getComputedStyle(e).overflowX])}});return o.slice(0,12)})()",
-   "name": "breakevens360",
-   "noshot": true
+   "full": false,
+   "js": "(()=>{const t=document.getElementById('mkIdx'),p=t.closest('section');return Math.round(t.getBoundingClientRect().right)+' vs '+Math.round(p.getBoundingClientRect().right)+' '+[...t.querySelectorAll('thead th')].map(x=>x.textContent+':'+Math.round(x.getBoundingClientRect().right)).join(',')})()"
   },
   {
    "hash": "markets/chokepoints",
-   "w": 1280,
-   "js": "(()=>{const v=document.querySelector('.view.on, .view:not([hidden])[data-market]')||document.querySelector('[data-view=\"markets\"]');const o=[];v.querySelectorAll('*').forEach(e=>{if(e.scrollWidth>e.clientWidth+1&&e.clientWidth>40&&getComputedStyle(e).overflowX!='visible'&&!e.closest('.watch-sr')&&!e.classList.contains('watch-sr')){o.push([e.tagName+'#'+e.id+'.'+String(e.className).slice(0,30),e.clientWidth,e.scrollWidth,getComputedStyle(e).overflowX])}});return o.slice(0,12)})()",
-   "name": "chokepoints1280",
-   "noshot": true
-  },
-  {
-   "hash": "markets/chokepoints",
-   "w": 1024,
-   "js": "(()=>{const v=document.querySelector('.view.on, .view:not([hidden])[data-market]')||document.querySelector('[data-view=\"markets\"]');const o=[];v.querySelectorAll('*').forEach(e=>{if(e.scrollWidth>e.clientWidth+1&&e.clientWidth>40&&getComputedStyle(e).overflowX!='visible'&&!e.closest('.watch-sr')&&!e.classList.contains('watch-sr')){o.push([e.tagName+'#'+e.id+'.'+String(e.className).slice(0,30),e.clientWidth,e.scrollWidth,getComputedStyle(e).overflowX])}});return o.slice(0,12)})()",
-   "name": "chokepoints1024"
-  },
-  {
-   "hash": "markets/chokepoints",
-   "w": 768,
-   "js": "(()=>{const v=document.querySelector('.view.on, .view:not([hidden])[data-market]')||document.querySelector('[data-view=\"markets\"]');const o=[];v.querySelectorAll('*').forEach(e=>{if(e.scrollWidth>e.clientWidth+1&&e.clientWidth>40&&getComputedStyle(e).overflowX!='visible'&&!e.closest('.watch-sr')&&!e.classList.contains('watch-sr')){o.push([e.tagName+'#'+e.id+'.'+String(e.className).slice(0,30),e.clientWidth,e.scrollWidth,getComputedStyle(e).overflowX])}});return o.slice(0,12)})()",
-   "name": "chokepoints768"
-  },
-  {
-   "hash": "markets/chokepoints",
-   "w": 360,
-   "js": "(()=>{const v=document.querySelector('.view.on, .view:not([hidden])[data-market]')||document.querySelector('[data-view=\"markets\"]');const o=[];v.querySelectorAll('*').forEach(e=>{if(e.scrollWidth>e.clientWidth+1&&e.clientWidth>40&&getComputedStyle(e).overflowX!='visible'&&!e.closest('.watch-sr')&&!e.classList.contains('watch-sr')){o.push([e.tagName+'#'+e.id+'.'+String(e.className).slice(0,30),e.clientWidth,e.scrollWidth,getComputedStyle(e).overflowX])}});return o.slice(0,12)})()",
-   "name": "chokepoints360",
-   "noshot": true
-  },
-  {
-   "hash": "markets/calendar",
-   "w": 1280,
-   "js": "(()=>{const v=document.querySelector('.view.on, .view:not([hidden])[data-market]')||document.querySelector('[data-view=\"markets\"]');const o=[];v.querySelectorAll('*').forEach(e=>{if(e.scrollWidth>e.clientWidth+1&&e.clientWidth>40&&getComputedStyle(e).overflowX!='visible'&&!e.closest('.watch-sr')&&!e.classList.contains('watch-sr')){o.push([e.tagName+'#'+e.id+'.'+String(e.className).slice(0,30),e.clientWidth,e.scrollWidth,getComputedStyle(e).overflowX])}});return o.slice(0,12)})()",
-   "name": "calendar1280",
-   "noshot": true
-  },
-  {
-   "hash": "markets/calendar",
-   "w": 1024,
-   "js": "(()=>{const v=document.querySelector('.view.on, .view:not([hidden])[data-market]')||document.querySelector('[data-view=\"markets\"]');const o=[];v.querySelectorAll('*').forEach(e=>{if(e.scrollWidth>e.clientWidth+1&&e.clientWidth>40&&getComputedStyle(e).overflowX!='visible'&&!e.closest('.watch-sr')&&!e.classList.contains('watch-sr')){o.push([e.tagName+'#'+e.id+'.'+String(e.className).slice(0,30),e.clientWidth,e.scrollWidth,getComputedStyle(e).overflowX])}});return o.slice(0,12)})()",
-   "name": "calendar1024"
-  },
-  {
-   "hash": "markets/calendar",
-   "w": 768,
-   "js": "(()=>{const v=document.querySelector('.view.on, .view:not([hidden])[data-market]')||document.querySelector('[data-view=\"markets\"]');const o=[];v.querySelectorAll('*').forEach(e=>{if(e.scrollWidth>e.clientWidth+1&&e.clientWidth>40&&getComputedStyle(e).overflowX!='visible'&&!e.closest('.watch-sr')&&!e.classList.contains('watch-sr')){o.push([e.tagName+'#'+e.id+'.'+String(e.className).slice(0,30),e.clientWidth,e.scrollWidth,getComputedStyle(e).overflowX])}});return o.slice(0,12)})()",
-   "name": "calendar768"
-  },
-  {
-   "hash": "markets/calendar",
-   "w": 360,
-   "js": "(()=>{const v=document.querySelector('.view.on, .view:not([hidden])[data-market]')||document.querySelector('[data-view=\"markets\"]');const o=[];v.querySelectorAll('*').forEach(e=>{if(e.scrollWidth>e.clientWidth+1&&e.clientWidth>40&&getComputedStyle(e).overflowX!='visible'&&!e.closest('.watch-sr')&&!e.classList.contains('watch-sr')){o.push([e.tagName+'#'+e.id+'.'+String(e.className).slice(0,30),e.clientWidth,e.scrollWidth,getComputedStyle(e).overflowX])}});return o.slice(0,12)})()",
-   "name": "calendar360",
-   "noshot": true
-  },
-  {
-   "hash": "markets",
-   "w": 390,
-   "js": "(()=>{const o={};document.querySelectorAll('#mainc [data-view=\"markets\"] :is(a,button,select,summary)').forEach(e=>{const r=e.getBoundingClientRect();if(r.width<2||r.height<2)return;const k=e.tagName+'.'+String(e.className).slice(0,24)+'|h'+Math.round(r.height);(o[k]=o[k]||[0,(e.textContent||'').trim().slice(0,28)])[0]++});const w=document.createTreeWalker(document.querySelector('#mainc'),4);const d=[];while(w.nextNode()){const p=w.currentNode.parentElement;if(/\\u2014/.test(w.currentNode.data)&&p.getClientRects().length)d.push(w.currentNode.data.trim().slice(0,60))}return {o,d:d.slice(0,10)}})()",
-   "name": "tapov",
-   "noshot": true
-  },
-  {
-   "hash": "markets/indices",
-   "w": 390,
-   "js": "(()=>{const o={};document.querySelectorAll('#mainc [data-view=\"markets\"] :is(a,button,select,summary)').forEach(e=>{const r=e.getBoundingClientRect();if(r.width<2||r.height<2)return;const k=e.tagName+'.'+String(e.className).slice(0,24)+'|h'+Math.round(r.height);(o[k]=o[k]||[0,(e.textContent||'').trim().slice(0,28)])[0]++});const w=document.createTreeWalker(document.querySelector('#mainc'),4);const d=[];while(w.nextNode()){const p=w.currentNode.parentElement;if(/\\u2014/.test(w.currentNode.data)&&p.getClientRects().length)d.push(w.currentNode.data.trim().slice(0,60))}return {o,d:d.slice(0,10)}})()",
-   "name": "tapindices",
-   "noshot": true
-  },
-  {
-   "hash": "markets/commodities",
-   "w": 390,
-   "js": "(()=>{const o={};document.querySelectorAll('#mainc [data-view=\"markets\"] :is(a,button,select,summary)').forEach(e=>{const r=e.getBoundingClientRect();if(r.width<2||r.height<2)return;const k=e.tagName+'.'+String(e.className).slice(0,24)+'|h'+Math.round(r.height);(o[k]=o[k]||[0,(e.textContent||'').trim().slice(0,28)])[0]++});const w=document.createTreeWalker(document.querySelector('#mainc'),4);const d=[];while(w.nextNode()){const p=w.currentNode.parentElement;if(/\\u2014/.test(w.currentNode.data)&&p.getClientRects().length)d.push(w.currentNode.data.trim().slice(0,60))}return {o,d:d.slice(0,10)}})()",
-   "name": "tapcommodities",
-   "noshot": true
-  },
-  {
-   "hash": "markets/breakevens",
-   "w": 390,
-   "js": "(()=>{const o={};document.querySelectorAll('#mainc [data-view=\"markets\"] :is(a,button,select,summary)').forEach(e=>{const r=e.getBoundingClientRect();if(r.width<2||r.height<2)return;const k=e.tagName+'.'+String(e.className).slice(0,24)+'|h'+Math.round(r.height);(o[k]=o[k]||[0,(e.textContent||'').trim().slice(0,28)])[0]++});const w=document.createTreeWalker(document.querySelector('#mainc'),4);const d=[];while(w.nextNode()){const p=w.currentNode.parentElement;if(/\\u2014/.test(w.currentNode.data)&&p.getClientRects().length)d.push(w.currentNode.data.trim().slice(0,60))}return {o,d:d.slice(0,10)}})()",
-   "name": "tapbreakevens",
-   "noshot": true
-  },
-  {
-   "hash": "markets/chokepoints",
-   "w": 390,
-   "js": "(()=>{const o={};document.querySelectorAll('#mainc [data-view=\"markets\"] :is(a,button,select,summary)').forEach(e=>{const r=e.getBoundingClientRect();if(r.width<2||r.height<2)return;const k=e.tagName+'.'+String(e.className).slice(0,24)+'|h'+Math.round(r.height);(o[k]=o[k]||[0,(e.textContent||'').trim().slice(0,28)])[0]++});const w=document.createTreeWalker(document.querySelector('#mainc'),4);const d=[];while(w.nextNode()){const p=w.currentNode.parentElement;if(/\\u2014/.test(w.currentNode.data)&&p.getClientRects().length)d.push(w.currentNode.data.trim().slice(0,60))}return {o,d:d.slice(0,10)}})()",
-   "name": "tapchokepoints",
-   "noshot": true
-  },
-  {
-   "hash": "markets/calendar",
-   "w": 390,
-   "js": "(()=>{const o={};document.querySelectorAll('#mainc [data-view=\"markets\"] :is(a,button,select,summary)').forEach(e=>{const r=e.getBoundingClientRect();if(r.width<2||r.height<2)return;const k=e.tagName+'.'+String(e.className).slice(0,24)+'|h'+Math.round(r.height);(o[k]=o[k]||[0,(e.textContent||'').trim().slice(0,28)])[0]++});const w=document.createTreeWalker(document.querySelector('#mainc'),4);const d=[];while(w.nextNode()){const p=w.currentNode.parentElement;if(/\\u2014/.test(w.currentNode.data)&&p.getClientRects().length)d.push(w.currentNode.data.trim().slice(0,60))}return {o,d:d.slice(0,10)}})()",
-   "name": "tapcalendar",
-   "noshot": true
-  },
-  {
-   "hash": "overview",
-   "w": 390,
-   "js": "(()=>{const o={};document.querySelectorAll('#mainc :is(a,button,select,summary)').forEach(e=>{const r=e.getBoundingClientRect();if(r.width<2||r.height<2)return;const k=e.tagName+'.'+String(e.className).slice(0,24)+'|h'+Math.round(r.height);(o[k]=o[k]||[0,(e.textContent||'').trim().slice(0,28)])[0]++});const w=document.createTreeWalker(document.querySelector('#mainc'),4);const d=[];while(w.nextNode()){const p=w.currentNode.parentElement;if(/\\u2014/.test(w.currentNode.data)&&p.getClientRects().length)d.push(w.currentNode.data.trim().slice(0,60))}return {o,d:d.slice(0,10)}})()",
-   "name": "taptoday",
-   "noshot": true
-  },
-  {
-   "hash": "markets",
    "w": 1440,
-   "js": "(()=>[...document.querySelectorAll('#mkCom .mk-bar,#mkIdx .mk-bar')].filter(e=>e.getClientRects().length).map(e=>{const r=e.getBoundingClientRect();return Math.round(r.x+r.width/2)}))()",
-   "name": "barsov",
-   "noshot": true
+   "name": "ship-open",
+   "js": "document.querySelectorAll('[data-view=markets] details').forEach(d=>d.open=true)"
   },
   {
    "hash": "markets/commodities",
    "w": 1440,
-   "js": "(()=>[...document.querySelectorAll('#mkCom .mk-bar,#mkIdx .mk-bar')].filter(e=>e.getClientRects().length).map(e=>{const r=e.getBoundingClientRect();return Math.round(r.x+r.width/2)}))()",
-   "name": "barscommodities",
-   "noshot": true
+   "name": "com-open",
+   "js": "document.querySelectorAll('[data-view=markets] details').forEach(d=>d.open=true)"
   },
   {
-   "hash": "markets/indices",
+   "hash": "markets/calendar",
    "w": 1440,
-   "js": "(()=>[...document.querySelectorAll('#mkCom .mk-bar,#mkIdx .mk-bar')].filter(e=>e.getClientRects().length).map(e=>{const r=e.getBoundingClientRect();return Math.round(r.x+r.width/2)}))()",
-   "name": "barsindices",
-   "noshot": true
-  },
-  {
-   "hash": "markets/breakevens",
-   "w": 1440,
-   "js": "(()=>[...document.querySelectorAll('#mkIss tbody td:last-child, #mkCredit tbody td:last-child')].slice(0,40).map(e=>[e.innerText.trim(),e.querySelector('a,button')?.tagName,e.querySelector('a')?.href?.slice(0,60),e.querySelector('a,button')?.title?.slice(0,60)]))()",
-   "name": "links",
-   "noshot": true
-  },
-  {
-   "hash": "markets/breakevens",
-   "w": 390,
-   "js": "document.querySelectorAll('[data-view=\"markets\"] [data-pf=\"closed\"] > .ch').forEach(e=>{if(e.getClientRects().length)(e.querySelector('button')||e).click()})",
-   "name": "fiscalopen390"
-  },
-  {
-   "hash": "markets/chokepoints",
-   "w": 390,
-   "js": "document.querySelectorAll('[data-view=\"markets\"] [data-pf=\"closed\"] > .ch').forEach(e=>{if(e.getClientRects().length)(e.querySelector('button')||e).click()})",
-   "name": "shipopen390"
+   "name": "cal-text",
+   "js": "(()=>{const s=document.getElementById('evRange');s.value='90';s.dispatchEvent(new Event('change',{bubbles:true}));return document.getElementById('marketTitle').innerText+' / '+document.getElementById('marketSub').innerText+' / '+document.getElementById('evAll').innerText})()"
   }
  ],
  "ref": "claude/markets-overview",
- "id": "1798545388"
+ "id": "1798545490"
 }
