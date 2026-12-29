@@ -1,6 +1,40 @@
 {
- "generated": "2026-12-29T02:45:59Z",
+ "generated": "2026-12-29T03:01:02Z",
  "alerts": [
+  {
+   "key": "2c1e4b7f56",
+   "eventId": "2c1e4b7f56",
+   "title": "Middle East war: Trump claims 'total control' of Strait of Hormuz as two tankers hit off Oman",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "IR",
+    "OM",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Claim, not confirmed"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-29T02:47:05Z",
+   "updated": "2026-12-29T02:47:05Z",
+   "url": "https://gulfnews.com/uae/middle-east-war-trump-claims-total-control-of-strait-of-hormuz-as-two-tankers-hit-off-oman-1.500798954"
+  },
   {
    "key": "43f62552c7",
    "eventId": "43f62552c7",
@@ -35,40 +69,37 @@
    "url": "https://gulfnews.com/business/energy/53-iranian-oil-tankers-stranded-off-coast-as-us-blockade-squeezes-tehran-report-1.500798947"
   },
   {
-   "key": "c5c0851888",
+   "key": "88dd8eb361",
    "eventId": "c5c0851888",
-   "title": "Saudi Arabia accused of deadly strike on Yemen market as 11 killed, 21 wounded",
+   "title": "Yemen: 5 Civilians Killed, 9 Injured in Houthi Attacks on Taiz",
    "theatre": "redsea",
    "tag": "Conflict",
    "countries": [
     "YE",
-    "IR",
-    "SA"
+    "IR"
    ],
    "severity": 4,
    "evidence": {
-    "status": "claimed",
-    "newsrooms": 2,
+    "status": "reported",
+    "newsrooms": 1,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "The Jerusalem Post",
      "Yemen Online"
     ],
     "outlets": 2,
     "origins": 0,
-    "speaker": "Saudi Arabia",
-    "independentCount": 2,
+    "independentCount": 1,
     "provenance": true,
     "contestChecked": true,
-    "label": "Claim, not confirmed"
+    "label": "One eligible newsroom"
    },
    "phase": "sustained",
    "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-27T15:36:55Z",
+   "label": "",
+   "first": "2026-12-28T10:13:03Z",
    "updated": "2026-12-29T02:22:17Z",
-   "url": "https://www.jpost.com/middle-east/article-919508"
+   "url": "https://yemenonline.info/special-reports/15050"
   },
   {
    "key": "25c87fb9e8",
@@ -576,7 +607,7 @@
    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQcjg4S29fZ3FGdVRreGpiUE1nSGhxSC11Ri1TM0lFenU2R3ViM19DRXdfRk9nZG5PX1ZORnJYc3pGenRkb3BNRjIxZzRYNHR6VlI5NEVGR0RnR3hFX3NEOFJ0R3U2dWRkQ2hnS3V6VWZCTHFpSlZmcjdEdlRQVXhCajk2dEJWSm9rNUdRV3AyaXpMU29CZ1RtcnNrR1R3UTBLbVRvTWJ1d0hmbnhIUXd5N1BYX1A?oc=5"
   },
   {
-   "key": "7472100d5a",
+   "key": "f1fb0d5813",
    "eventId": "b733192888",
    "title": "Coalition Destroys Houthi Drones Launched toward Western Saudi Arabia, Riyadh Region",
    "theatre": "gulf",
@@ -596,7 +627,7 @@
      "Asharq Al-Awsat",
      "Arab News"
     ],
-    "outlets": 5,
+    "outlets": 4,
     "origins": 0,
     "independentCount": 3,
     "provenance": true,
@@ -606,7 +637,7 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-27T04:02:00Z",
+   "first": "2026-12-27T18:21:24Z",
    "updated": "2026-12-28T11:57:20Z",
    "url": "https://english.aawsat.com/node/5357592"
   },
@@ -776,15 +807,13 @@
    "url": "https://maritime-executive.com/article/saudi-forces-hit-four-more-tankers-at-ras-isa"
   },
   {
-   "key": "6e9affdfbc",
-   "eventId": "6e9affdfbc",
-   "title": "Riyadh deputy emir performs funeral prayers for two women killed in Houthi terrorist attack",
-   "theatre": "redsea",
-   "tag": "Conflict",
+   "key": "1d12eb12a0",
+   "eventId": "1d12eb12a0",
+   "title": "Saudi Airstrikes Reportedly Target Presidential Palace, Power Station in Yemen's Sanaa",
+   "theatre": "gulf",
+   "tag": "Energy",
    "countries": [
-    "EG",
     "SA",
-    "SY",
     "YE"
    ],
    "severity": 4,
@@ -794,7 +823,7 @@
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Saudi Gazette"
+     "Yemen Online"
     ],
     "outlets": 1,
     "origins": 0,
@@ -806,9 +835,9 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-27T15:13:20Z",
-   "updated": "2026-12-27T15:13:20Z",
-   "url": "https://saudigazette.com.sa/article/667255/saudi-arabia/riyadh-deputy-emir-performs-funeral-prayers-for-victims-of-houthi-terrorist-attack"
+   "first": "2026-12-27T09:53:38Z",
+   "updated": "2026-12-27T15:12:21Z",
+   "url": "https://yemenonline.info/special-reports/15028"
   },
   {
    "key": "d35a34308b",
@@ -976,39 +1005,6 @@
    "first": "2026-12-22T21:22:05Z",
    "updated": "2026-12-22T21:22:05Z",
    "url": "https://www.ukmto.org/recent-incidents?incident=f105c142-bb7e-4bb0-9f13-43231f331b9f"
-  },
-  {
-   "key": "6209df2ff4",
-   "eventId": "6209df2ff4",
-   "title": "UKMTO #262 · Attack · Gulf of Oman",
-   "theatre": "hormuz",
-   "tag": "Conflict",
-   "countries": [
-    "AE",
-    "GB"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 0,
-    "partisanOnly": false,
-    "official": true,
-    "confirmers": [
-     "UKMTO"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Official record"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-22T11:16:11Z",
-   "updated": "2026-12-22T11:16:11Z",
-   "url": "https://www.ukmto.org/recent-incidents?incident=1cbea1f8-0e6b-4620-a396-c630f41baeda"
   }
  ]
 }
