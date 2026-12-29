@@ -96,6 +96,6 @@ try{
   assert.match(await cached.locator('#todayMktNote').textContent(),/Unverified/);
   assert.deepEqual(await cached.locator('#todayIdx tbody td').allTextContents(),['—','11,00020 Dec','—','—','20 Dec']);
   await cached.goto(new URL('#markets/indices',base).href);
-  assert.equal(await cached.locator('#mkIdx .mkt-move').textContent(),'–');
+  assert.equal(await cached.locator('#mkIdx td.mkt-move').textContent(),'–');
   console.log('Equity close, source and comparator checks passed');
 }finally{await browser.close()}

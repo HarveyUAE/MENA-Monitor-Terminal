@@ -34,7 +34,7 @@ try{
   // Shipping: one row a strait holds its status and its ships; the counts are not repeated below.
   await page.goto(new URL("#markets/chokepoints",base).href,{waitUntil:"domcontentloaded"});
   await page.locator("#cpLadder .cprow").nth(2).waitFor();
-  await page.locator("#marketSub").filter({hasText:"week to 13 Dec"}).waitFor();
+  await page.locator("#marketSub").filter({hasText:/week to \d+ \S+, IMF PortWatch/}).waitFor();
   await page.locator("#chokepointDetails .pw-ports").waitFor({state:"attached"});
   assert.equal(await page.locator('#marketChokepoints table[aria-label="Estimated weekly ship transits"]').count(),0);
 }finally{

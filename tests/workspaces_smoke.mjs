@@ -38,7 +38,9 @@ try {
       await page.waitForURL('**/#markets/'+target);
       await page.locator('#marketNav a[href="#markets/'+target+'"][aria-current]').waitFor({state:'attached'});
       await page.locator('#'+id+' h2').first().waitFor();
-      assert.ok((await page.locator('#marketTitle').innerText()).length>20,target+' opens on an answer');
+      // This fixture's pre-war closes are not the checked ones, so Indices has no comparison to lead with and keeps its name.
+      if(target==='indices')assert.equal(await page.locator('#marketTitle').innerText(),'Indices');
+      else assert.match(await page.locator('#marketTitle').innerText(),/^.{20,}\.$/,target+' opens on an answer');
       assert.equal(await page.isVisible('#marketNews'),false,'news stays in the overview');
       if(target==='indices'){
         for(const order of ['gain','loss']){
