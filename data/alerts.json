@@ -1,6 +1,39 @@
 {
- "generated": "2026-12-29T22:16:00Z",
+ "generated": "2026-12-29T22:31:01Z",
  "alerts": [
+  {
+   "key": "b59b4d63c6",
+   "eventId": "b59b4d63c6",
+   "title": "Tanker reportedly hit in Strait of Hormuz, no casualties",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "GB",
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Ynetnews"
+    ],
+    "outlets": 3,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-29T13:36:28Z",
+   "updated": "2026-12-29T22:27:52Z",
+   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5iMHBySk5teUVsYUxqT043MmlRQTBKZU5SaVdQbUp3dmhVRmtlQURRbVJtWEQ2eDNQZXBRd1ZoZ3otbHBMSVMxQWNfRDNjR1ZEb3cxcA?oc=5"
+  },
   {
    "key": "1a3d1633e9",
    "eventId": "1a3d1633e9",
@@ -136,14 +169,15 @@
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/29/hezbollah-supporters-block-beirut-roads-over-push-to-disarm-group?traffic_source=rss"
   },
   {
-   "key": "9dfc355472",
+   "key": "cdb3c2f54b",
    "eventId": "9dfc355472",
-   "title": "Gaza death toll passes 75,000, Health Ministry says",
+   "title": "Death toll in Gaza Strip reaches 75,000, health ministry says",
    "theatre": "levant",
    "tag": "Conflict",
    "countries": [
     "PS",
-    "IL"
+    "IL",
+    "US"
    ],
    "severity": 5,
    "evidence": {
@@ -152,23 +186,23 @@
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "The Washington Post",
-     "Hurriyet Daily News"
+     "France 24",
+     "The Washington Post"
     ],
     "outlets": 3,
     "origins": 0,
-    "speaker": "Health Ministry",
+    "speaker": "health ministry",
     "independentCount": 3,
     "provenance": true,
     "contestChecked": true,
-    "label": "Attributed to Health Ministry, not independently confirmed"
+    "label": "Attributed to health ministry, not independently confirmed"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-29T11:25:11Z",
+   "first": "2026-12-29T00:47:40Z",
    "updated": "2026-12-29T21:24:24Z",
-   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNdC1kdU5qcXFYMlluQWV1a29NTXhiaGZaTmRuZ214bDRnRENUQnhuTWdrUnFTX2dCcEhFTGplcVJiRXFpeXpVVnF0ckRyanFHaUUtc0hhV043cWZKRGh2Y3Z3MUhwSlluVGVETm1jdC14SGVaZW1TY1dqVjlQMHNMRzQteTYxc2hNNnRaM1VOd0xFck93b092c1k4N3N2OVk?oc=5"
+   "url": "https://www.france24.com/en/middle-east/20261229-death-toll-in-gaza-strip-reaches-75-000-health-ministry-says"
   },
   {
    "key": "1534fb41d4",
@@ -400,41 +434,6 @@
    "first": "2026-12-29T20:13:22Z",
    "updated": "2026-12-29T20:39:00Z",
    "url": "https://oilprice.com/Latest-Energy-News/World-News/Houthis-Saudi-Airstrike-Kills-at-Least-35-in-Red-Sea-Port-City.html"
-  },
-  {
-   "key": "fbfc0b14c9",
-   "eventId": "fbfc0b14c9",
-   "title": "Hezbollah suspects Israeli ‘sabotage’ was behind Beirut explosion, source says",
-   "theatre": "lebanon",
-   "tag": "Politics",
-   "countries": [
-    "IL",
-    "LB"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Times of Israel",
-     "Arab News"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "speaker": "An unnamed source",
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to An unnamed source, not independently confirmed"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-29T20:23:31Z",
-   "updated": "2026-12-29T20:28:00Z",
-   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPTnFINUtGMTJlTDB6TkdCZkNCb00zSmJWb21LUmhqSTVSU09Uc3l0emMxQkdJaWZMVFdOYzc1VW9Ga1QzUWJDX2t2dzJGQXNDelFlX1pyQVN3T3FnZnM4U0FRRHpTWlFpbnlRNHVvOVhTUmxYRVp2d2R0M3BJaHhUUS1XVEc5RWNITnBkMm1FcTdnX0lGOEk1bUlDcHJoX3ZLWHBmRXlTWmZYVEoyVmpvdjFNd2J0dUdhVFBKc2F3?oc=5"
   },
   {
    "key": "9e08e454af",
@@ -839,39 +838,6 @@
    "url": "https://gcaptain.com/qatars-lng-fleet-comes-under-mounting-attack-as-hormuz-shipping-crisis-deepens/"
   },
   {
-   "key": "b59b4d63c6",
-   "eventId": "b59b4d63c6",
-   "title": "Tanker struck by projectile in Strait of Hormuz: UKMTO",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "GB",
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 2,
-    "origins": 0,
-    "speaker": "UKMTO",
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "Partisan or state media only",
-    "contestChecked": true,
-    "label": "Unverified claim · Partisan or state media only"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-29T13:36:28Z",
-   "updated": "2026-12-29T15:47:29Z",
-   "url": "https://en.mehrnews.com/news/250462/Tanker-struck-by-projectile-in-Strait-of-Hormuz-UKMTO"
-  },
-  {
    "key": "4799921770",
    "eventId": "4799921770",
    "title": "Qatari gas carrier struck by unidentified objects in Strait of Hormuz",
@@ -1003,6 +969,39 @@
    "first": "2026-12-29T12:54:34Z",
    "updated": "2026-12-29T12:54:34Z",
    "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9iVnV4LV9mRkg0WXNMMWplVkVnZEdnc3F5SG1lV2p3YjdwYVFzZk9Eel81VHlEb2FTNWJ3X1pvelF2aU1CZjB5NC1ZSEFLSmdwNmY5V3loYXdScUFiTnlfRHpoZTY2TGQtQnBVdmQtRQ?oc=5"
+  },
+  {
+   "key": "287c93eb2a",
+   "eventId": "287c93eb2a",
+   "title": "Oil Steadies With US-Iran Deadlock and Attacks on Ships in Focus",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Bloomberg"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-29T12:35:32Z",
+   "updated": "2026-12-29T12:35:32Z",
+   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxONkdNaURmRktGQVVBQnlJUTY5b3MySDY1WkhtZnBXTzItUUp1R19RRHV0bXNfVnN5alRXTDIyc0NYSV9pMk91VXUyQVZaRXRZalZHVmk4alVLR0J0U0FUMjN4NEE5bFl3MFM0MmNUZDFqRGNCVkdCZEpaMkR1Qm5EX2JXOG8yMWdxbnd2bTJoVmdrVFhiTUE5VnY2ckUxZw?oc=5"
   }
  ]
 }
