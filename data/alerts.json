@@ -1,6 +1,75 @@
 {
- "generated": "2026-12-29T23:15:59Z",
+ "generated": "2026-12-29T23:30:55Z",
  "alerts": [
+  {
+   "key": "6f971ea6bc",
+   "eventId": "6f971ea6bc",
+   "title": "Syria Restarts Russian Oil Imports",
+   "theatre": "lebanon",
+   "tag": "Energy",
+   "countries": [
+    "RU",
+    "SY"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Energy Intelligence"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-29T23:15:00Z",
+   "updated": "2026-12-29T23:15:00Z",
+   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9CYmhNM0xTYVVZSnljMUg2aGFlLWwtQUY1VEo1WmQ0YnhUd2QzVTZnZ3NxbmtRUm1fR1UxZDEwVEZMZlNMVDAzYl96RHFadmljYWZnRjNEX29WN1lSVlhUdnI2WnlDMU9JWGlGdGYtaDFNdw?oc=5"
+  },
+  {
+   "key": "2fad79c52e",
+   "eventId": "2fad79c52e",
+   "title": "Exclusive-Trump was briefed on Israeli intelligence asserting a Cuba drone threat, sources say",
+   "theatre": "iran",
+   "tag": "Other",
+   "countries": [
+    "IL",
+    "US",
+    "IR"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 4,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Haaretz",
+     "Gulf News"
+    ],
+    "outlets": 6,
+    "origins": 1,
+    "speaker": "Unnamed sources",
+    "independentCount": 4,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to Unnamed sources, not independently confirmed"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-29T21:43:43Z",
+   "updated": "2026-12-29T22:58:33Z",
+   "url": "https://www.al-monitor.com/originals/2026/12/exclusive-trump-was-briefed-israeli-intelligence-asserting-cuba-drone-threat"
+  },
   {
    "key": "9e62156c28",
    "eventId": "9e62156c28",
@@ -101,42 +170,6 @@
    "first": "2026-12-29T22:45:50Z",
    "updated": "2026-12-29T22:45:50Z",
    "url": "https://www.aa.com.tr/en/middle-east/houthi-attacks-kill-2-civilians-injure-7-in-southwestern-yemen/4175146"
-  },
-  {
-   "key": "2fad79c52e",
-   "eventId": "2fad79c52e",
-   "title": "Exclusive-Trump was briefed on Israeli intelligence asserting a Cuba drone threat, sources say",
-   "theatre": "levant",
-   "tag": "Other",
-   "countries": [
-    "IL",
-    "US",
-    "IR"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters",
-     "Ynetnews"
-    ],
-    "outlets": 4,
-    "origins": 1,
-    "speaker": "Unnamed sources",
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to Unnamed sources, not independently confirmed"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-29T21:43:43Z",
-   "updated": "2026-12-29T22:44:23Z",
-   "url": "https://www.al-monitor.com/originals/2026/12/exclusive-trump-was-briefed-israeli-intelligence-asserting-cuba-drone-threat"
   },
   {
    "key": "11f1f5022f",
@@ -271,6 +304,38 @@
    "url": "https://www.ukmto.org/recent-incidents?incident=da37d29a-5102-4d2f-90c9-6d8bee2d2ba5"
   },
   {
+   "key": "a507b8e40c",
+   "eventId": "a507b8e40c",
+   "title": "Israeli police strip-search 16-year-old girl arrested at anti-government protest",
+   "theatre": "levant",
+   "tag": "Politics",
+   "countries": [
+    "IL"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Haaretz"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-29T21:43:55Z",
+   "updated": "2026-12-29T21:43:55Z",
+   "url": "https://www.haaretz.com/israel-news/israel-politics/2026-12-29/ty-article/.premium/israeli-police-strip-search-16-year-old-girl-arrested-at-anti-government-protest/000001a2-c325-dd7b-a3aa-e3f7ab4d0000"
+  },
+  {
    "key": "d4b6b8afca",
    "eventId": "d4b6b8afca",
    "title": "United States Strike on Cuba Draws Sharp Condemnation in Security Council as Washington Targets ‘Houthis of Caribbean’ in Its ‘Backyard’",
@@ -329,108 +394,12 @@
     "contestChecked": true,
     "label": "Corroborated by 2 newsrooms"
    },
-   "phase": "developing",
+   "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2026-12-29T21:17:16Z",
    "updated": "2026-12-29T21:39:58Z",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/29/hezbollah-supporters-block-beirut-roads-over-push-to-disarm-group?traffic_source=rss"
-  },
-  {
-   "key": "bd0d513fed",
-   "eventId": "bd0d513fed",
-   "title": "Being poor in Iran: Inflation exceeds 100% as basic food prices surge over 300%",
-   "theatre": "iran",
-   "tag": "Markets",
-   "countries": [
-    "IR"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "Partisan media only",
-    "contestChecked": true,
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-29T21:32:48Z",
-   "updated": "2026-12-29T21:32:48Z",
-   "url": "https://www.iranintl.com/en/202612296287"
-  },
-  {
-   "key": "eef7d586d2",
-   "eventId": "eef7d586d2",
-   "title": "US envoy to UN says Cuba’s weapons ‘mirror’ Iran's",
-   "theatre": "iran",
-   "tag": "Negotiations",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "Partisan media only",
-    "contestChecked": true,
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-29T21:25:27Z",
-   "updated": "2026-12-29T21:25:27Z",
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/us-envoy-un-alleges-cubas-weapons-mirror-iranian-designs"
-  },
-  {
-   "key": "1534fb41d4",
-   "eventId": "1534fb41d4",
-   "title": "Yemen’s Houthis claim 4 attacks on Saudi energy facilities, airport",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 2,
-    "origins": 0,
-    "speaker": "Yemen’s Houthis",
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "Partisan or state media only",
-    "contestChecked": true,
-    "label": "Unverified claim · Partisan or state media only"
-   },
-   "phase": "developing",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-29T21:19:15Z",
-   "updated": "2026-12-29T21:22:58Z",
-   "url": "https://www.aa.com.tr/en/middle-east/yemen-s-houthis-claim-4-attacks-on-saudi-energy-facilities-airport/4175126"
   },
   {
    "key": "ecbcb05fb2",
@@ -458,7 +427,7 @@
     "contestChecked": true,
     "label": "One eligible newsroom"
    },
-   "phase": "breaking",
+   "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2026-12-29T21:16:47Z",
@@ -497,39 +466,6 @@
    "first": "2026-12-29T21:05:00Z",
    "updated": "2026-12-29T21:05:00Z",
    "url": "https://english.pnn.ps/news/48435"
-  },
-  {
-   "key": "287c93eb2a",
-   "eventId": "287c93eb2a",
-   "title": "Oil Steadies With US-Iran Deadlock and Attacks on Ships in Focus",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Bloomberg"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-29T20:25:48Z",
-   "updated": "2026-12-29T20:25:48Z",
-   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxONkdNaURmRktGQVVBQnlJUTY5b3MySDY1WkhtZnBXTzItUUp1R19RRHV0bXNfVnN5alRXTDIyc0NYSV9pMk91VXUyQVZaRXRZalZHVmk4alVLR0J0U0FUMjN4NEE5bFl3MFM0MmNUZDFqRGNCVkdCZEpaMkR1Qm5EX2JXOG8yMWdxbnd2bTJoVmdrVFhiTUE5VnY2ckUxZw?oc=5"
   },
   {
    "key": "9e08e454af",
@@ -997,6 +933,73 @@
    "first": "2026-12-29T13:47:40Z",
    "updated": "2026-12-29T13:47:40Z",
    "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBqV1I3VU9oYm80SzYxMGRRaHpNeUsxZzBNcU96SmtmT0t2MlZlc3dUZmRQaG9JOEgzdWs3cjMwck5GMG5wLWxTQlgtTHlreFZBSGpoREhHbFc?oc=5"
+  },
+  {
+   "key": "b5ba1b0adb",
+   "eventId": "b5ba1b0adb",
+   "title": "Iran Says Direct US Talks Meaningless Without Sanctions, Blockade Relief",
+   "theatre": "iran",
+   "tag": "Sanctions",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Defense Post"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "Iran",
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-29T12:54:34Z",
+   "updated": "2026-12-29T12:54:34Z",
+   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9iVnV4LV9mRkg0WXNMMWplVkVnZEdnc3F5SG1lV2p3YjdwYVFzZk9Eel81VHlEb2FTNWJ3X1pvelF2aU1CZjB5NC1ZSEFLSmdwNmY5V3loYXdScUFiTnlfRHpoZTY2TGQtQnBVdmQtRQ?oc=5"
+  },
+  {
+   "key": "287c93eb2a",
+   "eventId": "287c93eb2a",
+   "title": "Oil Steadies With US-Iran Deadlock and Attacks on Ships in Focus",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Bloomberg"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-29T12:35:32Z",
+   "updated": "2026-12-29T12:35:32Z",
+   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxONkdNaURmRktGQVVBQnlJUTY5b3MySDY1WkhtZnBXTzItUUp1R19RRHV0bXNfVnN5alRXTDIyc0NYSV9pMk91VXUyQVZaRXRZalZHVmk4alVLR0J0U0FUMjN4NEE5bFl3MFM0MmNUZDFqRGNCVkdCZEpaMkR1Qm5EX2JXOG8yMWdxbnd2bTJoVmdrVFhiTUE5VnY2ckUxZw?oc=5"
   }
  ]
 }
