@@ -1,31 +1,17 @@
 {
- "shots": [
-  {
-   "hash": "markets/commodities",
-   "w": 1024,
-   "h": 800,
-   "name": "m-com-1024",
-   "wait": 4000
-  },
-  {
-   "hash": "markets/commodities",
-   "w": 320,
-   "h": 700,
-   "name": "m-com-320",
-   "wait": 4000
-  },
-  {
-   "hash": "markets",
-   "w": 320,
-   "h": 700,
-   "name": "m-over-320",
-   "wait": 4000,
-   "full": true
-  }
- ],
+ "shots": [],
  "smokes": [
-  "workspaces_smoke"
+  "news_a11y_smoke",
+  "news_keyboard_smoke",
+  "news_layout_smoke",
+  "news_coverage_smoke",
+  "saved_stories_smoke",
+  "monitor_smoke",
+  "connectivity_smoke",
+  "implications_smoke",
+  "sources_smoke",
+  "explanations_smoke"
  ],
- "ref": "claude/markets-overview",
- "id": "1798545019b"
+ "ref": "claude/news-tabs",
+ "id": "1798545080b"
 }
