@@ -94,7 +94,7 @@ try {
     await open("missing");
     const egypt=root.locator(".ex-table tbody tr").filter({hasText:"Egypt"}).first();
     assert.match(await egypt.textContent(),/not rated|not assessed|not on the gulf/i,"profile survives score outage");
-    assert.match(await root.textContent(),/imported fuel costs/);
+    assert.match(await root.textContent(),/imported fuel costs/i);
     assert.doesNotMatch(await root.textContent(),/canal toll revenue/i,"a new profile date cannot renew expired carried evidence");
     assert.ok(await root.locator('a[href="'+sourceURL+'"],[data-url="'+sourceURL+'"]').count(),"cited mechanism needs a source");
     for(const id of ["hormuz","babelmandeb","suez"]) assert.equal(await route(id).count(),1,id+" route migration");

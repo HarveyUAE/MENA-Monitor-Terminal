@@ -101,8 +101,9 @@ try {
   assert.equal(await second.getAttribute("aria-expanded"), "true");
   await page.locator("#rngNote").waitFor();
   await page.evaluate(() => { location.hash = "#scorecards"; });
-  await page.locator("#scoreLevel").filter({hasText:/linked/}).waitFor();
-  assert.match(await page.locator("#scoreLevel").innerText(), /\d+ \/ \d+ linked/);
+  await page.locator("#detT").filter({hasText:/^Why .+ scores \d/}).waitFor();
+  assert.equal(await page.locator("#detCard").getAttribute("data-pf"), "open", "the reasons stay open on a phone");
+  assert.equal(await page.locator("#scoreNews").getAttribute("data-pf"), "closed");
   await page.evaluate(() => { location.hash = "#method"; });
   await page.locator("#lvdefs .pf-btn").waitFor();
   assert.equal(await page.locator("#lvdefs").getAttribute("data-pf"), "open");

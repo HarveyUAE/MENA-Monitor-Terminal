@@ -5932,7 +5932,7 @@ html.term .view[data-market=overview] .market-rows .basis .sep { display: none; 
   html.term[data-density="compact"] .sv-dialog { max-inline-size: 640px; padding: 16px; }
   html.term[data-density="compact"] .sv-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-.pf-btn, .pf-summary { display: none; }
+.pf-btn { display: none; }
 .pf-more[hidden], html:not([data-density="compact"]) .pf-more { display: none !important; }
 @media print, (min-width: 600px) {
   .pf-more { display: none !important; }
@@ -5940,9 +5940,8 @@ html.term .view[data-market=overview] .market-rows .basis .sep { display: none; 
 @media screen and (max-width: 599px) {
   html.term[data-density="compact"] #mainc#mainc [data-pf] { position: relative; }
   html.term[data-density="compact"] #mainc#mainc#mainc [data-pf="closed"] > :not([data-pf-head], .pf-btn, .case-estimate) { display: none !important; }
-  html.term[data-density="compact"] #mainc#mainc#mainc [data-pf="closed"] > .ch > :not(:has(h2, #rngNote), h2, .pf-summary),
+  html.term[data-density="compact"] #mainc#mainc#mainc [data-pf="closed"] > .ch > :not(:has(h2, #rngNote), h2),
   html.term[data-density="compact"] #mainc [data-pf="closed"] [data-png="ranges"] { display: none; }
-  html.term[data-density="compact"] #mainc [data-pf="closed"] .pf-summary { display: inline-flex; }
   html.term[data-density="compact"] #mainc#mainc#mainc [data-pf="closed"] { min-block-size: 0; }
   html.term[data-density="compact"] #mainc#mainc#mainc#mainc#mainc [data-pf] > [data-pf-head] { min-block-size: 44px; margin: 0; padding-inline-end: 48px; display: flex; align-items: center; cursor: pointer; }
   html.term[data-density="compact"] #mainc#mainc#mainc [data-pf] > [data-pf-head].ch { flex-wrap: wrap; }
@@ -6243,7 +6242,7 @@ html.term #mainc#mainc#mainc .ex-chip { min-block-size: 24px; padding: 0 8px; bo
 .ex-lv { display: inline-block; min-inline-size: 20px; padding: 2px 4px; border-radius: 4px; text-align: center; font: 600 var(--fs-sm)/1.2 var(--font-reading); }
 .ex-word[data-tone="bad"] { color: var(--bad); } .ex-word[data-tone="amber"] { color: var(--amber); } .ex-word[data-tone="good"] { color: var(--good); }
 .ex-open { inline-size: 24px; block-size: 24px; margin: 0 4px 0 -8px; padding: 0; border: 0; background: none; color: var(--mute); vertical-align: middle; cursor: pointer; } .ex-open::before { content: ""; display: inline-block; inline-size: 6px; block-size: 6px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(-45deg); } .ex-open[aria-expanded="true"]::before { transform: rotate(45deg); } .ex-open:hover { color: var(--data); }
-html.term #mainc#mainc#mainc :is(.ex-table, .ex-straits) tbody :is(th, td) { padding: 6px 12px; vertical-align: middle; } html.term #mainc#mainc#mainc :is(.ex-table, .ex-straits) tbody th { font: 600 var(--fs-md)/1.35 var(--font-reading); letter-spacing: 0; text-transform: none; } html.term #mainc#mainc#mainc#mainc .ex .an-table td small { display: inline; margin: 0; } html.term #mainc#mainc#mainc#mainc .ex .ex-table .ex-word + small { display: block; } html.term #mainc#mainc#mainc#mainc .ex .ex-table tbody th a { color: var(--ink); } .ex-straits [data-ladder] { white-space: nowrap; }
+html.term #mainc#mainc#mainc :is(.ex-table, .ex-straits) tbody :is(th, td) { padding: 6px 12px; vertical-align: middle; } html.term #mainc#mainc#mainc :is(.ex-table, .ex-straits) tbody th { font: 600 var(--fs-md)/1.35 var(--font-reading); letter-spacing: 0; text-transform: none; } html.term #mainc#mainc#mainc#mainc .ex .an-table td small { display: inline; margin: 0; } @media (min-width: 840px) { html.term #mainc#mainc#mainc#mainc .ex .ex-table .ex-word + small { display: block; } } html.term #mainc#mainc#mainc#mainc .ex .ex-table tbody th a { color: var(--ink); } .ex-straits [data-ladder] { white-space: nowrap; }
 .ex-table th:first-child { inline-size: 15%; } .ex-fig { display: flex; align-items: center; gap: 8px; } .ex-fig > span:first-child { min-inline-size: 60px; font-variant-numeric: tabular-nums; } .ex-fig > .ex-meter { max-inline-size: 80px; } .ex-brief { display: none; }
 html.term #mainc#mainc#mainc#mainc .ex .ex-more td { padding: 0 12px 12px 32px; border: 0; } html.term #mainc#mainc#mainc .ex .ex-more:hover { background: none; } .ex-more[hidden] { display: none; }
 html.term #mainc#mainc#mainc .ex .ex-more td > * { max-inline-size: 96ch; margin-block: 4px 0; } html.term #mainc#mainc#mainc .ex .ex-more h3 { font: 600 var(--fs-sm)/1.35 var(--font-reading); color: var(--mute); }
@@ -6259,6 +6258,7 @@ html.term #mainc#mainc#mainc .ex-list a { color: var(--ink); text-decoration: no
   .ex-table th:first-child { inline-size: 31%; } .ex-table thead th:nth-child(2) { inline-size: 12%; } .ex-table thead th:nth-child(5) { inline-size: 23%; } .ex-table .ex-fig { flex-wrap: wrap; gap: 4px; } .ex-table .ex-fig > .ex-meter { flex: 0 0 40px; }
   html.term #mainc#mainc#mainc#mainc .ex .ex-more td { padding: 0 12px 12px; } html.term #mainc#mainc#mainc .ex > .ex-sec > .ch > small { flex-basis: 100%; order: 1; }
 }
+@media (min-width: 600px) and (max-width: 839px) { .ex-table th:first-child { inline-size: 20%; } }
 @media (max-width: 839px) {   
   html.term #mainc#mainc#mainc .ex-straits thead { position: absolute; clip-path: inset(50%); inline-size: 1px; block-size: 1px; overflow: hidden; } .ex-straits, .ex-straits tbody { display: block; } html.term #mainc#mainc#mainc .ex-straits .ex-route { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding: 4px 12px 8px; border-top: 1px solid var(--line); } html.term #mainc#mainc#mainc#mainc .ex-straits .ex-route > * { inline-size: auto; padding: 0; border: 0; align-self: center; } .ex-straits .ex-route > :nth-child(n+3) { grid-column: 1 / -1; } .ex-straits .ex-route > .ex-acts { display: flex; align-items: center; justify-content: space-between; } .ex-straits .ex-more:not([hidden]), .ex-straits .ex-more td { display: block; }
   html.term #mainc#mainc#mainc#mainc .ex-table tbody th { position: relative; padding-inline-start: 32px; } .ex-table .ex-open { position: absolute; inset-block-start: 0; inset-inline-start: 4px; block-size: 100%; margin: 0; }
