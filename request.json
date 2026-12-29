@@ -1,25 +1,48 @@
 {
  "shots": [
   {
-   "hash": "scorecards",
+   "hash": "exposure",
    "w": 390,
-   "name": "sc390",
-   "js": "(async()=>{const d=document.querySelector('#scoreHistCard');const a=[document.documentElement.dataset.density,d.dataset.pf,d.open];d.querySelector('summary').click();await new Promise(r=>setTimeout(r,600));const s=document.querySelector('#scoreHist svg'),b=document.querySelector('#scoreHistBox');const r1=[d.dataset.pf,d.open,s?.getAttribute('width'),getComputedStyle(b).display];d.querySelector('.pf-btn')?.click();await new Promise(r=>setTimeout(r,600));return JSON.stringify([a,r1,[d.dataset.pf,document.querySelector('#scoreHist svg')?.getAttribute('width'),getComputedStyle(b).display]])})()"
+   "h": 844,
+   "name": "exposure-390"
   },
   {
    "hash": "exposure",
-   "w": 390,
-   "name": "ex390",
-   "js": "JSON.stringify([...document.querySelectorAll('.ex-table tbody tr[data-country]')].map(r=>[r.dataset.country,[...r.querySelectorAll(':scope > td > small')].map(s=>s.className+'|'+getComputedStyle(s).display+'|'+s.innerText)]))"
+   "w": 640,
+   "h": 900,
+   "name": "exposure-640"
   },
   {
    "hash": "exposure",
    "w": 1440,
-   "name": "exfocus",
-   "noshot": true,
-   "js": "(async()=>{const o=[];const q=s=>document.querySelector('#exposureMount '+s);const A=()=>document.activeElement?.outerHTML.slice(0,110);q('[data-ex-act=filter]').focus();q('[data-ex-act=filter]').click();q('[data-ex-act=clear]').focus();q('[data-ex-act=clear]').click();o.push(['clear',A()]);q('[data-ex-act=gcc]').focus();q('[data-ex-act=gcc]').click();o.push(['gcc',A()]);q('[data-ex-act=clear]').click();q('[data-ex-act=gulf]').focus();q('[data-ex-act=gulf]').click();o.push(['gulf',A(),q('#exFilters').hidden]);const re=()=>document.dispatchEvent(new Event('mena:watchlist'));let lost=0,n=0;const N=document.querySelectorAll('#exposureMount .ex-wire > .ex-list a').length;for(let i=0;i<N;i++){const x=[...document.querySelectorAll('#exposureMount .ex-wire > .ex-list a')][i];if(!x)break;n++;x.focus();re();if(document.activeElement===document.body)lost++}o.push(['news links lost',lost,'of',n]);const s=q('.ex-table a[href=\"#scorecards/SA\"]');s.focus();re();o.push(['SA',A()]);return JSON.stringify(o)})()"
+   "h": 900,
+   "name": "exposure-1440"
+  },
+  {
+   "hash": "scorecards",
+   "w": 390,
+   "h": 844,
+   "name": "scorecards-390"
+  },
+  {
+   "hash": "scorecards",
+   "w": 640,
+   "h": 900,
+   "name": "scorecards-640"
+  },
+  {
+   "hash": "scorecards",
+   "w": 1440,
+   "h": 900,
+   "name": "scorecards-1440"
   }
  ],
- "ref": "34216fee",
- "id": "1798542864"
+ "smokes": [
+  "exposure_smoke",
+  "phone_folds_smoke",
+  "countries_smoke",
+  "transmission_smoke"
+ ],
+ "ref": "claude/exposure-scores",
+ "id": "1798543227"
 }
