@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-29T00:55:49Z",
+ "generated": "2026-12-29T01:12:57Z",
  "alerts": [
   {
    "key": "cea8999b55",
@@ -15,17 +15,17 @@
    "severity": 5,
    "evidence": {
     "status": "attributed",
-    "newsrooms": 8,
+    "newsrooms": 9,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "France 24",
      "Al Jazeera English"
     ],
-    "outlets": 12,
+    "outlets": 13,
     "origins": 1,
     "speaker": "health ministry",
-    "independentCount": 8,
+    "independentCount": 9,
     "provenance": true,
     "contestChecked": true,
     "label": "Attributed to health ministry, not independently confirmed"
@@ -34,12 +34,12 @@
    "reason": "severity",
    "label": "",
    "first": "2026-12-28T11:50:56Z",
-   "updated": "2026-12-29T00:47:40Z",
+   "updated": "2026-12-29T01:00:10Z",
    "url": "https://www.france24.com/en/middle-east/20261229-death-toll-in-gaza-strip-reaches-75-000-health-ministry-says"
   },
   {
-   "key": "840c6409e3",
-   "eventId": "840c6409e3",
+   "key": "8db3b98d91",
+   "eventId": "8db3b98d91",
    "title": "U.S. Destroys Another Iranian Mine-Laying Drone Days After Trump Administration Dismisses Hormuz Mine Threat",
    "theatre": "hormuz",
    "tag": "Shipping",
@@ -68,7 +68,7 @@
    "label": "",
    "first": "2026-12-28T23:51:59Z",
    "updated": "2026-12-28T23:51:59Z",
-   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOdDBiN3RxbExwa1ZVZFBvcHF5Q0hUS3BiQUZhLVJHNWVreTNuVFVFeTRxUHRINTFiQ0RvRzY0MVM5eHFlYVBXX3Jwb0w0VUE1eTVnRVA3ZkZKQUFIbU04WFo3UTNtUzhHOVJwYVVFUkpoUktIRGkwdmxNM0NQUGdnb2VYN19oU0RtOVA4dnlBdWsxMVlUOWdVbTBmd3ZnVGlmRFU0ZUVONVN3OXc5NHU2QkVwT25BaTVaNWZOZnBsYkY4MHF6VGRyRw?oc=5"
+   "url": "https://gcaptain.com/u-s-destroys-another-iranian-mine-laying-drone-days-after-trump-administration-dismisses-hormuz-mine-threat/"
   },
   {
    "key": "f57bee2e92",
@@ -103,40 +103,6 @@
    "first": "2026-12-28T23:38:13Z",
    "updated": "2026-12-28T23:38:13Z",
    "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5OQl9VZE80eHFRR1IzX2ZrNUNyUXh5SXpZaHdZS0F5b2RQeEttTVFoaXVpMUd2YVNtX01iMFdrb21hdWQtSjYwSzZ2N1lEbm9SY1hZbg?oc=5"
-  },
-  {
-   "key": "af726c74aa",
-   "eventId": "af726c74aa",
-   "title": "'Secret' Iran oil deal: Reformist leader Marashi denies meeting US envoy in Turkey",
-   "theatre": "iran",
-   "tag": "Energy",
-   "countries": [
-    "IR",
-    "TR",
-    "US"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-28T23:04:39Z",
-   "updated": "2026-12-28T23:04:39Z",
-   "url": "https://gulfnews.com/world/mena/secret-iran-oil-deal-reformist-leader-marashi-denies-meeting-us-envoy-in-turkey-1.500798894"
   },
   {
    "key": "7e8950c8c0",
@@ -192,10 +158,10 @@
     "official": false,
     "confirmers": [
      "Gulf News",
-     "The Jerusalem Post"
+     "Reuters"
     ],
-    "outlets": 4,
-    "origins": 0,
+    "outlets": 5,
+    "origins": 1,
     "independentCount": 3,
     "provenance": true,
     "contestChecked": true,
@@ -312,7 +278,7 @@
   {
    "key": "68e5c9a96a",
    "eventId": "68e5c9a96a",
-   "title": "Yemeni army commander leading troops against Houthis killed in Taiz",
+   "title": "Yemeni government says Houthi missile killed 18 people in Taiz market",
    "theatre": "redsea",
    "tag": "Conflict",
    "countries": [
@@ -321,7 +287,7 @@
    ],
    "severity": 4,
    "evidence": {
-    "status": "confirmed",
+    "status": "attributed",
     "newsrooms": 4,
     "partisanOnly": false,
     "official": false,
@@ -331,17 +297,18 @@
     ],
     "outlets": 4,
     "origins": 0,
+    "speaker": "Yemeni government",
     "independentCount": 4,
     "provenance": true,
     "contestChecked": true,
-    "label": "Corroborated by 4 newsrooms"
+    "label": "Attributed to Yemeni government, not independently confirmed"
    },
    "phase": "sustained",
    "reason": "severity",
-   "label": "",
+   "label": "Shipping and energy",
    "first": "2026-12-28T09:09:20Z",
    "updated": "2026-12-28T20:23:58Z",
-   "url": "https://www.aljazeera.com/news/2026/12/28/yemeni-army-commander-leading-troops-against-houthis-killed-in-taiz?traffic_source=rss"
+   "url": "https://www.thenationalnews.com/news/gulf/2026/12/28/houthis-and-yemen-government-forces-trade-blame-over-deadly-market-strike/"
   },
   {
    "key": "f4a390a3fe",
@@ -475,6 +442,42 @@
    "first": "2026-12-28T17:15:50Z",
    "updated": "2026-12-28T17:15:50Z",
    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQcjg4S29fZ3FGdVRreGpiUE1nSGhxSC11Ri1TM0lFenU2R3ViM19DRXdfRk9nZG5PX1ZORnJYc3pGenRkb3BNRjIxZzRYNHR6VlI5NEVGR0RnR3hFX3NEOFJ0R3U2dWRkQ2hnS3V6VWZCTHFpSlZmcjdEdlRQVXhCajk2dEJWSm9rNUdRV3AyaXpMU29CZ1RtcnNrR1R3UTBLbVRvTWJ1d0hmbnhIUXd5N1BYX1A?oc=5"
+  },
+  {
+   "key": "80f0dc1202",
+   "eventId": "80f0dc1202",
+   "title": "Saudi Arabia accused of deadly strike on Yemen market as 11 killed, 21 wounded",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "YE",
+    "IR",
+    "SA"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Jerusalem Post",
+     "Yemen Online"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "speaker": "Saudi Arabia",
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Claim, not confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-27T15:36:55Z",
+   "updated": "2026-12-28T12:38:03Z",
+   "url": "https://www.jpost.com/middle-east/article-919508"
   },
   {
    "key": "7472100d5a",
