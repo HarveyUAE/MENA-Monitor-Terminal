@@ -95,8 +95,8 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 </script>
 <meta name="mena-worker" content="https://mena-desk.mena-terminal.workers.dev">
 <meta name="mena-turnstile" content="">
-<!-- styles: situation.css map.css base.css terminal.css overlays.css reading.css theatre-guides.css changes.css tv.css compact.css news-nav.css story.css markets.css workspace.css news.css today-dense.css today-hub.css edition.css edition-today.css edition-news.css edition-analysis.css navigation-refine.css pulse.css redesign-news.css redesign-reader.css today-layout.css today-glance.css design-system.css compact-pages.css today-lead.css -->
-<link rel="stylesheet" href="site.css?v=5db02d1d">
+<!-- styles: situation.css map.css base.css terminal.css overlays.css reading.css theatre-guides.css changes.css tv.css compact.css news-nav.css story.css markets.css workspace.css news.css today-dense.css today-hub.css edition.css edition-today.css edition-news.css edition-analysis.css navigation-refine.css pulse.css redesign-news.css redesign-reader.css today-layout.css today-glance.css design-system.css compact-pages.css today-lead.css analysis-pages.css -->
+<link rel="stylesheet" href="site.css?v=f6af58c9">
 <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -338,34 +338,33 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 
 <section class="view" data-view="scenarios" data-desk="scenarios" hidden>
   <header class="workspace-head">
-    <div class="workspace-title"><h1 tabindex="-1" id="scTitle">Scenarios</h1> <p id="scQ"></p></div><div class="acts workspace-actions"><a class="btn sm" href="#reports" id="scGuide" hidden>Theatre guide</a><div class="menu"><button class="btn pri exp" aria-haspopup="dialog" aria-controls="exportDialog" aria-expanded="false">Export</button></div></div>
+    <div class="workspace-title"><h1 tabindex="-1" id="scTitle">Scenarios</h1> <p class="an-sub"><span id="scQ">Loading…</span> <span id="scDate"></span></p></div><div class="acts workspace-actions"><a class="btn sm" href="#reports" id="scGuide" hidden>Theatre guide</a><div class="menu"><button class="btn pri exp" aria-haspopup="dialog" aria-controls="exportDialog" aria-expanded="false">Export</button></div></div>
     <div class="scen-set"><span id="scPickLabel">Scenario set</span><div class="segmented" role="group" aria-labelledby="scPickLabel" id="scPick" hidden></div></div>
   </header>
-  <div class="grid">
-    <div class="card c12" id="scBarCard"><div class="pad"><strong id="scDate"></strong><nav id="scJump" aria-label="Compare scenarios"></nav><p class="note" id="scChange">Loading…</p><p class="note" id="scMethod"></p></div><div class="state" id="scState"></div>
+  <div class="grid an-grid" id="scGrid">
+    <section class="card an-p" id="scHistCard" aria-labelledby="scHistT"><div class="ch"><h2 id="scHistT">Probability of each outcome</h2><div class="tools"><button class="ib" data-png="scHist" title="Download as PNG">↓ PNG</button></div></div><div id="scHistBox"></div></section>
+    <section class="card an-p" id="scOdds" aria-labelledby="scOddsT"><div class="ch"><h2 id="scOddsT">Now, and the change</h2></div><nav id="scJump" aria-label="Go to an outcome"></nav><p class="note" id="scSince"></p></section>
+    <div class="c12 grid" id="scCases"></div>
+    <div class="card c12"><div class="ch"><h2>Market ranges by scenario</h2><a class="more" href="#markets">Current prices</a><div class="tools"><p id="rngNote" style="margin-right:8px"></p><button class="ib" data-png="ranges" title="Download as PNG">↓ PNG</button></div></div><div class="rng" id="ranges"></div></div>
+    <section class="card c12" id="scNews" aria-labelledby="scNewsTitle" hidden>
+      <div class="ch"><h2 id="scNewsTitle">Latest coverage touching this scenario</h2><a class="more" id="scNewsAll" href="#wires">All stories</a></div>
+      <ul class="list story-list" id="scNewsList"></ul>
+    </section>
+    <details class="card c12 dcard" id="scBarCard"><summary class="ch"><h2>How these estimates are made</h2></summary><div class="pad"><p id="scAsk"></p><p class="note" id="scMethod"></p><p class="note" id="scChange"></p></div><div class="state" id="scState"></div>
       <details class="how-to" id="scHow"><summary>How to read probability, confidence and dates</summary><dl class="kv">
         <dt>Probability</dt><dd>Our estimate that a case is the one that holds over the period in the question above. The words follow fixed bands: <span id="scBands"></span></dd>
         <dt>Confidence</dt><dd>How good the evidence behind the estimate is. It does not make a case more or less likely: a 50% case can carry high confidence.</dd>
         <dt>Change</dt><dd>Percentage points (pp) since the previous forecast. Band labels highlight changes in the probability category. The latest review shows the exact move when supported by the history and source links.</dd>
         <dt>Dates</dt><dd>The assessment date is when the probabilities were set. Coverage and prices on this page can be newer than that.</dd>
-      </dl><p class="note"><a href="#method">Full method and probability table →</a></p></details></div>
+      </dl><p class="note"><a href="#method">Full method and probability table →</a></p></details></details>
     <details id="scBasis" class="card c12 dcard"><summary class="ch"><h2>Assumptions and confidence behind these estimates</h2></summary><div class="grid">
     <div class="card c7"><div class="ch"><h2>Key assumptions check</h2><small data-scenario-background></small></div><ul class="kac" id="scKac"></ul></div>
     <div class="card c5"><div class="ch"><h2>Confidence</h2><small data-scenario-background></small><div class="tools" id="scChal"></div></div><div class="pad" id="scConf"></div></div>
     </div></details>
-    <section class="card c12" id="scNews" aria-labelledby="scNewsTitle" hidden>
-      <div class="ch"><h2 id="scNewsTitle">Latest coverage touching this scenario</h2><a class="more" id="scNewsAll" href="#wires">All stories</a></div>
-      <ul class="list story-list" id="scNewsList"></ul>
-    </section>
-    <div class="c12 grid" id="scCases"></div>
-    <section class="card c12 pad" id="scShipping" aria-label="Oil and ships now" hidden></section>
     <details class="card c12 dcard" id="scExtraCard" hidden><summary class="ch"><h2>Indicators and decision dates</h2><span id="scExtraCount" class="mute"></span></summary><div class="pad" id="scExtra"></div></details>
-    <div class="card c12"><div class="ch"><h2>Market ranges by scenario</h2><a class="more" href="#markets">Current prices →</a><div class="tools"><p id="rngNote" style="margin-right:8px"></p><button class="ib" data-png="ranges" title="Download as PNG">↓ PNG</button></div></div><div class="rng" id="ranges"></div></div>
-    <div class="card c12" id="impactCard"><div class="ch"><h2>Exposure by scenario</h2><small data-scenario-background></small></div><div class="scroll" tabindex="0" role="region" aria-label="Book impact table"><table class="impact" id="impact"></table></div></div>
-
+    <details class="card c12 dcard" id="impactCard"><summary class="ch"><h2>What each outcome would mean, by sector</h2><small data-scenario-background></small></summary><div class="scroll" tabindex="0" role="region" aria-label="What each outcome would mean, by sector"><table class="impact" id="impact"></table></div></details>
+    <details class="card c12 dcard"><summary class="ch"><h2>Wildcards</h2><p>Low probability, high impact</p></summary><ul class="list" id="scWild"></ul></details>
     <details class="card c12 dcard"><summary class="ch"><h2>Forecast ledger and resolution criteria</h2><p id="ledgerNote"></p></summary><div class="grid" style="gap:0"><div class="c6 pad" id="resCrit" style="border-right:1px solid var(--line)"></div><div class="c6 scroll" id="ledger" tabindex="0" role="region" aria-label="Forecast ledger"></div></div></details>
-    <div class="card c12" id="scHistCard"><div class="ch"><h2>Probability over time</h2><div class="tools"><button class="ib" data-png="scHist" title="Download as PNG">↓ PNG</button></div></div><div id="scHistBox"></div></div>
-    <div class="card c12"><div class="ch"><h2>Wildcards</h2><p>Low probability, high impact</p></div><ul class="list" id="scWild"></ul></div>
     <details class="card c12 dcard"><summary class="ch"><h2>Assessment log</h2></summary><ul class="log" id="scLog"></ul></details>
   </div>
 </section>
@@ -454,6 +453,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
       <div class="pad" id="riskHormuz"><p class="mute">Loading corridor assessment…</p></div>
     </section>
   </div>
+    <section class="card pad" id="scShipping" aria-label="Oil and ships now" hidden></section>
     </details>
   </div>
 </section>
@@ -698,7 +698,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 
 <section class="view" data-view="theatres" data-desk="snapshot" hidden>
   <header class="workspace-head">
-    <div class="workspace-title"><h1 tabindex="-1">Theatres</h1><span class="assessment-date" id="theatreDate"></span></div>
+    <div class="workspace-title"><h1 tabindex="-1" id="theatreTitle">Theatres</h1><p class="an-sub"><span class="assessment-date" id="theatreDate"></span></p></div>
     <div class="risk-controls" id="theatreFilters" role="group" aria-label="Filter theatres">
       <button class="btn sm" data-scope="all" aria-pressed="true">All</button>
       <button class="btn sm" data-scope="watch" aria-pressed="false">Watching</button>
@@ -707,7 +707,8 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
       <button class="btn sm" data-scope="up" aria-pressed="false" title="Theatres where the latest review found conditions getting worse">Worsening</button>
     </div>
   </header>
-  <p class="note th-how"><b>Level</b> is how severe conditions are now, 1 to 5, and when that last changed. <b>Direction</b> is what the latest review found: worsening, improving or unchanging. The two can differ. A level that rose yesterday reads "Unchanging" if today's review found no further move.</p>
+  <div class="ths" id="thGrid"></div>
+  <details class="card dcard" id="theatreTools"><summary class="ch"><h2>Filter by type, market or direction, and compare reporting</h2></summary><div class="pad">
   <div class="risk-controls" id="conflictFacets">
     <label>Type <select class="btn" id="conflictType"><option value="">All types</option></select></label>
     <label>Market exposure <select class="btn" id="conflictMarket"><option value="">All channels</option></select></label>
@@ -716,15 +717,10 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
     <span class="note" role="status" id="conflictCount"></span>
   </div>
   <details class="card" id="conflictCompare">
-    <summary style="cursor:pointer;padding:12px">Compare conflict reporting · last 6 hours vs previous 6</summary>
+    <summary style="cursor:pointer;padding:12px">Compare conflict reporting, last 6 hours against the 6 before</summary>
     <div id="conflictPeriods" style="padding:0 12px 12px"></div>
   </details>
-  <div class="ths" id="thGrid"></div>
-  <div class="desk-resources">
-    <div class="card pad">
-      <p class="note" style="margin:0">Select a theatre for its assessment, the reports behind it and where accounts diverge. See them all on the <a href="#map">regional map →</a></p>
-    </div>
-  </div>
+  <p class="note">The level is how severe conditions are now, 1 to 5. The direction is what the latest review found. They can differ: a level that rose yesterday reads "Unchanging" if today's review found no further move.</p></div></details>
 </section>
 
 <section class="view" data-view="exposure" hidden>
@@ -989,6 +985,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <link rel="preload" href="map-data.js?v=fc071ce5" as="script">
 <link rel="preload" href="map.js?v=e0ac0db9" as="script">
 <link rel="preload" href="today-hub.js?v=9743508e" as="script">
+<link rel="preload" href="page-answers.js?v=caa79666" as="script">
 <link rel="preload" href="today-more.js?v=41915ff3" as="script">
 <link rel="preload" href="start-view.js?v=20034652" as="script">
 <link rel="preload" href="situation-map.js?v=ecc0688f" as="script">
@@ -996,7 +993,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <link rel="preload" href="signals.js?v=58881bd3" as="script">
 <link rel="preload" href="official.js?v=c624980f" as="script">
 <link rel="preload" href="mobile-nav.js?v=1f9fbcd8" as="script">
-<link rel="preload" href="phone-folds.js?v=2d067bba" as="script">
+<link rel="preload" href="phone-folds.js?v=0af038c5" as="script">
 <link rel="preload" href="freight.js?v=91365c01" as="script">
 <!-- /preload -->
 <script>
@@ -1052,6 +1049,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <script src="map-data.js?v=fc071ce5"></script>
 <script src="map.js?v=e0ac0db9"></script>
 <script src="today-hub.js?v=9743508e"></script>
+<script src="page-answers.js?v=caa79666"></script>
 <script src="today-more.js?v=41915ff3"></script>
 <script src="start-view.js?v=20034652" defer onerror="this.remove()"></script>
 <script src="situation-map.js?v=ecc0688f" defer></script>
@@ -1059,7 +1057,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <script src="signals.js?v=58881bd3" defer></script>
 <script src="official.js?v=c624980f" defer></script>
 <script src="mobile-nav.js?v=1f9fbcd8" defer onerror="this.remove()"></script>
-<script src="phone-folds.js?v=2d067bba" defer onerror="this.remove()"></script>
+<script src="phone-folds.js?v=0af038c5" defer onerror="this.remove()"></script>
 
 <script>
 {
@@ -1661,7 +1659,19 @@ const LVDEF=["No current risk assessment.", "No material incidents. Shocks are a
 
 /* Level change log (published) and the automated shadow check. Both stay hidden if the file is absent. */
 const thName=id=>(T.find(t=>t[0]===id)||[id,id])[1];
-function renderLevelLog(){if(curView()!=="theatres")return;const box=$("lvLog");if(!box)return;window.menaSiteJson("data/level-history.json",{maxAgeMs:3e5}).then(d=>{const from=Date.parse(snap?.levelsMethodAt||"")||0,rows=arr(d?.changes).filter(r=>TM[r.theatre]&&Date.parse(r.at)>=from&&Date.now()-Date.parse(r.at)<30*864e5);box.hidden=!rows.length&&Date.now()-from>=30*864e5;box.innerHTML=!rows.length&&!box.hidden?`<p class="note pad">The level scale was tightened on ${esc(fmtD(snap.levelsMethodAt.slice(0,10)))}. Earlier levels are not comparable.</p>`:rows.length?`<div class="ch"><h2>Level changes</h2><p>Last 30 days</p></div><ul class="note" style="padding:6px 16px 12px 32px;margin:0;display:grid;gap:4px">${rows.slice(0,30).map(r=>`<li><b>${esc(thName(r.theatre))}</b>: ${esc(r.from)} → ${esc(r.to)} · <span title="${esc(isoT(r.at))}">${esc(agoT(r.at))}</span></li>`).join("")}</ul>`:""})}
+function renderLevelLog(){
+  if(curView()!=="theatres")return;const box=$("lvLog");if(!box)return;
+  window.menaSiteJson("data/level-history.json",{maxAgeMs:3e5}).then(d=>{
+    const from=Date.parse(snap?.levelsMethodAt||"")||0,rows=arr(d?.changes).filter(r=>TM[r.theatre]&&Date.parse(r.at)>=from&&Date.now()-Date.parse(r.at)<30*864e5);
+    for(const cell of $("thGrid").querySelectorAll("[data-line]")){
+      const id=cell.dataset.line,line=MenaAnswers.levels(d?.changes,id,lv(id),{from}).filter(Boolean),shown=line;
+      cell.innerHTML=shown.length<2?"":`<svg width="${line.length*6}" height="40" viewBox="0 0 ${line.length*4} 25" preserveAspectRatio="none" role="img" aria-label="${shown.length} days: lowest ${Math.min(...shown)}, highest ${Math.max(...shown)}">${line.map((n,i)=>n?`<rect x="${i*4}" y="${25-n*5}" width="3" height="${n*5}" style="fill:${RC[n]}"/>`:"").join("")}</svg>`;
+    }
+    const head=$("thGrid").querySelector("thead th:nth-child(3)");if(head)head.textContent=from>Date.now()-29*864e5?"Daily since "+calendarShort(from):"Daily, 30 days";
+    box.hidden=!rows.length&&Date.now()-from>=30*864e5;
+    box.innerHTML=!rows.length&&!box.hidden?`<p class="note pad">The level scale was tightened on ${esc(fmtD(snap.levelsMethodAt.slice(0,10)))}. Earlier levels are not comparable.</p>`:rows.length?`<div class="ch"><h2>Level changes</h2><small>${rows.length} since ${esc(calendarShort(Math.max(from,Date.now()-30*864e5)))}</small></div><ul class="an-rows">${rows.slice(0,30).map(r=>`<li><a href="#theatres/${esc(r.theatre)}">${esc(MenaTaxonomy.short(r.theatre))}</a><b data-way="${r.to>r.from?"up":"down"}">${esc(r.from)} → ${esc(r.to)} ${r.to>r.from?"▲":"▼"}</b><time datetime="${esc(r.at)}" title="${esc(isoT(r.at))}">${esc(agoT(r.at))}</time></li>`).join("")}</ul>`:"";
+  }).catch(()=>{});
+}
 function renderShadow(){const box=$("lvShadow");if(!box)return;window.menaSiteJson("data/theatre-levels.json",{maxAgeMs:3e5}).then(d=>{const fresh=d?.version===1&&d.method===2&&Date.now()-Date.parse(d.generatedAt)<864e5;box.hidden=!fresh;if(!fresh)return;const diff=Object.entries(d.theatres||{}).filter(([id,r])=>TM[id]&&r.published!=null&&r.level!=null&&r.level!==r.published),s=d.summary||{};
   box.innerHTML=`<h3 style="margin:0 0 4px">Automated level check (comparison only, not published)</h3><p class="note" style="margin:0 0 6px">${esc(agoT(d.generatedAt))} · ${esc(s.agree||0)} agree, ${esc(s.higher||0)} higher, ${esc(s.lower||0)} lower, ${esc(s.unassessed||0)} not rated</p>${diff.length?`<ul class="note" style="padding:0 0 0 16px;margin:0;display:grid;gap:8px;overflow-wrap:anywhere">${diff.map(([id,r])=>`<li><b>${esc(thName(id))}</b>: published ${esc(r.published)}, automated ${esc(r.level)}<br>${esc(arr(r.reasons)[0]||"")}${arr(r.refs).slice(0,3).map(x=>" · "+link(x.url,x.publisher)).join("")}</li>`).join("")}</ul>`:""}`})}
 /* Scenario review on the open model: shown beside the level check, comparison only. Lists the sets where a case would move 5 points or more. */
@@ -2776,8 +2786,7 @@ function caseTakeaway(set,c){
 }
 function caseEvidence(s,c){
   const move=latestCaseReview(s,c);
-  return (move?'<div class="case-review"><b>Latest review · '+esc(move.label)+'</b><p>'+esc(move.note)+'</p>'+evidenceLinks(move.src)+'</div>':"")+
-    '<div class="mute">'+esc(MenaScenarioReview.background(s,MenaProv.fmtFull))+'</div>';
+  return (move?'<div class="case-review"><b>Latest review · '+esc(move.label)+'</b><p>'+esc(move.note)+'</p>'+evidenceLinks(move.src)+'</div>':"");
 }
 function stateSourcesHtml(s){
   const refs=MenaScenarioReview.stateSources(s,safeUrl);
@@ -2788,12 +2797,15 @@ function scenarioCondition(set){
   return (set?.id==="redsea"&&set.resolution?.date==="2027-02-28") || (set?.resolution?.condition?.set==="iran"&&set.resolution.condition.outcome==="base") || /\bconditional on the Iran set.s current base case/i.test(set?.method||"")
     ?"Assumes the Iran base case.":"";
 }
-function renderScenarios(){const s=scen;if(!s){$("scChange").textContent=menaDeskNone("No scenario set yet.");return}
+function renderScenarios(){const s=scen;if(!s){$("scQ").textContent=menaDeskNone("No scenario set yet.");return}
   if(later("scenarios",renderScenarios))return;
-  withScen(()=>{const s=scen;const {cs,valid}=normCases();renderScPick();$("scTitle").textContent=s.title||"Scenarios";const guide=$("scGuide");if(guide){guide.hidden=!theatreGuideHref(scenSel,"outlook");guide.href=theatreGuideHref(scenSel,"outlook")||"#reports"}$("scQ").textContent=(s.question||"")+(s.horizon?" Horizon: "+s.horizon+".":"")+" "+scenarioCondition(s);$("scChange").textContent=scenarioChange(s);
-  $("scDate").textContent=MenaProv.assessment("scenarios",s.assessedAt||s.asOf);
+  withScen(()=>{const s=scen;const {cs,valid}=normCases();renderScPick();$("scTitle").textContent=(valid&&MenaAnswers.scenarios(s))||s.title||"Scenarios";const guide=$("scGuide");if(guide){guide.hidden=!theatreGuideHref(scenSel,"outlook");guide.href=theatreGuideHref(scenSel,"outlook")||"#reports"}$("scQ").textContent=[(s.title||"").replace(/:.*/,"")+(s.horizon?", to "+s.horizon.split(/ – | - /).at(-1):"")+".",scenarioCondition(s)].filter(Boolean).join(" ");$("scAsk").textContent=s.question||"";$("scChange").textContent=scenarioChange(s);
+  $("scDate").textContent=MenaProv.assessment("scenarios",s.assessedAt||s.asOf)+". Automated, no human review.";
   $("scDate").classList.toggle("stale-flag",["dated","unknown"].includes(MenaProv.stale("scenarios",s.assessedAt||s.asOf)));
-  $("scJump").innerHTML=cs.map((c,i)=>`<button type="button" data-case-index="${i}">${esc(c.name)} <b>${esc(c.prob)}%</b></button>`).join("");
+  // The change is measured from the same day as on Today, so the two pages never disagree.
+  const prior=MenaAnswers.since(s);
+  $("scJump").innerHTML=cs.map((c,i)=>{const d=prior?c.prob-prior.p[c.id]:0;return `<button type="button" data-case-index="${i}" style="--c:${caseC(c)};--w:${c.prob}%"><span>${esc(c.name)}</span><b>${esc(c.prob)}%</b><i aria-hidden="true"></i><small>${wep(c.prob)}${prior?`, ${d?`${d>0?"up":"down"} ${Math.abs(d)}`:"no change"}`:""}</small></button>`}).join("");
+  $("scSince").textContent=prior?"Change in points since "+calendarShort(prior.d)+". A few points may not be meaningful.":"";
   $("scMethod").textContent=valid
     ? "Automated judgments from the assumptions and signposts below, without human review. The cases total 100%. A difference of a few points may not be meaningful."
     : "Estimates unavailable. Each weight must be between 0% and 100% and the set must total 100%.";
@@ -2805,7 +2817,7 @@ function renderScenarios(){const s=scen;if(!s){$("scChange").textContent=menaDes
   const parts=()=>[...$("scCases").children].flatMap((card,n)=>[...card.querySelectorAll("details")].map((d,m)=>[scenSel+"|"+cs[n]?.id+"|"+m,d]));
   const focusedCase=document.activeElement?.closest("#scCases .case-triggers > summary")?.closest("[data-case-key]")?.dataset.caseKey;
   const opened=new Set([...$("scCases").querySelectorAll("details[open]")].map(d=>d.dataset.part));
-  $("scCases").innerHTML=cs.map(c=>{const sp=arr(c.signposts);return `<article tabindex="-1" class="card case c4" data-case-key="${esc(scenSel)}|${esc(c.id)}" style="--c:${caseC(c)}"><div class="top"><h2>${esc(c.name)}</h2></div>${valid?`<div class="case-estimate"><span class="pp pp-w">${wep(c.prob)}</span><span class="pp-pct" title="Estimated probability">${esc(c.prob)}%</span><span class="pp-k">probability</span>${hasHist()?(bandChip(bandMove(scenarioHistory(s),c.id,c.prob))||''):'<span class="pill" style="--c:var(--data)">New</span>'}${confChip(c.confidence||s.confidence)||'<span class="mute">Confidence unavailable</span>'}</div>`:""}${c.threshold?`<p class="thr"><b>Threshold:</b> ${esc(String(s.resolution?.criteria?.[c.id]||c.threshold).replace(/^Neither of the above, and /,"If neither escalation nor settlement applies, "))}</p>`:""}${caseEvidence(s,c)}<p>${esc(c.narrative)}</p>${scenarioTriggers(c)}<b>Evidence and watch points</b>${(()=>{const row=signpostRow;const cap=2;return `<ul class="sp">${sp.slice(0,cap).map(row).join("")}</ul>${sp.length>cap?`<details class="sp-more"><summary>${sp.length-cap} more signpost${sp.length-cap===1?"":"s"}</summary><ul class="sp">${sp.slice(cap).map(row).join("")}</ul></details>`:""}`})()}<div style="text-align:right">${chalBtn("case:"+c.id,"Scenario · "+c.name)}</div></article>`}).join("");
+  $("scCases").innerHTML=cs.map(c=>{const sp=arr(c.signposts);return `<article tabindex="-1" class="card case c4" data-case-key="${esc(scenSel)}|${esc(c.id)}" style="--c:${caseC(c)}"><div class="top"><h2>${esc(c.name)}</h2></div>${valid?`<div class="case-estimate"><span class="pp pp-w">${wep(c.prob)}</span><span class="pp-pct" title="Estimated probability">${esc(c.prob)}%</span><span class="pp-k">probability</span>${hasHist()?(bandChip(bandMove(scenarioHistory(s),c.id,c.prob))||''):'<span class="pill" style="--c:var(--data)">New</span>'}${confChip(c.confidence||s.confidence)||'<span class="mute">Confidence unavailable</span>'}</div>`:""}${c.threshold?`<p class="thr"><b>Threshold:</b> ${esc(String(s.resolution?.criteria?.[c.id]||c.threshold).replace(/^Neither of the above, and /,"If neither escalation nor settlement applies, "))}</p>`:""}${caseEvidence(s,c)}${scenarioTriggers(c)}<details class="case-more"><summary>Background, evidence and watch points</summary><div class="mute">${esc(MenaScenarioReview.background(s,MenaProv.fmtFull))}</div><p>${esc(c.narrative)}</p><b>Evidence and watch points</b><ul class="sp">${sp.map(signpostRow).join("")}</ul><div style="text-align:right">${chalBtn("case:"+c.id,"Scenario · "+c.name)}</div></details></article>`}).join("");
   for(const [key,d] of parts()){d.dataset.part=key;d.open=opened.has(key)}
   // A feed refresh between focus and Enter must leave the same case in control.
   if(focusedCase) [...$("scCases").children].find(card=>card.dataset.caseKey===focusedCase)
@@ -2828,13 +2840,10 @@ function renderScenarios(){const s=scen;if(!s){$("scChange").textContent=menaDes
       const column=s.cases.findIndex(item=>item.id===c.id);
       const weights=recent.map(([,values])=>values[column]);
       if(weights.at(-1)!==Number(c.prob))continue;
-      const change=weights.at(-1)-weights.at(-2);
       const range=document.createElement("p");
       range.className="note";
       const low=Math.min(...weights),high=Math.max(...weights);
-      range.textContent=(change?(change>0?"+":"")+Number(change.toFixed(2))+" pp":"Unchanged")+
-        " since "+fmtD(recent.at(-2)[0])+" · Last "+weights.length+" forecasts "+
-        (low===high?"held at "+low+"%":"ranged from "+low+"% to "+high+"%");
+      range.textContent="Last "+weights.length+" forecasts "+(low===high?"held at "+low+"%":"from "+low+"% to "+high+"%");
       $("scCases").children[index]?.querySelector(".case-estimate")?.after(range);
     }
   }
@@ -2868,7 +2877,7 @@ function applyScenarioRoute(){
   if(r.caseId){
     const card=[...$("scCases").querySelectorAll("[data-case-key]")].find(el=>el.dataset.caseKey===r.set+"|"+r.caseId);
     if(card){
-      const more=card.querySelector(".sp-more");
+      const more=card.querySelector(".case-more");
       if(more)more.open=true;
       card.focus({preventScroll:true});
       card.scrollIntoView({block:"start"});
@@ -3569,9 +3578,9 @@ function shippingHtml(id){
 }
 // The projections weigh these figures, but no probability moves on them alone (scripts/scenario_shadow.py).
 function renderScShipping(){
-  const host=$("scShipping"),table=corridorTransits&&window.MenaTodayHub?MenaTodayHub.pure.trackerTable(corridorTransits,{theatres:scenSel==="redsea"?["redsea","gulf"]:["hormuz","gulf"],title:"7 days to"}):"";
+  const host=$("scShipping"),table=corridorTransits&&window.MenaTodayHub?MenaTodayHub.pure.trackerTable(corridorTransits,{theatres:["hormuz","gulf","redsea"],title:"7 days to"}):"";
   host.hidden=!table;
-  host.innerHTML=table?`<h2>Oil and ships now</h2><p class="note">The daily review weighs these figures. No probability moves on them alone.</p>${table}`:"";
+  host.innerHTML=table?`<h2>Oil and ships now</h2><p class="note">Another way of counting than the weekly crossings below: small vessels and ships that switched off their signal are included.</p>${table}`:"";
 }
 function theatreAnalysis(id){
   const t=TM[id];
@@ -4272,21 +4281,24 @@ function renderTheatres(){if(later("theatres",renderTheatres))return;
   const rows=T.filter(conflictMatch).filter(([id])=>matches[theatreScope](id)).sort(([a],[b])=>
     (watch.includes(b)-watch.includes(a))||(lv(b)-lv(a)));
   const body=rows.map(([id,name,type,,summary])=>{
-    const data=lvl(id);
-    const moved=movedToday(id);
-    const trend=data.basis==="structural"?'Structural<div class="mute">No fresh reporting this cycle</div>':
-      data.trend?arrowT(data.trend)+" "+cwWord(data.trend)+(moved&&!["up","down"].includes(data.trend)?`<div class="mute">since the move to ${lv(id)}</div>`:""):'<span class="mute">Not reviewed</span>';
+    const data=lvl(id),n=lv(id),was=Number(data.prev),at=Date.parse(data.changedAt);
+    const steps=`<span class="an-steps" aria-hidden="true">${[1,2,3,4,5].map(i=>`<i${i<=n?` style="background:${RC[n]}"`:""}></i>`).join("")}</span>`;
+    const since=Number.isFinite(at)?(was&&was!==n?`${n>was?"Up":"Down"} from ${was} on `:"Since ")+calendarShort(at):"";
+    const why=MenaTodayHub.pure.reasonText(arr(data.reasons).filter(r=>/^(held at|chokepoint floor|highest of|lowered from|evidence rule|no assessment)/.test(r)));
+    const turn=data.basis==="structural"?"Structural: no fresh reporting":["up","down"].includes(data.trend)?cwWord(data.trend):"";
     return `<tr data-th="${esc(id)}">
-      <th scope="row"><button class="theatre-name" type="button">${esc(name)}</button>
-      <div class="mute">${esc(type)}${watch.includes(id)?" · Watching":""}</div><div class="theatre-paths"><a class="th-dive" href="#theatres/${esc(id)}/news" aria-label="News timeline for ${esc(name)}">News timeline</a><a class="th-dive" href="${theatreGuideHref(id)}" aria-label="Theatre guide: ${esc(name)}">Theatre guide</a></div></th>
-      <td>${lvBadge(id)}${data.changedAt?`<div class="mute">Since ${esc(fmtD(data.changedAt.slice(0,10)))}</div>`:""}${moved?`<div class="theatre-moved">${moved}</div>`:""}</td><td>${trend}<div class="theatre-flags">${flagPill(id)}${convPill(id)}</div></td>
-      <td class="th-now">${data.assessedAt&&data.assessedAt!==regionalStamp()?`<strong>Retained · ${esc(MenaProv.assessment("snapshot",data.assessedAt))}</strong> `:""}${nowCell(data.line||summary)}</td><td>${chnChips(id)}</td>
+      <th scope="row"><button class="theatre-name" type="button">${esc(name)}</button><small>${esc(type)}${watch.includes(id)?" · Watching":""} <span class="an-nw"><a class="th-dive" href="#theatres/${esc(id)}/news" aria-label="News timeline for ${esc(name)}">News</a> · <a class="th-dive" href="${theatreGuideHref(id)}" aria-label="Theatre guide: ${esc(name)}">Guide</a></span></small></th>
+      <td class="an-lv">${lvBadge(id)}${steps}<small>${esc(since)}</small>${turn?`<small class="theatre-moved">${esc(turn)}</small>`:""}${flagPill(id)}${convPill(id)}</td>
+      <td class="an-line" data-line="${esc(id)}"></td>
+      <td class="th-now">${data.assessedAt&&data.assessedAt!==regionalStamp()?`<strong>Retained · ${esc(MenaProv.assessment("snapshot",data.assessedAt))}</strong> `:""}${nowCell(data.line||summary)}${why?`<small>${esc(why)}</small>`:""}</td>
     </tr>`;
   }).join("");
-  $("thGrid").innerHTML=`<div class="card scroll noclip" tabindex="0" role="region" aria-label="Theatres risk table">
-    <table class="t thtab"><thead><tr><th scope="col">Theatre</th><th scope="col">Level</th><th scope="col">Direction</th><th scope="col">Latest assessment</th><th scope="col">Channels</th></tr></thead>
-    <tbody>${body||'<tr><td class="empty" colspan="5">No matching theatres. Use Reset filters.</td></tr>'}</tbody></table></div>
-    <div class="card" id="lvLog" hidden></div>`;
+  const answer=deskUnread===false&&!levelsEnded()?MenaAnswers.theatres(T.map(([id])=>({name:MenaTaxonomy.short(id),level:lv(id),prev:Number(lvl(id).prev),changedAt:lvl(id).changedAt}))):"";
+  $("theatreTitle").textContent=answer||"Theatres";
+  $("thGrid").innerHTML=`<section class="card an-p" aria-labelledby="thTableT"><div class="ch"><h2 id="thTableT">Levels</h2><small>1 calm to 5 active conflict</small></div><div class="scroll noclip" tabindex="0" role="region" aria-label="Theatres risk table">
+    <table class="t an-table"><thead><tr><th scope="col">Theatre</th><th scope="col">Level</th><th scope="col">30 days</th><th scope="col">Latest assessment</th></tr></thead>
+    <tbody>${body||'<tr><td class="empty" colspan="4">No matching theatres. Use Reset filters.</td></tr>'}</tbody></table></div></section>
+    <section class="card an-p" id="lvLog" hidden></section>`;
   conflictRows=rows;
   $("conflictCount").textContent=rows.length+" of "+T.length+" theatres";
   renderConflictPeriods();

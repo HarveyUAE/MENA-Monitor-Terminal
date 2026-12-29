@@ -64,17 +64,18 @@ async function run(width) {
 
   await open("#scenarios", "#scCases .case");
   assert.match(await page.locator("#scDate").textContent(), /Assessed.*\d/);
+  await page.locator("#scBarCard > summary").click();
   await page.locator("#scHow summary").click();
   const how = await page.locator("#scHow").innerText();
   assert.match(how, /Probability[\s\S]*\d+[\s\S]*Confidence[\s\S]*does not make a case more or less likely/);
   L("probability, confidence and date are explained in place");
 
   await open("#theatres", "#thGrid tr[data-th]");
-  assert.match(await page.locator(".th-how").innerText(), /Level[\s\S]*Direction[\s\S]*can differ/);
+  assert.match(await page.locator("#theatreTools").textContent(), /level[\s\S]*direction[\s\S]*can differ/i);
   const moved = Number((await page.locator('#theatreFilters [data-scope="moved"]').innerText()).match(/\((\d+)\)/)[1]);
   await page.locator('#theatreFilters [data-scope="moved"]').click();
   assert.equal(await page.locator("#thGrid tr[data-th]").count(), moved);
-  assert.equal(await page.locator("#thGrid .theatre-moved").count(), moved);
+  assert.equal(await page.locator("#thGrid .an-lv").filter({hasText: /(Up|Down) from/}).count(), moved);
   L("a level change and the review direction are separate");
 
   await open("#exposure", ".ex-table tbody tr");

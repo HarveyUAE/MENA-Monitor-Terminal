@@ -61,10 +61,10 @@ Weights 400, 500, 600. Line heights 1.2 (headings), 1.35 (rows), 1.55 (reading).
 
 ## Components
 
-- **Panel:** 8px corners, 1px `--line` border, 12px inset.
-- **Panel header:** at least 40px high (44px on touch), 12px inset, 16px semibold sans title.
-- **Table header:** 12px semibold sans, uppercase, on one line. Outer cells line up with the panel title.
-- **Corners:** 2, 4 or 8px, or fully round. 4px for chips, 8px for panels and controls.
+- **Panel:** 4px corners, 1px `--line` border, 12px inset.
+- **Panel header:** 32px high (44px on touch), 12px inset, 14px semibold sans title.
+- **Table header:** 12px sans, sentence case. Outer cells line up with the panel title.
+- **Corners:** 2, 4 or 8px, or fully round. 4px for chips and panels, 8px for controls.
 - **Controls:** 44px targets on touch, at least 24px with a mouse (Apple's Mac minimum is 20pt).
 
 - **Section header:** one bar on every page. The section name (24px serif, 20px under 840px) sits first, its tabs start at the same x position, and status or actions sit at the end. Analysis pages add their own 20px title under the bar.
@@ -100,6 +100,14 @@ Today answers one question in under a minute: what is the situation across the G
 **One risk scale.** 1 calm to 5 active conflict, on the map, in the theatre list and in alerts, from one review. Countries are rated one by one (`snapshot.states`; Iran and Iraq are theatres), and a theatre of several countries takes the highest level among them, in code (`roll_up`). The 1 to 10 country profile covers slower strengths and weaknesses; it is never shown as a second risk level on Today. "The worst case most likely to reach it" is the bad outcome with the highest probability among the scenario sets that country is exposed to (`EXPOSED` in `situation-now.js`).
 
 **News** carries how far to trust it, its type and its seriousness. Live TV opens from a button on the map: nothing streams until it is pressed. Risk uses one five-step scale, `--lv1` to `--lv5`. A first visit shows no unread or alert counts. Motion is short, starts on a choice, and stops within five seconds. Files: `situation-now.js`, `situation-map.js`, `today-lead.css`.
+
+## Analysis pages
+
+**The page title is the answer.** One sentence, written by rule from published data (`page-answers.js`), with its date and "Automated, no human review" under it. The tab already names the page. When the data is missing or too old, the title falls back to the page's name.
+
+**Order:** the answer, the figures behind it, the short reasons, then closed panels for method, assumptions and history. A change on a scenario is measured from the same day here and on Today (`MenaAnswers.since`).
+
+**Scenarios** use green, amber and red for good, in-between and bad outcomes, as on Today, always beside the name and number. **Theatres** show the level, five steps, the daily levels since the scale last changed, and why a level is held. Styles: `analysis-pages.css`. Pages not yet moved to this pattern keep the older one until they are.
 
 ## Accessibility
 

@@ -61,9 +61,8 @@ try{
     assert.match(await page.locator("#lwElse").textContent(),/Active conflict/);
     await page.goto(new URL("#theatres",base).href);
     const row=page.locator("#thGrid [data-th=gulf]");
-    assert.match(await row.innerText(),/Since /);
-    assert.match(await row.innerText(),/Unchanging/);
-    assert.match(await row.innerText(),/Up from 4 in the last 24h/);
+    assert.match(await row.innerText(),/(Since|Up from \d on) /);
+    assert.match(await row.innerText(),/Up from 4 on \d+ \w+/);
     await page.goto(new URL("#exposure",base).href);
     const sa=page.locator('.ex-table tr:has(a[href="#scorecards/SA"])');
     assert.equal(await sa.locator(".n").innerText(),"4.4");

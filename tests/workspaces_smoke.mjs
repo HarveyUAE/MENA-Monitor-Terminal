@@ -92,8 +92,8 @@ try {
       await page.locator('#scJump button').last().click();
       assert.equal(await page.locator('#scCases .case:last-child:focus').count(),1);
     }
-    await page.locator('#scCases .sp-more summary').first().click();
-    assert.ok(await page.locator('#scCases .sp-more[open] li').count());
+    await page.locator('#scCases .case-more > summary').first().click();
+    assert.ok(await page.locator('#scCases .case-more[open] .sp li').count());
     await fits();
     assert.deepEqual(errors,[]);
     console.log('Passed',width);
