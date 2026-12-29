@@ -1,10 +1,78 @@
 {
- "generated": "2026-12-29T04:46:07Z",
+ "generated": "2026-12-29T05:01:11Z",
  "alerts": [
+  {
+   "key": "f4a390a3fe",
+   "eventId": "3bec4cdc97",
+   "title": "Iran rejects Vance, Bessent proposal, says no talks with US unless sanctions, naval blockade ended",
+   "theatre": "iran",
+   "tag": "Sanctions",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 4,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Jerusalem Post",
+     "gCaptain"
+    ],
+    "outlets": 8,
+    "origins": 1,
+    "speaker": "Baghaei",
+    "independentCount": 4,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to Baghaei, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Sanctions",
+   "first": "2026-12-28T10:26:49Z",
+   "updated": "2026-12-29T04:46:29Z",
+   "url": "https://www.jpost.com/middle-east/iran-news/article-919585"
+  },
+  {
+   "key": "ddaac324f1",
+   "eventId": "ddaac324f1",
+   "title": "Iran’s Revolutionary Guard Navy says 3 tankers hit sea mines in Strait of Hormuz",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "IR",
+    "OM"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "Iran’s Revolutionary Guard Navy",
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "State media only",
+    "contestChecked": true,
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-29T04:43:54Z",
+   "updated": "2026-12-29T04:43:54Z",
+   "url": "https://www.aa.com.tr/en/middle-east/iran-s-revolutionary-guard-navy-says-3-tankers-hit-sea-mines-in-strait-of-hormuz/4174120"
+  },
   {
    "key": "640cd3d863",
    "eventId": "640cd3d863",
-   "title": "Egyptian and Syrian foreign ministers meet in Damascus as ties warm",
+   "title": "Egypt and Syria's foreign ministers meet in Damascus as ties warm",
    "theatre": "lebanon",
    "tag": "Politics",
    "countries": [
@@ -33,6 +101,38 @@
    "first": "2026-12-29T03:59:12Z",
    "updated": "2026-12-29T03:59:12Z",
    "url": "https://www.thenationalnews.com/news/mena/2026/12/29/egyptian-and-syrian-foreign-ministers-meet-in-damascus-as-ties-warm/"
+  },
+  {
+   "key": "49dd48df9a",
+   "eventId": "49dd48df9a",
+   "title": "Indian shares see muted start as Hormuz attacks lift oil prices",
+   "theatre": "hormuz",
+   "tag": "Conflict",
+   "countries": [
+    "IN"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Reuters"
+    ],
+    "outlets": 1,
+    "origins": 1,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-29T03:49:23Z",
+   "updated": "2026-12-29T03:49:23Z",
+   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPZFlhZEdTYTNhRTlxc1VoajRrb2JnZk9Uc1F4TmRTZzVoVzlzbVJfWS1PVzNEZmpkcFI5YXVzTUp5dGdOWUZEaEdvZkZ1UHdFZjNxbzRycF9UMVU3X3pFVjY5V21VRmQ2Qzd6RTVkeFE5Zm5nSnRCNl9UWENkRmNqUUs5UlhOcXRha0FBZi05SFpaZ2pSeGRTM01yQVJtOFZyd3l1U09OY3hRcWhPdF9QelV0eW4tOTA?oc=5"
   },
   {
    "key": "cea8999b55",
@@ -103,39 +203,6 @@
    "first": "2026-12-28T23:38:13Z",
    "updated": "2026-12-29T03:24:03Z",
    "url": "https://gcaptain.com/u-s-destroys-another-iranian-mine-laying-drone-days-after-trump-administration-dismisses-hormuz-mine-threat/"
-  },
-  {
-   "key": "2c1e4b7f56",
-   "eventId": "2c1e4b7f56",
-   "title": "Middle East war: Trump claims 'total control' of Strait of Hormuz as two tankers hit off Oman",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "OM",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Claim, not confirmed"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-29T02:47:05Z",
-   "updated": "2026-12-29T02:47:05Z",
-   "url": "https://gulfnews.com/uae/middle-east-war-trump-claims-total-control-of-strait-of-hormuz-as-two-tankers-hit-off-oman-1.500798954"
   },
   {
    "key": "43f62552c7",
@@ -236,41 +303,6 @@
    "first": "2026-12-28T03:47:19Z",
    "updated": "2026-12-29T02:18:37Z",
    "url": "https://www.jpost.com/middle-east/article-919634"
-  },
-  {
-   "key": "f4a390a3fe",
-   "eventId": "3bec4cdc97",
-   "title": "Iran rejects Vance, Bessent proposal, says no talks with US unless sanctions, naval blockade ended",
-   "theatre": "iran",
-   "tag": "Sanctions",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 4,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Jerusalem Post",
-     "gCaptain"
-    ],
-    "outlets": 7,
-    "origins": 1,
-    "speaker": "Baghaei",
-    "independentCount": 4,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to Baghaei, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Sanctions",
-   "first": "2026-12-28T10:26:49Z",
-   "updated": "2026-12-28T23:42:23Z",
-   "url": "https://www.jpost.com/middle-east/iran-news/article-919585"
   },
   {
    "key": "99f9604411",
@@ -974,39 +1006,6 @@
    "first": "2026-12-22T08:58:00Z",
    "updated": "2026-12-22T08:58:00Z",
    "url": "https://www.ukmto.org/recent-incidents?incident=313fa1f4-13e7-4527-ae53-3b5a616dc0d9"
-  },
-  {
-   "key": "7de0499981",
-   "eventId": "7de0499981",
-   "title": "UKMTO #260 · Attack · Southern Red Sea",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "GB",
-    "SA"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 0,
-    "partisanOnly": false,
-    "official": true,
-    "confirmers": [
-     "UKMTO"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Official record"
-   },
-   "phase": "sustained",
-   "reason": "material",
-   "label": "GCC security",
-   "first": "2026-12-22T07:51:43Z",
-   "updated": "2026-12-22T07:51:43Z",
-   "url": "https://www.ukmto.org/recent-incidents?incident=f77ff9b5-5867-4314-8ab5-6da580f78124"
   }
  ]
 }
