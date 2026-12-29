@@ -17,29 +17,20 @@ try {
     }}));
     await page.goto(new URL('#markets',base).href);
     await page.locator('#mkIdx [data-equity-chart]').first().waitFor();
-    await page.locator('.futures-strip').getByText(/Retained/).first().waitFor();
-    assert.match(await page.locator('.futures-strip .num').first().textContent(),/—/);
-    assert.equal(await page.locator('#marketNav [aria-current]').textContent(),'Overview');
-    assert.match(await page.locator('.futures-board').innerText(),/Delayed futures[\s\S]*Yahoo Finance[\s\S]*Dubai/);
-    assert.equal(await page.locator('.futures-strip a').filter({hasText:"Unavailable"}).count(),3);
-    assert.equal(await page.locator('.move-context a[href^="#wires?q="]').count(),2);
-    await page.locator('#mkIdx tbody tr:first-child small a').first().waitFor();
     await page.locator('#commodityRows button[data-commodity-chart=brent]').waitFor();
-    assert.match(await page.locator('#commodityRows').textContent(),/Brent crude[\s\S]*USD\/bbl[\s\S]*Yahoo Finance[\s\S]*daily close/);
-    await page.selectOption('#indexPeriod','7');   // the fixture's pre-war closes are not the checked ones
-    for(const order of ['gain','loss']){
-      await page.selectOption('#indexOrder',order);
-      const numbers=(await page.locator('#mkIdx tbody td:last-child > span').allTextContents()).map(x=>parseFloat(x)).filter(Number.isFinite);
-      assert.ok(numbers.length>1);
-      assert.deepEqual(numbers,[...numbers].sort((a,b)=>order==='gain'?b-a:a-b));
-    }
+    // The title answers the page's question from the same files as the tables.
+    await page.locator('#marketTitle').filter({hasText:/pre-war/}).waitFor();
+    assert.match(await page.locator('#marketAlsoList').innerText(),/Shipping[\s\S]*Hormuz[\s\S]*Fiscal and credit[\s\S]*Calendar/);
+    assert.equal(await page.locator('#marketNav [aria-current]').textContent(),'Overview');
+    assert.match(await page.locator('#commodityRows').textContent(),/Brent crude[\s\S]*USD\/bbl/);
     const fits=async()=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
-    const tablesFit=async()=>assert.ok(await page.locator('.market-panel:visible .scroll').evaluateAll(
-      nodes=>nodes.every(n=>n.scrollWidth<=n.clientWidth+1 && n.scrollHeight<=n.clientHeight+1)
-    ),"Market tables fit at "+width);
+    const tablesFit=async()=>assert.deepEqual(await page.locator('.mkt:visible, .mk-be:visible, .mk-straits:visible').evaluateAll(
+      nodes=>nodes.flatMap(n=>[...n.querySelectorAll('th,td')].filter(c=>c.offsetWidth&&(c.scrollWidth>c.clientWidth+1||c.getBoundingClientRect().right>n.closest('.card').getBoundingClientRect().right+1)).map(c=>c.textContent.trim().slice(0,40)))
+    ),[],"Market tables fit at "+width);
     await fits();
     await tablesFit();
-    assert.ok(await page.locator('#mkIdx tbody tr:visible').count()<=5);
+    // One index a market here; Kuwait's second index stays in Indices.
+    assert.equal(await page.locator('#mkIdx [data-equity-chart=kw_all]').count(),0);
     assert.equal(await page.isVisible('#eventCalendar'),false);
     for(const [target,id] of [['indices','marketIndices'],['commodities','marketCommodities'],['calendar','eventCalendar'],['breakevens','mkBreakevenCard'],['chokepoints','chokepointDetails']]){
       if(width<=760)await page.selectOption('#marketPicker','#markets/'+target);
@@ -47,7 +38,15 @@ try {
       await page.waitForURL('**/#markets/'+target);
       await page.locator('#marketNav a[href="#markets/'+target+'"][aria-current]').waitFor({state:'attached'});
       await page.locator('#'+id+' h2').first().waitFor();
-      assert.equal(await page.isVisible('.futures-board'),false);
+      assert.ok((await page.locator('#marketTitle').innerText()).length>20,target+' opens on an answer');
+      assert.equal(await page.isVisible('#marketNews'),false,'news stays in the overview');
+      if(target==='indices'){
+        for(const order of ['gain','loss']){
+          await page.selectOption('#indexOrder',order);
+          const numbers=(await page.locator('#mkIdx .mkt-move > span').allTextContents()).map(x=>parseFloat(x.replace('\u2212','-'))).filter(Number.isFinite);
+          assert.deepEqual(numbers,[...numbers].sort((a,b)=>order==='gain'?b-a:a-b));
+        }
+      }
       assert.equal(await page.locator('#marketIndices:visible,#marketCommodities:visible,#eventCalendar:visible,#marketFinance:visible,#marketChokepoints:visible').count(),1);
       if(target==="commodities"){
         await page.locator('#commodityRows [data-commodity-chart=sugar]').waitFor();
@@ -55,7 +54,7 @@ try {
         assert.equal(await page.locator('#commodityRows tr').count(),3);
         for(const id of ['coffee','cocoa','sugar']){
           const row=page.locator(`#commodityRows tr:has([data-commodity-chart="${id}"])`);
-          assert.match(await row.textContent(),/USD\/kg[\s\S]*Yahoo Finance[\s\S]*daily close/);
+          assert.match(await row.textContent(),/USD\/kg[\s\S]*Yahoo Finance[\s\S]*(daily close|delayed)/);
           assert.match(await row.locator('small a').getAttribute('href'),/^https:\/\//);
         }
         await page.selectOption('#commodityFilter','all');

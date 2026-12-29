@@ -159,7 +159,7 @@
         const sa=(Number(a.ranked?.severity)>=3?1:0)+(MARKET_RE.test(a.ranked?.title||"")?1:0);
         const sb=(Number(b.ranked?.severity)>=3?1:0)+(MARKET_RE.test(b.ranked?.title||"")?1:0);
         return sb-sa||Date.parse(b.ranked?.last||0)-Date.parse(a.ranked?.last||0);
-      }).slice(0,5);
+      }).slice(0,6);
       panel.hidden=!list.length;
       if(!list.length)return;
       const html=storyListHtml(list,"",c=>`<span class="sc-links">${window.MenaStoryLinks.for(c.ranked).instruments.slice(0,2).map(i=>E.chipLink(i.href,i.label,i.why||"")).join("")}</span>`);

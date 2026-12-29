@@ -54,21 +54,21 @@ try{
   assert.equal(await today('fadgi').count(),0);
   assert.equal(await today('legacy').count(),0);
   await page.goto(new URL('#markets/indices',base).href);   // its table is drawn when the page is opened
-  await page.selectOption('#indexPeriod','war');
   assert.equal(await markets('conflict').count(),0);
   assert.match(await markets('legacy').textContent(),/Unverified/);
   assert.equal(await markets('legacy').locator('a').getAttribute('href'),'https://finance.yahoo.com/quote/DFMGI.AE/');
-  assert.deepEqual(await markets('kw_premier').locator('td a').allTextContents(),['24 Feb 2026','24 Feb 2026']);
+  assert.deepEqual(await markets('kw_premier').locator('td a').allTextContents(),['24 Feb']);
   assert.match(await markets('kw_premier').locator('td').first().textContent(),/^9,155\.77/);
   assert.match(await markets('fadgi').textContent(),/Unverified/);
-  assert.equal(await markets('kw_all').locator('td:last-child').textContent(),'—');
+  assert.equal(await markets('kw_all').locator('.mkt-move').textContent(),'–');
   for(const [id,country,,,,expected] of cases.slice(0,3)){
     const daily=today(id).locator('td').nth(3);
     assert.equal(await today(id).locator('.mk-before').textContent(),'—','a baseline that does not match the checked one is not shown');
     assert.equal(await daily.textContent(),expected);
     if(expected!=='—')assert.match(await daily.getAttribute('title'),/17 Dec 2026/);
     assert.equal(await markets(id).locator('a').getAttribute('href'),market.indices.find(row=>row.id===id).closeUrl);
-    assert.equal(await markets(id).locator('td:last-child > span').textContent(),'—','unsourced pre-war anchor');
+    assert.equal(await markets(id).locator('.mkt-move').textContent(),'–','unsourced pre-war anchor');
+    assert.equal((await markets(id).locator('.mkt-p1').textContent()).replace('–','—'),expected,'the day before is the only other sourced close');
     await page.goto(new URL('#scorecards/'+country,base).href);
     const profile=await page.locator(`[data-equity-profile="${id}"]`).textContent();
     assert.ok(profile.includes(expected==='—'?'Previous close unavailable':expected+' vs 17 Dec 2026'),profile);
@@ -96,6 +96,6 @@ try{
   assert.match(await cached.locator('#todayMktNote').textContent(),/Unverified/);
   assert.deepEqual(await cached.locator('#todayIdx tbody td').allTextContents(),['—','11,00020 Dec','—','—','20 Dec']);
   await cached.goto(new URL('#markets/indices',base).href);
-  assert.equal(await cached.locator('#mkIdx tbody td:last-child').textContent(),'—');
+  assert.equal(await cached.locator('#mkIdx .mkt-move').textContent(),'–');
   console.log('Equity close, source and comparator checks passed');
 }finally{await browser.close()}

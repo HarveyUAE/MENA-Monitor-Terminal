@@ -12,7 +12,8 @@
     { sel: '[data-view="scenarios"] > .grid > div.card' },
     { sel: '[data-view="scorecards"] > .grid > div.card:not(:first-child, #profCard, #cmpCard)', open: [0] },
     { sel: '#exposureMount .ex-sec:not([data-desk="scores"], .ex-path)' },
-    { sel: "#marketEventStudy" },
+    { sel: "#marketFinance > .grid > .card:not(#mkBreakevenCard)" },
+    { sel: "#chokepointDetails > .card, #freightCard", open: [0] },
     { sel: "#methodStandards > .card", open: [0] },
   ];
   // Lists that start short: how many rows show.

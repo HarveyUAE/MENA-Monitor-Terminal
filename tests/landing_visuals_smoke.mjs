@@ -82,8 +82,8 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
     check(A.gap >= 4 && A.dh < 2, `${name}: Alerts When and Value controls do not overlap and align (${A.gap.toFixed(0)}px, dh ${A.dh})`);
     // markets view: fiscal chart
     await page.goto(BASE + '#markets/breakevens'); await page.locator('#marketFinance[open]').waitFor();
-    await page.locator('#mkBeChart .be-row').first().waitFor();
-    const B = await page.evaluate(() => ({ rows: document.querySelectorAll('#mkBeChart .be-row').length, key: document.querySelector('.be-key')?.textContent }));
+    await page.locator('#mkBreakeven tbody tr').first().waitFor();
+    const B = await page.evaluate(() => ({ rows: document.querySelectorAll('#mkBreakeven tbody tr').length, key: document.querySelector('#mkBeNote')?.textContent }));
     check(B.rows >= 8 && /Brent/.test(B.key), `${name}: fiscal breakeven bars with labelled Brent line (${B.rows} rows)`);
     // Order: the brief beside the map and What changed/OSINT, then Deep Dives Studio, then more developments
     await page.goto(BASE, { waitUntil: 'domcontentloaded' });
@@ -102,7 +102,6 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
         mapBeside: Math.abs(top('.gn-map') - top('.gn-home')) < 40 || innerWidth < 1200,
         changeTitleW: document.querySelector('#lwChanges .chg-title')?.getBoundingClientRect().width ?? Infinity,
         lights: [...document.querySelectorAll('#lwElse li > a')].map(a => ({ id: a.getAttribute('href').split('/')[1], text: a.textContent.replace(/\s+/g, ' ').trim() })),
-        tape: document.querySelector('#tape [data-kpi="brent"] .num')?.textContent.trim(),
       };
     });
     check(ST.order[0] < ST.order[1] && ST.order[1] < ST.order[2] && ST.mapBeside, `${name}: the situation, then What changed, then the other theatres`);

@@ -19,7 +19,9 @@ try{
     await page.route("**/data/commodities.json*",r=>r.fulfill({json:history}));
     await page.goto(new URL("#markets/commodities",base).href);
     const row=page.locator("#commodityRows tr:has([data-commodity-chart=jkm])");
-    await row.getByText(label,{exact:true}).waitFor();
+    await row.waitFor();
+    assert.match(await row.locator(".mkt-src").textContent(),/Yahoo Finance$/);
+    assert.match(await page.locator("#commodityBasis").innerText(),/Asian LNG: the dollar unit is inferred from earlier closes/);
     const obs=await page.evaluate(()=>marketObservation("jkm"));
     assert.equal(obs.usable,status==="ok");
     assert.equal(obs.observedAt,"2026-12-24");

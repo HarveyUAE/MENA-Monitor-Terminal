@@ -1,7 +1,7 @@
 import {test} from "node:test";
 import assert from "node:assert/strict";
 import "../page-answers.js";
-const {exposure, scores, weakest, scenarios, theatres, levels, since} = globalThis.MenaAnswers;
+const {exposure, scores, weakest, scenarios, theatres, levels, since, markets, month, indices, leaders, commodities, above, calendar, fiscal, straits} = globalThis.MenaAnswers;
 const now = Date.parse("2026-12-29T12:00:00Z");
 const set = {cases: [{id: "a", name: "Armed stalemate", prob: 55}, {id: "b", name: "War", prob: 45}], history: [{d: "2026-12-18", p: {a: 40, b: 60}}, {d: "2026-12-19", p: {a: 46, b: 54}}, {d: "2026-12-27", p: {a: 53, b: 47}}, {d: "2026-12-28", p: {a: 55, b: 45}}]};
 
@@ -46,4 +46,28 @@ test("exposure names who has no way round, and scores compare the Gulf states", 
   assert.equal(scores(all, ["BH", "AE", "OM"]), "Bahrain is the most vulnerable GCC state at 6.3 of 10, Oman and UAE the least at 3.8.");
   assert.equal(scores([], ["BH"]), "");
   assert.deepEqual(weakest(all, ["BH", "AE", "OM"]).map(r => r.id), ["BH", "OM", "AE"], "the page opens on the first country its title names");
+});
+test("Markets leads with gas, Brent and how many stock markets are above their pre-war close", () => {
+  const prices = [{id: "ttf", name: "Dutch gas", move: 106.4, month: -20.7}, {id: "brent", name: "Brent", move: 25.81, month: -4.5}];
+  const stocks = [{name: "DFM", move: 6.4}, {name: "TASI", move: -9}, {name: "Bahrain", move: -12.4}];
+  assert.equal(markets(prices, stocks), "Dutch gas costs about twice its pre-war price and Brent 25.8% more; 1 of 3 regional stock markets is above its pre-war close.");
+  assert.equal(markets([prices[1]], []), "Brent costs 25.8% more than before the war.");
+  assert.equal(markets([], []), "");
+  assert.equal(month(prices, ["ttf", "brent"]), "Over a month Dutch gas is down 20.7% and Brent is down 4.5%.");
+  assert.equal(leaders(stocks), "DFM leads at +6.4%, Bahrain trails at −12.4%.");
+});
+test("each Markets section states its two ends, whichever way they point", () => {
+  assert.equal(indices([{name: "DFM", move: 6.4}, {name: "TASI", move: -9}, {name: "Bahrain", move: -12.4}]), "DFM has gained the most since the war began, 6.4%; Bahrain has lost the most, 12.4%.");
+  assert.equal(indices([{name: "DFM", move: -1}, {name: "TASI", move: -9}, {name: "Bahrain", move: -12.4}]), "No regional market is above its pre-war close: DFM is down 1.0%, Bahrain down 12.4%.");
+  assert.equal(indices([{name: "DFM", move: 6}, {name: "TASI", move: 1}, {name: "Bahrain", move: 2}]), "Every regional market is above its pre-war close, from DFM, up 6.0%, to TASI, up 1.0%.");
+  assert.equal(indices([{name: "DFM", move: 6}]), "", "one reading is not a comparison");
+  assert.equal(commodities([{name: "Dutch gas", move: 106.4}, {name: "Gold", move: -30.9}, {name: "Silver", move: -53.9}]), "Dutch gas has risen the most since the war began, 106.4%; silver has fallen the most, 53.9%.");
+  assert.equal(above([{move: 1}, {move: -1}, {move: null}], "daily prices are above their level before the war"), "1 of 2 daily prices are above their level before the war.");
+});
+test("budgets, straits and dates read as one sentence and drop what is not known", () => {
+  assert.equal(fiscal(91.19, [{name: "Iran", value: 164.8, stuck: true}, {name: "Kuwait", value: 76.7, stuck: true}, {name: "Oman", value: 53.5}, {name: "Libya", value: null}]), "At $91 Brent is above the budget breakeven of 2 of 3 exporters, on price alone; Kuwait cannot ship its usual volumes.");
+  assert.equal(fiscal(null, [{name: "Iran", value: 164.8}]), "");
+  assert.equal(straits([{name: "Hormuz", status: "Restricted", share: 4}, {name: "Bab el-Mandeb", status: "", share: 39}, {name: "Suez", status: "Open", share: null}]), "Hormuz is restricted, at 4% of a usual week's ships; Suez is open.");
+  assert.equal(calendar([{title: "OPEC+ meeting", when: "3 Jan"}]), "Next on the calendar: OPEC+ meeting, 3 Jan.");
+  assert.equal(calendar([]), "");
 });

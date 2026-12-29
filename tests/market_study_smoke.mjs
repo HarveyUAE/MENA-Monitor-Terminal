@@ -7,8 +7,9 @@ try{
   const page=await browser.newPage({viewport:{width:390,height:900}});
   await page.clock.setFixedTime(new Date("2026-12-22T13:30:00Z"));
   await page.route(url=>url.origin!==base.origin,route=>route.abort());
-  await page.goto(new URL("#markets",base).href,{waitUntil:"domcontentloaded"});
-  await page.locator("#marketEventStudy .pf-btn").click(); // starts closed on a phone (phone-folds.js)
+  await page.goto(new URL("#markets/commodities",base).href,{waitUntil:"domcontentloaded"});
+  await page.locator("#commodityRows [data-commodity-chart=brent]").waitFor();
+  await page.locator("#marketEventStudy > summary").click();
   const brent=page.locator("#marketStudyResults tr").filter({hasText:"Brent crude"});
   await brent.waitFor();
   assert.match(await brent.textContent(),/27 Feb 2026/);
@@ -17,24 +18,25 @@ try{
   // Instruments with nothing after the event are named once, not drawn as rows of dashes.
   assert.equal(await page.locator("#marketStudyResults td").filter({hasText:/^—$/}).count(),0);
   assert.match(await page.locator("[data-study-missing]").innerText(),/^No comparable reading: TASI/);
-  // A dated reading still compares with the fixed pre-war date; a rolling change from it stays blank.
-  assert.match(await page.locator("#commodityRows tr").filter({hasText:"Brent crude"}).locator("td").last().innerText(),/%[\s\S]*vs 27 Feb 2026/);
   await page.locator("#marketStudyDate").fill("2026-12-22");
   await page.locator("#marketStudyResults tr").filter({hasText:/^TASI/}).getByText("21 Dec 2026").waitFor();
-  await page.locator("#commodityPeriod").selectOption("7");
-  assert.equal(await page.locator("#marketCommodities thead th").last().textContent(),"1W change");
-  const spot=page.locator("#commodityRows tr").filter({hasText:"Brent crude"});
-  const eia=page.locator("#commodityRows tr").filter({hasText:"Dutch TTF gas"});
-  await eia.waitFor();assert.match(await spot.locator("td").last().innerText(),/%/);
-  await page.locator("#commodityPeriod").selectOption("30");
-  const gas=page.locator("#commodityRows tr").filter({hasText:/TTF/});
-  assert.match(await gas.innerText(),/EUR\/MWh[\s\S]*Dec 2026[\s\S]*%[\s\S]*vs \d+ Nov 2026/);
-  await page.locator("#indexPeriod").selectOption("1");
-  assert.equal(await page.locator("#mkIdx thead th").last().textContent(),"1D return");
+  // Every period stands side by side, against the fixed pre-war date. A phone keeps the move since the war and the month.
+  const row=text=>page.locator("#commodityRows tr:has(.market-name)").filter({hasText:text}).first();
+  assert.match(await row("Brent crude").locator(".mkt-move").innerText(),/[+\u2212]\d+\.\d%/);
+  assert.match(await row("Brent crude").locator(".mkt-before").getAttribute("title"),/27 Feb 2026/);
+  assert.match(await row("Dutch TTF gas").innerText(),/EUR\/MWh[\s\S]*%/);
+  assert.match(await page.locator("#commodityBasis").innerText(),/27 Feb 2026[\s\S]*1M/);
+  const shown=()=>page.locator("#mkCom thead th:visible").allInnerTexts();
+  assert.deepEqual(await shown(),["Price","Latest","Since the war","1M"]);
+  await page.setViewportSize({width:1440,height:900});
+  assert.deepEqual(await shown(),["Price","Before the war","Latest","Since the war","1D","1W","1M","YTD","1Y","Latest reading"]);
+  await page.setViewportSize({width:390,height:900});
+  // Shipping: one row a strait holds its status and its ships; the counts are not repeated below.
   await page.goto(new URL("#markets/chokepoints",base).href,{waitUntil:"domcontentloaded"});
-  const portwatch=page.locator("#chokepointDetails [data-portwatch]");
-  await portwatch.getByText("All tracked vessel transits / week").waitFor();
-  assert.match(await portwatch.textContent(),/7 Dec 2026 – 13 Dec 2026/);
+  await page.locator("#cpLadder .cprow").nth(2).waitFor();
+  await page.locator("#marketSub").filter({hasText:"week to 13 Dec"}).waitFor();
+  await page.locator("#chokepointDetails .pw-ports").waitFor({state:"attached"});
+  assert.equal(await page.locator('#marketChokepoints table[aria-label="Estimated weekly ship transits"]').count(),0);
 }finally{
   await browser.close();
 }

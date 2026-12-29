@@ -22,7 +22,7 @@ async function run(width) {
   if (width >= 840) {
     // The first tab starts at one x position on every section, on one line with the section name.
     const starts = [];
-    for (const [hash, tabs] of [["#wires", ".news-modes"], ["#situation", ".news-modes"], ["#scenarios", ".analysis-tabs"], ["#scorecards", ".analysis-tabs"], ["#markets", "#marketNav"]]) {
+    for (const [hash, tabs] of [["#wires", ".news-modes"], ["#situation", ".news-modes"], ["#scenarios", ".analysis-tabs"], ["#scorecards", ".analysis-tabs"], ["#markets", ".analysis-tabs"]]) {
       await open(hash, `.view:visible ${tabs} > *`);
       const box = await page.locator(`.view:visible ${tabs} > *`).first().boundingBox();
       starts.push([hash, Math.round(box.x), Math.round(box.y)]);
@@ -93,22 +93,19 @@ async function run(width) {
   L("research separates our work from other publishers");
 
   await open("#markets/indices", "#mkIdx [data-equity-chart]");
-  assert.ok(await page.evaluate(() => document.getElementById("indexPeriod").getBoundingClientRect().bottom <= document.getElementById("mkIdx").getBoundingClientRect().top), "the period control is above the table");
-  await page.selectOption("#indexPeriod", "war");
-  assert.match(await page.locator("#indexBasis").innerText(), /27 Feb 2026/);
-  await page.selectOption("#indexPeriod", "7");
-  assert.match(await page.locator("#indexBasis").innerText(), /7 days/);
-  assert.doesNotMatch(await page.locator("#indexBasis").innerText(), /27 Feb/);
-  L("the note under the index table follows the period");
+  assert.match(await page.locator("#indexBasis").innerText(), /27 Feb 2026[\s\S]*YTD/);
+  assert.match(await page.locator("#marketTitle").innerText(), /since the war began/);
+  L("the note under the index table explains every period it shows");
 
   await open("#markets/commodities", '#commodityRows [data-commodity-chart="brent"]');
   const bases = new Set(await page.locator("#commodityRows .basis").evaluateAll(list => list.map(e => e.firstChild.textContent)));
-  for (const word of ["Futures daily close", "Spot", "Monthly average"]) assert.ok(bases.has(word), `${word} in ${[...bases]}`);
+  for (const word of ["Spot", "Monthly average"]) assert.ok(bases.has(word), `${word} in ${[...bases]}`);
   assert.equal(await page.locator("#commodityRows .basis").count(), await page.locator("#commodityRows tr:has(.market-name)").count());
   L("every price says what kind of price it is");
 
   await open("#markets/shipping", "#cpLadder .cprow");
   assert.equal(await page.locator('#marketNav a[aria-current]').getAttribute("href"), "#markets/chokepoints");
+  assert.match(await page.locator("#marketTitle").innerText(), /Hormuz is[\s\S]*Bab el-Mandeb is[\s\S]*Suez is/);
   const evidence = page.locator("#cpLadder .cp-evidence").first();
   assert.equal(await evidence.locator("li").first().isVisible(), false);
   const promised = Number((await evidence.locator("summary").innerText()).match(/(\d+) reports?/)[1]);

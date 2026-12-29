@@ -177,7 +177,7 @@
         const shown=keys.map(id=>rows.find(row=>row.id===id)||(softNames[id]&&rows.length?{name:softNames[id],points:[]}:null)).filter(Boolean);
         const at=Math.max(0,...shown.map(row=>row.live?.at||0)),newest=shown.filter(row=>row.points.length).map(row=>row.points.at(-1)[0]).sort().at(-1);
         document.getElementById("commodityDate").textContent=at?"Futures to "+dubai(at).replace(" ·",",").replace(/ \d{4},/,","):newest?"To "+shortDate(newest):"";
-        basisNote.textContent="Since the war compares with the last price on or before 27 Feb 2026, 1D with the close before, 1W and 1M with the last price at least that long ago. Rates move in basis points (bp)."+
+        basisNote.textContent="Since the war compares with the last price on or before 27 Feb 2026, 1D with the close before, "+(short?"1W and 1M":"1W, 1M and 1Y")+" with the last price at least that long ago"+(short?"":", YTD with the last price of the year before")+". Rates move in basis points (bp)."+
           (shown.some(row=>/USD inferred/.test(row.sourceLabel))?" Dubai crude and Asian LNG: the dollar unit is inferred from earlier closes.":"");
         const html=window.menaMarketTable("Price",shown.map(row=>({...tableRow(row,now,!short),group:titled?esc(categories[Object.keys(groups).find(key=>groups[key].includes(row.id))]):""})),
           {full:!short,body:"commodityRows",caption:"Prices before the war and now, with the change over each period",date:newest?shortDay({points:[[newest]]}):"",
