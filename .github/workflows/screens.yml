@@ -2,11 +2,11 @@ name: Review screens
 # Throwaway: draws the pages of one commit so reviewers can look at them before a merge. Never merged to main.
 on:
   push:
-    branches: [claude/screens]
+    branches: [claude/screens2]
 permissions:
   contents: write
 concurrency:
-  group: screens
+  group: screens2
   cancel-in-progress: true
 jobs:
   screens:
@@ -43,8 +43,8 @@ jobs:
           cd ask && OUT=../out SITE=../site node run.mjs 2>&1 | tee ../out/log.txt || true
       - name: Keep
         run: |
-          cd out && git init -q -b claude/screens-out .
+          cd out && git init -q -b claude/screens2-out .
           git config user.name "Claude" && git config user.email "noreply@anthropic.com"
           jq -r '.id' ../ask/request.json > id.txt
           git add -A && git commit -qm "Review screens"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" claude/screens-out
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" claude/screens2-out

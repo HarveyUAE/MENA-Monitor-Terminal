@@ -1,68 +1,10 @@
 {
- "shots": [
-  {
-   "hash": "markets/chokepoints",
-   "w": 390,
-   "h": 844,
-   "name": "m-shp-390",
-   "wait": 4000,
-   "full": true
-  },
-  {
-   "hash": "markets",
-   "w": 1024,
-   "h": 800,
-   "name": "m-over-1024",
-   "wait": 4000,
-   "full": true
-  },
-  {
-   "hash": "markets",
-   "w": 768,
-   "h": 1000,
-   "name": "m-over-768",
-   "wait": 4000,
-   "full": true
-  },
-  {
-   "hash": "markets/commodities",
-   "w": 768,
-   "h": 1000,
-   "name": "m-com-768",
-   "wait": 4000,
-   "full": true
-  },
-  {
-   "hash": "markets/chokepoints",
-   "w": 768,
-   "h": 1000,
-   "name": "m-shp-768",
-   "wait": 4000,
-   "full": true
-  },
-  {
-   "hash": "markets/breakevens",
-   "w": 768,
-   "h": 1000,
-   "name": "m-fis-768",
-   "wait": 4000,
-   "full": true
-  },
-  {
-   "hash": "markets/breakevens",
-   "w": 390,
-   "h": 844,
-   "name": "m-fis-390b",
-   "wait": 4000,
-   "full": true,
-   "js": "document.querySelectorAll('#marketFinance .pf-btn').forEach(b=>b.click())"
-  }
- ],
+ "shots": [],
  "smokes": [
-  "workspaces_smoke",
-  "market_study_smoke",
-  "equity_integrity_smoke"
+  "signals_smoke",
+  "landing_visuals_smoke",
+  "market_study_smoke"
  ],
  "ref": "claude/markets-overview",
- "id": "1798544502"
+ "id": "1798544545b"
 }
