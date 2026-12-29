@@ -494,7 +494,7 @@ html.term :is(.view, .event-paper, dialog) a.t { line-height: var(--lh-snug); }
 html.term .kpi span.num { font-size: var(--fs-xl); line-height: var(--lh-tight); font-weight: var(--fw-bold); }
 html.term .view summary { font-weight: var(--fw-regular); line-height: var(--lh-snug); }
 html.term :is(#watchMarket, .watch-tape) :is(button, span, small, b) { line-height: var(--lh-snug); }
-html.term :is(.ev-foot button, .actx, .actx *, .view .cprow p) { font-size: var(--fs-sm); line-height: var(--lh-snug); font-weight: var(--fw-regular); }
+html.term :is(.ev-foot button, .actx, .actx *) { font-size: var(--fs-sm); line-height: var(--lh-snug); font-weight: var(--fw-regular); }
 html.term .actx b { font-weight: var(--fw-bold); }
 html.term .tv-own-flag { font-size: var(--fs-xs); font-weight: 600; line-height: var(--lh-snug); }
 html.term :is(.chg-prov, .chg-arrow) { font-size: var(--fs-sm); line-height: var(--lh-snug); }

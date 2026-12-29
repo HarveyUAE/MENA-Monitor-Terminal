@@ -356,8 +356,6 @@ mark{background:color-mix(in srgb,#e0a21b 35%,transparent);color:inherit;border-
 .ladder{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;min-width:240px}
 .ladder span{font:600 var(--fs-xs,11px) var(--font-reading);text-align:center;padding:4px 2px;border-radius:4px;background:color-mix(in srgb,var(--mute) 12%,transparent);color:var(--mute)}
 .ladder span.on{color:var(--ci,#fff);background:var(--c)}
-.cprow{display:grid;grid-template-columns:150px minmax(240px,300px) minmax(0,1fr);gap:16px;padding:12px 16px;border-bottom:1px solid var(--line);align-items:start}
-.cprow:last-child{border-bottom:0}.cprow ul{margin:0;padding-left:16px;font-size:var(--fs-md,14px)}.cprow li{margin:2px 0}
 .evl{list-style:none;margin:0;padding:0}.evl li{display:grid;grid-template-columns:62px minmax(0,1fr);gap:12px;padding:8px 16px;border-bottom:1px solid var(--line);font-size:var(--fs-md,14px);align-items:start}.evl li:last-child{border-bottom:0}
 .evd{font:var(--fw-bold,600) var(--fs-md,14px) var(--font-reading);text-align:center;border:1px solid var(--line);border-radius:8px;padding:4px 0;line-height:1.2}.evd small{display:block;font-weight:600;color:var(--mute);font-size:var(--fs-xs,11px)}
 .lane{position:relative;height:80px;margin:6px 16px 4px;border-bottom:2px solid var(--line)}
@@ -367,7 +365,6 @@ mark{background:color-mix(in srgb,#e0a21b 35%,transparent);color:inherit;border-
 .cc-tools{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:8px 0}
 .chn{display:inline-flex;gap:4px;flex-wrap:wrap}.chn span{font:600 var(--fs-xs,11px) var(--font-reading);border:1px solid var(--line);border-radius:4px;padding:0 4px;color:var(--mute)}
 .rh{list-style:none;margin:6px 0 0;padding:0}.rh li{padding:8px 0;border-top:1px solid var(--line);font-size:var(--fs-md,14px)}.rh li:first-child{border-top:0}.rh b{display:block}
-@media(max-width:839px){.cprow{grid-template-columns:minmax(0,1fr)}}
 #scBarCard{order:-40}#scCases{order:-30}#scExtraCard{order:-20}
 /* ---------- terminal theme (default, light-dark aware) ---------- */
 /* The palette lives in reading.css on :root, so chart and PNG export (which forces light) use the same colours. */

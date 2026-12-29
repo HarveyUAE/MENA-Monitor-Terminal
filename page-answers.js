@@ -75,9 +75,11 @@
     return `${top.name} has gained the most since the war began, ${pc(top.move)}; ${low.name} has lost the most, ${pc(low.move)}.`;
   }
   const leaders = rows => { const e = ends(rows); return e ? `${e[0].name} leads at ${signed(e[0].move)}, ${e[1].name} trails at ${signed(e[1].move)}.` : ""; };
+  /* A common name loses its capital inside a sentence; a place or a grade keeps it. */
+  const mid = name => /^(Brent|WTI|US|Dubai|Dutch|Asian|Thai|Henry|Australian|Japan|Urea, )/.test(name) ? name : name.replace(/^[A-Z](?=[a-z])/, c => c.toLowerCase());
   function commodities(rows) {
     const e = ends(rows); if (!e) return ""; const [top, low] = e;
-    return `${top.name} has ${top.move < 0 ? "fallen the least" : "risen the most"} since the war began, ${pc(top.move)}; ${low.name} has ${low.move < 0 ? "fallen the most" : "risen the least"}, ${pc(low.move)}.`;
+    return `${top.name} has ${top.move < 0 ? "fallen the least" : "risen the most"} since the war began, ${pc(top.move)}; ${mid(low.name)} has ${low.move < 0 ? "fallen the most" : "risen the least"}, ${pc(low.move)}.`;
   }
   const above = (rows, what) => { const r = list(rows).filter(x => Number.isFinite(x.move)); return r.length ? `${r.filter(x => x.move > 0).length} of ${r.length} ${what}.` : ""; };
   /** items: dated events, soonest first. */

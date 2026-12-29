@@ -14,19 +14,20 @@
     const {rates} = await (window.menaSiteJson ? window.menaSiteJson(path) : fetch(path, {cache:"no-cache"}).then(r => { if (!r.ok) throw Error(); return r.json(); }));
     const fragment = document.createDocumentFragment();
     const table = document.createElement("table");
+    table.className = "an-table";
     fragment.append(table);
     const header = table.createTHead().insertRow();
-    for (const label of ["USD / 40 ft","Pre-war","Latest","Change"]) add(header,"th",label);
+    for (const [i, label] of ["Route, USD for a 40 ft box","Before the war","Latest","Since the war"].entries()) { const th = add(header,"th",label); th.scope = "col"; if (i) th.className = "num"; }
     const body = table.createTBody();
     for (const q of rates) {
       if (![q.price,q.basePrice].every(x => Number.isFinite(x) && x>0) ||
           ![q.asOf,q.baseDate].every(s => Number.isFinite(Date.parse(s)))) continue;
       const row = body.insertRow();
       add(row,"th",q.title).scope="row";
-      add(row,"td",money(q.basePrice));
-      add(row,"td",money(q.price));
+      add(row,"td",money(q.basePrice)).className="num";
+      add(row,"td",money(q.price)).className="num";
       const pct = 100*(q.price/q.basePrice-1);
-      add(row,"td",(pct>0?"+":"")+pct.toFixed(1)+"%").className=pct>0?"higher":"lower";
+      add(row,"td",(pct>0?"+":"")+pct.toFixed(1)+"%").className="num "+(pct>0?"higher":"lower");
     }
     if (!body.rows.length || body.rows.length!==rates.length) throw Error();
     const first = rates[0];
@@ -39,7 +40,7 @@
     }
     source(first.source+" · "+date(first.asOf), first.sourceUrl);
     footer.append("  /  ");
-    source("Pre-war · "+date(first.baseDate), first.baseSourceUrl);
+    source("Before the war · "+date(first.baseDate), first.baseSourceUrl);
     if (rates.some(q=>q.status==="retained") || Date.now()-Date.parse(first.asOf)>14*86400000) footer.append(" · Last available");
     add(fragment,"small","Asia–Europe spot rates and global index. Gulf port charges and war-risk premiums vary.");
     box.replaceChildren(fragment);

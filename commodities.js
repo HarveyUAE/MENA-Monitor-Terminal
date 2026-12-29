@@ -38,7 +38,8 @@
   /* Markets sets every period side by side, so no period has to be chosen before a move can be read. */
   const PERIODS=[["1","1D"],["7","1W"],["30","1M"],["ytd","YTD"],["365","1Y"]];
   window.menaMarketTable=(first,rows,{full=false,empty="",caption="",body="",date=""}={})=>{
-    const periods=PERIODS.slice(0,full?5:3),span=4+periods.length+(full?1:0),none='<span class="mute">–</span>';
+    /* A period that no row can show is left out. A phone keeps four columns, so a cell across the row is split after the fourth. */
+    const periods=PERIODS.slice(0,full?5:3).filter(([p])=>rows.some(r=>r.moves?.[p]!=null)),spare=periods.length+(full?1:0),none='<span class="mute">–</span>';
     const scale=Math.max(.01,...rows.map(r=>Math.abs(r.move||0)));
     const change=(v,r,digits=1)=>{
       if(v==null||!Number.isFinite(v))return none;
@@ -47,9 +48,9 @@
     };
     let group="";
     const line=r=>{
-      const head=r.group&&r.group!==group?`<tr class="mkt-group"><th scope="rowgroup" colspan="${span}">${r.group}</th></tr>`:"";
+      const head=r.group&&r.group!==group?`<tr class="mkt-group"><th scope="rowgroup" colspan="4">${r.group}</th><td class="mkt-when" colspan="${spare}"></td></tr>`:"";
       group=r.group||group;
-      if(r.missing)return head+`<tr><th scope="row">${r.name}</th><td colspan="${span-1}" class="mute">Unavailable</td></tr>`;
+      if(r.missing)return head+`<tr><th scope="row">${r.name}</th><td colspan="3" class="mute">Unavailable</td><td class="mkt-when" colspan="${spare}"></td></tr>`;
       return head+`<tr><th scope="row">${r.name}${r.sub?` <small>${r.sub}</small>`:""}</th>
         <td class="num mkt-before"${r.beforeTitle?` title="${r.beforeTitle}"`:""}>${r.before?`${r.before}${full?` <small>${r.beforeDate}</small>`:""}`:none}</td>
         <td class="num mkt-now">${!full&&r.date&&r.date!==date?`<small>${r.date}</small> `:""}<b>${r.now}</b></td>
@@ -57,7 +58,7 @@
         ${periods.map(([p])=>`<td class="num mkt-p${p}">${change(r.moves?.[p],r,p==="1"?2:1)}</td>`).join("")}
         ${full?`<td class="mkt-when">${r.when}</td>`:""}</tr>`;
     };
-    return (caption?`<caption class="watch-sr">${caption}</caption>`:"")+`<thead><tr><th scope="col">${first}</th><th scope="col" class="num mkt-before">Before the war</th><th scope="col" class="num mkt-now">Latest</th><th scope="col" class="num mkt-move">Since the war</th>${periods.map(([p,name])=>`<th scope="col" class="num mkt-p${p}">${name}</th>`).join("")}${full?'<th scope="col" class="mkt-when">Latest reading</th>':""}</tr></thead><tbody${body?` id="${body}"`:""}>${rows.map(line).join("")||`<tr><td class="empty" colspan="${span}">${empty}</td></tr>`}</tbody>`;
+    return (caption?`<caption class="watch-sr">${caption}</caption>`:"")+`<thead><tr><th scope="col">${first}</th><th scope="col" class="num mkt-before">Before the war</th><th scope="col" class="num mkt-now">Latest</th><th scope="col" class="num mkt-move">Since the war</th>${periods.map(([p,name])=>`<th scope="col" class="num mkt-p${p}">${name}</th>`).join("")}${full?'<th scope="col" class="mkt-when">Latest reading</th>':""}</tr></thead><tbody${body?` id="${body}"`:""}>${rows.map(line).join("")||`<tr><td class="empty" colspan="4">${empty}</td></tr>`}</tbody>`;
   };
   // The reading that speaks for each group on its button, so a reader sees what is inside before opening it.
   const leads={energy:["brent","Brent"],food:["wheat","Wheat"],softs:["cocoa","Cocoa"],metals:["gold","Gold"],fertiliser:["urea","Urea"],rates:["fed-upper","Fed rate"],fx:["egp","EGP per $"]};
@@ -156,12 +157,12 @@
       const last=row.points.at(-1),was=baseline(row),age=ageLabel(row,last,now),estimate=row.labels?.[last[0]];
       const contract=row.live?.contract?MenaObservations.contractLabel(row.live):row.sources[last[0]]?.contract||"";
       const url=row.live?window.menaFuturesUrl(row.quote,row.live):row.sources[last[0]]?.url||row.sourceUrl||row.url;
-      const source=row.sourceLabel==="World Bank Pink Sheet"?"World Bank":row.sourceLabel||row.source||"Source unavailable";
+      const source=row.sourceLabel==="World Bank Pink Sheet"?"World Bank":(row.sourceLabel||row.source||"Source unavailable").replace(/ · USD inferred.*$/,"");
       return {name:`<button type="button" class="market-name" data-commodity-chart="${row.id}">${esc(row.name)}</button>`,
-        sub:esc(row.unit)+(full?(contract?", "+esc(contract):"")+" · "+link(url,source):""),
-        before:was?format.format(was[1]):"",beforeDate:was?esc(date(was[0],row)):"",beforeTitle:was?esc(date(was[0],row)):"No reading before the war",
+        sub:esc(row.unit)+(full?(contract?", "+esc(contract):"")+`<span class="mkt-src"> · ${link(url,source)}</span>`:""),
+        before:was?format.format(was[1]):"",beforeDate:was&&was[0]!=="2026-02-27"?esc(shortDay({points:[was],monthly:row.monthly})):"",beforeTitle:was?esc(date(was[0],row)):"No reading before the war",
         now:estimate?esc(estimate):format.format(last[1]),date:shortDay(row)+(estimate?" est.":""),
-        when:`<span class="basis">${esc(liveBasis(row))}</span> <small>${row.live?dubai(row.live.at):esc(date(last[0],row))}${estimate?", estimate":""}${age?` · <span class="age-badge">${age}</span>`:""}</small>`,
+        when:`<span class="basis">${esc(liveBasis(row))}</span> <small>${row.live?dubai(row.live.at).replace(/ \d{4}(?= )/,""):shortDay(row)}${estimate?", estimate":""}${/old/.test(age)?`, <span class="age-badge">${age}</span>`:""}</small>`,
         move:sinceWar(row),moves:movesOf(row,now),rate:row.rate,neutral:row.rate||groups.fx.includes(row.id)};
     }
     function render() {
