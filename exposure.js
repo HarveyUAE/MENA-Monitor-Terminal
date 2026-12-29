@@ -202,20 +202,21 @@
     rows.sort((a,b)=>(a.gulf?.rank??9)-(b.gulf?.rank??9)||(b.gulf?.oil||0)-(a.gulf?.oil||0));
     const top=Math.max(1,...arr(oil?.countries).map(c=>c.total)), hormuz=routes().includes("hormuz"), red=routes().some(id=>id!=="hormuz");
     const gone='<span class="mute">Unavailable</span>', portsKnown=parseDate(flows?.ports?.through)<=Date.now()&&Date.now()-parseDate(flows?.ports?.through)<21*864e5;
-    const heads=[["Country"],["Risk level now","Level"],...(hormuz?[[`Oil sent through Hormuz, ${oil?.year||"2025"}`,"Oil sent"],["Ports inside it, of usual","Ports"],["Way round it","Way round"]]:[]),...(red?[["Red Sea exposure"]]:[]),["Net effect on oil income"]];
+    const heads=[["Country"],["Risk level now","Level"],...(hormuz?[[`Oil sent through Hormuz, ${oil?.year||"2025"}`,"Oil sent"],["Ports inside it, of usual","Ports"],["Way round it","Way round"]]:[]),...(red?[["Red Sea exposure","Red Sea"]]:[]),["Net effect on oil income","Oil income"]];
+    const judged=heads.length-(hormuz?5:2), span=heads.length-(phone.matches?judged:0);   // a phone hides the judgment columns
     const body=rows.map(({c,p,gulf})=>{
       const level=window.menaCountryLevel?.(c.id), lng=/(\d+)% of its LNG/.exec(arr(oil?.countries).find(x=>x?.id===c.id)?.lng||"")?.[1];
       const cells=[level?`<b class="ex-lv" style="background:var(--lv${level.n});color:var(--lv${level.n}-ink)" title="${esc(level.title)}">${level.n}</b><span class="ex-wide"> ${esc(level.word)}</span>`:'<span class="mute">Not rated</span>',
         ...(hormuz?[!gulf?'<span class="mute">None</span>':!arr(oil?.countries).length?gone:gulf.oil?`<span class="ex-fig"><span>${gulf.oil.toFixed(1)}<span class="ex-wide"> mb/d</span></span>${bar(gulf.oil/top*100,"var(--data)")}</span>${lng?`<small>and ${lng}% of its LNG</small>`:""}`:'<span class="mute">None</span>',
-          !gulf?'<span class="mute">Not on the Gulf</span>':!portsKnown?gone:gulf.ports==null?`<span class="mute">${c.id==="OM"?"Ports are outside":"Not tracked"}</span>`:`<span class="ex-fig" title="${esc(gulf.detail)}"><span>${gulf.ports}%</span>${bar(gulf.ports)}</span>`,
-          gulf?`<span class="ex-word" data-tone="${wayTone(gulf.way)}">${esc(gulf.way)}</span>`:'<span class="mute">Not needed</span>']:[]),
+          !gulf?'<span class="mute">Not on the Gulf</span>':!portsKnown?gone:gulf.ports==null?`<span class="mute"><span class="ex-wide">${c.id==="OM"?"Ports are outside":"Not tracked"}</span><span class="ex-brief">–</span></span>`:`<span class="ex-fig" title="${esc(gulf.detail)}"><span>${gulf.ports}%</span>${bar(gulf.ports)}</span>`,
+          gulf?`<span class="ex-word" data-tone="${wayTone(gulf.way)}">${esc(gulf.way.replace(/ pipeline$/,""))}<span class="ex-wide">${/ pipeline$/.test(gulf.way)?" pipeline":""}</span></span>`:'<span class="mute">Not needed</span>']:[]),
         ...(red?[rating(p,"redsea")]:[]),rating(p,"oilPrice")];
       return `<tr data-country="${esc(c.id)}"><th scope="row">${opener(c.id,c.name,"Reasons, sources and news on")}<a href="#scorecards/${esc(c.id)}">${esc(c.name)}</a></th>${cells.map((x,i)=>`<td${i>(hormuz?3:0)?' class="ex-judged"':""}>${x}</td>`).join("")}</tr>
-        ${more(c.id,heads.length,exposureCell(c,p))}`;
+        ${more(c.id,span,exposureCell(c,p))}`;
     }).join("");
     const port=rows.find(r=>r.gulf?.through)?.gulf.through;
     return `<div class="ex-scroll"><table class="ex-table an-table"><thead><tr>${heads.map(([long,brief],i)=>`<th scope="col"${i>(hormuz?4:1)?' class="ex-judged"':""}>${brief?`<span class="ex-wide">${esc(long)}</span><span class="ex-brief">${esc(brief)}</span>`:esc(long)}</th>`).join("")}</tr></thead><tbody>${body}</tbody></table></div>
-      <p class="ex-note">${hormuz&&oil?.year?`Oil: million barrels a day in ${esc(oil.year)}, before the war, IEA. `:""}${hormuz&&port?`Ports: calls in the week to ${esc(port)}, against ${esc(flows?.ports?.year||"")}, IMF PortWatch. `:""}<span class="ex-judged-note">Net effect: whether a higher oil price outweighs lost sales and war costs.</span></p>`;
+      <p class="ex-note">${hormuz&&oil?.year?`Oil: million barrels a day in ${esc(oil.year)}, before the war, IEA. `:""}${hormuz&&port?`Ports: calls in the week to ${esc(port)}, against ${esc(flows?.ports?.year||"")}, IMF PortWatch. <span class="ex-brief">A dash means no tracked port inside. </span>`:""}<span class="ex-judged-note">Net effect: whether a higher oil price outweighs lost sales and war costs.</span></p>`;
   }
   function countrySection(chosen,all,missing,profs,canWatch){
     const stamps=chosen.map(c=>profs[c.id]?.assessedAt||profs[c.id]?.asOf).filter(d=>Number.isFinite(parseDate(d))).sort((a,b)=>parseDate(a)-parseDate(b)), old=window.MenaProv?.stale("profiles",stamps[0])==="dated";
@@ -317,6 +318,8 @@
     for(const el of mount.querySelectorAll("details>summary"))if(expanded.has(detailKey(el)))el.parentElement.open=true;
   }
   let filtersOpen=false;
+  const phone=matchMedia("(max-width:599px)");
+  phone.addEventListener("change",()=>{if(desk&&!hidden())render()});
   function onClick(e) {
     const act = e.target.closest("[data-ex-act]");
     const arrow=e.target.closest("[data-open]");

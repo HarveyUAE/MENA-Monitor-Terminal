@@ -35,10 +35,10 @@ try{
     // The country scores are one layer of the full map.
     await page.waitForSelector("#mapPresetSel option[value=risk]",{state:"attached"});
     await page.evaluate(()=>{const el=document.getElementById("mapPresetSel");el.value="risk";el.dispatchEvent(new Event("change",{bubbles:true}))});
-    await page.locator('#mapFallback a[href="#country/SA"] title',{hasText:"/10"}).waitFor({state:"attached"});
+    await page.locator('#mapFallback a[href="#country/SA"] title',{hasText:"of 10"}).waitFor({state:"attached"});
     for(const [id,[,value,band]] of Object.entries(fixtures)){
       const path=page.locator(`#mapFallback a[href="#country/${id}"] path`).first();
-      assert.equal((await path.locator("title").textContent()).includes(value+"/10"),true,id);
+      assert.equal((await path.locator("title").textContent()).includes(value+" of 10"),true,id);
       assert.match(await path.getAttribute("class"),new RegExp("risk-"+(band-1)));
     }
     // The risk table is drawn when its page opens.

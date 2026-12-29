@@ -101,7 +101,7 @@ try {
     assert.match(await root.locator(".ex-market summary").innerText(),/Brent futures.*Stale.*74\.25 USD\/bbl/i);
     const wire=root.locator(".ex-wire");
     assert.equal(await wire.locator('a[href="#wires/story/facade0001"]').count(),1);
-    assert.equal(await route("babelmandeb").locator('a[href="#wires/story/facade0006"]').count(),1,"route-only report uses first publication");
+    assert.equal(await root.locator('[data-more="babelmandeb"] a[href="#wires/story/facade0006"]').count(),1,"route-only report uses first publication");
     assert.doesNotMatch(await wire.textContent(),/unrelated coverage|no tags|Reprinted|Future Egyptian|Standalone Egypt|passage notice|Unverified/);
     assert.equal(await root.locator(".ex-set").count(),0,"scenario impacts are on Scenarios, not repeated here");
 
