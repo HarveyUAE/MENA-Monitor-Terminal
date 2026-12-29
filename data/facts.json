@@ -1,16 +1,16 @@
 {
  "version": 1,
- "generatedAt": "2026-12-29T09:30:39Z",
+ "generatedAt": "2026-12-29T12:30:41Z",
  "model": "openai/gpt-6.1-terra",
  "facts": [
   {
    "id": "796ba654",
-   "theatre": "sudan",
+   "theatre": "nile",
    "topic": "Sudan Ethiopia border",
    "status": "disputed",
    "firm": true,
    "since": "2026-12-28T19:30:40Z",
-   "now": "On 25 December, Sudan’s army said it repelled an RSF attack from Ethiopia; Ethiopia denied an attack came from its territory. By 28 December, Sudan had recalled its ambassador and closed the Galabat crossing, Radio Dabanga reported.",
+   "now": "Sudan’s army said it repelled an RSF attack from Ethiopia on 25 December; Ethiopia denied an attack came from its territory. By 28 December, Sudan had recalled its ambassador and closed the Galabat crossing, Radio Dabanga reported.",
    "before": "",
    "changedAt": "2026-12-28T11:36:00Z",
    "refs": [
@@ -65,26 +65,6 @@
    ]
   },
   {
-   "id": "d90adf85",
-   "theatre": "iran",
-   "topic": "Conditions for US talks",
-   "status": "confirmed",
-   "firm": true,
-   "since": "2026-12-29T07:30:49Z",
-   "now": "On 28 December, Iran’s Foreign Ministry said it would not negotiate with the US unless sanctions were lifted and the US naval blockade ended, gCaptain reported.",
-   "before": "",
-   "changedAt": "2026-12-28T15:23:51Z",
-   "refs": [
-    {
-     "title": "Iran Says No Talks With Washington Until Naval Blockade Ends",
-     "url": "https://gcaptain.com/iran-says-no-talks-with-washington-until-naval-blockade-ends/",
-     "publisher": "gCaptain",
-     "publishedAt": "2026-12-28T15:23:51Z",
-     "grade": "B3"
-    }
-   ]
-  },
-  {
    "id": "9c6a32e2",
    "theatre": "iraq",
    "topic": "Basra oil exports",
@@ -125,22 +105,150 @@
    ]
   },
   {
-   "id": "58287a5e",
-   "theatre": "hormuz",
-   "topic": "Gulf of Oman tug",
-   "status": "corrected",
+   "id": "10f57496",
+   "theatre": "redsea",
+   "topic": "Mocha strike death toll",
+   "status": "claimed",
    "firm": true,
-   "since": "2026-12-24T12:20:51Z",
-   "now": "By 24 December, a tug attached to a tanker had been struck in the Gulf of Oman. UKMTO said the tanker itself was not hit.",
-   "before": "The tanker had initially been reported struck.",
-   "changedAt": "2026-12-24T09:56:38Z",
+   "since": "2026-12-29T12:30:41Z",
+   "now": "By 29 December, Yemen’s Houthi-run health ministry said a Saudi airstrike on Mocha killed 28 people, Reuters reported.",
+   "before": "Houthi-run Saba had said at least 15 people were killed.",
+   "changedAt": "2026-12-29T11:46:28Z",
    "refs": [
     {
-     "title": "UKMTO #267 · Attack · Gulf of Oman",
-     "url": "https://www.ukmto.org/recent-incidents?incident=9ab667fe-666c-46f7-9c98-b8874197cabd",
-     "publisher": "UKMTO",
-     "publishedAt": "2026-12-24T09:56:38Z",
-     "grade": "A1"
+     "title": "Yemen's Houthis say Saudi airstrike kills 28 in Mocha",
+     "url": "https://www.al-monitor.com/originals/2026/12/yemens-houthis-say-saudi-airstrike-kills-28-mocha",
+     "publisher": "Al-Monitor",
+     "publishedAt": "2026-12-29T11:46:28Z",
+     "grade": "B3"
+    },
+    {
+     "title": "Houthi-run Saba claims at least 15 killed in Saudi strike on Yemen's Mocha",
+     "url": "https://www.jpost.com/middle-east/article-919634",
+     "publisher": "The Jerusalem Post",
+     "publishedAt": "2026-12-28T22:59:48Z",
+     "grade": "B3"
+    }
+   ]
+  },
+  {
+   "id": "878e1139",
+   "theatre": "redsea",
+   "topic": "Taiz market strike",
+   "status": "claimed",
+   "firm": true,
+   "since": "2026-12-28T11:30:38Z",
+   "now": "By 28 December, Yemen’s government said a Houthi missile had killed 18 people at a market in Taiz, The National reported.",
+   "before": "",
+   "changedAt": "2026-12-28T09:09:20Z",
+   "refs": [
+    {
+     "title": "Yemeni government says Houthi missile killed 18 people in Taiz market",
+     "url": "https://www.thenationalnews.com/news/gulf/2026/12/28/houthis-and-yemen-government-forces-trade-blame-over-deadly-market-strike/",
+     "publisher": "The National",
+     "publishedAt": "2026-12-28T09:09:20Z",
+     "grade": "B3"
+    }
+   ]
+  },
+  {
+   "id": "d90adf85",
+   "theatre": "iran",
+   "topic": "Conditions for US talks",
+   "status": "confirmed",
+   "firm": true,
+   "since": "2026-12-29T12:30:41Z",
+   "now": "On 28 December, Iran’s Foreign Ministry said it would not negotiate with the US unless sanctions were lifted and the US naval blockade ended, Reuters reported.",
+   "before": "",
+   "changedAt": "2026-12-28T18:20:00Z",
+   "refs": [
+    {
+     "title": "Iran says no talks with US unless sanctions lifted, naval blockade ended",
+     "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQV2NoR0FWcDU3VlM0RDZZTllLRmNYWHJpTnhzWTdOMXF0VlVhWS1IU2JXYXlFUm1kNU0zSnd5aTZ6VlFfTk9WUHBBZkdIeU05OE9GNFdncnY0ME1XTFVaVlRsWlFrYnlQYnZsbkVjMGZmdXFnUnhnWnlybmcwZmFKNjBJUmlXQWRoWE5uSVQ2WTIwOWpZV0h5T0tBTnd4QnBPUFQ5LVhKUmdRN1FXRmUzLTNobUJrc3FmcUROY1VDVkpjODQ?oc=5",
+     "publisher": "Reuters (via Google News)",
+     "publishedAt": "2026-12-28T18:20:00Z",
+     "grade": "B3"
+    },
+    {
+     "title": "Iran Says No Talks With Washington Until Naval Blockade Ends",
+     "url": "https://gcaptain.com/iran-says-no-talks-with-washington-until-naval-blockade-ends/",
+     "publisher": "gCaptain",
+     "publishedAt": "2026-12-28T15:23:51Z",
+     "grade": "B3"
+    }
+   ]
+  },
+  {
+   "id": "fe0381b8",
+   "theatre": "redsea",
+   "topic": "Further Ras Isa strikes",
+   "status": "confirmed",
+   "firm": true,
+   "since": "2026-12-27T23:16:52Z",
+   "now": "By 27 December, Saudi forces had struck four more tankers at Yemen’s Ras Isa port, Maritime Executive reported.",
+   "before": "",
+   "changedAt": "2026-12-27T20:35:00Z",
+   "refs": [
+    {
+     "title": "Saudi Forces Hit Four More Tankers at Ras Isa",
+     "url": "https://maritime-executive.com/article/saudi-forces-hit-four-more-tankers-at-ras-isa",
+     "publisher": "Maritime Executive",
+     "publishedAt": "2026-12-27T20:35:00Z",
+     "grade": "B3"
+    }
+   ]
+  },
+  {
+   "id": "e83f72bc",
+   "theatre": "lebanon",
+   "topic": "Beirut airport protests",
+   "status": "confirmed",
+   "firm": true,
+   "since": "2026-12-29T07:30:49Z",
+   "now": "By 29 December, Lebanon was seeking alternatives to the Beirut airport road blockade, L’Orient Today reported. The National said Hezbollah renewed blockades on 27 December.",
+   "before": "Hezbollah had paused protests for Christmas.",
+   "changedAt": "2026-12-29T06:54:52Z",
+   "refs": [
+    {
+     "title": "Hezbollah members' detention upheld by military court; skepticism over Beirut explosion account; Lebanon seeks alternatives to airport blockade: Everything you need to know this Tuesday",
+     "url": "https://news.google.com/rss/articles/CBMiqwJBVV95cUxORjZiNVd6RXdKdlZ6X0RBUEtOVjUtWHk5dVpwWmNKbjQxVVRfQWVnV2xyZlZZRGZXS0pjQW1OTk1uUVNibjVjUDRwRHk5dUlNZXRPN3MxXzI3azlSNnNsVjctMGJnNmQ1aTdUMnhOdVYzTC03U0E2TExPc2dYZEhweG92Z1Q4bXI4eG9OeFdBVzlJT1IwbGVtVy1RVEIwSjJiLTljZWoyWTdBaXpLaU9OVXpqWnIyUkxBV0tCaEVISS1JVHk5RWFVbkNwendWVm5XVXpxWXJIWnAySHJ6Nk43dXdGYmxVTDl4eTVDcV91MEJKYmZnU0VRQzJnXzVYYWxvSkR3OTlEU3VXT2NVYml1ZWlPMFZDRXBWLXgzYTlUYkt4SlM2RlQyM2k5Yw?oc=5",
+     "publisher": "L'Orient Today (via Google News)",
+     "publishedAt": "2026-12-29T06:54:52Z",
+     "grade": "B3"
+    },
+    {
+     "title": "Travel chaos grips Beirut as Hezbollah renews blockades",
+     "url": "https://www.thenationalnews.com/news/mena/2026/12/27/travel-chaos-grips-beirut-as-hezbollah-renews-blockades/",
+     "publisher": "The National",
+     "publishedAt": "2026-12-27T19:11:12Z",
+     "grade": "B3"
+    },
+    {
+     "title": "Kuwaiti air defences thwart drone attacks; Hezbollah pause protests for Christmas",
+     "url": "https://www.khaleejtimes.com/world/mena/worldmenaus-israel-iran-saudi-arabia-yemen-war-live-updates-december-24-2026",
+     "publisher": "Khaleej Times",
+     "publishedAt": "2026-12-24T03:25:51Z",
+     "grade": "B3"
+    }
+   ]
+  },
+  {
+   "id": "676de62c",
+   "theatre": "lebanon",
+   "topic": "South Lebanon relative calm",
+   "status": "confirmed",
+   "firm": true,
+   "since": "2026-12-29T12:30:41Z",
+   "now": "On 29 December, L’Orient Today reported relative calm in south Lebanon after several days of Israeli escalation.",
+   "before": "",
+   "changedAt": "2026-12-29T10:42:19Z",
+   "refs": [
+    {
+     "title": "Relative calm in South Lebanon after several days of Israeli escalation",
+     "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPdHhaYmloeUEwbHZJTkF4Y1UzR2VSZnhzSGwxMllRV3plcmZZWjU2WEhqdmFOMGdDak9TWUFkSWx2ZmZQWGxUZXZfek9vQzZDYkxoUTJJVDlVcHQ5ZTJkd3VsLVp4dVROWlBydGNtODZhMDdubS1RNUpxczdTN0JGV1NnaVVZYlBRSEhsNDNlUkRWZ0FIbmJLZTIzLXc2aTR0cXpOdzUyNWw5Zm1pamV0TTZxSTc1bDBNbkJ2eG9KRnRZZw?oc=5",
+     "publisher": "L'Orient Today (via Google News)",
+     "publishedAt": "2026-12-29T10:42:19Z",
+     "grade": "B3"
     }
    ]
   },
@@ -165,29 +273,29 @@
    ]
   },
   {
-   "id": "6e3b6919",
+   "id": "58287a5e",
    "theatre": "hormuz",
-   "topic": "Ocean Freedom sailor",
-   "status": "confirmed",
+   "topic": "Gulf of Oman tug",
+   "status": "corrected",
    "firm": true,
-   "since": "2026-12-29T09:30:39Z",
-   "now": "Gulf News reported on 29 December that an Indian seafarer died after an attack on the commercial vessel MV Ocean Freedom in Hormuz on 28 December.",
-   "before": "",
-   "changedAt": "2026-12-29T08:00:13Z",
+   "since": "2026-12-24T12:20:51Z",
+   "now": "By 24 December, a tug attached to a tanker had been struck in the Gulf of Oman. UKMTO confirmed that the tanker itself was not hit.",
+   "before": "An earlier account indicated that the tanker had been hit.",
+   "changedAt": "2026-12-24T09:56:38Z",
    "refs": [
     {
-     "title": "Indian seafarer’s death in Hormuz attack: Consulate in Dubai offers support to family",
-     "url": "https://gulfnews.com/uae/indian-seafarers-death-in-hormuz-attack-consulate-in-dubai-offers-support-to-family-1.500799230",
-     "publisher": "Gulf News",
-     "publishedAt": "2026-12-29T08:00:13Z",
-     "grade": "B3"
+     "title": "UKMTO #267 · Attack · Gulf of Oman",
+     "url": "https://www.ukmto.org/recent-incidents?incident=9ab667fe-666c-46f7-9c98-b8874197cabd",
+     "publisher": "UKMTO",
+     "publishedAt": "2026-12-24T09:56:38Z",
+     "grade": "A1"
     }
    ]
   },
   {
    "id": "ddd0329f",
    "theatre": "hormuz",
-   "topic": "Earlier mine claims",
+   "topic": "Earlier tanker mine claims",
    "status": "disputed",
    "firm": true,
    "since": "2026-12-29T09:30:39Z",
@@ -227,40 +335,6 @@
      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/26/iran-says-oil-tanker-ablaze-after-sea-mine-collision-in-hormuz?traffic_source=rss",
      "publisher": "Al Jazeera English",
      "publishedAt": "2026-12-26T16:55:29Z",
-     "grade": "B3"
-    }
-   ]
-  },
-  {
-   "id": "e83f72bc",
-   "theatre": "lebanon",
-   "topic": "Beirut airport protests",
-   "status": "confirmed",
-   "firm": true,
-   "since": "2026-12-29T07:30:49Z",
-   "now": "On 29 December, Lebanon was seeking alternatives to the Beirut airport road blockade, L’Orient Today reported. The National reported renewed blockades on 27 December after Hezbollah paused protests for Christmas.",
-   "before": "Hezbollah had paused protests for Christmas.",
-   "changedAt": "2026-12-29T06:54:52Z",
-   "refs": [
-    {
-     "title": "Hezbollah members' detention upheld by military court; skepticism over Beirut explosion account; Lebanon seeks alternatives to airport blockade: Everything you need to know this Tuesday",
-     "url": "https://news.google.com/rss/articles/CBMiqwJBVV95cUxORjZiNVd6RXdKdlZ6X0RBUEtOVjUtWHk5dVpwWmNKbjQxVVRfQWVnV2xyZlZZRGZXS0pjQW1OTk1uUVNibjVjUDRwRHk5dUlNZXRPN3MxXzI3azlSNnNsVjctMGJnNmQ1aTdUMnhOdVYzTC03U0E2TExPc2dYZEhweG92Z1Q4bXI4eG9OeFdBVzlJT1IwbGVtVy1RVEIwSjJiLTljZWoyWTdBaXpLaU9OVXpqWnIyUkxBV0tCaEVISS1JVHk5RWFVbkNwendWVm5XVXpxWXJIWnAySHJ6Nk43dXdGYmxVTDl4eTVDcV91MEJKYmZnU0VRQzJnXzVYYWxvSkR3OTlEU3VXT2NVYml1ZWlPMFZDRXBWLXgzYTlUYkt4SlM2RlQyM2k5Yw?oc=5",
-     "publisher": "L'Orient Today (via Google News)",
-     "publishedAt": "2026-12-29T06:54:52Z",
-     "grade": "B3"
-    },
-    {
-     "title": "Travel chaos grips Beirut as Hezbollah renews blockades",
-     "url": "https://www.thenationalnews.com/news/mena/2026/12/27/travel-chaos-grips-beirut-as-hezbollah-renews-blockades/",
-     "publisher": "The National",
-     "publishedAt": "2026-12-27T19:11:12Z",
-     "grade": "B3"
-    },
-    {
-     "title": "Kuwaiti air defences thwart drone attacks; Hezbollah pause protests for Christmas",
-     "url": "https://www.khaleejtimes.com/world/mena/worldmenaus-israel-iran-saudi-arabia-yemen-war-live-updates-december-24-2026",
-     "publisher": "Khaleej Times",
-     "publishedAt": "2026-12-24T03:25:51Z",
      "grade": "B3"
     }
    ]
@@ -306,113 +380,6 @@
    ]
   },
   {
-   "id": "fe0381b8",
-   "theatre": "redsea",
-   "topic": "Further Ras Isa strikes",
-   "status": "confirmed",
-   "firm": true,
-   "since": "2026-12-27T23:16:52Z",
-   "now": "By 27 December, Saudi forces had struck and damaged four more product tankers at Yemen’s Ras Isa fuel port, Maritime Executive reported.",
-   "before": "",
-   "changedAt": "2026-12-27T20:35:00Z",
-   "refs": [
-    {
-     "title": "Saudi Forces Hit Four More Tankers at Ras Isa",
-     "url": "https://maritime-executive.com/article/saudi-forces-hit-four-more-tankers-at-ras-isa",
-     "publisher": "Maritime Executive",
-     "publishedAt": "2026-12-27T20:35:00Z",
-     "grade": "B3"
-    }
-   ]
-  },
-  {
-   "id": "176e65c5",
-   "theatre": "redsea",
-   "topic": "Ras Isa port strike",
-   "status": "confirmed",
-   "firm": true,
-   "since": "2026-12-26T23:30:37Z",
-   "now": "By 25 December, an airstrike had hit Yemen’s Ras Isa fuel port, Al Jazeera reported. The Houthis blamed Saudi Arabia and said two people were killed, The Jerusalem Post reported.",
-   "before": "",
-   "changedAt": "2026-12-25T17:51:58Z",
-   "refs": [
-    {
-     "title": "Air strike hits Yemen fuel port as Houthis claim gains in Taiz",
-     "url": "https://www.aljazeera.com/news/2026/12/25/air-attack-kills-two-at-yemen-fuel-port?traffic_source=rss",
-     "publisher": "Al Jazeera English",
-     "publishedAt": "2026-12-25T17:51:58Z",
-     "grade": "B3"
-    },
-    {
-     "title": "Houthis say Saudi attack on Yemen's Ras Isa port killed two, vessel struck off Saudi Arabia",
-     "url": "https://www.jpost.com/middle-east/article-919365",
-     "publisher": "The Jerusalem Post",
-     "publishedAt": "2026-12-25T16:32:54Z",
-     "grade": "B3"
-    }
-   ]
-  },
-  {
-   "id": "10f57496",
-   "theatre": "redsea",
-   "topic": "Mocha strike claim",
-   "status": "claimed",
-   "firm": true,
-   "since": "2026-12-29T07:30:49Z",
-   "now": "By 29 December, Houthi-run Saba said a Saudi strike had killed at least 15 people in Mocha, Yemen, Reuters reported.",
-   "before": "",
-   "changedAt": "2026-12-29T02:18:37Z",
-   "refs": [
-    {
-     "title": "Houthi-run Saba says at least 15 killed in Saudi strike on Yemen's Mocha",
-     "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOV21raHNRM2VLTFpoX2h1MWhSc2FsdGRzc2lCMG5ra0JBM1lpMTk1Y3djNXBoVjNxeDVEVHVfeGg5bDR4elkyM29kamJMbHF5cVJIMUFOeVFYNC11aHE1S1gxcld6LXhJNjJ5cXd2UWwxY2U3ejJLb0xzNTdQelhjSlZreWpJS25WQ0M4Z1JaMjBoZXpsNUZZbURhUmdVeUd3MGV1dTd6WV9ZckpyWjZ1aThMQ1dNbGZqWWtibE9na3dXQmxheGtGcg?oc=5",
-     "publisher": "Reuters (via Google News)",
-     "publishedAt": "2026-12-29T02:18:37Z",
-     "grade": "B3"
-    }
-   ]
-  },
-  {
-   "id": "878e1139",
-   "theatre": "redsea",
-   "topic": "Taiz market strike",
-   "status": "claimed",
-   "firm": true,
-   "since": "2026-12-28T11:30:38Z",
-   "now": "By 28 December, Yemen’s government said a Houthi missile had killed 18 people at a market in Taiz, The National reported.",
-   "before": "",
-   "changedAt": "2026-12-28T09:09:20Z",
-   "refs": [
-    {
-     "title": "Yemeni government says Houthi missile killed 18 people in Taiz market",
-     "url": "https://www.thenationalnews.com/news/gulf/2026/12/28/houthis-and-yemen-government-forces-trade-blame-over-deadly-market-strike/",
-     "publisher": "The National",
-     "publishedAt": "2026-12-28T09:09:20Z",
-     "grade": "B3"
-    }
-   ]
-  },
-  {
-   "id": "a9f2f73c",
-   "theatre": "sudan",
-   "topic": "Sudan displacement escalation",
-   "status": "confirmed",
-   "firm": true,
-   "since": "2026-12-24T12:20:51Z",
-   "now": "On 23 December, UN agencies said escalating fighting had displaced 380,000 people in Sudan, UN News reported.",
-   "before": "",
-   "changedAt": "2026-12-23T12:00:00Z",
-   "refs": [
-    {
-     "title": "Sudan: 380,000 people now displaced by the escalation amid ‘colossal’ needs",
-     "url": "https://news.un.org/feed/view/en/story/2026/12/1169061",
-     "publisher": "UN News",
-     "publishedAt": "2026-12-23T12:00:00Z",
-     "grade": "A2"
-    }
-   ]
-  },
-  {
    "id": "266ee99a",
    "theatre": "iran",
    "topic": "Iran oil deal report",
@@ -439,7 +406,7 @@
    "status": "confirmed",
    "firm": true,
    "since": "2026-12-26T10:30:40Z",
-   "now": "By 26 December, Indonesia had denied planning to buy S-400 air defences from Turkey, Reuters reported. On 24 December, Al Jazeera reported that Turkey had begun transferring the systems without naming a destination.",
+   "now": "On 24 December, Al Jazeera reported that Turkey had begun transferring Russian S-400 systems. On 26 December, Indonesia denied planning to buy them from Turkey, Reuters reported.",
    "before": "",
    "changedAt": "2026-12-26T09:26:14Z",
    "refs": [
@@ -463,7 +430,7 @@
    "id": "68060b55",
    "theatre": "gulf",
    "topic": "Kuwait drone launches",
-   "status": "confirmed",
+   "status": "claimed",
    "firm": true,
    "since": "2026-12-29T09:30:39Z",
    "now": "On 25 December, Kuwait’s Foreign Ministry said drones that attacked Kuwait had been launched from Iraqi territory, Asharq Al-Awsat reported.",
@@ -543,6 +510,26 @@
      "publisher": "Arab News (via Google News)",
      "publishedAt": "2026-12-22T22:12:09Z",
      "grade": "B3"
+    }
+   ]
+  },
+  {
+   "id": "a9f2f73c",
+   "theatre": "sudan",
+   "topic": "Sudan displacement escalation",
+   "status": "confirmed",
+   "firm": true,
+   "since": "2026-12-24T12:20:51Z",
+   "now": "On 23 December, UN agencies said escalating fighting had displaced 380,000 people in Sudan, UN News reported.",
+   "before": "",
+   "changedAt": "2026-12-23T12:00:00Z",
+   "refs": [
+    {
+     "title": "Sudan: 380,000 people now displaced by the escalation amid ‘colossal’ needs",
+     "url": "https://news.un.org/feed/view/en/story/2026/12/1169061",
+     "publisher": "UN News",
+     "publishedAt": "2026-12-23T12:00:00Z",
+     "grade": "A2"
     }
    ]
   }
