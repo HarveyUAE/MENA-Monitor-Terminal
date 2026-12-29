@@ -1,6 +1,139 @@
 {
- "generated": "2026-12-29T12:01:17Z",
+ "generated": "2026-12-29T12:16:00Z",
  "alerts": [
+  {
+   "key": "4799921770",
+   "eventId": "4799921770",
+   "title": "Qatari gas carrier struck by unidentified objects in Strait of Hormuz",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "QA"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 5,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Al Jazeera English",
+     "Arab News"
+    ],
+    "outlets": 6,
+    "origins": 0,
+    "independentCount": 5,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 5 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-29T05:43:22Z",
+   "updated": "2026-12-29T12:16:50Z",
+   "url": "https://www.aljazeera.com/news/2026/12/29/qatari-gas-carrier-struck-by-unidentified-objects-in-strait-of-hormuz?traffic_source=rss"
+  },
+  {
+   "key": "8ddb716c75",
+   "eventId": "8ddb716c75",
+   "title": "Israeli drone explodes over home in southern Lebanon as army shells outskirts of 2 towns",
+   "theatre": "lebanon",
+   "tag": "Other",
+   "countries": [
+    "IL",
+    "LB"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "State media only",
+    "contestChecked": true,
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-29T12:13:56Z",
+   "updated": "2026-12-29T12:13:56Z",
+   "url": "https://www.aa.com.tr/en/middle-east/israeli-drone-explodes-over-home-in-southern-lebanon-as-army-shells-outskirts-of-2-towns/4174645"
+  },
+  {
+   "key": "2597259f18",
+   "eventId": "2597259f18",
+   "title": "Ghalibaf says Hezbollah has 'legitimate right' to retaliate for assassination of its military chief",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "LB",
+    "IL",
+    "IR"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "L'Orient Today",
+     "Naharnet"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "speaker": "Ghalibaf",
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to Ghalibaf, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-29T08:56:53Z",
+   "updated": "2026-12-29T12:11:20Z",
+   "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQaVFFUWlPeEJDUzREOVBpYXRtSEFac2UwdjJYRnQ0dkVMZHBNcG5WSUNaVGlVVVdGa2lsOTU5T3RwM19jNVI0VWY2NlhNSVJ0al9EVER0b3g5TXJEMlhuYS12d1cwYlFxa1J6b2FyVzhkdS1JMEczZTAtZlhlUmg0MDA3QWNrOEdrRGJ2SHRjZEpPV1VoNXRvZDRwUzZFY1JaZjlOX28yRUpVQTNEZVI0NWh4Q2xpaWJXeVAyaHAwNThPeW9ZTm04RTExRE1oUEx2SGFrSlZPc2NvSXhRczhHeDg1X2c?oc=5"
+  },
+  {
+   "key": "438be3c654",
+   "eventId": "438be3c654",
+   "title": "Enemy's advanced drone discovered off coast of Qeshm: IRGC",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "IRGC",
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "State media only",
+    "contestChecked": true,
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-29T12:04:15Z",
+   "updated": "2026-12-29T12:04:15Z",
+   "url": "https://en.mehrnews.com/news/250455/Advanced-drone-discovered-off-coast-of-Qeshm-IRGC"
+  },
   {
    "key": "7b23e483ac",
    "eventId": "7e8950c8c0",
@@ -101,40 +234,6 @@
    "url": "https://www.newarab.com/news/msf-temporarily-closes-clinics-south-sudan-after-attacks"
   },
   {
-   "key": "af9f184ef0",
-   "eventId": "af9f184ef0",
-   "title": "FM reaffirms Egypt’s support for Lebanon, rejects Israeli violations of its sovereignty",
-   "theatre": "lebanon",
-   "tag": "Politics",
-   "countries": [
-    "EG",
-    "LB",
-    "IL"
-   ],
-   "severity": 1,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Egypt Independent"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-29T11:29:23Z",
-   "updated": "2026-12-29T11:42:25Z",
-   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQZmVrTHY2U19hX3pVSk9HM3E4OFV6U0NPTXRKakstaHdKOVJnb2tLZFhFa1JMd3lTQ2xyLWE4V21VVzJwVzltWTlHRkljTEtGWGJPamE1WGEyYVZIeDZUeWdlMFV6WjVRR0E2bnZvc2diYlhmcUxiaXliaHI4cUpoa09aZ1VvVG0ybFNpUHM3MVFOaHpZUjF4blFCdGhtcXY0QlluSmE3Qzg5SGlGM1paTWF5clNvd1R5d0tB?oc=5"
-  },
-  {
    "key": "7d24c1fe6b",
    "eventId": "cffd0ba2a1",
    "title": "Death toll in Gaza Strip reaches 75,000, health ministry says",
@@ -148,17 +247,17 @@
    "severity": 5,
    "evidence": {
     "status": "attributed",
-    "newsrooms": 7,
+    "newsrooms": 8,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "France 24",
      "Haaretz"
     ],
-    "outlets": 10,
+    "outlets": 11,
     "origins": 1,
     "speaker": "health ministry",
-    "independentCount": 7,
+    "independentCount": 8,
     "provenance": true,
     "contestChecked": true,
     "label": "Attributed to health ministry, not independently confirmed"
@@ -178,24 +277,24 @@
    "tag": "Shipping",
    "countries": [
     "IR",
-    "OM",
     "QA",
+    "OM",
     "US"
    ],
    "severity": 4,
    "evidence": {
     "status": "attributed",
-    "newsrooms": 4,
+    "newsrooms": 8,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Asharq Al-Awsat",
-     "Kurdistan24"
+     "Doha News",
+     "Asharq Al-Awsat"
     ],
-    "outlets": 7,
+    "outlets": 11,
     "origins": 0,
     "speaker": "Iran",
-    "independentCount": 4,
+    "independentCount": 8,
     "provenance": true,
     "contestChecked": true,
     "label": "Attributed to Iran, not independently confirmed"
@@ -240,6 +339,40 @@
    "first": "2026-12-29T10:35:13Z",
    "updated": "2026-12-29T11:33:00Z",
    "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQak5BTXFFUFRNSU0yb3dldHRHUEI3RHBTRERSZUhTbjVTU2NfWDhSc3dfYXRTS2prODJBS2ROZFVCR2VfdjdkR3RkbXBHWlVsdG9kbDdXQnVvcXZCOE1VTFhwY0Rid2pZZ0RZMC1fb1pGT0RQWVY3R3BOMzdMRV9TU2NtZ19VU3NmU1NDbDI0MWhPaFcyLUZveGI2TXVOODRxU2lmVmFxV1pvSFhmbW84aHZzdFpQS1RkSXdFY2JDZGg5SGc?oc=5"
+  },
+  {
+   "key": "af9f184ef0",
+   "eventId": "af9f184ef0",
+   "title": "FM reaffirms Egypt’s support for Lebanon, rejects Israeli violations of its sovereignty",
+   "theatre": "lebanon",
+   "tag": "Politics",
+   "countries": [
+    "EG",
+    "LB",
+    "IL"
+   ],
+   "severity": 1,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Egypt Independent"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-29T11:29:23Z",
+   "updated": "2026-12-29T11:30:20Z",
+   "url": "https://www.egyptindependent.com/fm-reaffirms-egypts-support-for-lebanon-rejects-israeli-violations-of-its-sovereignty/"
   },
   {
    "key": "9045105dba",
@@ -374,6 +507,39 @@
    "first": "2026-12-29T11:26:28Z",
    "updated": "2026-12-29T11:26:28Z",
    "url": "https://www.jordannews.jo/Section-109/News/Jordanian-Parliament-Speaker-Meets-Kuwaiti-Ambassador-60608"
+  },
+  {
+   "key": "23503d59c8",
+   "eventId": "23503d59c8",
+   "title": "Yemen Says Top Commander Killed Leading Offensive to Break Taiz Siege",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "YE"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Defense Post"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "Yemen",
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-29T11:26:10Z",
+   "updated": "2026-12-29T11:26:10Z",
+   "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBNMmw0dk5rTFluVmNvZ3FoaHh0cHRuZVltWHJPWnk3RGo1eGZtYnlEUDJseURaR25URk5mYmtEN2l4X24yemdSdkEycDNxdHVXanppNlBSdmpON0xmNWxoczdGaGhkZVN4RmtJUHZTUWZyclJS?oc=5"
   },
   {
    "key": "6a97a88de5",
@@ -796,39 +962,6 @@
    "url": "https://gulfnews.com/uae/indian-seafarers-death-in-hormuz-attack-consulate-in-dubai-offers-support-to-family-1.500799230"
   },
   {
-   "key": "0f1cedaf41",
-   "eventId": "0f1cedaf41",
-   "title": "Israel carries out more strikes in Lebanon a day after killing Hezbollah commander",
-   "theatre": "lebanon",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "LB"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Egypt Independent"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-29T10:15:46Z",
-   "updated": "2026-12-29T10:15:46Z",
-   "url": "https://www.egyptindependent.com/israel-carries-out-more-strikes-in-lebanon-a-day-after-killing-hezbollah-commander/"
-  },
-  {
    "key": "6ff35fd7bd",
    "eventId": "6ff35fd7bd",
    "title": "260 Houthis dead in Taiz while Hormuz drone strike kills sailor | Daily Sabah",
@@ -859,140 +992,6 @@
    "first": "2026-12-29T09:46:00Z",
    "updated": "2026-12-29T09:46:00Z",
    "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQNkllSzFZdTBZcVlGNVQxUmIzN3JlUGVCdUdDVjZuMHZZVEpqTlRlUUhCcGRHaC11TTlFOUF0NWZWa1owTVE1RFBDTjB3dy1EOUtvSlVPemdhQ1hLczNlRzBkZzVCaTluYWtWWEV2T0ZaWklyRV9zZVExbUxzTUpvV09VNVM4ZThtNUN6UUtzZmtDMDYyVkQzY1A3V0tJZHN1eUFaYk9CN0vSAa4BQVVfeXFMUDA2eHQ4NlBsMDZaeXhXSk1xNVBrQ01OcFp4OWNpaXpkdUtBUFVydkxjNW4xN0JvX09SeVhQckNKc0xrY29od0JYMzF4TGIzSi1aZllfRlJWZ0pZcTJQSTJPZjJNd2gtdmdhNkVEOVJqcHAtNWFId2hJQmxQbDhxWkJVRko2QzhqVWxpLWlLWld6VTZac2dsUDZLTVQ4cGNqZ0lmanZ6YnA4SlEzRTdn?oc=5"
-  },
-  {
-   "key": "2597259f18",
-   "eventId": "2597259f18",
-   "title": "Ghalibaf says Hezbollah has 'legitimate right' to retaliate for assassination of its military chief",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "LB"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "L'Orient Today"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "Ghalibaf",
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-29T08:56:53Z",
-   "updated": "2026-12-29T08:56:53Z",
-   "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQaVFFUWlPeEJDUzREOVBpYXRtSEFac2UwdjJYRnQ0dkVMZHBNcG5WSUNaVGlVVVdGa2lsOTU5T3RwM19jNVI0VWY2NlhNSVJ0al9EVER0b3g5TXJEMlhuYS12d1cwYlFxa1J6b2FyVzhkdS1JMEczZTAtZlhlUmg0MDA3QWNrOEdrRGJ2SHRjZEpPV1VoNXRvZDRwUzZFY1JaZjlOX28yRUpVQTNEZVI0NWh4Q2xpaWJXeVAyaHAwNThPeW9ZTm04RTExRE1oUEx2SGFrSlZPc2NvSXhRczhHeDg1X2c?oc=5"
-  },
-  {
-   "key": "a22d8f996a",
-   "eventId": "9d5d828d79",
-   "title": "Qatari gas carrier struck by unidentified objects in Strait of Hormuz",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "QA"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 6,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al Jazeera English",
-     "Doha News"
-    ],
-    "outlets": 6,
-    "origins": 0,
-    "independentCount": 6,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 6 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-29T05:43:22Z",
-   "updated": "2026-12-29T08:45:55Z",
-   "url": "https://www.aljazeera.com/news/2026/12/29/qatari-gas-carrier-struck-by-unidentified-objects-in-strait-of-hormuz?traffic_source=rss"
-  },
-  {
-   "key": "6d003888be",
-   "eventId": "6d003888be",
-   "title": "Escalating bombing in Gaza causes civilian casualties and damages UN facilities: UN",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "PS"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Peninsula"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "UN",
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-29T07:36:09Z",
-   "updated": "2026-12-29T07:36:09Z",
-   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxORi1pOWxuenptMjBvR2UzS3hucFNPNF9jbEx4cXZjeE9qUHFfbXA1ZUE1WlF2R3F4TWZhbDlwYkFCODItdFM2dlZDR0FJOVdIZzIzWkFuWW9vYnQtQWpkWmtmNEJMWkVzSmdMWU1GN1pieWtxSGhBOWdMZnpRcE1teG95bHVMNTZQQ3QzbThiQlRhT2NIQ251RjFjNGJSU0tyamNhaGNuWElJWEVhQVlUaFg4VDd1YWx5S2VsbXdXUUJsZWFuR3ltZ0duUQ?oc=5"
-  },
-  {
-   "key": "d06b94d951",
-   "eventId": "9de2225e01",
-   "title": "After US strikes Cuba, Iran says Trump a threat to global peace",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al Jazeera English",
-     "The New Arab"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "speaker": "Iran",
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to Iran, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-29T05:45:00Z",
-   "updated": "2026-12-29T07:25:55Z",
-   "url": "https://www.newarab.com/news/after-us-strikes-cuba-iran-says-trump-threat-global-peace"
   }
  ]
 }
