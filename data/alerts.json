@@ -1,6 +1,133 @@
 {
- "generated": "2026-12-29T10:45:57Z",
+ "generated": "2026-12-29T11:01:11Z",
  "alerts": [
+  {
+   "key": "8c37fdef5d",
+   "eventId": "8c37fdef5d",
+   "title": "Guidance: Maritime Services Ban and Oil Price Cap: licences and reporting forms",
+   "theatre": "gulf",
+   "tag": "Shipping",
+   "countries": [],
+   "severity": 3,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 0,
+    "partisanOnly": false,
+    "official": true,
+    "confirmers": [
+     "OFSI"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Official record"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-29T10:53:35Z",
+   "updated": "2026-12-29T10:53:35Z",
+   "url": "https://www.gov.uk/government/publications/russian-oil-services-ban"
+  },
+  {
+   "key": "a178bb606f",
+   "eventId": "a178bb606f",
+   "title": "WHO: 2,874 Killed, 13,521 Injured in Yemen's Military Escalation Since August",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "YE"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Yemen Online"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-29T10:51:28Z",
+   "updated": "2026-12-29T10:51:28Z",
+   "url": "https://yemenonline.info/special-reports/15071"
+  },
+  {
+   "key": "a5a75f98d3",
+   "eventId": "a5a75f98d3",
+   "title": "Iran says it seized 2 foreign vessels carrying 60,000 liters of smuggled fuel in Gulf of Oman",
+   "theatre": "hormuz",
+   "tag": "Conflict",
+   "countries": [
+    "IR"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "Iran",
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "State media only",
+    "contestChecked": true,
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-29T10:46:53Z",
+   "updated": "2026-12-29T10:46:53Z",
+   "url": "https://www.aa.com.tr/en/middle-east/iran-says-it-seized-2-foreign-vessels-carrying-60-000-liters-of-smuggled-fuel-in-gulf-of-oman/4174494"
+  },
+  {
+   "key": "1118f33b79",
+   "eventId": "1118f33b79",
+   "title": "Relative calm in South Lebanon after several days of Israeli escalation",
+   "theatre": "lebanon",
+   "tag": "Other",
+   "countries": [
+    "IL",
+    "LB"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "L'Orient Today"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-29T10:42:19Z",
+   "updated": "2026-12-29T10:42:19Z",
+   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPdHhaYmloeUEwbHZJTkF4Y1UzR2VSZnhzSGwxMllRV3plcmZZWjU2WEhqdmFOMGdDak9TWUFkSWx2ZmZQWGxUZXZfek9vQzZDYkxoUTJJVDlVcHQ5ZTJkd3VsLVp4dVROWlBydGNtODZhMDdubS1RNUpxczdTN0JGV1NnaVVZYlBRSEhsNDNlUkRWZ0FIbmJLZTIzLXc2aTR0cXpOdzUyNWw5Zm1pamV0TTZxSTc1bDBNbkJ2eG9KRnRZZw?oc=5"
+  },
   {
    "key": "a4b4c48e77",
    "eventId": "a4b4c48e77",
@@ -39,7 +166,7 @@
    "url": "https://gulfbusiness.com/en/2026/news/indian-seafarer-killed-in-strait-of-hormuz-drone-attack/"
   },
   {
-   "key": "9ac803404b",
+   "key": "94105db890",
    "eventId": "b4e3854c2b",
    "title": "Israeli occupation forces kill 10-year old Palestinian girl in Gaza",
    "theatre": "levant",
@@ -68,7 +195,7 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-29T07:27:00Z",
+   "first": "2026-12-28T21:45:14Z",
    "updated": "2026-12-29T10:30:00Z",
    "url": "https://www.egyptindependent.com/israeli-occupation-forces-kill-10-year-old-palestinian-girl-in-gaza/"
   },
@@ -177,6 +304,39 @@
    "url": "https://en.mehrnews.com/news/250449/US-attack-on-Cuba-violates-intl-regulations-law-Araghchi"
   },
   {
+   "key": "0f1cedaf41",
+   "eventId": "0f1cedaf41",
+   "title": "Israel carries out more strikes in Lebanon a day after killing Hezbollah commander",
+   "theatre": "lebanon",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "LB"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Egypt Independent"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-29T10:15:46Z",
+   "updated": "2026-12-29T10:15:46Z",
+   "url": "https://www.egyptindependent.com/israel-carries-out-more-strikes-in-lebanon-a-day-after-killing-hezbollah-commander/"
+  },
+  {
    "key": "907042fbfa",
    "eventId": "907042fbfa",
    "title": "Egypt sends 344th Gaza aid convoy carrying over 1,253 tons of supplies - War on Gaza - War on Gaza",
@@ -240,39 +400,6 @@
    "first": "2026-12-29T09:49:25Z",
    "updated": "2026-12-29T09:49:25Z",
    "url": "https://www.iraqinews.com/iraq/iraq-advances-plans-for-million-ton-iron-production-plant-in-basra/"
-  },
-  {
-   "key": "1bf8de2a69",
-   "eventId": "1bf8de2a69",
-   "title": "Iran officials denounce US attack on Cuba, warn of ‘urgent threat’ to peace",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al Jazeera English"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-29T09:43:25Z",
-   "updated": "2026-12-29T09:43:25Z",
-   "url": "https://www.aljazeera.com/news/2026/12/29/iran-officials-denounce-us-attack-on-cuba-warn-of-urgent-threat-to-peace?traffic_source=rss"
   },
   {
    "key": "c87cddfebf",
@@ -371,6 +498,38 @@
    "first": "2026-12-29T09:41:07Z",
    "updated": "2026-12-29T09:41:07Z",
    "url": "https://yemenonline.info/special-reports/15068"
+  },
+  {
+   "key": "43859ff35e",
+   "eventId": "43859ff35e",
+   "title": "Al-Wigh Economic Zone holds economic symposium on boosting its role in Libya’s transit trade",
+   "theatre": "libya",
+   "tag": "Markets",
+   "countries": [
+    "LY"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Libya Herald"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-29T09:38:00Z",
+   "updated": "2026-12-29T09:38:00Z",
+   "url": "https://libyaherald.com/2026/12/al-wigh-economic-zone-holds-economic-symposium-on-boosting-its-role-in-libyas-transit-trade/"
   },
   {
    "key": "61e13ef1cd",
@@ -595,78 +754,12 @@
     "contestChecked": true,
     "label": "One eligible newsroom"
    },
-   "phase": "breaking",
+   "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2026-12-29T08:56:53Z",
    "updated": "2026-12-29T08:56:53Z",
    "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQaVFFUWlPeEJDUzREOVBpYXRtSEFac2UwdjJYRnQ0dkVMZHBNcG5WSUNaVGlVVVdGa2lsOTU5T3RwM19jNVI0VWY2NlhNSVJ0al9EVER0b3g5TXJEMlhuYS12d1cwYlFxa1J6b2FyVzhkdS1JMEczZTAtZlhlUmg0MDA3QWNrOEdrRGJ2SHRjZEpPV1VoNXRvZDRwUzZFY1JaZjlOX28yRUpVQTNEZVI0NWh4Q2xpaWJXeVAyaHAwNThPeW9ZTm04RTExRE1oUEx2SGFrSlZPc2NvSXhRczhHeDg1X2c?oc=5"
-  },
-  {
-   "key": "b03fe43740",
-   "eventId": "b03fe43740",
-   "title": "Get The Total Crude Supply For December 2022 In Iran Resource Library Profile",
-   "theatre": "iran",
-   "tag": "Energy",
-   "countries": [
-    "IR"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "S&P Global Marketplace"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-29T08:52:46Z",
-   "updated": "2026-12-29T08:52:46Z",
-   "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNSlJIS2pDV1dDdnc3Ny05N2VfRUI1UU5BOWlqdEJMR0RSVWNQQTVXcUJ4NGJZdVEwNHhOdVhJMXJCbzItOHhqeW85M3hTVVhsT3djTVVPaml6UExTdGRkS2RtdzMxalRyVkNVdXVGeTRPR2taZXdqM1NzTGp5anl0SlYxOA?oc=5"
-  },
-  {
-   "key": "ec0ccae5ef",
-   "eventId": "ec0ccae5ef",
-   "title": "Araghchi: Iran Ready To Help Resolve Iraq Disputes, Calls US 'Rogue' Over Cuba Strike",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IQ",
-    "IR",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Kurdistan24"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-29T08:49:06Z",
-   "updated": "2026-12-29T08:49:06Z",
-   "url": "https://www.kurdistan24.net/en/story/963618/araghchi-iran-ready-to-help-resolve-iraq-disputes-calls-us-rogue-over-cuba-strike"
   },
   {
    "key": "9d5d828d79",
@@ -905,107 +998,6 @@
    "first": "2026-12-28T23:38:13Z",
    "updated": "2026-12-29T06:27:57Z",
    "url": "https://gcaptain.com/u-s-destroys-another-iranian-mine-laying-drone-days-after-trump-administration-dismisses-hormuz-mine-threat/"
-  },
-  {
-   "key": "9ef93ffb57",
-   "eventId": "9ef93ffb57",
-   "title": "Tanker struck by unknown projectile off Oman's Khasab, UKMTO says",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "GB",
-    "OM",
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 3,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters",
-     "Kurdistan24"
-    ],
-    "outlets": 6,
-    "origins": 1,
-    "speaker": "UKMTO",
-    "independentCount": 3,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to UKMTO, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-27T21:39:10Z",
-   "updated": "2026-12-29T02:57:42Z",
-   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPek92Mkx0aHluQzlVbGlLdEpDQ19OUndzdWdwU1J2dFBPU190am1BT0FMaDFHaFo5YnNQaWcwbEtvcEhqOW9EWWZsM0d6UEJDV3pmbkM2R1NaNkluaElRaHprV0Y2SHR5dFZZMXdyWjh4VThWRUtUa29fa2xuVVBibVZJbXR0LWo1aU54Mlk5Ty13aWxiVGdDb08yNDFVbkxvaE5vbVVwYk9CQUh5Mno0cDQ4ay1FNHRF?oc=5"
-  },
-  {
-   "key": "43f62552c7",
-   "eventId": "43f62552c7",
-   "title": "53 Iranian oil tankers stranded off coast as US blockade squeezes Tehran: report",
-   "theatre": "iran",
-   "tag": "Energy",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-29T02:29:38Z",
-   "updated": "2026-12-29T02:29:38Z",
-   "url": "https://gulfnews.com/business/energy/53-iranian-oil-tankers-stranded-off-coast-as-us-blockade-squeezes-tehran-report-1.500798947"
-  },
-  {
-   "key": "0a32bf86f0",
-   "eventId": "0a32bf86f0",
-   "title": "Sudan criticises UN Security Council over closed-door border meeting",
-   "theatre": "sudan",
-   "tag": "Politics",
-   "countries": [
-    "SD"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Sudan Tribune"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-28T23:27:43Z",
-   "updated": "2026-12-28T23:27:43Z",
-   "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1DUnBERWtwM0l6TUJ4c1d5MjJEMVFNLWZiN2RLeUhGMHJmNFNwcjhNREpndl92UUt6V3lkYkpZWW0zcWFJY3EyR2FNQjF5N25T?oc=5"
   }
  ]
 }
