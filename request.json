@@ -1,67 +1,40 @@
 {
  "shots": [
   {
-   "hash": "markets/commodities",
-   "w": 1024,
-   "name": "com1024",
-   "wait": 4000,
-   "full": false,
-   "js": "(()=>JSON.stringify({w:document.querySelector('#marketCommodities').clientWidth,heads:[...document.querySelectorAll('#mkCom thead th')].filter(e=>e.offsetWidth).map(e=>e.innerText),note:document.querySelector('#commodityBasis').innerText,title:document.querySelector('#marketTitle').innerText,sub:document.querySelector('#marketSub').innerText}))()"
-  },
-  {
-   "hash": "markets/commodities",
-   "w": 1280,
-   "name": "com1280",
-   "wait": 4000,
-   "noshot": true,
-   "js": "(()=>JSON.stringify({w:document.querySelector('#marketCommodities').clientWidth,heads:[...document.querySelectorAll('#mkCom thead th')].filter(e=>e.offsetWidth).map(e=>e.innerText),note:document.querySelector('#commodityBasis').innerText}))()"
-  },
-  {
-   "hash": "markets/indices",
-   "w": 768,
-   "name": "idx768",
-   "wait": 4000,
-   "noshot": true,
-   "js": "(()=>JSON.stringify({w:document.querySelector('#marketIndices').clientWidth,heads:[...document.querySelectorAll('#mkIdx thead th')].filter(e=>e.offsetWidth).map(e=>e.innerText),note:document.querySelector('#indexBasis').innerText,rows:[...document.querySelectorAll('#mkIdx tbody tr')].map(e=>e.innerText.replace(/\\s+/g,' ')),title:document.querySelector('#marketTitle').innerText,sub:document.querySelector('#marketSub').innerText,date:document.querySelector('#indexDate').innerText}))()"
-  },
-  {
-   "hash": "markets",
+   "hash": "markets/breakevens",
    "w": 1440,
-   "name": "ov1440",
-   "wait": 5000,
-   "js": "(()=>JSON.stringify({title:document.querySelector('#marketTitle').innerText,sub:document.querySelector('#marketSub').innerText,date:document.querySelector('#commodityDate').innerText,idate:document.querySelector('#indexDate').innerText,rows:[...document.querySelectorAll('#mkCom tbody tr')].map(e=>e.innerText.replace(/\\s+/g,' ')),also:document.querySelector('#marketAlsoList').innerText,note:document.querySelector('#commodityBasis').innerText}))()"
+   "name": "bestale",
+   "wait": 6000,
+   "js": "(async()=>{const g=()=>({t:document.querySelector('#marketTitle').innerText,s:document.querySelector('#marketSub').innerText,h:document.querySelector('#mkBeSub').innerText});const before=g();const RD=Date,off=42*864e5;window.Date=class extends RD{constructor(...a){if(a.length)super(...a);else super(RD.now()+off)}static now(){return RD.now()+off}};document.dispatchEvent(new Event('mena:prices'));const after=g();location.hash='#markets';await new Promise(r=>setTimeout(r,2500));const ov={t:document.querySelector('#marketTitle').innerText,also:document.querySelector('#marketAlsoList').innerText};window.Date=RD;return JSON.stringify({before,after,ov})})()"
   },
   {
    "hash": "markets/breakevens",
    "w": 1440,
-   "name": "be1440",
+   "name": "be1440b",
    "wait": 5000,
-   "js": "(async()=>{const now=Date.now();const real=Date.now;const before={t:document.querySelector('#marketTitle').innerText,s:document.querySelector('#marketSub').innerText,h:document.querySelector('#mkBeSub').innerText};Date.now=()=>now+42*864e5;const RD=Date;window.Date=class extends RD{constructor(...a){if(a.length)super(...a);else super(now+42*864e5)}static now(){return now+42*864e5}};renderMarketHead();drawBreakevens();const after={t:document.querySelector('#marketTitle').innerText,s:document.querySelector('#marketSub').innerText,h:document.querySelector('#mkBeSub').innerText};window.Date=RD;Date.now=real;const oil=marketFiles.oil;marketFiles.oil=null;drawBreakevens();const noOil=[...document.querySelectorAll('#mkBreakeven tbody tr')].map(e=>e.innerText.replace(/\\s+/g,' '));marketFiles.oil=oil;drawBreakevens();return JSON.stringify({before,after,noOil,withOil:[...document.querySelectorAll('#mkBreakeven tbody tr')].map(e=>e.innerText.replace(/\\s+/g,' '))})})()"
+   "js": "(()=>JSON.stringify([...document.querySelectorAll('#mkBreakeven tbody tr')].map(e=>e.innerText.replace(/\\s+/g,' '))))()"
   },
   {
-   "hash": "theatres/hormuz",
+   "hash": "markets/indices",
    "w": 1440,
-   "name": "thenship",
-   "wait": 4000,
-   "noshot": true,
-   "js": "(async()=>{const a=document.querySelector('#chokepointDetails').children.length;location.hash='#markets';await new Promise(r=>setTimeout(r,1500));const b=document.querySelector('#chokepointDetails').children.length;location.hash='#markets/chokepoints';await new Promise(r=>setTimeout(r,3000));return JSON.stringify({a,b,after:document.querySelector('#chokepointDetails').children.length,trans:document.querySelector('#trSum').textContent,tr:[...document.querySelectorAll('#trTable tbody tr')].map(e=>e.textContent.slice(0,90))})})()"
-  },
-  {
-   "hash": "markets/chokepoints",
-   "w": 1440,
-   "name": "ship1440",
+   "name": "idx1440",
    "wait": 5000,
-   "js": "(()=>JSON.stringify({title:document.querySelector('#marketTitle').innerText,sub:document.querySelector('#marketSub').innerText,lad:document.querySelector('#cpLadder').innerText}))()"
+   "js": "(()=>JSON.stringify({note:document.querySelector('#indexBasis').innerText,heads:[...document.querySelectorAll('#mkIdx thead th')].filter(e=>e.offsetWidth).map(e=>e.innerText)}))()"
   },
   {
    "hash": "markets/commodities",
-   "w": 390,
-   "name": "com390",
-   "wait": 4000,
-   "full": false,
-   "js": "(()=>JSON.stringify({heads:[...document.querySelectorAll('#mkCom thead th')].filter(e=>e.offsetWidth).map(e=>e.innerText),note:document.querySelector('#commodityBasis').innerText,over:document.documentElement.scrollWidth}))()"
+   "w": 1024,
+   "name": "com1024f",
+   "wait": 5000
+  },
+  {
+   "hash": "markets/calendar",
+   "w": 1440,
+   "name": "cal1440",
+   "wait": 5000,
+   "js": "(async()=>{const a=document.querySelector('#marketAlsoList').innerHTML;const g=()=>[...document.querySelectorAll('#evAll li')].map(e=>e.innerText.replace(/\\s+/g,' ').slice(0,160));const x={t:document.querySelector('#marketTitle').innerText,s:document.querySelector('#marketSub').innerText,l:g()};location.hash='#markets';await new Promise(r=>setTimeout(r,1500));const li=document.querySelector('#marketAlsoList a');li.focus();const f0=document.activeElement===li;document.dispatchEvent(new Event('mena:prices'));const f1=document.activeElement===document.querySelector('#marketAlsoList a');location.hash='#markets/calendar';return JSON.stringify({...x,f0,f1})})()"
   }
  ],
  "ref": "claude/markets-overview",
- "id": "1798600363b"
+ "id": "1798600453b"
 }
