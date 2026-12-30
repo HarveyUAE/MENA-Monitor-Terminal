@@ -1266,7 +1266,7 @@
       const color = TAG_COLORS[item.tag] || LAYERS.find(layer=>layer[0]===item.layer)?.[3] || "#4fc3cf";
       const until = arrivals.get(item.id);
       const ring = until ? `<circle aria-hidden="true" class="arrival-ring" style="animation-delay:${until-Date.now()-6000}ms" cx="${x}" cy="${y}" r="7"/>` : "";
-      const marker = `${ring}<circle cx="${x}" cy="${y}" r="${item.event?5:2.8}" fill="${color}"><title>${esc(plainTitle(item))} · ${esc(item.where || "approximate location")}</title></circle>`;
+      const marker = `${ring}<circle cx="${x}" cy="${y}" r="${item.event?5:2.8}" fill="${color}"><title>${esc(plainTitle(item))}${noticeNumber(item.title) ? ` · UKMTO notice ${esc(noticeNumber(item.title).replace("#", ""))}` : ""} · ${esc(item.where || "approximate location")}</title></circle>`;
       return url ? `<a href="${esc(url)}"${coverage?"":' target="_blank" rel="noopener"'} aria-label="${esc(item.title)}">${marker}</a>` : marker;
     }).join("");
     // A refresh redraws the map: a keyboard reader on one of its links stays there.

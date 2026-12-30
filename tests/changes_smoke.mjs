@@ -89,7 +89,8 @@ async function openDesk(page) {
         ...source, checkedAt: new Date().toISOString(),
         events: LAST_DAY_RECORDS.map(({ id, title, hours }) => {
           const at = new Date(Date.now() - hours * 3600e3).toISOString();
-          return { ...sample, id, title, publishedAt: at, firstSeenAt: at, updatedAt: at, materialReportAt: at };
+          // Each is an incident of its own: two records with the sample's own time of attack would be one incident issued twice.
+          return { ...sample, id, title, publishedAt: at, firstSeenAt: at, updatedAt: at, materialReportAt: at, reports: sample.reports.map(r => ({ ...r, eventAt: at })) };
         }),
       } }));
       await page.addInitScript(() => {
