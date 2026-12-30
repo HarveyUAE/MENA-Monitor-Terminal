@@ -857,27 +857,6 @@
     "indicator": "Tankers struck in Hormuz (month to date)"
    }
   },
-  "7157b4e52d495c93091e": {
-   "evidenceVersion": "f615467b05baa4621ace",
-   "generatedAt": "2026-12-29T13:58:37Z",
-   "model": "openai/gpt-6-luna",
-   "what": {
-    "text": "Al Jazeera English reports that former Israeli prime minister Naftali Bennett submitted a bill to designate Qatar an “enemy state”; he alleged Qatar was running a worldwide propaganda campaign against Israel but offered no evidence.",
-    "refs": [
-     "71776fcd0e6eb540dfa8"
-    ]
-   },
-   "why": {
-    "text": "If the bill advances, it could increase scrutiny of Qatar-related transactions in sanctions screening, though the report does not say it would impose sanctions.",
-    "refs": [
-     "71776fcd0e6eb540dfa8"
-    ]
-   },
-   "watch": {
-    "text": "Check whether the bill advances in Israel’s legislature.",
-    "refs": []
-   }
-  },
   "a3e8bb88c14be5204168": {
    "evidenceVersion": "6541a9a2f576bf6ceb1a",
    "generatedAt": "2026-12-29T17:30:41Z",
@@ -1241,39 +1220,6 @@
     "indicator": "Tankers struck in Hormuz (month to date)"
    }
   },
-  "848c078df8c2a02c605f": {
-   "evidenceVersion": "04c774a17f3765cd5e69",
-   "generatedAt": "2026-12-30T14:30:38Z",
-   "model": "openai/gpt-6-luna",
-   "what": {
-    "text": "Al Jazeera English reports that experts say Cuba likely has some capability to disrupt shipping lanes but lacks the will to do so.",
-    "refs": [
-     "35a52f255b482218001e"
-    ]
-   },
-   "why": {
-    "text": "Any potential disruption could matter for shipping, but the report says experts see little will to act.",
-    "refs": [
-     "35a52f255b482218001e"
-    ]
-   },
-   "watch": {
-    "text": "Check for further reporting on Cuba’s shipping capabilities or intentions.",
-    "refs": []
-   },
-   "implications": {
-    "scenario": "redsea",
-    "deskAsOf": "30 Dec 2026",
-    "countries": [],
-    "note": {
-     "text": "The report’s assessment of Cuba’s potential to disrupt shipping could bear on monitoring commercial transits through Bab el-Mandeb.",
-     "refs": [
-      "35a52f255b482218001e"
-     ]
-    },
-    "indicator": "Bab el-Mandeb commercial transits per day (JMIC)"
-   }
-  },
   "67ea8048daf6342bdbf0": {
    "evidenceVersion": "0f4fa2c9ebf13d2655be",
    "generatedAt": "2026-12-30T15:30:41Z",
@@ -1310,7 +1256,7 @@
  },
  "storySimilarity": {
   "model": "openai/text-embedding-3-small",
-  "at": 1798662267.242524,
+  "at": 1798662646.872332,
   "keys": [
    "ed22520f01654bbd8079e89fa741e032d1799e9c9e5342c1bc318499526b22b9",
    "5f8a587d12b33e679e4a2255d33f2d8adefdc2dc2b4c0365e534fafd8f0297a0",
@@ -1326,6 +1272,7 @@
    "f528494080d10c52a79c1d10237750ba4eed078e4df9829ddde16c4cd553ccef",
    "8b35f9da40d65a138a3735c4c4e23990fb075798182315cd4558f0251098c5c6",
    "e35559a84a41180561e3c0ae7496539e9292780ee885f52e00b41fd49f039ca0",
+   "69fcd856525acf0e69569930fabddaa6a77f72ff5996be470facb389fe96fa0d",
    "9d1b4a3c0ea68c891fbc03c97cd8494e58cb0305ed83aed3484c1ca219dbaf46",
    "df66be2bd45765607fd3cb69ad9518d4b1bb6130bbb1ec836ecb328c84cbab39",
    "64ee7569bfa61b233277ff81485cf60de55e927d69c84fc0c4ac051f7396fa33",
@@ -1336,7 +1283,6 @@
    "cefe147a62d6fa592feac4e5d5c0e72ecb4c09554e2fc3d9d30cad5a0414ee6a",
    "995a6aa197323d8f09a4f838707e49300b76ae2dc870e1dda6c07e6e65a70455",
    "bd30833dccfb27a05076cb43ed31ca97e717659c5c27a9aeff7e619fa4b4a108",
-   "5ab7e5b15a2cea2afce402ebb117b33c7e0467c70d5c576a9b80b802540df221",
    "3bced86d5ce6b8f45b3cb6b228e177f2b49b50582b983dba36fdeca900bf186a",
    "1a24655e87b3152a5a1d25ba4c49e509a92c087682aa9024b661fd6ae1404eea",
    "bf143a9621102788066cc38d33afa9853409e89e98a8887623bd46dbcca1daf9",
@@ -1362,6 +1308,8 @@
    "1c582ffa5e7686ab52d7cfe8bcaa69eba049462f7851b3cf7df23e3add913d88",
    "f899b1f26120666363169ab0641c07c79b4eba8ee4810ded1303dad8c85965e0",
    "d5a76c67700d8ed601f5508afec79bef10fa4da76b7848d751c21ec9a8d98aef",
+   "fa6cddd2560289fb67e4f5a414ecef4e202537099798ced7d32d28a64ec5f7f0",
+   "ef9772bfd21d4138053bb3dc6e974f0173ac62f21e0418f79c9c1ab8e32173f2",
    "c228ed687f2b5ce07c58cc4585eed88a4831df581a0f47b909d0cd2a5fe74518",
    "1a10ba335e21175f5e717f9e133254b9463fe07f28fa30403ccdeeb3f77f8f0c",
    "9813f2047488e726a9a76d898a39e171d0596c6f7dc13ecb5229b45f2426339b",
@@ -1369,15 +1317,13 @@
    "d89df8bf6665fc25725649c0a50b8198d4058ffa8066f4ef57cbcf0031adaefb",
    "c48f03f354e25d731c75604675b5b70e31c0f318dfb1216cf45c1a9f6eac5209",
    "55f893aefd45a1d0b5883fe7bb63744c504747c02683b513570b95a6694e7ffd",
-   "393aa28ca349940ba770868de21200a5032a12758d0d0425488e23f4908a287e",
-   "0ddf75e87560acc31b8041331b50abb0849b9d1dcc17f751a8ed0c9ba8eb1b79",
-   "f721d3f120087a0c04febdd46480a1f64e3f9e5ef4e09610435128f6ad6e43e0"
+   "393aa28ca349940ba770868de21200a5032a12758d0d0425488e23f4908a287e"
   ],
   "edges": [
    [
     3,
     34,
-    0.8682
+    0.8681
    ],
    [
     9,
@@ -1390,11 +1336,6 @@
     0.8065
    ],
    [
-    9,
-    59,
-    0.7989
-   ],
-   [
     3,
     8,
     0.7936
@@ -1405,24 +1346,14 @@
     0.7886
    ],
    [
-    10,
-    59,
-    0.7783
-   ],
-   [
-    22,
+    23,
     49,
     0.7354
    ],
    [
-    11,
-    59,
-    0.7337
-   ],
-   [
     29,
     44,
-    0.7312
+    0.7311
    ],
    [
     3,
@@ -1432,22 +1363,22 @@
    [
     8,
     34,
-    0.7262
+    0.7257
    ],
    [
     1,
     48,
-    0.7196
+    0.7197
    ],
    [
-    15,
+    16,
     30,
     0.7139
    ],
    [
-    22,
+    23,
     42,
-    0.686
+    0.6861
    ],
    [
     2,
@@ -1456,7 +1387,7 @@
    ],
    [
     13,
-    21,
+    22,
     0.6845
    ],
    [
@@ -1467,7 +1398,7 @@
    [
     27,
     48,
-    0.667
+    0.6669
    ],
    [
     1,
@@ -1475,14 +1406,19 @@
     0.6538
    ],
    [
-    22,
+    14,
+    44,
+    0.6532
+   ],
+   [
+    23,
     31,
     0.6531
    ],
    [
     42,
     49,
-    0.6515
+    0.6514
    ],
    [
     38,
@@ -1491,43 +1427,33 @@
    ],
    [
     3,
-    21,
+    22,
     0.6484
    ],
    [
     31,
-    51,
-    0.6375
+    53,
+    0.6376
    ],
    [
-    0,
-    13,
-    0.6358
-   ],
-   [
-    15,
-    22,
-    0.6347
+    16,
+    23,
+    0.6348
    ],
    [
     37,
     38,
-    0.6344
-   ],
-   [
-    2,
-    24,
-    0.6334
+    0.6345
    ],
    [
     28,
     31,
-    0.6327
+    0.6328
    ],
    [
-    24,
-    25,
-    0.6326
+    0,
+    13,
+    0.6311
    ],
    [
     2,
@@ -1535,9 +1461,14 @@
     0.6286
    ],
    [
+    35,
+    50,
+    0.6265
+   ],
+   [
     13,
     34,
-    0.6253
+    0.6255
    ],
    [
     1,
@@ -1547,7 +1478,7 @@
    [
     1,
     42,
-    0.6189
+    0.619
    ],
    [
     29,
@@ -1555,14 +1486,9 @@
     0.6173
    ],
    [
-    24,
-    48,
-    0.6156
-   ],
-   [
-    21,
+    22,
     34,
-    0.6138
+    0.6145
    ],
    [
     30,
@@ -1580,24 +1506,19 @@
     0.6089
    ],
    [
-    15,
+    16,
     42,
-    0.6063
+    0.6064
    ],
    [
     25,
     26,
-    0.602
+    0.6019
    ],
    [
     48,
     49,
     0.6012
-   ],
-   [
-    35,
-    57,
-    0.6001
    ]
   ]
  }
