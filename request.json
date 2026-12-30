@@ -1,50 +1,135 @@
 {
  "shots": [
   {
-   "hash": "markets",
+   "hash": "tv",
    "w": 1440,
-   "name": "overview-1440"
+   "name": "live-tv-1440"
   },
   {
-   "hash": "markets",
+   "hash": "tv",
    "w": 390,
-   "name": "overview-390"
+   "name": "live-tv-390"
   },
   {
-   "hash": "markets/commodities",
+   "hash": "following",
+   "w": 1440,
+   "name": "watchlist-empty-1440"
+  },
+  {
+   "hash": "following",
    "w": 390,
-   "name": "commodities-390"
+   "name": "watchlist-empty-390"
   },
   {
-   "hash": "markets/commodities",
+   "hash": "alerts",
    "w": 1440,
-   "name": "commodities-1440"
+   "name": "alerts-1440"
   },
   {
-   "hash": "markets/chokepoints",
-   "w": 1440,
-   "name": "chokepoints-1440"
-  },
-  {
-   "hash": "markets/chokepoints",
+   "hash": "alerts",
    "w": 390,
-   "name": "chokepoints-390"
+   "name": "alerts-390"
   },
   {
-   "hash": "markets/commodities",
+   "hash": "ask",
    "w": 1440,
-   "name": "fx-1440",
-   "js": "(()=>{const s=document.getElementById('commodityFilter');s.value='fx';s.dispatchEvent(new Event('change'))})()"
+   "name": "ask-1440"
+  },
+  {
+   "hash": "ask",
+   "w": 390,
+   "name": "ask-390"
+  },
+  {
+   "hash": "method",
+   "w": 1440,
+   "name": "method-1440"
+  },
+  {
+   "hash": "method",
+   "w": 390,
+   "name": "method-390"
+  },
+  {
+   "hash": "method/freshness",
+   "w": 1440,
+   "name": "method-freshness-1440"
+  },
+  {
+   "hash": "method/freshness",
+   "w": 390,
+   "name": "method-freshness-390"
+  },
+  {
+   "hash": "method/sources",
+   "w": 1440,
+   "name": "method-sources-1440"
+  },
+  {
+   "hash": "method/sources",
+   "w": 390,
+   "name": "method-sources-390"
+  },
+  {
+   "hash": "method/about",
+   "w": 1440,
+   "name": "method-about-1440"
+  },
+  {
+   "hash": "method/about",
+   "w": 390,
+   "name": "method-about-390"
+  },
+  {
+   "hash": "following",
+   "w": 1440,
+   "name": "watchlist-1440",
+   "store": {
+    "menaWatchlist.v1": "{\"countries\": [\"KW\"], \"theatres\": [], \"chokepoints\": [\"hormuz\"], \"keywords\": [\"OFAC\"], \"sectors\": [], \"searches\": []}"
+   }
+  },
+  {
+   "hash": "method",
+   "w": 1440,
+   "name": "method-open-1440",
+   "js": "document.querySelectorAll('.view:not([hidden]) details').forEach(d=>d.open=true)"
+  },
+  {
+   "hash": "alerts",
+   "w": 1440,
+   "name": "alerts-open-1440",
+   "js": "document.querySelectorAll('.view:not([hidden]) details').forEach(d=>d.open=true)"
+  },
+  {
+   "hash": "following",
+   "w": 390,
+   "name": "watchlist-390",
+   "store": {
+    "menaWatchlist.v1": "{\"countries\": [\"KW\"], \"theatres\": [], \"chokepoints\": [\"hormuz\"], \"keywords\": [\"OFAC\"], \"sectors\": [], \"searches\": []}"
+   }
+  },
+  {
+   "hash": "method",
+   "w": 390,
+   "name": "method-open-390",
+   "js": "document.querySelectorAll('.view:not([hidden]) details').forEach(d=>d.open=true)"
+  },
+  {
+   "hash": "alerts",
+   "w": 390,
+   "name": "alerts-open-390",
+   "js": "document.querySelectorAll('.view:not([hidden]) details').forEach(d=>d.open=true)"
   }
  ],
  "smokes": [
-  "workspaces_smoke",
-  "quote_integrity_smoke",
-  "landing_visuals_smoke",
-  "market_study_smoke",
-  "signals_smoke",
-  "desk_smoke"
+  "monitor_smoke",
+  "explanations_smoke",
+  "implications_smoke",
+  "official_records_smoke",
+  "alerts_search_tv_smoke",
+  "lazy_views_smoke",
+  "notes_smoke"
  ],
- "ref": "claude/markets-overview",
- "id": "1798602584b"
+ "ref": "claude/last-tabs",
+ "id": "1798603215b"
 }
