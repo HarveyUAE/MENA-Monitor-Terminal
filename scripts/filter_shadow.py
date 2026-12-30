@@ -171,12 +171,14 @@ def on_wire(title, kept):
 def labelled(key, send=post_json, deadline=math.inf):
     """The model against the headlines an editor has labelled. The rules were tuned on these, so their own score means nothing here."""
     cases = json.loads(LABELLED.read_text(encoding="utf-8"))
-    done, _, tokens, outcome = judge_all({str(i): c for i, c in enumerate(cases)}, key, send, deadline=deadline)
-    rows = [(cases[int(i)]["expect"] == "keep", a["p"]) for i, a in done.items()]
+    done, refused, tokens, outcome = judge_all({str(i): c for i, c in enumerate(cases)}, key, send, deadline=deadline)
+    # A refused headline would not have reached the reader, so it counts as dropped.
+    rows = [(cases[int(i)]["expect"] == "keep", p) for i, p in [*((i, a["p"]) for i, a in done.items()), *((i, 0) for i in refused)]]
     table = {str(cut): {"wantedKept": sum(w and p >= cut for w, p in rows), "unwantedKept": sum(not w and p >= cut for w, p in rows)}
              for cut in (0.2, 0.5, 0.8)}
-    return {"wanted": sum(w for w, _ in rows), "unwanted": sum(not w for w, _ in rows), "atCut": table, "outcome": outcome,
-            "passed": table["0.5"]["wantedKept"] >= PASS * sum(w for w, _ in rows) and table["0.5"]["unwantedKept"] <= 0.5 * sum(not w for w, _ in rows)}, tokens
+    wanted, unwanted, half = sum(w for w, _ in rows), sum(not w for w, _ in rows), table["0.5"]
+    return {"wanted": wanted, "unwanted": unwanted, "refused": len(refused), "atCut": table, "outcome": outcome,
+            "passed": len(rows) == len(cases) and half["wantedKept"] >= PASS * wanted and half["unwantedKept"] <= 0.5 * unwanted}, tokens
 
 
 def record(folder, now, calls, tokens):
@@ -238,14 +240,14 @@ def run(data, now, key, holds, send=post_json, collect=gather):
         left -= tokens * USD_PER_TOKEN
         if tokens:   # before anything else can fail
             record(folder, now, calls, tokens)
-        if calls and not state["started"]:   # the week starts with the first answer, not with a refused account
+        if state["labelled"]["passed"] and not state["started"]:   # the week starts when live reports do
             state["started"] = now.isoformat(timespec="seconds")
         write_json(path, state, indent=1)
     first = tokens
     outcome, new, seen, reached, tried = state.get("labelled", {}).get("outcome", "ok"), {}, {}, 0, 0
     if outcome == "ok" and not state["labelled"]["passed"]:
         outcome = "the model did poorly on the labelled headlines, so the trial is on hold"
-    elif calls or outcome == "ok":
+    elif outcome == "ok":   # an incomplete check is repeated on the next run, before any live report
         health = json.loads((data / "feed.json").read_text(encoding="utf-8")).get("health") or {}
         seen, reached, tried = collect(now, health, holds)
         rows = choose(seen, state["judged"])

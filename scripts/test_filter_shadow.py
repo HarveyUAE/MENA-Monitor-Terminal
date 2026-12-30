@@ -154,3 +154,19 @@ def test_a_poor_labelled_score_holds_the_trial(data, p):
     out = trial.run(data, NOW, "k", wire.Holds(), lambda *a, **k: reply(p=p), never)
     assert "on hold" in out["outcome"] and "Labelled headlines" in trial.report(out)
     assert "on hold" in trial.run(data, NOW + timedelta(hours=4), "k", wire.Holds(), never, never)["outcome"]
+
+
+def test_an_incomplete_or_refused_check_never_reaches_live_reports(data):
+    never = lambda *a, **k: pytest.fail("went on")
+    asked = []
+
+    def one_timeout(url, payload, headers, timeout):
+        asked.append(1)
+        if len(asked) == 20:
+            raise DraftError("TimeoutError: no reply")
+        return reply(0.1 if payload["input"] in UNWANTED else 0.9)
+
+    assert "1 failed" in trial.run(data, NOW, "k", wire.Holds(), one_timeout, never)["outcome"]
+    assert json.loads((data / "filter-shadow.json").read_text())["started"] == ""
+    refusal = {"answers": [{"type": "refusal", "name": "relevant"}], "usage": {"input_tokens": 50}}
+    assert "on hold" in trial.run(data, NOW, "k", wire.Holds(), lambda *a, **k: refusal, never)["outcome"]

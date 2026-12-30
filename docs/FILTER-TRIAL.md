@@ -7,8 +7,8 @@ For one week, [filter_shadow.py](../scripts/filter_shadow.py) asks OpenAI's [Dec
 - Every four hours it reads the feeds with the collector's own code, and notes each verdict of the relevance rules. Reports that other checks remove first (expired, blocked outlets, features) are not covered.
 - It judges up to 250 dropped and 150 kept reports it has not seen, in an order set by a hash. Only the public headline, outlet and short summary are sent.
 - Each report gets a relevance probability, a kind and a seriousness from 0 to 4.
-- The first run also scores the model on the 90 labelled headlines in [news-relevance.json](../tests/fixtures/news-relevance.json). The rules were tuned on those, so their own score there proves nothing. If the model keeps fewer than 90% of the wanted headlines, or more than half of the unwanted ones, the trial holds there and judges no live reports.
-- It stops seven days after the first answer from the model, and on 10 January 2027 at the latest.
+- The first run also scores the model on the 90 labelled headlines in [news-relevance.json](../tests/fixtures/news-relevance.json). The rules were tuned on those, so their own score there proves nothing. If the model keeps fewer than 90% of the wanted headlines, or more than half of the unwanted ones, the trial holds there and judges no live reports. An incomplete check is repeated on the next run. To test again after changing the questions or the model, delete `data/filter-shadow.json`.
+- It stops seven days after the model passes that check, and on 10 January 2027 at the latest.
 
 ## Limits
 
