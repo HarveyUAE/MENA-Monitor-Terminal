@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-30T04:16:00Z",
+ "generated": "2026-12-30T04:31:00Z",
  "alerts": [
   {
    "key": "8928dca48f",
@@ -580,20 +580,20 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 4,
+    "newsrooms": 5,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Gulf News",
-     "Gulf Business"
+     "The National"
     ],
-    "outlets": 4,
+    "outlets": 5,
     "origins": 0,
-    "independentCount": 4,
+    "independentCount": 5,
     "provenance": true,
     "reactions": 1,
     "contestChecked": true,
-    "label": "Corroborated by 4 newsrooms"
+    "label": "Corroborated by 5 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
@@ -767,9 +767,9 @@
    "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNZUo2dTJEZE9hVEpnZmlYY25NaW5FQmFVUTdsbThWcTNjczh4LXdTdzVXRmhGOXotMlRSQWg3bzdZWUpySzNQcDZkUG0ta04wRGZLcU5EeExDakNDQWNDbXZRSmFZVm8wenExNXN0NzhrbUV2emwxZ2x0aWcyZlU4ZDgzOUJiS1ctUE9pUGtybDlTN3Mxb0V4WEZWajd1VGk1eG9BNE4yRU11YlpFZDEw0gG0AUFVX3lxTE9MNW45d1JiZ19LdU5sOUktUkdHenFGZ3M2UWt0RnZ1NmpyMFBNcnZqazJJOTRLdTZnaS1XVUl0NDdtNV84MHZRdXBvOVg1WUFLVnB6YnJTTlI0NW5ISEFDdnVYcy00WkVTN3gtTlZjaGs5STlTWlQyUE5jd3pVdEpPU0dFcURPTW8xeUJ0NHhCVVZ2dG5XdjVWcWYwUFJxVEZFbDlpeGlydDFvbHZUbzlQYjVaNA?oc=5"
   },
   {
-   "key": "1b8f4b3604",
+   "key": "61a4ac86b7",
    "eventId": "1b8f4b3604",
-   "title": "Projectile explodes near tanker off Iraq's Faw",
+   "title": "Explosion reported near oil tanker off Iraq’s Al-Faw peninsula",
    "theatre": "iraq",
    "tag": "Shipping",
    "countries": [
@@ -779,27 +779,28 @@
    ],
    "severity": 4,
    "evidence": {
-    "status": "reported",
-    "newsrooms": 3,
+    "status": "attributed",
+    "newsrooms": 2,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Shafaq News",
-     "IraqiNews"
+     "IraqiNews",
+     "Yemen Online"
     ],
-    "outlets": 4,
+    "outlets": 3,
     "origins": 0,
-    "independentCount": 3,
+    "speaker": "Explosion",
+    "independentCount": 2,
     "provenance": true,
     "contestChecked": true,
-    "label": "Reported by 3 newsrooms · unconfirmed"
+    "label": "Attributed to Explosion, not independently confirmed"
    },
    "phase": "sustained",
    "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-29T12:14:45Z",
+   "label": "",
+   "first": "2026-12-29T12:27:23Z",
    "updated": "2026-12-29T18:47:27Z",
-   "url": "https://shafaq.com/en/Security/Projectile-explodes-near-tanker-off-Iraq-s-Faw"
+   "url": "https://www.iraqinews.com/iraq-war/explosion-reported-near-oil-tanker-off-iraqs-al-faw-peninsula/"
   },
   {
    "key": "8bdaec8994",
