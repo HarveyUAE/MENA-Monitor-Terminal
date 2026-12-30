@@ -1,68 +1,41 @@
 {
  "shots": [
   {
-   "hash": "theatres",
-   "w": 1440,
-   "name": "theatres"
-  },
-  {
-   "hash": "signals",
-   "w": 1440,
-   "name": "tl-open",
-   "full": false
-  },
-  {
    "hash": "wires",
    "w": 1440,
-   "name": "stories-rs",
-   "js": "(()=>{const o=[...document.querySelectorAll('#feed .sc, #feed article')].map(e=>e.innerText.replace(/\\s+/g,' ').slice(0,230));return JSON.stringify(o)})()",
-   "noshot": true
+   "name": "stories-all",
+   "noshot": true,
+   "wait": 4000,
+   "js": "(async()=>{document.querySelectorAll('#feed button').forEach(b=>{if(/^Show \\d+ more/.test(b.textContent.trim()))b.click()});const st=document.createElement('style');st.textContent='#feed > .sc{content-visibility:visible!important}';document.head.append(st);await new Promise(r=>setTimeout(r,1500));return [...document.querySelectorAll('#feed .sc')].map(e=>e.innerText.replace(/\\s+/g,' ')).filter(t=>/tanker|UKMTO|ship reported|Mocha|Gaza death/i.test(t)).map(t=>t.slice(0,110)+' ... '+t.slice(-150)).join('\\n')})()"
   },
   {
-   "hash": "countries",
+   "hash": "wires/latest",
    "w": 1440,
-   "name": "cd-gcc",
-   "js": "(()=>{const s=[...document.querySelectorAll('select')].find(x=>[...x.options].some(o=>/Economy/.test(o.text)));s.value=[...s.options].find(o=>/Economy/.test(o.text)).value;s.dispatchEvent(new Event('change',{bubbles:true}));const b=[...document.querySelectorAll('button')].find(b=>b.textContent.trim()==='GCC');b.click();return document.getElementById('countryHeading').textContent})()"
-  },
-  {
-   "hash": "countries",
-   "w": 390,
-   "name": "cd-gulf-390",
-   "js": "(()=>{const s=[...document.querySelectorAll('select')].find(x=>[...x.options].some(o=>/Economy/.test(o.text)));s.value=[...s.options].find(o=>/Economy/.test(o.text)).value;s.dispatchEvent(new Event('change',{bubbles:true}));const b=[...document.querySelectorAll('button')].find(b=>b.textContent.trim()==='Gulf');b.click();return document.getElementById('countryHeading').textContent})()"
+   "name": "wire-foot",
+   "noshot": true,
+   "js": "(()=>[document.querySelector('[data-wire-state]')?.textContent,document.getElementById('footUpdated')?.textContent,location.hash].join(' | '))()"
   },
   {
    "hash": "brief",
    "w": 390,
-   "name": "brief-open-390",
-   "js": "document.querySelectorAll('details').forEach(d=>{if(/Red herrings|In figures|Watch in/.test(d.querySelector('summary')?.textContent||''))d.open=true})"
+   "name": "brief-red",
+   "js": "(async()=>{const e=[...document.querySelectorAll('h2,h3,summary,button')].filter(x=>/^Red herrings/.test(x.textContent.trim()));e.forEach(x=>x.click());await new Promise(r=>setTimeout(r,500));const c=e[0]?.closest('.card,section,details');return (c?.innerText||'')+' ## toc: '+[...document.querySelectorAll('select option')].map(o=>o.text).filter(t=>/radar|herring/i.test(t)).join(',')})()",
+   "noshot": true
   },
   {
-   "hash": "overview",
-   "w": 390,
-   "name": "today-390b"
-  },
-  {
-   "hash": "overview",
+   "hash": "following/saved",
    "w": 1440,
-   "name": "today-main",
-   "js": "(()=>[...document.querySelectorAll('section,.panel')].filter(e=>/Main developments/.test(e.innerText)).slice(-1)[0]?.innerText)()",
+   "name": "savedbriefs",
    "full": false
   },
   {
-   "hash": "method",
+   "hash": "signals",
    "w": 1440,
-   "name": "method-audit",
-   "js": "(()=>{document.querySelectorAll('details').forEach(d=>d.open=true);return [...document.querySelectorAll('details')].filter(d=>/Feed audit|News feeds/.test(d.querySelector('summary')?.textContent||'')).map(d=>d.textContent.replace(/\\s+/g,' ').slice(0,900)).join('\\n##\\n')})()",
-   "noshot": true
-  },
-  {
-   "hash": "official",
-   "w": 1440,
-   "name": "off",
-   "js": "(()=>document.body.innerText.slice(0,200))()",
-   "noshot": true
+   "name": "tl-hormuz",
+   "full": false,
+   "js": "(async()=>{const s=[...document.querySelectorAll('select')].find(x=>[...x.options].some(o=>/All topics/.test(o.text))&&x.offsetParent);s.value=[...s.options].find(o=>/Hormuz/.test(o.text)).value;s.dispatchEvent(new Event('change',{bubbles:true}));await new Promise(r=>setTimeout(r,800));return [...document.querySelectorAll('h1,h2,p')].filter(e=>e.offsetParent&&/developments? in/.test(e.textContent)).map(e=>e.textContent).join('|')})()"
   }
  ],
  "ref": "83451492f92e0ce7aaca720dc340a976a2b8f406",
- "id": "1798605104"
+ "id": "1798605253"
 }
