@@ -232,6 +232,13 @@
     const clock=new Intl.DateTimeFormat("en-GB",{timeZone:v.zone,hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
     return clock.format(now)>=v.close;
   }
+  /* How many trading days an exchange has finished since a close, up to now or to the end of another day. */
+  function missedSessions(id,from,to=Date.now()){
+    const end=typeof to==="string"?Date.parse(to+"T23:59:00Z"):to;let n=0;
+    if(!Object.hasOwn(venues,id)||!Number.isFinite(dateStamp(from)))return Infinity;
+    for(let stamp=dateStamp(from)+day;stamp<=end;stamp+=day)if(completed(id,stamp,end))n++;
+    return n;
+  }
   function equityEvidence(row,now=Date.now()){
     const {id,date,value}=row,v=Object.hasOwn(venues,id)?venues[id]:null;
     const seen=new Set(),history=new Map();
@@ -263,5 +270,5 @@
     return {last,prev,base,baseSource:base?known[2]:null,baseUrl:base?known[3]:null,archive:[...history.values()],validLevel};
   }
 
-  root.MenaObservations={creditEvidence,issuanceEvidence,equityEvidence,exactValue,validRule,contractLabel,quoteStatus,shownStatus,freshness,quote,futures,evaluate,hormuzTransit,dateStamp,horizons,periodNote,comparison,eventStudy,quoteTime,price};
+  root.MenaObservations={creditEvidence,issuanceEvidence,equityEvidence,exactValue,validRule,contractLabel,missedSessions,quoteStatus,shownStatus,freshness,quote,futures,evaluate,hormuzTransit,dateStamp,horizons,periodNote,comparison,eventStudy,quoteTime,price};
 })(globalThis);

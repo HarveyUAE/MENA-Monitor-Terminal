@@ -96,7 +96,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <meta name="mena-worker" content="https://mena-desk.mena-terminal.workers.dev">
 <meta name="mena-turnstile" content="">
 <!-- styles: situation.css map.css base.css terminal.css overlays.css reading.css theatre-guides.css changes.css tv.css compact.css news-nav.css story.css markets.css workspace.css news.css today-dense.css today-hub.css edition.css edition-today.css edition-news.css edition-analysis.css navigation-refine.css pulse.css redesign-news.css redesign-reader.css today-layout.css today-glance.css design-system.css compact-pages.css today-lead.css analysis-pages.css -->
-<link rel="stylesheet" href="site.css?v=0a0f21b9">
+<link rel="stylesheet" href="site.css?v=1ce1f1ea">
 <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -407,7 +407,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
       <div class="market-comparisons"><button type="button" class="btn sm" data-commodity-chart="compare">Compare oil</button><button type="button" class="btn sm" data-commodity-chart="gas">Compare gas</button></div>
     </section>
     <section id="marketIndices" class="card an-p" data-desk="markets" aria-labelledby="marketEquitiesTitle">
-      <div class="ch"><h2 id="marketEquitiesTitle">Gulf and Egypt stocks</h2><small id="indexDate"></small><a class="more" href="#markets/indices">All indices</a><select class="btn sm" id="indexOrder" aria-label="Sort regional indices"><option value="default">Usual order</option><option value="gain">Biggest gains first</option><option value="loss">Biggest falls first</option><option value="recent">Latest close first</option></select></div>
+      <div class="ch"><h2 id="marketEquitiesTitle">Gulf and Egypt stocks</h2><small id="indexDate"></small><a class="more" href="#markets/indices">All indices</a><select class="btn sm" id="indexOrder" aria-label="Sort regional indices"><option value="default">Sort: usual order</option><option value="gain">Biggest gains first</option><option value="loss">Biggest falls first</option><option value="recent">Latest close first</option></select></div>
       <table class="mkt an-table" id="mkIdx"><tbody><tr><td class="empty">Loading index closes…</td></tr></tbody></table>
       <p class="note" id="indexBasis">Verified closes only. A dash means one of the two closes is missing.</p>
     </section>
@@ -428,18 +428,18 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
       <p class="note">Measured from the last reading before the date. Day +1 and +7 use the first reading on that day or within three days after it. A move after an event is not proof that the event caused it.</p>
       <div id="marketStudyResults"><p class="mute">Loading observations…</p></div></div>
     </details>
-    <details class="card c12 dcard" id="marketTape" data-desk="snapshot"><summary class="ch"><h2>Other dated readings</h2><small>Shipping and currencies</small></summary><div class="tape" id="tape"><p class="empty">Loading indicators…</p></div></details>
+    <details class="card c12 dcard" id="marketTape" data-desk="snapshot"><summary class="ch"><h2>Other dated readings</h2><small>Shipping, currencies and growth</small></summary><div class="tape" id="tape"><p class="empty">Loading indicators…</p></div></details>
     <div class="c12" id="marketFinance" hidden><div class="grid">
     <section class="card c12 an-p" id="mkBreakevenCard" aria-labelledby="mkBeTitle"><div class="ch"><h2 id="mkBeTitle">Budget breakeven against Brent</h2><small id="mkBeSub"></small></div><table class="an-table mk-be" id="mkBreakeven"></table><p class="note" id="mkBeNote"></p></section>
-    <div class="card c12" data-desk="markets"><div class="ch"><h2>New bonds and sukuk</h2><p id="mkIssSum"></p></div><div class="scroll" tabindex="0" role="region" aria-label="Debt issuance tracker"><table class="an-table" id="mkIss"></table></div><p class="note" id="mkIssKey"></p></div>
-    <div class="card c7" data-desk="markets"><div class="ch"><h2 id="mkCreditTitle">Credit ratings</h2><small id="mkCreditNote"></small></div><div class="scroll" tabindex="0" role="region" aria-label="Credit and rating history"><table class="an-table" id="mkCredit"></table></div></div>
-    <div class="card c5" data-desk="markets"><div class="ch"><h2>What researchers say about Gulf debt</h2></div><ul class="mk-notes" id="mkAgg"></ul></div>
+    <div class="card c7" data-desk="markets"><div class="ch"><h2 id="mkCreditTitle">Credit ratings</h2><small class="pf-key" id="mkCreditKey"></small><small id="mkCreditNote"></small></div><div class="scroll" tabindex="0" role="region" aria-label="Credit and rating history"><table class="an-table" id="mkCredit"></table></div></div>
+    <div class="card c5" data-desk="markets"><div class="ch"><h2>What researchers say about Gulf debt</h2><small class="pf-key" id="mkAggKey"></small><small>Each counts its own way, so totals differ</small></div><ul class="mk-notes" id="mkAgg"></ul></div>
+    <div class="card c12" data-desk="markets"><div class="ch"><h2>New bonds and sukuk</h2><small class="pf-key" id="mkIssShut"></small><p id="mkIssSum"></p></div><div class="scroll" tabindex="0" role="region" aria-label="Debt issuance tracker"><table class="an-table" id="mkIss"></table></div><p class="mk-all" id="mkIssAll" hidden><button type="button" class="btn sm"></button></p><p class="note" id="mkIssKey"></p></div>
     </div></div>
     <div class="c12" id="marketChokepoints" hidden>
-      <section class="card an-p" id="straitStatus" aria-labelledby="straitStatusTitle"><div class="ch"><h2 id="straitStatusTitle">The three straits</h2></div><div id="cpLadder" data-desk="snapshot"></div></section>
+      <section class="card an-p" id="straitStatus" aria-labelledby="straitStatusTitle"><div class="ch"><h2 id="straitStatusTitle">The three straits</h2><small id="straitWeek"></small></div><div id="cpLadder" data-desk="snapshot"></div></section>
       <div id="chokepointDetails"></div>
-      <section class="card an-p" id="freightCard" aria-labelledby="freightTitle"><div class="ch"><h2 id="freightTitle">Container freight rates</h2></div><div id="freightRates" aria-live="polite">Loading rates…</div></section>
-      <details class="card dcard" id="trHolder" hidden><summary class="ch"><h2>Ship counts by source</h2><small id="trSum"></small></summary><p class="note" id="trNote"></p><div class="scroll" tabindex="0" role="region" aria-label="Chokepoint transits by source"><table class="t" id="trTable"></table></div></details>
+      <section class="card an-p" id="freightCard" aria-labelledby="freightTitle"><div class="ch"><h2 id="freightTitle">Container freight rates</h2><small class="pf-key" id="freightKey"></small><small id="freightDate"></small></div><table class="mkt an-table" id="freightRates"><tbody><tr><td class="empty">Loading rates…</td></tr></tbody></table><p class="note" id="freightNote"></p></section>
+      <details class="card dcard" id="trHolder" hidden><summary class="ch"><h2>Why ship counts differ</h2><small id="trSum"></small></summary><p class="note" id="trNote"></p><div class="scroll" tabindex="0" role="region" aria-label="Chokepoint transits by source"><table class="an-table" id="trTable"></table></div></details>
     </div>
   </div>
 </section>
@@ -965,23 +965,23 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <link rel="preload" href="ask-evidence.js?v=b8051a03" as="script">
 <link rel="preload" href="scenario-review.js?v=23ba4f29" as="script">
 <link rel="preload" href="weekly-pack.js?v=9b825fd7" as="script">
-<link rel="preload" href="market-observations.js?v=516c5248" as="script">
-<link rel="preload" href="commodities.js?v=295d9db3" as="script">
+<link rel="preload" href="market-observations.js?v=6e2bf29f" as="script">
+<link rel="preload" href="commodities.js?v=aadd6e1a" as="script">
 <link rel="preload" href="data-health.js?v=a2d2c01e" as="script">
 <link rel="preload" href="situation.js?v=02e10130" as="script">
 <link rel="preload" href="map-data.js?v=fc071ce5" as="script">
 <link rel="preload" href="map.js?v=e54033d4" as="script">
-<link rel="preload" href="today-hub.js?v=1768b369" as="script">
-<link rel="preload" href="page-answers.js?v=2c995eff" as="script">
+<link rel="preload" href="today-hub.js?v=d1659875" as="script">
+<link rel="preload" href="page-answers.js?v=16a800cc" as="script">
 <link rel="preload" href="today-more.js?v=41915ff3" as="script">
 <link rel="preload" href="start-view.js?v=20034652" as="script">
 <link rel="preload" href="situation-map.js?v=ecc0688f" as="script">
 <link rel="preload" href="situation-now.js?v=d44f5c8a" as="script">
-<link rel="preload" href="signals.js?v=fec8aab7" as="script">
+<link rel="preload" href="signals.js?v=a23944e4" as="script">
 <link rel="preload" href="official.js?v=e9978c60" as="script">
 <link rel="preload" href="mobile-nav.js?v=1f9fbcd8" as="script">
 <link rel="preload" href="phone-folds.js?v=656cd435" as="script">
-<link rel="preload" href="freight.js?v=13bedee8" as="script">
+<link rel="preload" href="freight.js?v=4416c09f" as="script">
 <!-- /preload -->
 <script>
 /* Page state the styles need, kept as classes on <html>. A page-level :has() rule restyles the whole page on every change. */
@@ -1029,19 +1029,19 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <script src="ask-evidence.js?v=b8051a03"></script>
 <script src="scenario-review.js?v=23ba4f29"></script>
 <script src="weekly-pack.js?v=9b825fd7"></script>
-<script src="market-observations.js?v=516c5248"></script>
-<script src="commodities.js?v=295d9db3"></script>
+<script src="market-observations.js?v=6e2bf29f"></script>
+<script src="commodities.js?v=aadd6e1a"></script>
 <script src="data-health.js?v=a2d2c01e"></script>
 <script src="situation.js?v=02e10130"></script>
 <script src="map-data.js?v=fc071ce5"></script>
 <script src="map.js?v=e54033d4"></script>
-<script src="today-hub.js?v=1768b369"></script>
-<script src="page-answers.js?v=2c995eff"></script>
+<script src="today-hub.js?v=d1659875"></script>
+<script src="page-answers.js?v=16a800cc"></script>
 <script src="today-more.js?v=41915ff3"></script>
 <script src="start-view.js?v=20034652" defer onerror="this.remove()"></script>
 <script src="situation-map.js?v=ecc0688f" defer></script>
 <script src="situation-now.js?v=d44f5c8a" defer></script>
-<script src="signals.js?v=fec8aab7" defer></script>
+<script src="signals.js?v=a23944e4" defer></script>
 <script src="official.js?v=e9978c60" defer></script>
 <script src="mobile-nav.js?v=1f9fbcd8" defer onerror="this.remove()"></script>
 <script src="phone-folds.js?v=656cd435" defer onerror="this.remove()"></script>
@@ -1499,7 +1499,7 @@ function renderSignals(){const el=$("signals");if(!el)return;const s=arr(snap?.s
 const KSHORT={brent:"Brent futures",hormuz:"Hormuz transits",strikes:"Ships struck",warrisk:"War-risk premium",jkm:"Asian LNG (JKM)",egp:"EGP per USD",irr:"Iran rial (open)",gccgdp:"GCC GDP 2026"};
 function marketLabel(x,labels=MK_LAB){
   // The Hormuz tile follows its source: IMF PortWatch counts every ship, older desk figures counted tankers only.
-  if(x.id==="hormuz")return /portwatch/i.test(x.source||"")?"Hormuz transits, all ships":x.label||labels.hormuz;
+  if(x.id==="hormuz")return /portwatch/i.test(x.source||"")?"Hormuz, ships with signals on":x.label||labels.hormuz;
   return labels[x.id]||x.label;
 }
 function marketTiming(x){
@@ -1635,7 +1635,7 @@ function renderTape(){
     const f=mkFacts(x),chart=quoteSeries(x),url=safeUrl(x.url);
     const content=`<span class="lab" title="${esc(x.label)}">${esc(marketLabel(x,KSHORT))}</span>
       <span class="num">${esc(x.value)}<small>${esc(x.unit)}</small></span>
-      <small class="kpi-obs">${esc([f.obsText||"Date unavailable",f.source,x.retained?"Retained":""].filter(Boolean).join(" · "))}${f.behind?`<span class="kpi-lag" title="${esc(f.lag)}"> · latest available</span>`:""}</small>`;
+      <small class="kpi-obs">${esc([f.obsText||"No date given",f.source,x.retained?"Retained":""].filter(Boolean).join(" · "))}${f.behind?`<span class="kpi-lag" title="${esc(f.lag)}"> · latest available</span>`:""}</small>`;
     const attrs=`class="kpi${/stale/i.test(x.note||"")?" stalek":""}" title="${esc([x.label,marketTiming(x),x.source].filter(Boolean).join(" · "))}"`;
     if(!chart)return url?`<a ${attrs} href="${esc(url)}" target="_blank" rel="noopener">${content}</a>`:`<div ${attrs}>${content}</div>`;
     return `<div ${attrs} data-kpi="${esc(x.id)}" tabindex="0" role="button"><span class="zoom" aria-hidden="true">⤢</span>${content}</div>`;
@@ -2114,7 +2114,13 @@ function renderChoke(){/* Chokepoint notes stop showing once they are more than 
   drawChoke();
 }
 /* Also on the Hormuz theatre page, which can be open before Markets has been. */
-function transitTable(tr=snap?.transits){return tr?`<thead><tr><th>Source</th><th>Scope</th><th>Count</th><th>vs own baseline</th></tr></thead><tbody>${arr(tr.sources).map(x=>`<tr><td>${safeUrl(x.url)?`<button class="fn fn-link" data-url="${esc(x.url)}" data-title="${esc(x.source)}">${esc(x.source)}</button>`:esc(x.source)}${x.via?`<div class="mute">${esc(x.via)}</div>`:""}</td><td>${esc(x.scope)}</td><td><b>${esc(x.value)}</b> <span class="mute">${esc(x.unit)}</span></td><td>${x.pct!=null?`<div style="display:flex;gap:6px;align-items:center"><div style="width:80px;height:8px;border-radius:4px;background:color-mix(in srgb,var(--mute) 18%,transparent)"><div style="width:${Math.min(100,x.pct)}%;height:8px;border-radius:4px;background:var(--bad)"></div></div><span>${esc(x.pct)}% of ${esc(x.baseline)}</span></div>`:'<span class="mute">no own baseline published</span>'}</td></tr>`).join("")}</tbody>`:""}
+function transitTable(tr=snap?.transits){
+  const rows=arr(tr?.sources).map(x=>{
+    const parts=String(x.via||"").split(/;\s*/),own=parts.find(p=>/%\s*(below|of|under)/i.test(p));   // a source's own comparison is not a note on where the count came from
+    return {...x,via:parts.filter(p=>p!==own).join("; "),against:x.pct!=null?`${x.pct}% of ${x.baseline}`:own?own.replace(/^.*?~?(\d+)%\s*(below|of|under)\s*(.*?)\s*(\(own estimate\))?$/i,(_,n,how,what,est)=>`about ${n}% ${how} ${what}${est?", its own estimate":""}`):""};
+  }),based=rows.some(x=>x.against);
+  return rows.length?`<thead><tr><th scope="col">Source</th><th scope="col">What it counts</th><th scope="col">Count</th>${based?'<th scope="col">Against its own usual</th>':""}</tr></thead><tbody>${rows.map(x=>`<tr><th scope="row">${safeUrl(x.url)?`<button class="fn fn-link" data-url="${esc(x.url)}" data-title="${esc(x.source)}">${esc(x.source)}</button>`:esc(x.source)}${x.via?` <small>${esc(x.via)}</small>`:""}</th><td>${esc(x.scope)}</td><td><b>${esc(x.value)}</b> <small>${esc(x.unit)}</small></td>${based?`<td>${x.against?esc(x.against):'<span class="mute">–</span>'}</td>`:""}</tr>`).join("")}</tbody>`:"";
+}
 function drawChoke(){
   if(later("markets",drawChoke))return;
   const {C,names}=chokeNotes();
@@ -2126,21 +2132,24 @@ function drawChoke(){
   const rows=Object.keys(names).filter(k=>C[k]).map(k=>{
     const c=C[k],reading=MenaCountryRisk.routeReading(snap,k),known=Boolean(reading.value),row=arr(file?.rows).find(r=>r.name===flow[k]&&whole(r.current)&&whole(r.prior));
     const share=row?.usual>0?Math.round(row.current/row.usual*100):null,name=names[k],wide=wider[k],reason=window.MenaAnswers.strait(c.figure);
-    /* The tracker's own counts are in the line above, newer than the ones quoted here. */
-    const evidence=arr(c.criteria).filter(x=>!(wide&&/data-tracking\.net/.test(x.url||""))),history=arr(c.history).slice().reverse();
+    /* Counts are in the row and the line above, newer than the ones quoted here. */
+    const evidence=arr(c.criteria).filter(x=>!/\d[\d,]* (?:[\w-]+ ){0,4}(?:transits|crossings)\b/i.test(x.t||"")&&!(wide&&/data-tracking\.net/.test(x.url||""))),history=arr(c.history).slice().reverse();
     return `<tbody class="cprow"><tr><th scope="row"><a href="#exposure?route=${esc(k)}">${esc(name)}</a></th>
       <td><b data-ladder="${known?esc(c.ladder):""}">${known?esc(c.ladder):"Unavailable"}</b><small>${known?(c.since?"since "+esc(calendarShort(c.since+"T08:00:00Z")):""):esc(reading.reason)}</small></td>
       ${row?`<td class="num">${row.current}</td><td class="num mk-wide">${row.prior}</td><td class="num mk-wide">${row.usual>0?`${Number(row.usual)} <small>in ${Number(row.usualYear)}</small>`:"–"}</td><td class="num">${share==null?"–":`<b>${share}%</b><i class="ex-meter" aria-hidden="true" style="--w:${Math.min(100,share)}%;--c:${tone[c.ladder]||"var(--bad)"}"></i>`}</td>`:'<td class="num mute" colspan="2">Ship counts unavailable</td><td class="mk-wide" colspan="2"></td>'}</tr>
-      ${known?`<tr class="cp-more"><td colspan="4">${reason?`<p>${esc(reason)}</p>`:""}${wide?`<p><b>Wider count:</b> ${esc(wide)} <a href="https://hormuz.data-tracking.net/" target="_blank" rel="noopener">Source</a></p>`:""}${c.insurance?`<p><b>Insurance:</b> ${plain(c.insurance.t)}${c.insurance.stale&&/\d/.test(c.insurance.t)?' <span class="stale" title="No newer figure has been found">Older figure</span>':""}${src(c.insurance.url,"Insurance","Source for the insurance figure")}</p>`:""}
+      ${known?`<tr class="cp-more"><td colspan="4">${reason?`<p>${esc(reason)}</p>`:""}${wide?`<p><b>Wider count:</b> ${esc(wide)} <a class="mk-src" href="https://hormuz.data-tracking.net/" target="_blank" rel="noopener" aria-label="Source for the wider count">Source ↗</a></p>`:""}${c.insurance?`<p><b>Insurance:</b> ${plain(c.insurance.t)}${c.insurance.stale&&/\d/.test(c.insurance.t)?' <span class="stale" title="No newer figure has been found">Older figure</span>':""}${src(c.insurance.url,"Insurance","Source for the insurance figure")}</p>`:""}
       ${evidence.length?`<details class="cp-evidence"><summary>Why this status: ${evidence.length} ${evidence.length===1?"report":"reports"}</summary><ul>${evidence.map(x=>`<li>${esc(x.t)}${src(x.url,name,"Source for "+name)}</li>`).join("")}</ul></details>`:""}
-      ${history.length?`<details class="cp-evidence"><summary>Status history since ${esc(calendarShort(history.at(-1).d+"T08:00:00Z"))}: ${history.length} dated ${history.length===1?"entry":"entries"}</summary><ul>${history.map(x=>`<li><b data-ladder="${esc(x.level)}">${esc(x.level)}</b> on ${esc(fmtD(x.d))}: ${esc(x.why)}${src(x.url,name,`Source for the ${fmtD(x.d)} status`)}</li>`).join("")}</ul></details>`:""}</td><td class="mk-wide" colspan="2"></td></tr>`:""}</tbody>`;
+      ${history.length?`<details class="cp-evidence"><summary>Status log, kept since ${esc(calendarShort(history.at(-1).d+"T08:00:00Z"))}: ${history.length} ${history.length===1?"entry":"entries"}</summary><ul>${history.map(x=>`<li><b data-ladder="${esc(x.level)}">${esc(x.level)}</b> on ${esc(fmtD(x.d))}: ${esc(x.why)}${src(x.url,name,`Source for the ${fmtD(x.d)} status`)}</li>`).join("")}</ul></details>`:""}</td><td class="mk-wide" colspan="2"></td></tr>`:""}</tbody>`;
   });
   $("cpLadder").innerHTML=rows.length?`<table class="an-table mk-straits"><thead><tr><th scope="col">Strait</th><th scope="col">Status</th><th scope="col" class="num">Ships, latest week</th><th scope="col" class="num mk-wide">Week before</th><th scope="col" class="num mk-wide">Usual week</th><th scope="col" class="num">Share of usual</th></tr></thead>${rows.join("")}</table>
     ${file?.rows?.length?'<p class="note">Counts are <a href="https://portwatch.imf.org/" target="_blank" rel="noopener">IMF PortWatch</a> estimates from ship signals, so ships with signals off are missed. A usual week is the average of the last full year before each strait was disrupted.'+(file.old?` No newer count has been published since the week to ${esc(calendarShort(file.through+"T08:00:00Z"))}.`:"")+"</p>":""}`:`<p class="empty">${menaDeskNone("No strait assessment is available.")}</p>`;
+  $("straitWeek").textContent=file?.through?"Week to "+calendarShort(file.through+"T08:00:00Z"):"";
   renderMarketHead();
-  /* PortWatch leads this page, so an older reading of it is not repeated among the other counts. */
-  const tr=snap?.transits,others=arr(tr?.sources).filter(x=>!(file&&/PortWatch/i.test(x.source)));
-  $("trHolder").hidden=!others.length;$("trSum").textContent=`${others.length} published ${others.length===1?"count":"counts"}, each with its own method`;$("trNote").textContent=tr?.note||"";$("trTable").innerHTML=others.length?transitTable({...tr,sources:others}):""}
+  /* The two counts in the title come first, then the other published ones, so the reader can see why they differ. */
+  const tr=snap?.transits,others=arr(tr?.sources).filter(x=>!(file&&/PortWatch/i.test(x.source))),gate=arr(file?.rows).find(r=>r.name===flow.hormuz&&whole(r.current)),all=wider.hormuz?marketFiles.flows.crossings:null;
+  const counts=[gate?{source:"IMF PortWatch",url:"https://portwatch.imf.org/",scope:"Ships whose signal was on as they passed",value:gate.current,unit:`in the week to ${calendarShort(file.through+"T08:00:00Z")}`,...(gate.usual>0?{pct:Math.round(gate.current/gate.usual*100),baseline:`a usual week in ${Number(gate.usualYear)}`}:{})}:null,
+    all?{source:"hormuz.data-tracking.net",url:"https://hormuz.data-tracking.net/",scope:"Adds ships whose signal disappears on the way, and small vessels",value:all.current,unit:`in the week to ${calendarShort(all.through+"T08:00:00Z")}`}:null,...others].filter(Boolean);
+  $("trHolder").hidden=!others.length;$("trSum").textContent=`Hormuz: ${counts.length} counts, each with its own method`;$("trNote").textContent=String(tr?.note||"").replace(/\bAIS-based counts\b/g,"Counts from ship signals");$("trTable").innerHTML=others.length?transitTable({sources:counts}):""}
 /* PortWatch publishes about a week late. A count is marked after 12 days and withheld after 21, as the port calls are. */
 function shipCounts(now=Date.now()){
   const file=marketFiles.flows,age=(now-Date.parse(file?.through||""))/DAY_MS;
@@ -2378,9 +2387,9 @@ const idxName=row=>IDX_SHORT[row.name]||row.name;
 /* Two exchanges share a country, so an index goes by its city there. */
 const idxPlace=row=>({dfm:"Dubai",fadgi:"Abu Dhabi"})[row.id]||CNAME[row.country]||"";
 /* Markets close on different days: the day most of them share, then the ones that differ. */
-function closesOn(rows,full=false){
+function closesOn(rows){
   const on=d=>calendarShort(d+"T08:00:00Z"),days=new Map();
-  for(const {row,last} of rows)if(last)days.set(last[0],[...(days.get(last[0])||[]),full?row.id==="dfm"||row.id==="fadgi"?idxPlace(row):idxName(row):idxName(row)]);
+  for(const {row,last} of rows)if(last)days.set(last[0],[...(days.get(last[0])||[]),idxName(row)]);
   const [most,...rest]=[...days].sort((a,b)=>b[1].length-a[1].length||b[0].localeCompare(a[0]));
   if(!most)return "";
   const odd=rest.flatMap(([,names])=>names).length;
@@ -2397,15 +2406,15 @@ function indexRows(){
 const oneEach=rows=>rows.filter(({row})=>row.id!=="kw_all"||!rows.some(r=>r.row.id==="kw_premier"));
 function renderIndices(){
   if(later("markets",renderIndices))return;
-  const full=marketSection==="indices",order=$("indexOrder").value,asOf=new Date().toISOString().slice(0,10);
+  const full=marketSection==="indices",order=$("indexOrder").value;
   const rows=full?indexRows():oneEach(indexRows()),day=d=>calendarShort(d+"T08:00:00Z").replace(" ","\u00a0");
   if(full&&order==="recent")rows.sort((a,b)=>(b.last?.[0]||"").localeCompare(a.last?.[0]||""));
   if(full&&(order==="gain"||order==="loss"))rows.sort((a,b)=>a.move==null||b.move==null?Number(a.move==null)-Number(b.move==null):order==="gain"?b.move-a.move:a.move-b.move);
-  $("indexDate").textContent=closesOn(rows,full).replace(/\.$/,"");
+  $("indexDate").textContent=closesOn(rows).replace(/\.$/,"");
   const lines=rows.map(({row,last,base,move,moves})=>{
-    const old=last&&missedSessions(row.id,last[0],asOf)>1;
-    return {name:`<button class="market-name" type="button" data-equity-chart="${esc(row.id)}" title="${esc(row.name)}">${esc(full?row.name:idxName(row))}</button>`,
-      sub:full?`${esc(idxPlace(row))}<span class="mkt-src"> · ${link(row.closeUrl,row.closeSource||"Source unavailable")}</span>`:idxName(row).startsWith(idxPlace(row))?"":esc(idxPlace(row)),
+    const old=last&&MenaObservations.missedSessions(row.id,last[0])>1;
+    return {name:`<button class="market-name" type="button" data-equity-chart="${esc(row.id)}" title="${esc(row.name)}">${esc(idxName(row))}</button>`,
+      sub:full?`${esc(idxPlace(row))}<span class="mkt-src">${idxName(row)===row.name?"":", "+esc(row.name)} · ${link(row.closeUrl,row.closeSource||"Source unavailable")}</span>`:idxName(row).startsWith(idxPlace(row))?"":esc(idxPlace(row)),
       before:base?num(base[1]):"",beforeDate:base?link(row.preWarUrl,calendarShort(base[0]+"T08:00:00Z")):"",beforeTitle:base?esc(`${fmtD(base[0])} · ${row.preWarSource}`):"No sourced close before the war",
       now:row.value==null?'<span class="mute">–</span>':num(row.value),age:!last&&row.value!=null?"unverified":old?day(last[0])+", older close":"",
       when:`${row.date?day(row.date):"Unavailable"}${!last?' <span class="age-badge">Unverified</span>':old?' <span class="age-badge">Older close</span>':""}`,move,moves};
@@ -2423,15 +2432,15 @@ function renderIndices(){
 /* The title of each section answers its question in one sentence, written by rule (page-answers.js). */
 const marketFiles={};
 function marketAnswers(){
-  const A=window.MenaAnswers,prices=commodities.facts(),asOf=new Date().toISOString().slice(0,10);
-  /* A title speaks for now, so a close that is more than one session old stays out of it. */
-  const closed=oneEach(indexRows()).filter(r=>r.last&&r.move!=null&&missedSessions(r.row.id,r.last[0],asOf)<=1);
-  const stocks=closed.map(r=>({name:idxName(r.row),move:r.move})),closes=closesOn(closed);
+  const A=window.MenaAnswers,prices=commodities.facts();
+  /* A title speaks for now, so a close with more than one finished session since stays out of it, and the title says so. */
+  const board=oneEach(indexRows()).filter(r=>r.last&&r.move!=null),closed=board.filter(r=>MenaObservations.missedSessions(r.row.id,r.last[0])<=1),left=board.length-closed.length;
+  const stocks=closed.map(r=>({name:idxName(r.row),move:r.move})),closes=[closesOn(closed),closed.length&&left?`${left} ${left===1?"market with an older close is":"markets with older closes are"} left out.`:""].filter(Boolean).join(" ");
   const goods=prices.filter(p=>["energy","food","softs","metals","fertiliser"].includes(p.group));
   const today=calendarDate(new Date()),upcoming=calendarItems(30).filter(e=>e.date>=today),dates=calendarGroups(upcoming).map(e=>({title:e.title,when:calendarShort(e.date+"T08:00:00Z")}));
   /* The oil producers' meeting is the date most readers look for, however far off it is. */
   const beyond=arr(events?.items).filter(e=>/OPEC/i.test(e.title)&&e.date>dateShift(today,29)).sort((a,b)=>a.date.localeCompare(b.date))[0];
-  const files={oil:marketFiles.oil,flows:marketFiles.flows},brent=fiscalBrent?.point?.[1];
+  const files={oil:marketFiles.oil,flows:marketFiles.flows},brent=prices.some(p=>p.id==="brent")?fiscalBrent?.point?.[1]:null;   // an old price answers nothing about now
   const C=chokeNotes().C,barred=["Restricted","Closed"].includes(MenaCountryRisk.routeReading(snap,"hormuz").value?C.hormuz?.ladder:"");
   /* While Hormuz is restricted or closed, these have no other way to send most of their oil. */
   const shut=id=>barred&&/^(none|almost none|not viable)$/i.test(window.MenaGulfNow?.exposure?.(id,files)?.way||"");
@@ -2444,12 +2453,12 @@ function marketAnswers(){
   const through=counts?.through,stamp=C.hormuz&&snap?.chokepointsAssessedAt,wide=widerCounts().hormuz?marketFiles.flows.crossings:null;
   const dubai=prices.find(p=>p.id==="dubai-crude")?.price;
   return {straits,
-    overview:[A.markets(prices,stocks),[A.price(prices,"brent"),A.leaders(stocks),closes].filter(Boolean).join(" ")],
-    indices:[A.indices(stocks),[A.above(stocks,"markets are above their last close before the war"),closes].filter(Boolean).join(" ")],
-    commodities:[A.commodities(goods),A.above(goods,"daily prices are above their level before the war")],
+    overview:[A.markets(prices,stocks,left),[A.price(prices,"brent"),A.leaders(stocks),closes].filter(Boolean).join(" ")],
+    indices:[A.indices(stocks,left),[A.above(stocks,"markets are above their last close before the war"),closes].filter(Boolean).join(" ")],
+    commodities:[A.commodities(goods),A.above(goods,`prices from the last five days are above their level before the war`)],
     calendar:[A.calendar(dates),[dates.length?`${dates.length} ${dates.length===1?"event":"events"} in the next 30 days.`:"",beyond?`Further ahead: ${beyond.title}, ${calendarShort(beyond.date+"T08:00:00Z")}.`:""].filter(Boolean).join(" ")],
     breakevens:[A.fiscal(brent,exporters),[A.dubai(dubai,brent,exporters),fiscalData&&brent?`IMF projections for ${fiscalData.year}, made in ${fmtP(fiscalData.vintage)}${String(fiscalData.vintage)<"2026-03"?", before the war":""}.`:""].filter(Boolean).join(" ")],
-    chokepoints:[A.hormuz(straits[0],wide),[A.straits(straits.slice(1)),stamp?`Status assessed ${MenaProv.fmtFull(stamp)}.`:"",through?`Ships with signals on, week to ${calendarShort(through+"T08:00:00Z")}, IMF PortWatch.`:""].filter(Boolean).join(" ")]};
+    chokepoints:[A.hormuz(straits[0],wide),[A.straits(straits.slice(1)),stamp?`Status assessed ${MenaProv.fmtFull(stamp)}.`:"",through?`Ships with signals on: week to ${calendarShort(through+"T08:00:00Z")}, IMF PortWatch.${wide?` Wider count: week to ${calendarShort(wide.through+"T08:00:00Z")}.`:""}`:""].filter(Boolean).join(" ")]};
 }
 function renderMarketHead(){
   if(later("markets",renderMarketHead))return;
@@ -2471,15 +2480,8 @@ document.addEventListener("mena:view",loadMarketFiles);
 document.addEventListener("mena:prices",renderMarketHead);
 document.addEventListener("mena:market-section",()=>{renderIndices();commodities?.render();renderMarketHead()});
 /* Today's compact market monitor: each index's latest close and its move on the close before it.
-   A close is stale once its exchange has missed more than one session up to the newest close on the board (UAE
-   exchanges trade Monday to Friday, the others Sunday to Thursday). Stale rows are left out and return once a
+   A close is stale once its exchange has finished more than one later session, counted to now and to the newest close on the board. Stale rows are left out and return once a
    fresh close arrives; Markets keeps every index with its date. */
-const UAE_INDEX=new Set(["dfm","fadgi"]);
-function missedSessions(id,from,to){
-  const off=UAE_INDEX.has(id)?[0,6]:[5,6];let n=0;
-  for(let t=Date.parse(from+"T12:00:00Z")+864e5,end=Date.parse(to+"T12:00:00Z");t<=end;t+=864e5)if(!off.includes(new Date(t).getUTCDay()))n++;
-  return n;
-}
 function renderTodayIndices(){
   const box=$("todayIdx");if(!box)return;
   const day=d=>new Date(d+"T12:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"UTC"});
@@ -2489,8 +2491,8 @@ function renderTodayIndices(){
   const rows=legacy?quotes.filter(q=>q.row.date&&q.row.value>0).map(q=>({...q,last:[q.row.date,q.row.value]}))
     :quotes.filter(q=>q.last);
   const newest=rows.map(r=>r.last[0]).sort().at(-1);
-  const asOf=new Date().toISOString().slice(0,10);
-  const fresh=rows.filter(r=>missedSessions(r.row.id,r.last[0],newest)<=1&&(legacy||missedSessions(r.row.id,r.last[0],asOf)<=1));
+  const missed=MenaObservations.missedSessions;
+  const fresh=rows.filter(r=>missed(r.row.id,r.last[0],newest)<=1&&(legacy||missed(r.row.id,r.last[0])<=1));
   $("todayMktNote").textContent=legacy?"Unverified levels":newest?`Latest close ${day(newest)}`:"Latest close";
   const short=IDX_SHORT;
   box.innerHTML=`<caption class="watch-sr">Gulf and Egypt stock indices: ${legacy?"unverified levels":"last close before the war, latest close and the change between them"}</caption>`+
@@ -2509,21 +2511,24 @@ function renderMarkets(){
 }
 /* A date the desk could only place roughly keeps saying so. */
 const creditDate=c=>{const day=fmtD(c.date.slice(0,10)),end=/^(\d{4}-\d\d-)\d\d\/(\d\d)$/.exec(c.date);return end?fmtD(end[1]+end[2]):/week of/i.test(c.date)?"week of "+day:/approx/i.test(c.date)?"about "+day:day};
-/* "Rating (PIF, GRE)" names who is rated; "Fitch rating" names the agency. */
+/* "Rating (PIF, GRE)" names who is rated; "Fitch rating" names the agency. The borrower leads, with its country under it. */
 function creditRow(c){
-  const who=/\(([^)]*)\)/.exec(c.metric)?.[1].replace(/,?\s*GRE\b/i,", state-owned").replace(/^PIF\b/,"Public Investment Fund").replace(/^,\s*/,"")||"",agency=/^(Fitch|Moody's|Moody’s|S&P)\b/i.exec(c.metric)?.[1]||"";
+  const place=CNAME[c.country]||c.country,part=/\(([^)]*)\)/.exec(c.metric)?.[1]||"",who=part.replace(/,?\s*GRE\b/i,"").replace(/^PIF\b/,"Public Investment Fund").trim(),state=/\bGRE\b/i.test(part)?", state-owned":"",agency=/^(Fitch|Moody's|Moody’s|S&P)\b/i.exec(c.metric)?.[1]||"";
   const value=c.value.replace(/\s*\(stale\)/gi,"").replace(/\s+\/\s+/g,", ").trim();
-  return {who,value:(c.cds?"5-year credit default swap, ":agency&&!value.toLowerCase().startsWith(agency.toLowerCase())?agency+" ":"")+value,older:/stale/i.test(c.value)};
+  return {name:who||place,under:who?place+state:state.slice(2),value:(c.cds?"5-year credit default swap, ":agency&&!value.toLowerCase().startsWith(agency.toLowerCase())?agency+" ":"")+value};
 }
+/* The newest deals answer the question; the rest open on request. */
+const BOND_ROWS=8;let bondsAll=false;
+$("mkIssAll").addEventListener("click",()=>{bondsAll=!bondsAll;drawMarkets()});
 function drawMarkets(){
   if(later("markets",drawMarkets))return;
-  const issuance=MenaObservations.issuanceEvidence(arr(mk?.issuance)),S=issuance.rows;
+  const issuance=MenaObservations.issuanceEvidence(arr(mk?.issuance)),S=issuance.rows,deals=[...S].sort((a,b)=>String(b.date).localeCompare(a.date));
   const credit=MenaObservations.creditEvidence(arr(mk?.credit)),Cr=credit.rows,A=arr(mk?.aggregates);
   renderIndices();
   const missing=S.filter(d=>d.size==null).length;
   $("mkIssSum").textContent=[
     S.length?`${S.length} deals we found, ${fmtD(S.at(-1).date)} to ${fmtD(S[0].date)}`:"",
-    issuance.count?`${issuance.count} in dollars add up to USD ${(issuance.total/1000).toFixed(1)}bn`:"",
+    issuance.count?`${issuance.count} in dollars add up to USD ${(Math.round(issuance.total/100)/10).toFixed(1)}bn`:"",
     missing?missing+" unknown or conflicting sizes excluded from totals":"",
     issuance.excluded?issuance.excluded+" duplicate or invalid records omitted":""
   ].filter(Boolean).join(" · ");
@@ -2533,10 +2538,17 @@ function drawMarkets(){
     return safeUrl(url)?`<button class="fn fn-link" data-url="${esc(url)}" data-title="${esc(title)}" title="${esc(source||"")}">${esc(name)}</button>`:esc(name)};
   $("mkCreditTitle").textContent=Cr.some(c=>c.cds)?"Credit ratings and default swaps":"Credit ratings";
   $("mkCreditNote").textContent="The last action found for each"+(credit.withheld?`; ${credit.withheld} readings left out as too old or without a level`:"");
-  const terms=S.map(d=>[d.pricing,d.tenor,d.type].join(" ")).join(" "),key=[[/\bIPTs?\b/,"IPT is initial price thoughts"],[/\bIPGs?\b/,"IPG is initial price guidance"],[/\bJLMs?\b/,"JLM is a bank arranging the sale"],[/\bPerp/i,"Perp is a bond with no end date"],[/NC\d/,"NC is the number of years before the issuer can repay early"],[/\bAT1\b/,"AT1 is bank debt that absorbs losses first"],[/\bUST|\bT\+/,"UST or T is the US Treasury yield"]].filter(([re])=>re.test(terms)).map(([,words])=>words);
+  const terms=S.map(d=>[d.pricing,d.tenor,d.type,d.cover].join(" ")).join(" "),key=[[/\d(\.\d+)?x\b/,"Cover is the orders for each unit sold"],[/\bIPTs?\b/,"IPT is initial price thoughts"],[/\bIPGs?\b/,"IPG is initial price guidance"],[/\bJLMs?\b/,"JLM is a bank arranging the sale"],[/\bPerp/i,"Perp is a bond with no end date"],[/NC\d/,"NC is the number of years before the issuer can repay early"],[/\btaps?\b/i,"a tap sells more of an existing bond"],[/\bTier 2\b/,"Tier 2 is bank debt repaid after ordinary bonds"],[/\bAT1\b/,"AT1 is bank debt that absorbs losses first"],[/\bUST|\bT\+/,"UST or T is the US Treasury yield"]].filter(([re])=>re.test(terms)).map(([,words])=>words);
   $("mkIssKey").textContent=key.length?key.join("; ")+".":"";$("mkIssKey").hidden=!key.length;
-  $("mkIss").innerHTML=S.length?`<thead><tr><th scope="col">Date</th><th scope="col">Issuer</th><th scope="col">Type</th><th scope="col" class="num">Size, millions</th><th scope="col">Pricing</th><th scope="col">Tenor</th><th scope="col">Cover</th><th scope="col">Source</th></tr></thead><tbody>${[...S].sort((a,b)=>String(b.date).localeCompare(a.date)).map(d=>`<tr><td class="an-nw">${esc(calendarShort(d.date+"T08:00:00Z"))}</td><th scope="row">${esc(d.issuer)} <small>${esc(CNAME[d.country]||d.country||"")}</small></th><td>${cell(String(d.type||"").replace(/^GRE$/i,"state-owned company").replace(/^./,c=>c.toUpperCase()))}</td><td class="num an-nw">${d.size==null?(d.conflict?"Conflicting":"Unknown"):num(d.size)} ${esc(d.currency)}</td><td>${cell(d.pricing)}</td><td class="mk-wide">${cell(d.tenor)}</td><td class="mk-wide">${cell(d.cover)}</td><td>${press(d.url,d.source,d.issuer)}</td></tr>`).join("")}</tbody>`:`<tbody><tr><td class="empty">No new bonds or sukuk on record.</td></tr></tbody>`;
-  $("mkCredit").innerHTML=Cr.length?`<thead><tr><th scope="col">Who is rated</th><th scope="col">Rating</th><th scope="col">Date</th><th scope="col">Source</th></tr></thead><tbody>${Cr.map(c=>({c,...creditRow(c)})).map(({c,who,value,older})=>`<tr><th scope="row">${esc(who.startsWith("Abu Dhabi")?who:CNAME[c.country]||c.country)}${who&&!who.startsWith("Abu Dhabi")?` <small>${esc(who)}</small>`:""}</th><td>${esc(value)}</td><td>${esc(creditDate(c))}${older?' <small class="mk-older">older</small>':""}</td><td>${press(c.url,c.source,(CNAME[c.country]||c.country)+" "+c.metric)}</td></tr>`).join("")}</tbody>`:`<tbody><tr><td class="empty">No recent rating or credit default swap reading.</td></tr></tbody>`;
+  $("mkIss").innerHTML=S.length?`<thead><tr><th scope="col">Date</th><th scope="col">Issuer</th><th scope="col">Type</th><th scope="col" class="num">Size, millions</th><th scope="col">Pricing</th><th scope="col">Tenor</th><th scope="col">Cover</th><th scope="col">Source</th></tr></thead><tbody>${deals.slice(0,bondsAll?deals.length:BOND_ROWS).map(d=>`<tr><td class="an-nw">${esc(calendarShort(d.date+"T08:00:00Z"))}</td><th scope="row">${esc(d.issuer)} <small>${esc(CNAME[d.country]||d.country||"")}</small></th><td>${cell(String(d.type||"").replace(/^GRE$/i,"state-owned company").replace(/^./,c=>c.toUpperCase()))}</td><td class="num an-nw">${d.size==null?(d.conflict?"Conflicting":"Unknown"):num(d.size)} ${esc(d.currency)}</td><td>${cell(d.pricing)}</td><td class="mk-wide">${cell(d.tenor)}</td><td class="mk-wide">${cell(d.cover)}</td><td>${press(d.url,d.source,d.issuer)}</td></tr>`).join("")}</tbody>`:`<tbody><tr><td class="empty">No new bonds or sukuk on record.</td></tr></tbody>`;
+  $("mkIssAll").hidden=deals.length<=BOND_ROWS;$("mkIssAll").firstChild.textContent=bondsAll?`Show the newest ${BOND_ROWS}`:`Show all ${deals.length} deals`;$("mkIssAll").firstChild.setAttribute("aria-expanded",String(bondsAll));
+  $("mkIssShut").textContent=deals.length?`${deals.length} deals, latest ${calendarShort(deals[0].date+"T08:00:00Z")}`:"";
+  /* One country's ratings stand together, the country with the newest action first. */
+  const rated=Cr.map(c=>({c,...creditRow(c)})),lands=[...new Set(rated.map(r=>r.c.country))];
+  rated.sort((a,b)=>lands.indexOf(a.c.country)-lands.indexOf(b.c.country));
+  $("mkCreditKey").textContent=rated.length?`${rated.length}, latest ${rated[0].name}, ${calendarShort(rated[0].c.date.slice(0,10)+"T08:00:00Z")}`:"";
+  $("mkCredit").innerHTML=Cr.length?`<thead><tr><th scope="col">Who is rated</th><th scope="col">Rating</th><th scope="col">Date</th><th scope="col">Source</th></tr></thead><tbody>${rated.map(({c,name,under,value})=>{const from=press(c.url,c.source,(CNAME[c.country]||c.country)+" "+c.metric);return `<tr><th scope="row">${esc(name)}${under?` <small>${esc(under)}</small>`:""}</th><td>${esc(value)}</td><td>${esc(creditDate(c))}<span class="mk-under">${from}</span></td><td>${from}</td></tr>`}).join("")}</tbody>`:`<tbody><tr><td class="empty">No recent rating or credit default swap reading.</td></tr></tbody>`;
+  $("mkAggKey").textContent=A.length?`${A.length} ${A.length===1?"reading":"readings"}`:"";
   $("mkAgg").innerHTML=A.length?A.map(a=>{const [,who,text]=/^([^:]{3,60}):\s*([\s\S]+)$/.exec(a.t)||[,"",a.t],name=who.replace(/\s*\(via ([^,)]+),\s*([^)]+)\)/," <small>$2, via $1</small>");
     return `<li><b>${who?name.split(" <small>").map((part,i)=>i?"<small>"+esc(part.replace("</small>",""))+"</small>":esc(part)).join(" "):"Regional total"}</b><span>${esc(window.MenaAnswers.finance(text))}${safeUrl(a.url)?` <button class="fn" data-url="${esc(a.url)}" data-title="${esc(who||"Regional total")}">Source ↗</button>`:""}</span></li>`}).join(""):`<li class="empty">No regional totals on record.</li>`;
 }
@@ -6016,6 +6028,6 @@ window.MenaTodayHub?.start({openReportDrawer,openStoryInDrawer:(href,el)=>window
 }
 </script>
 
-<script src="freight.js?v=13bedee8" defer></script>
+<script src="freight.js?v=4416c09f" defer></script>
 </body>
 </html>

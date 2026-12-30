@@ -164,7 +164,8 @@ try {
     await page.goto(new URL('#markets',base).href);
     await page.locator('#mkCom [data-commodity-chart]').first().waitFor();
     assert.equal(await page.locator('#marketTitle').innerText(),'Markets');
-    for(const [target,name] of [['indices','Indices'],['commodities','Commodities'],['chokepoints','Shipping']]){
+    assert.doesNotMatch(await page.locator('#marketAlsoList').innerText(),/Brent/,'an old Brent price is not compared with the budgets');
+    for(const [target,name] of [['indices','Indices'],['commodities','Commodities'],['breakevens','Fiscal'],['chokepoints','Shipping']]){
       await page.goto(new URL('#markets/'+target,base).href);
       await page.locator('#marketTitle').filter({hasText:name}).waitFor();
     }
@@ -181,7 +182,7 @@ try {
   await page.goto(new URL('#markets/commodities',base).href);
   await page.selectOption('#commodityFilter','softs');
   await page.locator('#mkCom [data-commodity-chart=coffee]').waitFor();
-  assert.match(await page.locator('#mkCom .age-badge').textContent(),/last check failed.*months old/);
+  assert.match(await page.locator('#mkCom .mkt-now .age-badge').textContent(),/last check failed.*months old/);
   assert.equal(await page.locator('#mkCom td[colspan]').filter({hasText:"Unavailable"}).count(),2);
   await page.click('#mkCom [data-commodity-chart=coffee]');
   await page.selectOption("#marketChartRange","30");

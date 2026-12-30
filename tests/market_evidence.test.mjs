@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import "../market-observations.js";
-const {equityEvidence,issuanceEvidence,creditEvidence}=globalThis.MenaObservations;
+const {equityEvidence,issuanceEvidence,creditEvidence,missedSessions}=globalThis.MenaObservations;
 const now=Date.parse("2026-12-27T03:00:00Z");
 test("credit distinguishes historical actions from short-lived dated levels",()=>{
   const c={country:"BH",metric:"5y CDS",date:"2026-11-27",value:"101 bp"};
@@ -39,4 +39,14 @@ test("equity close, source and session must all agree",()=>{
     assert.equal(evidence(diff).last,null);
   assert.equal(evidence({previousDate:"2026-12-22"}).prev,null);
   assert.equal(evidence({previousClose:110}).prev,null);
+});
+
+test("only finished sessions count against a close",()=>{
+  const early=Date.parse("2026-12-30T02:45:00Z"),late=Date.parse("2026-12-30T13:00:00Z");   // 06:45 and 17:00 in Dubai, a Wednesday
+  assert.equal(missedSessions("bhb","2026-12-28",early),1,"today's session has not opened");
+  assert.equal(missedSessions("bhb","2026-12-28",late),2);
+  assert.equal(missedSessions("dfm","2026-12-24",Date.parse("2026-12-28T02:00:00Z")),1,"a UAE weekend is not missed: only Friday counts");
+  assert.equal(missedSessions("dfm","2026-12-01",Date.parse("2026-12-03T02:00:00Z")),0,"nor is a holiday");
+  assert.equal(missedSessions("tasi","2026-12-28","2026-12-29"),1,"up to the end of a named day");
+  assert.equal(missedSessions("none","2026-12-28",late),Infinity);
 });

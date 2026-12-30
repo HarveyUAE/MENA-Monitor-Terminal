@@ -203,7 +203,7 @@
     box.append(head); mount.append(box);
     return box;
   }
-  // Calls at ports, to show cargo moving to the coast outside Hormuz. Small numbers, so no percentages.
+  // Calls at ports, to show cargo moving to the coast outside Hormuz, with the share of a usual week as Today gives it.
   function ports(mount, data) {
     const end = Date.parse(data?.through), rows = (data?.rows || []).filter(r => [r.usual, r.prior, r.current].every(v => Number.isSafeInteger(v) && v >= 0));
     if (!Number.isFinite(end) || !rows.length || Date.now() - end > 21 * day) return;
@@ -211,15 +211,21 @@
     if (Date.now() - end > 12 * day) box.append(el("p", "No newer count has been published.", "note os-warning"));
     const table = el("table", null, "an-table pw-ports");
     table.setAttribute("aria-label", "Estimated weekly ship calls at ports");
-    table.innerHTML = `<thead><tr><th scope="col">Port</th><th scope="col" class="num">Latest week</th><th scope="col" class="num">Week before</th><th scope="col" class="num">Usual week in ${Number(data.year)}</th></tr></thead>`;
+    table.innerHTML = `<thead><tr><th scope="col">Port</th><th scope="col" class="num">Latest week</th><th scope="col" class="num mk-wide">Week before</th><th scope="col" class="num mk-wide">Usual week in ${Number(data.year)}</th><th scope="col" class="num">Share of usual</th></tr></thead>`;
+    const busiest = [...rows].sort((a, b) => b.usual - a.usual)[0];
+    if (busiest.usual) box.querySelector(".ch h2").after(el("small", `${busiest.name} at ${Math.round(busiest.current / busiest.usual * 100)}% of usual`, "pf-key"));
     for (const group of [...new Set(rows.map(r => r.group))]) {
       const body = table.createTBody(), label = el("th", group);
-      label.colSpan = 4; label.scope = "rowgroup"; label.className = "mute";
-      body.insertRow().append(label);
+      label.colSpan = 3; label.scope = "rowgroup"; label.className = "mute";
+      const head = body.insertRow(); head.append(label);
+      const rest = head.insertCell(); rest.colSpan = 2; rest.className = "mk-wide";
       for (const r of rows.filter(x => x.group === group)) {
         const tr = body.insertRow(), th = el("th", r.name);
         th.scope = "row"; tr.append(th);
-        for (const v of [r.current, r.prior, r.usual]) { const td = tr.insertCell(); td.textContent = v; td.className = "num"; }
+        for (const [v, cls] of [[r.current, "num"], [r.prior, "num mk-wide"], [r.usual, "num mk-wide"]]) { const td = tr.insertCell(); td.textContent = v; td.className = cls; }
+        const share = tr.insertCell(), part = r.usual > 0 ? Math.round(r.current / r.usual * 100) : null;
+        share.className = "num"; share.append(part == null ? "–" : part + "%");
+        if (part != null) { const bar = el("i", null, "ex-meter"); bar.setAttribute("aria-hidden", "true"); bar.style.setProperty("--w", Math.min(100, part) + "%"); share.append(bar); }
       }
     }
     box.append(table, el("p", "Counted by satellite and shore receivers. A ship with its signal off is missed, so 0 does not mean a port is closed. Red Sea calls may be well undercounted. Yanbu is left out: almost no calls have been counted there since August, when tankers were reported hiding theirs.", "note"));
@@ -230,6 +236,8 @@
     if (data?.version !== 1 || !Array.isArray(data.groups)) return;
     const on = value => dayOf.format(Date.parse(value + "T00:00:00Z"));
     const box = panel(mount, "Ways round the straits", "Checked " + on(data.checkedOn), ["Pipelines on the map", "#map/24h/pipelines/26,46,4"]);
+    const routes = data.groups.reduce((n, g) => n + g.routes.length, 0);
+    box.querySelector(".ch h2").after(el("small", routes + " routes", "pf-key"));
     const table = el("table", null, "an-table pw-bypass");
     table.innerHTML = '<thead><tr><th scope="col">Route</th><th scope="col">Carries</th><th scope="col">Now</th><th scope="col">Limit</th></tr></thead>';
     for (const group of data.groups) {
