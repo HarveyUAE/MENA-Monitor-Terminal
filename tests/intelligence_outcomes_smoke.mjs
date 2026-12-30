@@ -95,7 +95,7 @@ try{
           assert.doesNotMatch(text,/Breached|\bOK\b/i);
         }
       }
-      const notes=await page.evaluate(()=>notifications.filter(s=>/FX warning|Escalation warning/.test(s)));
+      const notes=await page.evaluate(()=>notifications.filter(s=>/FX warning|Renewed full-scale war at/.test(s)));
       assert.equal(notes.length,age==="current"?2:0,age+" alerts "+notes);
       await fits();
     }

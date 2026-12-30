@@ -89,8 +89,7 @@ async function openDesk(page) {
         ...source, checkedAt: new Date().toISOString(),
         events: LAST_DAY_RECORDS.map(({ id, title, hours }) => {
           const at = new Date(Date.now() - hours * 3600e3).toISOString();
-          // Each is an incident of its own: two records with the sample's own time of attack would be one incident issued twice.
-          return { ...sample, id, title, publishedAt: at, firstSeenAt: at, updatedAt: at, materialReportAt: at, reports: sample.reports.map(r => ({ ...r, eventAt: at })) };
+          return { ...sample, id, title, publishedAt: at, firstSeenAt: at, updatedAt: at, materialReportAt: at };
         }),
       } }));
       await page.addInitScript(() => {
@@ -103,7 +102,8 @@ async function openDesk(page) {
         text: document.getElementById('todayChanges').textContent,
         titles: window.MenaChanges.items().map(i => i.title), reviewedAt: window.MenaChanges.reviewedAt(),
       }));
-      check(!/last 24 hours/i.test(firstVisit.text) && firstVisit.reviewedAt === null &&
+      // The heading already gives the window, so no line repeats it. On a quiet day the panel says that nothing has moved in it.
+      check(!/changes in the last 24 hours/i.test(firstVisit.text) && firstVisit.reviewedAt === null &&
         firstVisit.titles.includes('Recent UKMTO advisory') && !firstVisit.titles.includes('Old UKMTO advisory'),
       'desktop: first visit uses a 24-hour window independent of wire catch-up time');
       await openRest(page);

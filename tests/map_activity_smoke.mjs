@@ -41,7 +41,7 @@ try {
     await ring.first().waitFor({state:"attached",timeout:12000}).catch(()=>console.log(errors));
     assert.equal(await ring.count(),1);
     assert.equal(await ring.first().evaluate(e=>getComputedStyle(e).animationName),fallback?"none":"news-arrival");
-    assert.match(await page.locator("#mapActivity").innerText(), /1 news story · 5 reports/);
+    assert.match(await page.locator("#mapActivity").innerText(), /1 development from 5 reports/);
     assert.equal(await page.locator("#mapList > li").count(),1);
     assert.match(await page.locator("#mapList .mi-meta").innerText(), /5 reports/);
     const panel = page.locator(fallback?"#mapList":".mp-popup");
