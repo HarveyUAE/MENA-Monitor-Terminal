@@ -96,7 +96,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <meta name="mena-worker" content="https://mena-desk.mena-terminal.workers.dev">
 <meta name="mena-turnstile" content="">
 <!-- styles: situation.css map.css base.css terminal.css overlays.css reading.css theatre-guides.css changes.css tv.css compact.css news-nav.css story.css markets.css workspace.css news.css today-dense.css today-hub.css edition.css edition-today.css edition-news.css edition-analysis.css navigation-refine.css pulse.css redesign-news.css redesign-reader.css today-layout.css today-glance.css design-system.css compact-pages.css today-lead.css analysis-pages.css -->
-<link rel="stylesheet" href="site.css?v=325803f9">
+<link rel="stylesheet" href="site.css?v=ddb1096c">
 <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -992,7 +992,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <link rel="preload" href="story-model.js?v=1df8fe82" as="script">
 <link rel="preload" href="site-data.js?v=0cc9b4f0" as="script">
 <link rel="preload" href="story-helpers.js?v=5bd09ac2" as="script">
-<link rel="preload" href="story-card.js?v=f8ff9567" as="script">
+<link rel="preload" href="story-card.js?v=7e763e06" as="script">
 <link rel="preload" href="story-links.js?v=932f4e4d" as="script">
 <link rel="preload" href="saved-searches.js?v=cc30fe13" as="script">
 <link rel="preload" href="news-triage.js?v=c11240c2" as="script">
@@ -1000,7 +1000,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <link rel="preload" href="news-coverage.js?v=6000dc03" as="script">
 <link rel="preload" href="news-view.js?v=3157f870" as="script">
 <link rel="preload" href="story-reader.js?v=0b8b5022" as="script">
-<link rel="preload" href="briefings.js?v=2eb17b70" as="script">
+<link rel="preload" href="briefings.js?v=a2d3ac22" as="script">
 <link rel="preload" href="theatre-guides.js?v=28ea26ca" as="script">
 <link rel="preload" href="research-citations.js?v=0d0d427d" as="script">
 <link rel="preload" href="issue-dossiers.js?v=d40e3850" as="script">
@@ -1057,7 +1057,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <script src="story-model.js?v=1df8fe82"></script>
 <script src="site-data.js?v=0cc9b4f0"></script>
 <script src="story-helpers.js?v=5bd09ac2"></script>
-<script src="story-card.js?v=f8ff9567"></script>
+<script src="story-card.js?v=7e763e06"></script>
 <script src="story-links.js?v=932f4e4d"></script>
 <script src="saved-searches.js?v=cc30fe13"></script>
 <script src="news-triage.js?v=c11240c2"></script>
@@ -1065,7 +1065,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <script src="news-coverage.js?v=6000dc03"></script>
 <script src="news-view.js?v=3157f870"></script>
 <script src="story-reader.js?v=0b8b5022"></script>
-<script src="briefings.js?v=2eb17b70"></script>
+<script src="briefings.js?v=a2d3ac22"></script>
 <script src="theatre-guides.js?v=28ea26ca"></script>
 <script src="research-citations.js?v=0d0d427d"></script>
 <script src="issue-dossiers.js?v=d40e3850"></script>
@@ -1943,8 +1943,8 @@ function renderDataUpdates() {
   const recent=feeds.filter(s=>s.ok&&Date.now()-Date.parse(s.checked)<3*HOUR).length;
   const checked=feeds.filter(s=>s.ok).map(s=>s.checked).filter(Boolean).sort().at(-1);
   const items=[
-    ["#wires","News wire","Last read",wireReadAt()?new Date(wireReadAt()).toISOString():"",HOUR,"Every 15 minutes"],
-    ["#situation","News timeline","Checked",situation.following("all").checkedAt,HOUR,"Every 15 minutes"],
+    ["#wires","News wire","Last read",wireReadAt()?new Date(wireReadAt()).toISOString():"",30*60e3,"Every 15 minutes"],
+    ["#situation","News timeline","Checked",situation.following("all").checkedAt,30*60e3,"Every 15 minutes"],
     ["#brief","Daily brief","Published",briefs[0],2*DAY,"Daily"],
     ["#theatres","Regional risk assessment","Assessed",regionalStamp(),MenaProv.THRESHOLDS.snapshot,"Intraday"],
     ...Object.entries(scenSets).map(([id,set])=>["#scenarios?set="+encodeURIComponent(id),SCSHORT[id]||set.title,"Assessed",set.asOf,2*DAY,"Daily assessment target"]),
@@ -4890,10 +4890,10 @@ use("db").then(async db=>{
     db=sdb;
     snapMode=true;
     let lastAttempt=0,lastContextAttempt=0,lastFastAttempt=0,pending=null,retryTimer=0,retryCount=0;
-    const watchesWire=()=>["overview","wires","situation","method"].includes(curView());   // Methodology says when the headlines were read
+    const watchesWire=()=>["overview","wires","situation","method"].includes(curView());
     const pushWire=()=>{sdb._push(siteCollections());renderWireStatus();if($("dataUpdates").open)renderDataUpdates()};
     const refreshFast=async manual=>{
-      if(siteFeed?.curatedOnly||!manual&&(!watchesWire()||Date.now()-lastFastAttempt<WIRE_POLL))return;
+      if(siteFeed?.curatedOnly||!manual&&(!watchesWire()&&edgeWireAt||Date.now()-lastFastAttempt<WIRE_POLL))return;   // a page without news reads it once, for the time at its foot
       lastFastAttempt=Date.now();
       if(await loadEdgeWire()){pushWire();return}
       renderWireStatus();
@@ -5903,6 +5903,7 @@ $("dataUpdates").addEventListener("toggle",()=>{
   renderDataUpdates();
   loadPublicDates();
   situation.load().then(renderDataUpdates);
+  if(!events)Promise.resolve(refreshCalendar()).then(renderDataUpdates,()=>{});
   refreshFiscalBrent();
 });
 setInterval(()=>{

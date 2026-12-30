@@ -338,6 +338,7 @@ class CardQuality(unittest.TestCase):
                 self.report(3, "Yemen's Houthis say Saudi airstrike kills 37 in Mocha", 9, "Text")]
         self.assertIs(F.lead_report(rows[1:]), rows[2])
         self.assertIs(F.lead_report([rows[1], dict(rows[2], grade="C3")]), rows[1], "a weaker source does not revise the toll")
+        self.assertIs(F.lead_report([rows[1], dict(rows[2], label="state")]), rows[1], "a side's own agency does not either")
         self.assertIs(F.lead_report([rows[2], self.report(4, "Yemen's Houthis say Saudi airstrike kills 28 in Mocha", 12)]), rows[2], "a lower count told later does not")
         self.assertIs(F.lead_report(rows[:1] + [rows[2]]), rows[0], "other words are another claim")
 
@@ -351,6 +352,10 @@ class CardQuality(unittest.TestCase):
         self.assertIs(F.struck_again(old, [old, again], [self.report(5, "UKMTO #280 \u00b7 Attack \u00b7 Southern Red Sea", 48)]), old)
         self.assertIs(F.struck_again(old, [old, again], [self.report(6, "UKMTO #278 \u00b7 Attack \u00b7 Strait of Hormuz", 30)]), old, "told too long after the notice")
         self.assertIs(F.struck_again(again, [old, again], [notice]), again)
+        gas = self.report(7, "Qatari gas carrier struck by unidentified objects in Strait of Hormuz", 40)
+        for title in ("Qatari gas carrier struck in Strait of Hormuz", "India condemns Hormuz ship attack that killed seafarer",
+                      "Oil prices jump after tanker hit in Strait of Hormuz", "Iran denies attacking ships in Strait of Hormuz"):
+            self.assertIs(F.struck_again(gas, [gas, self.report(8, title, 49)], [notice]), gas, title)
 
     def test_statement_keeps_only_its_own_speakers_summary(self):
         from maritime_incidents import summary_matches

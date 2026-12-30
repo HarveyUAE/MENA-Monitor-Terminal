@@ -40,7 +40,7 @@
   const UKMTO_SAYS = /\bUKMTO (?:says|said|reports?|issues?|warns?|confirms?)\b|^UKMTO: |: UKMTO$/i;
   function normalizeEvidence(ev, title) {
     if (!ev || ev.official || ev.status === "disputed") return ev;
-    if (!ev.ukmto && !ev.partisanOnly && ev.status !== "confirmed" && (/^UKMTO\b/.test(ev.speaker || "") || UKMTO_SAYS.test(title || ""))) ev = { ...ev, ukmto:true };
+    if (!ev.ukmto && !ev.partisanOnly && ev.status !== "confirmed" && (/^(?:UKMTO|UK Maritime Trade Operations)\b/.test(ev.speaker || "") || !ev.speaker && ev.status !== "claimed" && UKMTO_SAYS.test(title || ""))) ev = { ...ev, ukmto:true };
     if (ev.partisanOnly) return { ...ev, status:"claimed", independentCount:0, confirmers:[] };
     if (ev.status === "confirmed" && !(Number(ev.independentCount ?? ev.newsrooms) >= 2))
       return { ...ev, status:"reported", confirmers:[], tip:"Insufficient independent reporting for confirmation." };

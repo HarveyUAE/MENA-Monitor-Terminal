@@ -58,6 +58,8 @@ test("evidence wording never invents verification", () => {
   const cited = title => SC.normalizeEvidence({ status: "reported", newsrooms: 1 }, title).ukmto === true;
   assert.ok(cited("Another tanker hit in Hormuz: UKMTO issues fresh warning") && cited("Tanker struck in Strait of Hormuz: UKMTO"));
   assert.ok(!cited("Iran rejects UKMTO account of tanker attack"));
+  for (const [status, speaker, title] of [["claimed", "Houthis", "Houthis claim attack on tanker in Red Sea after UKMTO reports incident"], ["attributed", "Iran", "Iran denies role after UKMTO reports tanker attack"], ["claimed", "", "Tanker hit a mine, UKMTO reports"]])
+    assert.equal(SC.normalizeEvidence({ status, speaker }, title).ukmto, undefined, title);
   assert.equal(SC.normalizeEvidence({ status: "claimed", partisanOnly: true, speaker: "UKMTO" }).ukmto, undefined, "state media alone stays state media alone");
   assert.equal(SC.evidenceShort(null, 5).text, "5 reports");
   assert.equal(SC.severityLabel(5), "Critical");
