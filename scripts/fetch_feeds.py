@@ -2657,14 +2657,14 @@ NOTICE_PLACE = re.compile(r"UKMTO #?[\d-]+ · Attack · .*?\b(Hormuz|Red Sea|Gul
 
 def struck_again(step, members, notices):
     """A second ship hit in the same waters is told in the words of the first ("Tanker hit by projectile in Strait of Hormuz, UKMTO
-    says"). A UKMTO notice of an attack there, issued since the story last moved, dates it: the first report filed after the notice
-    is then the story's last new fact."""
+    says"). A UKMTO notice of an attack there, issued since the story last moved, dates it: the first report on UKMTO's word filed
+    after the notice is then the story's last new fact. A late repeat or a reaction that does not name UKMTO moves nothing."""
     for notice in sorted(notices, key=lambda n: n["_ts"], reverse=True):
         place = NOTICE_PLACE.match(notice.get("title", ""))
         if not place or notice["_ts"] <= step["_ts"]:
             continue
         told = [m for m in members if timedelta(0) <= m["_ts"] - notice["_ts"] <= timedelta(hours=NOTICE_HOURS)
-                and m is not notice and is_incident(m.get("title", "")) and place[1].lower() in m.get("title", "").lower()]
+                and MARITIME_OFFICE.search(m.get("title", "")) and is_incident(m.get("title", "")) and place[1].lower() in m.get("title", "").lower()]
         if told:
             return min(told, key=lambda m: m["_ts"])
     return step
@@ -3220,8 +3220,9 @@ def lead_report(members):
     words = lambda m: re.sub(r"\d[\d,.]*", "#", m.get("title", "")).casefold().split()
     if not deaths(lead):
         return lead
+    sided = lambda m: m.get("label") in {"state", "partisan"}
     later = [m for m in members if m["_ts"] > lead["_ts"] and deaths(m) > deaths(lead) and words(m) == words(lead)
-             and grade_rank(m)[0] <= grade_rank(lead)[0]]
+             and grade_rank(m)[0] <= grade_rank(lead)[0] and sided(m) <= sided(lead)]
     return max(later, key=lambda m: m["_ts"], default=lead)
 
 
