@@ -171,7 +171,7 @@
         "1":fresh&&!row.monthly?MenaObservations.dayMove(row,+now):null};
     }
     const sinceWar=row=>row.points.length?comparison({...row,prewar:baseline(row)},"war")?.change??null:null;
-    function tableRow(row,now,full,newest="") {
+    function tableRow(row,now,full,newest="",clock=0) {
       if(!row.points.length)return {name:esc(row.name),missing:true};
       const last=row.points.at(-1),was=baseline(row),estimate=row.labels?.[last[0]],write=decimals(...(was?[was[1],last[1]]:[last[1]]));
       const age=ageLabel(row,last,now).replace(/^Retained/,"last check failed");
@@ -181,7 +181,7 @@
       return {name:`<button type="button" class="market-name" data-commodity-chart="${row.id}">${esc(row.name)}</button>`,
         sub:esc(row.unit)+(full?(contract?", "+esc(contract):"")+`<span class="mkt-src"> · ${link(url,source)}</span>`:""),
         before:was?write(was[1]):"",beforeDate:was&&was[0]!=="2026-02-27"?esc(shortDay({points:[was],monthly:row.monthly})):"",beforeTitle:was?esc(date(was[0],row)):"No reading before the war",
-        now:estimate?esc(estimate):write(last[1]),date:(row.live&&shortDay(row)===newest&&MenaObservations.quoteStatus(row.live,+now)==="Stale"?"at "+clockOf(row.live.at):shortDay(row))+(estimate?" est.":""),age,
+        now:estimate?esc(estimate):write(last[1]),date:(row.live&&shortDay(row)===newest&&clock-row.live.at>=900?"at "+clockOf(row.live.at):shortDay(row))+(estimate?" est.":""),age,
         when:`<span class="basis">${esc(liveBasis(row))}</span> <small>${row.live?dubai(row.live.at).replace(/ \d{4}(?= )/,""):shortDay(row)}${estimate?", estimate":""}${age?`, <span class="age-badge">${age}</span>`:""}</small>`,
         move:sinceWar(row),moves:movesOf(row,now),rate:row.rate,neutral:row.rate||groups.fx.includes(row.id)};
     }
@@ -195,11 +195,13 @@
       if(!window.menaLater?.("markets",render)){
         const keys=short?LEAD:groups[filter.value]||ids,titled=!short&&!groups[filter.value];
         const shown=keys.map(id=>rows.find(row=>row.id===id)||(softNames[id]&&rows.length?{name:softNames[id],points:[]}:null)).filter(Boolean);
-        const at=Math.max(0,...shown.map(row=>groups.fx.includes(row.id)?0:row.live?.at||0)),newest=shown.filter(row=>row.points.length).map(row=>row.points.at(-1)[0]).sort().at(-1);
-        document.getElementById("commodityDate").textContent=at?"Latest futures price "+dubai(at).replace(" ·",",").replace(/ \d{4},/,","):newest?"To "+shortDate(newest):"";
+        /* Currencies trade all day, so they set the time only when nothing else is shown. */
+        const quoted=shown.filter(row=>row.live),futures=quoted.filter(row=>!groups.fx.includes(row.id));
+        const at=Math.max(0,...(futures.length?futures:quoted).map(row=>row.live.at)),newest=shown.filter(row=>row.points.length).map(row=>row.points.at(-1)[0]).sort().at(-1);
+        document.getElementById("commodityDate").textContent=at?(futures.length?"Latest futures price ":"Latest price ")+dubai(at).replace(" ·",",").replace(/ \d{4},/,","):newest?"To "+shortDate(newest):"";
         const panelDay=at?shortDay({live:{at}}):newest?shortDay({points:[[newest]]}):"";
-        const lines=shown.map(row=>({...tableRow(row,now,!short,panelDay),group:titled?esc(categories[Object.keys(groups).find(key=>groups[key].includes(row.id))]):""}));
-        basisNote.innerHTML="A price that is not from the time above shows its own. A dash means no price recent enough, or often enough, to compare. "+window.menaPeriodNote(lines,!short,{quoted:true,monthly:shown.some(row=>row.monthly)})+(shown.some(row=>row.rate)?" Rates move in basis points (bp).":"")+
+        const lines=shown.map(row=>({...tableRow(row,now,!short,panelDay,at),group:titled?esc(categories[Object.keys(groups).find(key=>groups[key].includes(row.id))]):""}));
+        basisNote.innerHTML="A price more than 15 minutes older than the time above shows its own time or date. A dash means no price recent enough, or often enough, to compare. "+window.menaPeriodNote(lines,!short,{quoted:true,monthly:shown.some(row=>row.monthly)})+(shown.some(row=>row.rate)?" Rates move in basis points (bp).":"")+
           (shown.some(row=>row.labels?.[row.points.at(-1)?.[0]])?" An estimated price is not compared.":"")+
           (shown.some(row=>/USD inferred/.test(row.sourceLabel))?" Dubai crude and Asian LNG: the dollar unit is inferred from earlier closes.":"");
         const html=window.menaMarketTable("Price",lines,

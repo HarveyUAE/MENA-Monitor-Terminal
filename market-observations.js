@@ -100,10 +100,12 @@
   const newYorkDay=new Intl.DateTimeFormat("en-CA",{year:"numeric",month:"2-digit",day:"2-digit",timeZone:"America/New_York"});
   const sessionDay=ms=>newYorkDay.format(new Date(ms+6*hour));
   /* A price's change on the close before its own session. The quote's own figure is good only while that session lasts:
-     after it, the provider measures the same last trade from that day's settlement, which can turn a fall into a rise. */
+     after it, the provider measures the same last trade from that day's settlement, which can turn a fall into a rise.
+     The close kept with the quote comes first, since the daily history can still hold the expired contract. */
   function dayMove(row,now=Date.now()){
     const q=row.live,own=q&&sessionDay(q.at*1000);
     if(q&&own===sessionDay(now)&&Number.isFinite(q.change))return q.change;
+    if(q?.previousClose>0)return (q.price/q.previousClose-1)*100;
     const last=comparison(row,"1");
     if(!last||row.namedHistory?.from>last.base[0]||q&&own!==row.points.at(-1)[0])return null;   // a new contract, or a trade after that day's close
     return last.change;

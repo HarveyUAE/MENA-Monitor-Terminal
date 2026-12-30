@@ -59,6 +59,9 @@ def test_expired_month_is_replaced_in_recent_history():
     old = [(f"2026-01-{d:02d}", 100.0) for d in range(1, 32)] * 7
     assert splice(old + [("2026-12-22", 2852.75)], [("2026-12-21", 2777.75), ("2026-12-22", 2737.75)])[-1][1] == 2737.75
     assert splice(old + [("2026-12-22", 93.9)], [("2026-12-22", 93.9)])[-1][1] == 93.9
+    # Aluminium, 29 Dec 2026: the newest bar had moved to March while the one before it was still December's.
+    mixed = old + [("2026-12-28", 2655.75), ("2026-12-29", 2578.75)]
+    assert splice(mixed, [("2026-12-28", 2564.75), ("2026-12-29", 2578.75)])[-2:] == [("2026-12-28", 2564.75), ("2026-12-29", 2578.75)]
 
 
 def test_the_month_is_the_contract_trading_at_the_quoted_price(monkeypatch):
@@ -279,3 +282,25 @@ def test_usd_fx_aliases_preserve_orientation_and_canonical_symbol(monkeypatch, c
         market_quotes.daily_history(alias, currency, 1, date(2026, 7, 8))
     with pytest.raises(ValueError):
         parse(chart("USDBZ=F"), "BZ", 101)
+
+
+def test_the_close_behind_a_price_survives_the_end_of_its_session(monkeypatch):
+    """Yahoo measures a last trade from that day's own settlement once New York has passed 18:00."""
+    from datetime import datetime
+
+    at = lambda text: datetime.fromisoformat(text).timestamp()
+    clock = lambda text: monkeypatch.setattr(market_quotes.time, "time", lambda: at(text))
+    trade = {"price": 63.99, "at": at("2026-12-29T14:54:00+00:00"), "change": -4.135, "symbol": "TTF=F", "contract": "Jan 2027"}
+    clock("2026-12-29T16:00:00+00:00")
+    saved = merge_quotes({}, {"TTF": trade})
+    assert saved["TTF"]["previousClose"] == pytest.approx(66.75, abs=0.01)
+    clock("2026-12-29T23:16:00+00:00")
+    rolled = {**trade, "change": -0.103}
+    assert merge_quotes(saved, {"TTF": rolled})["TTF"]["previousClose"] == saved["TTF"]["previousClose"]
+    assert merge_quotes(saved, {"TTF": {**rolled, "at": trade["at"] + 600, "price": 64}})["TTF"]["previousClose"] == saved["TTF"]["previousClose"]
+    # A trade nobody saw in its session, or another contract, has no close to keep.
+    assert "previousClose" not in merge_quotes({}, {"TTF": rolled})["TTF"]
+    assert "previousClose" not in merge_quotes(saved, {"TTF": {**rolled, "contract": "Feb 2027"}})["TTF"]
+    clock("2026-12-30T12:00:00+00:00")
+    assert "previousClose" not in merge_quotes(saved, {"TTF": {**trade, "at": at("2026-12-30T10:00:00+00:00"), "change": None}})["TTF"]
+    assert merge_quotes(saved, {"TTF": None})["TTF"]["previousClose"] == saved["TTF"]["previousClose"]

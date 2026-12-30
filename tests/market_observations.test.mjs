@@ -26,6 +26,9 @@ test("one day's change is measured on the close before the price's own session",
   assert.equal(dayMove(gas,Date.parse("2026-12-30T03:00:00Z")).toFixed(2),"-4.13");
   assert.equal(dayMove(gas,Date.parse("2026-12-29T23:05:00Z")).toFixed(2),"-4.13","New York has closed");
   assert.equal(dayMove(row("2026-12-29T14:54:00Z",null),Date.parse("2026-12-29T16:00:00Z")).toFixed(2),"-4.13","no figure from the provider");
+  gas.live.previousClose=66.9;
+  assert.equal(dayMove(gas,Date.parse("2026-12-30T03:00:00Z")).toFixed(2),"-4.35","the close kept with the quote speaks before the daily history");
+  delete gas.live.previousClose;
   // A trade after 18:00 in New York opens the next session: only the provider's own figure can describe it.
   assert.equal(dayMove(row("2026-12-29T23:30:00Z",.4),Date.parse("2026-12-29T23:50:00Z")),.4);
   assert.equal(dayMove(row("2026-12-29T23:30:00Z",.4),Date.parse("2026-12-31T01:00:00Z")),null);
