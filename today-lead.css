@@ -244,6 +244,7 @@ html.term #mainc#mainc#mainc .gn .lw-by { padding: 0 12px 8px; color: var(--mute
   html.term.theatre-open #mainc#mainc .gn-right { grid-area: auto; }
   html.term.theatre-open #mainc#mainc#mainc .gn :is(.gn-news, .gn-detail) { flex: none; } html.term.theatre-open #mainc#mainc#mainc .gn #gnChanges { flex: none; max-block-size: 400px; }
 }
+[data-away] { display: none !important; }
 /* Panels in the reader's own order (today-arrange.js): two equal columns, a wide panel or one left alone across both. */
 .gn-lower > .gn-deck { grid-column: 1 / -1; }
 @media (min-width: 1024px) {

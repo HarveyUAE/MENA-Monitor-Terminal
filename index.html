@@ -96,7 +96,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <meta name="mena-worker" content="https://mena-desk.mena-terminal.workers.dev">
 <meta name="mena-turnstile" content="">
 <!-- styles: situation.css map.css base.css terminal.css overlays.css reading.css theatre-guides.css changes.css tv.css compact.css news-nav.css story.css markets.css workspace.css news.css today-dense.css today-hub.css edition.css edition-today.css edition-news.css edition-analysis.css navigation-refine.css pulse.css redesign-news.css redesign-reader.css today-layout.css today-glance.css design-system.css compact-pages.css today-lead.css analysis-pages.css -->
-<link rel="stylesheet" href="site.css?v=831cd69a">
+<link rel="stylesheet" href="site.css?v=ce7dbafd">
 <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -261,14 +261,14 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
       var own=get(),guest=visiting(),order=own?own.order:IDS.slice(1),half=[];
       if(!own&&deck.parentNode!==home)home.insertBefore(deck,note);
       if(order.some(function(id,i){return more.children[i]!==el(id)}))order.forEach(function(id){more.appendChild(el(id))});
-      IDS.forEach(function(id){el(id).hidden=!!own&&own.hidden.indexOf(id)>=0&&id!==guest;el(id).removeAttribute("data-fit")});
+      IDS.forEach(function(id){el(id).toggleAttribute("data-away",!!own&&own.hidden.indexOf(id)>=0&&id!==guest);el(id).removeAttribute("data-fit")});   // hidden stays for a panel with nothing to show
       more.toggleAttribute("data-arranged",!!own);
       if(!own)return;
       /* Two to a row on a wide screen. The long price table takes two rows beside two short panels, and one left alone takes the row. */
       var close=function(){for(var i=0;i<half.length;){
         if(i===half.length-1){el(half[i]).dataset.fit="full";break}
         var tall=[half[i],half[i+1]].indexOf(TALL)>=0;if(tall&&half[i+2]){el(TALL).dataset.fit="tall";i+=3}else i+=2}half=[]};
-      order.forEach(function(id){if(el(id).hidden)return;if(WIDE.indexOf(id)>=0){close();el(id).dataset.fit="full"}else half.push(id)});close();
+      order.forEach(function(id){if(el(id).hasAttribute("data-away"))return;if(WIDE.indexOf(id)>=0){close();el(id).dataset.fit="full"}else half.push(id)});close();
     }
     function set(v){
       var next=tidy(v),kept=true;memory=next;
@@ -1019,7 +1019,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <link rel="preload" href="today-hub.js?v=d1659875" as="script">
 <link rel="preload" href="page-answers.js?v=ff0e8c76" as="script">
 <link rel="preload" href="today-more.js?v=41915ff3" as="script">
-<link rel="preload" href="today-arrange.js?v=eaa989b5" as="script">
+<link rel="preload" href="today-arrange.js?v=061a7370" as="script">
 <link rel="preload" href="start-view.js?v=4b194a01" as="script">
 <link rel="preload" href="situation-map.js?v=ecc0688f" as="script">
 <link rel="preload" href="situation-now.js?v=20c32f9e" as="script">
@@ -1084,7 +1084,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <script src="today-hub.js?v=d1659875"></script>
 <script src="page-answers.js?v=ff0e8c76"></script>
 <script src="today-more.js?v=41915ff3"></script>
-<script src="today-arrange.js?v=eaa989b5" defer></script>
+<script src="today-arrange.js?v=061a7370" defer></script>
 <script src="start-view.js?v=4b194a01" defer onerror="this.remove()"></script>
 <script src="situation-map.js?v=ecc0688f" defer></script>
 <script src="situation-now.js?v=20c32f9e" defer></script>
@@ -5301,7 +5301,7 @@ function renderScExtra(s){const ind=arr(s.indicators).map(i=>ISCALE[i.status]?{.
   $("scExtra").innerHTML=`${ind.length?`<div class="scroll" tabindex="0" role="region" aria-label="Scenario indicators"><table class="t stack"><thead><tr><th>Indicator</th><th>At assessment</th><th>Threshold</th><th>Status</th></tr></thead><tbody>${ind.map(i=>`<tr data-ind="${esc(i.name)}"><td data-l="Indicator"><b>${esc(i.name)}</b>${i.case?`<div class="mute">Points to: ${esc(i.case)}</div>`:""}</td><td data-l="At assessment">${esc(i.current)}${/brent/i.test(i.name||"")&&/front.?month|futures|settle/i.test((i.name||"")+" "+(i.current||""))?`<div class="mute">Futures settle from the cited report. The Brent figure elsewhere on this site is the latest front-month futures price${brentRef()?` (${esc(brentRef().text)} on ${esc(fmtD(brentRef().date))})`:""}.</div>`:""}</td><td data-l="Threshold">${esc(i.threshold)}</td><td data-l="Status" style="white-space:nowrap"><span class="idot" style="--c:${RC[IST[i.status]||3]}"></span>${esc(i.status||"—")}${safeUrl(i.url||i.source)?` <button class="fn" data-url="${esc(i.url||i.source)}" data-title="${esc(i.name)}">[src]</button>`:""}</td></tr>`).join("")}</tbody></table></div>`:""}
   ${kd.length?`<h3 class="sub">Key dates</h3><div class="kdates">${kd.slice().sort((a,b)=>String(a.date).localeCompare(String(b.date))).map(k=>{const dd=Math.round((new Date(k.date+"T12:00:00")-now)/864e5);return `<div><b>${esc(fmtD(k.date))}</b><span>${esc(k.label)}</span><div class="mute" style="margin-top:2px">${isFinite(dd)?(dd===1?"tomorrow":dd===-1?"yesterday":dd>0?"in "+dd+" days":dd===0?"today":Math.abs(dd)+" days ago"):""}</div></div>`}).join("")}</div>`:""}
   ${(arr(dec.policy).length||arr(dec.investors).length)?`<div class="grid" style="margin-top:12px"><section class="c6"><h3 class="sub">For policy and research</h3><ul class="tl">${arr(dec.policy).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></section><section class="c6"><h3 class="sub">For market and risk analysis</h3><ul class="tl">${arr(dec.investors).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></section></div>`:""}`}
-function soWhat(b,fns=()=>""){const im=b.implications||{};if(!arr(im.policy).length&&!arr(im.investors).length)return "";const H=t=>`<h4>${t}</h4>`;const P=`<div class="c6">${H("For policy and research")}<ul>${arr(im.policy).map((x,i)=>`<li>${esc(x)}${updMark(b,"implications.policy."+i)}${fns(b.implicationRefs?.policy?.[i])}</li>`).join("")}</ul></div>`,I=`<div class="c6">${H("For market and risk analysis")}<ul>${arr(im.investors).map((x,i)=>`<li>${esc(x)}${updMark(b,"implications.investors."+i)}${fns(b.implicationRefs?.investors?.[i])}</li>`).join("")}</ul></div>`;return `<section class="bsec"><h3><span>So what</span></h3><div class="grid">${preset==="bank"?I+P:P+I}</div></section>`}
+function soWhat(b,fns=()=>""){const im=b.implications||{};if(!arr(im.policy).length&&!arr(im.investors).length)return "";const H=t=>`<h4>${t}</h4>`;const P=`<div class="c6">${H("For policy and research")}<ul>${arr(im.policy).map((x,i)=>`<li>${esc(x)}${updMark(b,"implications.policy."+i)}${fns(b.implicationRefs?.policy?.[i])}</li>`).join("")}</ul></div>`,I=`<div class="c6">${H("For market and risk analysis")}<ul>${arr(im.investors).map((x,i)=>`<li>${esc(x)}${updMark(b,"implications.investors."+i)}${fns(b.implicationRefs?.investors?.[i])}</li>`).join("")}</ul></div>`;return `<section class="bsec"><h3><span>So what</span></h3><div class="grid">${P+I}</div></section>`}
 function briefTail(b,fns=()=>""){let o="";
   if(arr(b.questions).length)o+=`<section class="bsec"><h3><span>Open questions</span></h3><ol class="kf">${b.questions.map((x,i)=>`<li><span>${esc(x)}${fns(b.questionsRefs?.[i])}</span></li>`).join("")}</ol></section>`;
   o+=reviewNoteHtml(b);

@@ -27,7 +27,7 @@
     var state = now(), at = document.activeElement, row = at && at.closest && at.closest("[data-id]"), key = row && dlg.contains(row) && [row.dataset.id, at.dataset.do];
     dlg.querySelector("ol").innerHTML = state.order.map(function (id, i) {
       var name = NAMES[id], off = state.hidden.indexOf(id) >= 0, fresh = state.fresh.indexOf(id) >= 0;
-      return '<li data-id="' + id + '"' + (off ? ' class="is-off"' : "") + '><span>' + name + (off ? "<small>Hidden</small>" : fresh ? "<small>New</small>" : "") + "</span>" +
+      return '<li data-id="' + id + '"' + (off ? ' class="is-off"' : "") + '><span>' + name + (off ? "<small>Hidden</small>" : id === "watch" && document.getElementById("todayWatchCard").hidden ? "<small>Shows once you follow one</small>" : fresh ? "<small>New</small>" : "") + "</span>" +
         '<button type="button" data-do="up" aria-label="Move ' + name + ' up"' + (i ? "" : ' aria-disabled="true"') + '>\u2191</button><button type="button" data-do="down" aria-label="Move ' + name + ' down"' + (i < state.order.length - 1 ? "" : ' aria-disabled="true"') + '>\u2193</button>' +
         '<button type="button" data-do="show" aria-label="' + (off ? "Show " : "Hide ") + name + '">' + (off ? "Show" : "Hide") + "</button></li>";
     }).join("");
