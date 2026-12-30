@@ -90,5 +90,7 @@ test("the main developments drop a plain repeat and never a second attack", () =
   assert.equal(main(["Houthi drone strike hits power station in Jeddah"], ["Houthi drone strike hits power station in Riyadh"]), 2, "two cities");
   assert.equal(main(["Seven killed in Saudi strike on Taiz, Yemen"], ["Seven killed in Saudi strike on Sanaa, Yemen"]), 2, "the same toll in two cities");
   assert.equal(main(["Houthi drone downed near Riyadh as fighting intensifies"], ["Saudi air strikes target Houthis in Taiz", ["e0"]]), 2, "linked, but two events");
-  assert.equal(main(["UKMTO #300 · Attack · Gulf of Oman"], ["Tanker struck off Fujairah"]), 1, "the map counts the notices");
+  assert.equal(main(["UKMTO #300 · Attack · Gulf of Oman"], ["Tanker struck off Fujairah", ["e0"]]), 1, "the map counts the notices once a newspaper reports the attack");
+  assert.equal(main(["UKMTO #300 · Attack · Southern Red Sea"], ["Houthi drone downed near Riyadh as fighting intensifies"]), 2, "an attack nobody has reported yet is listed");
+  assert.equal(main(["UKMTO #300 · Attack · Southern Red Sea"], ["UKMTO #299 · Attack · Strait of Hormuz"], ["UKMTO #301 · Advisory · Red Sea"]), 1, "only the newest");
 });

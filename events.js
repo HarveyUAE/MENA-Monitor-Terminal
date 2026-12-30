@@ -393,14 +393,17 @@
     const x = headlineWords(a), y = headlineWords(b), shared = [...x].filter(word => y.has(word)).length, part = shared / Math.min(x.size, y.size);
     return shared >= 4 && part >= .75 || linked && shared >= 3 && part >= .6;
   }
-  /** The main developments on Today, without the shipping notices the map already counts. A repeat is dropped only when it is
-      plainly the same story: seeing one twice costs a line, and hiding a second attack would mislead. */
+  /** The main developments on Today. The map counts the shipping notices, so only the newest attack is listed, for six hours or until a
+      newspaper reports it. A repeat is dropped only when it is plainly the same story: seeing one twice costs a line, and hiding a
+      second attack would mislead. */
   function mainRows(rows, limit) {
     const kept = [], linked = (a, b) => (a.relatedEvents || []).includes(b.eventId) || (b.relatedEvents || []).includes(a.eventId);
     const apart = (a, b) => { const x = incidentMarks(a.title).places, y = incidentMarks(b.title).places; return x.size && y.size && ![...x].some(place => y.has(place)); };
+    const NOTICE = /^UKMTO #/, at = row => Date.parse(row.last || row.first), newest = rows.filter(row => /^UKMTO #\d+ · Attack\b/.test(row.title || "")).sort((a, b) => at(b) - at(a))[0];
+    const alone = newest && Date.now() - at(newest) < 6 * 36e5 && !rows.some(row => !NOTICE.test(row.title || "") && at(row) >= at(newest) && (linked(row, newest) || sameIncident(row, newest))) ? newest : null;
     for (const row of rows) {
       if (kept.length >= limit) break;
-      if (/^UKMTO #/.test(row.title || "") || kept.some(old => !apart(old, row) && !conflictingLeads(old, row) && (alike(old.title, row.title, linked(old, row)) || sameIncident(old, row)))) continue;
+      if (NOTICE.test(row.title || "") && row !== alone || kept.some(old => !apart(old, row) && !conflictingLeads(old, row) && (alike(old.title, row.title, linked(old, row)) || sameIncident(old, row)))) continue;
       kept.push(row);
     }
     return kept;
