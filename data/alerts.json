@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-30T03:16:07Z",
+ "generated": "2026-12-30T03:25:03Z",
  "alerts": [
   {
    "key": "519e8f5764",
@@ -132,6 +132,41 @@
    "first": "2026-12-29T20:13:22Z",
    "updated": "2026-12-30T02:30:36Z",
    "url": "https://www.jpost.com/middle-east/article-919755"
+  },
+  {
+   "key": "1534fb41d4",
+   "eventId": "1534fb41d4",
+   "title": "Yemen's Houthis say they attacked energy facilities across Saudi Arabia",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Reuters",
+     "Shafaq News"
+    ],
+    "outlets": 4,
+    "origins": 1,
+    "speaker": "Yemen's Houthis",
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to Yemen's Houthis, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-29T21:19:15Z",
+   "updated": "2026-12-30T02:03:43Z",
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/yemens-houthis-say-they-attacked-energy-facilities-across-saudi-arabia"
   },
   {
    "key": "9ef93ffb57",
@@ -369,40 +404,6 @@
    "url": "https://english.pnn.ps/news/48435"
   },
   {
-   "key": "054d67cdd6",
-   "eventId": "e4f6b76af7",
-   "title": "Hezbollah Bars Lebanese Authorities From Inspecting Beirut Blast Site",
-   "theatre": "lebanon",
-   "tag": "Politics",
-   "countries": [
-    "LB",
-    "IL"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 5,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Asharq Al-Awsat",
-     "The Times of Israel"
-    ],
-    "outlets": 5,
-    "origins": 0,
-    "independentCount": 5,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 5 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-29T08:43:00Z",
-   "updated": "2026-12-29T20:28:00Z",
-   "url": "https://english.aawsat.com/node/5358131"
-  },
-  {
    "key": "287c93eb2a",
    "eventId": "287c93eb2a",
    "title": "Oil Steadies With US-Iran Deadlock and Attacks on Ships in Focus",
@@ -436,7 +437,7 @@
    "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxONkdNaURmRktGQVVBQnlJUTY5b3MySDY1WkhtZnBXTzItUUp1R19RRHV0bXNfVnN5alRXTDIyc0NYSV9pMk91VXUyQVZaRXRZalZHVmk4alVLR0J0U0FUMjN4NEE5bFl3MFM0MmNUZDFqRGNCVkdCZEpaMkR1Qm5EX2JXOG8yMWdxbnd2bTJoVmdrVFhiTUE5VnY2ckUxZw?oc=5"
   },
   {
-   "key": "9e08e454af",
+   "key": "75d6b773b7",
    "eventId": "a4b4c48e77",
    "title": "Indian seafarer’s death in Hormuz attack: Consulate in Dubai offers support to family",
    "theatre": "hormuz",
@@ -448,25 +449,25 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 6,
+    "newsrooms": 5,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Gulf News",
      "The National"
     ],
-    "outlets": 6,
+    "outlets": 5,
     "origins": 0,
-    "independentCount": 6,
+    "independentCount": 5,
     "provenance": true,
     "reactions": 1,
     "contestChecked": true,
-    "label": "Corroborated by 6 newsrooms"
+    "label": "Corroborated by 5 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "Shipping and energy",
-   "first": "2026-12-29T07:48:47Z",
+   "first": "2026-12-29T08:00:13Z",
    "updated": "2026-12-29T20:23:25Z",
    "url": "https://gulfnews.com/uae/indian-seafarers-death-in-hormuz-attack-consulate-in-dubai-offers-support-to-family-1.500799230"
   },
@@ -736,6 +737,40 @@
    "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOamdfNlAwZXFhXzEyRHdHMm5iakg4TEMxWTB3M2JEbHFXN0xLczV6bnQ4dzhTeEpHX21hR3NOeVhoSU82RzNyODhOYlR6ZURlN0lRXy0xVldyZW41Q3JsOVI3eHF5UnZKS0h2c3R6SW9sdDRjakxYNDdzV3NSS251dDczVVI?oc=5"
   },
   {
+   "key": "77052879c6",
+   "eventId": "e4f6b76af7",
+   "title": "Hezbollah Bars Lebanese Authorities From Inspecting Beirut Blast Site",
+   "theatre": "lebanon",
+   "tag": "Politics",
+   "countries": [
+    "LB",
+    "IL"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Asharq Al-Awsat",
+     "Ynetnews"
+    ],
+    "outlets": 3,
+    "origins": 0,
+    "independentCount": 3,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 3 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-29T12:53:57Z",
+   "updated": "2026-12-29T17:22:00Z",
+   "url": "https://english.aawsat.com/node/5358131"
+  },
+  {
    "key": "873b712964",
    "eventId": "b4e3854c2b",
    "title": "10-year-old Palestinian girl killed by Israeli gunfire in Gaza",
@@ -966,38 +1001,6 @@
    "first": "2026-12-29T11:10:50Z",
    "updated": "2026-12-29T11:10:50Z",
    "url": "https://en.mehrnews.com/news/250453/Saudi-attack-on-Yemeni-market-martyrs-at-least-30-injures-12"
-  },
-  {
-   "key": "6ff35fd7bd",
-   "eventId": "6ff35fd7bd",
-   "title": "260 Houthis dead in Taiz while Hormuz drone strike kills sailor | Daily Sabah",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "YE"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Daily Sabah"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-29T09:46:00Z",
-   "updated": "2026-12-29T09:46:00Z",
-   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQNkllSzFZdTBZcVlGNVQxUmIzN3JlUGVCdUdDVjZuMHZZVEpqTlRlUUhCcGRHaC11TTlFOUF0NWZWa1owTVE1RFBDTjB3dy1EOUtvSlVPemdhQ1hLczNlRzBkZzVCaTluYWtWWEV2T0ZaWklyRV9zZVExbUxzTUpvV09VNVM4ZThtNUN6UUtzZmtDMDYyVkQzY1A3V0tJZHN1eUFaYk9CN0vSAa4BQVVfeXFMUDA2eHQ4NlBsMDZaeXhXSk1xNVBrQ01OcFp4OWNpaXpkdUtBUFVydkxjNW4xN0JvX09SeVhQckNKc0xrY29od0JYMzF4TGIzSi1aZllfRlJWZ0pZcTJQSTJPZjJNd2gtdmdhNkVEOVJqcHAtNWFId2hJQmxQbDhxWkJVRko2QzhqVWxpLWlLWld6VTZac2dsUDZLTVQ4cGNqZ0lmanZ6YnA4SlEzRTdn?oc=5"
   }
  ]
 }
