@@ -3,25 +3,23 @@
   {
    "hash": "overview",
    "w": 1440,
-   "name": "arr-1440",
-   "store": {
-    "menaTodayLayout.v1": "{\"v\": 1, \"order\": [\"next\", \"prices\", \"changes\", \"deck\", \"elsewhere\", \"sanctions\", \"watch\", \"brief\"], \"hidden\": [\"brief\"]}"
-   },
+   "name": "def-1440",
    "js": "(async()=>{for(let y=0;y<document.body.scrollHeight;y+=500){scrollTo(0,y);await new Promise(r=>setTimeout(r,120))}scrollTo(0,0);await new Promise(r=>setTimeout(r,300));const g=document.querySelector('.gn').getBoundingClientRect(),l=document.querySelector('.gn-lower').getBoundingClientRect();return [g.bottom,l.top,getComputedStyle(document.getElementById('todayArrange')).fontSize,document.getElementById('todayArrange').innerText]})()"
   },
   {
    "hash": "overview",
-   "w": 1440,
-   "name": "dlg-1440",
-   "full": false,
-   "js": "MenaToday.open()"
+   "w": 390,
+   "name": "def-390",
+   "js": "(async()=>{for(let y=0;y<document.body.scrollHeight;y+=500){scrollTo(0,y);await new Promise(r=>setTimeout(r,120))}scrollTo(0,0);await new Promise(r=>setTimeout(r,300));const g=document.querySelector('.gn').getBoundingClientRect(),l=document.querySelector('.gn-lower').getBoundingClientRect();return [g.bottom,l.top,getComputedStyle(document.getElementById('todayArrange')).fontSize,document.getElementById('todayArrange').innerText]})()"
   },
   {
    "hash": "overview",
-   "w": 390,
-   "name": "dlg-390",
-   "full": false,
-   "js": "MenaToday.open();document.querySelector('.arrange [data-id=brief] [data-do=show]').click()"
+   "w": 1024,
+   "name": "arr-1024",
+   "store": {
+    "menaTodayLayout.v1": "{\"v\": 1, \"order\": [\"next\", \"prices\", \"changes\", \"deck\", \"elsewhere\", \"sanctions\", \"watch\", \"brief\"], \"hidden\": [\"brief\"]}"
+   },
+   "js": "(async()=>{for(let y=0;y<document.body.scrollHeight;y+=500){scrollTo(0,y);await new Promise(r=>setTimeout(r,120))}scrollTo(0,0);await new Promise(r=>setTimeout(r,300));const g=document.querySelector('.gn').getBoundingClientRect(),l=document.querySelector('.gn-lower').getBoundingClientRect();return [g.bottom,l.top,getComputedStyle(document.getElementById('todayArrange')).fontSize,document.getElementById('todayArrange').innerText]})()"
   },
   {
    "hash": "overview",
@@ -34,16 +32,18 @@
   },
   {
    "hash": "overview",
-   "w": 844,
-   "h": 390,
-   "name": "dlg-landscape",
-   "full": false,
-   "js": "MenaToday.open()"
+   "w": 1200,
+   "name": "def-1200",
+   "js": "(async()=>{for(let y=0;y<document.body.scrollHeight;y+=500){scrollTo(0,y);await new Promise(r=>setTimeout(r,120))}scrollTo(0,0);await new Promise(r=>setTimeout(r,300));const g=document.querySelector('.gn').getBoundingClientRect(),l=document.querySelector('.gn-lower').getBoundingClientRect();return [g.bottom,l.top,getComputedStyle(document.getElementById('todayArrange')).fontSize,document.getElementById('todayArrange').innerText]})()"
   }
  ],
  "smokes": [
-  "today_arrange_smoke"
+  "today_arrange_smoke",
+  "today_smoke",
+  "changes_smoke",
+  "explanations_smoke",
+  "phone_folds_smoke"
  ],
  "ref": "claude/arrange-today",
- "id": "1798608077b"
+ "id": "1798608499b"
 }
