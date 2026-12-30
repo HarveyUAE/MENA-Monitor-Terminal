@@ -1,8 +1,43 @@
 {
- "generated": "2026-12-30T19:21:27Z",
+ "generated": "2026-12-30T19:31:06Z",
  "alerts": [
   {
-   "key": "cfef9e1a87",
+   "key": "16eaaea256",
+   "eventId": "b588991e13",
+   "title": "Vehicle Carrier Ablaze After Attack Off UAE Coast",
+   "theatre": "hormuz",
+   "tag": "Conflict",
+   "countries": [
+    "AE",
+    "GB",
+    "OM"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 4,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "gCaptain",
+     "Jordan News"
+    ],
+    "outlets": 4,
+    "origins": 0,
+    "independentCount": 4,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 4 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-30T11:39:00Z",
+   "updated": "2026-12-30T19:24:41Z",
+   "url": "https://gcaptain.com/vehicle-carrier-ablaze-after-attack-off-uae-coast/"
+  },
+  {
+   "key": "2f88862c60",
    "eventId": "8928dca48f",
    "title": "Tanker at Saudi refinery hit by drones: maritime agencies",
    "theatre": "redsea",
@@ -11,31 +46,67 @@
     "SA",
     "YE",
     "GB",
-    "IR"
+    "IR",
+    "AE"
    ],
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 10,
+    "newsrooms": 11,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "France 24",
      "The National"
     ],
-    "outlets": 12,
+    "outlets": 13,
     "origins": 1,
-    "independentCount": 10,
+    "independentCount": 11,
     "provenance": true,
     "contestChecked": true,
-    "label": "Corroborated by 10 newsrooms"
+    "label": "Corroborated by 11 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "Shipping and energy",
-   "first": "2026-12-30T04:31:16Z",
+   "first": "2026-12-30T05:45:00Z",
    "updated": "2026-12-30T19:20:26Z",
    "url": "https://gulfnews.com/world/gulf/saudi/tanker-at-saudi-refinery-hit-by-drones-maritime-agencies-1.500800153"
+  },
+  {
+   "key": "cb3ce78af3",
+   "eventId": "cb3ce78af3",
+   "title": "Netanyahu denies knowledge of Israel intel-sharing on Iran drones in Cuba",
+   "theatre": "levant",
+   "tag": "Other",
+   "countries": [
+    "IL",
+    "IR",
+    "US"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Al Jazeera English"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "Netanyahu",
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-30T19:08:05Z",
+   "updated": "2026-12-30T19:08:05Z",
+   "url": "https://www.aljazeera.com/news/2026/12/30/netanyahu-denies-knowledge-of-israel-intel-sharing-on-iran-drones-in-cuba?traffic_source=rss"
   },
   {
    "key": "c30d5bd94e",
@@ -135,6 +206,39 @@
    "first": "2026-12-30T18:51:03Z",
    "updated": "2026-12-30T18:51:03Z",
    "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQT1d0MmZyMjhpVDgwQS1ValRSZkNfT0gxVnkyZXVYNWRlRWpZdTFyUTJydmZZZV96dmxtSnZoUU1jdU56MXBEYlZVWFJDV2dPMTh4Skd5YktqNFpXQUZuQk95NnpOMG5fWE5xMlBXblJJTmNVQ3VrbFB2V3NPTkFVRTNLVHZ3LWVEd1VBbUJZN0szdXNRY2JOczd3UWVDY21FZmlnWDVCODlhc3RMdXNvZmVNVUFxNG9MaUxKc01YbUhTWVoxMFVGMzJmMmo?oc=5"
+  },
+  {
+   "key": "1ec3ebf1f3",
+   "eventId": "1ec3ebf1f3",
+   "title": "Negotiation with Iran is like asking a wolf to become vegetarian",
+   "theatre": "iran",
+   "tag": "Negotiations",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Arab Times"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-30T18:46:00Z",
+   "updated": "2026-12-30T18:46:00Z",
+   "url": "https://www.arabtimesonline.com/news/negotiation-with-iran-is-like-asking-a-wolf-to-become-vegetarian/"
   },
   {
    "key": "e1ae4134bb",
@@ -470,6 +574,39 @@
    "url": "https://en.mehrnews.com/news/250493/Turkish-made-drone-shot-down-over-Yemen-s-Saada"
   },
   {
+   "key": "73dace0c0f",
+   "eventId": "73dace0c0f",
+   "title": "Israel returns bodies of 6 gunmen to Syria, weeks after border clash",
+   "theatre": "lebanon",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "SY"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Times of Israel"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-30T17:54:25Z",
+   "updated": "2026-12-30T17:54:25Z",
+   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQdDdmUkFPQ0RNUWdmM3B5NWw4THF0aUZ5NlBSY1VFbVZjZWdXc3FpcUZUckVIRVUtOGJEUmJzTkRic1VXcGZ4SGVVYkszMG92dzFuTmdMTklKME5ZTmcxX2VUN1ktMEZldjl4RXJtY05KZEJYUm5OV01uTmo3T1BQem5VeHRndmRHclBySWFGMWNPb2VMVU1YWGE0Rktrd1XSAaQBQVVfeXFMTm9ELU80Q3BibkdES2ZEekh2NVNncWZ5S0o0b2kxcmVMZ0tkQ2tLQ0RMY3dnOUFHT3M3UUtPT0VXRWFQaktxMXdNSHhlREJxQkFCYTNoMHRsdHhTWW93UU9lRTJQN211bU9YUmtZVGkzWVg3VmI5RExxal9DaGFjLWNteUtZRy1iejJrV2tPRXlMSUpPWWhKa1FmRUQ1cUZBUTVxc2M?oc=5"
+  },
+  {
    "key": "6f5261e369",
    "eventId": "6f5261e369",
    "title": "Baghdad: Flights to Iran remain suspended",
@@ -501,39 +638,6 @@
    "first": "2026-12-30T17:54:22Z",
    "updated": "2026-12-30T17:54:22Z",
    "url": "https://shafaq.com/en/society/Baghdad-Flights-to-Iran-remain-suspended"
-  },
-  {
-   "key": "73dace0c0f",
-   "eventId": "73dace0c0f",
-   "title": "Israel returns bodies of 6 gunmen to Syria, weeks after border clash",
-   "theatre": "lebanon",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "SY"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Times of Israel"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-30T17:49:07Z",
-   "updated": "2026-12-30T17:49:07Z",
-   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQdDdmUkFPQ0RNUWdmM3B5NWw4THF0aUZ5NlBSY1VFbVZjZWdXc3FpcUZUckVIRVUtOGJEUmJzTkRic1VXcGZ4SGVVYkszMG92dzFuTmdMTklKME5ZTmcxX2VUN1ktMEZldjl4RXJtY05KZEJYUm5OV01uTmo3T1BQem5VeHRndmRHclBySWFGMWNPb2VMVU1YWGE0Rktrd1XSAaQBQVVfeXFMTm9ELU80Q3BibkdES2ZEekh2NVNncWZ5S0o0b2kxcmVMZ0tkQ2tLQ0RMY3dnOUFHT3M3UUtPT0VXRWFQaktxMXdNSHhlREJxQkFCYTNoMHRsdHhTWW93UU9lRTJQN211bU9YUmtZVGkzWVg3VmI5RExxal9DaGFjLWNteUtZRy1iejJrV2tPRXlMSUpPWWhKa1FmRUQ1cUZBUTVxc2M?oc=5"
   },
   {
    "key": "8b3c15271d",
@@ -634,75 +738,6 @@
    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQQ0Z1Y0ducGpBT3hlRzlORkhwM0Eyc2VGMVhSemtFZ2lhbEtUZWdFRk9IMy1La1lsUHJxaDBLYXBidHdMS21TeWlIQUhDTFZHTDdDZWZSUEM5RFk1N3Qybmt6WktTeXZyU2NKYkxqbXlKVy05QU1oSkV3SzZhRzhLSEtmOFpSNlE1andIWlpjMDBLMjlsemc3SWp4a2ZscTZNVEE?oc=5"
   },
   {
-   "key": "6c876e91ff",
-   "eventId": "6c876e91ff",
-   "title": "Palestinian Christians urge EU to save Bethlehem from settlers",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 1,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The New Arab"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-30T17:29:20Z",
-   "updated": "2026-12-30T17:29:20Z",
-   "url": "https://www.newarab.com/news/palestinian-christians-urge-eu-save-bethlehem-settlers"
-  },
-  {
-   "key": "44d5aa1ad7",
-   "eventId": "44d5aa1ad7",
-   "title": "Houthis demand evacuation of Saudi Red Sea ports",
-   "theatre": "redsea",
-   "tag": "Shipping",
-   "countries": [
-    "SA",
-    "YE",
-    "AE",
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 5,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Splash247",
-     "Gulf News"
-    ],
-    "outlets": 5,
-    "origins": 0,
-    "independentCount": 5,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 5 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-30T08:04:22Z",
-   "updated": "2026-12-30T16:47:31Z",
-   "url": "https://splash247.com/houthis-demand-evacuation-of-saudi-red-sea-ports/"
-  },
-  {
    "key": "900d38fdb9",
    "eventId": "900d38fdb9",
    "title": "Netanyahu: We'll oppose government on all fronts, but if it executes Iran strike plan",
@@ -766,41 +801,6 @@
    "first": "2026-12-30T15:42:49Z",
    "updated": "2026-12-30T15:42:49Z",
    "url": "https://www.aa.com.tr/en/middle-east/israel-s-genocidal-war-on-gaza-kills-over-12-500-women-displaces-1-million-women-and-girls/4176069"
-  },
-  {
-   "key": "16eaaea256",
-   "eventId": "b588991e13",
-   "title": "Vehicle Carrier Ablaze After Attack Off UAE Coast",
-   "theatre": "hormuz",
-   "tag": "Conflict",
-   "countries": [
-    "AE",
-    "GB",
-    "OM"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 3,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "gCaptain",
-     "Jordan News"
-    ],
-    "outlets": 3,
-    "origins": 0,
-    "independentCount": 3,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 3 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-30T11:39:00Z",
-   "updated": "2026-12-30T15:41:39Z",
-   "url": "https://gcaptain.com/vehicle-carrier-ablaze-after-attack-off-uae-coast/"
   },
   {
    "key": "1c86d498ee",
