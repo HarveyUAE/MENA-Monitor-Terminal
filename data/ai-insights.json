@@ -1,82 +1,82 @@
 {
  "version": 1,
- "generatedAt": "2026-12-30T08:30:40Z",
- "expiresAt": "2026-12-30T11:30:40Z",
+ "generatedAt": "2026-12-30T10:30:55Z",
+ "expiresAt": "2026-12-30T13:30:55Z",
  "model": "openai/gpt-6-luna",
  "cards": {
   "watch": {
-   "headline": "Iranian warnings add uncertainty around Hormuz security",
+   "headline": "Iraq’s disarmament track advances as Syria-Israel talks remain undated",
    "what": {
-    "text": "Mehr reported Iran’s army vowed a decisive response to aggression; The Defense Post reported Tehran warned South Korea over its expanded naval mission near Hormuz.",
+    "text": "Shafaq News reports Iraq is nearing completion of faction disarmament, with two factions remaining; The New Arab reports no date has been set for Syria-Israel talks.",
     "refs": [
-     1,
-     3
+     0,
+     1
     ]
    },
    "why": {
-    "text": "If the warnings lead to a more confrontational naval posture, deconfliction around Hormuz could become harder.",
+    "text": "If disarmament advances while talks remain unscheduled, regional security progress may depend more on domestic enforcement than near-term diplomacy.",
     "refs": [
-     1,
-     3
+     0,
+     1
     ]
    },
    "watch": {
-    "text": "Watch for further Iranian statements or a South Korean clarification of its naval mission; neither report says a next step is scheduled.",
+    "text": "Watch for an Iraqi update on the remaining factions and any announcement of a date or format for Syria-Israel talks.",
     "refs": [
-     1,
-     3
+     0,
+     1
     ]
    }
   },
   "markets": {
-   "headline": "Saudi tanker strike puts energy logistics in focus",
+   "headline": "Fujairah vessel strike puts Gulf shipping operations in focus",
    "what": {
-    "text": "The National reported UKMTO’s account of a projectile striking a tanker at an Aramco refinery; Reuters reported oil fell more than 1% as investors shrugged off recent attacks.",
+    "text": "Anadolu, citing UKMTO, reports a vehicle carrier was hit by a projectile and caught fire off Fujairah.",
     "refs": [
-     0,
-     2
+     2,
+     3
     ]
    },
    "why": {
-    "text": "If tanker operations or port access are disrupted, energy flows and shipping costs could be affected; the reports do not say operations were interrupted.",
+    "text": "If the incident prompts added caution or routing changes, Gulf transit times and freight costs could face pressure; the reports do not establish any disruption.",
     "refs": [
-     0,
-     2
+     2,
+     3
     ]
    },
    "watch": {
-    "text": "Watch for a further UKMTO notice on the tanker and subsequent oil-market reporting; neither report gives a scheduled update.",
+    "text": "Watch for a follow-up UKMTO notice or carrier update on the vessel’s status and any operational effects.",
     "refs": [
-     0,
-     2
+     2,
+     3
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://www.thenationalnews.com/news/mena/2026/12/30/tanker-at-aramco-refinery-struck-by-projectile-ukmto-says/",
-   "title": "Tanker at Aramco refinery struck by projectile, UKMTO says",
-   "publisher": "The National",
-   "publishedAt": "2026-12-30T08:09:45Z"
+   "url": "https://shafaq.com/en/Security/Iraq-nears-disarmament-completion-with-only-two-factions-remaining",
+   "title": "Iraq nears disarmament completion with only two factions remaining",
+   "publisher": "Shafaq News",
+   "publishedAt": "2026-12-30T10:05:06Z"
   },
   {
-   "url": "https://en.mehrnews.com/news/250478/Iran-army-vows-decisive-response-to-any-aggression",
-   "title": "Iran army vows decisive response to any aggression",
-   "publisher": "Mehr News",
-   "publishedAt": "2026-12-30T07:49:20Z"
+   "url": "https://www.newarab.com/news/us-envoy-tom-barrack-says-no-date-set-syria-israel-talks",
+   "title": "US envoy Tom Barrack says no date set for Syria-Israel talks",
+   "publisher": "The New Arab",
+   "publishedAt": "2026-12-30T09:56:38Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPYWVYdEthQ2VLSmltTnZKdWpyTDRqUVlqTkt0V0tGU25EZ2tWdHI2NHJCQUs4Z2JuQUg0Q3IzTjdSdmJMRURESTZ5c1VyMjFzMFMxSnctZGtLa3hhczdnV0VrWERJdi0xSnFJZ0liRzVZcHpUb2N4cEw2NDhPdTA5dUtJVVZPNTBEVUViRndaSXd6akZxTEp4M3FGWXA2aEFjb0tnUVNhM0d3NnhDU2lZTGpyYTM5eWVDVWNN?oc=5",
-   "title": "Oil falls more than 1% as investors shrug off recent attacks",
-   "publisher": "Reuters (via Google News)",
-   "publishedAt": "2026-12-30T07:23:16Z"
+   "url": "https://www.aa.com.tr/en/middle-east/vehicle-carrier-hit-by-projectile-catches-fire-off-uae-s-fujairah-ukmto/4175550",
+   "title": "Vehicle carrier hit by projectile, catches fire off UAE’s Fujairah: UKMTO",
+   "publisher": "Anadolu Agency",
+   "publishedAt": "2026-12-30T09:06:10Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQTC1wZ2xteTNkYXpuaDZnZ1o0MWhTVEZYS0NzRzV4NExXUjQ2ZkY0M3lCV2NrTUdZMDJycXQta2dKNDdQUW9jcm9QYUthTHJzNHhBbzJKdjhRVTBQTFYzYk1ZWmZQLXNNRmRBNHNtbnRkdDF6YmNzQVRjdW56Y0FxajhuRTNGQU1PM2NyaFFsc3hmNTc3eG1MeXpFLWl5QnVRNTZtdGxEZEdpV05DQXNxZw?oc=5",
-   "title": "Iran Warns South Korea Over Expanded Naval Mission Near Strait of Hormuz",
-   "publisher": "The Defense Post (via Google News)",
-   "publishedAt": "2026-12-30T06:46:02Z"
+   "url": "https://www.ukmto.org/recent-incidents#925fe33c-41ff-46c9-b8c1-16503faf7006",
+   "title": "UKMTO #281 · Attack · Gulf of Oman",
+   "publisher": "UKMTO",
+   "publishedAt": "2026-12-30T09:00:18Z"
   }
  ]
 }
