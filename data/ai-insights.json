@@ -1,45 +1,80 @@
 {
  "version": 1,
- "generatedAt": "2026-12-30T20:24:27Z",
- "expiresAt": "2026-12-30T23:24:27Z",
+ "generatedAt": "2026-12-30T22:30:40Z",
+ "expiresAt": "2026-12-31T01:30:40Z",
  "model": "openai/gpt-6-luna",
  "cards": {
-  "markets": {
-   "headline": "Projectile-related fire off UAE coast puts Gulf shipping disruption in focus",
+  "watch": {
+   "headline": "UNIFIL withdrawal puts Lebanon monitoring in focus",
    "what": {
-    "text": "Ahram Online reported on 30 December, citing a maritime agency, that a vessel caught fire after a projectile strike off the UAE coast.",
+    "text": "Anadolu says UNIFIL has begun a one-year withdrawal process in Lebanon; The Times of Israel reports the IDF said it destroyed a Hezbollah tunnel in south Lebanon.",
     "refs": [
-     0
+     0,
+     1
     ]
    },
    "why": {
-    "text": "If the incident leads to further safety restrictions, Gulf shipping and oil-transfer logistics could face added friction; gCaptain reports Gulf oil transfers are shifting to evade Iran attacks.",
+    "text": "If UNIFIL’s departure coincides with further Israeli activity in southern Lebanon, local monitoring and deconfliction could become harder; the effect depends on how the withdrawal proceeds.",
     "refs": [
      0,
      1
     ]
    },
    "watch": {
-    "text": "Watch for further maritime-agency incident notices and new reporting on Gulf oil-transfer routing; continued disruption would test whether shipping impacts are broadening.",
+    "text": "Any further UNIFIL notice on withdrawal milestones would show how the transition is being implemented.",
     "refs": [
-     0,
-     1
+     0
+    ]
+   }
+  },
+  "markets": {
+   "headline": "Saudi refinery tanker incident puts logistics in focus",
+   "what": {
+    "text": "The Defense Post reports UKMTO said a projectile hit a tanker moored at a Saudi Red Sea refinery; Hellenic Shipping News describes embedded volatility in dirty-tanker freight.",
+    "refs": [
+     3,
+     2
+    ]
+   },
+   "why": {
+    "text": "If the incident disrupts refinery loading or leads ships to avoid the area, tanker scheduling and shipping logistics could be affected; the reports do not establish disruption.",
+    "refs": [
+     3,
+     2
+    ]
+   },
+   "watch": {
+    "text": "Further UKMTO details on damage, or a refinery operating notice, would test whether cargo handling is affected.",
+    "refs": [
+     3
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOYnZLSzBvR3ctWW9aWm5NRGxLOGNvaFU4SEtULV9ESTNsUjRYZk1raWRMV2xTMnJZeFF0aGdqRjBlTGl0aDlqT19CUXlOb29nUHlyYkRzQUxFUHcxczZGUzRUMWVCMFFveTE4a0VBd3VUOEt6VWdwd2dvVEtNZkItOUJKQ0NkclJsLTZLckFTRW9taEQ4U29oUEV4Um5HQkM1NU1ORHJWWTNEUlRSXzZYSllSSWZxejRkWUpGYg?oc=5",
-   "title": "Vessel catches fire after projectile strike off UAE coast: Maritime agency - Region - World",
-   "publisher": "Ahram Online (via Google News)",
-   "publishedAt": "2026-12-30T19:24:41Z"
+   "url": "https://www.aa.com.tr/en/middle-east/unifil-concludes-mandate-in-lebanon-begins-one-year-withdrawal-process/4176330",
+   "title": "UNIFIL concludes mandate in Lebanon, begins one-year withdrawal process",
+   "publisher": "Anadolu Agency",
+   "publishedAt": "2026-12-30T22:14:41Z"
   },
   {
-   "url": "https://gcaptain.com/vast-network-of-gulf-oil-transfers-shifts-to-evade-iran-attacks/",
-   "title": "Vast Network of Gulf Oil Transfers Shifts to Evade Iran Attacks",
-   "publisher": "gCaptain",
-   "publishedAt": "2026-12-30T17:47:13Z"
+   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQR2drX3MzcGU1bG1lV04ybkFRVzlPejY2LS1DXzhNSld1dlNvOE9mOHdGQ3RHajlVZlJyaUFwZmFDVzRwOHhSR01JMW93cVIzV1h0Y1QtRzhxUXh1Y3FkcFNzQjF2eWxINF9JaWszN1FHV0YzMEhyVkpULTRyd3RTc0tOSnV3NVNNVTE1TGpWc1l1OXFlS1ZQazN5WFpxMG1vZTVBMFR6dzRrQy16cXRKWHBJbVNxZkVMbDBFUWhkNnZlbnlrSHc?oc=5",
+   "title": "IDF says it struck and destroyed Hezbollah tunnel next to mosque in south Lebanon",
+   "publisher": "The Times of Israel (via Google News)",
+   "publishedAt": "2026-12-30T22:06:21Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQUmgtRTZ6eUptSXRFYVBsQjRLdjNScTYtUF9iMzZ6SkdfWXlmXzZrZ1g2amRCSzItb21rdFI2aUN0NGExQzhIZm1jZzJBZ3FxVy1DY3pQXzhzZTEyOUpXVGNKR1BYNWdNeDRqdFlwWlgxaVlHdEtGLVJOZnlmY1BRNDR2YU03d3FOelVFaVVwMWx5NXEwM25Ma2VkWjlBWXFqRmlaNUNrNFNaZEF0?oc=5",
+   "title": "From Hormuz To Houston, Embedded Volatility Shapes Dirty Tanker Freight",
+   "publisher": "Hellenic Shipping News (via Google News)",
+   "publishedAt": "2026-12-30T22:04:13Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQRmFEMGY0NXhyNlE4T01TeGlvZUNHbXFKeFdBZVJMMUs2Z1pOZ19tMjJHOXByU2NSeFFLX1AwVDhjLTB4elVxd2Zqc3BwUFRvZTBxbEtvdlVtSWVraXRoeUhsdXBSeGszWUtWUVJYS01nOFcwUTczS2RWSTNhOS1FdVlOOXZuZGlyUzA2ZndsOVdfb2UzNTVaNl83N1M4ekkwMzRGY3l1ZFU?oc=5",
+   "title": "Projectile Hits Tanker Moored at Saudi Red Sea Refinery, UKMTO Says",
+   "publisher": "The Defense Post (via Google News)",
+   "publishedAt": "2026-12-30T22:03:02Z"
   }
  ]
 }
