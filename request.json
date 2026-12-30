@@ -1,9 +1,109 @@
 {
- "shots": [],
- "smokes": [
-  "workspaces_smoke",
-  "sources_smoke"
+ "shots": [
+  {
+   "hash": "markets",
+   "w": 820,
+   "name": "mk-820",
+   "wait": 3500
+  },
+  {
+   "hash": "markets/indices",
+   "w": 820,
+   "name": "ind-820",
+   "wait": 3500
+  },
+  {
+   "hash": "markets/commodities",
+   "w": 820,
+   "name": "com-820",
+   "wait": 3500
+  },
+  {
+   "hash": "markets/breakevens",
+   "w": 820,
+   "name": "fis-820",
+   "wait": 3500
+  },
+  {
+   "hash": "markets/chokepoints",
+   "w": 820,
+   "name": "shi-820",
+   "wait": 3500
+  },
+  {
+   "hash": "markets/calendar",
+   "w": 820,
+   "name": "cal-820",
+   "wait": 3500
+  },
+  {
+   "hash": "markets",
+   "w": 1024,
+   "name": "mk-1024",
+   "wait": 3500
+  },
+  {
+   "hash": "markets/indices",
+   "w": 1024,
+   "name": "ind-1024",
+   "wait": 3500
+  },
+  {
+   "hash": "markets/commodities",
+   "w": 1024,
+   "name": "com-1024",
+   "wait": 3500
+  },
+  {
+   "hash": "markets/breakevens",
+   "w": 1024,
+   "name": "fis-1024",
+   "wait": 3500
+  },
+  {
+   "hash": "markets/chokepoints",
+   "w": 1024,
+   "name": "shi-1024",
+   "wait": 3500
+  },
+  {
+   "hash": "markets",
+   "w": 390,
+   "name": "mk-390-open",
+   "js": "(()=>{const v=document.querySelector('.view.active')||document.body;v.querySelectorAll('details').forEach(d=>d.open=true);v.querySelectorAll('button[aria-expanded=false]').forEach(b=>{if(b.offsetParent&&v.contains(b))b.click()});return document.documentElement.scrollWidth})()",
+   "wait": 3500
+  },
+  {
+   "hash": "markets/breakevens",
+   "w": 390,
+   "name": "fis-390-open",
+   "js": "(()=>{const v=document.querySelector('.view.active')||document.body;v.querySelectorAll('details').forEach(d=>d.open=true);v.querySelectorAll('button[aria-expanded=false]').forEach(b=>{if(b.offsetParent)b.click()});return document.documentElement.scrollWidth})()",
+   "wait": 3500
+  },
+  {
+   "hash": "markets/chokepoints",
+   "w": 390,
+   "name": "shi-390-open",
+   "js": "(()=>{const v=document.querySelector('.view.active')||document.body;v.querySelectorAll('details').forEach(d=>d.open=true);v.querySelectorAll('button[aria-expanded=false]').forEach(b=>{if(b.offsetParent)b.click()});return document.documentElement.scrollWidth})()",
+   "wait": 3500
+  },
+  {
+   "hash": "markets/commodities",
+   "w": 390,
+   "name": "com-390-audit",
+   "noshot": true,
+   "js": "(()=>{const out=[];document.querySelectorAll('a,button,summary,select,input').forEach(e=>{const r=e.getBoundingClientRect();if(r.width&&r.height&&e.offsetParent&&r.height<44)out.push(e.tagName+':'+(e.textContent||e.getAttribute('aria-label')||'').trim().replace(/\\s+/g,' ').slice(0,28)+' '+Math.round(r.width)+'x'+Math.round(r.height))});return JSON.stringify(out.slice(0,60))})()",
+   "wait": 3500
+  },
+  {
+   "hash": "markets",
+   "w": 390,
+   "name": "mk-390-audit",
+   "noshot": true,
+   "js": "(()=>{const out=[];document.querySelectorAll('a,button,summary,select,input').forEach(e=>{const r=e.getBoundingClientRect();if(r.width&&r.height&&e.offsetParent&&r.height<44)out.push(e.tagName+':'+(e.textContent||e.getAttribute('aria-label')||'').trim().replace(/\\s+/g,' ').slice(0,28)+' '+Math.round(r.width)+'x'+Math.round(r.height))});return JSON.stringify(out.slice(0,60))})()",
+   "wait": 3500
+  }
  ],
  "ref": "claude/markets-overview",
- "id": "1798599682"
+ "id": "1798600325"
 }
