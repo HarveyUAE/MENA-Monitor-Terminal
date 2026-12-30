@@ -3,39 +3,11 @@
   {
    "hash": "wires",
    "w": 1440,
-   "name": "stories-all",
-   "noshot": true,
-   "wait": 4000,
-   "js": "(async()=>{document.querySelectorAll('#feed button').forEach(b=>{if(/^Show \\d+ more/.test(b.textContent.trim()))b.click()});const st=document.createElement('style');st.textContent='#feed > .sc{content-visibility:visible!important}';document.head.append(st);await new Promise(r=>setTimeout(r,1500));return [...document.querySelectorAll('#feed .sc')].map(e=>e.innerText.replace(/\\s+/g,' ')).filter(t=>/tanker|UKMTO|ship reported|Mocha|Gaza death/i.test(t)).map(t=>t.slice(0,110)+' ... '+t.slice(-150)).join('\\n')})()"
-  },
-  {
-   "hash": "wires/latest",
-   "w": 1440,
-   "name": "wire-foot",
-   "noshot": true,
-   "js": "(()=>[document.querySelector('[data-wire-state]')?.textContent,document.getElementById('footUpdated')?.textContent,location.hash].join(' | '))()"
-  },
-  {
-   "hash": "brief",
-   "w": 390,
-   "name": "brief-red",
-   "js": "(async()=>{const e=[...document.querySelectorAll('h2,h3,summary,button')].filter(x=>/^Red herrings/.test(x.textContent.trim()));e.forEach(x=>x.click());await new Promise(r=>setTimeout(r,500));const c=e[0]?.closest('.card,section,details');return (c?.innerText||'')+' ## toc: '+[...document.querySelectorAll('select option')].map(o=>o.text).filter(t=>/radar|herring/i.test(t)).join(',')})()",
-   "noshot": true
-  },
-  {
-   "hash": "following/saved",
-   "w": 1440,
-   "name": "savedbriefs",
-   "full": false
-  },
-  {
-   "hash": "signals",
-   "w": 1440,
-   "name": "tl-hormuz",
+   "name": "tanker-open",
    "full": false,
-   "js": "(async()=>{const s=[...document.querySelectorAll('select')].find(x=>[...x.options].some(o=>/All topics/.test(o.text))&&x.offsetParent);s.value=[...s.options].find(o=>/Hormuz/.test(o.text)).value;s.dispatchEvent(new Event('change',{bubbles:true}));await new Promise(r=>setTimeout(r,800));return [...document.querySelectorAll('h1,h2,p')].filter(e=>e.offsetParent&&/developments? in/.test(e.textContent)).map(e=>e.textContent).join('|')})()"
+   "js": "(async()=>{const q=[...document.querySelectorAll('input')].find(i=>/Search stories/.test(i.placeholder)&&i.offsetParent);const all=[...document.querySelectorAll('button')].find(b=>b.textContent.trim()==='All'&&b.offsetParent);all.click();await new Promise(r=>setTimeout(r,800));q.value='Attack on a ship reported in the Strait';q.dispatchEvent(new Event('input',{bubbles:true}));await new Promise(r=>setTimeout(r,1500));const out='ALL+search: '+[...document.querySelectorAll('#feed .sc')].map(e=>e.innerText.replace(/\\s+/g,' ').slice(0,80)+'..'+e.innerText.replace(/\\s+/g,' ').slice(-60)).join(' || ');q.value='Tanker hit by projectile during';q.dispatchEvent(new Event('input',{bubbles:true}));await new Promise(r=>setTimeout(r,1500));const a=document.querySelector('#feed .sc a, #feed .sc h3');a.click();await new Promise(r=>setTimeout(r,2500));return out+' @@ '+location.hash+' @@ '+(document.querySelector('dialog[open],[role=dialog],.reader,#storyReader')?.innerText||'').replace(/\\s+/g,' ').slice(0,3500)})()"
   }
  ],
  "ref": "83451492f92e0ce7aaca720dc340a976a2b8f406",
- "id": "1798605253"
+ "id": "1798605329"
 }
