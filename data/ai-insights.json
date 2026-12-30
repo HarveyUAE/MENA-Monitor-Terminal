@@ -1,52 +1,53 @@
 {
  "version": 1,
- "generatedAt": "2026-12-30T02:31:52Z",
- "expiresAt": "2026-12-30T05:31:52Z",
+ "generatedAt": "2026-12-30T04:30:42Z",
+ "expiresAt": "2026-12-30T07:30:42Z",
  "model": "openai/gpt-6-luna",
  "cards": {
   "watch": {
-   "headline": "Sudan border fighting and Iraq’s weapons accord keep security in focus",
+   "headline": "Baghdad’s push on armed groups faces an implementation test",
    "what": {
-    "text": "The New Arab reported fires and destruction in Gallabat after an RSF offensive; Reuters reported Kataib Hezbollah reaffirmed its weapons agreement with Iraq’s government.",
+    "text": "Amwaj.media reported Baghdad was moving against another Iran-aligned group as Prime Minister Zaidi met Kata'ib Hezbollah's chief; Reuters said the group reaffirmed its backing for the arms-control pact.",
     "refs": [
-     0,
-     1
+     1,
+     4
     ]
    },
    "why": {
-    "text": "If Sudan’s fighting persists or Iraq’s accord falters, authorities could face greater pressure to contain armed actors and maintain security coordination.",
+    "text": "If the pledge leads to concrete government steps, it could strengthen state control over armed groups; a lack of follow-through could leave the effort contested.",
     "refs": [
-     0,
-     1
+     1,
+     4
     ]
    },
    "watch": {
-    "text": "Further imagery or displacement reporting from Gallabat, and any Iraqi government step on the weapons accord, would test whether these pressures are growing.",
+    "text": "Further government action on regulating armed groups, or another Kata'ib Hezbollah statement, would test whether the pledge is translating into implementation.",
     "refs": [
-     0,
-     1
+     1,
+     4
     ]
    }
   },
   "markets": {
-   "headline": "Hormuz tanker strike and claimed Saudi facility attacks raise shipping exposure",
+   "headline": "Houthi claims and port warnings keep Red Sea energy risks in view",
    "what": {
-    "text": "Gulf News reported UKMTO said a tanker was struck in the Strait of Hormuz; Shafaq News said the Houthis claimed four operations against Saudi energy facilities.",
+    "text": "Al Jazeera reported that the Houthis claimed attacks on Saudi energy sites and warned Red Sea ports; Reuters reported oil prices dipped despite fresh Houthi strikes on Saudi energy facilities.",
     "refs": [
      2,
      3
     ]
    },
    "why": {
-    "text": "If incidents persist or prompt risk reassessments, carriers could face higher insurance or routing costs; sustained threats to facilities could add energy-supply risk.",
+    "text": "If the claims or port warnings are followed by verified disruption, energy export continuity and shipping routes could face added risk.",
     "refs": [
      2,
      3
     ]
    },
    "watch": {
-    "text": "Further UKMTO incident notices or carrier advisories on Hormuz transit would show whether shipping exposure is persisting.",
+    "text": "Further UKMTO notices for the southern Red Sea and any reported change in Saudi energy-site operations would test whether the threat is causing disruption.",
     "refs": [
+     0,
      2
     ]
    }
@@ -54,28 +55,34 @@
  },
  "sources": [
   {
-   "url": "https://www.newarab.com/news/satellite-images-show-destruction-after-rsf-offensive-sudan",
-   "title": "Satellite images show destruction after RSF offensive in Sudan",
-   "publisher": "The New Arab",
-   "publishedAt": "2026-12-30T01:02:21Z"
+   "url": "https://www.ukmto.org/recent-incidents?incident=da30f879-b416-421c-9d91-7b6b1043a2f4",
+   "title": "UKMTO #280 · Attack · Southern Red Sea",
+   "publisher": "UKMTO",
+   "publishedAt": "2026-12-30T03:32:29Z"
   },
   {
-   "url": "https://www.al-monitor.com/originals/2026/12/iraqs-kataib-hezbollah-reaffirms-commitment-weapons-agreement-government-amid",
-   "title": "Iraq's Kataib Hezbollah reaffirms commitment to weapons agreement with government amid tensions",
-   "publisher": "Al-Monitor",
-   "publishedAt": "2026-12-30T00:46:31Z"
+   "url": "https://amwaj.media/en/media-monitor/baghdad-moves-against-another-ally-of-iran-as-zaidi-meets-kataib-hezbollah-chief",
+   "title": "Baghdad moves against another ally of Iran as Zaidi meets Kata'ib Hezbollah chief",
+   "publisher": "Amwaj.media",
+   "publishedAt": "2026-12-30T03:07:07Z"
   },
   {
-   "url": "https://gulfnews.com/business/energy/another-tanker-hit-in-hormuz-ukmto-issues-fresh-warning-as-gulf-shipping-risks-mount-1.500800033",
-   "title": "Another tanker hit in Hormuz: UKMTO issues fresh warning as Gulf shipping risks mount",
-   "publisher": "Gulf News",
-   "publishedAt": "2026-12-29T23:31:22Z"
+   "url": "https://www.aljazeera.com/news/2026/12/30/yemens-houthis-claim-attacks-on-saudi-energy-sites-warn-red-sea-ports?traffic_source=rss",
+   "title": "Yemen’s Houthis claim attacks on Saudi energy sites, warn Red Sea ports",
+   "publisher": "Al Jazeera English",
+   "publishedAt": "2026-12-30T02:30:36Z"
   },
   {
-   "url": "https://shafaq.com/en/Middle-East/Houthis-claim-four-operations-against-Saudi-energy-facilities",
-   "title": "Houthis claim four operations against Saudi energy facilities",
-   "publisher": "Shafaq News",
-   "publishedAt": "2026-12-29T23:22:23Z"
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPYWVYdEthQ2VLSmltTnZKdWpyTDRqUVlqTkt0V0tGU25EZ2tWdHI2NHJCQUs4Z2JuQUg0Q3IzTjdSdmJMRURESTZ5c1VyMjFzMFMxSnctZGtLa3hhczdnV0VrWERJdi0xSnFJZ0liRzVZcHpUb2N4cEw2NDhPdTA5dUtJVVZPNTBEVUViRndaSXd6akZxTEp4M3FGWXA2aEFjb0tnUVNhM0d3NnhDU2lZTGpyYTM5eWVDVWNN?oc=5",
+   "title": "Oil prices dip despite fresh Houthi strikes on Saudi energy facilities",
+   "publisher": "Reuters (via Google News)",
+   "publishedAt": "2026-12-30T02:03:43Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQTTRQMkQ5ZTlfLWNEbDctMENxRXNZbFlaR0tydFVOTE1qNVNiMUxqVmxJYzdsZGp3OWw4UzN5c3Fxd0djOUhKdzI0dmlhOGVhTDhuaFhzZHdlOEdKNEJnbDJnejIxV3N2QnVRbEZuYXFSRFZzcGM3Q21tVEtqVzhwNkxqTlhXbEZ5YS1rME90dWhkU25WWk9OUTlBQVlkbFdOaHBQckZFYWQxeDVwNEsteGg0VlFtb1B1ZU8wSzl3THRjeHZ3RHp1N0R6OA?oc=5",
+   "title": "Iraq's Kataib Hezbollah reaffirms backing for arms control pact",
+   "publisher": "Reuters (via Google News)",
+   "publishedAt": "2026-12-30T01:43:18Z"
   }
  ]
 }

@@ -1,6 +1,70 @@
 {
- "generated": "2026-12-30T03:55:50Z",
+ "generated": "2026-12-30T04:45:58Z",
  "alerts": [
+  {
+   "key": "8928dca48f",
+   "eventId": "8928dca48f",
+   "title": "Tanker Struck by Unknown Projectile Near Saudi Arabia’s Jizan Refinery",
+   "theatre": "redsea",
+   "tag": "Shipping",
+   "countries": [
+    "GB",
+    "SA"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Reuters",
+     "Arab Times"
+    ],
+    "outlets": 3,
+    "origins": 1,
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 2 newsrooms"
+   },
+   "phase": "developing",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-30T03:57:00Z",
+   "updated": "2026-12-30T04:40:37Z",
+   "url": "https://www.arabtimesonline.com/news/tanker-struck-by-unknown-projectile-near-saudi-arabias-jizan-refinery/"
+  },
+  {
+   "key": "cc80094f8b",
+   "eventId": "cc80094f8b",
+   "title": "Beirut explosion that Hezbollah blamed on shoe factory was actually drone factory blast — reports",
+   "theatre": "lebanon",
+   "tag": "Politics",
+   "countries": [
+    "LB"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 0,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "No independent reporting"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-30T04:36:58Z",
+   "updated": "2026-12-30T04:36:58Z",
+   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQbmw2dC11YTk5VkZRWlBDczQxbHBrYlAtd25sVmo1VWJQT2pZM0s0SkFVZUFyeS1DVEc2VTJzc0dsbFdDTnpVTDlTQXZySkVvM293Q0RXU1dlWl9Vc3dNQldVMDBHaVpDY1dnNzAzbTVjMEs0MUNnZXdZZ3pHQjg3NlVWYkkyQjhFd1k5bjhCcVZyX1lTX3BWeTVnMV9WbmdYTlR5ZzVxV0VlR3oxNzR4WXBiOUh4cGJaZ3lpNFNod0N2OW9B0gHKAUFVX3lxTE9zeUZ2eDA0R2xOa1M3bGgzY0Z0SWp6cVBtemMwdjJ3Y2JMQnhQWEpCRnJTLS1tcEJFZTItNmtQcm5pYThTaHF4WExlZE5qcGtwQkpETVMwUmhOblgwa2d2QXViTzVIUU15OGlEYXdlbmlxaUdSZU95VDRwdXFtd2VBVnp2cWRWYlRyM1BFaUJEVDlKVlowdG4xXzJtNzBFU1pSUGJ4akQ3Wk8tb2ROYjM5OU16QjBtYmt0SVpRbzRGZlRDU0MyRnY3NUE?oc=5"
+  },
   {
    "key": "b092993894",
    "eventId": "b092993894",
@@ -172,72 +236,6 @@
    "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE56WE1faW9zZy1HS2l2LVdtNVNUQ2xaTjBiZGZQTmlRX1NULWZtc0FCcGtaMUs3S2dsRGlHZER3MDk1ZnNBTXlXR1Z0SVNiWDZPZ2hlWWtR?oc=5"
   },
   {
-   "key": "a20471b8b7",
-   "eventId": "a20471b8b7",
-   "title": "Middle East war: Iran urges Cuba to resist US as another tanker is struck in Strait of Hormuz",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-30T02:38:41Z",
-   "updated": "2026-12-30T02:38:41Z",
-   "url": "https://gulfnews.com/world/mena/middle-east-war-iran-urges-cuba-to-resist-us-as-another-tanker-is-struck-in-strait-of-hormuz-1.500800076"
-  },
-  {
-   "key": "0a97b3138a",
-   "eventId": "0a97b3138a",
-   "title": "Iran backs Cuba against Trump, Mojtaba adviser urges Havana to retaliate after US strikes",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-30T02:36:53Z",
-   "updated": "2026-12-30T02:36:53Z",
-   "url": "https://gulfnews.com/world/mena/iran-backs-cuba-against-trump-urges-havana-to-retaliate-after-us-strikes-1.500800077"
-  },
-  {
    "key": "1534fb41d4",
    "eventId": "1534fb41d4",
    "title": "Yemen's Houthis say they attacked energy facilities across Saudi Arabia",
@@ -369,6 +367,38 @@
    "first": "2026-12-29T23:00:00Z",
    "updated": "2026-12-29T23:00:00Z",
    "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNdC1kdU5qcXFYMlluQWV1a29NTXhiaGZaTmRuZ214bDRnRENUQnhuTWdrUnFTX2dCcEhFTGplcVJiRXFpeXpVVnF0ckRyanFHaUUtc0hhV043cWZKRGh2Y3Z3MUhwSlluVGVETm1jdC14SGVaZW1TY1dqVjlQMHNMRzQteTYxc2hNNnRaM1VOd0xFck93b092c1k4N3N2OVk?oc=5"
+  },
+  {
+   "key": "d1784d9542",
+   "eventId": "d1784d9542",
+   "title": "Our canal, pipeline, and ports took the traffic in 2026 as Hormuz closed",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "EG"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "EnterpriseAM"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-29T22:00:00Z",
+   "updated": "2026-12-29T22:00:00Z",
+   "url": "https://enterpriseam.com/egypt/2026/12/30/our-canal-pipeline-and-ports-took-the-traffic-in-2026-as-hormuz-closed/"
   },
   {
    "key": "164334f694",
@@ -515,20 +545,20 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 5,
+    "newsrooms": 4,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Gulf News",
-     "The National"
+     "Gulf Business"
     ],
-    "outlets": 5,
+    "outlets": 4,
     "origins": 0,
-    "independentCount": 5,
+    "independentCount": 4,
     "provenance": true,
     "reactions": 1,
     "contestChecked": true,
-    "label": "Corroborated by 5 newsrooms"
+    "label": "Corroborated by 4 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
@@ -702,9 +732,9 @@
    "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNZUo2dTJEZE9hVEpnZmlYY25NaW5FQmFVUTdsbThWcTNjczh4LXdTdzVXRmhGOXotMlRSQWg3bzdZWUpySzNQcDZkUG0ta04wRGZLcU5EeExDakNDQWNDbXZRSmFZVm8wenExNXN0NzhrbUV2emwxZ2x0aWcyZlU4ZDgzOUJiS1ctUE9pUGtybDlTN3Mxb0V4WEZWajd1VGk1eG9BNE4yRU11YlpFZDEw0gG0AUFVX3lxTE9MNW45d1JiZ19LdU5sOUktUkdHenFGZ3M2UWt0RnZ1NmpyMFBNcnZqazJJOTRLdTZnaS1XVUl0NDdtNV84MHZRdXBvOVg1WUFLVnB6YnJTTlI0NW5ISEFDdnVYcy00WkVTN3gtTlZjaGs5STlTWlQyUE5jd3pVdEpPU0dFcURPTW8xeUJ0NHhCVVZ2dG5XdjVWcWYwUFJxVEZFbDlpeGlydDFvbHZUbzlQYjVaNA?oc=5"
   },
   {
-   "key": "1b8f4b3604",
+   "key": "61a4ac86b7",
    "eventId": "1b8f4b3604",
-   "title": "Projectile explodes near tanker off Iraq's Faw",
+   "title": "Explosion reported near oil tanker off Iraq’s Al-Faw peninsula",
    "theatre": "iraq",
    "tag": "Shipping",
    "countries": [
@@ -714,27 +744,28 @@
    ],
    "severity": 4,
    "evidence": {
-    "status": "reported",
-    "newsrooms": 3,
+    "status": "attributed",
+    "newsrooms": 2,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Shafaq News",
-     "IraqiNews"
+     "IraqiNews",
+     "Yemen Online"
     ],
-    "outlets": 4,
+    "outlets": 3,
     "origins": 0,
-    "independentCount": 3,
+    "speaker": "Explosion",
+    "independentCount": 2,
     "provenance": true,
     "contestChecked": true,
-    "label": "Reported by 3 newsrooms · unconfirmed"
+    "label": "Attributed to Explosion, not independently confirmed"
    },
    "phase": "sustained",
    "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-29T12:14:45Z",
+   "label": "",
+   "first": "2026-12-29T12:27:23Z",
    "updated": "2026-12-29T18:47:27Z",
-   "url": "https://shafaq.com/en/Security/Projectile-explodes-near-tanker-off-Iraq-s-Faw"
+   "url": "https://www.iraqinews.com/iraq-war/explosion-reported-near-oil-tanker-off-iraqs-al-faw-peninsula/"
   },
   {
    "key": "8bdaec8994",
@@ -969,38 +1000,6 @@
    "first": "2026-12-29T13:22:50Z",
    "updated": "2026-12-29T14:28:18Z",
    "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPOElRUjVVUnhMYUE4MG43dXpBRnNsYkwxelJ2dkVlZXlnM1B6Rk9zOG5SWUhRaG1QVUhsd2hnOEZJYjlxNEEtWXNpWktKRmtZVEc4eXJtSmhoX3V5Y2x6cXA0LXlPU3RQQko3Y05YV2NyNnk1M1ExSUp6NGU0RXZIOHdhTV9VM25ELS05TUc3TTBrV2xiQkhFYzVGUEV4elJlTVN2ZzVuRQ?oc=5"
-  },
-  {
-   "key": "2f33cf9e14",
-   "eventId": "2f33cf9e14",
-   "title": "At least 28 people killed by strike in Yemen - Region - World",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Ahram Online"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-29T13:47:01Z",
-   "updated": "2026-12-29T13:47:01Z",
-   "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBqV1I3VU9oYm80SzYxMGRRaHpNeUsxZzBNcU96SmtmT0t2MlZlc3dUZmRQaG9JOEgzdWs3cjMwck5GMG5wLWxTQlgtTHlreFZBSGpoREhHbFc?oc=5"
   }
  ]
 }
