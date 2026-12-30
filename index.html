@@ -96,7 +96,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <meta name="mena-worker" content="https://mena-desk.mena-terminal.workers.dev">
 <meta name="mena-turnstile" content="">
 <!-- styles: situation.css map.css base.css terminal.css overlays.css reading.css theatre-guides.css changes.css tv.css compact.css news-nav.css story.css markets.css workspace.css news.css today-dense.css today-hub.css edition.css edition-today.css edition-news.css edition-analysis.css navigation-refine.css pulse.css redesign-news.css redesign-reader.css today-layout.css today-glance.css design-system.css compact-pages.css today-lead.css analysis-pages.css -->
-<link rel="stylesheet" href="site.css?v=f3507c3c">
+<link rel="stylesheet" href="site.css?v=6fa84a45">
 <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -439,7 +439,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
       <section class="card an-p" id="straitStatus" aria-labelledby="straitStatusTitle"><div class="ch"><h2 id="straitStatusTitle">The three straits</h2><small id="straitWeek"></small></div><div id="cpLadder" data-desk="snapshot"></div></section>
       <div id="chokepointDetails" data-portwatch></div>
       <section class="card an-p" id="freightCard" aria-labelledby="freightTitle"><div class="ch"><h2 id="freightTitle">Container freight rates</h2><small class="pf-key" id="freightKey"></small><small id="freightDate"></small></div><table class="mkt an-table" id="freightRates"><tbody><tr><td class="empty">Loading rates…</td></tr></tbody></table><p class="note" id="freightNote"></p></section>
-      <details class="card dcard" id="trHolder" hidden><summary class="ch"><h2>Why ship counts differ</h2><small id="trSum"></small></summary><p class="note" id="trNote"></p><div class="scroll" tabindex="0" role="region" aria-label="Chokepoint transits by source"><table class="an-table" id="trTable"></table></div></details>
+      <details class="card dcard" id="trHolder" hidden><summary class="ch"><h2>Why ship counts differ</h2><small id="trSum"></small></summary><p class="note" id="trNote"></p><table class="an-table" id="trTable" aria-label="Chokepoint transits by source"></table></details>
     </div>
   </div>
 </section>
@@ -965,19 +965,19 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <link rel="preload" href="ask-evidence.js?v=b8051a03" as="script">
 <link rel="preload" href="scenario-review.js?v=23ba4f29" as="script">
 <link rel="preload" href="weekly-pack.js?v=9b825fd7" as="script">
-<link rel="preload" href="market-observations.js?v=2b8a04a7" as="script">
-<link rel="preload" href="commodities.js?v=509685e8" as="script">
+<link rel="preload" href="market-observations.js?v=c26ea929" as="script">
+<link rel="preload" href="commodities.js?v=f23ce836" as="script">
 <link rel="preload" href="data-health.js?v=e7413124" as="script">
 <link rel="preload" href="situation.js?v=626f0d01" as="script">
 <link rel="preload" href="map-data.js?v=fc071ce5" as="script">
 <link rel="preload" href="map.js?v=e54033d4" as="script">
 <link rel="preload" href="today-hub.js?v=d1659875" as="script">
-<link rel="preload" href="page-answers.js?v=e174782f" as="script">
+<link rel="preload" href="page-answers.js?v=69ed6630" as="script">
 <link rel="preload" href="today-more.js?v=41915ff3" as="script">
 <link rel="preload" href="start-view.js?v=20034652" as="script">
 <link rel="preload" href="situation-map.js?v=ecc0688f" as="script">
 <link rel="preload" href="situation-now.js?v=d44f5c8a" as="script">
-<link rel="preload" href="signals.js?v=17ce9a60" as="script">
+<link rel="preload" href="signals.js?v=1dd24c11" as="script">
 <link rel="preload" href="official.js?v=c624980f" as="script">
 <link rel="preload" href="mobile-nav.js?v=1f9fbcd8" as="script">
 <link rel="preload" href="phone-folds.js?v=656cd435" as="script">
@@ -1029,19 +1029,19 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <script src="ask-evidence.js?v=b8051a03"></script>
 <script src="scenario-review.js?v=23ba4f29"></script>
 <script src="weekly-pack.js?v=9b825fd7"></script>
-<script src="market-observations.js?v=2b8a04a7"></script>
-<script src="commodities.js?v=509685e8"></script>
+<script src="market-observations.js?v=c26ea929"></script>
+<script src="commodities.js?v=f23ce836"></script>
 <script src="data-health.js?v=e7413124"></script>
 <script src="situation.js?v=626f0d01"></script>
 <script src="map-data.js?v=fc071ce5"></script>
 <script src="map.js?v=e54033d4"></script>
 <script src="today-hub.js?v=d1659875"></script>
-<script src="page-answers.js?v=e174782f"></script>
+<script src="page-answers.js?v=69ed6630"></script>
 <script src="today-more.js?v=41915ff3"></script>
 <script src="start-view.js?v=20034652" defer onerror="this.remove()"></script>
 <script src="situation-map.js?v=ecc0688f" defer></script>
 <script src="situation-now.js?v=d44f5c8a" defer></script>
-<script src="signals.js?v=17ce9a60" defer></script>
+<script src="signals.js?v=1dd24c11" defer></script>
 <script src="official.js?v=c624980f" defer></script>
 <script src="mobile-nav.js?v=1f9fbcd8" defer onerror="this.remove()"></script>
 <script src="phone-folds.js?v=656cd435" defer onerror="this.remove()"></script>
@@ -2121,7 +2121,7 @@ function renderChoke(){/* Chokepoint notes stop showing once they are more than 
 function transitTable(tr=snap?.transits){
   const rows=arr(tr?.sources).map(x=>{
     const parts=String(x.via||"").split(/;\s*/),own=parts.find(p=>/%\s*(below|of|under)/i.test(p));   // a source's own comparison is not a note on where the count came from
-    return {...x,via:parts.filter(p=>p!==own).join("; "),against:x.pct!=null?`${x.pct}% of ${x.baseline}`:own?own.replace(/^.*?~?(\d+)%\s*(below|of|under)\s*(.*?)\s*(\(own estimate\))?$/i,(_,n,how,what,est)=>`about ${n}% ${how} ${what}${est?", its own estimate":""}`):""};
+    return {...x,via:parts.filter(p=>p!==own).join("; "),against:x.pct!=null?`${x.pct}% of ${x.baseline}`:own?own.replace(/^.*?~?(\d+(?:\.\d+)?)%\s*(below|of|under)\s*(.*?)\s*(\(own estimate\))?$/i,(_,n,how,what,est)=>`about ${n}% ${how} ${what}${est?", its own estimate":""}`):""};
   }),based=rows.some(x=>x.against);
   return rows.length?`<thead><tr><th scope="col">Source</th><th scope="col">What it counts</th><th scope="col">Count</th>${based?'<th scope="col">Against its own usual</th>':""}</tr></thead><tbody>${rows.map(x=>`<tr><th scope="row">${safeUrl(x.url)?`<button class="fn fn-link" data-url="${esc(x.url)}" data-title="${esc(x.source)}">${esc(x.source)}</button>`:esc(x.source)}${x.via?` <small>${esc(x.via)}</small>`:""}</th><td>${esc(x.scope)}</td><td><b>${esc(x.value)}</b> <small>${esc(x.unit)}</small></td>${based?`<td>${x.against?esc(x.against):'<span class="mute">–</span>'}</td>`:""}</tr>`).join("")}</tbody>`:"";
 }
@@ -2135,13 +2135,13 @@ function drawChoke(){
   const src=(url,name,label)=>safeUrl(url)?` <button class="fn" data-url="${esc(url)}" data-title="${esc(name)}" aria-label="${esc(label)}">Source ↗</button>`:"";
   const rows=Object.keys(names).filter(k=>C[k]).map(k=>{
     const c=C[k],reading=MenaCountryRisk.routeReading(snap,k),known=Boolean(reading.value),row=arr(file?.rows).find(r=>r.name===flow[k]&&whole(r.current)&&whole(r.prior));
-    const share=row?.usual>0?Math.round(row.current/row.usual*100):null,name=names[k],wide=wider[k],reason=window.MenaAnswers.strait(c.figure);
+    const share=row?.usual>0?Math.round(row.current/row.usual*100):null,name=names[k],wide=wider[k],parted=k==="hormuz"&&wide&&row&&(row.current-row.prior)*(marketFiles.flows.crossings.current-marketFiles.flows.crossings.prior)<0,reason=window.MenaAnswers.strait(c.figure);
     /* Counts are in the row and the line above, newer than the ones quoted here. */
     const evidence=arr(c.criteria).filter(x=>!/\d[\d,]* (?:[\w-]+ ){0,4}(?:transits|crossings)\b/i.test(x.t||"")&&!(wide&&/data-tracking\.net/.test(x.url||""))),history=arr(c.history).slice().reverse();
     return `<tbody class="cprow"><tr><th scope="row"><a href="#exposure?route=${esc(k)}">${esc(name)}</a></th>
       <td><b data-ladder="${known?esc(c.ladder):""}">${known?esc(c.ladder):"Unavailable"}</b><small>${known?(c.since?"since "+esc(calendarShort(c.since+"T08:00:00Z")):""):esc(reading.reason)}</small></td>
       ${row?`<td class="num">${row.current}</td><td class="num mk-wide">${row.prior}</td><td class="num mk-wide">${row.usual>0?`${Number(row.usual)} <small>in ${Number(row.usualYear)}</small>`:"–"}</td><td class="num">${share==null?"–":`<b>${share}%</b><i class="ex-meter" aria-hidden="true" style="--w:${Math.min(100,share)}%;--c:${tone[c.ladder]||"var(--bad)"}"></i>`}</td>`:'<td class="num mute" colspan="2">Ship counts unavailable</td><td class="mk-wide" colspan="2"></td>'}</tr>
-      ${known?`<tr class="cp-more"><td colspan="4">${reason?`<p>${esc(reason)}</p>`:""}${wide?`<p><b>Wider count:</b> ${esc(wide)} <a class="mk-src" href="https://hormuz.data-tracking.net/" target="_blank" rel="noopener" aria-label="Source for the wider count">Source ↗</a></p>`:""}${c.insurance?`<p><b>Insurance:</b> ${plain(c.insurance.t)}${c.insurance.stale&&/\d/.test(c.insurance.t)?' <span class="stale" title="No newer figure has been found">Older figure</span>':""}${src(c.insurance.url,"Insurance","Source for the insurance figure")}</p>`:""}
+      ${known?`<tr class="cp-more"><td colspan="4">${reason?`<p>${esc(reason)}</p>`:""}${wide?`<p><b>Wider count:</b> ${esc(wide)}${parted?" The two counts moved in opposite directions, so neither shows a trend yet.":""} <a class="mk-src" href="https://hormuz.data-tracking.net/" target="_blank" rel="noopener" aria-label="Source for the wider count">Source ↗</a></p>`:""}${c.insurance?`<p><b>Insurance:</b> ${plain(c.insurance.t)}${c.insurance.stale&&/\d/.test(c.insurance.t)?' <span class="stale" title="No newer figure has been found">Older figure</span>':""}${src(c.insurance.url,"Insurance","Source for the insurance figure")}</p>`:""}
       ${evidence.length?`<details class="cp-evidence"><summary>Why this status: ${evidence.length} ${evidence.length===1?"report":"reports"}</summary><ul>${evidence.map(x=>`<li>${esc(x.t)}${src(x.url,name,"Source for "+name)}</li>`).join("")}</ul></details>`:""}
       ${history.length?`<details class="cp-evidence"><summary>Status log, kept since ${esc(calendarShort(history.at(-1).d+"T08:00:00Z"))}: ${history.length} ${history.length===1?"entry":"entries"}</summary><ul>${history.map(x=>`<li><b data-ladder="${esc(x.level)}">${esc(x.level)}</b> on ${esc(fmtD(x.d))}: ${esc(x.why)}${src(x.url,name,`Source for the ${fmtD(x.d)} status`)}</li>`).join("")}</ul></details>`:""}</td><td class="mk-wide" colspan="2"></td></tr>`:""}</tbody>`;
   });
@@ -2414,23 +2414,24 @@ function renderIndices(){
   const rows=full?indexRows():oneEach(indexRows()),day=d=>calendarShort(d+"T08:00:00Z").replace(" ","\u00a0");
   if(full&&order==="recent")rows.sort((a,b)=>(b.last?.[0]||"").localeCompare(a.last?.[0]||""));
   if(full&&(order==="gain"||order==="loss"))rows.sort((a,b)=>a.move==null||b.move==null?Number(a.move==null)-Number(b.move==null):order==="gain"?b.move-a.move:a.move-b.move);
-  $("indexDate").textContent=closesOn(rows).replace(/\.$/,"");
+  const days=[...new Set(rows.filter(r=>r.last).map(r=>r.last[0]))].sort(),newest=days.length?day(days.at(-1)):"";
+  $("indexDate").textContent=newest?`Closes ${newest}${days.length>1?", or the date shown":""}`:"";
   const lines=rows.map(({row,last,base,move,moves})=>{
     const old=last&&MenaObservations.missedSessions(row.id,last[0])>1;
     return {name:`<button class="market-name" type="button" data-equity-chart="${esc(row.id)}" title="${esc(row.name)}">${esc(idxName(row))}</button>`,
       sub:full?`${esc(idxPlace(row))}<span class="mkt-src">${idxName(row)===row.name?"":", "+esc(row.name)} · ${link(row.closeUrl,row.closeSource||"Source unavailable")}</span>`:idxName(row).startsWith(idxPlace(row))?"":esc(idxPlace(row)),
       before:base?num(base[1]):"",beforeDate:base?link(row.preWarUrl,calendarShort(base[0]+"T08:00:00Z")):"",beforeTitle:base?esc(`${fmtD(base[0])} · ${row.preWarSource}`):"No sourced close before the war",
-      now:row.value==null?'<span class="mute">–</span>':num(row.value),age:!last&&row.value!=null?"unverified":old?day(last[0])+", older close":"",
+      now:row.value==null?'<span class="mute">–</span>':num(row.value),date:last?day(last[0]):"",age:!last&&row.value!=null?"unverified":old?"older close":"",
       when:`${row.date?day(row.date):"Unavailable"}${!last?' <span class="age-badge">Unverified</span>':old?' <span class="age-badge">Older close</span>':""}`,move,moves};
   });
-  const html=window.menaMarketTable("Index",lines,{full,caption:"Stock indices before the war and now, with the change over each period",empty:mk?"Index closes are not available.":"Loading index closes…"});
+  const html=window.menaMarketTable("Index",lines,{full,caption:"Stock indices before the war and now, with the change over each period",date:newest,empty:mk?"Index closes are not available.":"Loading index closes…"});
   const box=$("mkIdx");
   if(box.dataset.html!==html){
     const held=box.contains(document.activeElement)?document.activeElement.dataset.equityChart:null;
     box.innerHTML=html;box.dataset.html=html;
     if(held)box.querySelector(`[data-equity-chart="${held}"]`)?.focus({preventScroll:true});
   }
-  $("indexBasis").innerHTML="Verified closes only. A dash means one of the two closes is missing."+(full?" "+window.menaPeriodNote(lines,full):"");
+  $("indexBasis").innerHTML="Verified closes only. A dash means one of the two closes is missing."+(full&&rows.some(r=>r.row.id==="kw_premier")?" Kuwait counts once, by its Premier index.":"")+(full?" "+window.menaPeriodNote(lines,full):"");
   renderMarketHead();
 }
 /* The title of each section answers its question in one sentence, written by rule (page-answers.js). */
@@ -2438,8 +2439,8 @@ const marketFiles={};
 function marketAnswers(){
   const A=window.MenaAnswers,prices=commodities.facts();
   /* A title speaks for now, so a close with more than one finished session since stays out of it, and the title says so. */
-  const board=oneEach(indexRows()).filter(r=>r.last&&r.move!=null),closed=board.filter(r=>MenaObservations.missedSessions(r.row.id,r.last[0])<=1),left=board.length-closed.length;
-  const stocks=closed.map(r=>({name:idxName(r.row),move:r.move})),closes=[closesOn(closed),closed.length&&left?`${left} ${left===1?"market with an older close is":"markets with older closes are"} left out.`:""].filter(Boolean).join(" ");
+  const board=oneEach(indexRows()),closed=board.filter(r=>r.last&&r.move!=null&&MenaObservations.missedSessions(r.row.id,r.last[0])<=1),left=board.length-closed.length;
+  const stocks=closed.map(r=>({name:idxName(r.row),move:r.move})),closes=[closesOn(closed),closed.length&&left?`${left} ${left===1?"market without a recent verified close is":"markets without a recent verified close are"} left out.`:""].filter(Boolean).join(" ");
   const goods=prices.filter(p=>["energy","food","softs","metals","fertiliser"].includes(p.group));
   const today=calendarDate(new Date()),upcoming=calendarItems(30).filter(e=>e.date>=today),dates=calendarGroups(upcoming).map(e=>({title:e.title,when:calendarShort(e.date+"T08:00:00Z")}));
   /* The oil producers' meeting is the date most readers look for, however far off it is. */
@@ -2452,14 +2453,14 @@ function marketAnswers(){
   const exporters=EXPORTERS_LIST.map(([id,name])=>({name,value:citedBreakeven(id)?.val,stuck:shut(id)}));
   const straits=[["hormuz","Hormuz"],["babelmandeb","Bab el-Mandeb"],["suez","Suez"]].map(([id,name])=>{
     const row=arr(counts?.rows).find(r=>r.name===flow[id]&&Number.isSafeInteger(r.current));
-    return {id,name,status:MenaCountryRisk.routeReading(snap,id).value?C[id]?.ladder:"",share:row?.usual>0?Math.round(row.current/row.usual*100):null,ships:row?.current};
+    return {id,name,status:MenaCountryRisk.routeReading(snap,id).value?C[id]?.ladder:"",share:row?.usual>0?Math.round(row.current/row.usual*100):null,ships:row?.current,prior:row?.prior};
   });
   const through=counts?.through,stamp=C.hormuz&&snap?.chokepointsAssessedAt,wide=widerCounts().hormuz?marketFiles.flows.crossings:null;
   const dubai=prices.find(p=>p.id==="dubai-crude")?.price;
   return {straits,
     overview:[A.markets(prices,stocks,left),[A.price(prices,"brent"),A.leaders(stocks),closes].filter(Boolean).join(" ")],
     indices:[A.indices(stocks,left),[A.above(stocks,"markets are above their last close before the war"),closes].filter(Boolean).join(" ")],
-    commodities:[A.commodities(goods),A.above(goods,`prices from the last five days are above their level before the war`)],
+    commodities:[A.commodities(goods),A.above(goods,`commodity prices from the last five days are above their level before the war`)],
     calendar:[A.calendar(dates),[dates.length?`${dates.length} ${dates.length===1?"event":"events"} in the next 30 days.`:"",beyond?`Further ahead: ${beyond.title}, ${calendarShort(beyond.date+"T08:00:00Z")}.`:""].filter(Boolean).join(" ")],
     breakevens:[A.fiscal(brent,exporters),[A.dubai(dubai,brent,exporters),fiscalData&&brent?`IMF projections for ${fiscalData.year}, made in ${fmtP(fiscalData.vintage)}${String(fiscalData.vintage)<"2026-03"?", before the war":""}.`:""].filter(Boolean).join(" ")],
     chokepoints:[A.hormuz(straits[0],wide),[A.straits(straits.slice(1)),stamp?`Status assessed ${gulfTime(stamp)}.`:"",through?`Ships with signals on: week to ${calendarShort(through+"T08:00:00Z")}, IMF PortWatch.${wide?` Wider count: week to ${calendarShort(wide.through+"T08:00:00Z")}.`:""}`:""].filter(Boolean).join(" ")]};
@@ -2541,7 +2542,9 @@ function drawMarkets(){
   const press=(url,source,title)=>{const name=String(source||"Source").split(/[;,(/]|\s+via\s|\s+\d/)[0].trim().replace(/\s+(headlines?|analysis|(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*)$/i,"").trim()||"Source";
     return safeUrl(url)?`<button class="fn fn-link" data-url="${esc(url)}" data-title="${esc(title)}" title="${esc(source||"")}">${esc(name)}</button>`:esc(name)};
   $("mkCreditTitle").textContent=Cr.some(c=>c.cds)?"Credit ratings and default swaps":"Credit ratings";
-  $("mkCreditNote").textContent="The last action found for each"+(credit.withheld?`; ${credit.withheld} readings left out as too old or without a level`:"");
+  /* Default swaps without a current level are named, so nobody looks for four missing ratings. */
+  const noSwap=credit.noSwap.map(c=>CNAME[c]||c).sort();
+  $("mkCreditNote").textContent=["The latest action found for each borrower.",noSwap.length?`No current default swap level for ${window.MenaAnswers.words(noSwap).replace(/ and (?=[^,]*$)/," or ")}.`:"",credit.other?`${credit.other} without a usable date left out.`:""].filter(Boolean).join(" ");
   const terms=S.map(d=>[d.pricing,d.tenor,d.type,d.cover].join(" ")).join(" "),key=[[/\d(\.\d+)?x\b/,"Cover is the orders for each unit sold"],[/\bIPTs?\b/,"IPT is initial price thoughts"],[/\bIPGs?\b/,"IPG is initial price guidance"],[/\bJLMs?\b/,"JLM is a bank arranging the sale"],[/\bPerp/i,"Perp is a bond with no end date"],[/NC\d/,"NC is the number of years before the issuer can repay early"],[/\btaps?\b/i,"a tap sells more of an existing bond"],[/\bTier 2\b/,"Tier 2 is bank debt repaid after ordinary bonds"],[/\bAT1\b/,"AT1 is bank debt that absorbs losses first"],[/\bUST|\bT\+/,"UST or T is the US Treasury yield"]].filter(([re])=>re.test(terms)).map(([,words])=>words);
   $("mkIssKey").textContent=key.length?key.join("; ")+".":"";$("mkIssKey").hidden=!key.length;
   $("mkIss").innerHTML=S.length?`<thead><tr><th scope="col">Date</th><th scope="col">Issuer</th><th scope="col">Type</th><th scope="col" class="num">Size, millions</th><th scope="col">Pricing</th><th scope="col">Tenor</th><th scope="col">Cover</th><th scope="col">Source</th></tr></thead><tbody>${deals.slice(0,bondsAll?deals.length:BOND_ROWS).map(d=>`<tr><td class="an-nw">${esc(calendarShort(d.date+"T08:00:00Z"))}</td><th scope="row">${esc(d.issuer)} <small>${esc(CNAME[d.country]||d.country||"")}</small></th><td>${cell(String(d.type||"").replace(/^GRE$/i,"state-owned company").replace(/^./,c=>c.toUpperCase()))}</td><td class="num an-nw">${d.size==null?(d.conflict?"Conflicting":"Unknown"):num(d.size)} ${esc(d.currency)}</td><td>${cell(d.pricing)}</td><td class="mk-wide">${cell(d.tenor)}</td><td class="mk-wide">${cell(d.cover)}</td><td>${press(d.url,d.source,d.issuer)}</td></tr>`).join("")}</tbody>`:`<tbody><tr><td class="empty">No new bonds or sukuk on record.</td></tr></tbody>`;

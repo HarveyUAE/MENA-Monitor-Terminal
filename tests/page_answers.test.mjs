@@ -75,6 +75,7 @@ test("budgets, straits and dates read as one sentence and drop what is not known
   assert.equal(dubai(83.26, 90.41, [{name: "Saudi Arabia", value: 86.6}, {name: "Kuwait", value: 76.7}]), "At Dubai crude's $83, nearer to what Gulf exporters are paid, Saudi Arabia falls short.");
   assert.equal(dubai(83.26, 90.41, [{name: "Kuwait", value: 76.7}]), "", "said only when it changes the count");
   assert.equal(hormuz({status: "Restricted", share: 4, ships: 26}, {current: 206, prior: 155}), "Hormuz is restricted: 26 ships with signals on in the latest week, 4% of usual; a wider count finds 206, up from 155.");
+  assert.equal(hormuz({status: "Restricted", share: 3, ships: 17, prior: 26}, {current: 198, prior: 158}), "Hormuz is restricted: 17 ships with signals on in the latest week, down from 26 and 3% of usual; a wider count finds 198, up from 158.");
   assert.equal(hormuz({status: "Restricted", share: null}, null), "Hormuz is restricted.");
   assert.equal(hormuz({status: "", share: null}, null), "");
   assert.equal(strait("A tracker estimates 328 crossings in the week to 27 Dec; vessel strikes sustain risk."), "Vessel strikes sustain risk.");

@@ -6,10 +6,12 @@ const now=Date.parse("2026-12-27T03:00:00Z");
 test("credit distinguishes historical actions from short-lived dated levels",()=>{
   const c={country:"BH",metric:"5y CDS",date:"2026-11-27",value:"101 bp"};
   const rating={...c,metric:"Rating",date:"2026-11-13/14",value:"Fitch B (stale)"};
-  const {rows,withheld}=creditEvidence([c,c,rating,{...c,value:"level not found"},...[
+  const {rows,withheld,noSwap}=creditEvidence([c,c,rating,{...c,value:"level not found"},...[
     "2026-11-26","2026-11-31","2026-12-28","2026-12-22 (week of)","2026-12-21/22"
   ].map(date=>({...c,date}))],now);
   assert.equal(withheld,6);
+  assert.deepEqual(noSwap,[],"Bahrain has a current level");
+  assert.deepEqual(creditEvidence([{...c,date:"2026-08-03"},{...c,country:"OM",value:"not found"},rating],now).noSwap,["BH","OM"]);
   assert.deepEqual(rows.map(r=>r.value),[c.value,rating.value]);
   assert.equal(rows[1].date,rating.date);
 });
