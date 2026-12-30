@@ -120,8 +120,8 @@ def set_ranges(scenario, commodities, now):
         if len(recent) < CLOSES or not (all(p < low for p in recent) or all(p > high for p in recent)):
             continue
         at, price = rows[-1]
-        # A price at the level of the escalation case is a warning, not a new normal: the ranges must go on saying so.
-        if "esc" in ids and (price >= row["esc"][0] if row["esc"][0] >= high else price <= row["esc"][1]):
+        # A price that moves toward the escalation case is a warning, not a new normal: the ranges must go on saying so.
+        if "esc" in ids and (price > high) == (row["esc"][0] >= high):
             continue
         factor = price / row["now"]
         for i in ids:
@@ -133,7 +133,7 @@ def set_ranges(scenario, commodities, now):
     dates = {row["asset"]: row["rebasedAt"] for row in ranges.get("rows") or [] if row.get("rebasedAt")}
     if dates:
         ranges["note"] = ("Ranges for the end of the horizon under each case. One moves only when the price has been outside the range of the most "
-                          "likely case for 10 days, and each case then keeps its distance from the price. Last moved: "
+                          "likely case for 10 days, and not toward escalation, and each case then keeps its distance from the price. Last moved: "
                           + ", ".join(f"{asset} on {day(parse(at))}" for asset, at in dates.items()) + ".")
     return moved
 

@@ -64,6 +64,7 @@ def test_ranges_stay_while_the_price_is_new_or_another_case_leads():
     assert l.set_ranges(scenario(lead=30), prices("jkm", [60.0] * 12), NOW) == []
     assert l.set_ranges(scenario(), {}, NOW) == []
     assert l.set_ranges(scenario(), prices("jkm", [60.0] * 12), NOW) == [], "at the price of the escalation case"
+    assert l.set_ranges(scenario(), prices("jkm", [34.0] * 12), NOW) == [], "on the way there"
     odd = scenario()
     odd["ranges"]["rows"][0]["now"] = "28.4"
     assert l.set_ranges(odd, prices("jkm", [20.0] * 12), NOW) == []
