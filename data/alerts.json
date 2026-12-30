@@ -1,8 +1,8 @@
 {
- "generated": "2026-12-30T17:01:10Z",
+ "generated": "2026-12-30T17:16:08Z",
  "alerts": [
   {
-   "key": "f0bd3163a9",
+   "key": "b01d9c4514",
    "eventId": "8928dca48f",
    "title": "Tanker hit at Saudi Arabian port",
    "theatre": "redsea",
@@ -24,7 +24,7 @@
      "France 24",
      "Al Jazeera English"
     ],
-    "outlets": 16,
+    "outlets": 17,
     "origins": 1,
     "independentCount": 15,
     "provenance": true,
@@ -34,14 +34,79 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "Shipping and energy",
-   "first": "2026-12-29T22:51:38Z",
-   "updated": "2026-12-30T16:47:31Z",
+   "first": "2026-12-29T23:40:15Z",
+   "updated": "2026-12-30T17:07:03Z",
    "url": "https://www.france24.com/en/tanker-hit-at-saudi-arabian-port"
   },
   {
-   "key": "c9a266b4f0",
+   "key": "820cdea12b",
+   "eventId": "820cdea12b",
+   "title": "Israel draws up defense plan against potential Iranian chemical weapons threat",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "IR"
+   ],
+   "severity": 1,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Ynetnews"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-30T16:56:43Z",
+   "updated": "2026-12-30T17:02:56Z",
+   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5DZG9BWXdZZEFCSlU3TUw3VDAwekp1amNMOHByOFJyenR5RHBERUsxcGx4cHJMTDlheUNnTjlsTGRpcEVRX3daMFByaExqbkVYQUl0T0N3?oc=5"
+  },
+  {
+   "key": "68afcad1e7",
+   "eventId": "68afcad1e7",
+   "title": "Syria seizes 800,000 Captagon pills in Daraa warehouse raid",
+   "theatre": "lebanon",
+   "tag": "Conflict",
+   "countries": [
+    "SY"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Arab News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-30T16:59:52Z",
+   "updated": "2026-12-30T16:59:52Z",
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNWlBlWnVCd0RvamJmOVRKQlVmOFZ0dU1LSVZ4V0FESnlWQUVWM0pRU2dwRmM0eDFnTEhOLVFxWHhMc19XZ004MUNiQXU0U1pKOVFSZElsY2pxUW14TG91WldOQy14YzJwSW9wd0p3OGh5d0hGNDc5UUlMNGVMMXYxVFU1TkI0NFQyR0l3Z3hYU05xeVY2M1FkcjRnREt2X2VpcUxycldR?oc=5"
+  },
+  {
+   "key": "70756c33c6",
    "eventId": "5f64d515b2",
-   "title": "Iran accuses Israel of assassinating scientist killed in truck explosion near Tehran",
+   "title": "Iran accuses Israel of assassinating scientist",
    "theatre": "iran",
    "tag": "Other",
    "countries": [
@@ -51,17 +116,17 @@
    "severity": 5,
    "evidence": {
     "status": "claimed",
-    "newsrooms": 5,
+    "newsrooms": 6,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "The Jerusalem Post",
-     "Asharq Al-Awsat"
+     "Financial Times",
+     "The Jerusalem Post"
     ],
     "outlets": 7,
     "origins": 0,
     "speaker": "Iran",
-    "independentCount": 5,
+    "independentCount": 6,
     "provenance": true,
     "contestChecked": true,
     "label": "Claim, not confirmed"
@@ -69,9 +134,9 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-30T11:55:43Z",
+   "first": "2026-12-30T11:45:55Z",
    "updated": "2026-12-30T16:46:06Z",
-   "url": "https://www.jpost.com/middle-east/iran-news/article-919816"
+   "url": "https://www.ft.com/content/f2d9760e-312f-456b-bc14-cfa251d2a426?syn-25a6b1a6=1"
   },
   {
    "key": "4d8e877b91",
@@ -217,20 +282,21 @@
    ],
    "severity": 4,
    "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
+    "status": "attributed",
+    "newsrooms": 2,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Khaleej Times"
+     "Khaleej Times",
+     "Saudi Gazette"
     ],
-    "outlets": 2,
+    "outlets": 3,
     "origins": 0,
     "speaker": "Saudi-led coalition",
-    "independentCount": 1,
+    "independentCount": 2,
     "provenance": true,
     "contestChecked": true,
-    "label": "One eligible newsroom"
+    "label": "Attributed to Saudi-led coalition, not independently confirmed"
    },
    "phase": "sustained",
    "reason": "severity",
@@ -270,42 +336,6 @@
    "first": "2026-12-30T16:21:22Z",
    "updated": "2026-12-30T16:21:22Z",
    "url": "https://yemenonline.info/special-reports/15098"
-  },
-  {
-   "key": "042ec84b30",
-   "eventId": "fdbcda44c9",
-   "title": "Yemen's Houthis Claim 4 Attacks on Saudi Energy Facilities ,Abha International Airport",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "YE",
-    "SA",
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 5,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Shafaq News",
-     "OilPrice"
-    ],
-    "outlets": 6,
-    "origins": 0,
-    "speaker": "Yemen's Houthis",
-    "independentCount": 5,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Claim, not confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-29T23:22:23Z",
-   "updated": "2026-12-30T16:12:47Z",
-   "url": "https://yemenonline.info/special-reports/15091"
   },
   {
    "key": "b00c1b1b5a",
@@ -478,25 +508,25 @@
    "theatre": "redsea",
    "tag": "Conflict",
    "countries": [
-    "SA",
-    "YE"
+    "YE",
+    "SA"
    ],
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 6,
+    "newsrooms": 7,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Asharq Al-Awsat",
-     "Saudi Gazette"
+     "Arab News"
     ],
-    "outlets": 6,
+    "outlets": 7,
     "origins": 0,
-    "independentCount": 6,
+    "independentCount": 7,
     "provenance": true,
     "contestChecked": true,
-    "label": "Corroborated by 6 newsrooms"
+    "label": "Corroborated by 7 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
@@ -537,70 +567,6 @@
    "first": "2026-12-30T15:17:11Z",
    "updated": "2026-12-30T15:17:11Z",
    "url": "https://shafaq.com/en/Syria/UN-receives-bodies-of-six-killed-in-Israeli-clash-in-Syria"
-  },
-  {
-   "key": "09877bd29f",
-   "eventId": "09877bd29f",
-   "title": "Lebanon braces for a turbulent new year as Hezbollah stand-off collides with Israeli escalation",
-   "theatre": "lebanon",
-   "tag": "Politics",
-   "countries": [
-    "IL",
-    "LB"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "Partisan media only",
-    "contestChecked": true,
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-30T15:12:25Z",
-   "updated": "2026-12-30T15:12:25Z",
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/lebanon-braces-turbulent-new-year-hezbollah-stand-collides-israeli"
-  },
-  {
-   "key": "aeac462451",
-   "eventId": "aeac462451",
-   "title": "Iraq turns to naval buildup as tanker attacks threaten oil export recovery",
-   "theatre": "iraq",
-   "tag": "Conflict",
-   "countries": [
-    "IQ"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Rudaw"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-30T15:11:03Z",
-   "updated": "2026-12-30T15:11:03Z",
-   "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5BQkx4Y25JNjZNdHlwcnB0bVBLaFBoUDhaTi1ka3RqMmMybG9ORGlDdFlNSEVKMmtXdWhDUURKRXNLa01qbzFFTThDeDdZemV1MGI2clhlZXhlMlVmTEtJbVJkOA?oc=5"
   },
   {
    "key": "2882808ebd",
@@ -1004,6 +970,39 @@
    "first": "2026-12-30T09:22:27Z",
    "updated": "2026-12-30T09:22:27Z",
    "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE91YVJxdnFiXzY1OUJONFQwOWhkOG9pQUIwV2EtU1N1TlFGcHg0T2xETDFmdnd6SlVIZmZGSFVrSkNOYUVlcHlrUjZkQS1xOHJhYnZRSnh3?oc=5"
+  },
+  {
+   "key": "6f3bcc0c81",
+   "eventId": "6f3bcc0c81",
+   "title": "UKMTO #281 · Attack · Gulf of Oman",
+   "theatre": "hormuz",
+   "tag": "Conflict",
+   "countries": [
+    "AE",
+    "GB"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 0,
+    "partisanOnly": false,
+    "official": true,
+    "confirmers": [
+     "UKMTO"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Official record"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-30T09:00:18Z",
+   "updated": "2026-12-30T09:00:18Z",
+   "url": "https://www.ukmto.org/recent-incidents?incident=925fe33c-41ff-46c9-b8c1-16503faf7006"
   }
  ]
 }
