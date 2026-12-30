@@ -739,7 +739,6 @@
     const onScope = (e) => { const s = e.detail?.scope; if (s) applyScope(s); };
     document.addEventListener("mena:scope", onScope);
     document.addEventListener("mena:view", () => setTimeout(sync, 0));
-    document.addEventListener("mena:desk-panel", sync);
     window.addEventListener("hashchange", () => setTimeout(sync, 0));
     document.addEventListener("mena:feed-updated", (e) => {
       if (Array.isArray(e.detail?.items)) st.feed = Object.assign({}, st.feed, { items: e.detail.items });

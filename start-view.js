@@ -33,7 +33,7 @@
       VIEWS.map(function (v) { return '<li><a href="' + v[2] + '" data-sv="' + esc(v[0]) + '"><b>' + esc(v[0]) + '</b><span>' + esc(v[1]) + '</span></a></li>'; }).join("") +
       '</ul><p class="sv-kicker">Saved views</p><div id="svSaved"></div><p class="sv-kicker">Quick country brief</p><div class="sv-chips">' +
       CHIPS.map(function (c) { return '<a href="#scorecards/' + c[1] + '" data-sv="' + esc(c[0]) + '">' + esc(c[0]) + '</a>'; }).join("") +
-      '</div><div class="sv-foot"><button type="button" class="btn sm" id="svKeep">Close</button></div>';
+      '</div><div class="sv-foot"><button type="button" class="btn sm" id="svArrange">Arrange Today\u2019s panels</button><button type="button" class="btn sm" id="svKeep">Close</button></div>';
     document.body.appendChild(dlg);
     var refresh = function () { dlg.querySelector("#svSaved").innerHTML = savedHtml(); };
     dlg.refreshSaved = refresh; refresh();
@@ -51,6 +51,11 @@
     });
     dlg.addEventListener("click", function (e) {
       if (e.target === dlg || e.target.closest("#svKeep")) { dlg.close(); return; }
+      if (e.target.closest("#svArrange")) {
+        dlg.close(); if (location.hash && !/^#overview/.test(location.hash)) location.hash = "#overview";
+        if (window.MenaToday && window.MenaToday.open) setTimeout(window.MenaToday.open, 0);
+        return;
+      }
       var a = e.target.closest("[data-sv]");
       if (a) dlg.close();
     });

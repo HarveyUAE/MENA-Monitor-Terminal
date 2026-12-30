@@ -350,7 +350,7 @@
     const f = (p.t[n] - p.t[0]) / (p.t.at(-1) - p.t[0]); let cur = el.querySelector(".gn-cur"); if (!cur) { cur = document.createElement("i"); cur.className = "gn-cur"; el.append(cur); } cur.style.insetInlineStart = f * 100 + "%";
     const box = el.getBoundingClientRect(); note([day(new Date(p.t[n]).toISOString()), ...p.rows.map(r => `${r.name ? r.name + ": " : ""}${p.fmt(r.v[n])}`)].join("\n"), box.left + f * box.width, box.top + box.height / 2, spoken);
   }
-  const quiet = () => { note(""); document.querySelectorAll("#gulfNow .gn-cur").forEach(x => x.remove()); document.querySelectorAll("#gulfNow [data-n]").forEach(x => delete x.dataset.n); };
+  const quiet = () => { note(""); document.querySelectorAll(":is(#gulfNow, #gnDeck) .gn-cur").forEach(x => x.remove()); document.querySelectorAll(":is(#gulfNow, #gnDeck) [data-n]").forEach(x => delete x.dataset.n); };
   function reaches(s) {
     const o = oilOf(s.id); if (!o && s.id !== "OM") return "";
     const route = CARRIES[s.id] && arr(data.bypass?.groups).flatMap(g => arr(g.routes)).find(r => r.carries === CARRIES[s.id]), be = data.breakeven?.estimates?.[s.id], oil = brentMove(), end = t => String(t).replace(/\.$/, "") + ".";
@@ -542,7 +542,10 @@
       ports:fresh && usual ? Math.round(ports.reduce((n, r) => n + r.current, 0) / usual * 100) : null, detail:ports.map(r => `${portName(r)} ${r.current}, usually ${r.usual}`).join("; "), through:fresh ? day(t) : ""};
   }
   window.MenaGulfNow = {render, trust, exposure, attacks, gates, verdict, level, threat, listed:() => listed, strikeAt, pick:id => pick(id)};
-  $("gulfNow")?.addEventListener("click", e => {
+  // The strip of four panels can stand below, among the panels the reader arranges (today-arrange.js). It answers there as it does here.
+  const home = $("gulfNow"), strip = $("gnDeck");
+  const both = (type, answer, options) => { home?.addEventListener(type, answer, options); strip?.addEventListener(type, e => { if (!home.contains(strip)) answer(e); }, options); };
+  both("click", e => {
     const look = e.target.closest("[data-maplens]"), date = e.target.closest("[data-day]"), tab = e.target.closest("[data-set]"), side = e.target.closest("[data-reach]"), spot = e.target.closest("[data-pick]");
     if (look) { lens = look.dataset.maplens; glance(""); for (const b of $("gnLens").children) b.setAttribute("aria-pressed", b === look); $("gnDays").hidden = lens !== "conflict"; drawMap(gates()); want(lens); }
     else if (date) oneDay(date.dataset.day);
@@ -552,12 +555,12 @@
     else if (spot) pick(spot.dataset.pick, spot);
     else { const mark = e.target.closest("#gnMap [data-hover]"); glance(mark?.dataset.hover || ""); }   // a tap on a mark shows its card; a tap elsewhere puts it away
   });
-  $("gulfNow")?.addEventListener("keydown", e => {
+  both("keydown", e => {
     if (e.key === "Escape" && $("gnTip").hidden && picked && !e.target.closest("#mapTv")) pick("", e.target);
     else if ((e.key === "Enter" || e.key === " ") && e.target.matches(".gt")) { e.preventDefault(); pick(e.target.dataset.pick, e.target); }
   });
   /* The panels' own card: every row and chart says more where the pointer or the keyboard is. */
-  const home = $("gulfNow"), lit = id => document.querySelectorAll("#gnMap .land").forEach(x => x.classList.toggle("is-over", !!id && x.dataset.hover === id));
+  const lit = id => document.querySelectorAll("#gnMap .land").forEach(x => x.classList.toggle("is-over", !!id && x.dataset.hover === id));
   function over2(e) {
     if (e.type === "pointermove" && e.pointerType === "touch" && !e.target.closest("[data-plot]")) return;
     const chart = e.target.closest("[data-plot]"), row = e.target.closest("[data-tip]");
@@ -565,12 +568,12 @@
     else if (row && e.pointerType !== "touch") { note(row.dataset.tip, e.clientX, e.clientY); if (row.closest(".gn-deck")) lit(row.dataset.pick); }
     else if (!$("gnNote").hidden) { quiet(); lit(""); }
   }
-  for (const type of ["pointermove", "pointerdown"]) home?.addEventListener(type, over2);
-  home?.addEventListener("pointerleave", e => { if (e.pointerType !== "touch") { quiet(); lit(""); } });   // a lifted finger leaves the reading up; the next tap elsewhere closes it
-  document.addEventListener("pointerdown", e => { if (!e.target.closest("#gulfNow") && $("gnNote") && !$("gnNote").hidden) quiet(); }); addEventListener("scroll", () => { if (!$("gnNote")?.hidden) quiet(); }, {passive:true, capture:true});
-  home?.addEventListener("focusin", e => { if (!e.target.matches(":focus-visible")) return; const box = e.target.getBoundingClientRect(); if (e.target.dataset.plot) readout(e.target, plots[e.target.dataset.plot].t.length - 1, true); else if (e.target.dataset.tip) note(e.target.dataset.tip, box.left, box.bottom - 12); });
-  home?.addEventListener("focusout", quiet);
-  home?.addEventListener("keydown", e => {
+  for (const type of ["pointermove", "pointerdown"]) both(type, over2);
+  both("pointerleave", e => { if (e.pointerType !== "touch") { quiet(); lit(""); } });   // a lifted finger leaves the reading up; the next tap elsewhere closes it
+  document.addEventListener("pointerdown", e => { if (!e.target.closest("#gulfNow, #gnDeck") && $("gnNote") && !$("gnNote").hidden) quiet(); }); addEventListener("scroll", () => { if (!$("gnNote")?.hidden) quiet(); }, {passive:true, capture:true});
+  both("focusin", e => { if (!e.target.matches(":focus-visible")) return; const box = e.target.getBoundingClientRect(); if (e.target.dataset.plot) readout(e.target, plots[e.target.dataset.plot].t.length - 1, true); else if (e.target.dataset.tip) note(e.target.dataset.tip, box.left, box.bottom - 12); });
+  both("focusout", quiet);
+  both("keydown", e => {
     const el = e.target.closest("[data-plot]"), step = {ArrowLeft:-1, ArrowRight:1, Home:-1e6, End:1e6}[e.key]; if (el && step) { e.preventDefault(); readout(el, Number(el.dataset.n ?? plots[el.dataset.plot].t.length - 1) + step, true); }
     if (e.key === "Escape" && !$("gnNote").hidden) { quiet(); e.stopImmediatePropagation(); e.stopPropagation(); }
   }, true);

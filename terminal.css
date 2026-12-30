@@ -315,7 +315,6 @@ html.wide-view .inner { max-width: 2240px; }
 .watch-tape button strong { line-height: 1.2; }
 .watch-tape button strong small { color: var(--mute); }
 .watch-observed { color: var(--mute); }
-.ovgrid > .desk-panel { order: var(--panel-order, 0); }
 .desk-panel .pad { padding: 8px 8px; }
 .desk-panel .desk-time { color: var(--mute); margin-bottom: var(--sp-1, 4px); }
 .desk-panel .risk-events { max-height: 16rem; }
@@ -378,9 +377,6 @@ html.wide-view .inner { max-width: 2240px; }
   .desk-panel .risk-events { max-height: 18rem; overflow: auto; }
 }
 
-@media (max-width: 1199px) {
-  .editing [data-lw], .editing [data-lh], .editing .rsz { display: none; }
-}
 
 /* Shared reading surfaces. Sizes, weights and families come from the type layer in reading.css. */
 html.term :is(button, input, select, textarea) { font-family: var(--font-reading); }
@@ -407,16 +403,6 @@ html.term .view .monitor-wire .watch-panel-head { min-height: 40px; }
 html.term .monitor-wire .item { padding-block: var(--sp-1, 4px); }
 
 @media (min-width: 840px) {
-  /* Retain existing layout controls. Compact the default rows around their actual content. */
-  html.term .ovgrid[data-packed]:not(.editing) {
-    grid-auto-rows: 2px;
-    grid-auto-flow: dense;
-    row-gap: 0;
-  }
-  html.term .ovgrid[data-packed]:not(.editing) > .desk-panel {
-    align-self: start;
-    grid-row: span var(--pack-rows);
-  }
   html.term .view[data-view="wires"] .grid > section.c5 {
     position: sticky;
     inset-block-start: calc(var(--terminal-height) + var(--desk-gap));
@@ -442,7 +428,7 @@ html.term .monitor-wire .item { padding-block: var(--sp-1, 4px); }
 }
 
 /* Today briefing and map */
-.today-utility, .today-desk { margin-block-end: var(--desk-gap); }
+.today-utility { margin-block-end: var(--desk-gap); }
 .today-section-head > span { color: var(--mute); }
 .today-section-head .more {
   display: inline-flex;
@@ -477,19 +463,11 @@ html.term .monitor-wire .item { padding-block: var(--sp-1, 4px); }
 .today-trigger h3 { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; }
 .today-trigger p { margin: 4px 0 0; }
 .today-trigger time { display: inline-block; min-width: 3.25rem; color: var(--data); font-weight: var(--fw-bold, 600); }
-.today-desk > summary { cursor: pointer; list-style: none; }
-.today-desk > summary::-webkit-details-marker { display: none; }
-.today-desk > summary::after { content: "+"; color: var(--data); }
-.today-desk[open] > summary::after { content: "−"; }
-.today-desk:not([open]) > summary { border-bottom: 0; }
 /* body padding set above */
 .today-tools { justify-content: flex-end; margin-block-end: var(--desk-gap); }
 .wl-starters { padding: var(--sp-2, 8px) var(--desk-inset); }
 .wl-starters .wl-list-inline { padding: 4px 0 0; }
 /* Empty states collapse to one quiet row instead of a card. */
-.today-desk:not([open]) { border: 0; border-top: 1px solid var(--line); border-radius: 0; background: transparent; box-shadow: none; }
-.today-desk:not([open]) > summary { min-height: var(--row-h, 32px); padding-block: 0; background: transparent; box-shadow: none; }
-.today-desk-body { padding: var(--sp-2, 8px); }
 .wl-starters:has(.wl-list-inline) { display: flex; flex-wrap: wrap; align-items: center; gap: 2px var(--sp-2, 8px); padding-block: var(--sp-1, 4px); }
 .wl-starters:has(.wl-list-inline) > * { margin: 0; }
 .wl-starters .wl-list-inline { padding: 0; }
@@ -563,10 +541,7 @@ html.term .monitor-wire .item { padding-block: var(--sp-1, 4px); }
   .today-utility, .today-grid { grid-template-columns: minmax(0, 1fr); gap: var(--desk-gap); }
   .today-utility { min-block-size: 0; }
   .today-utility > .card { min-block-size: 240px; }
-  .today-desk > summary > span { display: none; }
 }
-.pctl [data-lmove] { min-height: var(--target-size, 24px); padding-inline: .375rem; }
-.pctl [data-lmove][aria-disabled="true"] { opacity: .45; cursor: default; }
 
 /* Package B: Markets stack, calendar, news velocity chips, mobile News filters */
 html.term #eventCalendar .evl { max-height: none; overflow: visible; }

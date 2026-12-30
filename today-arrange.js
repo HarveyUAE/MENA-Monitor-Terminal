@@ -1,0 +1,71 @@
+/* Arrange panels: the reader's own order of the panels under the first screen of Today, and which of them show. The order itself is
+   set by the short script beside those panels in index.html (window.MenaToday), before they are drawn. Kept in this browser only. */
+(function () {
+  "use strict";
+  var T = window.MenaToday; if (!T) return;
+  var NAMES = {deck: "Getting through, who it reaches, ports and cost", prices: "Market prices", changes: "What changed", next: "Coming up",
+    elsewhere: "Elsewhere in the region", sanctions: "New sanctions listings", brief: "Daily brief", watch: "Situations you follow"};
+  var foot = document.getElementById("todayArrange"), dlg, undo = [];
+  var words = function (names) { return names.length < 2 ? names.join("") : names.slice(0, -1).join(", ") + " and " + names[names.length - 1]; };
+  var now = function () { return T.get() || {order: T.IDS.slice(), hidden: [], fresh: []}; };
+
+  /* The line under the panels says what is hidden, so that nobody takes an arranged page for the whole of it. It prints with the page. */
+  function line() {
+    if (!foot) return;
+    var own = T.get(), hidden = own ? own.hidden : [], shown = T.visiting(), text = hidden.length ? "Hidden by you: " + words(hidden.map(function (id) { return NAMES[id]; })) + "." + (shown ? " " + NAMES[shown] + " shows for this visit, because a link led to it." : "") : own ? "The panels are in your own order." : "";
+    foot.innerHTML = "<span></span>" + (hidden.length ? '<button type="button" data-arrange="all">Show all</button>' : own ? '<button type="button" data-arrange="reset">Reset</button>' : "") + '<button type="button" data-arrange="open" aria-haspopup="dialog">Arrange panels</button>';
+    foot.firstChild.textContent = text;
+  }
+  function save(next, said, keep) {
+    if (!keep) { undo.push(T.get()); if (undo.length > 30) undo.shift(); }
+    var kept = T.set(next); line();
+    if (dlg) { list(); tell(said + (kept ? "" : " This browser does not keep it for your next visit.")); }
+  }
+  function tell(text) { dlg.querySelector("[role=status]").textContent = text; }
+
+  function list() {
+    var state = now(), at = document.activeElement, row = at && at.closest && at.closest("[data-id]"), key = row && dlg.contains(row) && [row.dataset.id, at.dataset.do];
+    dlg.querySelector("ol").innerHTML = state.order.map(function (id, i) {
+      var name = NAMES[id], off = state.hidden.indexOf(id) >= 0, fresh = state.fresh.indexOf(id) >= 0;
+      return '<li data-id="' + id + '"' + (off ? ' class="is-off"' : "") + '><span>' + name + (off ? "<small>Hidden</small>" : fresh ? "<small>New</small>" : "") + "</span>" +
+        '<button type="button" data-do="up" aria-label="Move ' + name + ' up"' + (i ? "" : ' aria-disabled="true"') + '>\u2191</button><button type="button" data-do="down" aria-label="Move ' + name + ' down"' + (i < state.order.length - 1 ? "" : ' aria-disabled="true"') + '>\u2193</button>' +
+        '<button type="button" data-do="show" aria-label="' + (off ? "Show " : "Hide ") + name + '">' + (off ? "Show" : "Hide") + "</button></li>";
+    }).join("");
+    dlg.querySelector("[data-do=undo]").disabled = !undo.length; dlg.querySelector("[data-do=reset]").disabled = !T.get();
+    if (key) { var back = dlg.querySelector('[data-id="' + key[0] + '"] [data-do="' + key[1] + '"]'); if (back) back.focus(); }
+  }
+  function act(e) {
+    if (e.target === dlg) { dlg.close(); return; }
+    var b = e.target.closest("[data-do]"); if (!b || b.getAttribute("aria-disabled") === "true") return;
+    var what = b.dataset.do, state = now(), order = state.order.slice(), hidden = state.hidden.slice();
+    if (what === "done") { dlg.close(); return; }
+    if (what === "undo") { if (undo.length) { save(undo.pop(), "Last change undone.", true); if (!undo.length) dlg.querySelector("[data-do=done]").focus(); } return; }
+    if (what === "reset") { save(null, "Back to the usual order, with every panel showing."); dlg.querySelector("[data-do=done]").focus(); return; }
+    var id = b.closest("[data-id]").dataset.id, i = order.indexOf(id), name = NAMES[id];
+    if (what === "show") {
+      var off = hidden.indexOf(id); if (off < 0) hidden.push(id); else hidden.splice(off, 1);
+      save({order: order, hidden: hidden}, name + (off < 0 ? " hidden." : " shown."));
+    } else {
+      var to = i + (what === "up" ? -1 : 1); order.splice(i, 1); order.splice(to, 0, id);
+      save({order: order, hidden: hidden}, name + " is now " + (to + 1) + " of " + order.length + ".");
+    }
+  }
+  function open() {
+    if (!dlg) {
+      dlg = document.createElement("dialog"); dlg.className = "desk-dialog arrange"; dlg.setAttribute("aria-labelledby", "arrangeTitle");
+      dlg.innerHTML = '<div class="overlay-head"><h2 id="arrangeTitle">Arrange panels</h2><button type="button" class="btn sm" data-do="done">Done</button></div>' +
+        '<div class="overlay-body"><p>The headline, the map, the risk levels, the main developments and What could happen next stay first. Everything under them is yours to order or hide. Kept in this browser only.</p><ol></ol>' +
+        '<div class="arrange-foot"><p role="status"></p><button type="button" class="btn sm" data-do="undo">Undo</button><button type="button" class="btn sm" data-do="reset">Reset</button></div></div>';
+      document.body.appendChild(dlg); dlg.addEventListener("click", act);
+      dlg.addEventListener("close", function () { var b = foot && foot.querySelector("[data-arrange=open]"); if (b && b.getClientRects().length) b.focus(); });
+    }
+    undo = []; list(); tell(""); if (!dlg.open) dlg.showModal();
+  }
+  if (foot) foot.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-arrange]"), what = b && b.dataset.arrange, own = T.get(); if (!what) return;
+    if (what === "open") { open(); return; }
+    save(what === "all" ? {order: own.order, hidden: []} : null, ""); foot.querySelector("[data-arrange=open]").focus();
+  });
+  document.addEventListener("mena:today-arranged", line);
+  T.open = open; line();
+})();
