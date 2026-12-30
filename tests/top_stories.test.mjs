@@ -110,12 +110,12 @@ test("the main developments drop a plain repeat and never a second attack", () =
   assert.equal(beside("Qatari gas carrier struck in Strait of Hormuz", 20, { relatedEvents: ["n"] }), 2, "linked, but older");
   for (const market of ["Oil prices dip despite Gulf tanker attacks", "Oil Edges Lower With Hormuz Flows and Tanker Attacks in Focus", "Oil Steadies With US-Iran Deadlock and Attacks on Ships in Focus", "Brent climbs as tankers hit in Hormuz"]) assert.equal(beside(market, 1), 2, market);
   assert.equal(beside("Oil tanker struck in Strait of Hormuz", 1), 1, "an oil tanker is a ship");
-  assert.equal(beside("Hormuz tanker attacks threaten Gulf marine life", 1), 2, "attacks at large");
+  for (const large of ["Hormuz tanker attacks threaten Gulf marine life", "Iran steps up attacks on tankers around Strait of Hormuz to squeeze oil trade", "Ships avoid Hormuz after US strikes on Iran"]) assert.equal(beside(large, 1), 2, large);
   assert.equal(beside("US strikes IRGC vessels in Strait of Hormuz", 1), 2, "the other side's boats");
   // A story that ranks below the last line listed does not keep the notice out.
   const far = (title, i) => ({ title, theatre: "redsea", eventId: "f" + i, key: "f" + i, first: new Date(Date.now() - hour).toISOString(), last: new Date().toISOString(), severity: 4 });
   const short = events.main([far("Seven killed in Saudi strike on Taiz", 1), far("Fuel queues grow across Aden", 2), far("UKMTO #300 · Attack · Strait of Hormuz", 3), far("Tanker struck by projectile in Strait of Hormuz", 4)].map(row => /Hormuz/.test(row.title) ? { ...row, theatre: "hormuz" } : row), 2);
-  assert.equal(short.map(row => row.eventId).join(), "f1,f2");
+  assert.equal(short.map(row => row.eventId).join(), "f1,f3", "ranked below the last line, it takes that line");
   assert.ok(events.main([far("Seven killed in Saudi strike on Taiz", 1), far("UKMTO #300 · Attack · Strait of Hormuz", 3), far("Fuel queues grow across Aden", 2), far("Tanker struck by projectile in Strait of Hormuz", 4)].map(row => /Hormuz/.test(row.title) ? { ...row, theatre: "hormuz" } : row), 2).some(row => row.eventId === "f3"), "the notice takes its line");
   assert.equal(beside("US strikes sink Iranian navy vessels near Strait of Hormuz", 1), 2, "warships");
   const open = (title, relatedEvents = []) => main(["UKMTO #301 · Attack · Southern Arabian Gulf"], [title, relatedEvents]);

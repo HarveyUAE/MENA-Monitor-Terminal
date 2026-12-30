@@ -398,7 +398,7 @@
       second attack would mislead. */
   const SHIP_HIT = /^(?=.*\b(?:tankers?|ships?|vessels?|carriers?|freighters?)\b)(?=.*\b(?:struck|strikes?|hits?|attack(?:s|ed)?|targeted|damage[sd]?|projectiles?|explosion|explodes?|ablaze|on fire|sinks?|sank|sunk)\b)/i;
   /* A market report, a strike on warships or a piece on "tanker attacks" at large is not a report of an attack on a merchant ship. "Oil tanker struck" is. */
-  const NOT_A_SHIP_HIT = /^(?:(?:asian?|european?|gulf|us|global|world) )?(?:oil|crude|brent|wti|gas|lng|gold|stocks?|shares?|futures)\b(?! (?:products? |and gas )?(?:tankers?|carriers?|ships?|vessels?|cargo)\b)|\b(?:prices?|stocks|shares|markets?|freight rates?|insur\w+|irgc|nav(?:y|al)|warships?|frigates?|destroyers?|gunboats?|aircraft carriers?)\b|^(?!.*\b(?:struck|strikes?|hits?|attacked|targeted|damage[sd]?|explosion|explodes?|ablaze|on fire|sinks?|sank|sunk)\b).*\b(?:tanker|ship|shipping|vessel) attacks\b/i;
+  const NOT_A_SHIP_HIT = /^(?:(?:asian?|european?|gulf|us|global|world) )?(?:oil|crude|brent|wti|gas|lng|gold|stocks?|shares?|futures)\b(?! (?:products? |and gas )?(?:tankers?|carriers?|ships?|vessels?|cargo)\b)|\b(?:prices?|stocks|shares|markets?|freight rates?|insur\w+|irgc|nav(?:y|al)|warships?|frigates?|destroyers?|gunboats?|aircraft carriers?)\b|^(?!.*\b(?:struck|strikes?|hits?|attacked|targeted|damage[sd]?|explosion|explodes?|ablaze|on fire|sinks?|sank|sunk)\b).*\b(?:tanker|ship|shipping|vessel) attacks\b|\battacks on (?:\w+ )?(?:tankers|ships|shipping|vessels)\b|\b(?:us|american|israeli|saudi) (?:air ?)?strikes\b/i;
   function mainRows(rows, limit, now = Date.now()) {
     const linked = (a, b) => (a.relatedEvents || []).includes(b.eventId) || (b.relatedEvents || []).includes(a.eventId);
     const apart = (a, b) => { const x = incidentMarks(a.title).places, y = incidentMarks(b.title).places; return x.size && y.size && ![...x].some(place => y.has(place)); };
@@ -418,7 +418,9 @@
       return kept;
     };
     const without = list(null);   // a story below the last line listed tells the reader nothing
-    return newest && now - at(newest) < 6 * 36e5 && !without.some(told) ? list(newest) : without;
+    if (!newest || now - at(newest) >= 6 * 36e5 || without.some(told)) return without;
+    const own = list(newest);   // ranked below the last line, it takes that line
+    return own.includes(newest) ? own : [...without.slice(0, limit - 1), newest];
   }
 
   /* One row of the Today table is the compact story card (story-card.js) plus the timeline toggle and its detail. */
