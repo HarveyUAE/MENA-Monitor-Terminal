@@ -1,107 +1,68 @@
 {
  "shots": [
   {
-   "hash": "wires/stories",
+   "hash": "theatres",
    "w": 1440,
-   "name": "news-stories-1440"
-  },
-  {
-   "hash": "wires/stories",
-   "w": 390,
-   "name": "news-stories-390"
-  },
-  {
-   "hash": "wires/wire",
-   "w": 1440,
-   "name": "news-wire-1440"
-  },
-  {
-   "hash": "wires/wire",
-   "w": 390,
-   "name": "news-wire-390"
-  },
-  {
-   "hash": "wires/saved",
-   "w": 1440,
-   "name": "news-saved-1440"
-  },
-  {
-   "hash": "wires/saved",
-   "w": 390,
-   "name": "news-saved-390"
-  },
-  {
-   "hash": "situation",
-   "w": 1440,
-   "name": "news-timeline-1440"
-  },
-  {
-   "hash": "situation",
-   "w": 390,
-   "name": "news-timeline-390"
+   "name": "theatres"
   },
   {
    "hash": "signals",
    "w": 1440,
-   "name": "news-sources-1440"
+   "name": "tl-open",
+   "full": false
   },
   {
-   "hash": "signals",
-   "w": 390,
-   "name": "news-sources-390"
+   "hash": "wires",
+   "w": 1440,
+   "name": "stories-rs",
+   "js": "(()=>{const o=[...document.querySelectorAll('#feed .sc, #feed article')].map(e=>e.innerText.replace(/\\s+/g,' ').slice(0,230));return JSON.stringify(o)})()",
+   "noshot": true
   },
   {
    "hash": "countries",
    "w": 1440,
-   "name": "country-data-1440"
+   "name": "cd-gcc",
+   "js": "(()=>{const s=[...document.querySelectorAll('select')].find(x=>[...x.options].some(o=>/Economy/.test(o.text)));s.value=[...s.options].find(o=>/Economy/.test(o.text)).value;s.dispatchEvent(new Event('change',{bubbles:true}));const b=[...document.querySelectorAll('button')].find(b=>b.textContent.trim()==='GCC');b.click();return document.getElementById('countryHeading').textContent})()"
   },
   {
    "hash": "countries",
    "w": 390,
-   "name": "country-data-390"
-  },
-  {
-   "hash": "brief",
-   "w": 1440,
-   "name": "daily-brief-1440"
+   "name": "cd-gulf-390",
+   "js": "(()=>{const s=[...document.querySelectorAll('select')].find(x=>[...x.options].some(o=>/Economy/.test(o.text)));s.value=[...s.options].find(o=>/Economy/.test(o.text)).value;s.dispatchEvent(new Event('change',{bubbles:true}));const b=[...document.querySelectorAll('button')].find(b=>b.textContent.trim()==='Gulf');b.click();return document.getElementById('countryHeading').textContent})()"
   },
   {
    "hash": "brief",
    "w": 390,
-   "name": "daily-brief-390"
-  },
-  {
-   "hash": "reports",
-   "w": 1440,
-   "name": "research-1440"
-  },
-  {
-   "hash": "reports",
-   "w": 390,
-   "name": "research-390"
-  },
-  {
-   "hash": "map",
-   "w": 1440,
-   "name": "map-1440"
-  },
-  {
-   "hash": "map",
-   "w": 390,
-   "name": "map-390"
-  },
-  {
-   "hash": "overview",
-   "w": 1440,
-   "name": "today-1440"
+   "name": "brief-open-390",
+   "js": "document.querySelectorAll('details').forEach(d=>{if(/Red herrings|In figures|Watch in/.test(d.querySelector('summary')?.textContent||''))d.open=true})"
   },
   {
    "hash": "overview",
    "w": 390,
-   "name": "today-390"
+   "name": "today-390b"
+  },
+  {
+   "hash": "overview",
+   "w": 1440,
+   "name": "today-main",
+   "js": "(()=>[...document.querySelectorAll('section,.panel')].filter(e=>/Main developments/.test(e.innerText)).slice(-1)[0]?.innerText)()",
+   "full": false
+  },
+  {
+   "hash": "method",
+   "w": 1440,
+   "name": "method-audit",
+   "js": "(()=>{document.querySelectorAll('details').forEach(d=>d.open=true);return [...document.querySelectorAll('details')].filter(d=>/Feed audit|News feeds/.test(d.querySelector('summary')?.textContent||'')).map(d=>d.textContent.replace(/\\s+/g,' ').slice(0,900)).join('\\n##\\n')})()",
+   "noshot": true
+  },
+  {
+   "hash": "official",
+   "w": 1440,
+   "name": "off",
+   "js": "(()=>document.body.innerText.slice(0,200))()",
+   "noshot": true
   }
  ],
- "smokes": [],
- "ref": "claude/last-tabs",
- "id": "1798604822"
+ "ref": "83451492f92e0ce7aaca720dc340a976a2b8f406",
+ "id": "1798605104"
 }
