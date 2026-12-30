@@ -1,13 +1,69 @@
 {
  "shots": [
   {
-   "hash": "wires",
+   "hash": "situation",
    "w": 1440,
-   "name": "tanker-open",
-   "full": false,
-   "js": "(async()=>{const q=[...document.querySelectorAll('input')].find(i=>/Search stories/.test(i.placeholder)&&i.offsetParent);const all=[...document.querySelectorAll('button')].find(b=>b.textContent.trim()==='All'&&b.offsetParent);all.click();await new Promise(r=>setTimeout(r,800));q.value='Attack on a ship reported in the Strait';q.dispatchEvent(new Event('input',{bubbles:true}));await new Promise(r=>setTimeout(r,1500));const out='ALL+search: '+[...document.querySelectorAll('#feed .sc')].map(e=>e.innerText.replace(/\\s+/g,' ').slice(0,80)+'..'+e.innerText.replace(/\\s+/g,' ').slice(-60)).join(' || ');q.value='Tanker hit by projectile during';q.dispatchEvent(new Event('input',{bubbles:true}));await new Promise(r=>setTimeout(r,1500));const a=document.querySelector('#feed .sc a, #feed .sc h3');a.click();await new Promise(r=>setTimeout(r,2500));return out+' @@ '+location.hash+' @@ '+(document.querySelector('dialog[open],[role=dialog],.reader,#storyReader')?.innerText||'').replace(/\\s+/g,' ').slice(0,3500)})()"
+   "name": "news-timeline-1440"
+  },
+  {
+   "hash": "situation",
+   "w": 390,
+   "name": "news-timeline-390"
+  },
+  {
+   "hash": "countries",
+   "w": 1440,
+   "name": "country-data-1440"
+  },
+  {
+   "hash": "countries",
+   "w": 390,
+   "name": "country-data-390"
+  },
+  {
+   "hash": "countries",
+   "w": 1440,
+   "name": "country-gulf-1440",
+   "js": "(()=>{const m=document.getElementById('countryMode');m.value='economy';m.dispatchEvent(new Event('change',{bubbles:true}));document.querySelector('#blocs [data-b=Gulf]').click();return document.getElementById('countryHeading').textContent})()"
+  },
+  {
+   "hash": "wires/stories",
+   "w": 1440,
+   "name": "news-stories-1440"
+  },
+  {
+   "hash": "wires/stories",
+   "w": 390,
+   "name": "news-stories-390"
+  },
+  {
+   "hash": "tv",
+   "w": 1440,
+   "name": "live-tv-1440"
+  },
+  {
+   "hash": "tv",
+   "w": 390,
+   "name": "live-tv-390"
+  },
+  {
+   "hash": "overview",
+   "w": 1440,
+   "name": "today-1440"
+  },
+  {
+   "hash": "overview",
+   "w": 390,
+   "name": "today-390"
   }
  ],
- "ref": "83451492f92e0ce7aaca720dc340a976a2b8f406",
- "id": "1798605329"
+ "smokes": [
+  "data_health_smoke",
+  "today_explorer_smoke",
+  "assessment_smoke",
+  "countries_smoke",
+  "incident_positions_smoke"
+ ],
+ "ref": "claude/last-tabs",
+ "id": "1798605742"
 }
