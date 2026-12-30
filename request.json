@@ -1,85 +1,122 @@
 {
  "shots": [
   {
-   "hash": "markets",
+   "hash": "following",
    "w": 1440,
-   "name": "overview-1440"
+   "name": "following-1440"
   },
   {
-   "hash": "markets",
+   "hash": "following",
    "w": 390,
-   "name": "overview-390"
+   "name": "following-390"
   },
   {
-   "hash": "markets/indices",
+   "hash": "alerts",
    "w": 1440,
-   "name": "indices-1440"
+   "name": "alerts-1440"
   },
   {
-   "hash": "markets/indices",
+   "hash": "alerts",
    "w": 390,
-   "name": "indices-390"
+   "name": "alerts-390"
   },
   {
-   "hash": "markets/commodities",
+   "hash": "ask",
    "w": 1440,
-   "name": "commodities-1440"
+   "name": "ask-1440"
   },
   {
-   "hash": "markets/commodities",
+   "hash": "ask",
    "w": 390,
-   "name": "commodities-390"
+   "name": "ask-390"
   },
   {
-   "hash": "markets/breakevens",
+   "hash": "method",
    "w": 1440,
-   "name": "breakevens-1440"
+   "name": "method-1440"
   },
   {
-   "hash": "markets/breakevens",
+   "hash": "method",
    "w": 390,
-   "name": "breakevens-390"
+   "name": "method-390"
   },
   {
-   "hash": "markets/chokepoints",
+   "hash": "method/freshness",
    "w": 1440,
-   "name": "chokepoints-1440"
+   "name": "fresh-1440"
   },
   {
-   "hash": "markets/chokepoints",
+   "hash": "method/freshness",
    "w": 390,
-   "name": "chokepoints-390"
+   "name": "fresh-390"
   },
   {
-   "hash": "markets/commodities",
-   "w": 1024,
-   "name": "com-1024"
-  },
-  {
-   "hash": "markets/commodities",
-   "w": 1280,
-   "name": "com-1280"
-  },
-  {
-   "hash": "markets/chokepoints",
+   "hash": "method/sources",
    "w": 1440,
-   "name": "shipopen-1440",
-   "js": "document.querySelectorAll('#marketChokepoints .pf-btn[aria-expanded=false]').forEach(b=>b.click());document.querySelectorAll('#marketChokepoints details').forEach(d=>d.open=true)"
+   "name": "sources-1440"
   },
   {
-   "hash": "markets/chokepoints",
+   "hash": "method/sources",
    "w": 390,
-   "name": "shipopen-390",
-   "js": "document.querySelectorAll('#marketChokepoints .pf-btn[aria-expanded=false]').forEach(b=>b.click());document.querySelectorAll('#marketChokepoints details').forEach(d=>d.open=true)"
+   "name": "sources-390"
   },
   {
-   "hash": "markets/breakevens",
+   "hash": "method/about",
+   "w": 1440,
+   "name": "about-1440"
+  },
+  {
+   "hash": "method/about",
    "w": 390,
-   "name": "fisopen-390",
-   "js": "document.querySelectorAll('#marketFinance .pf-btn[aria-expanded=false]').forEach(b=>b.click())"
+   "name": "about-390"
+  },
+  {
+   "hash": "map",
+   "w": 1440,
+   "name": "map-1440"
+  },
+  {
+   "hash": "map",
+   "w": 390,
+   "name": "map-390"
+  },
+  {
+   "hash": "following",
+   "w": 1440,
+   "name": "following-set-1440",
+   "store": {
+    "menaWatchlist.v1": "{\"countries\": [\"KW\"], \"theatres\": [], \"chokepoints\": [\"hormuz\"], \"keywords\": [\"OFAC\"], \"sectors\": [], \"searches\": []}"
+   }
+  },
+  {
+   "hash": "following",
+   "w": 390,
+   "name": "following-set-390",
+   "store": {
+    "menaWatchlist.v1": "{\"countries\": [\"KW\"], \"theatres\": [], \"chokepoints\": [\"hormuz\"], \"keywords\": [\"OFAC\"], \"sectors\": [], \"searches\": []}"
+   }
+  },
+  {
+   "hash": "method",
+   "w": 1440,
+   "name": "method-open-1440",
+   "js": "document.querySelectorAll('.view:not([hidden]) details').forEach(d=>d.open=true)"
+  },
+  {
+   "hash": "method",
+   "w": 390,
+   "name": "method-open-390",
+   "js": "document.querySelectorAll('.view:not([hidden]) details').forEach(d=>d.open=true)"
   }
  ],
- "smokes": [],
- "ref": "claude/markets-overview",
- "id": "1798600872"
+ "smokes": [
+  "notes_smoke",
+  "ask_smoke",
+  "alerts_search_tv_smoke",
+  "market_alerts_smoke",
+  "sources_smoke",
+  "changes_smoke"
+ ],
+ "ref": "claude/last-tabs",
+ "id": "1798601762"
 }
