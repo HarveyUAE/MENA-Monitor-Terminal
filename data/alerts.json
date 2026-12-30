@@ -1,6 +1,71 @@
 {
- "generated": "2026-12-30T18:00:59Z",
+ "generated": "2026-12-30T18:16:03Z",
  "alerts": [
+  {
+   "key": "208d758a53",
+   "eventId": "208d758a53",
+   "title": "Yemen urges international action to lift Houthi siege of Taiz, sanction group’s leaders",
+   "theatre": "redsea",
+   "tag": "Politics",
+   "countries": [
+    "YE"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "State media only",
+    "contestChecked": true,
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-30T18:12:56Z",
+   "updated": "2026-12-30T18:12:56Z",
+   "url": "https://www.aa.com.tr/en/middle-east/yemen-urges-international-action-to-lift-houthi-siege-of-taiz-sanction-group-s-leaders/4176167"
+  },
+  {
+   "key": "7412d9a7ba",
+   "eventId": "7412d9a7ba",
+   "title": "Turkish-made drone shot down over Yemen's Saada",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "SA",
+    "TR",
+    "YE"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "State media only",
+    "contestChecked": true,
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-30T18:12:22Z",
+   "updated": "2026-12-30T18:12:22Z",
+   "url": "https://en.mehrnews.com/news/250493/Turkish-made-drone-shot-down-over-Yemen-s-Saada"
+  },
   {
    "key": "c227586187",
    "eventId": "c227586187",
@@ -166,6 +231,39 @@
    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQQ0Z1Y0ducGpBT3hlRzlORkhwM0Eyc2VGMVhSemtFZ2lhbEtUZWdFRk9IMy1La1lsUHJxaDBLYXBidHdMS21TeWlIQUhDTFZHTDdDZWZSUEM5RFk1N3Qybmt6WktTeXZyU2NKYkxqbXlKVy05QU1oSkV3SzZhRzhLSEtmOFpSNlE1andIWlpjMDBLMjlsemc3SWp4a2ZscTZNVEE?oc=5"
   },
   {
+   "key": "6c876e91ff",
+   "eventId": "6c876e91ff",
+   "title": "Palestinian Christians urge EU to save Bethlehem from settlers",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 1,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The New Arab"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-30T17:29:20Z",
+   "updated": "2026-12-30T17:29:20Z",
+   "url": "https://www.newarab.com/news/palestinian-christians-urge-eu-save-bethlehem-settlers"
+  },
+  {
    "key": "3c73bc1523",
    "eventId": "3c73bc1523",
    "title": "Baqaei blasts remarks by a British official: Iranians will not leave the malice of interventionists unanswered",
@@ -328,7 +426,7 @@
    "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNWlBlWnVCd0RvamJmOVRKQlVmOFZ0dU1LSVZ4V0FESnlWQUVWM0pRU2dwRmM0eDFnTEhOLVFxWHhMc19XZ004MUNiQXU0U1pKOVFSZElsY2pxUW14TG91WldOQy14YzJwSW9wd0p3OGh5d0hGNDc5UUlMNGVMMXYxVFU1TkI0NFQyR0l3Z3hYU05xeVY2M1FkcjRnREt2X2VpcUxycldR?oc=5"
   },
   {
-   "key": "478d159f6d",
+   "key": "f8b20fe79d",
    "eventId": "8928dca48f",
    "title": "Tanker hit at Saudi Arabian port",
    "theatre": "redsea",
@@ -343,24 +441,24 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 14,
+    "newsrooms": 15,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "France 24",
-     "Al Jazeera English"
+     "The National"
     ],
-    "outlets": 16,
+    "outlets": 17,
     "origins": 1,
-    "independentCount": 14,
+    "independentCount": 15,
     "provenance": true,
     "contestChecked": true,
-    "label": "Corroborated by 14 newsrooms"
+    "label": "Corroborated by 15 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "Shipping and energy",
-   "first": "2026-12-30T02:30:36Z",
+   "first": "2026-12-30T03:43:00Z",
    "updated": "2026-12-30T16:47:31Z",
    "url": "https://www.france24.com/en/tanker-hit-at-saudi-arabian-port"
   },
@@ -597,103 +695,6 @@
    "first": "2026-12-30T16:21:22Z",
    "updated": "2026-12-30T16:21:22Z",
    "url": "https://yemenonline.info/special-reports/15098"
-  },
-  {
-   "key": "b00c1b1b5a",
-   "eventId": "b00c1b1b5a",
-   "title": "Vessel ablaze after being struck off the United Arab Emirates’ coast, and other Mideast news",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "AE"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Associated Press"
-    ],
-    "outlets": 1,
-    "origins": 1,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-30T16:12:00Z",
-   "updated": "2026-12-30T16:12:00Z",
-   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQMnFucWNnTVZzVENWQWd1VUhuOHg5SHJXSVczRmhpMEdZRDRUanpMekpDcVIxVWFkZWY4QXVCQ29JWjBqclYxWTdvbDY5cmZZdFZ6d3IwWlYwN25IcWFMbVdMYmdZUnlXSGprTms5bEhVYnZ1Skdzb2d4cl9iRFF5NmgyYnZyUHJCdTdkaTlPMmpmaURrQ2w5M2lBRHhNZzY1VVl0aUFDcw?oc=5"
-  },
-  {
-   "key": "2e9d2a6738",
-   "eventId": "2e9d2a6738",
-   "title": "Covert Oil Transfers Shift South as Iran Raises Gulf Tanker Risk",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Bloomberg"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-30T16:05:06Z",
-   "updated": "2026-12-30T16:05:06Z",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-30/vast-network-of-gulf-oil-transfers-shifts-to-evade-iran-attacks"
-  },
-  {
-   "key": "5d2261a1ec",
-   "eventId": "5d2261a1ec",
-   "title": "Conditions dire for Sudanese refugees in South Sudan camps after food aid stops",
-   "theatre": "sudan",
-   "tag": "Humanitarian",
-   "countries": [
-    "SD",
-    "SS"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Radio Dabanga"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-30T16:01:43Z",
-   "updated": "2026-12-30T16:01:43Z",
-   "url": "https://www.dabangasudan.org/en/all-news/article/conditions-dire-for-sudanese-refugees-in-south-sudan-camps-after-food-aid-stops"
   },
   {
    "key": "8f28e7673c",
