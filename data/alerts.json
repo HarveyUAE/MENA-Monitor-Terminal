@@ -1,6 +1,106 @@
 {
- "generated": "2026-12-30T22:01:15Z",
+ "generated": "2026-12-30T22:16:18Z",
  "alerts": [
+  {
+   "key": "2f003023f0",
+   "eventId": "2f003023f0",
+   "title": "Tanker at Aramco refinery struck by projectile, UKMTO says",
+   "theatre": "redsea",
+   "tag": "Shipping",
+   "countries": [
+    "GB",
+    "SA",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 4,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The National",
+     "Investing.com"
+    ],
+    "outlets": 5,
+    "origins": 0,
+    "speaker": "UKMTO",
+    "independentCount": 4,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to UKMTO, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-30T08:09:45Z",
+   "updated": "2026-12-30T22:03:02Z",
+   "url": "https://www.thenationalnews.com/news/mena/2026/12/30/tanker-at-aramco-refinery-struck-by-projectile-ukmto-says/"
+  },
+  {
+   "key": "89ef8476f5",
+   "eventId": "89ef8476f5",
+   "title": "1 Syrian killed, several wounded by Israeli army fire in southern Syria",
+   "theatre": "lebanon",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "SY"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "State media only",
+    "contestChecked": true,
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-30T21:59:51Z",
+   "updated": "2026-12-30T21:59:51Z",
+   "url": "https://www.aa.com.tr/en/middle-east/1-syrian-killed-several-wounded-by-israeli-army-fire-in-southern-syria/4176325"
+  },
+  {
+   "key": "d5b07c1cbe",
+   "eventId": "d5b07c1cbe",
+   "title": "Yemen council chief says Houthi escalation has displaced over 500,000",
+   "theatre": "redsea",
+   "tag": "Humanitarian",
+   "countries": [
+    "YE"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "Yemen council chief",
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "State media only",
+    "contestChecked": true,
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-30T21:59:33Z",
+   "updated": "2026-12-30T21:59:33Z",
+   "url": "https://www.aa.com.tr/en/middle-east/yemen-council-chief-says-houthi-escalation-has-displaced-over-500-000/4176324"
+  },
   {
    "key": "0defc19f07",
    "eventId": "0defc19f07",
@@ -32,6 +132,39 @@
    "first": "2026-12-30T21:55:25Z",
    "updated": "2026-12-30T21:55:25Z",
    "url": "https://www.middleeasteye.net/live-blog/live-blog-update/one-killed-and-dozens-wounded-houthi-missile-attack-taiz-local"
+  },
+  {
+   "key": "1a45aaad88",
+   "eventId": "1a45aaad88",
+   "title": "Sudan presents UN with evidence of drone attacks from Ethiopia",
+   "theatre": "sudan",
+   "tag": "Conflict",
+   "countries": [
+    "ET",
+    "SD"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Al Jazeera English"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-30T21:48:32Z",
+   "updated": "2026-12-30T21:48:32Z",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/30/30-12-clip-sudan-accuses-ethiopia-rsf-attacks?traffic_source=rss"
   },
   {
    "key": "192f025f82",
@@ -98,6 +231,39 @@
    "first": "2026-12-30T21:33:13Z",
    "updated": "2026-12-30T21:33:13Z",
    "url": "https://press.un.org/en/2026/sgsm23425.doc.htm"
+  },
+  {
+   "key": "8fe6cf9eea",
+   "eventId": "8fe6cf9eea",
+   "title": "Saudi, Bahraini foreign ministers co-chair Coordination Council Executive Meeting",
+   "theatre": "gulf",
+   "tag": "Politics",
+   "countries": [
+    "BH",
+    "SA"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Saudi Gazette"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-30T21:30:25Z",
+   "updated": "2026-12-30T21:30:25Z",
+   "url": "https://saudigazette.com.sa/article/667341/saudi-arabia/saudi-bahraini-foreign-ministers-co-chair-coordination-council-executive-meeting"
   },
   {
    "key": "4399b9372c",
@@ -432,39 +598,6 @@
    "url": "https://www.middleeasteye.net/news/not-going-interfere-trump-administration-silent-us-citizen-detained-israel"
   },
   {
-   "key": "7275e66527",
-   "eventId": "7275e66527",
-   "title": "Ethiopia: We Have Not Launched Attacks on Sudan",
-   "theatre": "sudan",
-   "tag": "Conflict",
-   "countries": [
-    "ET",
-    "SD"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Yemen Online"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-30T20:10:51Z",
-   "updated": "2026-12-30T20:10:51Z",
-   "url": "https://yemenonline.info/middle-east/15106"
-  },
-  {
    "key": "bf0c76bd72",
    "eventId": "bf0c76bd72",
    "title": "Somali pirates hijack a fishing vessel as piracy resurges",
@@ -533,7 +666,7 @@
    "url": "https://gcaptain.com/vehicle-carrier-ablaze-after-attack-off-uae-coast/"
   },
   {
-   "key": "33af997ef2",
+   "key": "44d5aa1ad7",
    "eventId": "8928dca48f",
    "title": "Houthi warning to Saudi ports raises Red Sea shipping fears",
    "theatre": "redsea",
@@ -541,8 +674,8 @@
    "countries": [
     "SA",
     "YE",
-    "IR",
-    "AE"
+    "AE",
+    "IR"
    ],
    "severity": 4,
    "evidence": {
@@ -564,7 +697,7 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "Shipping and energy",
-   "first": "2026-12-30T07:25:27Z",
+   "first": "2026-12-30T08:04:22Z",
    "updated": "2026-12-30T19:20:26Z",
    "url": "https://gulfnews.com/world/gulf/saudi/houthi-warning-to-saudi-ports-raises-red-sea-shipping-fears-1.500800851"
   },
@@ -646,23 +779,22 @@
    "countries": [
     "SA",
     "YE",
-    "GB",
     "IR"
    ],
    "severity": 4,
    "evidence": {
     "status": "attributed",
-    "newsrooms": 6,
+    "newsrooms": 4,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Khaleej Times",
      "Arab News"
     ],
-    "outlets": 7,
+    "outlets": 4,
     "origins": 0,
     "speaker": "coalition",
-    "independentCount": 6,
+    "independentCount": 4,
     "provenance": true,
     "contestChecked": true,
     "label": "Attributed to coalition, not independently confirmed"
@@ -741,7 +873,7 @@
    "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBFdHE4LWNfZUhxV3hCbzQwWExUdUJoaWJTaGxmQXNvclZTNVJWMVpBdC00MmZQcExfc0R4c1BzR0VIWU8yMTFDOUxlVEtUbThxUzZzQw?oc=5"
   },
   {
-   "key": "1c86d498ee",
+   "key": "c9f1c17d8c",
    "eventId": "265a780457",
    "title": "Coalition Destroys Houthi Drones, Missiles Fired at Saudi Arabia, Vows Retaliation",
    "theatre": "redsea",
@@ -770,7 +902,7 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-30T08:24:11Z",
+   "first": "2026-12-30T08:37:30Z",
    "updated": "2026-12-30T15:27:10Z",
    "url": "https://english.aawsat.com/node/5358396"
   },
@@ -878,141 +1010,6 @@
    "first": "2026-12-30T08:48:00Z",
    "updated": "2026-12-30T12:46:28Z",
    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNcEVYVnF4c0sxQ3FGY0dnUGtWM0lBby1RTXV2cHhnNkFld2R5Ym1mQzR3d05TN3RPMFdOSEpSYzVnYktJemhEbzFOcXIydFF2TEVKdk1CekpHdy0xUGRtMHZVNDlWeWc4RW1RZ20wLVRuMC13a21Kb0Q4UmpqM0FxOGRvWG9NUFlVU0JQdzc5Rm42d3E5M19naTRqbTRTVG5LM290cU1PQkVRYUNramdsZ21EMmJKd9IBWkFVX3lxTE92OFRrR2t0Skd4NXIzSUZVUWFKdzlwbzhjMjA2UW9WZDNQUWh6WmZsWXJWbVJhR00ySUFRWTk0RG5JQURfUmJFVkVSUm5KWFMxWFFSeTV6Zm5mZw?oc=5"
-  },
-  {
-   "key": "2b40d3e403",
-   "eventId": "2b40d3e403",
-   "title": "Iranian scientist was assassinated by Israel, Tasnim news agency reports",
-   "theatre": "iran",
-   "tag": "Other",
-   "countries": [
-    "IL",
-    "IR"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters"
-    ],
-    "outlets": 1,
-    "origins": 1,
-    "speaker": "Tasnim news agency",
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-30T11:51:31Z",
-   "updated": "2026-12-30T11:51:31Z",
-   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPaEV1RkM3YWN3bExZWHBacWJJdTdleThWaWc3dUlmYUQ2Q0dLaUd5ZVA1clhqeE1iRjF5SjRjb0NCUklZRG1Za0hvV0lrd3VwUjktRllucHFtOFl6dW9EWE12U0RkbGtEX0RoMXZFWEZzTlhpTUwzUmhoanBXTzR5SWQycGJkMzROSmdCVGlmXzF1TWh2cmE0Vi1mN2trS0t1LWVnZHJ2TUppZFlqdGt0dGtxWmpkaFpTRGUtWWtUaWg1Zms?oc=5"
-  },
-  {
-   "key": "e7f596fced",
-   "eventId": "e7f596fced",
-   "title": "Iran says Israel assassinated chemical weapons scientist earlier this month",
-   "theatre": "iran",
-   "tag": "Other",
-   "countries": [
-    "IL",
-    "IR"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Haaretz"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "Iran",
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-30T11:51:21Z",
-   "updated": "2026-12-30T11:51:21Z",
-   "url": "https://www.haaretz.com/middle-east-news/iran/2026-12-30/ty-article/iran-says-israel-responsible-for-strike-killing-chemical-weapons-scientist/000001a2-c6ca-da91-afeb-eedf620a0000"
-  },
-  {
-   "key": "27edee8427",
-   "eventId": "27edee8427",
-   "title": "Iran forces’ gunfire and chases killed 28 Baluch fuel carriers in 2026, rights group says",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "rights group",
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "Partisan media only",
-    "contestChecked": true,
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-30T11:34:51Z",
-   "updated": "2026-12-30T11:34:51Z",
-   "url": "https://www.iranintl.com/en/202612302264"
-  },
-  {
-   "key": "db80a69dd0",
-   "eventId": "db80a69dd0",
-   "title": "Qatar's Cabinet Renews Condemnation Of Iran Over Al Shamal Attack, Reserves Right To Act",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IQ",
-    "IR",
-    "KW",
-    "QA"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Kurdistan24"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-30T10:38:38Z",
-   "updated": "2026-12-30T10:38:38Z",
-   "url": "https://www.kurdistan24.net/en/story/963927/qatars-cabinet-renews-condemnation-of-iran-over-al-shamal-attack-reserves-right-to-act"
   }
  ]
 }
