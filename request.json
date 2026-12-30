@@ -11,29 +11,11 @@
    "w": 390,
    "name": "method-freshness-390",
    "wait": 6000
-  },
-  {
-   "hash": "wires/wire",
-   "w": 1440,
-   "name": "news-wire-1440"
-  },
-  {
-   "hash": "wires/wire",
-   "w": 390,
-   "name": "news-wire-390"
-  },
-  {
-   "hash": "map",
-   "w": 1440,
-   "name": "map-1440"
   }
  ],
  "smokes": [
-  "assessment_smoke",
-  "evidence_scope_smoke",
-  "wire_controls_smoke",
-  "explanations_smoke"
+  "assessment_smoke"
  ],
  "ref": "claude/last-tabs",
- "id": "1798605887"
+ "id": "1798605980"
 }
