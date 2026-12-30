@@ -1,21 +1,47 @@
 {
  "shots": [
   {
-   "hash": "method/freshness",
+   "hash": "wires/story/8ea6120e61",
    "w": 1440,
-   "name": "method-freshness-1440",
-   "wait": 6000
+   "name": "reader-ukmto-1440",
+   "full": false,
+   "wait": 5000
+  },
+  {
+   "hash": "wires/story/8ea6120e61",
+   "w": 390,
+   "name": "reader-ukmto-390",
+   "full": false,
+   "wait": 5000
+  },
+  {
+   "hash": "following",
+   "w": 1440,
+   "name": "watchlist-empty-1440",
+   "wait": 5000,
+   "js": "document.getElementById('footUpdated').textContent"
+  },
+  {
+   "hash": "countries",
+   "w": 1440,
+   "name": "cd",
+   "noshot": true,
+   "wait": 5000,
+   "js": "document.getElementById('footUpdated').textContent"
   },
   {
    "hash": "method/freshness",
-   "w": 390,
-   "name": "method-freshness-390",
-   "wait": 6000
+   "w": 1440,
+   "name": "method-freshness-1440",
+   "wait": 5000,
+   "js": "document.getElementById('footUpdated').textContent+' | '+[...document.querySelectorAll('#dataUpdateRows tr')].slice(0,2).map(r=>r.innerText).join(' / ')"
   }
  ],
  "smokes": [
-  "assessment_smoke"
+  "news_reader_smoke",
+  "single_download_smoke",
+  "lazy_views_smoke"
  ],
  "ref": "claude/last-tabs",
- "id": "1798605980"
+ "id": "1798606345"
 }
