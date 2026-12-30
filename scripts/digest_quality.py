@@ -264,4 +264,6 @@ def retrospective_feature(title):
 def digest_eligible(row):
     """Topical eligibility for Signal. Editorial summaries require separate approval."""
     title = row.get("title") or ""
+    if row.get("undated"):   # serious, from Google News alone, and nobody confirms its date (publisher_dates.py)
+        return False
     return row.get("label") != "analysis" and not LIVE.search(title) and not retrospective_feature(title)

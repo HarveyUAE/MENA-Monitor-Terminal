@@ -218,7 +218,10 @@ def pick(rows, theatre):
 def gather_evidence(feed, archive, situation, holds, now, shipping=None, states=False):
     """Return {theatre: [rows]} with ids unique across theatres; with `states`, each country in STATES as well. `shipping` is data/portwatch.json: its estimates come first."""
     candidates = []
+    undated = {row.get("url") for row in feed.get("items", []) if row.get("undated")}
     for row in list(feed.get("items", [])) + list(archive.get("items", [])):
+        if row.get("undated") or row.get("url") in undated:   # nobody confirms its date (publisher_dates.py)
+            continue
         candidates.append({
             "title": row.get("title"), "url": row.get("url"), "publisher": row.get("source"),
             "publishedAt": row.get("publishedAt") or row.get("t"), "origin": row.get("reportingOrigin"),
