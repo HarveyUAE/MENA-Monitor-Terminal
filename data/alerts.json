@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-30T21:16:45Z",
+ "generated": "2026-12-30T21:23:41Z",
  "alerts": [
   {
    "key": "206dbaa592",
@@ -434,40 +434,7 @@
    "url": "https://gcaptain.com/vehicle-carrier-ablaze-after-attack-off-uae-coast/"
   },
   {
-   "key": "7542197981",
-   "eventId": "7542197981",
-   "title": "Trump’s proposed Somalia remittance ban threatens a vital lifeline",
-   "theatre": "nile",
-   "tag": "Markets",
-   "countries": [
-    "SO",
-    "US"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al Jazeera English"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-30T19:21:54Z",
-   "updated": "2026-12-30T19:21:54Z",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/30/trump-us-remittance-ban-somalia?traffic_source=rss"
-  },
-  {
-   "key": "f20edea7e0",
+   "key": "33af997ef2",
    "eventId": "8928dca48f",
    "title": "Houthi warning to Saudi ports raises Red Sea shipping fears",
    "theatre": "redsea",
@@ -481,24 +448,24 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 6,
+    "newsrooms": 5,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Splash247",
      "Gulf News"
     ],
-    "outlets": 6,
+    "outlets": 5,
     "origins": 0,
-    "independentCount": 6,
+    "independentCount": 5,
     "provenance": true,
     "contestChecked": true,
-    "label": "Corroborated by 6 newsrooms"
+    "label": "Corroborated by 5 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "Shipping and energy",
-   "first": "2026-12-30T03:43:00Z",
+   "first": "2026-12-30T07:25:27Z",
    "updated": "2026-12-30T19:20:26Z",
    "url": "https://gulfnews.com/world/gulf/saudi/houthi-warning-to-saudi-ports-raises-red-sea-shipping-fears-1.500800851"
   },
@@ -572,9 +539,9 @@
    "url": "https://www.ft.com/content/f2d9760e-312f-456b-bc14-cfa251d2a426?syn-25a6b1a6=1"
   },
   {
-   "key": "1d467fc334",
+   "key": "94cb405976",
    "eventId": "c0cb1e34ac",
-   "title": "Houthi projectile lands in Jazan, authorities assessing damage",
+   "title": "Saudi-led coalition says projectile launched by Houthis fell in Jazan",
    "theatre": "redsea",
    "tag": "Politics",
    "countries": [
@@ -583,26 +550,28 @@
    ],
    "severity": 4,
    "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
+    "status": "attributed",
+    "newsrooms": 3,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
+     "Khaleej Times",
      "Saudi Gazette"
     ],
-    "outlets": 2,
+    "outlets": 4,
     "origins": 0,
-    "independentCount": 1,
+    "speaker": "Saudi-led coalition",
+    "independentCount": 3,
     "provenance": true,
     "contestChecked": true,
-    "label": "One eligible newsroom"
+    "label": "Attributed to Saudi-led coalition, not independently confirmed"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-30T16:17:30Z",
+   "first": "2026-12-30T03:27:35Z",
    "updated": "2026-12-30T18:21:14Z",
-   "url": "https://saudigazette.com.sa/article/667338/saudi-arabia/houthi-projectile-lands-in-jazan-authorities-assessing-damage"
+   "url": "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-30-2026"
   },
   {
    "key": "fb81a7f5cf",
@@ -705,30 +674,30 @@
    "url": "https://english.aawsat.com/node/5358396"
   },
   {
-   "key": "8bbacde67b",
+   "key": "2f003023f0",
    "eventId": "8bbacde67b",
    "title": "Tanker at Aramco refinery struck by projectile, UKMTO says",
-   "theatre": "redsea",
-   "tag": "Shipping",
+   "theatre": "hormuz",
+   "tag": "Energy",
    "countries": [
-    "SA",
     "GB",
+    "SA",
     "YE"
    ],
    "severity": 4,
    "evidence": {
     "status": "attributed",
-    "newsrooms": 7,
+    "newsrooms": 3,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "The National",
-     "Arab Times"
+     "Investing.com"
     ],
-    "outlets": 8,
+    "outlets": 4,
     "origins": 0,
     "speaker": "UKMTO",
-    "independentCount": 7,
+    "independentCount": 3,
     "provenance": true,
     "contestChecked": true,
     "label": "Attributed to UKMTO, not independently confirmed"
@@ -736,7 +705,7 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "Shipping and energy",
-   "first": "2026-12-30T03:57:00Z",
+   "first": "2026-12-30T08:09:45Z",
    "updated": "2026-12-30T14:51:17Z",
    "url": "https://www.thenationalnews.com/news/mena/2026/12/30/tanker-at-aramco-refinery-struck-by-projectile-ukmto-says/"
   },
@@ -1011,6 +980,39 @@
    "first": "2026-12-30T10:38:38Z",
    "updated": "2026-12-30T10:38:38Z",
    "url": "https://www.kurdistan24.net/en/story/963927/qatars-cabinet-renews-condemnation-of-iran-over-al-shamal-attack-reserves-right-to-act"
+  },
+  {
+   "key": "6f3bcc0c81",
+   "eventId": "6f3bcc0c81",
+   "title": "UKMTO #281 · Attack · Gulf of Oman",
+   "theatre": "hormuz",
+   "tag": "Conflict",
+   "countries": [
+    "AE",
+    "GB"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 0,
+    "partisanOnly": false,
+    "official": true,
+    "confirmers": [
+     "UKMTO"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Official record"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-30T09:00:18Z",
+   "updated": "2026-12-30T09:00:18Z",
+   "url": "https://www.ukmto.org/recent-incidents?incident=925fe33c-41ff-46c9-b8c1-16503faf7006"
   }
  ]
 }
