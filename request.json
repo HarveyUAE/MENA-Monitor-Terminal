@@ -1,103 +1,77 @@
 {
  "shots": [
   {
-   "hash": "markets",
-   "w": 820,
-   "name": "mk-820"
-  },
-  {
-   "hash": "markets/indices",
-   "w": 820,
-   "name": "ind-820"
-  },
-  {
    "hash": "markets/commodities",
-   "w": 820,
-   "name": "com-820"
-  },
-  {
-   "hash": "markets/breakevens",
-   "w": 820,
-   "name": "fis-820"
+   "w": 1440,
+   "js": "(()=>{document.querySelectorAll('details').forEach(d=>d.open=true);return document.querySelector('main').innerText})()",
+   "name": "com-open",
+   "wait": 4000
   },
   {
    "hash": "markets/chokepoints",
-   "w": 820,
-   "name": "shi-820"
-  },
-  {
-   "hash": "markets/calendar",
-   "w": 820,
-   "name": "cal-820"
+   "w": 1440,
+   "js": "(()=>{document.querySelectorAll('details').forEach(d=>d.open=true);return document.querySelector('main').innerText})()",
+   "name": "ship-open",
+   "wait": 4000
   },
   {
    "hash": "markets",
-   "w": 1024,
-   "name": "mk-1024"
+   "w": 1440,
+   "js": "(()=>document.querySelector('main').innerText)()",
+   "name": "ov",
+   "wait": 4000
   },
   {
    "hash": "markets/indices",
-   "w": 1024,
-   "name": "ind-1024"
-  },
-  {
-   "hash": "markets/commodities",
-   "w": 1024,
-   "name": "com-1024"
+   "w": 1440,
+   "js": "(()=>document.querySelector('main').innerText)()",
+   "name": "ind",
+   "wait": 4000
   },
   {
    "hash": "markets/breakevens",
-   "w": 1024,
-   "name": "fis-1024"
+   "w": 1440,
+   "js": "(()=>document.querySelector('main').innerText.slice(0,1800))()",
+   "name": "fis",
+   "wait": 4000
+  },
+  {
+   "hash": "markets",
+   "w": 390,
+   "name": "ov-390",
+   "wait": 4000
   },
   {
    "hash": "markets/chokepoints",
-   "w": 1024,
-   "name": "shi-1024"
+   "w": 390,
+   "js": "document.querySelectorAll('details').forEach(d=>d.open=true)",
+   "name": "ship-390-open",
+   "wait": 4000
   },
   {
    "hash": "overview",
    "w": 1440,
-   "name": "today-1440"
+   "js": "(()=>document.querySelector('main').innerText)()",
+   "name": "today",
+   "wait": 4000
   },
   {
-   "hash": "overview",
-   "w": 390,
-   "name": "today-390"
+   "hash": "exposure",
+   "w": 1440,
+   "js": "(()=>document.querySelector('main').innerText)()",
+   "name": "expo",
+   "wait": 4000,
+   "noshot": true
   },
   {
-   "hash": "markets",
-   "w": 390,
-   "name": "mk-390-open",
-   "js": "(()=>{const v=document.querySelector('.view.active')||document.body;v.querySelectorAll('details').forEach(d=>d.open=true);v.querySelectorAll('button[aria-expanded=false]').forEach(b=>{if(b.offsetParent&&v.contains(b))b.click()});return document.documentElement.scrollWidth})()"
-  },
-  {
-   "hash": "markets/breakevens",
-   "w": 390,
-   "name": "fis-390-open",
-   "js": "(()=>{const v=document.querySelector('.view.active')||document.body;v.querySelectorAll('details').forEach(d=>d.open=true);v.querySelectorAll('button[aria-expanded=false]').forEach(b=>{if(b.offsetParent)b.click()});return document.documentElement.scrollWidth})()"
-  },
-  {
-   "hash": "markets/chokepoints",
-   "w": 390,
-   "name": "shi-390-open",
-   "js": "(()=>{const v=document.querySelector('.view.active')||document.body;v.querySelectorAll('details').forEach(d=>d.open=true);v.querySelectorAll('button[aria-expanded=false]').forEach(b=>{if(b.offsetParent)b.click()});return document.documentElement.scrollWidth})()"
-  },
-  {
-   "hash": "markets/commodities",
-   "w": 390,
-   "name": "com-390-audit",
-   "noshot": true,
-   "js": "(()=>{const out=[];document.querySelectorAll('a,button,summary,select,input').forEach(e=>{const r=e.getBoundingClientRect();if(r.width&&r.height&&e.offsetParent&&r.height<44)out.push(e.tagName+':'+(e.textContent||e.getAttribute('aria-label')||'').trim().replace(/\\s+/g,' ').slice(0,28)+' '+Math.round(r.width)+'x'+Math.round(r.height))});return JSON.stringify(out.slice(0,60))})()"
-  },
-  {
-   "hash": "markets",
-   "w": 390,
-   "name": "mk-390-audit",
-   "noshot": true,
-   "js": "(()=>{const out=[];document.querySelectorAll('a,button,summary,select,input').forEach(e=>{const r=e.getBoundingClientRect();if(r.width&&r.height&&e.offsetParent&&r.height<44)out.push(e.tagName+':'+(e.textContent||e.getAttribute('aria-label')||'').trim().replace(/\\s+/g,' ').slice(0,28)+' '+Math.round(r.width)+'x'+Math.round(r.height))});return JSON.stringify(out.slice(0,60))})()"
+   "hash": "situation",
+   "w": 1440,
+   "js": "(()=>document.querySelector('main').innerText)()",
+   "name": "sit",
+   "wait": 4000,
+   "noshot": true
   }
  ],
- "ref": "cdd672f0",
- "id": "1798599746b"
+ "ref": "claude/markets-overview",
+ "id": "1798600295b"
 }
