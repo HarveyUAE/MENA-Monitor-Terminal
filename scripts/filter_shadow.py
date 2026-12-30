@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One-week, read-only check of the news relevance rules by Gemini Decision 2. See docs/FILTER-TRIAL.md.
+"""One-week, read-only check of the news relevance rules by OpenAI's Decisions API. See docs/FILTER-TRIAL.md.
 
 It reads the feeds as the collector does, notes what the rules keep and drop, and asks the model about both. It writes only
 data/filter-shadow.json and its own spending file. Nothing the site shows reads either one.
@@ -26,8 +26,8 @@ from atomic_io import write_json
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 LABELLED = ROOT / "tests" / "fixtures" / "news-relevance.json"
-MODEL = "gemini-decision-2"
-URL = "https://generativelanguage.googleapis.com/v1beta/decisions"
+MODEL = "gpt-6-luna"
+URL = "https://api.openai.com/v1/decisions"
 USD_PER_TOKEN = 0.10 / 1e6      # input only; the model bills no output (list price, 30 December 2026)
 DAYS = 7
 SUNSET = datetime(2027, 1, 10, tzinfo=timezone.utc)
@@ -51,30 +51,26 @@ KINDS = {
     "humanitarian": "Civilian harm, aid, displacement, disease or natural disaster.",
     "other": "Anything else, such as lifestyle, sport, culture or local services.",
 }
-QUESTIONS = {
-    "relevant": {
-        "type": "noul",
-        "instructions": f"Would an analyst who monitors conflict, political stability and economic risk in {AREA} need to see this news report?",
-        "criteria": {
-            "true_description": "It reports a development, decision or credible analysis on security, politics, diplomacy, sanctions, energy, "
-                                "shipping, trade, the economy or humanitarian conditions that matters to that region.",
-            "false_description": "Lifestyle, sport, entertainment, tourism, promotion, consumer advice, weather, an ordinary crime or accident, "
-                                 "a purely local service story, or news with no bearing on that region.",
-        },
-    },
-    "kind": {"type": "choice", "instructions": "What is this news report mainly about?", "criteria": KINDS},
-    "serious": {
-        "type": "score",
-        "instructions": f"How serious is the reported development for stability or trade in {AREA}?",
-        "criteria": [
-            "None: no effect on stability or trade.",
-            "Minor: routine statement, meeting or small local event.",
-            "Moderate: a notable policy, economic or security development.",
-            "Serious: deadly violence, major disruption or a significant escalation.",
-            "Critical: war between states, a closed sea lane or mass casualties.",
-        ],
-    },
-}
+LEVELS = (
+    ("None", "No effect on stability or trade."),
+    ("Minor", "A routine statement, meeting or small local event."),
+    ("Moderate", "A notable policy, economic or security development."),
+    ("Serious", "Deadly violence, major disruption or a significant escalation."),
+    ("Critical", "War between states, a closed sea lane or mass casualties."),
+)
+QUESTIONS = [
+    {"type": "predicate", "name": "relevant", "instructions":
+        f"Would an analyst who monitors conflict, political stability and economic risk in {AREA} need to see this news report? "
+        "Yes: it reports a development, decision or credible analysis on security, politics, diplomacy, sanctions, energy, shipping, trade, "
+        "the economy or humanitarian conditions that matters to that region. "
+        "No: lifestyle, sport, entertainment, tourism, promotion, consumer advice, weather, an ordinary crime or accident, "
+        "a purely local service story, or news with no bearing on that region."},
+    {"type": "choice", "name": "kind", "instructions": "What is this news report mainly about?",
+     "choices": [{"value": value, "description": text} for value, text in KINDS.items()]},
+    {"type": "score", "name": "serious", "instructions": f"How serious is the reported development for stability or trade in {AREA}?",
+     "levels": [{"label": label, "description": text} for label, text in LEVELS]},
+]
+PASS = 0.9                      # share of the wanted labelled headlines the model must keep before the trial goes on
 
 
 def text_of(row):
@@ -111,14 +107,16 @@ def gather(now, health, holds):
 
 
 def ask(row, key, send=post_json):
-    """One report, three questions. Returns the answers, or None when they are malformed, and the billed tokens."""
-    data = send(URL, {"model": MODEL, "input": text_of(row), "questions": QUESTIONS}, {"x-goog-api-key": key}, timeout=30)
-    tokens = data["usage"]["total_input_tokens"]
+    """One report, three questions. Returns the answers (empty for a refusal, None when malformed) and the billed tokens."""
+    data = send(URL, {"model": MODEL, "input": text_of(row), "questions": QUESTIONS}, {"Authorization": f"Bearer {key}"}, timeout=30)
+    tokens = data["usage"]["input_tokens"]
     if type(tokens) is not int or tokens <= 0:
         raise ValueError("no usage")
     try:
-        answers = data["answers"]
-        relevant, kind, serious = answers["relevant"]["noul"], answers["kind"]["choice"], answers["serious"]["score"]
+        answers = {a["name"]: a for a in data["answers"]}
+        if any(a["type"] == "refusal" for a in answers.values()):
+            return {}, tokens
+        relevant, kind, serious = answers["relevant"]["probability"], answers["kind"]["choice"], answers["serious"]["score"]
         valid = (all(type(x) in (int, float) and math.isfinite(x) for x in (relevant, serious))
                  and 0 <= relevant <= 1 and 0 <= serious <= 4 and kind in KINDS)
     except (KeyError, TypeError):
@@ -136,7 +134,7 @@ def judge_all(rows, key, send=post_json, budget=DAILY_USD, deadline=math.inf):
     def one(item):
         try:
             answer, used = ask(item[1], key, send)
-            return item[0], answer, used, "" if answer else "unexpected answer"
+            return item[0], answer, used, "" if answer else "refused" if answer == {} else "unexpected answer"
         except DraftError as error:
             return item[0], None, 0, str(error)
         except (KeyError, TypeError, ValueError):
@@ -148,7 +146,7 @@ def judge_all(rows, key, send=post_json, budget=DAILY_USD, deadline=math.inf):
                 tokens += used
                 if answer:
                     done[name] = answer
-                elif any(f'"{code}"' in error for code in ("safety", "prohibited_content", "blocklist", "content_blocked")):
+                elif error == "refused" or error.startswith("HTTP 400") and "moderation" in error:
                     refused.append(name)     # this text will be refused again: do not resend it
                 else:
                     failed += 1
@@ -177,14 +175,15 @@ def labelled(key, send=post_json, deadline=math.inf):
     rows = [(cases[int(i)]["expect"] == "keep", a["p"]) for i, a in done.items()]
     table = {str(cut): {"wantedKept": sum(w and p >= cut for w, p in rows), "unwantedKept": sum(not w and p >= cut for w, p in rows)}
              for cut in (0.2, 0.5, 0.8)}
-    return {"wanted": sum(w for w, _ in rows), "unwanted": sum(not w for w, _ in rows), "atCut": table, "outcome": outcome}, tokens
+    return {"wanted": sum(w for w, _ in rows), "unwanted": sum(not w for w, _ in rows), "atCut": table, "outcome": outcome,
+            "passed": table["0.5"]["wantedKept"] >= PASS * sum(w for w, _ in rows) and table["0.5"]["unwantedKept"] <= 0.5 * sum(not w for w, _ in rows)}, tokens
 
 
 def record(folder, now, calls, tokens):
     path = folder / "filter_shadow.json"
     store = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {"version": 1, "days": {}}
     row = store["days"].setdefault(now.strftime("%Y-%m-%d"), {}).setdefault(
-        f"trial|{MODEL}|standard", {"calls": 0, "usdCalls": 0, "in": 0, "out": 0, "usd": 0})
+        f"trial|openai/{MODEL}|openai", {"calls": 0, "usdCalls": 0, "in": 0, "out": 0, "usd": 0})
     row["calls"] += calls
     row["usdCalls"] += calls
     row["in"] += tokens
@@ -226,7 +225,9 @@ def run(data, now, key, holds, send=post_json, collect=gather):
     if now >= SUNSET or state["started"] and now >= datetime.fromisoformat(state["started"]) + timedelta(days=DAYS):
         return {"outcome": "the trial has ended"}
     if not key:
-        return {"outcome": "GEMINI_API_KEY is not set"}
+        return {"outcome": "OPENAI_API_KEY is not set"}
+    if state.get("labelled", {}).get("outcome") == "ok" and not state["labelled"]["passed"]:
+        return {"outcome": "the model did poorly on the labelled headlines, so the trial is on hold"}
     left = allowance(folder, now)
     if left <= 0:
         return {"outcome": "no budget left today"}
@@ -242,7 +243,9 @@ def run(data, now, key, holds, send=post_json, collect=gather):
         write_json(path, state, indent=1)
     first = tokens
     outcome, new, seen, reached, tried = state.get("labelled", {}).get("outcome", "ok"), {}, {}, 0, 0
-    if calls or outcome == "ok":
+    if outcome == "ok" and not state["labelled"]["passed"]:
+        outcome = "the model did poorly on the labelled headlines, so the trial is on hold"
+    elif calls or outcome == "ok":
         health = json.loads((data / "feed.json").read_text(encoding="utf-8")).get("health") or {}
         seen, reached, tried = collect(now, health, holds)
         rows = choose(seen, state["judged"])
@@ -290,7 +293,7 @@ def cell(value):
 
 
 def report(result):
-    lines = ["### Filter trial: Gemini Decision 2 against the relevance rules", "",
+    lines = ["### Filter trial: OpenAI Decisions against the relevance rules", "",
              f"{result['judged']} new reports judged. About ${result['usd']}. Feeds read: {result['feeds']}. Outcome: {result['outcome']}.", ""]
     if result.get("labelled"):
         half = result["labelled"]["atCut"]["0.5"]
@@ -315,7 +318,7 @@ def main():
         print(json.dumps({"feeds": f"{reached}/{tried}", "verdicts": Counter("kept" if r["keep"] else r["reason"] for r in seen.values()),
                           "wouldJudge": len(choose(seen, {}))}))
         return
-    key = os.environ.get("GEMINI_API_KEY", "").strip()
+    key = os.environ.get("OPENAI_API_KEY", "").strip()
     result = run(DATA, now, key, holds)
     print(json.dumps({k: v for k, v in result.items() if k not in ("lost", "noisy")}))
     if "judged" in result and os.environ.get("GITHUB_STEP_SUMMARY"):

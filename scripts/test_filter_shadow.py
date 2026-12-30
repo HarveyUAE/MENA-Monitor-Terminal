@@ -12,9 +12,13 @@ from ai_drafts import DraftError
 NOW = datetime(2026, 12, 31, 8, 52, tzinfo=timezone.utc)
 
 
+CASES = json.loads(trial.LABELLED.read_text())
+UNWANTED = {trial.text_of(c) for c in CASES if c["expect"] != "keep"}
+
+
 def reply(p=0.9, kind="conflict", serious=2.0, tokens=600):
-    return {"answers": {"relevant": {"noul": p}, "kind": {"choice": kind}, "serious": {"score": serious}},
-            "usage": {"total_input_tokens": tokens}}
+    return {"answers": [{"type": "predicate", "name": "relevant", "probability": p}, {"type": "choice", "name": "kind", "choice": kind},
+                        {"type": "score", "name": "serious", "score": serious}], "usage": {"input_tokens": tokens}}
 
 
 def row(title, keep, reason="score"):
@@ -39,8 +43,8 @@ def test_run_flags_lost_stories_and_noise_and_records_the_cost(data):
     kept, noise = row("Oman hosts nuclear talks between envoys", True), row("Festival opens with fireworks in Riyadh", True)
 
     def send(url, payload, headers, timeout):
-        assert headers == {"x-goog-api-key": "k"} and payload["model"] == trial.MODEL
-        return reply(0.05 if "Festival" in payload["input"] else 0.95)
+        assert headers == {"Authorization": "Bearer k"} and payload["model"] == trial.MODEL
+        return reply(0.05 if payload["input"] in UNWANTED or "Festival opens" in payload["input"] else 0.95)
 
     out = trial.run(data, NOW, "k", wire.Holds(), send, reports(lost, copy_, kept, noise))
     assert out["outcome"] == "ok" and out["judged"] == 4
@@ -90,7 +94,7 @@ def test_failures_stop_early_and_keep_provider_text_out(data):
     assert len(calls) <= trial.WORKERS and "HTTP 429" in out["outcome"]
     assert "private" not in (data / "filter-shadow.json").read_text()
     assert json.loads((data / "filter-shadow.json").read_text())["started"] == ""   # no credit: the week has not begun
-    blocked = lambda *a, **k: (_ for _ in ()).throw(DraftError('HTTP 400: {"error": {"code": "safety"}}'))
+    blocked = lambda *a, **k: (_ for _ in ()).throw(DraftError('HTTP 400: This request requires moderation'))
     assert trial.judge_all({"a": row("x", False)}, "k", blocked)[1] == ["a"]
 
 
@@ -127,7 +131,7 @@ def test_spending_is_saved_when_reading_the_feeds_fails(data):
     def broken(*a):
         raise OSError("network")
     with pytest.raises(OSError):
-        trial.run(data, NOW, "k", wire.Holds(), lambda *a, **k: reply(), broken)
+        trial.run(data, NOW, "k", wire.Holds(), lambda url, ask, *a, **k: reply(0.1 if ask["input"] in UNWANTED else 0.9), broken)
     assert ai_usage.spent(data / "ai-usage", "2026-12-31") == pytest.approx(90 * 600 * 1e-7)
     assert trial.judge_all({"a": row("x", False)}, "k", lambda *a, **k: reply(p=2))[2] == 600   # malformed, but billed
 
@@ -137,3 +141,16 @@ def test_an_unrelated_story_is_not_called_covered():
     kept = {title: wire.title_tokens(title) - wire.GENERIC_TOKENS}
     assert trial.on_wire("Russian military fires ballistic missiles at Kyiv", kept) == ""
     assert trial.on_wire("Strike destroyed Houthi missile workshop, Sanaa residents say", kept) == title
+
+
+def test_a_refusal_is_billed_and_not_asked_again():
+    refusal = {"answers": [{"type": "refusal", "name": "relevant"}], "usage": {"input_tokens": 50}}
+    assert trial.judge_all({"a": row("x", False)}, "k", lambda *a, **k: refusal) == ({}, ["a"], 50, "ok")
+
+
+@pytest.mark.parametrize("p", [0.1, 0.9])   # drops everything, or keeps everything
+def test_a_poor_labelled_score_holds_the_trial(data, p):
+    never = lambda *a, **k: pytest.fail("went on")
+    out = trial.run(data, NOW, "k", wire.Holds(), lambda *a, **k: reply(p=p), never)
+    assert "on hold" in out["outcome"] and "Labelled headlines" in trial.report(out)
+    assert "on hold" in trial.run(data, NOW + timedelta(hours=4), "k", wire.Holds(), never, never)["outcome"]
