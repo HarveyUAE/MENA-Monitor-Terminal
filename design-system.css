@@ -32,8 +32,8 @@ html.term #mainc#mainc#mainc#mainc thead th :is(button, a) {
 html.term #mainc#mainc#mainc thead th { white-space: nowrap; }
 html.term #mainc#mainc#mainc .today-idx :is(th, td) { vertical-align: middle; }
 /* The outer cells of a table that fills its panel line up with the panel title */
-html.term #mainc#mainc#mainc .card :is(.today-idx, .mtable) :is(th, td):first-child { padding-inline-start: var(--sp-3); }
-html.term #mainc#mainc#mainc .card :is(.today-idx, .mtable) :is(th, td):last-child { padding-inline-end: var(--sp-3); }
+html.term #mainc#mainc#mainc .card .today-idx :is(th, td):first-child { padding-inline-start: var(--sp-3); }
+html.term #mainc#mainc#mainc .card .today-idx :is(th, td):last-child { padding-inline-end: var(--sp-3); }
 
 /* Touch: 44px header rows, so the controls inside them stay easy to hit */
 @media (pointer: coarse) {
@@ -181,8 +181,6 @@ html.term #mainc#mainc #feed > .saved-empty { display: grid; justify-items: star
 .saved-empty p { margin: 0; }
 .saved-actions { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-block-start: var(--sp-1); }
 
-/* Markets: the period control belongs to the change column, so it sits in the table header */
-.be-basis { display: none; }
 
 /* Shipping: the status reads first, its evidence opens on request */
 .cp-evidence > summary { min-block-size: 24px; padding: 2px 0; color: var(--data); font: 500 var(--fs-md)/var(--lh-snug) var(--font-reading); cursor: pointer; }

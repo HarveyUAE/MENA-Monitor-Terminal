@@ -96,7 +96,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <meta name="mena-worker" content="https://mena-desk.mena-terminal.workers.dev">
 <meta name="mena-turnstile" content="">
 <!-- styles: situation.css map.css base.css terminal.css overlays.css reading.css theatre-guides.css changes.css tv.css compact.css news-nav.css story.css markets.css workspace.css news.css today-dense.css today-hub.css edition.css edition-today.css edition-news.css edition-analysis.css navigation-refine.css pulse.css redesign-news.css redesign-reader.css today-layout.css today-glance.css design-system.css compact-pages.css today-lead.css analysis-pages.css -->
-<link rel="stylesheet" href="site.css?v=2a487566">
+<link rel="stylesheet" href="site.css?v=daa1745e">
 <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -294,7 +294,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
         <a class="btn sm" href="#wires/wire">Wire</a>
         <a class="btn sm" href="#situation" aria-current="page">Timeline</a>
         <a class="btn sm" href="#wires/saved">Saved</a>
-        <a class="btn sm" href="#signals">Sources</a>
+        <a class="btn sm" href="#signals">Official</a>
       </nav></div>
     <div class="workspace-title"><h1 tabindex="-1" id="situationTitle">Timeline</h1><p class="an-sub" id="situationSub"></p></div>
     <div class="sit-toolbar workspace-controls">
@@ -474,10 +474,10 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
         <a class="btn sm" href="#wires/wire" data-news-return="live">Wire</a>
         <a class="btn sm" href="#situation">Timeline</a>
         <a class="btn sm" href="#wires/saved">Saved</a>
-        <a class="btn sm" href="#signals" aria-current="page">Sources</a>
+        <a class="btn sm" href="#signals" aria-current="page">Official</a>
       </div>
       <a id="osBack" class="btn sm" hidden>Back to coverage</a></div>
-    <div class="workspace-title"><h1 tabindex="-1" id="sourcesTitle">Sources</h1><p class="an-sub" id="sourcesSub"></p></div>
+    <div class="workspace-title"><h1 tabindex="-1" id="sourcesTitle">Official records</h1><p class="an-sub" id="sourcesSub"></p></div>
   </header>
   <div class="official-grid" id="officialRecords" hidden></div>
   <div class="os-grid">
@@ -532,7 +532,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
         <button type="button" class="btn sm" id="newsHeadlineMode" aria-describedby="newsModeNote" aria-pressed="false" title="Every story, newest update first, with its outlets">Wire</button>
         <a class="btn sm" href="#situation">Timeline</a>
         <a class="btn sm" id="newsSaved" href="#wires/saved">Saved</a>
-        <a class="btn sm" href="#signals">Sources</a>
+        <a class="btn sm" href="#signals">Official</a>
       </div>
       <div class="wire-status" data-wire-status>
         <span data-wire-state role="status">Checking the wire…</span>
@@ -606,7 +606,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 
 <section class="view an-view" data-view="brief" data-desk="briefs" hidden>
   <header class="workspace-head">
-    <div class="workspace-title"><h1 tabindex="-1" id="bTitle">Daily brief</h1><p class="an-sub"><span id="bTag" hidden></span> <time id="bDate"></time>. <span id="bReview"></span> <span role="status" id="briefNotice"></span></p></div><div class="acts workspace-actions" role="group" aria-label="Brief navigation">
+    <div class="workspace-title"><h1 tabindex="-1" id="bTitle">Daily brief</h1><p class="an-sub"><span id="bTag" hidden></span> <time id="bDate"></time> <span id="bReview"></span> <span role="status" id="briefNotice"></span></p></div><div class="acts workspace-actions" role="group" aria-label="Brief navigation">
       <select id="briefEdition" class="btn sm" aria-label="Brief edition"></select>
       <select id="briefJump" class="btn sm" aria-label="Go to a section of the brief"></select>
       <button type="button" class="btn sm" id="briefSources">Sources</button>
@@ -744,9 +744,9 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
   <section class="card about-card" id="aboutCard" aria-labelledby="aboutTitle">
     <div class="ch"><h2 id="aboutTitle">What this is and who runs it</h2></div>
     <div class="about-body">
-      <p><b>What it holds.</b> It keeps a dated position on 11 theatres and 20 economies, with scenarios, signposts and the market moves that follow, built only from public sources. It is not investment advice or a credit rating.</p>
+      <p><b>What it holds.</b> It keeps a dated position on 11 theatres and 20 economies, with scenarios, signposts and the market moves that follow, built only from public sources.</p>
       <p><b>Who runs it.</b> It is maintained by the owner of the <a href="https://github.com/HarveyUAE/MENA-Monitor-Terminal" rel="noopener">public GitHub repository</a>, where every change to the code and the rules is recorded. Analysis, scores and briefs are written by an automated pipeline from cited sources and are not reviewed by a person before they publish.</p>
-      <p><b>How often it updates.</b> Headlines about every 15 minutes, regional levels every four hours, scenarios about daily, country scores every five days, and market data several times a day. Each figure shows its own date, and the Data freshness table flags anything late.</p>
+      <p><b>How fresh it is.</b> Market data comes in several times a day. Each figure shows its own date, and <a href="#method/freshness">Data freshness</a> flags anything late.</p>
       <p><b>How levels are set.</b> Each theatre takes the highest level whose written criterion is met, on dated reporting from a well-graded source or two independent ones. Only events inside the theatre count, and a level comes down after 5 days without its criterion. <a href="#method">Rules</a> lists every criterion.</p>
       <p><b>Follow it.</b> <a href="feed.xml">Atom feed</a> of material events and the daily brief, for any feed reader.</p>
     </div>
@@ -782,10 +782,10 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
       <tr><td><span class="conf low"><i><b></b><b></b><b></b></i>Low</span></td><td>Scant, questionable or fragmented information, or logic resting on significant assumptions.</td></tr></tbody></table></details>
     <details class="card dcard"><summary class="ch"><h2>How sources are graded</h2><small>Admiralty-style, set per publisher</small></summary><table class="an-table"><thead><tr><th>Source reliability</th><th>Usual credibility of its reports</th></tr></thead><tbody>
       <tr><td><b>A</b> Completely reliable</td><td><b>1</b> Confirmed by other sources</td></tr><tr><td><b>B</b> Usually reliable</td><td><b>2</b> Probably true</td></tr><tr><td><b>C</b> Fairly reliable</td><td><b>3</b> Possibly true</td></tr><tr><td><b>D</b> Not usually reliable</td><td><b>4</b> Doubtful</td></tr><tr><td><b>E</b> Unreliable</td><td><b>5</b> Improbable</td></tr><tr><td><b>F</b> Cannot be judged</td><td><b>6</b> Cannot be judged</td></tr></tbody></table><p class="note">Each publisher has one grade, and its reports carry it. The credibility of a single report is not assessed, so an official notice marked A1 has not necessarily been confirmed elsewhere. Rules: official data and top wires usually A–B; Tier-1 wires resolved via Google News (Reuters, AP, Bloomberg, FT, etc.) graded B3; uncorroborated aggregators and newsletters capped at C3; partisan or state media labelled and capped at C.</p></details>
-    <details class="card dcard"><summary class="ch"><h2>What the country scores mean</h2><small>Each dimension, 1–10</small></summary><table class="an-table"><tbody id="anchorT"></tbody></table><p class="note" id="weightNote"></p><p class="note">The risk level on Today is not one of these scores. It is the 1 to 5 level, rated for each country in the same review. A theatre of several countries takes the highest level among them. “The worst case most likely to reach it” is the bad outcome with the highest probability among the scenario sets that bear on that country. Ship attacks are UKMTO notices of type Attack; one without a published position is counted but not drawn. A strike on land is placed at the town its headline names.</p></details>
+    <details class="card dcard"><summary class="ch"><h2>What the country scores mean</h2><small>Each dimension, 1–10</small></summary><table class="an-table"><tbody id="anchorT"></tbody></table><p class="note" id="weightNote"></p><p class="note">The risk level on Today is not one of these scores. It is the 1 to 5 level, rated for each country in the same review. A theatre of several countries takes the highest level among them, and holds a level for five days after its rule was last met, so it can stand above its countries for a few days. “The worst case most likely to reach it” is the bad outcome with the highest probability among the scenario sets that bear on that country. Ship attacks are UKMTO notices of type Attack; one without a published position is counted but not drawn. A strike on land is placed at the town its headline names.</p></details>
     <details class="card dcard"><summary class="ch"><h2>Strait status: open, conditional, restricted, closed</h2></summary><table class="an-table"><tbody><tr><td><b data-ladder="Open">Open</b></td><td>No attacks on ships in the passage itself in 30 days, and standard insurance. Traffic can still be well below its old level when owners avoid the wider route, as at Suez.</td></tr><tr><td><b data-ladder="Conditional">Conditional</b></td><td>Traffic flows with material conditions: escorts, partial rerouting, elevated war-risk premiums or sporadic attacks.</td></tr><tr><td><b data-ladder="Restricted">Restricted</b></td><td>Repeated attacks on ships in the passage, insurers advising essential voyages only, and traffic more than half below normal on the main source. A fall in traffic alone is not enough.</td></tr><tr><td><b data-ladder="Closed">Closed</b></td><td>No regular commercial transits for 7+ days, or a formal closure or blockade enforced.</td></tr></tbody></table><p class="note">Each report behind a status links to its source. Transit counts are compared only with the same source's own baseline. Every page uses these four words, from the same daily review.</p></details>
     <details class="card dcard"><summary class="ch"><h2>Updates, sources and limits</h2></summary><table class="an-table"><tbody>
-      <tr><td><b>News and events</b></td><td>Automated collection runs throughout the day. The News and Situation views show when their feeds were last checked. Market indicators show the date of the underlying observation.</td></tr>
+      <tr><td><b>News and events</b></td><td>Automated collection runs throughout the day. News and Timeline show when their feeds were last checked. Market indicators show the date of the underlying observation.</td></tr>
       <tr><td><b>Developments</b></td><td>Reports are grouped by event. Government transitions, elections, ceasefire diplomacy and policy-rate decisions also use the jurisdiction, event type and stage. Ranking weighs severity, distinct reporting sources and freshness, counted from both the newest report and the last thing that happened. Sourced consequence paths show indicators to watch and conditional effects.</td></tr>
       <tr><td><b>Assessments</b></td><td>Briefs, scenario probabilities and country scores carry their own assessment dates. AI-assisted analysis links to its supporting reports.</td></tr>
       <tr><td><b>Trends</b></td><td>Arrows compare with the previous available assessment.</td></tr>
@@ -793,7 +793,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
       <tr><td><b>Limits</b></td><td>Public sources only; not ratings or investment advice.</td></tr>
       <tr><td><b>Provenance</b></td><td>Analysis, scores, scenarios and briefs are produced by an automated pipeline from cited public sources and are not reviewed by a person.</td></tr>
       <tr><td><b>Freshness</b></td><td>The footnote shows when the wire was last updated. Data freshness lists each data set and flags any that is late.</td></tr>
-      <tr><td><b>Market tiles</b></td><td>Each tile is one series with its own source and date (hover a tile to see it). The tape uses the latest quote; tables use benchmark series. Change is shown against the previous reading, not as good or bad. Pre-war change compares with 27 Feb 2026 (daily) or Jan 2026 (monthly).</td></tr>
+      <tr><td><b>Market prices</b></td><td>Each price is one series with its own source and date. Change is shown against the previous reading, not as good or bad. Pre-war change compares with 27 Feb 2026 (daily) or Jan 2026 (monthly).</td></tr>
       <tr><td><b>Scenarios</b></td><td>Probability words follow ICD 203. Probabilities are judgments, updated as signposts change. Trend lines show the last 10 assessments.</td></tr>
       <tr><td><b>Exposure</b></td><td>Events are matched on country tags, otherwise on country names and profile keywords. Fiscal breakevens are annual projections; outcomes also depend on volumes, realised prices, non-oil revenue and spending.</td></tr>
       <tr><td><b>Live TV</b></td><td>Today starts muted, using the broadcaster’s direct stream where available or YouTube’s privacy-enhanced player. The TV wall loads players on request and offers optional direct streams. Broadcaster lead stories are captured at each refresh; Arabic headlines are translated automatically.</td></tr>
@@ -801,7 +801,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
   </div>
   <details class="card dcard" id="feedCard"><summary class="ch"><h2>Feed audit</h2><p id="feedSum"></p></summary><div class="scroll" tabindex="0" role="region" aria-label="Feed audit" style="max-height:340px"><table class="t" id="feedTable"></table></div><p class="note" style="padding:0 16px 12px" id="feedX"></p></details>
   <details class="card dcard" id="marketSourceDirectory"><summary class="ch"><h2>Every source</h2></summary>
-    <p class="pad"><a href="#signals">Open sources</a> lists public accounts, investigations, humanitarian reporting and the last successful check for each feed.</p>
+    <p class="pad"><a href="#signals">Official records and open sources</a> lists public accounts, investigations, humanitarian reporting and the last successful check for each feed.</p>
     <p class="pad">Sanctions list changes and navigation warnings are read from the official files with code from <a href="https://github.com/HarveyUAE/MENA-Monitor-Terminal/tree/main/third_party/worldmonitor" target="_blank" rel="noopener">World Monitor</a>, used under AGPL-3.0. Listed ships near Hormuz are matched by IMO or radio number against the US and UK lists, never by name alone. Some crossing matches come from <a href="https://www.opensanctions.org/" target="_blank" rel="noopener">OpenSanctions</a> (CC BY-NC 4.0, non-commercial) through hormuz.data-tracking.net and are shown only when they can be tied to one official entry.</p>
   <div class="source-tools">
     <input id="sq" type="search" placeholder="Publisher, topic or domain" aria-label="Filter sources">
@@ -939,7 +939,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <link rel="preload" href="taxonomy.js?v=11ff3a3f" as="script">
 <link rel="preload" href="terminal-flow.js?v=9fe829bb" as="script">
 <link rel="preload" href="english-coverage.js?v=8c613f1a" as="script">
-<link rel="preload" href="changes.js?v=e95d5975" as="script">
+<link rel="preload" href="changes.js?v=063c062d" as="script">
 <link rel="preload" href="events.js?v=80fe550f" as="script">
 <link rel="preload" href="implications.js?v=041639d7" as="script">
 <link rel="preload" href="tv.js?v=019f5a64" as="script">
@@ -950,43 +950,43 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <link rel="preload" href="news-index.js?v=57246b97" as="script">
 <link rel="preload" href="story-summary.js?v=42446927" as="script">
 <link rel="preload" href="wire-clusters.js?v=225bbda4" as="script">
-<link rel="preload" href="story-model.js?v=9ab28419" as="script">
+<link rel="preload" href="story-model.js?v=84de4da9" as="script">
 <link rel="preload" href="site-data.js?v=8fed1c13" as="script">
 <link rel="preload" href="story-helpers.js?v=5bd09ac2" as="script">
-<link rel="preload" href="story-card.js?v=cb985405" as="script">
+<link rel="preload" href="story-card.js?v=760cbff6" as="script">
 <link rel="preload" href="story-links.js?v=932f4e4d" as="script">
 <link rel="preload" href="saved-searches.js?v=cc30fe13" as="script">
 <link rel="preload" href="news-triage.js?v=c11240c2" as="script">
 <link rel="preload" href="news-state.js?v=f1cee54d" as="script">
 <link rel="preload" href="news-coverage.js?v=6000dc03" as="script">
-<link rel="preload" href="news-view.js?v=9ccfaff4" as="script">
+<link rel="preload" href="news-view.js?v=3157f870" as="script">
 <link rel="preload" href="story-reader.js?v=722b7c2e" as="script">
 <link rel="preload" href="briefings.js?v=2eb17b70" as="script">
 <link rel="preload" href="theatre-guides.js?v=28ea26ca" as="script">
 <link rel="preload" href="research-citations.js?v=0d0d427d" as="script">
 <link rel="preload" href="issue-dossiers.js?v=d40e3850" as="script">
 <link rel="preload" href="forecast-audit.js?v=a8f46f50" as="script">
-<link rel="preload" href="following.js?v=4c87b1fe" as="script">
+<link rel="preload" href="following.js?v=6f5bde2f" as="script">
 <link rel="preload" href="market-chart.js?v=fa30c90e" as="script">
 <link rel="preload" href="ask-evidence.js?v=b8051a03" as="script">
 <link rel="preload" href="scenario-review.js?v=23ba4f29" as="script">
 <link rel="preload" href="weekly-pack.js?v=9b825fd7" as="script">
 <link rel="preload" href="market-observations.js?v=aaae49c6" as="script">
 <link rel="preload" href="commodities.js?v=186d6a1f" as="script">
-<link rel="preload" href="data-health.js?v=a2d2c01e" as="script">
-<link rel="preload" href="situation.js?v=02e10130" as="script">
+<link rel="preload" href="data-health.js?v=a302a87b" as="script">
+<link rel="preload" href="situation.js?v=4a0aedf2" as="script">
 <link rel="preload" href="map-data.js?v=fc071ce5" as="script">
-<link rel="preload" href="map.js?v=52afd7b1" as="script">
+<link rel="preload" href="map.js?v=197e2338" as="script">
 <link rel="preload" href="today-hub.js?v=d1659875" as="script">
-<link rel="preload" href="page-answers.js?v=10068193" as="script">
+<link rel="preload" href="page-answers.js?v=ff0e8c76" as="script">
 <link rel="preload" href="today-more.js?v=41915ff3" as="script">
 <link rel="preload" href="start-view.js?v=20034652" as="script">
 <link rel="preload" href="situation-map.js?v=ecc0688f" as="script">
-<link rel="preload" href="situation-now.js?v=d44f5c8a" as="script">
+<link rel="preload" href="situation-now.js?v=3300a1b4" as="script">
 <link rel="preload" href="signals.js?v=331ef721" as="script">
-<link rel="preload" href="official.js?v=e9978c60" as="script">
+<link rel="preload" href="official.js?v=d0e1d339" as="script">
 <link rel="preload" href="mobile-nav.js?v=1f9fbcd8" as="script">
-<link rel="preload" href="phone-folds.js?v=06ba1d79" as="script">
+<link rel="preload" href="phone-folds.js?v=10d4e4ca" as="script">
 <link rel="preload" href="freight.js?v=4416c09f" as="script">
 <!-- /preload -->
 <script>
@@ -1003,7 +1003,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <script src="taxonomy.js?v=11ff3a3f"></script>
 <script src="terminal-flow.js?v=9fe829bb"></script>
 <script src="english-coverage.js?v=8c613f1a"></script>
-<script src="changes.js?v=e95d5975" defer onerror="this.remove()"></script>
+<script src="changes.js?v=063c062d" defer onerror="this.remove()"></script>
 <script src="events.js?v=80fe550f" defer onerror="this.remove()"></script>
 <script src="implications.js?v=041639d7" defer onerror="this.remove()"></script>
 <script src="tv.js?v=019f5a64" defer onerror="this.remove()"></script>
@@ -1014,43 +1014,43 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <script src="news-index.js?v=57246b97"></script>
 <script src="story-summary.js?v=42446927"></script>
 <script src="wire-clusters.js?v=225bbda4"></script>
-<script src="story-model.js?v=9ab28419"></script>
+<script src="story-model.js?v=84de4da9"></script>
 <script src="site-data.js?v=8fed1c13"></script>
 <script src="story-helpers.js?v=5bd09ac2"></script>
-<script src="story-card.js?v=cb985405"></script>
+<script src="story-card.js?v=760cbff6"></script>
 <script src="story-links.js?v=932f4e4d"></script>
 <script src="saved-searches.js?v=cc30fe13"></script>
 <script src="news-triage.js?v=c11240c2"></script>
 <script src="news-state.js?v=f1cee54d"></script>
 <script src="news-coverage.js?v=6000dc03"></script>
-<script src="news-view.js?v=9ccfaff4"></script>
+<script src="news-view.js?v=3157f870"></script>
 <script src="story-reader.js?v=722b7c2e"></script>
 <script src="briefings.js?v=2eb17b70"></script>
 <script src="theatre-guides.js?v=28ea26ca"></script>
 <script src="research-citations.js?v=0d0d427d"></script>
 <script src="issue-dossiers.js?v=d40e3850"></script>
 <script src="forecast-audit.js?v=a8f46f50"></script>
-<script src="following.js?v=4c87b1fe"></script>
+<script src="following.js?v=6f5bde2f"></script>
 <script src="market-chart.js?v=fa30c90e"></script>
 <script src="ask-evidence.js?v=b8051a03"></script>
 <script src="scenario-review.js?v=23ba4f29"></script>
 <script src="weekly-pack.js?v=9b825fd7"></script>
 <script src="market-observations.js?v=aaae49c6"></script>
 <script src="commodities.js?v=186d6a1f"></script>
-<script src="data-health.js?v=a2d2c01e"></script>
-<script src="situation.js?v=02e10130"></script>
+<script src="data-health.js?v=a302a87b"></script>
+<script src="situation.js?v=4a0aedf2"></script>
 <script src="map-data.js?v=fc071ce5"></script>
-<script src="map.js?v=52afd7b1"></script>
+<script src="map.js?v=197e2338"></script>
 <script src="today-hub.js?v=d1659875"></script>
-<script src="page-answers.js?v=10068193"></script>
+<script src="page-answers.js?v=ff0e8c76"></script>
 <script src="today-more.js?v=41915ff3"></script>
 <script src="start-view.js?v=20034652" defer onerror="this.remove()"></script>
 <script src="situation-map.js?v=ecc0688f" defer></script>
-<script src="situation-now.js?v=d44f5c8a" defer></script>
+<script src="situation-now.js?v=3300a1b4" defer></script>
 <script src="signals.js?v=331ef721" defer></script>
-<script src="official.js?v=e9978c60" defer></script>
+<script src="official.js?v=d0e1d339" defer></script>
 <script src="mobile-nav.js?v=1f9fbcd8" defer onerror="this.remove()"></script>
-<script src="phone-folds.js?v=06ba1d79" defer onerror="this.remove()"></script>
+<script src="phone-folds.js?v=10d4e4ca" defer onerror="this.remove()"></script>
 
 <script>
 {
@@ -1390,9 +1390,9 @@ let routedView,methodSection="",lateData=null;
 function methodHead(){
   const total=typeof S==="undefined"?0:S.reduce((n,[,list])=>n+list.length,0);
   const [title,sub]={
-    about:["MENA Monitor is a free, independent monitor of Gulf and wider Middle East risk.","Public sources only. Not investment advice or a credit rating."],
-    freshness:[!lateData?"Data freshness":lateData.late.length?`${lateData.total-lateData.late.length} of ${lateData.total} data sets are on time; ${lateData.late.length<4?window.MenaAnswers.words(lateData.late.map((n,i)=>i&&!/^IMF|^TV/.test(n)?n[0].toLowerCase()+n.slice(1):n))+(lateData.late.length===1?" is late":" are late"):lateData.late.length+" are late"}.`:`All ${lateData.total} data sets are on time.`,"Each data set, when it was last published or checked, and how often it should be."],
-    sources:[total?`${total} sources, by the part of the monitor they feed.`:"Source directory","Every publisher, data set and official record the monitor reads."],
+    about:["MENA Monitor is a free, independent monitor of Gulf and wider Middle East risk.","Headlines about every 15 minutes, risk levels every four hours, scenarios daily, country scores every five days."],
+    freshness:[!lateData?"Data freshness":window.MenaAnswers.freshness(lateData.total,lateData.late,lateData.undated),"Each data set, when it was last published or checked, and how often it should be."],
+    sources:[total?`${total} sources, by the part of the monitor they feed.`:"Source directory","The main publishers, data sets and official records. News, Coverage & languages has every news feed and its last check."],
     "":["Every level, score and forecast here follows a written rule.","Levels rest on dated reports, forecasts use fixed probability words, and an automated pipeline applies the rules without a person checking each result."]
   }[methodSection];
   $("methodHeading").textContent=title;$("methodSub").textContent=sub;
@@ -2010,7 +2010,7 @@ function renderWireStatus(){
     bar.dataset.state=outdated&&(freshest||siteWireFailed)?"delayed":"current";
     const counts=siteFeed?.sources,coverage=siteFeed?.coverage;
     label.title=counts?.configured&&(coverage?.state==="partial"||coverage?.partialSources||coverage?.servedStale||coverage?.state==="unavailable")?
-      `${counts.usable} of ${counts.configured} feeds usable · last successful check ${gulfTime(feedAt)}`:"";
+      `${counts.usable} of ${counts.configured-(counts.standby||0)} feeds usable · last successful check ${gulfTime(feedAt)}`:"";
     if(label.textContent!==shown)label.textContent=shown;
   });
   const details=$("wireFeedDetails");
@@ -2100,12 +2100,14 @@ function renderDataUpdates() {
     ["#reports","Research: deep dives","Published",reports[0]?.date,Infinity,"When published"],
     ["#tv","TV metadata","Checked",siteTV?.updated,24*HOUR,"Streams live; metadata checked separately"],
   ];
-  const html=items.map(([href,title,label,stamp,limit,cadence])=>{
-    const status=href==="#brief"?briefStatus(stamp,limit):dateStatus(label,stamp,limit,true);
+  const statusOf=([href,,label,stamp,limit])=>href==="#brief"?briefStatus(stamp,limit):dateStatus(label,stamp,limit,true);
+  const html=[...items].sort((a,b)=>statusOf(b).overdue-statusOf(a).overdue).map(([href,title,label,stamp,limit,cadence])=>{   // what is late comes first
+    const status=statusOf([href,title,label,stamp,limit]);
     return `<tr><th scope="row"><a href="${href}">${esc(title)}</a></th>
       <td${status.overdue?' class="stale"':""}>${esc(status.text)}</td><td>${esc(cadence)}</td></tr>`;
   }).join("");
-  lateData={total:items.length,late:items.filter(([href,title,label,stamp,limit])=>(href==="#brief"?briefStatus(stamp,limit):dateStatus(label,stamp,limit,true)).overdue).map(([,title])=>title)};
+  const behind=items.map(([href,title,label,stamp,limit])=>({title,...(href==="#brief"?briefStatus(stamp,limit):dateStatus(label,stamp,limit,true))})).filter(row=>row.overdue),undated=row=>row.text==="Date unavailable";
+  lateData={total:items.length,late:behind.filter(row=>!undated(row)).map(row=>row.title),undated:behind.filter(undated).map(row=>row.title)};
   if(curView()==="method")methodHead();
   const body=$("dataUpdateRows");
   if(body.innerHTML!==html)body.innerHTML=html;
@@ -2704,6 +2706,7 @@ function riskLinks(c){
 function scoreBasis(metric){
   const [kind,id,k]=String(metric).split(":");
   if(kind==="choke")return "Reviewed "+MenaProv.fmtFull(MenaCountryRisk.routeReading(snap,id).stamp);
+  if(kind==="scen"){const at=scenSets.iran?.asOf;return at?"Estimate of "+(String(at).includes("T")?gulfTime(at):fmtD(at)):""}
   if(kind!=="score")return "";
   const c=arr(score?.countries).find(c=>c.id===id);
   if(!c)return "";
@@ -2713,9 +2716,10 @@ function scoreBasis(metric){
 function metricVal(id,op="",x=NaN){if(pausedAssessment(id))return null;const p=String(id).split(":");if(p[0]==="kpi"){const o=marketObservation(p[1]);return o.usable?o.value:null}if(p[0]==="scen"){const c=arr(scenSets.iran?.cases).find(c=>c.id===p[1]);return c?.prob!=null?Number(c.prob):null}if(p[0]==="score"){const c=arr(score?.countries).find(c=>c.id===p[1]);if(!c)return null;return p[2]==="overall"?+overall(c).toFixed(1):c[p[2]]==null?null:Number(c[p[2]])}if(p[0]==="theatre"&&p[1]==="count5"){if(!snap?.theatres)return null;const n=T.filter(t=>lv(t[0])>=5).length;return levelsEnded()&&!(op[0]===">"&&cmp(n,op,x))?null:n}if(p[0]==="choke"){const c=snap?.chokepoints?.[p[1]];return c?.ladder&&LAD.includes(c.ladder)?LAD.indexOf(c.ladder)+1:null}if(p[0]==="storykw")return keywordStories(p.slice(1).join(":"))?.length??null;if(p[0]==="kw")return keywordReports(p.slice(1).join(":"))?.length??null;return null}
 const cmp=(v,op,x)=>op===">"?v>x:op===">="?v>=x:op==="<"?v<x:v<=x;
 function alertCtx(a,full){const p=String(a.metric).split(":");let drivers=[],go="",goL="";
-  if(p[0]==="theatre"){drivers=T.filter(t=>lv(t[0])>=5).map(t=>`${arr(lvl(t[0]).reasons).some(r=>/^held at/i.test(r))?"Held":"Current"} · <b>${esc(t[1])}</b>: ${esc(lvl(t[0]).line||"")}`);go="theatres";goL="Theatres"}
-  else if(p[0]==="kpi"){const k=arr(snap?.kpis).find(k=>k.id===p[1]);if(k)drivers=[`${esc(k.label)} ${esc(k.value)} ${esc(k.unit)} — ${esc(k.delta)} (${esc(k.source)})`];go="markets";goL="Market indicators"}
-  else if(p[0]==="scen"){const c=arr(scenSets.iran?.cases).find(c=>c.id===p[1]);if(c)drivers=[esc(caseTakeaway(scenSets.iran,c))].concat(arr(c.signposts).filter(s=>s.status==="seen").slice(0,3).map(s=>"Seen: "+esc(s.text)));go="scenarios?set=iran&case="+encodeURIComponent(p[1]);goL="Scenarios"}
+  if(p[0]==="theatre"){drivers=T.filter(t=>lv(t[0])>=5).map(t=>{const until=arr(lvl(t[0]).reasons).map(r=>/^held at .*hold until (\d{4}-\d\d-\d\d)/i.exec(r)?.[1]).find(Boolean);
+    return `<b>${esc(t[1])}</b>${until?` (the rule for level 5 was last met earlier, so it holds until ${esc(fmtD(until))})`:""}: ${esc(lvl(t[0]).line||"")}`});go="theatres";goL="Theatres"}
+  else if(p[0]==="kpi"){const k=arr(snap?.kpis).find(k=>k.id===p[1]);if(k)drivers=[`${esc(k.label)} ${esc(k.value)} ${esc(k.unit)}, ${esc(k.delta)} (${esc(k.source)})`];go="markets";goL="Market indicators"}
+  else if(p[0]==="scen"){const c=arr(scenSets.iran?.cases).find(c=>c.id===p[1]);if(c)drivers=[`<b>Last change:</b> ${esc(caseTakeaway(scenSets.iran,c))}`].concat(arr(c.signposts).filter(s=>s.status==="seen").slice(0,3).map(s=>`<b>Sign already seen:</b> ${esc(s.text)}`));go="scenarios?set=iran&case="+encodeURIComponent(p[1]);goL="Scenarios"}
   else if(p[0]==="score"){const c=arr(score?.countries).find(c=>c.id===p[1]);if(c)drivers=[esc(p[2]==="overall"?c.note:(c.why?.[p[2]]||c.note))];go="scorecards/"+encodeURIComponent(p[1]);goL="Scorecard"}
   else if(p[0]==="choke"){const c=snap?.chokepoints?.[p[1]];if(c)drivers=arr(c.criteria).map(x=>esc(x.t));go="markets/chokepoints";goL="Chokepoints"}
   else if(p[0]==="kw"||p[0]==="storykw"){
@@ -2727,16 +2731,22 @@ function alertCtx(a,full){const p=String(a.metric).split(":");let drivers=[],go=
     go=window.MenaNewsState.serialiseNewsRoute({q:term,hours:24,triage:"all"},{mode:"wire"}).slice(1);
     goL="News search";
   }
-  const mean=a.meaning||"This threshold has been crossed; review the drivers below.";
+  const mean=a.meaning||"This threshold has been crossed.";
   if(!full)return `<div class="actx"><b>What it means:</b> ${esc(mean)} <a href="#alerts">More →</a></div>`;
   const linked=storiesWhere(r=>window.MenaStoryModel.alertMatch(r,a.metric==="kpi:brent-futures"?"kpi:brent":String(a.metric),"iran"),2,24);
   const coverage=linked.length?`<div class="alert-news"><b>Related reporting · 24h</b><ul>${linked.map(c=>{
     const x=c.lead,href=window.MenaBriefings.wireHref(x.url);
     return `<li>${href?`<a href="${esc(href)}">${esc(x.title)}</a>`:esc(x.title)} <small>${esc(x.source)} · ${esc(fmtAgo(x.t))}</small></li>`;
   }).join("")}</ul></div>`:"";
-  return `<div class="actx"><b>What it means:</b> ${esc(mean)}${drivers.length?`<ul>${drivers.slice(0,p[0]==="theatre"?drivers.length:5).map(d=>`<li>${d}</li>`).join("")}</ul>`:""}${coverage}${a.watch?`<div style="margin-top:4px"><b>Watch next:</b> ${esc(a.watch)}</div>`:""}${go?`<div style="margin-top:6px"><a class="btn sm" href="#${esc(go)}">Open ${goL} →</a></div>`:""}</div>`}
+  return `<div class="actx"><b>What it means:</b> ${esc(mean)}${drivers.length?`<ul>${drivers.slice(0,p[0]==="theatre"?drivers.length:5).map(d=>`<li>${d}</li>`).join("")}</ul>`:""}${coverage}${a.watch?`<div><b>Watch next:</b> ${esc(a.watch)}</div>`:""}${go?`<div><a class="btn sm" href="#${esc(go)}">Open ${goL} →</a></div>`:""}</div>`}
 let userAlerts=arr(store.get("menaUserAlerts",[])).filter(r=>r?.id&&typeof r.metric==="string"),latestBreachedAlerts=[],latestMarketQuotes={};
 const webNotifyOk=()=>typeof Notification!=="undefined"&&Notification.permission==="granted";
+/* A shared rule is written in the desk's own terms. A reader sees the outcome by the name Today and Scenarios give it. */
+function alertWords(r){
+  if(r.local)return {};
+  const outcome=/^scen:/.test(r.metric)?arr(scenSets.iran?.cases).find(c=>c.id===r.metric.slice(5))?.name:"",plain=text=>String(text||"").replace(/\bNew convergence markers, /,"").replace(/\bNOTAMs\b/g,"airspace closures").replace(/^Signposts under '[^']+', /,"").replace(/^./,c=>c.toUpperCase());
+  return {label:outcome?`${outcome} at ${({">=":"or above ",">":"more than ","<=":"or below ","<":"less than "})[r.op]||""}${r.value}%`:r.label,watch:plain(r.watch)};
+}
 function evalAlerts(){
   const all=[...arr(alertsCfg?.rules),...arr(userAlerts).map(r=>({...r,local:true}))];
   const now=Date.now();
@@ -2748,7 +2758,7 @@ function evalAlerts(){
     const raw=paused?null:observation?observation.value:metricVal(r.metric,r.op,Number(r.value));
     // Keep the last reading for inspection. A paused rule is neither a breach nor a recovery.
     const v=Number.isFinite(raw)&&(!observation||observation.usable)?raw:null;
-    return {...r,v,observation,basis:observation?observationText(observation):paused||scoreBasis(r.metric),on:v!=null&&cmp(v,r.op,Number(r.value))};
+    return {...r,...alertWords(r),v,observation,basis:observation?observationText(observation):paused||scoreBasis(r.metric),on:v!=null&&cmp(v,r.op,Number(r.value))};
   });
 }
 function syncAfCur(){
@@ -2799,7 +2809,7 @@ document.addEventListener("mena:feed-updated",renderPendingReports);
 setInterval(()=>{if(!document.hidden&&curView()==="alerts")renderPendingReports()},60000);
 function renderAlerts(){renderPendingReports();const A=evalAlerts(),since=alertSince(A);A.forEach(a=>{a.since=since[a.id];a.standing=!!a.on&&!!a.since&&Date.now()-Date.parse(a.since)>=STANDING_MS});
   window.MenaChanges?.syncMarketAlerts?.(A);
-  const paused=A.filter(a=>a.observation?!a.observation.usable:a.v==null&&!!a.basis).length;
+  const paused=A.filter(a=>a.v==null).length;
   const on=A.filter(a=>a.on),fresh=on.filter(a=>!a.standing);latestBreachedAlerts=fresh.filter(a=>a.local||!firstVisit);badges.alerts=latestBreachedAlerts.length;renderNav();
   const expanded=new Set([...$("alertList").querySelectorAll("details[open]")].map(el=>el.dataset.rule));
   const row=(a,mgr)=>`<li data-alert-id="${esc(a.id)}" class="alrt ${a.on?"on":""}${a.standing?" standing":""}">
@@ -2807,7 +2817,7 @@ function renderAlerts(){renderPendingReports();const A=evalAlerts(),since=alertS
     <span>${esc(a.label)}${a.metric==="kpi:brent"?" · Daily close":a.metric==="kpi:brent-futures"?" · Delayed quote":""}${a.local?' <span class="label">mine</span>':""}</span>
     <span class="rule-value"><span class="v">${alertValText(a)}</span>${mgr&&(canEdit||a.local)?`<button class="ib" data-delal="${esc(a.id)}" aria-label="Delete rule ${esc(a.label)}">✕</button>`:""}</span>
     ${a.observation?`<small class="rule-basis">${esc(readingLine(a))}</small><details class="rule-reading"><summary>About this reading</summary><p>${esc([a.v==null?a.observation.status:"",a.basis].filter(Boolean).join(" · "))}</p></details>`:a.basis?`<small class="rule-basis">${esc(a.basis)}</small>`:""}
-    ${!a.on?"":mgr?`<details data-rule="${esc(a.id)}" ${expanded.has(a.id)?"open":""}><summary>Details · breached since at least ${esc(gulfTime(a.since))}</summary>${alertCtx(a,true)}</details>`:alertCtx(a,false)}
+    ${!a.on?"":mgr?`<details data-rule="${esc(a.id)}" ${expanded.has(a.id)?"open":""}><summary>Why, and what to watch</summary>${alertCtx(a,true)}</details>`:alertCtx(a,false)}
   </li>`;
   if($("alertMini"))$("alertMini").innerHTML=fresh.length?fresh.slice(0,4).map(a=>row(a)).join(""):`<li class="empty">${!A.length?menaDeskNone("No alert rules configured."):on.length?`No new breaches. ${on.length} standing ${on.length===1?"alert":"alerts"} on the Alerts page.`:"No thresholds breached."}</li>`;
   const hasNotif=!!(desktop?.notification?.show||typeof Notification!=="undefined");const isNotifOn=notifyOk||webNotifyOk();
@@ -2817,7 +2827,7 @@ function renderAlerts(){renderPendingReports();const A=evalAlerts(),since=alertS
   const visible=A.filter(a=>filter==="all"||(filter==="missing"?a.v==null:a[filter])).sort((a,b)=>priority(a)-priority(b));
   $("alertList").innerHTML=visible.length?visible.map(a=>row(a,true)).join(""):`<li class="empty">${menaDeskNone("No matching rules.")}</li>`;
   const known=deskUnread===false,standing=on.length-fresh.length;
-  $("alertTitle").textContent=known&&A.length?window.MenaAnswers.alerts([...fresh,...on.filter(a=>a.standing)].map(a=>a.label),A.length):"Alerts";
+  $("alertTitle").textContent=known&&A.length?window.MenaAnswers.alerts(on,A.length,A.filter(a=>a.v!=null).length):"Alerts";
   $("alertSub").textContent=[known&&paused?`${paused} ${paused===1?"is":"are"} paused: the reading is old, missing or not comparable.`:"","Rules are checked every five minutes while the site is open."].filter(Boolean).join(" ");
   $("alertCount").textContent=known&&standing?`${standing} breached for two weeks or more`:"";
   const curM=$("afMetric").value;const G={};METRICS().forEach(([v,n])=>{const g=n.split(" · ")[0];(G[g]=G[g]||[]).push([v,n.split(" · ").slice(1).join(" · ")||n])});$("afMetric").innerHTML=Object.entries(G).map(([g,L])=>`<optgroup label="${esc(g)}">${L.map(([v,n])=>`<option value="${esc(v)}">${esc(n)}</option>`).join("")}</optgroup>`).join("");if(curM&&$("afMetric").querySelector(`option[value="${CSS.escape(curM)}"]`))$("afMetric").value=curM;syncAfCur();$("afNote").textContent=(dbRef&&canEdit)?"Rules are shared with all terminal users.":"Saved in this browser only.";
@@ -2826,7 +2836,7 @@ function renderAlerts(){renderPendingReports();const A=evalAlerts(),since=alertS
   /* One desktop notification per breach episode: the key is the rule id only, never the changing value. Cleared once the rule recovers. */
   if(isNotifOn&&alertsCfg!=null){const was=store.get("menaAlerted",[]),seen=was.filter(id=>{const a=A.find(x=>x.id===id);return a&&(a.v==null||a.on)});const fresh=on.filter(a=>!seen.includes(a.id));fresh.forEach(a=>{const msg=`MENA Monitor alert: ${a.label} (${a.v})${a.basis?" · "+a.basis:""}`;if(desktop?.notification?.show)desktop.notification.show({body:msg}).catch(()=>{});else if(webNotifyOk())try{new Notification("MENA Monitor",{body:msg})}catch(e){}});const next=[...seen,...fresh.map(a=>a.id)].slice(-200);if(next.length!==was.length||next.some((id,i)=>id!==was[i]))store.set("menaAlerted",next)}}
 document.addEventListener("click",e=>{if(e.target.closest("#notifyOn")){if(desktop?.notification?.show){desktop.notification.show({body:"MENA Monitor: desktop alerts are on"}).then(()=>{notifyOk=true;renderAlerts()}).catch(()=>toast("Notifications were not allowed"))}else if(typeof Notification!=="undefined"){Notification.requestPermission().then(p=>{if(p==="granted"){notifyOk=true;try{new Notification("MENA Monitor",{body:"MENA Monitor: desktop alerts are on"})}catch(e){}renderAlerts()}else toast("Notifications were not allowed")}).catch(()=>toast("Notifications were not allowed"))}}});
-document.addEventListener("click",e=>{if(e.target.closest("#alDigest")){const A=evalAlerts();copyText(`MENA Monitor alert digest, ${new Date().toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",timeZone:"Asia/Dubai"})} Gulf\n`+A.map(a=>`${alertState(a)} — ${a.label}: ${a.observation?.display??a.observation?.value??a.v??"n/a"}${a.basis?" · "+a.basis:""}`).join("\n"))}});
+document.addEventListener("click",e=>{if(e.target.closest("#alDigest")){const A=evalAlerts();copyText(`MENA Monitor alert digest, ${new Date().toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",timeZone:"Asia/Dubai"})} Gulf\n`+A.map(a=>`${alertState(a)}: ${a.label}, ${a.observation?.display??a.observation?.value??a.v??"n/a"}${a.basis?" · "+a.basis:""}`).join("\n"))}});
 function syncWatchlistV1(group,value,add){try{const cur=store.get("menaWatchlist.v1",{countries:[],theatres:[],chokepoints:[],keywords:[],sectors:[],searches:[]});const list=Array.isArray(cur[group])?[...cur[group]]:[];const low=String(value||"").toLowerCase();const has=list.some(x=>String(x).toLowerCase()===low);const nextList=add?(has?list:[...list,value]):list.filter(x=>String(x).toLowerCase()!==low);const next={...cur,[group]:nextList};store.set("menaWatchlist.v1",next);document.dispatchEvent(new CustomEvent("mena:watchlist",{detail:next}))}catch{}}
 $("kwForm").addEventListener("submit",e=>{e.preventDefault();const v=$("kwIn").value.trim();if(!v)return;if(kw.some(k=>k.toLowerCase()===v.toLowerCase()))return toast("Already watching this term");if(kw.length>=20)return toast("Remove a term before adding another");kw=[...kw,v];store.set("menaKw",kw);syncWatchlistV1("keywords",v,true);$("kwIn").value="";renderKw();renderAlerts();renderNews()});
 $("kwList").addEventListener("click",e=>{const b=e.target.closest("[data-delkw]");if(!b)return;const [removed]=kw.splice(+b.dataset.delkw,1);store.set("menaKw",kw);if(removed)syncWatchlistV1("keywords",removed,false);renderKw();renderAlerts();renderNews()});
@@ -4207,8 +4217,10 @@ function renderBrief(){const list=allBriefs();const b=list.find(x=>x.date===selD
   $("bTitle").innerHTML=esc(title)+updMark(b,"title");
   $("bTag").textContent=kind;
   $("bTag").hidden=title===kind;
-  $("bReview").textContent=note+", with no human review: check the dated sources.";
-  {const bd=$("bDate");bd.textContent=(b.date?new Date(b.date+"T06:00:00").toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"}):"");b.date?bd.setAttribute("datetime",b.date):bd.removeAttribute("datetime")}
+  /* The state of the second reading (scripts/deep_brief.py): the faults it finds are corrected or dropped before publication. */
+  const second=Object.values(b.verification||{}),checked=!second.length?"":second.includes("unavailable")||second.includes("skipped")?" The automated second check could not be completed.":second.includes("issues")?" An automated second check found faults in the draft, and they were corrected or removed.":" An automated second check found no fault.";
+  $("bReview").textContent=note+", with no human review: check the dated sources."+checked;
+  {const bd=$("bDate");bd.textContent=(b.date?new Date(b.date+"T06:00:00").toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"})+".":"");b.date?bd.setAttribute("datetime",b.date):bd.removeAttribute("datetime")}
   const sources=arr(b.sources);
   $("briefEdition").replaceChildren(...list.map((item,i)=>new Option((i?"":"Latest · ")+fmtD(item.date),i?"brief/"+item.date:"brief",false,item===b)));
   $("briefSources").textContent="Sources ("+sources.length+")";$("bSrcCount").textContent=sources.length||"";
@@ -4507,9 +4519,9 @@ function renderC(){if(later("countries",renderC))return;
   else if(sort==="fiscal")rows.sort((a,b)=>(b.be?.val??-1)-(a.be?.val??-1));
   $("countryCount").textContent=countrySelection.length?rows.length+" selected":rows.length+" of "+C.length;
   $("countryReset").hidden=countrySelection.length>0||!query&&bloc==="All"&&sort==="region"&&!economy;
-  const headers=["Country","Score of 10","Budget breakeven",...(economy?[...imfColumns.map(([,label])=>label),"Profile date"]:["Energy","Currency regime","State capital","Key exposure"])];
+  const headers=["Country","Vulnerability","Budget breakeven",...(economy?[...imfColumns.map(([,label])=>label),"Profile date"]:["Energy","Currency regime","Sovereign funds","Key exposure"])];
   const month=v=>v?fmtP(v):"";
-  const basis=["","Assessed "+(score?.asOf?fmtD(String(score.asOf).slice(0,10)):"date unavailable"),fiscalData?"USD a barrel, "+fiscalData.year+" · IMF, "+month(fiscalData.vintage):"",
+  const basis=["","1 to 10, higher is worse · "+(score?.asOf?fmtD(String(score.asOf).slice(0,10)):"date unavailable"),fiscalData?"USD a barrel, "+fiscalData.year+" · IMF, "+month(fiscalData.vintage)+(fiscalData.vintage<"2026-03"?", before the war":""):"",
     ...(economy?[...imfColumns.map(([key])=>imfData?`${imfData.year}, ${key==="growth"||key==="inflation"?"annual":"% of GDP"}\u00a0· IMF, ${month(imfData.vintage)}`:""),"Text review, not these figures"]:[])];
   $("countryHead").innerHTML="<tr>"+headers.map((h,i)=>`<th scope="col"${economy&&i>2&&i<7?' class="cd-col"':""}>${h}${basis[i]?`<small>${esc(basis[i])}</small>`:""}</th>`).join("")+"</tr>";
   $("cty").innerHTML=rows.map(({c,id,risk,be,profile})=>{
@@ -4520,18 +4532,18 @@ function renderC(){if(later("countries",renderC))return;
     /* A breakeven is the oil price that balances an exporter's budget, so an importer has none. */
     const noBreakeven=/import/i.test(c[2])?"Not applicable":"No IMF estimate";
     return `<tr><th scope="row"><button class="fn fn-link" data-prof="${id}">${esc(c[0])}</button> <small>${id}</small></th>
-      <td data-l="Score of 10">${risk==null?'<span class="mute">Not scored</span>':`<button class="btn sm" data-goc="${id}" aria-label="${esc(c[0])} vulnerability score ${risk.toFixed(1)} of 10" style="background:${heatBg(risk)};color:${heatInk(risk)};border:0">${risk.toFixed(1)}</button>`}</td>
+      <td data-l="Vulnerability of 10">${risk==null?'<span class="mute">Not scored</span>':`<button class="btn sm" data-goc="${id}" aria-label="${esc(c[0])} vulnerability score ${risk.toFixed(1)} of 10" style="background:${heatBg(risk)};color:${heatInk(risk)};border:0">${risk.toFixed(1)}</button>`}</td>
       <td class="num" data-l="Budget breakeven">${be?`<b class="cd-num">$${be.val.toFixed(1)}</b>`:`<span class="mute"${noBreakeven==="Not applicable"?' title="Not an oil exporter"':""}>${noBreakeven}</span>`}</td>${cells}</tr>`;
   }).join("")||`<tr><td colspan="${headers.length}" class="empty">No matching countries.</td></tr>`;
   $("countrySub").textContent=economy?"IMF projections, one year and one outlook for every country, beside the vulnerability score.":"What each economy lives on, how its currency is managed and what could hurt it. Select a country for its profile.";
-  if(!countrySelection.length)$("countryHeading").textContent=economy?MenaAnswers.growth(rows.map(r=>({name:r.c[0],value:imfData?.indicators?.growth?.values?.[r.id]})),imfData?.year)||"Country data":
-    MenaAnswers.economies(rows.map(r=>({exports:/export/i.test(r.c[2])&&!/halted/i.test(r.c[2])||!!r.be,peg:/pegged to USD/.test(r.c[3])})))||"Country data";
+  if(!countrySelection.length)$("countryHeading").textContent=economy?MenaAnswers.growth(rows.map(r=>({name:r.c[0],value:imfData?.indicators?.growth?.values?.[r.id]})),imfData?.year,rows.length===C.length?"":query?"this selection":({GCC:"the GCC",Gulf:"the wider Gulf",Levant:"the Levant",Horn:"the Horn"})[bloc]||bloc)||"Country data":
+    MenaAnswers.economies(rows.map(r=>({exports:/export|producer|sanctioned/i.test(r.c[2])&&!/halted/i.test(r.c[2]),peg:/pegged to USD/.test(r.c[3])})))||"Country data";
   $("countryDates").innerHTML=[
     `<li><b>Score</b> ${esc(MenaProv.assessment("scores",score?.asOf))}. <a href="#scorecards">Scores and rationale</a></li>`,
     fiscalData&&`<li><b>Budget breakeven</b> The oil price that balances the ${fiscalData.year} budget. ${link(fiscalData.sourceUrl,"IMF Regional Economic Outlook, "+fmtP(fiscalData.vintage))}. "Not applicable" means the country is not an oil exporter.</li>`,
     economy&&imfData&&`<li><b>Economy</b> ${imfData.year} projections from the IMF World Economic Outlook, ${esc(fmtP(imfData.vintage))}: ${imfColumns.map(([key,label])=>link(imfData.indicators[key].sourceUrl,label.replace(/^[A-Z](?=[a-z])/,c=>c.toLowerCase()))).join(", ")}. "No IMF figure" means the IMF publishes no projection.</li>`,
     economy&&`<li><b>Profile date</b> When the country's written profile was last reviewed. It is not the date of the figures in this table.</li>`,
-    !economy&&`<li><b>Energy, currency, state capital and exposure</b> Reference descriptions without a reading date. Each country's central bank link has the current currency regime.</li>`,
+    !economy&&`<li><b>Energy, currency, sovereign funds and exposure</b> Reference descriptions without a reading date. Each country's central bank link has the current currency regime.</li>`,
   ].filter(Boolean).join("");
 }
 function updateCountries(){renderC();$("countryMatrix").scrollTop=0}
@@ -4806,7 +4818,7 @@ function renderTodayStatus(){
   /* News coverage line (worldmonitor.app-style): feeds usable, stories reviewed, and a state dot. */
   const cv=$("footCoverage"),src=siteFeed?.sources;
   if(cv){
-    const u=Number(src?.usable),c=Number(src?.configured);
+    const u=Number(src?.usable),c=Number(src?.configured)-(Number(src?.standby)||0);   // feeds on standby are not asked, so they are not counted
     if(!(c>0&&u>=0)){cv.hidden=true}
     else{
       const share=u/c,state=siteFeed?.coverage?.state==="fresh"&&share>=.9?"full":share>=.6?"partial":"limited";
@@ -5438,7 +5450,6 @@ function renderScExtra(s){const ind=arr(s.indicators).map(i=>ISCALE[i.status]?{.
 function soWhat(b,fns=()=>""){const im=b.implications||{};if(!arr(im.policy).length&&!arr(im.investors).length)return "";const H=t=>`<h4>${t}</h4>`;const P=`<div class="c6">${H("For policy and research")}<ul>${arr(im.policy).map((x,i)=>`<li>${esc(x)}${updMark(b,"implications.policy."+i)}${fns(b.implicationRefs?.policy?.[i])}</li>`).join("")}</ul></div>`,I=`<div class="c6">${H("For market and risk analysis")}<ul>${arr(im.investors).map((x,i)=>`<li>${esc(x)}${updMark(b,"implications.investors."+i)}${fns(b.implicationRefs?.investors?.[i])}</li>`).join("")}</ul></div>`;return `<section class="bsec"><h3><span>So what</span></h3><div class="grid">${preset==="bank"?I+P:P+I}</div></section>`}
 function briefTail(b,fns=()=>""){let o="";
   if(arr(b.questions).length)o+=`<section class="bsec"><h3><span>Open questions</span></h3><ol class="kf">${b.questions.map((x,i)=>`<li><span>${esc(x)}${fns(b.questionsRefs?.[i])}</span></li>`).join("")}</ol></section>`;
-  if(b.verification)o+='<p class="mute">Automated second reading · Reports '+esc(b.verification.points)+' · Judgments '+esc(b.verification.overview)+'</p>';
   o+=reviewNoteHtml(b);
   // The paragraph restates the brief for pasting into email, so it is folded away rather than read twice.
   if(b.onePara)o+=`<details class="opara"><summary><span>Summary paragraph to copy</span></summary><p>${esc(b.onePara)}</p><button class="btn sm" id="bPara">Copy paragraph</button></details>`;
@@ -5716,7 +5727,7 @@ $("drB").addEventListener("click",e=>{
 document.addEventListener("mena:watchlist",syncProfileFollow);
 
 /* ---------- ask ---------- */
-const P=[["Hormuz: one more month","How would a further month of Hormuz restrictions transmit to GCC fiscal balances, Asian importers and Egypt?"],["Client briefing: GCC risk","Write a client briefing for an investment bank's deal team on GCC country risk over the next 12 months: base, upside and downside cases, using the scorecards, ranges and scenarios, with what would change the view."],["Red-team the scenarios","Challenge the published Iran war scenario probabilities: what are we over- or under-weighting, and which signposts matter most?"],["Gulf hedging","How are Saudi Arabia, the UAE and Qatar balancing the US, China and Russia during the Iran war, and what does it mean for regional order?"],["Egypt under pressure","Assess Egypt's external position: weaker pound, Suez recovery, Israeli gas, Gulf support and IMF options."],["Washington's constraint","What does the Democratic Congress from 3 January change for the Iran war, and what would a war-powers fight look like?"]];
+const P=[["What would another month of Hormuz limits cost the Gulf and Asia?","How would a further month of Hormuz restrictions transmit to GCC fiscal balances, Asian importers and Egypt?"],["Write a client briefing on GCC risk for the next 12 months","Write a client briefing for an investment bank's deal team on GCC country risk over the next 12 months: base, upside and downside cases, using the scorecards, ranges and scenarios, with what would change the view."],["What could be wrong in the Iran war odds?","Challenge the published Iran war scenario probabilities: what are we over- or under-weighting, and which signposts matter most?"],["How are Gulf states balancing the US, China and Russia?","How are Saudi Arabia, the UAE and Qatar balancing the US, China and Russia during the Iran war, and what does it mean for regional order?"],["How exposed is Egypt?","Assess Egypt's external position: weaker pound, Suez recovery, Israeli gas, Gulf support and IMF options."],["What does the new US Congress change for the Iran war?","What does the Democratic Congress from 3 January change for the Iran war, and what would a war-powers fight look like?"]];
 $("presets").innerHTML="<span>Or start from an example</span>"+P.map(([label],i)=>`<button class="btn sm" type="button" data-example="${i}">${esc(label)}</button>`).join("");
 let sample=null,ctl=null,lastAns=null;
 function updateQuestion(){

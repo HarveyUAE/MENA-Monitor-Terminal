@@ -7,7 +7,7 @@
   const SECTIONS = [
     { sel: "#todayMore > .gn-p", open: [1] },
     { sel: "#bBody > .bsec", open: [0] },
-    { sel: '[data-view="brief"] .side > .card' },
+    { sel: '[data-view="brief"] .side > .card:not(.dcard)' },
     { sel: "#scCases > .case", open: [0] },
     { sel: '[data-view="scenarios"] > .grid > div.card' },
     { sel: '[data-view="scorecards"] > .grid > div.card:not(:first-child, #profCard, #cmpCard)', open: [0] },

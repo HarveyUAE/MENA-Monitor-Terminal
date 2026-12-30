@@ -44,6 +44,9 @@
 .mp-score strong{font-size: var(--fs-lg,16px)}
 .mp-acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .maplibregl-ctrl-attrib{font-size: var(--fs-xs,11px)}
+/* The map's own zoom buttons in the panel style of every other control; their dark marks turn light on a dark ground */
+.maplibregl-ctrl-group:not(:empty){background:var(--panel);border:1px solid var(--line);border-radius:4px;box-shadow:none}.maplibregl-ctrl-group button + button{border-top-color:var(--line)}
+@media(prefers-color-scheme:dark){html:not([data-theme]) .maplibregl-ctrl-group .maplibregl-ctrl-icon{filter:invert(1)}}html[data-theme="dark"] .maplibregl-ctrl-group .maplibregl-ctrl-icon{filter:invert(1)}
 @media (max-width:839px){
   .map-shell{display:flex;flex-direction:column;height:auto}
   .map-stage{height:clamp(340px, 52svh, 510px);min-height:340px;order:1}

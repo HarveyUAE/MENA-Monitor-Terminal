@@ -214,7 +214,7 @@ html.term #mainc#mainc#mainc #sitInsight { padding: 8px 12px 12px; } html.term #
 }
 /* Country data: one row a country, the page scrolls, sources under the table. */
 html.term #mainc#mainc#mainc #blocs { display: flex; flex-wrap: wrap; gap: 4px; margin-inline-end: var(--sp-2); }
-html.term #mainc#mainc#mainc #countryMatrix { max-block-size: none; overflow: visible; } html.term #mainc#mainc#mainc #countryHead small { display: block; letter-spacing: 0; text-transform: none; }
+html.term #mainc#mainc#mainc #countryMatrix { max-block-size: none; overflow: visible; } html.term #mainc#mainc#mainc#mainc#mainc #countryHead th small { display: block; }
 html.term #mainc#mainc#mainc#mainc #countryHead th { inset-block-start: var(--terminal-height, 44px); padding: 6px 12px; background: var(--panel); color: var(--mute); font: 500 var(--fs-sm)/1.35 var(--font-reading); letter-spacing: 0; text-transform: none; vertical-align: bottom; }
 html.term #mainc#mainc#mainc#mainc #cty :is(th, td) { padding: 4px 12px; vertical-align: middle; } html.term #mainc#mainc#mainc#mainc #cty tr:nth-child(even) { background: none; } html.term #mainc#mainc#mainc#mainc #cty td .btn { min-block-size: 24px; padding: 0 8px; border-radius: 4px; }
 html.term #mainc#mainc#mainc #countryDates { margin: 0; padding: 8px 12px; border-top: 1px solid var(--line); font-size: var(--fs-sm); }
@@ -262,3 +262,14 @@ html.term #mainc#mainc#mainc .an-view :is(.sc-time, .os-meta time, .official-gri
 #mapStatus.watch-sr { inset-inline-start: 0; } .map-bar { position: relative; }
 html.term #mainc#mainc#mainc #tvCameraPick { padding: 8px 12px 0; } html.term #mainc#mainc#mainc .tv-camera { padding: 4px 12px 8px; }
 @media (max-width: 599px) { html.term #mainc#mainc#mainc #feed .sc-wire .sc-title { text-wrap: wrap; } }
+/* One mark for everything that opens: a plus, a minus once open. Menus and rows with a mark of their own keep it. */
+:where(#mainc details:not(.terminal-menu, .glance-menu, .dispBox, .event-more, .rd-fmenu, .news-more, .news-searches, .story-more, .sit-coverage) > summary) { list-style: none; }
+:where(#mainc details:not(.terminal-menu, .glance-menu, .dispBox, .event-more, .rd-fmenu, .news-more, .news-searches, .story-more, .sit-coverage) > summary)::-webkit-details-marker { display: none; }
+:where(#mainc details:not(.terminal-menu, .glance-menu, .dispBox, .event-more, .rd-fmenu, .news-more, .news-searches, .story-more, .sit-coverage) > summary)::after { content: "+"; margin-inline-start: 8px; color: var(--data); }
+:where(#mainc details[open]:not(.terminal-menu, .glance-menu, .dispBox, .event-more, .rd-fmenu, .news-more, .news-searches, .story-more, .sit-coverage) > summary)::after { content: "\2212"; }
+/* A button or a menu in a panel's heading keeps clear of the lines above and below it. */
+html.term #mainc#mainc#mainc#mainc#mainc .an-view .card > .ch:has(> :is(select, .btn, .tv-wall-bar)) { padding-block: 4px; }
+html.term #mainc#mainc#mainc [data-view="tv"] .tv-wall { padding-block: 8px 12px; }
+html.term #mainc#mainc#mainc #aboutCard { max-inline-size: none; margin: 0; }
+/* What a breached rule rests on: one size of text on the row's own ground, weight only for names. */
+html.term #mainc#mainc#mainc #alertList .actx, html.term #mainc#mainc#mainc #alertList .actx :is(b, li, small, a:not(.btn)) { font-size: var(--fs-md); line-height: 1.45; } html.term #mainc#mainc#mainc #alertList .actx > * { margin-block-start: 8px; } html.term #mainc#mainc#mainc #alertList .actx small { color: var(--mute); }

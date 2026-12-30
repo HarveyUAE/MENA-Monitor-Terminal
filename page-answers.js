@@ -118,6 +118,7 @@
     return known.length ? known.map(r => `${r.name} is ${[says[r.status], counted(r) ? `at ${r.share}%${r === first ? " of a usual week's ships" : ""}` : ""].filter(Boolean).join(", ")}`).join("; ") + "." : "";
   }
   const stories = n => `${n} ${n === 1 ? "story" : "stories"}`;
+  const on = place => (/^(Red Sea|Gulf states)/.test(place) ? "the " : "") + place;
   const TWICE = "by two or more newsrooms or an official record";
   /** The places with the most stories: [["Hormuz", 18], ["Iran", 17]]. */
   function places(rows) {
@@ -129,12 +130,12 @@
     const all = list(rows); if (!all.length) return "";
     const ok = all.filter(r => r.confirmed).length, sure = ok ? `${ok === all.length ? all.length === 1 ? "it is" : "all" : ok}${ok === all.length && all.length === 1 ? "" : ok === 1 ? " is" : " are"} confirmed ${TWICE}` : `none is confirmed ${TWICE} yet`;
     const top = place || narrowed ? [] : places(all).slice(0, 2);
-    return `${place ? place + ": " : ""}${stories(all.length)}${narrowed ? " with these filters" : ""}${top.length === 2 ? `, led by ${top[0][0]} with ${top[0][1]} and ${top[1][0]} with ${top[1][1]}` : ""}; ${sure}.`;
+    return `${place ? place + ": " : ""}${stories(all.length)}${narrowed ? " with these filters" : ""}${top.length === 2 ? `, led by ${on(top[0][0])}${top[0][1] === top[1][1] ? ` and by ${on(top[1][0])}, ${top[0][1]} each` : ` with ${top[0][1]} and ${on(top[1][0])} with ${top[1][1]}`}` : ""}; ${sure}.`;
   }
   function wire(rows, {now, clock, place = "", narrowed = false}) {
     const all = list(rows).filter(r => r.at > 0); if (!all.length) return "";
     const hour = all.filter(r => now - r.at < 36e5), top = place ? [] : places(hour), last = Math.max(...all.map(r => r.at));
-    return `${place ? place + ": " : ""}${hour.length ? stories(hour.length) : "No story"} updated in the past hour${narrowed ? " with these filters" : ""}${hour.length > 2 && top[0]?.[1] > 1 ? `, ${top[0][1]} of them on ${top[0][0]}` : ""}; the newest came at ${clock(last)}.`;
+    return `${place ? place + ": " : ""}${hour.length ? stories(hour.length) : "No story"} updated in the past hour${narrowed ? " with these filters" : ""}${hour.length > 2 && top[0]?.[1] > 1 ? `, ${top[0][1]} of them on ${on(top[0][0])}` : ""}; the newest came at ${clock(last)}.`;
   }
   function saved(rows) {
     const all = list(rows), kept = all.filter(r => r.kept).length;
@@ -144,14 +145,15 @@
   function timeline(rows, {span, clock}) {
     const all = list(rows); if (!all.length) return "";
     const top = places(all), one = top.length === 1;
-    return `${all.length} ${all.length === 1 ? "development" : "developments"} in ${span}${one ? ` on ${top[0][0]}` : top.length ? `, ${top[0][1]} of them on ${top[0][0]}` : ""}; the latest on ${clock(Math.max(...all.map(r => r.at)))}.`;
+    return `${all.length} ${all.length === 1 ? "development" : "developments"} in ${span}${one ? ` on ${on(top[0][0])}` : top.length ? `, ${top[0][1]} of them on ${on(top[0][0])}` : ""}; the latest on ${clock(Math.max(...all.map(r => r.at)))}.`;
   }
-  /** tags: the topic of each item on the map. */
-  function map(tags, span) {
-    const all = list(tags), n = new Map(); if (!all.length || !span) return "";
-    for (const tag of all) if (tag && !/^(Other|Report|Official record)$/.test(tag)) n.set(tag, (n.get(tag) || 0) + 1);
+  /** tags: the topic of each development on the map; others: aircraft, earthquakes and other readings drawn beside them. */
+  function map(tags, span, others = 0) {
+    const all = list(tags), n = new Map(); if (!span) return "";
+    if (!all.length) return others ? `${others} ${others === 1 ? "item" : "items"} on the map, and no news story in ${span}.` : "";
+    for (const tag of all) if (tag && tag !== "Other") n.set(tag, (n.get(tag) || 0) + 1);
     const top = [...n].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 2);
-    return `${all.length} ${all.length === 1 ? "development" : "developments"} mapped in ${span}${top.length ? `, ${words(top.map(([tag, k], i) => `${k}${i ? "" : " of them"} on ${tag.toLowerCase()}`))}` : ""}.`;
+    return `${all.length} ${all.length === 1 ? "development" : "developments"} mapped in ${span}${top.length ? `, ${words(top.map(([tag, k], i) => `${k}${i ? "" : " of them"} on ${tag.toLowerCase()}`))}` : ""}${others ? `, beside ${others} other ${others === 1 ? "item" : "items"}` : ""}.`;
   }
   /** ships and warnings are counts, or null when their file could not be read. */
   function sources({ships, warnings, days = 7}) {
@@ -159,11 +161,27 @@
       Number.isInteger(warnings) ? `${warnings || "no"} security ${warnings === 1 ? "warning is" : "warnings are"} in force at sea` : ""].filter(Boolean);
     return said.length ? said.join("; ").replace(/^./, c => c.toUpperCase()) + "." : "";
   }
-  /** "UKMTO #276 · Attack · Strait of Hormuz" in plain words, or null for any other title. */
-  function notice(title) {
+  /** "UKMTO #276 · Attack · Strait of Hormuz" in plain words, or null for any other title. text: the notice itself, which often
+      says exactly where: "an incident 7NM north of Khasab, Oman", "an incident in the Jizan refinery, Saudi Arabia". */
+  function notice(title, text = "") {
     const m = /^UKMTO #(\d+) · ([^·]+) · (.+)$/.exec(title || ""); if (!m) return null;
     const what = {Attack:"Attack on a ship reported", Advisory:"Advisory to ships"}[m[2]] || m[2][0] + m[2].slice(1).toLowerCase() + " reported";
-    return {title:`${what} in the ${m[3].replace(/^(Central|Northern|Southern)/, w => w.toLowerCase())}`, number:m[1]};
+    const sea = `in the ${m[3].replace(/^(Central|Northern|Southern)/, w => w.toLowerCase())}`;
+    const at = /\breports? (?:of an incident )?(?:(within|in|near|at) (?:the )?)?((?:[\d.]+ ?NM )?[A-Za-z][A-Za-z' -]*?(?:, [A-Z][A-Za-z. ]*?)?)(?=\.(?:\s|$)| (?:A|The|within|An)\b|$)/.exec(String(text).replace(/\s+/g, " ")), place = at?.[2] || "";
+    if (!place || place.length > 60 || m[2] === "Advisory" || !/, |refinery|port|anchorage|terminal/i.test(place) || /\b(?:has|have|been|was|that|incident)\b/.test(place)) return {title:`${what} ${sea}`, number:m[1]};
+    const far = /^([\d.]+) ?NM (\w+)/.exec(place), dir = /^(?:north|south|east|west)/i.test(place);
+    return {title:`${what} ${far ? place.replace(/^([\d.]+) ?NM (\w+)/, (_, n, way) => `${n} nautical ${n === "1" ? "mile" : "miles"} ${way.toLowerCase()}`) : dir ? place : `${at[1] === "near" ? "near" : "at"} ${/refinery|port|anchorage|terminal/i.test(place) ? "the " : ""}${place}`}`, number:m[1]};
+  }
+  /** A navigation warning in one line and, where it gives a single point, that point. Corners of an area stay in the full text. */
+  function warning(text) {
+    const POS = "\\d{1,3}-[\\d.]+[NS] \\d{1,3}-[\\d.]+[EW]", lines = String(text || "").split("\n").map(l => l.trim()).filter(Boolean);
+    while (lines.length > 1 && (/^[A-Z.' -]+(?: \d+)?\.$/.test(lines[0]) && lines[0].length < 40)) lines.shift();
+    let s = lines.join(" ").replace(/^1\. /, "").replace(/ \d\. CANCEL (?:THIS|HYDRO|NAVAREA)[^]*$/, "").replace(/[ ,.]+(?:VESSELS (?:IN VICINITY|ARE ADVISED)|(?:WIDE|\w+ MILE) BERTH|REPORTS TO)\b[^]*$/, "");
+    const at = s.match(new RegExp(POS, "g")) || [], area = new RegExp(`(?: (?:IN|ALONG))? (?:AREAS?|TRACKLINES?) (?:BOUND BY|JOINING)[^]*$`);
+    s = area.test(s) ? s.replace(area, "") : s.replace(/ WITHIN (\d+) METERS OF /, " WITHIN $1 METERS OF A POINT ").replace(new RegExp(`(?: IN| IN VICINITY(?: OF)?| TO)?[: (]*${POS}\\)?`, "g"), "");
+    s = s.replace(/,? FL(?:\(R\))? [^,.]*?\bSEC\b,?/, "").replace(/\bRACON\b/g, "RADAR BEACON").replace(/\b(LIGHT|BUOY|BEACON)\. /, "$1 ").replace(/\b(\d\d)(\d{4}Z) (?:TO|-) ?\1(\d{4}Z) ([A-Z]{3})\b/, "$1 $4 $2 TO $3").replace(/(\d{4}Z)-(\d{4}Z)/, "$1 TO $2").replace(/\bTHRU\b/g, "TO").replace(/\b([A-Z]{3}) (2\d)\b(?! (?:TO|AND)\b)(?=[ .,]|$)/g, (all, month, year) => /^(JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)$/.test(month) ? `${month} 20${year}` : all).replace(/\b0(\d) (?=(?:TO|[A-Z]{3}|AND)\b)/g, "$1 ").replace(/\bTO 0(\d)\b(?!\d)/g, "TO $1");
+    s = calm(s.replace(/[ .,:]+$/, "")).replace(/\b(?:(?:mon|tues|wednes|thurs|fri|satur|sun)days?\b|\w+ channel\b)/g, w => w.replace(/(^| )[a-z]/g, c => c.toUpperCase()));
+    return {title:s.length > 110 ? s.slice(0, 107).replace(/\s+\S*$/, "") + "…" : s, at:at.length === 1 ? at[0] : ""};
   }
   /** A sea notice arrives in capitals: words go to sentence case, a ship keeps its name, a position stays as it is. */
   function calm(text) {
@@ -179,27 +197,36 @@
     const all = list(rows), sells = all.filter(r => r.exports).length, peg = all.filter(r => r.peg).length; if (all.length < 2) return "";
     return `${sells} of ${all.length} economies export oil or gas, and ${peg || "none"} ${peg === 1 ? "pegs its" : peg ? "peg their" : "pegs its"} currency to the dollar.`;
   }
-  /** rows: [{name, value}], value in percent a year. */
-  function growth(rows, year) {
+  /** rows: [{name, value}], value in percent a year; group: the part of the list shown, such as "the GCC". */
+  function growth(rows, year, group = "") {
     const known = list(rows).filter(r => Number.isFinite(r.value)).sort((a, b) => b.value - a.value); if (known.length < 2 || !year) return "";
     const pct = v => (v < 0 ? "\u2212" : "") + Math.abs(v).toFixed(1) + "%", low = known.at(-1), top = known[0];
-    return `${top.name} grows fastest in ${year}, at ${pct(top.value)}, and ${low.name} ${low.value < 0 ? "shrinks most" : "slowest"}, at ${pct(low.value)}, in IMF projections.`;
+    const where = group ? `In ${group}, ` : "";
+    if (top.value <= 0) return `${group ? `No economy in ${group}` : "None of these economies"} grows in ${year}: ${top.name} shrinks least, at ${pct(top.value)}, and ${low.name} most, at ${pct(low.value)}, in IMF projections.`;
+    return `${where}${top.name} grows fastest in ${year}, at ${pct(top.value)}, and ${low.name} ${low.value < 0 ? "shrinks most" : "slowest"}, at ${pct(low.value)}, in IMF projections.`;
   }
   /** rows: [{place, date}] of outside research; today: "2026-12-29". What came out in the past seven days, and on which place most. */
   function research(rows, today) {
     const all = list(rows).filter(r => Number.isFinite(Date.parse(r.date))); if (!all.length || !Number.isFinite(Date.parse(today))) return "";
     const week = all.filter(r => { const age = Date.parse(today) - Date.parse(r.date); return age >= 0 && age < 7 * DAY; }), top = places(week), pieces = n => `${n} ${n === 1 ? "piece" : "pieces"} of outside research`;
     if (!week.length) return `${pieces(all.length)}, the newest from ${day(Math.max(...all.map(r => Date.parse(r.date))))}.`;
-    return `${pieces(week.length)} came out in the past 7 days${top[0]?.[1] > 1 ? `, most on ${words(top.filter(([, n]) => n === top[0][1]).slice(0, 2).map(([name]) => name))}` : ""}.`;
+    return `${pieces(week.length)} came out in the past 7 days${top[0]?.[1] > 1 ? `, led by ${top[0][1] === top[1]?.[1] ? `${on(top[0][0])} and by ${on(top[1][0])}, ${top[0][1]} each` : `${on(top[0][0])} with ${top[0][1]}`}` : ""}.`;
   }
-  /** labels: the breached rules, newest first; total: all rules. */
-  function alerts(labels, total) {
-    const n = labels.length, low = s => s.replace(/^(Escalation|More|Fewer|Ships|Theatres|Distinct|Wire|Market|Scenario|Score|Chokepoints)\b/, w => w.toLowerCase());
+  /** rows: [{label, since}] for the breached rules; total: all rules; read: the rules that have a reading to check. */
+  function alerts(rows, total, read = total) {
+    const n = rows.length, low = s => s.replace(/^(Renewed|More|Fewer|Ships|Theatres|Distinct|Wire|Market|Scenario|Score|Chokepoints)\b/, w => w.toLowerCase());
     if (!(total > 0)) return "";
-    if (!n) return total === 1 ? "The one rule is not breached." : `None of the ${total} rules is breached.`;
-    return `${n} of ${total} ${total === 1 ? "rule is" : n === 1 ? "rules is" : "rules are"} breached${n > 2 ? ", the newest" : ""}: ${labels.slice(0, n > 2 ? 1 : 2).map(low).join("; ")}.`;
+    if (!n && !(read > 0)) return total === 1 ? "The one rule has no current reading to check." : `None of the ${total} rules has a current reading to check.`;
+    if (!n) return total === 1 ? "The one rule is not breached." : read < total ? `No rule with a current reading is breached, and ${total - read} of ${total} ${total - read === 1 ? "has" : "have"} none.` : `None of the ${total} rules is breached.`;
+    const named = [...rows].sort((a, b) => (Date.parse(b.since) || 0) - (Date.parse(a.since) || 0)), newest = n > 2 && Date.parse(named[0].since) > Date.parse(named[1].since);
+    return `${n} of ${total} ${total === 1 ? "rule is" : n === 1 ? "rules is" : "rules are"} breached${newest ? ", the newest" : ""}: ${named.slice(0, newest ? 1 : 2).map(r => low(r.label)).join("; ")}${n > 2 && !newest ? `; and ${n - 2} more` : ""}.`;
+  }
+  /** late and undated: names of data sets. */
+  function freshness(total, late, undated) {
+    const behind = late.length + undated.length, name = (names, word) => names.length ? `; ${word}: ${names.length < 5 ? words(names) : names.length}` : "";
+    return behind ? `${total - behind} of ${total} data sets are on time${name(late, "late")}${name(undated, "no date")}.` : `All ${total} data sets are on time.`;
   }
   /** count: updates that match; following: whether anything is followed at all. */
   const watching = (count, following) => !following ? "Follow a country, a strait or a word to collect its news here." : count ? `${count} ${count === 1 ? "update" : "updates"} in the past 72 hours ${count === 1 ? "matches" : "match"} what you follow.` : "Nothing in the past 72 hours matches what you follow.";
-  root.MenaAnswers = {alerts, watching, map, economies, growth, research, calm, news, wire, saved, timeline, sources, notice, exposure, scores, weakest, scenarios, since, theatres, levels, markets, price, indices, leaders, commodities, above, calendar, fiscal, dubai, hormuz, strait, finance, straits, words, day};
+  root.MenaAnswers = {alerts, watching, map, economies, growth, research, calm, warning, freshness, news, wire, saved, timeline, sources, notice, exposure, scores, weakest, scenarios, since, theatres, levels, markets, price, indices, leaders, commodities, above, calendar, fiscal, dubai, hormuz, strait, finance, straits, words, day};
 })(typeof window === "undefined" ? globalThis : window);

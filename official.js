@@ -107,19 +107,10 @@
     return card;
   }
 
-  // "STRAIT OF HORMUZ.\nOMAN.\n1. MINE REPORTED IN..." reads better without the place lines and numbering in the row.
-  const gist = text => {
-    const lines = text.split("\n").map(l => l.trim()).filter(Boolean);
-    while (lines.length > 1 && /^[A-Z.' -]+(?: \d+)?\.$/.test(lines[0]) && lines[0].length < 40) lines.shift();
-    const line = window.MenaAnswers.calm(lines.join(" ").replace(/^1\. /, "").replace(/ \d\. CANCEL (?:THIS|HYDRO|NAVAREA)[^]*$/, "").replace(/ VESSELS ARE ADVISED TO [^]*$/, ""));
-    // One position goes under the sentence; an area with many corners stays in the full text.
-    const at = line.match(/\d{1,3}-[\d.]+[NS] \d{1,3}-[\d.]+[EW]/g) || [], says = line.replace(/(?: in| in vicinity(?: of)?)?[: (]*\d{1,3}-[\d.]+[NS] \d{1,3}-[\d.]+[EW][^]*$/, "").replace(/[ .,:]+$/, "").replace(/ in areas? bound by$/, "");
-    return {title:says.length > 110 ? says.slice(0, 107).trimEnd() + "..." : says, at:at.length === 1 ? at[0] : ""};
-  };
   function warnings(data) {
     const card = frame("officialWarnings", "Navigation warnings", data.checkedAt ? "In force on " + when(data.asOf || data.checkedAt) : "", "Not for navigation.");
     const live = data.items.filter(i => !i.until || Date.parse(i.until) > Date.now());
-    const make = i => { const g = gist(i.text); return row(g.title, i.issuedAt, [i.areaName, KIND[i.kind], g.at].filter(Boolean).join(" · "), node("p", i.id + (i.until ? " · Until " + when(i.until) : "") + "\n" + i.text, "official-text")); };
+    const make = i => { const g = window.MenaAnswers.warning(i.text); return row(g.title, i.issuedAt, [i.areaName, KIND[i.kind], g.at].filter(Boolean).join(" · "), node("p", i.id + (i.until ? " · Until " + when(i.until) : "") + "\n" + i.text, "official-text")); };
     const main = live.filter(i => i.kind !== "hazard"), routine = live.filter(i => i.kind === "hazard");
     if (!data.checkedAt) {
       const failed = node("p", "Warnings could not be read. Check the ", "official-note official-stale");
@@ -191,7 +182,7 @@
   function answer(data, near) {
     const crossed = near?.version === 2 && near.crossings && !late(near.crossings.checkedAt || near.generatedAt) ? new Set(near.crossings.rows.filter(r => Date.now() - Date.parse(r.at) < 8 * 24 * HOUR).map(r => r.name)).size : null;
     const live = data.warnings.checkedAt && !late(data.warnings.checkedAt) ? data.warnings.items.filter(i => i.kind === "threat" && (!i.until || Date.parse(i.until) > Date.now())).length : null;
-    document.getElementById("sourcesTitle").textContent = window.MenaAnswers.sources({ships:crossed, warnings:live, days:near?.days}) || "Sources";
+    document.getElementById("sourcesTitle").textContent = window.MenaAnswers.sources({ships:crossed, warnings:live, days:near?.days}) || "Official records";
     document.getElementById("sourcesSub").textContent = "From the official lists and notices themselves. Below them, posts and reports from the sources we follow.";
   }
 

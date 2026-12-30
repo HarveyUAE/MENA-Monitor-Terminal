@@ -52,7 +52,7 @@ test("evidence wording never invents verification", () => {
   assert.equal(e("claimed", { partisanOnly: true, sourceScope: "State media only" }), "State media only");
   assert.equal(SC.evidenceShort({ status: "reported", newsrooms: 1 }, 1).text, "Single source");
   assert.equal(SC.evidenceShort({ status: "reported", newsrooms: 1 }, 3).text, "One original report");
-  assert.equal(SC.evidenceShort(null, 1).text, "1 report");
+  assert.equal(SC.evidenceShort(null, 1).text, "Single source");
   assert.equal(SC.evidenceShort(null, 5).text, "5 reports");
   assert.equal(SC.severityLabel(5), "Critical");
   assert.equal(SC.severityLabel(9), "Critical");
@@ -95,7 +95,7 @@ test("missing fields leave the card valid: no summary, evidence, theatre, time o
   }
   const row = render(bare, { variant: "row" });
   assert.match(row, /<span class="sc-title" dir="auto">Headline only<\/span>/, "no link and no row index: plain text");
-  assert.match(row, /1 report/);
+  assert.match(row, /Single source/);
   assert.match(row, /sev0/);
   assert.match(row, /Severity not rated/);
 });

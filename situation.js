@@ -8,13 +8,6 @@
     redsea:{id:"redsea", indicators:/./},
     sanctions:{id:"iran", indicators:/./, when:/\b(?:iran|iranian|irgc|hormuz|tehran)\b/i},
   };
-  const ensureImplications = () => {
-    if (window.MenaImplications || document.querySelector('script[src^="implications.js"]')) return;
-    const tag = document.createElement("script");
-    tag.src = "implications.js?v=20261216e";
-    tag.onerror = () => tag.remove();
-    document.head.append(tag);
-  };
   const voiceText = text => window.MenaImplications?.voice ? window.MenaImplications.voice(text) : String(text ?? "");
   /* Two outlets on one incident can be two entries here. Entries of the same topic within a day whose titles share four particular
      words are shown together and called likely, so that nobody counts them twice; neither is dropped. Live blogs and official
@@ -120,7 +113,7 @@
         (latest >= earliest || ev.precision === "day" && latest + 24*36e5 > earliest);
     });
     // "UKMTO #276 · Attack · Strait of Hormuz" is a filing name; the row says what was reported and keeps the number under it.
-    const notice = row => window.MenaAnswers?.notice(row.title);
+    const notice = row => window.MenaAnswers?.notice(row.title, row.excerpt || row.reports && primary(row)?.excerpt);
     const sourceTitle = row => `<span${row.language==="ar"?' lang="ar" dir="rtl"':""}>${esc(notice(row)?.title || row.title)}</span>`;
     const primary = ev => ev.reports.find(row => row.id === ev.leadId);
     const refLinks = (ids, ev) => (ids || []).map(id => ev.reports.find(row=>row.id===id))
@@ -271,7 +264,7 @@
       selected = current?.id;
       const {kept, under} = repeats(events), again = events.length - kept.length;
       const spans = {"1h":"the past hour", "6h":"the past 6 hours", "24h":"the past 24 hours", "48h":"the past 48 hours", "72h":"the past 72 hours", "7d":"the past 7 days"};
-      byId("situationTitle").textContent = window.MenaAnswers?.timeline(events.map(ev => ({place:scopeNames[ev.scope]?.replace(/^Strait of /,"") || "", at:Date.parse(activity(ev))})), {span:spans[state.window], clock:at => date(new Date(at).toISOString())}) || "Timeline";
+      byId("situationTitle").textContent = window.MenaAnswers?.timeline(events.map(ev => ({place:scopeNames[ev.scope]?.replace(/^Strait of /,"") || "", at:Date.parse(activity(ev))})), {span:spans[state.window], clock:at => { const last = events.find(ev => Date.parse(activity(ev)) === at); return date(activity(last), last.precision); }}) || "Timeline";
       byId("situationSub").textContent = "Dated reports and official notices on Hormuz, the Red Sea and Gulf sanctions, newest first. Times are Dubai time.";
       byId("sitCount").textContent = snapshot ? `${events.length} ${events.length===1?"entry":"entries"}${again ? `, ${again} likely the same incident as another` : ""}` : "";
       let lastDay;

@@ -444,7 +444,7 @@
       const materialTimes = group.filter(({report}) => report.label === "official" ||
         isStrongSource(report) && (report.why || isMaterial(report))).map(row => row.time);
       return {
-        id:"w" + hash(key), layer:"w-" + report.tag.toLowerCase(), title:report.title,
+        id:"w" + hash(key), layer:"w-" + report.tag.toLowerCase(), title:report.title, text:/^UKMTO /.test(report.title) ? report.summary || "" : "",
         source:report.source, url:report.url, time:Math.max(...group.map(row => row.time)),
         arrived:Math.min(...group.map(({report,time}) =>
           Date.parse(report.storyFirstSeenAt || report.firstSeenAt) || time)),
@@ -485,7 +485,7 @@
         const exact = [...ev.reports].filter(r => r.kind === "official" && validPoint(r.position)).sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt))[0];
         const loc = exact ? officialPlace(exact.publisher, exact.position) : named;
         if (!loc || !Number.isFinite(t) || ev.scope === "sanctions") return [];
-        return [{id:"m" + ev.id, layer:"maritime", title:ev.title, source:lead?.publisher, url:lead?.url, time:t,
+        return [{id:"m" + ev.id, layer:"maritime", title:ev.title, text:lead?.excerpt || "", source:lead?.publisher, url:lead?.url, time:t,
                  tag:ev.status === "official" ? "Official record" : "Report", where:loc.where, approx:!exact,
                  status:ev.status, reports:ev.reports.length, pt:exact ? loc.pt : jitter(loc.pt, ev.id, 0.35), event:ev.id,
                  countries:[...new Set(ev.reports.flatMap(countries))],
@@ -736,8 +736,14 @@
     }
     return picked;
   }
-  const timed = () => [...visibleWire(), ...allItems().filter(i => !i.layer.startsWith("w-") &&
-    state.layers.has(i.layer) && (i.live || inWindow(i)))];
+  // A sea notice comes in both the news wire and the notice list, so it is drawn once, from the list, at the position it gives.
+  const timed = () => {
+    const rest = allItems().filter(i => !i.layer.startsWith("w-") && state.layers.has(i.layer) && (i.live || inWindow(i)));
+    const listed = new Set(rest.map(i => noticeNumber(i.title)).filter(Boolean));
+    return [...visibleWire().filter(i => !listed.has(noticeNumber(i.title))), ...rest];
+  };
+  const plainTitle = i => window.MenaAnswers?.notice(i.title, i.text)?.title || i.title;
+  const isStory = i => i.layer.startsWith("w-") || i.layer === "maritime", topicOf = i => i.layer === "maritime" ? "Shipping" : i.tag;
   function isHighlight(item) {
     const age = Date.now() - (item.firstMaterialAt ?? item.materialAt);
     return age >= 0 && age <= HIGHLIGHT_WINDOW;
@@ -752,7 +758,7 @@
   }
 
   function sources() {
-    const wire = visibleWire();
+    const wire = timed().filter(i => i.layer.startsWith("w-"));
     const colorOf = id => LAYERS.find(l => l[0] === id)?.[3];
     return {
       wire:{type:"FeatureCollection", features:wire.map(i => point(i, {color:TAG_COLORS[i.tag], watch:watchHit(i) ? 1 : 0}))},
@@ -919,7 +925,7 @@
       return;
     }
     const html = `<div class="mp-tag">${esc(items.length)} wire ${items.length === 1 ? "story" : "stories"} here</div><ul class="mp-leaves" aria-label="Wire stories" tabindex="0">${items.map(i =>
-      `<li><button type="button" data-map-item="${esc(i.id)}"><i style="--c:${esc(TAG_COLORS[i.tag] || "#fff")}"></i><span>${esc(i.title)}</span><small>${esc(i.source || "")} · ${esc(ago(i.time))}${i.reports > 1 ? ` · ${i.reports} reports` : ""}</small></button></li>`).join("")}</ul>
+      `<li><button type="button" data-map-item="${esc(i.id)}"><i style="--c:${esc(TAG_COLORS[i.tag] || "#fff")}"></i><span>${esc(plainTitle(i))}</span><small>${esc(i.source || "")} · ${esc(ago(i.time))}${i.reports > 1 ? ` · ${i.reports} reports` : ""}</small></button></li>`).join("")}</ul>
       ${total > items.length ? `<div class="mp-meta">Some stories have moved since the last update.</div>` : ""}`;
     // Keep the cluster position and reading order while inspecting its stories.
     function listStories(position = 0, selected = "") {
@@ -957,7 +963,7 @@
     const rows = data.wire.filter(i => i.theatre === theatre && coverageHref(i)).sort((a, b) => b.time - a.time).slice(0, 3);
     if (!rows.length) return "";
     return `<ul class="mp-leaves mp-stories" aria-label="Latest stories here">${rows.map(i =>
-      `<li><a href="${esc(coverageHref(i))}"><i style="--c:${esc(TAG_COLORS[i.tag] || "#fff")}"></i><span>${esc(i.title)}</span><small>${esc(i.source || "")} · ${esc(ago(i.time))}</small></a></li>`).join("")}</ul>`;
+      `<li><a href="${esc(coverageHref(i))}"><i style="--c:${esc(TAG_COLORS[i.tag] || "#fff")}"></i><span>${esc(plainTitle(i))}</span><small>${esc(i.source || "")} · ${esc(ago(i.time))}</small></a></li>`).join("")}</ul>`;
   }
   // Keep every source inspectable, including when distinct published events
   // share a marker. Each coverage link points to its own unmodified record.
@@ -1028,7 +1034,7 @@
     if (item) {
       const url = safeUrl(item.url), coverage = coverageHref(item);
       return `<div class="mp-tag" style="--c:${esc(p.color)}">${esc(window.MenaTopicLabel?.(item.tag) || item.tag)}</div>
-        <b>${esc(item.title)}</b>
+        <b>${esc(plainTitle(item))}</b>
         <div class="mp-meta">${esc(String(item.source || "").replace(/\s*\(via Google News\)\s*$/i, ""))} · ${esc(timeFmt.format(item.publishedAt || item.time))} Dubai</div>
         <div class="mp-meta">${item.approx || /^Theatre: /.test(item.where || "") ? "Approximate position" : /^Position given by /.test(item.where || "") ? esc(item.where) : "Located from: " + esc(item.where)}${item.reports > 1 ? ` · ${item.reports} grouped reports` : ""}</div>
         <div class="mp-acts">${coverage ? `<a class="btn sm pri" href="${esc(coverage)}">Full coverage</a>` : ""}
@@ -1260,7 +1266,7 @@
       const color = TAG_COLORS[item.tag] || LAYERS.find(layer=>layer[0]===item.layer)?.[3] || "#4fc3cf";
       const until = arrivals.get(item.id);
       const ring = until ? `<circle aria-hidden="true" class="arrival-ring" style="animation-delay:${until-Date.now()-6000}ms" cx="${x}" cy="${y}" r="7"/>` : "";
-      const marker = `${ring}<circle cx="${x}" cy="${y}" r="${item.event?5:2.8}" fill="${color}"><title>${esc(item.title)} · ${esc(item.where || "approximate location")}</title></circle>`;
+      const marker = `${ring}<circle cx="${x}" cy="${y}" r="${item.event?5:2.8}" fill="${color}"><title>${esc(plainTitle(item))} · ${esc(item.where || "approximate location")}</title></circle>`;
       return url ? `<a href="${esc(url)}"${coverage?"":' target="_blank" rel="noopener"'} aria-label="${esc(item.title)}">${marker}</a>` : marker;
     }).join("");
     // A refresh redraws the map: a keyboard reader on one of its links stays there.
@@ -1425,9 +1431,9 @@
     setText($("mapStatus"), status);
     /* The title already gives the count, so the status is seen only when it adds a gap or the count in view. */
     const spans = {"1h":"the past hour", "6h":"the past 6 hours", "24h":"the past 24 hours", "48h":"the past 48 hours", "72h":"the past 72 hours", "7d":"the past 7 days"};
-    const title = state.preset === "risk" ? "Country scores on the map" : window.MenaAnswers?.map(timed().map(i => i.tag), spans[state.window]) || "Regional map";
+    const title = state.preset === "risk" ? "Country scores on the map" : window.MenaAnswers?.map(timed().filter(isStory).map(topicOf), replayHours ? `${spans[state.window]}, as it stood ${replayHours} ${replayHours === 1 ? "hour" : "hours"} ago` : spans[state.window], timed().filter(i => !isStory(i)).length) || "Regional map";
     setText($("mapTitle"), title);
-    $("mapStatus").classList.toggle("watch-sr", title.startsWith(String(timed().length) + " ") && !/·/.test(status));
+    $("mapStatus").classList.toggle("watch-sr", title.startsWith(String(timed().filter(isStory).length) + " ") && !/·/.test(status));
     $("mapRetry").hidden = !mapUnavailable;
     $("mapRetry").disabled = !!initializingMap;
   }
@@ -1488,7 +1494,7 @@
   let listHtml = "";
   function renderActivity(items) {
     const box = $("mapActivity");
-    const stories = items.filter(i => i.layer.startsWith("w-"));
+    const stories = items.filter(isStory);
     box.hidden = !stories.length;
     if (box.hidden) return;
     const bins = Array(12).fill(0), topics = new Map();
@@ -1496,7 +1502,7 @@
     for (const story of stories) {
       const age = Math.max(0, now - story.time);
       bins[Math.max(0, 11 - Math.floor(age / step))]++;
-      topics.set(story.tag, (topics.get(story.tag) || 0) + 1);
+      topics.set(topicOf(story), (topics.get(topicOf(story)) || 0) + 1);
     }
     const peak = Math.max(...bins);
     const unit = step >= 3600e3 ? "h" : "min";
@@ -1506,7 +1512,7 @@
     const mix = [...topics].sort((a,b) => b[1]-a[1]).map(([tag,n]) =>
       `<span style="--topic:${TAG_COLORS[tag]}">${esc(tag)} <b>${n}</b></span>`).join("");
     const reports = stories.reduce((n, story) => n + story.reports, 0);
-    box.innerHTML = `<p>${stories.length} news ${stories.length===1?"story":"stories"} from ${reports} ${reports===1?"report":"reports"}, by topic and dot colour</p>
+    box.innerHTML = `<p>${stories.length} ${stories.length===1?"development":"developments"} from ${reports} ${reports===1?"report":"reports"}, by topic</p>
       <div class="activity-mix">${mix}</div>
       <div class="activity-bars" role="img" aria-label="Stories by latest report, oldest first, every ${interval} ${unit}: ${bins.join(", ")}">${bars}</div>
       <div class="activity-axis"><span>${state.window} ago</span><span>Latest report</span><span>Now</span></div>`;
@@ -1522,7 +1528,7 @@
       const color = TAG_COLORS[i.tag] || LAYERS.find(l => l[0] === i.layer)?.[3];
       const when = i.live ? "live" : ago(i.time);
       const isNew = state.preset === "default" && isHighlight(i);
-      const notice = window.MenaAnswers?.notice(i.title);
+      const notice = window.MenaAnswers?.notice(i.title, i.text);
       const meta = [String(i.source || "").replace(/\s*\(via Google News\)\s*$/i, "") + (notice ? " notice " + notice.number : ""), when,
         i.reports > 1 ? `${i.reports} reports` : "", i.possible?.length ? "Possible link" : ""].filter(Boolean).join(" · ");
       const label = `<i style="--c:${color}"></i><span class="mi-title">${isNew ? '<span class="map-new">New</span> ' : ""}${esc(notice?.title || i.title)}</span>

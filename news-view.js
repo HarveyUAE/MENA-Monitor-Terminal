@@ -38,7 +38,7 @@
       }));
       const html = sections.hidden ? "" : `<h3>Storylines</h3>
         ${choices.map(c => `<button type="button" data-section="${c.index}"><span>${c.name}</span><b>${c.count}</b></button>`).join("")}
-        <select aria-label="Go to a storyline"><option value="">Go to a storyline</option>
+        <select aria-label="Go to a storyline"><option value="">Go to…</option>
         ${choices.map(c => `<option value="${c.index}">${c.name} (${c.count})</option>`).join("")}</select>`;
       if (sections.dataset.items !== html) {
         sections.innerHTML = html;

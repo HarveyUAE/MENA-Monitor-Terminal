@@ -50,7 +50,7 @@
   function evidenceShort(ev, n) {
     ev = normalizeEvidence(ev);
     const k = Number(n) || 1;
-    if (!ev || !ev.status) return { text: k > 1 ? k + " reports" : "1 report", status: "" };
+    if (!ev || !ev.status) return { text: k > 1 ? k + " reports" : "Single source", status: "" };
     const rooms = Number(ev.independentCount ?? ev.newsrooms) || 0;
     if (ev.status === "disputed") {
       const label = ev.contest?.state === "unresolved" ? "Unresolved" : "Disputed";
@@ -101,7 +101,7 @@
   function titleHtml(m, o) { return linkedTitle(m, o) + disputeHtml(m); }
   function linkedTitle(m, o) {
     const cls = `sc-title${o.titleClass ? " " + esc(o.titleClass) : ""}`;
-    const href = link(m.href), title = globalThis.MenaAnswers?.notice(m.title)?.title || m.title;   // a sea notice in plain words
+    const href = link(m.href), title = globalThis.MenaAnswers?.notice(m.title, m.notice)?.title || m.title;   // a sea notice in plain words
     if (href) return `<a class="${cls}" href="${esc(href)}" data-wire-url="${esc(m.localKey || m.url || "")}" dir="auto">${esc(title)}</a>`;
     if (m.idx >= 0 && m.idx != null) return `<button class="${cls}" type="button" data-rd="n:${Number(m.idx)}" data-wire-url="${esc(m.localKey || m.url || "")}" dir="auto">${esc(title)}</button>`;
     return `<span class="${cls}" dir="auto">${esc(title)}</span>`;
@@ -116,11 +116,13 @@
     return `<span class="sc-sev" title="${esc(name + " · Potential consequences inferred from the headline. Evidence is assessed separately.")}"><span class="sr">${esc(name)}</span>${text}</span>`;
   }
 
-  function timeHtml(m, now) {
-    if (!m.time) return "";
-    const age = fmtAge(m.time, now);
-    const label = (m.updated ? "Updated " : "First reported ") + age;
-    return `<time class="sc-time" datetime="${esc(m.time)}" title="${esc(label + (m.first && m.first !== m.time ? " · first reported " + fmtAge(m.first, now) : ""))}">${esc(age)}</time>`;
+  /* A story is as old as its last new fact, the clock Today uses. The wire, which lists what came in last, shows the last report. */
+  function timeHtml(m, now, wire) {
+    const at = !wire && m.news || m.time;
+    if (!at) return "";
+    const age = fmtAge(at, now), said = [m.updated ? "" : "First reported " + age, m.updated && !wire && m.news ? "Last new fact " + age : "",
+      m.updated ? "last report " + fmtAge(m.time, now) : "", m.updated && m.first && m.first !== m.time ? "first reported " + fmtAge(m.first, now) : ""].filter(Boolean).join(" · ");
+    return `<time class="sc-time" datetime="${esc(at)}" title="${esc(said.replace(/^./, c => c.toUpperCase()))}">${esc(age)}</time>`;
   }
 
   function evidenceHtml(m) {
@@ -199,7 +201,7 @@
       const names = (m.outlets || []).slice(0, 3).map(esc).join(" \u00b7 ");
       const rest = (m.outlets || []).length - 3;
       const outlets = names ? `<span class="sc-src" title="${esc((m.outlets || []).join(", "))}">${names}${rest > 0 ? " +" + rest : ""}</span>` : "";
-      return `<li class="${cls}" ${attrs}><div class="sc-when">${newDot}${timeHtml(m, now)}</div><div class="sc-body"><h3 class="sc-h">${titleHtml(m, o)}</h3><div class="sc-foot"><div class="sc-meta">${outlets}${m.theatre && m.theatre.name ? `<span class="sc-th">${esc(m.theatre.name)}</span>` : ""}</div>${actionsHtml(m)}</div>${o.detail || ""}</div><div class="sc-side">${sevHtml(m)}${evidenceHtml(m)}</div></li>`;
+      return `<li class="${cls}" ${attrs}><div class="sc-when">${newDot}${timeHtml(m, now, true)}</div><div class="sc-body"><h3 class="sc-h">${titleHtml(m, o)}</h3><div class="sc-foot"><div class="sc-meta">${outlets}${m.theatre && m.theatre.name ? `<span class="sc-th">${esc(m.theatre.name)}</span>` : ""}</div>${actionsHtml(m)}</div>${o.detail || ""}</div><div class="sc-side">${sevHtml(m)}${evidenceHtml(m)}</div></li>`;
     }
     return `<li class="${cls}" ${attrs}><div class="sc-body"><h3 class="sc-h">${titleHtml(m, o)}</h3>${summaryHtml(m)}${whyHtml(m, variant)}<div class="sc-foot"><div class="sc-chips">${watch}${chips}</div>${actionsHtml(m)}</div>${o.detail || ""}</div>` +
       `<div class="sc-side"><span class="sc-top">${sevHtml(m)}<span class="sc-when">${newDot}${timeHtml(m, now)}</span></span>${evidenceHtml(m)}<span class="sc-src-row">${sourcesHtml(m)}${sparkline(m.spark, m.sparkTitle)}</span></div></li>`;

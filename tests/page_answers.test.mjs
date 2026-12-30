@@ -119,19 +119,50 @@ test("Country data and Research open on what they hold", () => {
   assert.equal(economies([{exports: true, peg: true}]), "", "one country is not a comparison");
   assert.equal(growth([{name: "Libya", value: 7.04}, {name: "Iran", value: -6.1}, {name: "Syria", value: null}], 2026), "Libya grows fastest in 2026, at 7.0%, and Iran shrinks most, at \u22126.1%, in IMF projections.");
   assert.equal(growth([{name: "Libya", value: 7}, {name: "Oman", value: 1.2}], 2026), "Libya grows fastest in 2026, at 7.0%, and Oman slowest, at 1.2%, in IMF projections.");
-  assert.equal(research([{place: "Iran", date: "2026-12-29"}, {place: "Iran", date: "2026-12-28"}, {place: "Iraq", date: "2026-12-27"}, {place: "Iraq", date: "2026-12-20"}], "2026-12-29"), "3 pieces of outside research came out in the past 7 days, most on Iran.");
+  assert.equal(research([{place: "Iran", date: "2026-12-29"}, {place: "Iran", date: "2026-12-28"}, {place: "Iraq", date: "2026-12-27"}, {place: "Iraq", date: "2026-12-20"}], "2026-12-29"), "3 pieces of outside research came out in the past 7 days, led by Iran with 2.");
   assert.equal(research([{place: "Iraq", date: "2026-12-20"}], "2026-12-29"), "1 piece of outside research, the newest from 20 Dec.");
+  assert.equal(growth([{name: "Yemen", value: -1.5}, {name: "Iraq", value: -16}], 2026, "the wider Gulf"), "No economy in the wider Gulf grows in 2026: Yemen shrinks least, at \u22121.5%, and Iraq most, at \u221216.0%, in IMF projections.");
+  assert.equal(growth([{name: "Oman", value: 4.1}, {name: "Qatar", value: -8}], 2026, "the GCC"), "In the GCC, Oman grows fastest in 2026, at 4.1%, and Qatar shrinks most, at \u22128.0%, in IMF projections.");
+  assert.equal(research([{place: "Iran", date: "2026-12-29"}, {place: "Iran", date: "2026-12-28"}, {place: "Red Sea", date: "2026-12-27"}, {place: "Red Sea", date: "2026-12-27"}], "2026-12-29"), "4 pieces of outside research came out in the past 7 days, led by Iran and by the Red Sea, 2 each.");
   assert.equal(research([]), "");
 });
 test("the map, the rules and the watchlist each say what they hold", () => {
   const {map, alerts, watching} = globalThis.MenaAnswers;
   assert.equal(map(["Shipping", "Shipping", "Conflict", "Other"], "the past 7 days"), "4 developments mapped in the past 7 days, 2 of them on shipping and 1 on conflict.");
   assert.equal(map([], "the past day"), "");
+  assert.equal(map(["Conflict", "Conflict"], "the past 24 hours", 5), "2 developments mapped in the past 24 hours, 2 of them on conflict, beside 5 other items.", "aircraft and earthquakes are not developments");
+  assert.equal(map([], "the past 24 hours", 1), "1 item on the map, and no news story in the past 24 hours.");
   assert.equal(alerts([], 11), "None of the 11 rules is breached.");
-  assert.equal(alerts(["Brent above 90"], 11), "1 of 11 rules is breached: Brent above 90.");
-  assert.equal(alerts(["Fewer than 30 ships", "Brent above 90"], 11), "2 of 11 rules are breached: fewer than 30 ships; Brent above 90.");
-  assert.equal(alerts(["A", "B", "C"], 11), "3 of 11 rules are breached, the newest: A.");
+  const rule = (label, since) => ({label, since});
+  assert.equal(alerts([], 5, 3), "No rule with a current reading is breached, and 2 of 5 have none.");
+  assert.equal(alerts([], 5, 0), "None of the 5 rules has a current reading to check.");
+  assert.equal(alerts([rule("Brent above 90")], 11), "1 of 11 rules is breached: Brent above 90.");
+  assert.equal(alerts([rule("Fewer than 30 ships", "2026-12-29T08:00:00Z"), rule("Brent above 90", "2026-12-28T08:00:00Z")], 11), "2 of 11 rules are breached: fewer than 30 ships; Brent above 90.");
+  assert.equal(alerts([rule("A", "2026-12-01T08:00:00Z"), rule("B", "2026-12-29T08:00:00Z"), rule("C", "2026-12-02T08:00:00Z")], 11), "3 of 11 rules are breached, the newest: B.", "the newest breach, whatever the order of the rules");
+  assert.equal(alerts(["A", "B", "C"].map(l => rule(l, "2026-12-29T08:00:00Z")), 11), "3 of 11 rules are breached: A; B; and 1 more.", "breaches seen at one moment have no newest");
   assert.equal(watching(0, false), "Follow a country, a strait or a word to collect its news here.");
   assert.equal(watching(1, true), "1 update in the past 72 hours matches what you follow.");
   assert.equal(watching(0, true), "Nothing in the past 72 hours matches what you follow.");
+});
+test("a sea notice says where it happened, in the words of the notice", () => {
+  const {notice} = globalThis.MenaAnswers, at = (text, sea = "Strait of Hormuz") => notice(`UKMTO #276 \u00b7 Attack \u00b7 ${sea}`, text).title;
+  assert.equal(at("UKMTO has received a report of an incident in the Jizan refinery, Saudi Arabia. A verified source reports", "Southern Red Sea"), "Attack on a ship reported at the Jizan refinery, Saudi Arabia");
+  assert.equal(at("UKMTO WARNING 276-26 - ATTACK UKMTO has received a report of an incident 7NM north of Khasab, Oman. A verified source"), "Attack on a ship reported 7 nautical miles north of Khasab, Oman");
+  assert.equal(at("UKMTO has received a report of an incident south of Basra, Iraq. The CSO", "Northern Arabian Gulf"), "Attack on a ship reported south of Basra, Iraq");
+  assert.equal(at("UKMTO has received a report of an incident 11NM west of Khasab, Oman within the Strait of Hormuz. The"), "Attack on a ship reported 11 nautical miles west of Khasab, Oman");
+  for (const text of ["", "UKMTO has received a report of an incident within the Strait of Hormuz. A verified source", "UPDATE 001: UKMTO has confirmed with the CSO that the tanker was not struck.", "UKMTO has received a report from the CSO that a Tanker was approached by one small skiff"]) assert.equal(at(text), "Attack on a ship reported in the Strait of Hormuz", text);
+});
+test("a navigation warning keeps what is wrong when its position moves out of the line", () => {
+  const {warning} = globalThis.MenaAnswers, said = text => warning(text).title;
+  assert.deepEqual(warning("STRAIT OF HORMUZ.\nOMAN.\nDIDAMAR LIGHT IN 26-28.60N 056-32.30E.\nUNLIT AND RACON INOPERATIVE."), {title: "Didamar light unlit and radar beacon inoperative", at: "26-28.60N 056-32.30E"});
+  assert.equal(said("EASTERN MEDITERRANEAN SEA.\nCYPRUS.\nDNC 10.\nODAS BUOY 33-33.41N 031-55.09E REPORTED MISSING."), "ODAS buoy reported missing");
+  assert.equal(said("NORTH ATLANTIC.\nMOROCCO.\n1. HAZARDOUS OPERATIONS 300001Z TO 302359Z DEC\n   IN AREAS BOUND BY:\n   A. 29-53.00N 010-15.00W, 30-13.15N 010-15.05W."), "Hazardous operations 30 Dec 0001Z to 2359Z");
+  assert.equal(said("ARABIAN SEA.\nPAKISTAN.\n1. HAZARDOUS OPERATIONS 0300Z TO 1900Z DAILY\n   01 THRU 29 JAN 27 EXCEPT SATURDAYS AND SUNDAYS\n   IN AREAS BOUND BY:\n   A. 24-24.30N 066-42.00E."), "Hazardous operations 0300Z to 1900Z daily 1 to 29 Jan 2027 except Saturdays and Sundays");
+  assert.equal(said("PERSIAN GULF.\nKUWAIT.\nNAVIGATION PROHIBITED UNTIL FURTHER NOTICE\nIN AREA WITHIN 600 METERS OF 29-13.10N 048-44.42E."), "Navigation prohibited until further notice in area within 600 meters of a point");
+});
+test("late data sets are named as they are, apart from those with no date", () => {
+  const {freshness} = globalThis.MenaAnswers;
+  assert.equal(freshness(17, [], []), "All 17 data sets are on time.");
+  assert.equal(freshness(17, [], ["Geoeconomic calendar"]), "16 of 17 data sets are on time; no date: Geoeconomic calendar.");
+  assert.equal(freshness(17, ["Country scores", "Iran war"], ["TV metadata"]), "14 of 17 data sets are on time; late: Country scores and Iran war; no date: TV metadata.");
 });

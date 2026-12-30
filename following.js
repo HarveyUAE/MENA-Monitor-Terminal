@@ -445,7 +445,7 @@
               <button type="button" class="btn sm" data-follow-filter="all" aria-pressed="${!unreadOnly}">Latest</button>
               <button type="button" class="btn sm" data-follow-filter="new" aria-pressed="${unreadOnly}">Since last review</button>
             </div>${selected.map(id=>topicCard(id,state.topics[id])).join("")}</div>`:""}
-          ${available.length?`<section class="card following-discover"><div class="ch"><h2>${selected.length?"More topics":"Topics to follow"}</h2></div><div class="pad">
+          ${available.length?`<section class="card following-discover"><div class="ch"><h2>${selected.length?"More timelines":"Timelines to follow"}</h2><small>Every dated event on one subject, besides your list above</small></div><div class="pad">
             <ul class="following-events">${available.map(id=>`<li class="following-saved-row"><div><strong>${esc(topics[id].name)}</strong>
               <div class="following-meta">${esc(topics[id].detail)}</div></div>${followButton(id)}</li>`).join("")}</ul></div></section>`:""}
           </div>`;
