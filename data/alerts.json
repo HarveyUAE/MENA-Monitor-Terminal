@@ -1,6 +1,138 @@
 {
- "generated": "2026-12-30T08:46:11Z",
+ "generated": "2026-12-30T09:01:07Z",
  "alerts": [
+  {
+   "key": "6f3bcc0c81",
+   "eventId": "6f3bcc0c81",
+   "title": "UKMTO · Attack · Gulf of Oman",
+   "theatre": "hormuz",
+   "tag": "Conflict",
+   "countries": [
+    "AE",
+    "GB"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 0,
+    "partisanOnly": false,
+    "official": true,
+    "confirmers": [
+     "UKMTO"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Official record"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-30T09:00:18Z",
+   "updated": "2026-12-30T09:00:18Z",
+   "url": "https://www.ukmto.org/recent-incidents?incident=925fe33c-41ff-46c9-b8c1-16503faf7006"
+  },
+  {
+   "key": "2a5d6a5bc5",
+   "eventId": "2a5d6a5bc5",
+   "title": "UN Warns of Worsening Conditions for Displaced Families in Gaza",
+   "theatre": "levant",
+   "tag": "Humanitarian",
+   "countries": [
+    "PS"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Jordan News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-30T08:58:01Z",
+   "updated": "2026-12-30T08:58:01Z",
+   "url": "https://www.jordannews.jo/Section-20/Middle%20East/UN-Warns-of-Worsening-Conditions-for-Displaced-Families-in-Gaza-60635"
+  },
+  {
+   "key": "9ef9bd0f87",
+   "eventId": "9ef9bd0f87",
+   "title": "Palestinian factions reject 'selective' Gaza ceasefire terms",
+   "theatre": "levant",
+   "tag": "Negotiations",
+   "countries": [
+    "EG",
+    "PS"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The New Arab"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-30T08:53:34Z",
+   "updated": "2026-12-30T08:53:34Z",
+   "url": "https://www.newarab.com/news/palestinian-factions-reject-selective-gaza-ceasefire-terms"
+  },
+  {
+   "key": "f6e8ac67f6",
+   "eventId": "f6e8ac67f6",
+   "title": "Another tanker hit in Hormuz: UKMTO issues fresh warning as Gulf shipping risks mount",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "GB",
+    "AE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News",
+     "Ynetnews"
+    ],
+    "outlets": 4,
+    "origins": 0,
+    "independentCount": 3,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 3 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-29T22:27:52Z",
+   "updated": "2026-12-30T08:48:00Z",
+   "url": "https://gulfnews.com/business/energy/another-tanker-hit-in-hormuz-ukmto-issues-fresh-warning-as-gulf-shipping-risks-mount-1.500800033"
+  },
   {
    "key": "265a780457",
    "eventId": "265a780457",
@@ -38,7 +170,7 @@
   {
    "key": "91371c1c64",
    "eventId": "91371c1c64",
-   "title": "Turkiye says Russian-made S-400 missile systems leave the country",
+   "title": "Turkiye says Russian-made S-400 missile systems have left the country",
    "theatre": "turkey",
    "tag": "Conflict",
    "countries": [
@@ -138,6 +270,75 @@
    "url": "https://www.ukmto.org/recent-incidents?incident=a58c4883-6560-4660-babd-df0bfa98dfa4"
   },
   {
+   "key": "a3fd2541cf",
+   "eventId": "8928dca48f",
+   "title": "Tanker at Aramco refinery struck by projectile, UKMTO says",
+   "theatre": "redsea",
+   "tag": "Shipping",
+   "countries": [
+    "SA",
+    "GB",
+    "YE",
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 8,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The National",
+     "Arab News"
+    ],
+    "outlets": 10,
+    "origins": 1,
+    "speaker": "UKMTO",
+    "independentCount": 8,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to UKMTO, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-29T22:20:24Z",
+   "updated": "2026-12-30T08:25:01Z",
+   "url": "https://www.thenationalnews.com/news/mena/2026/12/30/tanker-at-aramco-refinery-struck-by-projectile-ukmto-says/"
+  },
+  {
+   "key": "1c70667457",
+   "eventId": "4526e4cbf2",
+   "title": "Netanyahu Refuses to Vacate PM's Residence, Keeps New PM Eisenkot Waiting",
+   "theatre": "levant",
+   "tag": "Markets",
+   "countries": [
+    "IL"
+   ],
+   "severity": 1,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Arab Times"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-30T07:26:12Z",
+   "updated": "2026-12-30T08:24:00Z",
+   "url": "https://www.arabtimesonline.com/news/netanyahu-refuses-to-vacate-pms-residence-keeps-new-pm-eisenkot-waiting/"
+  },
+  {
    "key": "aad3a97840",
    "eventId": "aad3a97840",
    "title": "Israel claimed Iran sent Cuba drones to threaten US",
@@ -171,43 +372,6 @@
    "first": "2026-12-30T08:20:36Z",
    "updated": "2026-12-30T08:20:36Z",
    "url": "https://www.newarab.com/news/israel-claimed-iran-sent-cuba-drones-threaten-us"
-  },
-  {
-   "key": "a3fd2541cf",
-   "eventId": "8928dca48f",
-   "title": "Tanker at Aramco refinery struck by projectile, UKMTO says",
-   "theatre": "redsea",
-   "tag": "Shipping",
-   "countries": [
-    "SA",
-    "GB",
-    "YE",
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 7,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The National",
-     "Arab News"
-    ],
-    "outlets": 9,
-    "origins": 1,
-    "speaker": "UKMTO",
-    "independentCount": 7,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to UKMTO, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-29T22:20:24Z",
-   "updated": "2026-12-30T08:09:45Z",
-   "url": "https://www.thenationalnews.com/news/mena/2026/12/30/tanker-at-aramco-refinery-struck-by-projectile-ukmto-says/"
   },
   {
    "key": "2ded9d4c21",
@@ -504,69 +668,6 @@
    "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOalJteDhSbmNsMFhHcmowTzVGR25FVUwtYWs5SzFEN3RLZXpuM3pZcmVFalF2Sml5Nk1EZ0xGWHd1RVExSHIzNC1GejY0UnNKajF2Zl9iN3RpR3lndzh2aE0tWDYzQ2ZLb3p6WHdzdmZiSXM0aThLNXB3a1JyWmJldEJqYVM4SkpxMFRRS3ZBQ0ZvV0RZbTdMTzRPdnNLWFZpWHhhYXpGbHliUEhsM2Z5NThHUEw0OUVVTi13T1p6Qkl1UmdaOEtDZzNfZm9kSnFpZGEw?oc=5"
   },
   {
-   "key": "871d1ebd91",
-   "eventId": "871d1ebd91",
-   "title": "Iran Vows to Accelerate Missile and Drone Production",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Asharq Al-Awsat"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-30T07:00:07Z",
-   "updated": "2026-12-30T07:00:07Z",
-   "url": "https://english.aawsat.com/node/5358357"
-  },
-  {
-   "key": "c9e9e999fe",
-   "eventId": "c9e9e999fe",
-   "title": "Iran Mazandaran exports 162k tons of kiwi, citrus fruit in Q1",
-   "theatre": "iran",
-   "tag": "Other",
-   "countries": [
-    "IR"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "State media only",
-    "contestChecked": true,
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-30T06:53:34Z",
-   "updated": "2026-12-30T06:53:34Z",
-   "url": "https://en.mehrnews.com/news/250476/Iran-Mazandaran-exports-162k-tons-of-kiwi-citrus-fruit-in-Q1"
-  },
-  {
    "key": "2882808ebd",
    "eventId": "2882808ebd",
    "title": "US-Iran war: What UAE residents need to know today (Dec. 30, 2026) as tanker attacks spread",
@@ -734,39 +835,6 @@
    "url": "https://www.ukmto.org/recent-incidents?incident=da30f879-b416-421c-9d91-7b6b1043a2f4"
   },
   {
-   "key": "f6e8ac67f6",
-   "eventId": "f6e8ac67f6",
-   "title": "Another tanker hit in Hormuz: UKMTO issues fresh warning as Gulf shipping risks mount",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "GB"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News",
-     "Ynetnews"
-    ],
-    "outlets": 3,
-    "origins": 0,
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 2 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-29T22:27:52Z",
-   "updated": "2026-12-29T23:31:22Z",
-   "url": "https://gulfnews.com/business/energy/another-tanker-hit-in-hormuz-ukmto-issues-fresh-warning-as-gulf-shipping-risks-mount-1.500800033"
-  },
-  {
    "key": "1c6714b00a",
    "eventId": "fc0519cf7d",
    "title": "Gaza death toll passes 75,000, Health Ministry says",
@@ -931,72 +999,6 @@
    "first": "2026-12-29T08:00:13Z",
    "updated": "2026-12-29T20:23:25Z",
    "url": "https://gulfnews.com/uae/indian-seafarers-death-in-hormuz-attack-consulate-in-dubai-offers-support-to-family-1.500799230"
-  },
-  {
-   "key": "f21ffa77dc",
-   "eventId": "7e8950c8c0",
-   "title": "Yemen's Houthis say Saudi airstrike kills 37 in Mocha",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters",
-     "Yemen Online"
-    ],
-    "outlets": 4,
-    "origins": 1,
-    "speaker": "Yemen's Houthis",
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to Yemen's Houthis, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-29T11:46:28Z",
-   "updated": "2026-12-29T20:13:22Z",
-   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOV21raHNRM2VLTFpoX2h1MWhSc2FsdGRzc2lCMG5ra0JBM1lpMTk1Y3djNXBoVjNxeDVEVHVfeGg5bDR4elkyM29kamJMbHF5cVJIMUFOeVFYNC11aHE1S1gxcld6LXhJNjJ5cXd2UWwxY2U3ejJLb0xzNTdQelhjSlZreWpJS25WQ0M4Z1JaMjBoZXpsNUZZbURhUmdVeUd3MGV1dTd6WV9ZckpyWjZ1aThMQ1dNbGZqWWtibE9na3dXQmxheGtGcg?oc=5"
-  },
-  {
-   "key": "e31ced10f2",
-   "eventId": "e31ced10f2",
-   "title": "Air strikes target Ras Isa port in Yemen's Hodeidah",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "Partisan media only",
-    "contestChecked": true,
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-29T20:10:30Z",
-   "updated": "2026-12-29T20:10:30Z",
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/air-strikes-target-ras-isa-port-yemens-hodeidah"
   }
  ]
 }
