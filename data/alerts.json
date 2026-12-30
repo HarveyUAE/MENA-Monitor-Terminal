@@ -1,6 +1,73 @@
 {
- "generated": "2026-12-30T19:46:24Z",
+ "generated": "2026-12-30T20:01:26Z",
  "alerts": [
+  {
+   "key": "56b5217502",
+   "eventId": "56b5217502",
+   "title": "IDF troops come under fire in southern Syria, none hurt, says military",
+   "theatre": "lebanon",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "SY"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Times of Israel",
+     "Ynetnews"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "speaker": "military",
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to military, not independently confirmed"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-30T19:43:42Z",
+   "updated": "2026-12-30T19:56:26Z",
+   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQQVlpTnYweGRrdlktUEVGZG15V0JhTkozVDIzRUw4QmU1UGdwSEZNcjA0Q3JWa2xoM3RGQ0thMUY1RVNpYWdBZ09LUy1PanAzR3JzUTR6X0ZpbmNsWkgyM25QZi0yb2MwZ1h1YnFzd3VrWUlPbnpkTHkwczl3eUE3XzVpZmFsSDJucEVxR3dDNkZ1aGo3WmFBdjNnV1dKM3F6Z1JhVVcxV2lZX0JyNnpMUnB3S0s?oc=5"
+  },
+  {
+   "key": "3e4ead25ad",
+   "eventId": "3e4ead25ad",
+   "title": "Cuba has now joined Iran, North Korea and Bhutan as the only United Nation members without formal diplomatic relations with the United States.",
+   "theatre": "iran",
+   "tag": "Politics",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "No independent reporting",
+    "contestChecked": true,
+    "label": "Unverified claim · No independent reporting"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-30T19:46:00Z",
+   "updated": "2026-12-30T19:46:00Z",
+   "url": "https://bsky.app/profile/spectatorindexen.bsky.social/post/3n5vwow6h6722"
+  },
   {
    "key": "0ede39ca35",
    "eventId": "0ede39ca35",
@@ -68,7 +135,40 @@
    "url": "https://gcaptain.com/vehicle-carrier-ablaze-after-attack-off-uae-coast/"
   },
   {
-   "key": "fbc02edfe7",
+   "key": "7542197981",
+   "eventId": "7542197981",
+   "title": "Trump’s proposed Somalia remittance ban threatens a vital lifeline",
+   "theatre": "nile",
+   "tag": "Markets",
+   "countries": [
+    "SO",
+    "US"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Al Jazeera English"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-30T19:21:54Z",
+   "updated": "2026-12-30T19:21:54Z",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/30/trump-us-remittance-ban-somalia?traffic_source=rss"
+  },
+  {
+   "key": "f9ddb75a3e",
    "eventId": "8928dca48f",
    "title": "Tanker at Saudi refinery hit by drones: maritime agencies",
    "theatre": "redsea",
@@ -83,24 +183,24 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 11,
+    "newsrooms": 10,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "France 24",
      "The National"
     ],
-    "outlets": 13,
-    "origins": 1,
-    "independentCount": 11,
+    "outlets": 11,
+    "origins": 0,
+    "independentCount": 10,
     "provenance": true,
     "contestChecked": true,
-    "label": "Corroborated by 11 newsrooms"
+    "label": "Corroborated by 10 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "Shipping and energy",
-   "first": "2026-12-30T04:45:49Z",
+   "first": "2026-12-30T06:56:04Z",
    "updated": "2026-12-30T19:20:26Z",
    "url": "https://gulfnews.com/world/gulf/saudi/tanker-at-saudi-refinery-hit-by-drones-maritime-agencies-1.500800153"
   },
@@ -237,38 +337,6 @@
    "first": "2026-12-30T18:51:03Z",
    "updated": "2026-12-30T18:51:03Z",
    "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQT1d0MmZyMjhpVDgwQS1ValRSZkNfT0gxVnkyZXVYNWRlRWpZdTFyUTJydmZZZV96dmxtSnZoUU1jdU56MXBEYlZVWFJDV2dPMTh4Skd5YktqNFpXQUZuQk95NnpOMG5fWE5xMlBXblJJTmNVQ3VrbFB2V3NPTkFVRTNLVHZ3LWVEd1VBbUJZN0szdXNRY2JOczd3UWVDY21FZmlnWDVCODlhc3RMdXNvZmVNVUFxNG9MaUxKc01YbUhTWVoxMFVGMzJmMmo?oc=5"
-  },
-  {
-   "key": "cf9a41b06f",
-   "eventId": "cf9a41b06f",
-   "title": "Morocco’s Exports Rise 11.4% to $41.69 Billion, Led by Automotive Sector",
-   "theatre": "libya",
-   "tag": "Markets",
-   "countries": [
-    "MA"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Morocco World News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-30T18:46:42Z",
-   "updated": "2026-12-30T18:46:42Z",
-   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPRTFUSjd6NGhKb0FYVy1YSGFxMDhUWDlOSXFiT2U1SGlJVERkeDd2VV91MlhxekhqY1BSOC1XNWRQYWNtLTBabjNaS1ZnM256OVM5OW53MWF0a1dTRmp0enpwLXZqQkM4RWFJYm41am1Qa3VaRHgydG9WSlJ0WEpmSlgwSXlNZ3pfTmdOQ1ZmQnlpVjNBbm9yUmtwWTVfQklOSURKdm5HSEhPUmw1RW83QUR6MDdXYmM2?oc=5"
   },
   {
    "key": "1ec3ebf1f3",
@@ -570,38 +638,6 @@
    "url": "https://www.aa.com.tr/en/middle-east/3-palestinians-killed-11-injured-in-israeli-attacks-in-gaza-despite-ceasefire/4176171"
   },
   {
-   "key": "43af23f343",
-   "eventId": "43af23f343",
-   "title": "Nafath signs four protocols to expand Egyptian exports across African markets",
-   "theatre": "nile",
-   "tag": "Markets",
-   "countries": [
-    "EG"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Daily News Egypt"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-30T18:13:54Z",
-   "updated": "2026-12-30T18:13:54Z",
-   "url": "https://dailynewsegypt.com/2026/12/30/nafath-signs-four-protocols-to-expand-egyptian-exports-across-african-markets/"
-  },
-  {
    "key": "208d758a53",
    "eventId": "208d758a53",
    "title": "Yemen urges international action to lift Houthi siege of Taiz, sanction group’s leaders",
@@ -665,39 +701,6 @@
    "first": "2026-12-30T18:12:22Z",
    "updated": "2026-12-30T18:12:22Z",
    "url": "https://en.mehrnews.com/news/250493/Turkish-made-drone-shot-down-over-Yemen-s-Saada"
-  },
-  {
-   "key": "6f5261e369",
-   "eventId": "6f5261e369",
-   "title": "Baghdad: Flights to Iran remain suspended",
-   "theatre": "iraq",
-   "tag": "Other",
-   "countries": [
-    "IQ",
-    "IR"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Shafaq News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-30T17:54:22Z",
-   "updated": "2026-12-30T17:54:22Z",
-   "url": "https://shafaq.com/en/society/Baghdad-Flights-to-Iran-remain-suspended"
   },
   {
    "key": "900d38fdb9",
@@ -868,6 +871,38 @@
    "url": "https://www.iranintl.com/en/202612300501"
   },
   {
+   "key": "192f025f82",
+   "eventId": "192f025f82",
+   "title": "Suspected pirates seize fishing vessel off Somalia",
+   "theatre": "nile",
+   "tag": "Shipping",
+   "countries": [
+    "SO"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Lloyd's List"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-30T13:47:29Z",
+   "updated": "2026-12-30T13:47:29Z",
+   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQLV9hRERjYzdHbWhZUzAzR1RTTW5nS3JZdnRyWENWQ2hYZWFMQnF3TVotc1BrNEZVbjVHVDB3QkxfSFc1R2tSSjN2ZTMzQlFDRGlYdl84NW01b3I1TzBOQVI2b0pBS0pweWxPVjl1VVJsQkFTSFJkMTZhajZhMVJITkRfRXJPOFlrQnhnYnctNjY?oc=5"
+  },
+  {
    "key": "c90ea4df88",
    "eventId": "7fd5ae5db8",
    "title": "Projectile hits vehicle carrier in Gulf of Oman, UKMTO says",
@@ -970,38 +1005,6 @@
    "first": "2026-12-30T11:51:21Z",
    "updated": "2026-12-30T11:51:21Z",
    "url": "https://www.haaretz.com/middle-east-news/iran/2026-12-30/ty-article/iran-says-israel-responsible-for-strike-killing-chemical-weapons-scientist/000001a2-c6ca-da91-afeb-eedf620a0000"
-  },
-  {
-   "key": "27edee8427",
-   "eventId": "27edee8427",
-   "title": "Iran forces’ gunfire and chases killed 28 Baluch fuel carriers in 2026, rights group says",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "rights group",
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "Partisan media only",
-    "contestChecked": true,
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-30T11:34:51Z",
-   "updated": "2026-12-30T11:34:51Z",
-   "url": "https://www.iranintl.com/en/202612302264"
   }
  ]
 }
