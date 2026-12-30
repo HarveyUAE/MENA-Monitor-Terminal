@@ -373,9 +373,9 @@
       const update=changed ? `<span class="following-update">${newEvent?"New event":"Evidence updated"}</span>` : "";
       const material=changed && !newEvent && row.material && row.material.title!==row.title ? row.material : null;
       const source=row.publisher ? `<span>${esc(row.publisher)}</span>` : "";
-      return `<li><a href="${esc(href)}" dir="auto"${row.language==="ar"?' lang="ar"':''}>${esc(row.title)}</a>
+      return `<li><a href="${esc(href)}" dir="auto"${row.language==="ar"?' lang="ar"':''}>${esc(window.MenaAnswers?.notice(row.title,row.summary)?.title||row.title)}</a>
         <div class="following-meta">${row.evidence?`<span>${esc(row.evidence)}</span>`:""}${source}<span>${esc(row.timeLabel)} ${esc(row.time)}</span>${update}</div>
-        ${material?`<p class="following-material">Latest material report · ${esc(material.publisher)} <span dir="auto"${material.language==="ar"?' lang="ar"':''}>${esc(material.title)}</span></p>`:""}</li>`;
+        ${material?`<p class="following-material">Latest material report · ${esc(material.publisher)} <span dir="auto"${material.language==="ar"?' lang="ar"':''}>${esc(window.MenaAnswers?.notice(material.title)?.title||material.title)}</span></p>`:""}</li>`;
     }
 
     function topicCard(id, reviewed) {
@@ -432,7 +432,7 @@
       if (savedTab()) {
         html=`<section class="card following-saved"><div class="ch"><h2>Saved briefings</h2><a class="more" href="#wires/saved">Saved headlines</a></div><div class="pad">
           ${state.saved.length?`<ul class="following-events">${state.saved.map(row=>`<li class="following-saved-row">
-            <div><a href="${esc(row.href)}" dir="auto"${row.language==="ar"?' lang="ar"':''}>${esc(row.title)}</a>
+            <div><a href="${esc(row.href)}" dir="auto"${row.language==="ar"?' lang="ar"':''}>${esc(window.MenaAnswers?.notice(row.title,row.summary)?.title||row.title)}</a>
               <div class="following-meta"><span>${esc(row.scope)}</span><span>Saved ${esc(clockText(row.savedAt))}</span></div></div>
             <button class="btn sm" type="button" data-follow-remove="${esc(row.href)}" aria-label="${esc("Remove "+row.title+" from saved briefings")}">Remove</button>
           </li>`).join("")}</ul>`:

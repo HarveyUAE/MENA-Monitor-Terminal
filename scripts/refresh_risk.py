@@ -716,12 +716,31 @@ def rewrite_headlines(result, cited_rows, models, store):
             print(f"::notice::{key} line rewritten in place of a headline")
 
 
+# Everyday lawmaking and share closes: the only serious-graded news that says nothing on calm. Anything not plainly one of these blocks it.
+# The whole headline has to read that way, so a second clause ("... closes lower as Hormuz blockade bites") blocks calm.
+ROUTINE = re.compile(r"(?:[\w' ]{2,30}?:? )?(?:parliament|shura council|council of representatives|national assembly|cabinet|mps|lawmakers) "
+                     r"(?:approves?|backs?|pass(?:es)?|debates?|votes? on|discuss(?:es)?) [\w ,%'’-]*"
+                     r"\b(?:weekends?|working week|holidays?|customs|tax(?:es)?|vat|pensions?|salar(?:y|ies)|school\w*|housing|traffic law)\b[\w ,%'’-]*"
+                     r"|(?:[\w' ]{2,30}: )?[\w' ]{0,30}\b(?:all share index|boursa(?: \w+)?|bourse|stock (?:market|exchange)) closes? (?:higher|lower|flat|up|down)", re.I)
+TURN = re.compile(r"\b(?:after|as|amid|following|while|during|ahead of|despite|when|before|over)\b", re.I)
+GRAVE = re.compile(r"\b(?:war|wars|wartime|hostage\w*|kidnap\w*|abduct\w*|gunm[ae]n|shot|shoot\w*|curfew\w*|fires?|blockade\w*|air ?strikes?|iran\w*|irgc|israel\w*|houthi\w*|attack\w*|strikes?|struck|missiles?|drones?|projectiles?|air ?space|sirens?|debris|alert\w*|"
+                   r"kill\w*|dead|dies|deaths?|injur\w*|wounded|casualt\w*|arrest\w*|detain\w*|plot\w*|troops|military|milit\w+|emergency|evacuat\w*|"
+                   r"unrest|protest\w*|riot\w*|clash\w*|explo\w+|blast\w*|bomb\w*|threat\w*|terror\w*|security|suspend\w*|clos(?:ed|ure)|shut\w*)\b", re.I)
+
+
+def alarming(row):
+    """A serious report blocks calm unless it is plainly routine: Bahrain once lost its rating to a vote on a three-day weekend."""
+    severity, title = row.get("severity") or 0, row.get("title") or ""
+    routine = ROUTINE.fullmatch(title.strip()) and not TURN.search(title) and not GRAVE.search(f"{title} {row.get('note') or ''}")
+    return severity >= 4 or severity == 3 and not routine
+
+
 def state_levels(old, evidence, models, now, used, store, snapshot):
     """The countries on the map, rated on the theatre criteria in the same review, so the two can never disagree."""
     text, model = models.complete(levels.build_prompt(evidence, levels.STATE_IDS), max_tokens=24000, task="analysis")
     proposals = levels.read_reply(text, levels.STATE_IDS)
     used.append(model)
-    out, cited = {}, {}
+    out, kept, cited = {}, {}, {}
     for key in levels.STATE_IDS:
         prior, rows = deepcopy(old.get(key) or {}), evidence.get(key) or []
         lookup = {row["id"]: row for row in rows}
@@ -731,10 +750,14 @@ def state_levels(old, evidence, models, now, used, store, snapshot):
         assessed = levels.decide(prior, proposal, lookup, 0, now)
         refs, claim = assessed["refs"], proposal.get("level")
         # Calm needs the model to have read the reports and found nothing, not a missing or a rejected answer.
-        calm = bool(answered and rows and (claim == 1 and refs or claim is None and max(row.get("severity") or 0 for row in rows) < 3))
+        calm = bool(answered and rows and (claim == 1 and refs or claim is None and not any(alarming(row) for row in rows)))
         level = assessed["level"] or (1 if calm else None)
-        if level is None:
-            continue   # nothing to rate it on, which is not calm
+        if level is None:   # nothing to rate it on, which is not calm: its last rating stands, under its own date, while the page still shows it
+            at = _parse_ts(prior.get("assessedAt"))
+            if prior.get("level") and at and now - at < timedelta(days=3):
+                own = prior.get("own", prior["level"])
+                kept[key] = dict(prior, level=own, own=own, kept=True, line=levels.KEPT if own == 1 else prior.get("line", ""), trend="flat")
+            continue
         if assessed["reasons"] and assessed["reasons"][0].startswith("held at"):   # today's lesser reports do not describe it
             met, refs = _parse_ts(assessed["lastMet"][str(level)]), []
             when, shown = f"{met.day} {met:%b}", prior.get("refs", [])
@@ -753,6 +776,7 @@ def state_levels(old, evidence, models, now, used, store, snapshot):
         raise DraftError("Insufficient country evidence")
     if cited:
         check_lines(out, cited, models, store)
+    out.update(kept)
     levels.with_strait(out, snapshot, now, old)
     return out
 

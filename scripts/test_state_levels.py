@@ -139,6 +139,40 @@ def test_calm_needs_an_answer(monkeypatch):
     assert out["BH"]["level"] == 1 and "OM" not in out
 
 
+def test_a_harmless_serious_story_does_not_block_calm():
+    row = lambda title, severity, note="": {"title": title, "severity": severity, "note": note}
+    assert not risk.alarming(row("Bahrain parliament approves proposal for three-day weekend", 3))
+    assert risk.alarming(row("Air defences intercept drones over Manama", 3)) and risk.alarming(row("Minister resigns", 4))
+    assert risk.alarming(row("Embassy statement", 3, "It warned of a threat to shipping.")) and not risk.alarming(row("Drone show marks national day", 2))
+
+
+def test_a_serious_story_blocks_calm_unless_it_is_plainly_routine():
+    for title in ("Kuwait closes airspace", "Sirens sound in Manama", "Two dead in Muscat", "Bahrain arrests 12 over IRGC cell",
+                  "Debris falls on Doha suburb", "Projectile lands near Duqm", "Parliament approves emergency tax to fund war",
+                  "Boursa Kuwait closes lower after blast", "Bahrain parliament holiday cut short by sirens",
+                  "Gunmen take MPs hostage as Kuwait National Assembly debates housing", "Hostages taken at Bahrain parliament ahead of holiday",
+                  "Boursa Kuwait closes lower as Hormuz blockade bites", "Boursa Kuwait closes lower after refinery fire",
+                  "Bahrain Bourse closes lower as curfew imposed", "Two shot at Bahrain parliament over pension vote",
+                  "Kuwait lawmakers kidnapped on school visit", "Something unheard of", "", None):
+        assert risk.alarming({"title": title, "severity": 3}), title
+    for title in ("Boursa Kuwait closes higher", "Bahrain Business: All Share Index closes lower"):
+        assert not risk.alarming({"title": title, "severity": 3}), title
+        assert risk.alarming({"title": title, "severity": 4}), title
+
+
+def test_a_country_the_review_skips_keeps_its_last_rating_and_its_date(monkeypatch):
+    monkeypatch.setattr(risk, "check_lines", lambda *args: None)
+    day, old = risk.iso(NOW - timedelta(days=1)), risk.iso(NOW - timedelta(days=4))
+    prior = {"BH": {"level": 3, "own": 1, "lastMet": {}, "assessedAt": day, "line": "x", "reasons": ["chokepoint floor 3"], "refs": []},
+             "QA": {"level": 4, "own": 4, "lastMet": {}, "assessedAt": day, "line": "Strikes on Doha.", "reasons": ["criterion 4 met"], "refs": [{"url": "u"}]}}
+    out = review(prior, skip=("BH", "QA"), ladder="Restricted")
+    assert (out["BH"]["level"], out["BH"]["own"], out["BH"]["assessedAt"]) == (3, 1, day)
+    assert out["BH"]["line"].startswith("Kept from the last review") and "is restricted" in out["BH"]["line"] and "No material" not in out["BH"]["line"]
+    assert (out["QA"]["level"], out["QA"]["line"], out["QA"]["assessedAt"], out["QA"].get("changedAt")) == (4, "Strikes on Doha.", day, None)
+    assert "BH" not in review({"BH": dict(prior["BH"], assessedAt=old)}, skip=("BH",), ladder="Restricted"), "too old to show"
+    assert "kept" not in review(out, ladder="Restricted")["BH"], "the next answer replaces it"
+
+
 def test_a_failed_country_reply_leaves_the_theatres_published(monkeypatch):
     monkeypatch.setattr(risk, "check_lines", lambda *args: None)
     evidence = {key: rows(key, 1 + 10 * n) for n, key in enumerate((*levels.THEATRE_IDS, *levels.STATE_IDS))}

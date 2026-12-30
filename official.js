@@ -118,6 +118,8 @@
       card.append(failed);
       return card;
     }
+    const secure = main.filter(i => i.kind === "threat").length, other = main.length - secure;
+    if (secure && other) card.append(node("p", `${secure} security, ${other} other.`, "official-note"));
     card.append(main.length ? list(main.map(make), n => `Show ${n} more`) : node("p", "No security warnings in the last list read.", "official-note"));
     if (routine.length) card.append(more(`Show ${routine.length} routine ${routine.length === 1 ? "notice" : "notices"}`, routine.map(make)));
     if (late(data.checkedAt)) alert(card, "Last read " + when(data.checkedAt) + ".");

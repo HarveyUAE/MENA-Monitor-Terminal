@@ -89,7 +89,7 @@ async function openDesk(page) {
         ...source, checkedAt: new Date().toISOString(),
         events: LAST_DAY_RECORDS.map(({ id, title, hours }) => {
           const at = new Date(Date.now() - hours * 3600e3).toISOString();
-          return { ...sample, id, title, publishedAt: at, firstSeenAt: at, updatedAt: at, materialReportAt: at };
+          return { ...sample, id, title, publishedAt: at, firstSeenAt: at, updatedAt: at, materialReportAt: at, revisions: undefined };
         }),
       } }));
       await page.addInitScript(() => {

@@ -165,7 +165,7 @@ test("a navigation warning keeps what is wrong when its position moves out of th
 });
 test("late data sets are named as they are, apart from those with no date", () => {
   const {freshness} = globalThis.MenaAnswers;
-  assert.equal(freshness(17, [], []), "All 17 data sets are on time.");
-  assert.equal(freshness(17, [], ["Geoeconomic calendar"]), "16 of 17 data sets are on time; no date: Geoeconomic calendar.");
-  assert.equal(freshness(17, ["Country scores", "Iran war"], ["TV metadata"]), "14 of 17 data sets are on time; late: Country scores and Iran war; no date: TV metadata.");
+  assert.equal(freshness(17, [], []), "All 17 data sets with a schedule are on time.");
+  assert.equal(freshness(17, [], ["Geoeconomic calendar"]), "16 of 17 data sets with a schedule are on time; no date: Geoeconomic calendar.");
+  assert.equal(freshness(17, ["Country scores", "Iran war"], ["TV metadata"]), "14 of 17 data sets with a schedule are on time; late: Country scores and Iran war; no date: TV metadata.");
 });

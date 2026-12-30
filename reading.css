@@ -154,9 +154,6 @@ html.term .event-brief .workspace-title h1 {
 }
 .market-name:hover, .market-name:focus-visible { color: var(--data); text-decoration: underline; }
 .market-comparisons { display: flex; gap: 6px; flex-wrap: wrap; padding: 0 8px 8px; }
-.market-detail > summary { cursor: pointer; font-weight: 600; padding: 8px; }
-.market-detail[open] > summary { border-bottom: 1px solid var(--line); }
-.market-detail > .grid { margin: 6px; }
 #eventCalendar .evl { max-height: 20rem; overflow: auto; }
 #eventCalendar #evStatus { margin: 0; padding-block: 4px; }
 .market-chart-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 6px; margin-bottom: 8px; }
@@ -511,15 +508,15 @@ html.term .ml-age.ml-warn { color: light-dark(#8a4b00, #ffa726); }
 /* ---------- Pass 2 (package A): one disclosure style ----------
    Native marker hidden everywhere; a right-aligned + / − marks every collapsible bar. Rules that already draw it (dcard, today-desk,
    sit-*, event-evidence/context) are left alone so there is never a second marker. */
-html.term :is(details.state-more, details.dmore, details.impl-more, details.wire-details, details.research-directory, details.sit-observations, details.event-origins, details.story-section, details.market-detail, details.impl-fold) > summary {
+html.term :is(details.state-more, details.dmore, details.impl-more, details.wire-details, details.research-directory, details.sit-observations, details.event-origins, details.story-section, details.impl-fold) > summary {
   list-style: none; display: flex; align-items: center; gap: var(--sp-2); cursor: pointer;
 }
-html.term :is(details.state-more, details.dmore, details.impl-more, details.wire-details, details.research-directory, details.sit-observations, details.event-origins, details.story-section, details.market-detail, details.impl-fold) > summary::-webkit-details-marker { display: none; }
-html.term :is(details.state-more, details.dmore, details.impl-more, details.wire-details, details.research-directory, details.sit-observations, details.event-origins, details.story-section, details.market-detail, details.impl-fold) > summary::marker { content: ""; }
-html.term :is(details.state-more, details.dmore, details.impl-more, details.wire-details, details.research-directory, details.sit-observations, details.event-origins, details.story-section, details.market-detail, details.impl-fold) > summary::after {
+html.term :is(details.state-more, details.dmore, details.impl-more, details.wire-details, details.research-directory, details.sit-observations, details.event-origins, details.story-section, details.impl-fold) > summary::-webkit-details-marker { display: none; }
+html.term :is(details.state-more, details.dmore, details.impl-more, details.wire-details, details.research-directory, details.sit-observations, details.event-origins, details.story-section, details.impl-fold) > summary::marker { content: ""; }
+html.term :is(details.state-more, details.dmore, details.impl-more, details.wire-details, details.research-directory, details.sit-observations, details.event-origins, details.story-section, details.impl-fold) > summary::after {
   content: "+"; margin-inline-start: auto; padding-inline-start: var(--sp-2); flex: none; color: var(--data); font-weight: var(--fw-bold);
 }
-html.term :is(details.state-more, details.dmore, details.impl-more, details.wire-details, details.research-directory, details.sit-observations, details.event-origins, details.story-section, details.market-detail, details.impl-fold)[open] > summary::after { content: "\2212"; }
+html.term :is(details.state-more, details.dmore, details.impl-more, details.wire-details, details.research-directory, details.sit-observations, details.event-origins, details.story-section, details.impl-fold)[open] > summary::after { content: "\2212"; }
 
 .research-library { margin-block-start: var(--desk-gap); }
 .news-modes { display: flex; flex-wrap: wrap; gap: 4px; }

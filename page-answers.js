@@ -226,7 +226,7 @@
   /** late and undated: names of data sets. */
   function freshness(total, late, undated) {
     const behind = late.length + undated.length, name = (names, word) => names.length ? `; ${word}: ${names.length < 5 ? words(names) : names.length}` : "";
-    return behind ? `${total - behind} of ${total} data sets are on time${name(late, "late")}${name(undated, "no date")}.` : `All ${total} data sets are on time.`;
+    return behind ? `${total - behind} of ${total} data sets with a schedule are on time${name(late, "late")}${name(undated, "no date")}.` : `All ${total} data sets with a schedule are on time.`;
   }
   /** count: updates that match; following: whether anything is followed at all. */
   const watching = (count, following) => !following ? "Follow a country, a strait or a word to collect its news here." : count ? `${count} ${count === 1 ? "update" : "updates"} in the past 72 hours ${count === 1 ? "matches" : "match"} what you follow.` : "Nothing in the past 72 hours matches what you follow.";

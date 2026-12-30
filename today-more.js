@@ -73,8 +73,15 @@
     put("lwChgKey", n ? `<b>${n === "0" ? "No material" : n} ${n === "1" ? "move" : "moves"}</b><span> ${period}</span>` : "");
     const lead = $("todayAsset")?.querySelector("[data-group] :is(small, span):last-child")?.textContent.trim(); if (lead) text("todayMktKey", `${lead} since the war`);
     const next = $("todayNext")?.querySelector("li"), when = next?.querySelector("time")?.textContent || ""; text("lwNextKey", when ? `Next: ${when === day(Date.now()) ? "today" : when}` : "");
-    const card = $("todayWatchCard"); if (card) card.hidden = !(window.MenaWatchlist && !window.MenaWatchlist.isEmpty()) && !window.MenaFollowing?.selectedTopics?.().length;
+    const card = $("todayWatchCard"); if (card) { const off = !(window.MenaWatchlist && !window.MenaWatchlist.isEmpty()) && !window.MenaFollowing?.selectedTopics?.().length; if (card.hidden !== off) { card.hidden = off; window.MenaToday?.fit?.(); } }   // the row it shares closes up or opens
   }
-  function render(page) { C = page; for (const draw of [theatres, sanctions, brief, rules, keys]) try { draw(); } catch (e) { console.warn(e); } }
-  window.MenaTodayMore = {render};
+  /** What a reader who hid a panel still has to hear: a breached rule, or a theatre off the map whose level rose in the last day. */
+  function notices() {
+    if (!C.lvl) return [];
+    const on = list(C.latestBreachedAlerts).filter(a => a.local).length, out = on ? [{panel: "changes", href: "#alerts", text: on === 1 ? "One of your rules is breached" : `${on} of your rules are breached`}] : [];
+    for (const id of OFF_MAP) { const t = C.lvl(id), n = C.lv(id), was = Number(t.prev), age = Date.now() - Date.parse(t.changedAt); if (was && n > was && age >= 0 && age < DAY) out.push({panel: "elsewhere", href: "#theatres/" + id, text: `${MenaTaxonomy.short(id)} rose from ${was} to ${n} on ${day(t.changedAt)}`}); }
+    return out;
+  }
+  function render(page) { C = page; for (const draw of [theatres, sanctions, brief, rules, keys, () => window.MenaToday?.line?.()]) try { draw(); } catch (e) { console.warn(e); } }
+  window.MenaTodayMore = {render, notices};
 })();

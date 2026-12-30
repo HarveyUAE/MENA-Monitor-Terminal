@@ -426,7 +426,8 @@
   /* The title: how many channels can play here now. */
   function renderTitle() {
     const all = names(), live = all.filter(n => canEmbed(n) && !info(n).stale && !info(n).checkFailed).length, h = $("tvTitle");
-    if (h) h.textContent = !all.length ? "Live TV" : live ? `${live} of ${all.length} channels can play here now.` : "No channel is confirmed live right now.";
+    const at = all.map(n => info(n).checkedAt).filter(Boolean).sort().at(-1), when = at ? `, as of ${new Date(at).toLocaleString("en-GB", { ...(Date.now() - Date.parse(at) > 864e5 / 2 ? { day: "numeric", month: "short" } : {}), hour: "2-digit", minute: "2-digit", timeZone: "Asia/Dubai" })} Dubai` : "";
+    if (h) h.textContent = !all.length ? "Live TV" : live ? `${live} of ${all.length} channels can play here${when}.` : "No channel is confirmed live right now.";
   }
   /* A story's link names a topic: say which channels follow it, rather than repeat the news about it here. */
   function renderFor() {
