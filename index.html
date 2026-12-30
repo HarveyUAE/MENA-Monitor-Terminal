@@ -1822,7 +1822,7 @@ const gulfTime=t=>{const d=new Date(t);return t&&isFinite(d)?gulfClock.format(d)
 const wireChecked=feed=>Date.parse(feed?.lastSuccessfulCheck||feed?.updated)||0;
 /* When the headlines on the page were last read, live or in full: the one clock for News, the foot of every page and Methodology. */
 const liveWireAt=now=>!siteFeed?.curatedOnly&&edgeWireAt&&now-edgeWireAt<=7*60e3?edgeWireAt:0;
-const wireReadAt=(now=Date.now())=>Math.max(wireChecked(siteFeed),liveWireAt(now));
+const wireReadAt=()=>Math.max(wireChecked(siteFeed),siteFeed?.curatedOnly?0:edgeWireAt);
 function renderFootRead(){
   const el=$("footUpdated"),at=wireReadAt(),txt=at?`Headlines last read ${gulfTime(at)}`:"Time of the last read unavailable";
   if(el&&el.textContent!==txt)el.textContent=txt;
@@ -1863,7 +1863,7 @@ function renderWireStatus(){
     /* A quiet "Updated 2m ago" while the wire is current. A message appears only when nothing newer than WIRE_STALE has arrived
        (the page has retried in the background by then), and it asks for nothing. Partial feed coverage is not actionable, so
        it stays in the tooltip. */
-    const freshest=wireReadAt(now);
+    const freshest=wireReadAt();
     const outdated=!freshest||now-freshest>WIRE_STALE;
     const shown=!freshest&&!siteWireFailed?"":
       outdated?(freshest?`Headlines may be out of date (last updated ${elapsed(freshest)}). Retrying automatically.`:"Headlines could not be refreshed. Retrying automatically."):
@@ -1944,7 +1944,7 @@ function renderDataUpdates() {
   const checked=feeds.filter(s=>s.ok).map(s=>s.checked).filter(Boolean).sort().at(-1);
   const items=[
     ["#wires","News wire","Last read",wireReadAt()?new Date(wireReadAt()).toISOString():"",HOUR,"Every 15 minutes"],
-    ["#situation","Situation","Checked",situation.following("all").checkedAt,30*60e3,"Every 15 minutes"],
+    ["#situation","News timeline","Checked",situation.following("all").checkedAt,HOUR,"Every 15 minutes"],
     ["#brief","Daily brief","Published",briefs[0],2*DAY,"Daily"],
     ["#theatres","Regional risk assessment","Assessed",regionalStamp(),MenaProv.THRESHOLDS.snapshot,"Intraday"],
     ...Object.entries(scenSets).map(([id,set])=>["#scenarios?set="+encodeURIComponent(id),SCSHORT[id]||set.title,"Assessed",set.asOf,2*DAY,"Daily assessment target"]),
@@ -4890,8 +4890,8 @@ use("db").then(async db=>{
     db=sdb;
     snapMode=true;
     let lastAttempt=0,lastContextAttempt=0,lastFastAttempt=0,pending=null,retryTimer=0,retryCount=0;
-    const watchesWire=()=>["overview","wires","situation"].includes(curView());
-    const pushWire=()=>{sdb._push(siteCollections());renderWireStatus()};
+    const watchesWire=()=>["overview","wires","situation","method"].includes(curView());   // Methodology says when the headlines were read
+    const pushWire=()=>{sdb._push(siteCollections());renderWireStatus();if($("dataUpdates").open)renderDataUpdates()};
     const refreshFast=async manual=>{
       if(siteFeed?.curatedOnly||!manual&&(!watchesWire()||Date.now()-lastFastAttempt<WIRE_POLL))return;
       lastFastAttempt=Date.now();
