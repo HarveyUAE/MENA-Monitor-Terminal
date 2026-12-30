@@ -1,6 +1,74 @@
 {
- "generated": "2026-12-30T16:01:06Z",
+ "generated": "2026-12-30T16:16:06Z",
  "alerts": [
+  {
+   "key": "fdbcda44c9",
+   "eventId": "fdbcda44c9",
+   "title": "Yemen's Houthis Claim 4 Attacks on Saudi Energy Facilities ,Abha International Airport",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE",
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 6,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Shafaq News",
+     "OilPrice"
+    ],
+    "outlets": 7,
+    "origins": 0,
+    "speaker": "Yemen's Houthis",
+    "independentCount": 6,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Claim, not confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-29T22:00:00Z",
+   "updated": "2026-12-30T16:12:47Z",
+   "url": "https://yemenonline.info/special-reports/15091"
+  },
+  {
+   "key": "b00c1b1b5a",
+   "eventId": "b00c1b1b5a",
+   "title": "Vessel ablaze after being struck off the United Arab Emirates’ coast, and other Mideast news",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "AE"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Associated Press"
+    ],
+    "outlets": 1,
+    "origins": 1,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-30T16:12:00Z",
+   "updated": "2026-12-30T16:12:00Z",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQMnFucWNnTVZzVENWQWd1VUhuOHg5SHJXSVczRmhpMEdZRDRUanpMekpDcVIxVWFkZWY4QXVCQ29JWjBqclYxWTdvbDY5cmZZdFZ6d3IwWlYwN25IcWFMbVdMYmdZUnlXSGprTms5bEhVYnZ1Skdzb2d4cl9iRFF5NmgyYnZyUHJCdTdkaTlPMmpmaURrQ2w5M2lBRHhNZzY1VVl0aUFDcw?oc=5"
+  },
   {
    "key": "58828bf6de",
    "eventId": "c356b576f0",
@@ -16,17 +84,17 @@
    "severity": 3,
    "evidence": {
     "status": "attributed",
-    "newsrooms": 7,
+    "newsrooms": 9,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "The National",
-     "The Jerusalem Post"
+     "Asharq Al-Awsat"
     ],
-    "outlets": 7,
-    "origins": 0,
+    "outlets": 9,
+    "origins": 1,
     "speaker": "Israeli military",
-    "independentCount": 7,
+    "independentCount": 9,
     "provenance": true,
     "contestChecked": true,
     "label": "Attributed to Israeli military, not independently confirmed"
@@ -35,8 +103,41 @@
    "reason": "developing",
    "label": "",
    "first": "2026-12-30T14:37:27Z",
-   "updated": "2026-12-30T15:54:06Z",
+   "updated": "2026-12-30T16:06:33Z",
    "url": "https://www.thenationalnews.com/news/mena/2026/12/30/israel-strikes-hezbollah-weapons-shipment-in-rare-attack-on-north-lebanon/"
+  },
+  {
+   "key": "5d2261a1ec",
+   "eventId": "5d2261a1ec",
+   "title": "Conditions dire for Sudanese refugees in South Sudan camps after food aid stops",
+   "theatre": "sudan",
+   "tag": "Humanitarian",
+   "countries": [
+    "SD",
+    "SS"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Radio Dabanga"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-30T16:01:43Z",
+   "updated": "2026-12-30T16:01:43Z",
+   "url": "https://www.dabangasudan.org/en/all-news/article/conditions-dire-for-sudanese-refugees-in-south-sudan-camps-after-food-aid-stops"
   },
   {
    "key": "8f28e7673c",
@@ -71,36 +172,36 @@
    "url": "https://www.aa.com.tr/en/middle-east/israel-s-genocidal-war-on-gaza-kills-over-12-500-women-displaces-1-million-women-and-girls/4176069"
   },
   {
-   "key": "3b30d868a4",
+   "key": "75e7992c8b",
    "eventId": "265a780457",
    "title": "Coalition Destroys Houthi Drones, Missiles Fired at Saudi Arabia, Vows Retaliation",
    "theatre": "redsea",
    "tag": "Conflict",
    "countries": [
-    "YE",
-    "SA"
+    "SA",
+    "YE"
    ],
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 9,
+    "newsrooms": 8,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Khaleej Times",
      "The National"
     ],
-    "outlets": 10,
+    "outlets": 8,
     "origins": 0,
-    "independentCount": 9,
+    "independentCount": 8,
     "provenance": true,
     "contestChecked": true,
-    "label": "Corroborated by 9 newsrooms"
+    "label": "Corroborated by 8 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-29T23:18:30Z",
+   "first": "2026-12-30T03:27:35Z",
    "updated": "2026-12-30T15:27:10Z",
    "url": "https://english.aawsat.com/node/5358396"
   },
@@ -202,7 +303,7 @@
    "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5BQkx4Y25JNjZNdHlwcnB0bVBLaFBoUDhaTi1ka3RqMmMybG9ORGlDdFlNSEVKMmtXdWhDUURKRXNLa01qbzFFTThDeDdZemV1MGI2clhlZXhlMlVmTEtJbVJkOA?oc=5"
   },
   {
-   "key": "586a734eaa",
+   "key": "f1233dfb61",
    "eventId": "586a734eaa",
    "title": "Houthi missile strike kills and wounds civilians in Yemen's Taiz",
    "theatre": "redsea",
@@ -229,7 +330,7 @@
    "phase": "developing",
    "reason": "developing",
    "label": "",
-   "first": "2026-12-30T14:17:42Z",
+   "first": "2026-12-30T14:52:20Z",
    "updated": "2026-12-30T15:10:06Z",
    "url": "https://www.newarab.com/news/houthi-missile-strike-kills-and-wounds-civilians-yemens-taiz"
   },
@@ -298,37 +399,6 @@
    "first": "2026-12-30T14:31:01Z",
    "updated": "2026-12-30T14:57:39Z",
    "url": "https://shafaq.com/en/Middle-East/Yemeni-army-launches-1-3K-operations-against-Houthis"
-  },
-  {
-   "key": "5a5ede6ba4",
-   "eventId": "5a5ede6ba4",
-   "title": "Guterres renews call for immediate release of UN staff, aid workers detained by Yemen’s Houthis",
-   "theatre": "redsea",
-   "tag": "Humanitarian",
-   "countries": [
-    "YE"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "State media only",
-    "contestChecked": true,
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-30T14:53:16Z",
-   "updated": "2026-12-30T14:53:16Z",
-   "url": "https://www.aa.com.tr/en/world/guterres-renews-call-for-immediate-release-of-un-staff-aid-workers-detained-by-yemen-s-houthis/4175997"
   },
   {
    "key": "8928dca48f",
@@ -472,38 +542,6 @@
    "url": "https://www.khaleejtimes.com/uae/uae-us-mediation-prisoner-exchange-russia-ukraine"
   },
   {
-   "key": "b00c1b1b5a",
-   "eventId": "b00c1b1b5a",
-   "title": "Vessel ablaze after being struck off the United Arab Emirates’ coast, and other Mideast news",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "AE"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Associated Press"
-    ],
-    "outlets": 1,
-    "origins": 1,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-30T14:32:00Z",
-   "updated": "2026-12-30T14:32:00Z",
-   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQMnFucWNnTVZzVENWQWd1VUhuOHg5SHJXSVczRmhpMEdZRDRUanpMekpDcVIxVWFkZWY4QXVCQ29JWjBqclYxWTdvbDY5cmZZdFZ6d3IwWlYwN25IcWFMbVdMYmdZUnlXSGprTms5bEhVYnZ1Skdzb2d4cl9iRFF5NmgyYnZyUHJCdTdkaTlPMmpmaURrQ2w5M2lBRHhNZzY1VVl0aUFDcw?oc=5"
-  },
-  {
    "key": "1534fb41d4",
    "eventId": "7cba7b588a",
    "title": "Houthis demand evacuation of Saudi Red Sea ports",
@@ -540,71 +578,6 @@
    "url": "https://splash247.com/houthis-demand-evacuation-of-saudi-red-sea-ports/"
   },
   {
-   "key": "1c11518677",
-   "eventId": "1c11518677",
-   "title": "Outgoing UN chief urges Houthis to free detained staff as his term ends",
-   "theatre": "redsea",
-   "tag": "Politics",
-   "countries": [
-    "YE"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Arab News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-30T14:13:22Z",
-   "updated": "2026-12-30T14:13:22Z",
-   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNX3lkdHNwM1drc1ltRnBNZVFmTnFoQUJfeHpaR0I5NkQ3WmU4YlFxMG9EX2hPWXZjVkF6LWNhRFpHckdTLVQ5dlF4MEt1NEhSRmE4Qkw0bWNWdjdJTWk5SFVwblRtUjQyZkdCZm43NmxNUzllU0wydUMzZ0pQdy10Z0FmVlBEUkd4Y0F6NW9PUVZFemkxVXhMdzF3YmtubmpxaFBoeDUwZFhOUDFQbS16bXoyUDl3a2c?oc=5"
-  },
-  {
-   "key": "9a8d0394b9",
-   "eventId": "9a8d0394b9",
-   "title": "Lebanese President Holds Talks with Saudi Ambassador in Beirut",
-   "theatre": "lebanon",
-   "tag": "Politics",
-   "countries": [
-    "LB",
-    "SA"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Asharq Al-Awsat"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-30T14:11:17Z",
-   "updated": "2026-12-30T14:11:17Z",
-   "url": "https://english.aawsat.com/node/5358518"
-  },
-  {
    "key": "8ab57f353e",
    "eventId": "8ab57f353e",
    "title": "Inside Israel's strikes on two covert military cyber sites in Tehran",
@@ -629,7 +602,7 @@
     "contestChecked": true,
     "label": "Unverified claim · Partisan media only"
    },
-   "phase": "breaking",
+   "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2026-12-30T14:05:05Z",
@@ -738,42 +711,6 @@
    "first": "2026-12-30T08:48:00Z",
    "updated": "2026-12-30T12:46:28Z",
    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNcEVYVnF4c0sxQ3FGY0dnUGtWM0lBby1RTXV2cHhnNkFld2R5Ym1mQzR3d05TN3RPMFdOSEpSYzVnYktJemhEbzFOcXIydFF2TEVKdk1CekpHdy0xUGRtMHZVNDlWeWc4RW1RZ20wLVRuMC13a21Kb0Q4UmpqM0FxOGRvWG9NUFlVU0JQdzc5Rm42d3E5M19naTRqbTRTVG5LM290cU1PQkVRYUNramdsZ21EMmJKd9IBWkFVX3lxTE92OFRrR2t0Skd4NXIzSUZVUWFKdzlwbzhjMjA2UW9WZDNQUWh6WmZsWXJWbVJhR00ySUFRWTk0RG5JQURfUmJFVkVSUm5KWFMxWFFSeTV6Zm5mZw?oc=5"
-  },
-  {
-   "key": "fdbcda44c9",
-   "eventId": "fdbcda44c9",
-   "title": "Yemen's Houthis Claim 4 Attacks on Saudi Energy Facilities ,Abha International Airport",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE",
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 6,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Shafaq News",
-     "OilPrice"
-    ],
-    "outlets": 6,
-    "origins": 0,
-    "speaker": "Yemen's Houthis",
-    "independentCount": 6,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Claim, not confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-29T22:00:00Z",
-   "updated": "2026-12-30T12:18:51Z",
-   "url": "https://yemenonline.info/special-reports/15091"
   },
   {
    "key": "2b40d3e403",
@@ -1007,6 +944,72 @@
    "first": "2026-12-30T09:30:00Z",
    "updated": "2026-12-30T09:30:00Z",
    "url": "https://oilprice.com/Latest-Energy-News/World-News/Iran-Says-Two-More-Oil-Tankers-Explode-Near-the-Strait-of-Hormuz.html"
+  },
+  {
+   "key": "d7c177a5ad",
+   "eventId": "d7c177a5ad",
+   "title": "Operation Magic Door: how the IDF destroyed a Hezbollah tunnel network built for invasion of Israel",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "LB"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Ynetnews"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-30T09:22:27Z",
+   "updated": "2026-12-30T09:22:27Z",
+   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE91YVJxdnFiXzY1OUJONFQwOWhkOG9pQUIwV2EtU1N1TlFGcHg0T2xETDFmdnd6SlVIZmZGSFVrSkNOYUVlcHlrUjZkQS1xOHJhYnZRSnh3?oc=5"
+  },
+  {
+   "key": "6f3bcc0c81",
+   "eventId": "6f3bcc0c81",
+   "title": "UKMTO #281 · Attack · Gulf of Oman",
+   "theatre": "hormuz",
+   "tag": "Conflict",
+   "countries": [
+    "AE",
+    "GB"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 0,
+    "partisanOnly": false,
+    "official": true,
+    "confirmers": [
+     "UKMTO"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Official record"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-30T09:00:18Z",
+   "updated": "2026-12-30T09:00:18Z",
+   "url": "https://www.ukmto.org/recent-incidents?incident=925fe33c-41ff-46c9-b8c1-16503faf7006"
   }
  ]
 }
