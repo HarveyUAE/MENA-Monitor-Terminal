@@ -1,6 +1,71 @@
 {
- "generated": "2026-12-30T11:01:05Z",
+ "generated": "2026-12-30T11:16:13Z",
  "alerts": [
+  {
+   "key": "fb3f7e18f8",
+   "eventId": "fb3f7e18f8",
+   "title": "ERC launches 344th aid convoy to Gaza carrying over 1,253 tons of supplies",
+   "theatre": "levant",
+   "tag": "Shipping",
+   "countries": [
+    "PS"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Egypt Independent"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-30T11:07:48Z",
+   "updated": "2026-12-30T11:07:48Z",
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNbkJPaEFqTndsZk14QV81YUtkejVTODlTV0lCWllrTTJ5UzRQOGh3QzFXUnhiOU1pbXJWcFl5d1IyWEgyamFaUlVyeG42RnI1VFY5QThEOFN0a09sSmR2akRscVVDWGJLbUNPZVZUdm1zaVpFSGg0RlBtQmZGS2pHQ0Y2clM4TWxDbHJGa21ldUZ6b0dNYjlua1RHTXNIR0VSWjZZTU5udFpqckU?oc=5"
+  },
+  {
+   "key": "99eedbe23e",
+   "eventId": "99eedbe23e",
+   "title": "Iraq accuse no party of attacks on oil tankers",
+   "theatre": "iraq",
+   "tag": "Conflict",
+   "countries": [
+    "IQ"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Shafaq News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "Iraq",
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Claim, not confirmed"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-30T11:01:57Z",
+   "updated": "2026-12-30T11:01:57Z",
+   "url": "https://shafaq.com/en/Iraq/Iraq-tanker-attack-probe-advances-perpetrators-unidentified"
+  },
   {
    "key": "f03ca30927",
    "eventId": "f03ca30927",
@@ -99,6 +164,42 @@
    "url": "https://shafaq.com/en/Economy/Iraq-seeks-to-boost-industry-cut-imports"
   },
   {
+   "key": "a3fd2541cf",
+   "eventId": "8928dca48f",
+   "title": "Tanker at Aramco refinery struck by projectile, UKMTO says",
+   "theatre": "redsea",
+   "tag": "Shipping",
+   "countries": [
+    "SA",
+    "GB",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 7,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The National",
+     "Arab News"
+    ],
+    "outlets": 8,
+    "origins": 1,
+    "speaker": "UKMTO",
+    "independentCount": 7,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to UKMTO, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-29T22:20:24Z",
+   "updated": "2026-12-30T10:52:46Z",
+   "url": "https://www.thenationalnews.com/news/mena/2026/12/30/tanker-at-aramco-refinery-struck-by-projectile-ukmto-says/"
+  },
+  {
    "key": "80cfd72b62",
    "eventId": "80cfd72b62",
    "title": "UK voices concern over RSF offensive into eastern Sudan from Ethiopian territory",
@@ -165,41 +266,6 @@
    "url": "https://libyaherald.com/2026/12/coordination-meeting-held-in-tunisia-on-the-sub-saharan-africa-gate-trade-corridor-via-libya/"
   },
   {
-   "key": "c35abad55b",
-   "eventId": "c35abad55b",
-   "title": "Tanker hit at Saudi Arabian port",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE",
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 6,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "France 24",
-     "Shafaq News"
-    ],
-    "outlets": 6,
-    "origins": 0,
-    "independentCount": 6,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 6 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-29T22:00:00Z",
-   "updated": "2026-12-30T10:45:00Z",
-   "url": "https://www.france24.com/en/tanker-hit-at-saudi-arabian-port"
-  },
-  {
    "key": "9c1ec24ef4",
    "eventId": "9c1ec24ef4",
    "title": "Iran rules out US talks until seven conditions on Strait of Hormuz met",
@@ -230,6 +296,40 @@
    "first": "2026-12-30T10:42:35Z",
    "updated": "2026-12-30T10:42:35Z",
    "url": "https://www.middleeasteye.net/live-blog/live-blog-update/iran-rules-out-us-talks-until-seven-conditions-strait-hormuz-met"
+  },
+  {
+   "key": "4c8895e68d",
+   "eventId": "4c8895e68d",
+   "title": "'Neither a peace agreement nor a security agreement': Eisenkot confirms dialogue with US on Syria",
+   "theatre": "lebanon",
+   "tag": "Other",
+   "countries": [
+    "IL",
+    "SY",
+    "US"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Jerusalem Post"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-30T10:41:35Z",
+   "updated": "2026-12-30T10:41:35Z",
+   "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1KdlBHRGRBSk1kaURtUE90c19UYUNiMWlfVWJ6NVlFS1hVQ0NPdUZKbEhnWklISEhBZ3FadEluLU5KY1UzRXROSzlseWl6NmNpQVdiM2RGQXhBYVZ0?oc=5"
   },
   {
    "key": "4998e1000b",
@@ -494,42 +594,6 @@
    "url": "https://www.radiotamazuj.org/en/news/article/saf-rsf-clashes-along-sudan-ethiopia-border-displace-people-from-gallabat"
   },
   {
-   "key": "d1527b3e56",
-   "eventId": "d1527b3e56",
-   "title": "Omani co-pilot accused of flydubai hijacking to stand trial on terrorism charges",
-   "theatre": "gulf",
-   "tag": "Markets",
-   "countries": [
-    "AE",
-    "IL",
-    "OM"
-   ],
-   "severity": 1,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The National",
-     "Gulf Business"
-    ],
-    "outlets": 3,
-    "origins": 0,
-    "speaker": "Omani co-pilot",
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Claim, not confirmed"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-30T09:07:22Z",
-   "updated": "2026-12-30T10:13:20Z",
-   "url": "https://www.thenationalnews.com/news/uae/2026/12/30/omani-co-pilot-accused-of-flydubai-hijacking-to-stand-trial-on-terrorism-charges/"
-  },
-  {
    "key": "d931650689",
    "eventId": "d931650689",
    "title": "A vessel is ablaze after a projectile strike off the UAE coast and other Mideast news",
@@ -623,42 +687,6 @@
    "first": "2026-12-30T09:56:01Z",
    "updated": "2026-12-30T09:56:01Z",
    "url": "https://www.aa.com.tr/en/europe/lithuania-taking-all-possible-diplomatic-measures-over-detention-of-2-citizens-in-iran/4175614"
-  },
-  {
-   "key": "a3fd2541cf",
-   "eventId": "8928dca48f",
-   "title": "Tanker at Aramco refinery struck by projectile, UKMTO says",
-   "theatre": "redsea",
-   "tag": "Shipping",
-   "countries": [
-    "SA",
-    "GB",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 7,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The National",
-     "Arab News"
-    ],
-    "outlets": 8,
-    "origins": 1,
-    "speaker": "UKMTO",
-    "independentCount": 7,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to UKMTO, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-29T22:20:24Z",
-   "updated": "2026-12-30T09:45:30Z",
-   "url": "https://www.thenationalnews.com/news/mena/2026/12/30/tanker-at-aramco-refinery-struck-by-projectile-ukmto-says/"
   },
   {
    "key": "2ded9d4c21",
@@ -760,6 +788,41 @@
    "first": "2026-12-30T09:38:49Z",
    "updated": "2026-12-30T09:38:49Z",
    "url": "https://www.middleeasteye.net/news/palestinian-citizen-israel-dies-during-police-raid-tayibe"
+  },
+  {
+   "key": "33af997ef2",
+   "eventId": "c35abad55b",
+   "title": "Tanker hit at Saudi Arabian port",
+   "theatre": "gulf",
+   "tag": "Shipping",
+   "countries": [
+    "SA",
+    "IR",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "France 24",
+     "Shafaq News"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 2 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-30T07:25:27Z",
+   "updated": "2026-12-30T09:34:05Z",
+   "url": "https://www.france24.com/en/tanker-hit-at-saudi-arabian-port"
   },
   {
    "key": "f3dcc4acc7",
@@ -893,38 +956,6 @@
    "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPRmlRWEZFcWstYzlwMTBTUzg3VkdydUYwZ0syYnd4Y0hZWk1EaEMxRVBPMGxvR1F5WE9McTdHNWc4M01LWHJRWW5ERzhBc3ZLcVN6di16cHVKZHc0Undibmc0R0FDUktodDRWTE9sWTRBMjVfdUdEV1VDZzhPdXpqY1BCWTJ2UEVlNHJMOUFrRzVHMjU0Wnh1NmY2NHBhZV9MNkdSbzlBT2xza0YwTnpBelVJUDExUXdfaE5F?oc=5"
   },
   {
-   "key": "792b5182ca",
-   "eventId": "792b5182ca",
-   "title": "Exclusive To Kurdistan24: Kataib Hezbollah To Join PMF Intact, Pay Doubles, Detainees To Be Freed",
-   "theatre": "iraq",
-   "tag": "Politics",
-   "countries": [
-    "IQ"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Kurdistan24"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-30T09:09:29Z",
-   "updated": "2026-12-30T09:09:29Z",
-   "url": "https://www.kurdistan24.net/en/story/963891/exclusive-to-kurdistan24-kataib-hezbollah-to-join-pmf-intact-pay-doubles-detainees-to-be-freed"
-  },
-  {
    "key": "7fd5ae5db8",
    "eventId": "7fd5ae5db8",
    "title": "Projectile hits vehicle carrier in Gulf of Oman, UKMTO says",
@@ -958,39 +989,6 @@
    "first": "2026-12-29T22:27:52Z",
    "updated": "2026-12-30T09:06:10Z",
    "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOWlppOGdCTFpuRGRIY19MYS1DY0Y5eVRkVWlqYm1RZGlkU1hhbkp6Z3k1WUVLMTQ3WjVMVFA5TGJvdHB0MnRVUnZPT2xpakpJLWdKTm5jbjkydUsxNm9raDdNWFQtRldyN1VOV09wMGhFRU1IbGl4d1JuQlJuU2loTTREWjVuMExrN2VoRkgteVNnZUxVekRzY2JtOUNPWkxhN1FrY2M1UW1jdw?oc=5"
-  },
-  {
-   "key": "6f3bcc0c81",
-   "eventId": "6f3bcc0c81",
-   "title": "UKMTO #281 · Attack · Gulf of Oman",
-   "theatre": "hormuz",
-   "tag": "Conflict",
-   "countries": [
-    "AE",
-    "GB"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 0,
-    "partisanOnly": false,
-    "official": true,
-    "confirmers": [
-     "UKMTO"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Official record"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-30T09:00:18Z",
-   "updated": "2026-12-30T09:00:18Z",
-   "url": "https://www.ukmto.org/recent-incidents?incident=925fe33c-41ff-46c9-b8c1-16503faf7006"
   }
  ]
 }
