@@ -1,4 +1,29 @@
 {
+ "shots": [
+  {
+   "hash": "overview",
+   "w": 1440,
+   "name": "o1440",
+   "full": false,
+   "wait": 4000,
+   "js": "(()=>{const f=document.querySelector('#gnFlow');const n=document.querySelector('.gn-news');return JSON.stringify({w:f.getBoundingClientRect().width,sw:f.scrollWidth,txt:f.innerText,more:n&&n.dataset.more})})()"
+  },
+  {
+   "hash": "overview",
+   "w": 1280,
+   "name": "o1280",
+   "full": false,
+   "wait": 4000,
+   "js": "(()=>{const f=document.querySelector('#gnFlow');return JSON.stringify({w:f.getBoundingClientRect().width,sw:f.scrollWidth,h:[...f.querySelectorAll('.gn-gates small')].map(s=>s.getBoundingClientRect().height),ships:getComputedStyle(f.querySelector('.gn-ships')||f).display,h3:f.querySelector('h3')?.innerText})})()"
+  },
+  {
+   "hash": "overview",
+   "w": 390,
+   "name": "o390",
+   "wait": 4000,
+   "js": "(()=>{const f=document.querySelector('#gnFlow');return JSON.stringify({w:f.getBoundingClientRect().width,sw:f.scrollWidth,docw:document.documentElement.scrollWidth,chg:document.querySelector('#todayChanges')?.innerText.slice(0,300)})})()"
+  }
+ ],
  "ref": "73e08ee4a621d0e12709d1f6f1fd139dedfbab45",
- "id": "1798609064"
+ "id": "1798609108"
 }
