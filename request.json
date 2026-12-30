@@ -3,42 +3,20 @@
   {
    "hash": "overview",
    "w": 1440,
-   "name": "def-1440",
-   "js": "(async()=>{for(let y=0;y<document.body.scrollHeight;y+=500){scrollTo(0,y);await new Promise(r=>setTimeout(r,120))}scrollTo(0,0);await new Promise(r=>setTimeout(r,300));const g=document.querySelector('.gn').getBoundingClientRect(),l=document.querySelector('.gn-lower').getBoundingClientRect();return [g.bottom,l.top,getComputedStyle(document.getElementById('todayArrange')).fontSize,document.getElementById('todayArrange').innerText]})()"
-  },
-  {
-   "hash": "overview",
-   "w": 390,
-   "name": "def-390",
+   "name": "pol-1440",
    "js": "(async()=>{for(let y=0;y<document.body.scrollHeight;y+=500){scrollTo(0,y);await new Promise(r=>setTimeout(r,120))}scrollTo(0,0);await new Promise(r=>setTimeout(r,300));const g=document.querySelector('.gn').getBoundingClientRect(),l=document.querySelector('.gn-lower').getBoundingClientRect();return [g.bottom,l.top,getComputedStyle(document.getElementById('todayArrange')).fontSize,document.getElementById('todayArrange').innerText]})()"
   },
   {
    "hash": "overview",
    "w": 1200,
-   "name": "def-1200",
-   "js": "(async()=>{for(let y=0;y<document.body.scrollHeight;y+=500){scrollTo(0,y);await new Promise(r=>setTimeout(r,120))}scrollTo(0,0);await new Promise(r=>setTimeout(r,300));const g=document.querySelector('.gn').getBoundingClientRect(),l=document.querySelector('.gn-lower').getBoundingClientRect();return [g.bottom,l.top,getComputedStyle(document.getElementById('todayArrange')).fontSize,document.getElementById('todayArrange').innerText]})()"
-  },
-  {
-   "hash": "overview",
-   "w": 1366,
-   "name": "def-1366",
-   "js": "(async()=>{for(let y=0;y<document.body.scrollHeight;y+=500){scrollTo(0,y);await new Promise(r=>setTimeout(r,120))}scrollTo(0,0);await new Promise(r=>setTimeout(r,300));const g=document.querySelector('.gn').getBoundingClientRect(),l=document.querySelector('.gn-lower').getBoundingClientRect();return [g.bottom,l.top,getComputedStyle(document.getElementById('todayArrange')).fontSize,document.getElementById('todayArrange').innerText]})()"
-  },
-  {
-   "hash": "overview",
-   "w": 820,
-   "name": "arr-820",
-   "store": {
-    "menaTodayLayout.v1": "{\"v\": 1, \"order\": [\"next\", \"prices\", \"changes\", \"deck\", \"elsewhere\", \"sanctions\", \"watch\", \"brief\"], \"hidden\": [\"brief\"]}"
-   },
+   "name": "pol-1200",
    "js": "(async()=>{for(let y=0;y<document.body.scrollHeight;y+=500){scrollTo(0,y);await new Promise(r=>setTimeout(r,120))}scrollTo(0,0);await new Promise(r=>setTimeout(r,300));const g=document.querySelector('.gn').getBoundingClientRect(),l=document.querySelector('.gn-lower').getBoundingClientRect();return [g.bottom,l.top,getComputedStyle(document.getElementById('todayArrange')).fontSize,document.getElementById('todayArrange').innerText]})()"
   }
  ],
  "smokes": [
   "today_smoke",
-  "landing_visuals_smoke",
-  "today_arrange_smoke"
+  "landing_visuals_smoke"
  ],
- "ref": "claude/arrange-today",
- "id": "1798608758b"
+ "ref": "claude/today-polish",
+ "id": "1798609460b"
 }
