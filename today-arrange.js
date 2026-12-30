@@ -6,7 +6,7 @@
   var NAMES = {deck: "Strait panels", prices: "Market prices", changes: "What changed", next: "Coming up",
     elsewhere: "Elsewhere in the region", sanctions: "New sanctions listings", brief: "Daily brief", watch: "Situations you follow"};
   var foot = document.getElementById("todayArrange"), dlg, undo = [], regret = false, from, seen;
-  var HOLDS = {deck: "getting through, who it reaches, ports, costs"};   // a name that no heading on the page carries says what it holds
+  var HOLDS = {deck: "Getting through, who it reaches, ports, costs"};   // a name that no heading on the page carries says what it holds
   var words = function (names) { return names.length < 2 ? names.join("") : names.slice(0, -1).join(", ") + " and " + names[names.length - 1]; };
   var now = function () { return T.get() || {order: T.IDS.slice(), hidden: [], fresh: []}; };
 
