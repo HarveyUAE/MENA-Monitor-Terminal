@@ -1,6 +1,39 @@
 {
- "generated": "2026-12-30T21:01:20Z",
+ "generated": "2026-12-30T21:16:45Z",
  "alerts": [
+  {
+   "key": "206dbaa592",
+   "eventId": "206dbaa592",
+   "title": "Trump set to hold cabinet meeting on Iran today, according to CBS News.",
+   "theatre": "iran",
+   "tag": "Politics",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "CBS News",
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "No independent reporting",
+    "contestChecked": true,
+    "label": "Unverified claim · No independent reporting"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-30T21:04:00Z",
+   "updated": "2026-12-30T21:04:00Z",
+   "url": "https://bsky.app/profile/spectatorindexen.bsky.social/post/3n5w32y6hpu2a"
+  },
   {
    "key": "4d8e877b91",
    "eventId": "4d8e877b91",
@@ -434,110 +467,40 @@
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/30/trump-us-remittance-ban-somalia?traffic_source=rss"
   },
   {
-   "key": "8928dca48f",
+   "key": "f20edea7e0",
    "eventId": "8928dca48f",
-   "title": "Tanker at Saudi refinery hit by drones: maritime agencies",
+   "title": "Houthi warning to Saudi ports raises Red Sea shipping fears",
    "theatre": "redsea",
    "tag": "Shipping",
    "countries": [
     "SA",
     "YE",
-    "GB",
     "IR",
     "AE"
    ],
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 11,
+    "newsrooms": 6,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "France 24",
-     "The National"
+     "Splash247",
+     "Gulf News"
     ],
-    "outlets": 12,
+    "outlets": 6,
     "origins": 0,
-    "independentCount": 11,
+    "independentCount": 6,
     "provenance": true,
     "contestChecked": true,
-    "label": "Corroborated by 11 newsrooms"
+    "label": "Corroborated by 6 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "Shipping and energy",
-   "first": "2026-12-30T03:57:00Z",
+   "first": "2026-12-30T03:43:00Z",
    "updated": "2026-12-30T19:20:26Z",
-   "url": "https://gulfnews.com/world/gulf/saudi/tanker-at-saudi-refinery-hit-by-drones-maritime-agencies-1.500800153"
-  },
-  {
-   "key": "1e4d4dc334",
-   "eventId": "1e4d4dc334",
-   "title": "Trump convenes high-level meeting on Iran as clock ticks toward new Congress, sources confirm",
-   "theatre": "iran",
-   "tag": "Politics",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Jerusalem Post"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "Unnamed sources",
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-30T19:10:53Z",
-   "updated": "2026-12-30T19:10:53Z",
-   "url": "https://www.jpost.com/israel-news/defense-news/article-919873"
-  },
-  {
-   "key": "cb3ce78af3",
-   "eventId": "cb3ce78af3",
-   "title": "Netanyahu denies knowledge of Israel intel-sharing on Iran drones in Cuba",
-   "theatre": "levant",
-   "tag": "Other",
-   "countries": [
-    "IL",
-    "IR",
-    "US"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al Jazeera English"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "Netanyahu",
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-30T19:08:05Z",
-   "updated": "2026-12-30T19:08:05Z",
-   "url": "https://www.aljazeera.com/news/2026/12/30/netanyahu-denies-knowledge-of-israel-intel-sharing-on-iran-drones-in-cuba?traffic_source=rss"
+   "url": "https://gulfnews.com/world/gulf/saudi/houthi-warning-to-saudi-ports-raises-red-sea-shipping-fears-1.500800851"
   },
   {
    "key": "7a5afc010a",
@@ -609,9 +572,9 @@
    "url": "https://www.ft.com/content/f2d9760e-312f-456b-bc14-cfa251d2a426?syn-25a6b1a6=1"
   },
   {
-   "key": "be57edb14d",
+   "key": "1d467fc334",
    "eventId": "c0cb1e34ac",
-   "title": "Saudi-led coalition says projectile launched by Houthis fell in Jazan",
+   "title": "Houthi projectile lands in Jazan, authorities assessing damage",
    "theatre": "redsea",
    "tag": "Politics",
    "countries": [
@@ -620,28 +583,26 @@
    ],
    "severity": 4,
    "evidence": {
-    "status": "attributed",
-    "newsrooms": 3,
+    "status": "reported",
+    "newsrooms": 1,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Khaleej Times",
      "Saudi Gazette"
     ],
-    "outlets": 4,
+    "outlets": 2,
     "origins": 0,
-    "speaker": "Saudi-led coalition",
-    "independentCount": 3,
+    "independentCount": 1,
     "provenance": true,
     "contestChecked": true,
-    "label": "Attributed to Saudi-led coalition, not independently confirmed"
+    "label": "One eligible newsroom"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-30T03:27:35Z",
+   "first": "2026-12-30T16:17:30Z",
    "updated": "2026-12-30T18:21:14Z",
-   "url": "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-30-2026"
+   "url": "https://saudigazette.com.sa/article/667338/saudi-arabia/houthi-projectile-lands-in-jazan-authorities-assessing-damage"
   },
   {
    "key": "fb81a7f5cf",
@@ -742,6 +703,42 @@
    "first": "2026-12-30T08:24:11Z",
    "updated": "2026-12-30T15:27:10Z",
    "url": "https://english.aawsat.com/node/5358396"
+  },
+  {
+   "key": "8bbacde67b",
+   "eventId": "8bbacde67b",
+   "title": "Tanker at Aramco refinery struck by projectile, UKMTO says",
+   "theatre": "redsea",
+   "tag": "Shipping",
+   "countries": [
+    "SA",
+    "GB",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 7,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The National",
+     "Arab Times"
+    ],
+    "outlets": 8,
+    "origins": 0,
+    "speaker": "UKMTO",
+    "independentCount": 7,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to UKMTO, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-30T03:57:00Z",
+   "updated": "2026-12-30T14:51:17Z",
+   "url": "https://www.thenationalnews.com/news/mena/2026/12/30/tanker-at-aramco-refinery-struck-by-projectile-ukmto-says/"
   },
   {
    "key": "2882808ebd",
