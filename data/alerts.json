@@ -1,68 +1,69 @@
 {
- "generated": "2026-12-30T22:31:18Z",
+ "generated": "2026-12-30T22:46:09Z",
  "alerts": [
   {
-   "key": "44d5aa1ad7",
+   "key": "e1961ea5ac",
    "eventId": "8928dca48f",
    "title": "Yemen’s Houthis attack Saudi ports, airport and power station",
    "theatre": "redsea",
-   "tag": "Shipping",
+   "tag": "Conflict",
    "countries": [
     "SA",
     "YE",
     "IR",
-    "AE",
     "GB"
    ],
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 6,
+    "newsrooms": 4,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "The Guardian",
-     "Lloyd's List"
+     "Yemen Online"
     ],
-    "outlets": 6,
+    "outlets": 4,
     "origins": 0,
-    "independentCount": 6,
+    "independentCount": 4,
     "provenance": true,
     "contestChecked": true,
-    "label": "Corroborated by 6 newsrooms"
+    "label": "Corroborated by 4 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-30T08:04:22Z",
+   "label": "GCC security",
+   "first": "2026-12-30T10:45:00Z",
    "updated": "2026-12-30T22:30:00Z",
    "url": "https://www.theguardian.com/world/2026/dec/30/yemens-houthis-attack-saudi-ports-airport-and-power-station"
   },
   {
-   "key": "4a11e26b42",
+   "key": "366bc7c262",
    "eventId": "4a11e26b42",
    "title": "Houthis say they attacked four Saudi sites after tanker struck at Aramco refinery",
    "theatre": "redsea",
    "tag": "Shipping",
    "countries": [
     "SA",
+    "YE",
     "GB",
-    "YE"
+    "IR",
+    "AE"
    ],
    "severity": 4,
    "evidence": {
     "status": "attributed",
-    "newsrooms": 8,
+    "newsrooms": 11,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "The National",
-     "Reuters"
+     "Splash247"
     ],
-    "outlets": 10,
+    "outlets": 13,
     "origins": 1,
     "speaker": "Houthis",
-    "independentCount": 8,
+    "independentCount": 11,
     "provenance": true,
     "contestChecked": true,
     "label": "Attributed to Houthis, not independently confirmed"
@@ -70,7 +71,7 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "Shipping and energy",
-   "first": "2026-12-30T03:57:00Z",
+   "first": "2026-12-30T03:43:00Z",
    "updated": "2026-12-30T22:03:02Z",
    "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQOVF1VjB6Skp6NGtCUVhWZ0NkQ3NqZmxVYkNpYUVXb1dGNGUxM1MwcnllcXc1cHRFSkpIbkcyWGtpMkRjc2x2NDh0bEE3NVFYQ1BhYmZ1cVl1LU00cjFjQ1hqS1FRbUxZZTc5NTdvQTlxalRYOEpBdlVLZHdMXzVTUmtCQ2hoaXQtMVlQVGo4Y1lpdEpMR08yeWNfYkNZVnBsa1pWTXpkVHNhWHFzYVQwYmhWZ2JoTFBNcFUyZjln?oc=5"
   },
@@ -434,39 +435,6 @@
    "url": "https://bsky.app/profile/spectatorindexen.bsky.social/post/3n5w32y6hpu2a"
   },
   {
-   "key": "d9bd281c6b",
-   "eventId": "d9bd281c6b",
-   "title": "Saudi vice foreign minister receives Bahraini ministers in Riyadh",
-   "theatre": "gulf",
-   "tag": "Politics",
-   "countries": [
-    "BH",
-    "SA"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Arab News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-30T20:45:31Z",
-   "updated": "2026-12-30T20:45:31Z",
-   "url": "https://www.arabnews.com/saudi-arabia/saudi-vice-foreign-minister-receives-bahraini-ministers-in-riyadh-3018341"
-  },
-  {
    "key": "4d8e877b91",
    "eventId": "4d8e877b91",
    "title": "US Treasury sanctions over 319 Iran-linked targets",
@@ -501,40 +469,6 @@
    "url": "https://shafaq.com/en/World/US-Treasury-sanctions-over-319-Iran-linked-targets"
   },
   {
-   "key": "b2f91a6e18",
-   "eventId": "b2f91a6e18",
-   "title": "Iran says all airports damaged in US, Israeli attacks have resumed operations",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "IR",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "Iran",
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "State media only",
-    "contestChecked": true,
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-30T20:37:28Z",
-   "updated": "2026-12-30T20:37:28Z",
-   "url": "https://www.aa.com.tr/en/middle-east/iran-says-all-airports-damaged-in-us-israeli-attacks-have-resumed-operations/4176268"
-  },
-  {
    "key": "04796583f8",
    "eventId": "04796583f8",
    "title": "Iran Says Two More Oil Tankers Explode Near the Strait of Hormuz",
@@ -567,40 +501,6 @@
    "first": "2026-12-30T09:30:00Z",
    "updated": "2026-12-30T20:36:40Z",
    "url": "https://oilprice.com/Latest-Energy-News/World-News/Iran-Says-Two-More-Oil-Tankers-Explode-Near-the-Strait-of-Hormuz.html"
-  },
-  {
-   "key": "9ab2ef4d58",
-   "eventId": "9ab2ef4d58",
-   "title": "Trump convenes Iran talks as Israel goes on high alert over possible US attack",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "IR",
-    "US"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Ynetnews"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-30T20:33:07Z",
-   "updated": "2026-12-30T20:33:07Z",
-   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE84cGYycGVyOHEzZjI5TjFZNjZzVjNMZU1GYnlJcHZMNEF0V3pOM0ltakMyaXBBYUQzeGZZb3huZVdiNk9oUmdQeXB4bVBLYXFjNXA5UWJB?oc=5"
   },
   {
    "key": "bf0c76bd72",
@@ -1013,6 +913,106 @@
    "first": "2026-12-30T09:34:05Z",
    "updated": "2026-12-30T11:56:12Z",
    "url": "https://www.france24.com/en/tanker-hit-at-saudi-arabian-port"
+  },
+  {
+   "key": "2b40d3e403",
+   "eventId": "2b40d3e403",
+   "title": "Iranian scientist was assassinated by Israel, Tasnim news agency reports",
+   "theatre": "iran",
+   "tag": "Other",
+   "countries": [
+    "IL",
+    "IR"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Reuters"
+    ],
+    "outlets": 1,
+    "origins": 1,
+    "speaker": "Tasnim news agency",
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-30T11:51:31Z",
+   "updated": "2026-12-30T11:51:31Z",
+   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPaEV1RkM3YWN3bExZWHBacWJJdTdleThWaWc3dUlmYUQ2Q0dLaUd5ZVA1clhqeE1iRjF5SjRjb0NCUklZRG1Za0hvV0lrd3VwUjktRllucHFtOFl6dW9EWE12U0RkbGtEX0RoMXZFWEZzTlhpTUwzUmhoanBXTzR5SWQycGJkMzROSmdCVGlmXzF1TWh2cmE0Vi1mN2trS0t1LWVnZHJ2TUppZFlqdGt0dGtxWmpkaFpTRGUtWWtUaWg1Zms?oc=5"
+  },
+  {
+   "key": "e7f596fced",
+   "eventId": "e7f596fced",
+   "title": "Iran says Israel assassinated chemical weapons scientist earlier this month",
+   "theatre": "iran",
+   "tag": "Other",
+   "countries": [
+    "IL",
+    "IR"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Haaretz"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "Iran",
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-30T11:51:21Z",
+   "updated": "2026-12-30T11:51:21Z",
+   "url": "https://www.haaretz.com/middle-east-news/iran/2026-12-30/ty-article/iran-says-israel-responsible-for-strike-killing-chemical-weapons-scientist/000001a2-c6ca-da91-afeb-eedf620a0000"
+  },
+  {
+   "key": "27edee8427",
+   "eventId": "27edee8427",
+   "title": "Iran forces’ gunfire and chases killed 28 Baluch fuel carriers in 2026, rights group says",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "rights group",
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "Partisan media only",
+    "contestChecked": true,
+    "label": "Unverified claim · Partisan media only"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-30T11:34:51Z",
+   "updated": "2026-12-30T11:34:51Z",
+   "url": "https://www.iranintl.com/en/202612302264"
   }
  ]
 }
