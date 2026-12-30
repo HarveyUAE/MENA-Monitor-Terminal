@@ -1,16 +1,54 @@
 {
- "generated": "2026-12-30T05:31:03Z",
+ "generated": "2026-12-30T05:41:11Z",
  "alerts": [
   {
-   "key": "f0fca698a3",
-   "eventId": "f0fca698a3",
-   "title": "Former Israeli PM Netanyahu is refusing to leave the Prime Minister's residence in Jerusalem until security work at his own house is finished, according to Israeli media reports.",
-   "theatre": "levant",
-   "tag": "Politics",
+   "key": "1534fb41d4",
+   "eventId": "1534fb41d4",
+   "title": "Yemen's Houthis say they attacked energy facilities across Saudi Arabia",
+   "theatre": "redsea",
+   "tag": "Conflict",
    "countries": [
-    "IL"
+    "SA",
+    "YE",
+    "US"
    ],
-   "severity": 2,
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Reuters",
+     "Shafaq News"
+    ],
+    "outlets": 4,
+    "origins": 1,
+    "speaker": "Yemen's Houthis",
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to Yemen's Houthis, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-29T21:19:15Z",
+   "updated": "2026-12-30T05:40:16Z",
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/yemens-houthis-say-they-attacked-energy-facilities-across-saudi-arabia"
+  },
+  {
+   "key": "d69d76a69e",
+   "eventId": "d69d76a69e",
+   "title": "Saudi Arabia launches 1,054 strikes on Yemen in one week",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "SA",
+    "YE"
+   ],
+   "severity": 4,
    "evidence": {
     "status": "claimed",
     "newsrooms": 0,
@@ -21,16 +59,82 @@
     "origins": 0,
     "independentCount": 0,
     "provenance": true,
-    "sourceScope": "No independent reporting",
+    "sourceScope": "State media only",
     "contestChecked": true,
-    "label": "Unverified claim · No independent reporting"
+    "label": "Unverified claim · State media only"
    },
    "phase": "breaking",
-   "reason": "breaking",
+   "reason": "severity",
    "label": "",
-   "first": "2026-12-30T05:19:00Z",
-   "updated": "2026-12-30T05:19:00Z",
-   "url": "https://bsky.app/profile/spectatorindexen.bsky.social/post/3n5ugbgzw7o2v"
+   "first": "2026-12-30T05:36:31Z",
+   "updated": "2026-12-30T05:36:31Z",
+   "url": "https://en.mehrnews.com/news/250471/Saudi-Arabia-launches-1-054-strikes-on-Yemen-in-one-week"
+  },
+  {
+   "key": "34b048b29b",
+   "eventId": "34b048b29b",
+   "title": "2 non-compliant oil tankers catch fire near Hormuz: IRGC Navy",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 2,
+    "origins": 0,
+    "speaker": "IRGC Navy",
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "State media only",
+    "contestChecked": true,
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "developing",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-30T05:07:56Z",
+   "updated": "2026-12-30T05:35:34Z",
+   "url": "https://en.mehrnews.com/news/250469/2-violating-oil-tankers-catch-fire-near-Hormuz-IRGC-Navy"
+  },
+  {
+   "key": "8928dca48f",
+   "eventId": "8928dca48f",
+   "title": "Tanker Struck by Unknown Projectile Near Saudi Arabia’s Jizan Refinery",
+   "theatre": "redsea",
+   "tag": "Shipping",
+   "countries": [
+    "GB",
+    "SA"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Reuters",
+     "Arab Times"
+    ],
+    "outlets": 3,
+    "origins": 1,
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 2 newsrooms"
+   },
+   "phase": "developing",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-30T03:57:00Z",
+   "updated": "2026-12-30T05:02:22Z",
+   "url": "https://www.arabtimesonline.com/news/tanker-struck-by-unknown-projectile-near-saudi-arabias-jizan-refinery/"
   },
   {
    "key": "35f47c8f52",
@@ -99,40 +203,6 @@
    "first": "2026-12-30T04:55:25Z",
    "updated": "2026-12-30T04:55:25Z",
    "url": "https://www.jordannews.jo/Section-111/All/Iran-s-Qalibaf-US-Attack-on-Cuba-Seeks-to-Mask-Failures-Against-Iran-60619"
-  },
-  {
-   "key": "8928dca48f",
-   "eventId": "8928dca48f",
-   "title": "Tanker Struck by Unknown Projectile Near Saudi Arabia’s Jizan Refinery",
-   "theatre": "redsea",
-   "tag": "Shipping",
-   "countries": [
-    "GB",
-    "SA"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters",
-     "Arab Times"
-    ],
-    "outlets": 3,
-    "origins": 1,
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 2 newsrooms"
-   },
-   "phase": "developing",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-30T03:57:00Z",
-   "updated": "2026-12-30T04:40:37Z",
-   "url": "https://www.arabtimesonline.com/news/tanker-struck-by-unknown-projectile-near-saudi-arabias-jizan-refinery/"
   },
   {
    "key": "cc80094f8b",
@@ -259,8 +329,8 @@
     "contestChecked": true,
     "label": "Official record"
    },
-   "phase": "breaking",
-   "reason": "breaking",
+   "phase": "sustained",
+   "reason": "material",
    "label": "GCC security",
    "first": "2026-12-30T03:32:29Z",
    "updated": "2026-12-30T03:32:29Z",
@@ -301,41 +371,6 @@
    "first": "2026-12-27T21:39:10Z",
    "updated": "2026-12-30T03:27:35Z",
    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNYVFwYWY4WkcyY2taTjhKZHNwdF9icHNfS24yZVVialhMUEpWUEo1TVFUT3p4ZGo1NjBiYUw4aWUzNm4xNTN1TEdsTW1jb3lrcjR3LXBDLXRKUFpoUzBjc3Z3cENrRjFHLTAxREwwUWY2TDBFUE44OGl0Z1JVY1ZQTVQ5cE1jNDJNWlh5NnJSLThuakdCUGxsNTVfVkhQSzV1UU9rNXdSTjZmTTBmbnZHU2RB?oc=5"
-  },
-  {
-   "key": "1534fb41d4",
-   "eventId": "1534fb41d4",
-   "title": "Yemen's Houthis say they attacked energy facilities across Saudi Arabia",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters",
-     "Shafaq News"
-    ],
-    "outlets": 4,
-    "origins": 1,
-    "speaker": "Yemen's Houthis",
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to Yemen's Houthis, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-29T21:19:15Z",
-   "updated": "2026-12-30T02:03:43Z",
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/yemens-houthis-say-they-attacked-energy-facilities-across-saudi-arabia"
   },
   {
    "key": "d34cc2624a",
@@ -434,38 +469,6 @@
    "first": "2026-12-29T23:00:00Z",
    "updated": "2026-12-29T23:00:00Z",
    "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNdC1kdU5qcXFYMlluQWV1a29NTXhiaGZaTmRuZ214bDRnRENUQnhuTWdrUnFTX2dCcEhFTGplcVJiRXFpeXpVVnF0ckRyanFHaUUtc0hhV043cWZKRGh2Y3Z3MUhwSlluVGVETm1jdC14SGVaZW1TY1dqVjlQMHNMRzQteTYxc2hNNnRaM1VOd0xFck93b092c1k4N3N2OVk?oc=5"
-  },
-  {
-   "key": "d1784d9542",
-   "eventId": "d1784d9542",
-   "title": "Our canal, pipeline, and ports took the traffic in 2026 as Hormuz closed",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "EG"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "EnterpriseAM"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-29T22:00:00Z",
-   "updated": "2026-12-29T22:00:00Z",
-   "url": "https://enterpriseam.com/egypt/2026/12/30/our-canal-pipeline-and-ports-took-the-traffic-in-2026-as-hormuz-closed/"
   },
   {
    "key": "164334f694",
