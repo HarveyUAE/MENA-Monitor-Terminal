@@ -102,7 +102,8 @@ async function openDesk(page) {
         text: document.getElementById('todayChanges').textContent,
         titles: window.MenaChanges.items().map(i => i.title), reviewedAt: window.MenaChanges.reviewedAt(),
       }));
-      check(!/last 24 hours/i.test(firstVisit.text) && firstVisit.reviewedAt === null &&
+      // The heading already gives the window, so no line repeats it. On a quiet day the panel says that nothing has moved in it.
+      check(!/changes in the last 24 hours/i.test(firstVisit.text) && firstVisit.reviewedAt === null &&
         firstVisit.titles.includes('Recent UKMTO advisory') && !firstVisit.titles.includes('Old UKMTO advisory'),
       'desktop: first visit uses a 24-hour window independent of wire catch-up time');
       await openRest(page);
