@@ -25,8 +25,11 @@ const REDSEA = CUR_SCEN.redsea || { base: 49, esc: 37, settle: 14 };
 // Kuwait's security score, two points from the published one, which a review can change on any day.
 const CUR_KW = (() => { try { return Number(JSON.parse(fs.readFileSync(ROOT_DIR + '/data/desk.json', 'utf8')).cols.scorecards.find(r => r[0] === 'latest')[1].countries.find(c => c.id === 'KW').security); } catch { return 7; } })();
 const SEEN_KW = CUR_KW > 2 ? CUR_KW - 2 : CUR_KW + 2;
+// Kuwait's risk level as last seen, one below today's (or above, at 1).
+const CUR_KWL = (() => { try { return JSON.parse(fs.readFileSync(ROOT_DIR + '/data/desk.json', 'utf8')).cols.snapshot.find(r => r[0] === 'latest')[1].states.KW.level; } catch { return 0; } })();
+const SEEN_KWL = CUR_KWL > 1 ? CUR_KWL - 1 : CUR_KWL + 1;
 const SEEN = { at: Date.now() - 6 * 3600e3, scen: { iran: { base: 48, esc: SEEN_ESC, settle: 22 }, redsea: Object.fromEntries(Object.entries(REDSEA).map(([id, p]) => [id, nudge(p)])) }, scores: { KW: { o: 5.0, security: SEEN_KW } },
-  theatres: {}, choke: {}, regwire: [], records: [], alerts: [], cal: [] };
+  theatres: {}, states: { KW: SEEN_KWL }, choke: {}, regwire: [], records: [], alerts: [], cal: [] };
 const LAST_DAY_RECORDS = [
   { id: '11111111111111111111', title: 'Recent UKMTO advisory', hours: 2 },
   { id: '22222222222222222222', title: 'Old UKMTO advisory', hours: 30 },
@@ -144,6 +147,7 @@ async function openDesk(page) {
     const rows = await page.$$eval('#todayChanges .chg-row', els => els.map(e => ({ t: e.textContent.replace(/\s+/g, ' ').trim(), prov: e.dataset.prov, type: e.dataset.type })));
     check(rows.some(r => r.type === 'scen' && new RegExp(SEEN_ESC + '.*' + CUR_ESC + '%').test(r.t)), `${name}: seeded esc ${SEEN_ESC} -> current % listed`);
     check(rows.some(r => /Kuwait security/.test(r.t) && new RegExp(`${SEEN_KW}.*${CUR_KW}`).test(r.t)), `${name}: seeded Kuwait security ${SEEN_KW} -> ${CUR_KW} listed`);
+    if (CUR_KWL) check(rows.some(r => r.type === 'level' && /Kuwait risk level/.test(r.t) && new RegExp(`${SEEN_KWL}.*${CUR_KWL}`).test(r.t)), `${name}: a move in Kuwait's own risk level is listed`);
     check(!rows.some(r => r.type === 'scen' && /Red Sea/.test(r.t)), `${name}: a 1 point move inside the same ICD 203 band is not a change`);
     const graded = await page.$$eval('#todayChanges .chg-row[data-type="scen"]', els => els.map(e => e.querySelector('.chg-grade')?.textContent || ''));
     check(graded.length > 0 && graded.every(g => /^[A-F][1-6]$/.test(g)), `${name}: scenario rows carry their evidence grade (${graded.join(',')})`);

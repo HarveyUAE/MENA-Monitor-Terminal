@@ -1722,6 +1722,21 @@ def test_podcast_roundups_dropped_by_wire_noise_or_summary():
         assert kept == []
 
 
+def test_danger_told_without_a_strike_word_is_serious():
+    from fetch_feeds import severity_of
+    want = {4: ["Saudi air defences down UAVs over Jazan", "Projectile lands near Duqm port", "Debris falls on homes in Doha suburb", "Kuwait airspace closed until further notice",
+                "Houthi projectile hits Riyadh skyscraper, Saudi officials say"],
+            3: ["Sirens sound across Bahrain", "US embassy in Manama tells citizens to shelter in place", "US embassy urges Americans to leave Bahrain immediately",
+                "Britain advises against all travel to Kuwait", "Residents told to stay indoors in Dammam", "QatarEnergy declares force majeure", "Israeli army orders residents of Tyre to evacuate"],
+            1: ["Kuwait activates civil defence sirens in drill", "Bahrain tests warning sirens on Monday", "UK lifts advice against travel to Oman", "Qatar reopens airspace",
+                "Iraqi MPs call on US forces to leave", "UN rights chief appalled by US order for Somali refugees to leave", "Residents told to leave as wildfire nears Antalya",
+                "Saudi air defence drill concludes"]}
+    for level, titles in want.items():
+        for title in titles:
+            assert severity_of(title) == level, title
+    assert severity_of("Why embassies tell citizens to leave") <= 2
+
+
 def test_reaction_rhetoric_severity_and_synonym_clustering():
     a = "Iran's security chief promises revenge for 'hasty assassinations'"
     b = "Iran vows 'painful revenge' after deadly explosion, accuses enemies of 'hasty assassinations'"

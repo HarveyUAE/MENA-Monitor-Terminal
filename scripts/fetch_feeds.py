@@ -2733,6 +2733,40 @@ GULF_TARGET = re.compile(
     r"Qatar\w*|Doha|Ras Laffan|Kuwait\w*|Bahrain\w*|Manama|Oman\w*|Muscat|Duqm|Aramco|ADNOC|GCC|Gulf (?:states|shipping|waters))\b", re.I)
 
 
+# Danger told without a strike word: the defences firing, things falling, people told to take cover or leave.
+DEFENCE_ACT = re.compile(
+    r"\bair defen[cs]es?(?: (?:systems?|forces?|units?|batter(?:y|ies)))? (?:\w+ )?(?:engag|down|shoot|shot|repel|respon|destroy|confront|thwart|deal|activat|fir)\w*"
+    r"|\b(?:downs?|downed|shoots? down|shot down|destroy(?:s|ed)?|engag(?:es|ed)|repel(?:s|led)?|thwart(?:s|ed)?)\b.{0,30}\b(?:uavs?|unmanned aircraft|projectiles?|hostile (?:targets?|objects?|aircraft))\b"
+    r"|\b(?:projectiles?|shrapnel|debris|uavs?)\b.{0,30}\b(?:lands?|landed|falls?|fell|falling|crash(?:es|ed)?|rains?|hits?|injur\w*|damag\w*)\b"
+    r"|\bairspace\b.{0,25}\b(?:closed|shut|shuts|closes|closure)\b", re.I)
+TAKE_COVER = re.compile(
+    r"\bsirens?\b.{0,25}\b(?:sounds?|sounded|sounding|heard|wail\w*|blar\w*|activated|triggered|go(?:es)? off|went off)\b|\b(?:sound|activat|trigger)\w*\b.{0,20}\bsirens?\b"
+    r"|\bshelter(?:ing)? in place\b|\b(?:take|seek) (?:shelter|cover)\b|\b(?:stay|remain) (?:indoors|inside|at home)\b"
+    r"|\b(?:urg|t[eo]l[ld]|order|advis|warn|call|ask)\w*\b.{0,45}\bto (?:leave|depart|evacuate|get out)\b"
+    r"|\bleave (?:immediately|now)\b"
+    r"|\b(?:advis\w+|warns?|warned) (?:\w+ ){0,2}against (?:all |all but essential |non-essential |any )?travel\b|\bdo not travel\b|\bforce majeure\b", re.I)
+# Not danger now: exercises, planned tests, weather and illness, or a warning taken back.
+NO_ALARM = re.compile(
+    r"\b(?:drills?|exercises?|simulat\w*|rehears\w*|tests?|tested|testing|false alarm|by mistake|lift(?:s|ed|ing)?|eas(?:es|ed|ing)|reopen\w*|resum\w*|cancel\w*|"
+    r"weather|storms?|rain|rains|rainfall|floods?|flooding|wildfires?|quake|earthquake|gas leak|fog|dust|sandstorms?|heat|heatwave|cyclone|covid\S*|flu|virus|space|rocket launch|satellite|asteroid|meteor\w*)\b", re.I)
+
+
+LEAVE = re.compile(r"\bto (?:leave|depart|evacuate|get out)\b", re.I)
+AT_RISK = re.compile(r"\b(?:citizens?|nationals?|residents?|americans?|britons?|expats?|expatriates|civilians?|people|public|families|staff|workers|passengers|travell?ers|tourists?|visitors|villagers?|inhabitants|households)\b", re.I)
+
+
+def alarm_level(text):
+    """3 when people are told to take cover or leave, 4 when defences fire or something falls on the Gulf."""
+    if NO_ALARM.search(text):
+        return 1
+    if DEFENCE_ACT.search(text):
+        return 4 if GULF_TARGET.search(text) else 3
+    cover, leave = TAKE_COVER.search(text), LEAVE.search(text)
+    if cover and leave and leave.end() == cover.end() and not AT_RISK.search(text[:leave.start()]):   # "calls on US troops to leave" is politics
+        return 1
+    return 3 if cover else 1
+
+
 AS_CLAUSE = re.compile(
     r"\s*,?\s+as\s+(?!well as\b|many as\b|much as\b|part of\b|of\b|soon as\b|long as\b|far as\b|a result\b|expected\b|planned\b)"
     r"(?=(?:\S+\s+){2,}\S).*$", re.I)
@@ -2820,6 +2854,8 @@ def severity_of(title, summary="", theatre="", label="", gr=""):
         level = min(level, 3)
     if GOODS_SMUGGLING.search(text) and not ARMS.search(text):
         level = min(level, 2)
+    if not retrospective_feature(full) and not RETROSPECTIVE.search(text):   # an embassy that "urges" its citizens to leave is no mere reaction
+        level = max(level, alarm_level(text))
     if label == "analysis" or ANALYSIS_TITLE.search(text) or (STATEMENT_ONLY.search(text) and not casualty_count(text)):
         level = min(level, 2)
     return max(1, min(5, level))

@@ -752,6 +752,8 @@ def state_levels(old, evidence, models, now, used, store, snapshot):
         # Calm needs the model to have read the reports and found nothing, not a missing or a rejected answer.
         calm = bool(answered and rows and (claim == 1 and refs or claim is None and not any(alarming(row) for row in rows)))
         level = assessed["level"] or (1 if calm else None)
+        if level == 1 and any(alarming(row) for row in refs):   # calm cannot rest on a report of harm
+            level = None
         if level is None:   # nothing to rate it on, which is not calm: its last rating stands, under its own date, while the page still shows it
             at = _parse_ts(prior.get("assessedAt"))
             if prior.get("level") and at and now - at < timedelta(days=3):

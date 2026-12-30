@@ -12,6 +12,7 @@
   const DIMS = ["political", "security", "macro", "fx", "energy", "credit"];
   const LADDER = ["open", "conditional", "restricted", "closed"];
   const REFRESH_MS = 5 * 60 * 1000;
+  const STATE_NAMES = { AE: "UAE", SA: "Saudi Arabia", QA: "Qatar", KW: "Kuwait", BH: "Bahrain", OM: "Oman", YE: "Yemen" };
   const FIRST_VISIT_MS = 24 * 60 * 60 * 1000;
   const COLLAPSED_ROWS = 9, COLLAPSED_PHONE = 8;
   const MAX_WIRE_CHANGES = 5;
@@ -94,7 +95,7 @@
   }
 
   function buildCurrent(desk, situation, feed, alerts) {
-    const cur = { scen: {}, scores: {}, theatres: {}, choke: {}, regwire: [], records: [], wire: [], alerts: [], cal: [], meta: {}, desk: !!desk };
+    const cur = { scen: {}, scores: {}, theatres: {}, states: {}, choke: {}, regwire: [], records: [], wire: [], alerts: [], cal: [], meta: {}, desk: !!desk };
     cur.meta.deskAsOf = desk?.asOf || "";
     for (const [id, set] of deskRows(desk, "scenarios")) {
       const cases = {};
@@ -132,6 +133,11 @@
       if (Date.now() - ts(t.assessedAt || snap.levelsAssessedAt || snap.updated || snap.asOf) > 72 * 3600e3) { cur.meta.levelsEnded = true; continue; }   // LEVELS_END in index.html
       const level = num(t.level);
       if (level != null) cur.theatres[id] = { level, trend: t.trend || "", prev: num(t.prev), changedAt: t.changedAt || "" };
+    }
+    // The countries rated one by one; Iran and Iraq are theatres above.
+    for (const [id, s] of Object.entries(obj(snap?.states))) {
+      const level = num(s?.level);
+      if (level != null && Date.now() - ts(s.assessedAt) <= 72 * 3600e3) cur.states[id] = { level, prev: num(s.prev), changedAt: s.changedAt || "" };
     }
     for (const [id, c] of Object.entries(obj(snap?.chokepoints))) {
       if (!MenaCountryRisk.routeReading(snap,id).value) continue;
@@ -220,6 +226,7 @@
         const n = Object.values(cur.theatres).filter(t => t.level >= 5).length;
         return cur.meta.levelsEnded && !(String(op)[0] === ">" && cmp(n, op, x)) ? null : n;
       }
+      if (p[0] === "level") return (cur.states[p[1]] || cur.theatres[{ IR: "iran", IQ: "iraq" }[p[1]]])?.level ?? null;
       if (p[0] === "choke") { const c = cur.choke[p[1]]; const i = LADDER.indexOf(c?.ladder); return i < 0 ? null : i + 1; }
       if (p[0] === "kw") {
         const k = p.slice(1).join(":").toLowerCase(), t0 = Date.now() - 864e5;
@@ -254,6 +261,7 @@
       scen,
       scores: Object.fromEntries(Object.entries(cur.scores).map(([id, r]) => [id, { ...r }])),
       theatres: Object.fromEntries(Object.entries(cur.theatres).map(([id, t]) => [id, { level: t.level, trend: t.trend }])),
+      states: Object.fromEntries(Object.entries(cur.states).map(([id, s]) => [id, s.level])),
       choke: Object.fromEntries(Object.entries(cur.choke).map(([id, c]) => [id, c.ladder || c.status])),
       regwire: cur.regwire.map(r => r.id),
       records: cur.records.flatMap(r => [r.id, ...arr(r.mergedIds)]),
@@ -391,6 +399,19 @@
       });
     }
 
+    /* country levels */
+    for (const [id, s] of Object.entries(cur.states)) {
+      const moved = s.prev != null && s.prev !== s.level;
+      const before = seen?.states ? num(seen.states[id]) : moved && ts(s.changedAt) > (seen ? ts(seen.at) : cutoff) ? s.prev : null;
+      if (before == null || before === s.level) continue;
+      const name = STATE_NAMES[id] || id;
+      add({
+        type: "level", key: `level:${id}`, severity: s.level > before ? Math.max(3, Math.min(5, s.level)) : 2,
+        title: `${name} risk level`, label: name, before: String(before), after: String(s.level), dir: s.level > before ? "worse" : "better",
+        href: "#overview/" + name.toLowerCase().replace(/ /g, "-"), at: ts(s.changedAt) || cur.meta.snapAsOf, prov: { kind: "automated", asOf: cur.meta.snapAsOf }, tag: name,
+      });
+    }
+
     /* chokepoint ladder */
     for (const [id, c] of Object.entries(cur.choke)) {
       let before = null;
@@ -491,7 +512,7 @@
 
     /* watchlist boost */
     for (const item of items) item.watch = watchHit(item);
-    const TYPE_RANK = { scen: 0, score: 1, choke: 2, theatre: 3, alert: 4, record: 5, wire: 6, reg: 7, cal: 8 };
+    const TYPE_RANK = { scen: 0, score: 1, choke: 2, theatre: 3, level: 3, alert: 4, record: 5, wire: 6, reg: 7, cal: 8 };
     /* A move in a level, a strait, a scenario or a score comes before single reports; then newest first. Severity and the
        watchlist break ties only. Routine reports are not changes. */
     const kept = items.filter(i => i.type !== "wire" || i.severity > 1 || i.watch); items.length = 0; items.push(...kept);
@@ -576,8 +597,8 @@
   }
 
   /* ---------- change log render ---------- */
-  const MOVES = new Set(["theatre", "choke", "scen", "score"]);
-  const TYPE_LABEL = { scen: "Scenario", score: "Score", theatre: "Level change", choke: "Chokepoint", record: "Official", wire: "New", reg: "Regulator", alert: "Alert", cal: "Date" };
+  const MOVES = new Set(["theatre", "level", "choke", "scen", "score"]);
+  const TYPE_LABEL = { scen: "Scenario", score: "Score", theatre: "Level change", level: "Level change", choke: "Chokepoint", record: "Official", wire: "New", reg: "Regulator", alert: "Alert", cal: "Date" };
   // News severity is a word everywhere: 1 to 5 is the risk level, and one number must not mean two things.
   const SEV_WORD = { 1: "Routine", 2: "Notable", 3: "Significant", 4: "Serious", 5: "Critical" };
   const DIR_WORD = { worse: "risk up", better: "risk down", neutral: "" };

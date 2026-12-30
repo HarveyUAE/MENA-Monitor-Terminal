@@ -349,14 +349,16 @@ for (const [name, vp, mobile, limit, delay] of [['desktop', { width: 1440, heigh
   await page.close(); await ctx.close();
 }
 // News and Markets open steady too: their lists and tables draw into space that is already held for them.
-for (const [view, ready] of [['wires', '#feed .sc'], ['markets', '#markets table, [data-view="markets"] table']]) {
+for (const [view, ready] of [['wires', '#feed .sc'], ['markets', '#markets table, [data-view="markets"] table'],
+  ...['markets/indices', 'markets/commodities', 'markets/breakevens', 'markets/chokepoints', 'map', 'scenarios', 'theatres', 'exposure', 'scorecards', 'brief', 'reports', 'signals', 'alerts'].map(v => [v, 'html:not([data-settling])'])]) {
   for (const [name, vp, mobile, limit] of [['desktop', { width: 1440, height: 900 }, false, 0.1], ['mobile', { width: 390, height: 844 }, true, 0.1]]) {
     const ctx = await makeContext({ vp, mobile });
     const page = await ctx.newPage();
     await page.addInitScript(CLS_PROBE);
     await page.goto(BASE + '#' + view, { waitUntil: 'load' });
     await page.locator(ready).first().waitFor({ timeout: 20000 }).catch(() => {});
-    await page.waitForTimeout(4000);
+    await page.waitForTimeout(ready.startsWith('html') ? 1500 : 4000);
+    check(!(await page.evaluate(() => document.documentElement.hasAttribute('data-settling'))), `first load: ${view} ${name} is shown`);
     const { cls, shifts } = await page.evaluate(() => ({ cls: window.__cls, shifts: window.__shifts }));
     const worst = shifts.sort((a, b) => b[1] - a[1]).slice(0, 4).map(s => `${s[1].toFixed(3)}@${s[0]}ms ${s[2]}`).join(' | ');
     check(cls < limit, `layout shift: ${view} ${name} cold-load CLS ${cls.toFixed(3)} (limit ${limit})${cls >= 0.02 ? ' worst: ' + worst : ''}`);
