@@ -35,6 +35,7 @@ WEAK = {"state", "partisan", "aggregator", "social"}
 MONTHS = {name: n for n, names in enumerate(
     ("january jan", "february feb", "march mar", "april apr", "may", "june jun", "july jul", "august aug",
      "september sept sep", "october oct", "november nov", "december dec"), 1) for name in names.split()}
+FULL = {"january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"}
 MONTH = "(?:" + "|".join(sorted(MONTHS, key=len, reverse=True)) + r")\b\.?"
 DAY = r"\d{1,2}(?:st|nd|rd|th)?"
 DATE = re.compile(rf"(?<![\d.,])(?:(?P<d1>{DAY})(?: of)? (?P<m1>{MONTH})|(?P<m2>{MONTH}) (?P<d2>{DAY})\b(?![:.]\d))(?:,? (?P<y>\d{4})\b)?", re.I)
@@ -74,7 +75,7 @@ def sentences(text):
         for m in re.finditer(r"[.!?][\"”’')]*\s+(?=[\"“‘'(]?[A-Z0-9])", part):
             word = re.search(r"([\w.]+)$", part[start:m.start()])
             if part[m.start()] == "." and word and (re.fullmatch(r"(?:\w\.)*\w|Mr|Mrs|Ms|Dr|St|Gen|Lt|Col|Sen|Rep|Gov|No", word[1])
-                                                    and not word[1].isdigit() or word[1].lower() in MONTHS and word[1].lower() != "may"):
+                                                    and not word[1].isdigit() or word[1].lower() in MONTHS and word[1].lower() not in FULL):
                 continue
             out.append(part[start:m.end()].strip())
             start = m.end()
