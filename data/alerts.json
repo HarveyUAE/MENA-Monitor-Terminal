@@ -1,12 +1,45 @@
 {
- "generated": "2026-12-30T12:01:10Z",
+ "generated": "2026-12-30T12:09:47Z",
  "alerts": [
+  {
+   "key": "df84884a95",
+   "eventId": "df84884a95",
+   "title": "Hezbollah military chief attended engagement party before fatal Israeli strike, report says",
+   "theatre": "lebanon",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "LB"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Jerusalem Post"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-30T12:07:21Z",
+   "updated": "2026-12-30T12:07:21Z",
+   "url": "https://www.jpost.com/middle-east/article-919818"
+  },
   {
    "key": "5f64d515b2",
    "eventId": "5f64d515b2",
    "title": "Iran accuses Israel of assassinating scientist killed in truck explosion near Tehran",
    "theatre": "iran",
-   "tag": "Other",
+   "tag": "Conflict",
    "countries": [
     "IL",
     "IR"
@@ -21,7 +54,7 @@
      "The Jerusalem Post",
      "Ynetnews"
     ],
-    "outlets": 2,
+    "outlets": 3,
     "origins": 0,
     "speaker": "Iran",
     "independentCount": 2,
@@ -35,6 +68,42 @@
    "first": "2026-12-30T11:43:46Z",
    "updated": "2026-12-30T11:56:42Z",
    "url": "https://www.jpost.com/middle-east/iran-news/article-919816"
+  },
+  {
+   "key": "a3fd2541cf",
+   "eventId": "8928dca48f",
+   "title": "Tanker at Aramco refinery struck by projectile, UKMTO says",
+   "theatre": "redsea",
+   "tag": "Shipping",
+   "countries": [
+    "SA",
+    "GB",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 9,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The National",
+     "Arab News"
+    ],
+    "outlets": 10,
+    "origins": 1,
+    "speaker": "UKMTO",
+    "independentCount": 9,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to UKMTO, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-29T22:20:24Z",
+   "updated": "2026-12-30T11:56:12Z",
+   "url": "https://www.thenationalnews.com/news/mena/2026/12/30/tanker-at-aramco-refinery-struck-by-projectile-ukmto-says/"
   },
   {
    "key": "8c6950990b",
@@ -331,42 +400,6 @@
    "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNTHNtRlVpUXdoc2ZGcmRVS09Jc3NmVDR0clJSeFFXSlIwanRGUGVGNW1FUmNudkk1UkllZ3dDdnF6WTVvQzZ5TlhQcHIta1BnVkpyUnVBQkRfS1ZuajBPWFdrYUlVdVpGSk1semVUX1Jna2llQW5WMVdtR3BFSUxHaFgxcjR1ckhfTGZJUVJXTy1aNWF5Sy1UMTJ2TjY3N1hBV3hYOXExSzFpVk0?oc=5"
   },
   {
-   "key": "a3fd2541cf",
-   "eventId": "8928dca48f",
-   "title": "Tanker at Aramco refinery struck by projectile, UKMTO says",
-   "theatre": "redsea",
-   "tag": "Shipping",
-   "countries": [
-    "SA",
-    "GB",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 8,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The National",
-     "Arab News"
-    ],
-    "outlets": 9,
-    "origins": 1,
-    "speaker": "UKMTO",
-    "independentCount": 8,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to UKMTO, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-29T22:20:24Z",
-   "updated": "2026-12-30T11:05:56Z",
-   "url": "https://www.thenationalnews.com/news/mena/2026/12/30/tanker-at-aramco-refinery-struck-by-projectile-ukmto-says/"
-  },
-  {
    "key": "99eedbe23e",
    "eventId": "99eedbe23e",
    "title": "Iraq accuse no party of attacks on oil tankers",
@@ -528,6 +561,39 @@
    "first": "2026-12-30T10:52:48Z",
    "updated": "2026-12-30T10:52:48Z",
    "url": "https://shafaq.com/en/Economy/Iraq-seeks-to-boost-industry-cut-imports"
+  },
+  {
+   "key": "80cfd72b62",
+   "eventId": "80cfd72b62",
+   "title": "UK voices concern over RSF offensive into eastern Sudan from Ethiopian territory",
+   "theatre": "sudan",
+   "tag": "Conflict",
+   "countries": [
+    "ET",
+    "GB",
+    "SD"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "State media only",
+    "contestChecked": true,
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-30T10:50:46Z",
+   "updated": "2026-12-30T10:50:46Z",
+   "url": "https://www.aa.com.tr/en/europe/uk-voices-concern-over-rsf-offensive-into-eastern-sudan-from-ethiopian-territory/4175690"
   },
   {
    "key": "f78f8f8dde",
@@ -923,73 +989,6 @@
    "first": "2026-12-30T10:16:06Z",
    "updated": "2026-12-30T10:16:06Z",
    "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPUWRJclY4R0hsTlhaMEtfV3V4c1g0NHlBMWJTell6ZEVtNHVnME0xNUd2dlR0N0JaVk5uWURWbS1YUTc0ZUVRZEc0ZXpOUXJ1UXZ4UE5RUVluSHUwc2hwbDdTaHo4UzdmYmVPNnhRdS1BeGR4VlYtcWEwdWljZ0MtLXVhZjBWOS1Dc3NfWW1DTkpmcVUxWTAzaFVCUm1zTjVVN0ZvTlZwYnlZN0toTTRTSTVwdXdpZmx1MXByUl83dXdzLTQ?oc=5"
-  },
-  {
-   "key": "22b5eb880f",
-   "eventId": "22b5eb880f",
-   "title": "SAF-RSF clashes along Sudan-Ethiopia border displace people from Gallabat",
-   "theatre": "sudan",
-   "tag": "Conflict",
-   "countries": [
-    "ET",
-    "SD"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Radio Tamazuj"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-30T10:15:00Z",
-   "updated": "2026-12-30T10:15:00Z",
-   "url": "https://www.radiotamazuj.org/en/news/article/saf-rsf-clashes-along-sudan-ethiopia-border-displace-people-from-gallabat"
-  },
-  {
-   "key": "8624f339a7",
-   "eventId": "8624f339a7",
-   "title": "Israel detains Palestinian American citizen, drawing backlash from U.S. Democrats",
-   "theatre": "levant",
-   "tag": "Other",
-   "countries": [
-    "IL",
-    "PS",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Haaretz"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-30T10:13:07Z",
-   "updated": "2026-12-30T10:13:07Z",
-   "url": "https://www.haaretz.com/israel-news/2026-12-30/ty-article/.premium/israels-detention-of-u-s-citizen-draws-backlash-from-democratic-lawmakers/000001a2-c60a-da91-afeb-ee9fdc8c0000"
   }
  ]
 }
