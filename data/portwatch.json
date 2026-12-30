@@ -1,43 +1,50 @@
 {
-  "checked": "2026-12-29T10:45:44+00:00",
-  "ok": false,
+  "checked": "2026-12-30T02:45:48+00:00",
+  "ok": true,
   "crossings": {
     "source": "hormuz.data-tracking.net",
     "url": "https://hormuz.data-tracking.net/",
-    "through": "2026-12-28",
-    "prior": 155,
-    "current": 206,
-    "checked": "2026-12-29T10:45:44+00:00",
+    "through": "2026-12-29",
+    "prior": 158,
+    "current": 198,
+    "checked": "2026-12-30T02:45:48+00:00",
     "day": {
-      "total": 23,
+      "total": 24,
       "inbound": 13,
-      "outbound": 10,
-      "to": "2026-12-29T10:31:25+00:00"
+      "outbound": 11,
+      "to": "2026-12-30T02:31:22+00:00"
     }
   },
   "oilOut": {
-    "through": "2026-12-28",
-    "current": 1322378,
-    "tankers": 14
+    "through": "2026-12-29",
+    "current": 1370985,
+    "tankers": 16
   },
   "gasOut": {
-    "through": "2026-12-28",
+    "through": "2026-12-29",
     "current": 165673,
     "ships": 4
   },
   "dryCargo": {
-    "through": "2026-12-28",
-    "current": 103,
-    "tonsIn": 1137129,
-    "tonsOut": 1133864
+    "through": "2026-12-29",
+    "current": 94,
+    "tonsIn": 1019850,
+    "tonsOut": 1061070
   },
   "fujairah": {
-    "through": "2026-12-28",
-    "current": 1044600,
+    "through": "2026-12-29",
+    "current": 1042168,
     "loadings": 6,
-    "prior": 2490848,
-    "priorLoadings": 10,
+    "prior": 2335831,
+    "priorLoadings": 9,
     "ships": [
+      {
+        "name": "C. CHALLENGER",
+        "flag": "KR",
+        "barrels": 2186421,
+        "left": "2026-12-29",
+        "to": "KRUSN"
+      },
       {
         "name": "KARACHI",
         "flag": "PK",
@@ -86,128 +93,121 @@
         "barrels": 1146986,
         "left": "2026-12-18",
         "to": "MY PGG FOR ORDER"
-      },
-      {
-        "name": "XIN MAO YANG",
-        "flag": "SG",
-        "barrels": 2141778,
-        "left": "2026-12-18",
-        "to": "JIE YANG"
       }
     ],
     "usual": 1200000,
     "atSea": {
-      "current": 658576,
-      "transfers": 3
+      "current": 343853,
+      "transfers": 2
     }
   },
   "babCrossings": {
-    "through": "2026-12-28",
-    "current": 303
+    "through": "2026-12-29",
+    "current": 307
   },
   "ports": {
-    "through": "2026-12-18",
+    "through": "2026-12-25",
     "year": 2025,
     "rows": [
       {
         "name": "Jebel Ali",
         "group": "Inside Hormuz",
-        "current": 39,
-        "prior": 28,
+        "current": 34,
+        "prior": 39,
         "usual": 177
       },
       {
         "name": "Dammam",
         "group": "Inside Hormuz",
-        "current": 20,
-        "prior": 9,
+        "current": 12,
+        "prior": 20,
         "usual": 39
       },
       {
         "name": "Hamad",
         "group": "Inside Hormuz",
         "current": 12,
-        "prior": 8,
+        "prior": 12,
         "usual": 23
       },
       {
         "name": "Ras Laffan",
         "group": "Inside Hormuz",
-        "current": 8,
-        "prior": 1,
+        "current": 2,
+        "prior": 8,
         "usual": 33
       },
       {
         "name": "Umm Qasr",
         "group": "Inside Hormuz",
-        "current": 22,
-        "prior": 18,
+        "current": 20,
+        "prior": 22,
         "usual": 61
       },
       {
         "name": "Bandar Abbas (Shahid Rajaee)",
         "group": "Inside Hormuz",
-        "current": 2,
-        "prior": 3,
+        "current": 1,
+        "prior": 2,
         "usual": 20
       },
       {
         "name": "Fujairah",
         "group": "Outside Hormuz",
-        "current": 44,
-        "prior": 36,
+        "current": 42,
+        "prior": 44,
         "usual": 73
       },
       {
         "name": "Khor Fakkan",
         "group": "Outside Hormuz",
-        "current": 12,
-        "prior": 11,
+        "current": 10,
+        "prior": 13,
         "usual": 8
       },
       {
         "name": "Sohar",
         "group": "Outside Hormuz",
-        "current": 37,
-        "prior": 36,
+        "current": 28,
+        "prior": 37,
         "usual": 46
       },
       {
         "name": "Salalah",
         "group": "Outside Hormuz",
-        "current": 36,
-        "prior": 40,
+        "current": 32,
+        "prior": 36,
         "usual": 30
       },
       {
         "name": "Jeddah",
         "group": "Red Sea",
-        "current": 14,
-        "prior": 21,
+        "current": 10,
+        "prior": 14,
         "usual": 59
       }
     ]
   },
-  "through": "2026-12-20",
+  "through": "2026-12-27",
   "rows": [
     {
       "name": "Strait of Hormuz",
       "prior": 26,
-      "current": 26,
+      "current": 17,
       "usual": 599,
       "usualYear": 2025
     },
     {
       "name": "Bab el-Mandeb Strait",
-      "prior": 184,
-      "current": 200,
+      "prior": 200,
+      "current": 191,
       "usual": 518,
       "usualYear": 2023
     },
     {
       "name": "Suez Canal",
-      "prior": 298,
-      "current": 301,
+      "prior": 301,
+      "current": 313,
       "usual": 516,
       "usualYear": 2023
     }

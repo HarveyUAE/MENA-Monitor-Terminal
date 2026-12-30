@@ -71,22 +71,39 @@
   },
   "2026-12-29": {
    "analysis|openai/gpt-6.1-terra|openai-flex": {
-    "calls": 3,
-    "in": 30013,
-    "out": 17533
+    "calls": 7,
+    "in": 68921,
+    "out": 39557
    },
    "digest|openai/gpt-6-luna|openai": {
-    "calls": 3,
-    "in": 18686,
-    "out": 5308
+    "calls": 7,
+    "in": 43862,
+    "out": 15537
+   },
+   "check|openai/gpt-6-luna|openai": {
+    "calls": 2,
+    "in": 2969,
+    "out": 546
+   }
+  },
+  "2026-12-30": {
+   "analysis|openai/gpt-6.1-terra|openai-flex": {
+    "calls": 1,
+    "in": 9628,
+    "out": 4824
+   },
+   "digest|openai/gpt-6-luna|openai": {
+    "calls": 1,
+    "in": 6981,
+    "out": 2507
    },
    "check|openai/gpt-6-luna|openai": {
     "calls": 1,
-    "in": 1663,
-    "out": 422
+    "in": 1427,
+    "out": 213
    }
   }
  },
  "refusedSince": "2026-12-25T06:02:27+00:00",
- "openaiLastReply": "2026-12-29T09:31:39+00:00"
+ "openaiLastReply": "2026-12-30T02:31:50+00:00"
 }
