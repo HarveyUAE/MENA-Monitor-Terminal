@@ -1,10 +1,24 @@
 {
  "shots": [
   {
-   "hash": "markets/chokepoints",
+   "hash": "markets",
+   "w": 1440,
+   "name": "overview-1440"
+  },
+  {
+   "hash": "markets",
    "w": 390,
-   "name": "chokepoints-open-390",
-   "js": "document.querySelectorAll('.view:not([hidden]) details').forEach(d=>d.open=true)"
+   "name": "overview-390"
+  },
+  {
+   "hash": "markets/commodities",
+   "w": 390,
+   "name": "commodities-390"
+  },
+  {
+   "hash": "markets/commodities",
+   "w": 1440,
+   "name": "commodities-1440"
   },
   {
    "hash": "markets/chokepoints",
@@ -17,26 +31,20 @@
    "name": "chokepoints-390"
   },
   {
-   "hash": "markets",
-   "w": 390,
-   "name": "overview-390"
-  },
-  {
-   "hash": "markets",
+   "hash": "markets/commodities",
    "w": 1440,
-   "name": "overview-1440"
-  },
-  {
-   "hash": "markets/chokepoints",
-   "w": 1440,
-   "name": "chokepoints-open-1440",
-   "js": "document.querySelectorAll('.view:not([hidden]) details').forEach(d=>d.open=true)"
+   "name": "fx-1440",
+   "js": "(()=>{const s=document.getElementById('commodityFilter');s.value='fx';s.dispatchEvent(new Event('change'))})()"
   }
  ],
  "smokes": [
+  "workspaces_smoke",
+  "quote_integrity_smoke",
+  "landing_visuals_smoke",
+  "market_study_smoke",
   "signals_smoke",
-  "workspaces_smoke"
+  "desk_smoke"
  ],
  "ref": "claude/markets-overview",
- "id": "1798601831b"
+ "id": "1798602584b"
 }
