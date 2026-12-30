@@ -1,6 +1,74 @@
 {
- "generated": "2026-12-30T05:46:09Z",
+ "generated": "2026-12-30T06:00:38Z",
  "alerts": [
+  {
+   "key": "314cf90ff1",
+   "eventId": "314cf90ff1",
+   "title": "Oil Prices Slip as Massive U.S. Crude Build Overshadows Houthi Attacks",
+   "theatre": "redsea",
+   "tag": "Energy",
+   "countries": [
+    "US",
+    "YE"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "OilPrice"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-30T06:00:00Z",
+   "updated": "2026-12-30T06:00:00Z",
+   "url": "https://oilprice.com/Latest-Energy-News/World-News/Oil-Prices-Slip-as-Massive-US-Crude-Build-Overshadows-Houthi-Attacks.html"
+  },
+  {
+   "key": "f94a4feab6",
+   "eventId": "8928dca48f",
+   "title": "Tanker Struck by Unknown Projectile Near Saudi Arabia’s Jizan Refinery",
+   "theatre": "redsea",
+   "tag": "Shipping",
+   "countries": [
+    "SA",
+    "GB",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 4,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The National",
+     "Reuters"
+    ],
+    "outlets": 5,
+    "origins": 1,
+    "independentCount": 4,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 4 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-30T03:54:28Z",
+   "updated": "2026-12-30T05:45:00Z",
+   "url": "https://www.arabtimesonline.com/news/tanker-struck-by-unknown-projectile-near-saudi-arabias-jizan-refinery/"
+  },
   {
    "key": "a747cb6fc6",
    "eventId": "a747cb6fc6",
@@ -69,9 +137,9 @@
    "url": "https://en.mehrnews.com/news/250471/Saudi-Arabia-launches-1-054-strikes-on-Yemen-in-one-week"
   },
   {
-   "key": "34b048b29b",
-   "eventId": "34b048b29b",
-   "title": "2 non-compliant oil tankers catch fire near Hormuz: IRGC Navy",
+   "key": "5201ca956e",
+   "eventId": "5201ca956e",
+   "title": "IRGC reports explosions aboard two oil tankers in Strait of Hormuz",
    "theatre": "hormuz",
    "tag": "Shipping",
    "countries": [
@@ -84,86 +152,21 @@
     "partisanOnly": true,
     "official": false,
     "confirmers": [],
-    "outlets": 2,
+    "outlets": 1,
     "origins": 0,
-    "speaker": "IRGC Navy",
+    "speaker": "IRGC",
     "independentCount": 0,
     "provenance": true,
     "sourceScope": "State media only",
     "contestChecked": true,
     "label": "Unverified claim · State media only"
    },
-   "phase": "developing",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-30T05:07:56Z",
-   "updated": "2026-12-30T05:35:34Z",
-   "url": "https://en.mehrnews.com/news/250469/2-violating-oil-tankers-catch-fire-near-Hormuz-IRGC-Navy"
-  },
-  {
-   "key": "f0fca698a3",
-   "eventId": "f0fca698a3",
-   "title": "Former Israeli PM Netanyahu is refusing to leave the Prime Minister's residence in Jerusalem until security work at his own house is finished, according to Israeli media reports.",
-   "theatre": "levant",
-   "tag": "Politics",
-   "countries": [
-    "IL"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "No independent reporting",
-    "contestChecked": true,
-    "label": "Unverified claim · No independent reporting"
-   },
    "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-30T05:19:00Z",
-   "updated": "2026-12-30T05:19:00Z",
-   "url": "https://bsky.app/profile/spectatorindexen.bsky.social/post/3n5ugbgzw7o2v"
-  },
-  {
-   "key": "8928dca48f",
-   "eventId": "8928dca48f",
-   "title": "Tanker Struck by Unknown Projectile Near Saudi Arabia’s Jizan Refinery",
-   "theatre": "redsea",
-   "tag": "Shipping",
-   "countries": [
-    "GB",
-    "SA"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters",
-     "Arab Times"
-    ],
-    "outlets": 3,
-    "origins": 1,
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 2 newsrooms"
-   },
-   "phase": "developing",
    "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-30T03:57:00Z",
-   "updated": "2026-12-30T05:02:22Z",
-   "url": "https://www.arabtimesonline.com/news/tanker-struck-by-unknown-projectile-near-saudi-arabias-jizan-refinery/"
+   "label": "",
+   "first": "2026-12-30T05:35:34Z",
+   "updated": "2026-12-30T05:35:34Z",
+   "url": "https://en.irna.ir/news/86363221/IRGC-reports-explosions-aboard-two-oil-tankers-in-Strait-of-Hormuz"
   },
   {
    "key": "35f47c8f52",
