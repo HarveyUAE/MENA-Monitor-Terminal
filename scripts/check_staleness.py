@@ -367,6 +367,15 @@ def bypass_checks(data, now):
     return found
 
 
+def calendar_reviews(data):
+    """Dates on the hand-kept or official lists that a later report seems to change. No job may edit those, so they are named here."""
+    try:
+        rows = json.loads((data / "calendar-reported.json").read_text(encoding="utf8")).get("review") or []
+        return [f"Calendar: {row['date']} {row['title']} may have changed, see {row['url']}" for row in rows]
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        return []
+
+
 def fatf_checks(data, now):
     """FATF's lists are entered by hand after each plenary (February, June, October): its site refuses automatic readers."""
     try:
@@ -449,6 +458,7 @@ def main(now=None):
             problems += [problem] if problem else []
     early = limit_checks(data, now)
     credit_checks(data, early)
+    early += calendar_reviews(data)
     problems += source_checks(data, now, early)
     for notice in early:
         print(f"::warning title=Close to its limit, or quiet::{notice}")

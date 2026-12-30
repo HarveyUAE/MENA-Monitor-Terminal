@@ -2,8 +2,9 @@
 """Upcoming political and diplomatic dates, taken from the reports on the wire and the UN Security Council's monthly programme.
 
 Since the desk's own list of dates was retired on 19 December 2026 nothing added a summit, vote, deadline or expiry to the
-calendar. A report that names a future date is a candidate. A model says whether it is an event worth a calendar row and names it;
-the rest is checked here: the date and the quoted words must be in the report, and so must every name and figure in the title.
+calendar. A report that names a future date is a candidate. A model says whether it is an event worth a calendar row and shortens the
+sentence to a title. The rest is checked here, and strictly, because a missed event is better than a wrong one: the title must be an
+abridgement, in the same order, of one sentence of the report that looks ahead and names one date.
 Rows stay "tentative", since a report is not an official schedule. refresh_calendar.py adds them to data/calendar.json, which the
 page and the morning brief read. A date that is moved or called off is replaced or dropped when a report says so.
 """
@@ -39,15 +40,20 @@ DAY = r"\d{1,2}(?:st|nd|rd|th)?"
 DATE = re.compile(rf"(?<![\d.,])(?:(?P<d1>{DAY})(?: of)? (?P<m1>{MONTH})|(?P<m2>{MONTH}) (?P<d2>{DAY})\b(?![:.]\d))(?:,? (?P<y>\d{4})\b)?", re.I)
 PAST = re.compile(r"\b(?:since|last|previous|dated|stor(?:y|ies) of|anniversary of(?: the)?)\s+(?:\w+\s+){0,2}$", re.I)
 PAST_AFTER = re.compile(r"^,?\s+(?:last year|of last year|a year ago|(?:\w+\s+)?(?:attacks?|massacre|war|strikes?|uprising|revolution|agreement|accord|ceasefire|truce))\b", re.I)
-# A day without a year is taken as a coming one only where its sentence looks ahead.
-AHEAD = re.compile(r"\b(?:will|shall|(?:is|are) (?:to|due|set|scheduled|expected|planned|slated)|to be (?:held|signed|decided)|due|scheduled|slated|upcoming|"
-                   r"deadline|expir(?:es?|y|ing)|until|ahead of|before|by|takes? effect|effective|starting|from|plans? to|set (?:for|to)|expected|next|moves? |moved|reschedul\w*|postpon\w*)\b", re.I)
-NEGATED = re.compile(r"\b(?:not|never|no longer|nor|without|den(?:y|ies|ied)|rul(?:es?|ed|ing) out|reject\w*|unlikely|fake|false)\b|n['’]t\b", re.I)
-CALLED_OFF = re.compile(r"\b(?:cancel\w*|call(?:ed|s)? off|postpon\w*|suspend\w*|scrap(?:s|ped)?|indefinitely)\b", re.I)
-# Words a title may use that the report need not contain.
-PLAIN = set("the a an and or of in on for to at by with from between over new next first vote votes talks meeting meets summit deadline "
-            "expires expire takes effect begins starts ends due election elections session review decision visit conference hearing "
-            "parliament government minister ministers president council security".split())
+# One end of a range, or one day of several: "5 and 6 January", "10-12 January". Which day belongs to what is not certain.
+RANGE = re.compile(r"\d(?:st|nd|rd|th)?\s*(?:,|and|or|to|[-–—/&])\s*$", re.I)
+RANGE_AFTER = re.compile(r"^\s*(?:and|or|to|[-–—/&])\s*(?:\d|" + MONTH + ")", re.I)
+# A day without a year counts only where the words before it look ahead, with no past event in between.
+AHEAD = re.compile(r"(?<!was )(?<!were )(?<!been )\b(?:will|shall|(?:is|are) to|due|scheduled|slated|upcoming|deadline|expires?|takes? effect|set (?:for|to)|"
+                   r"(?:is|are) (?:expected|planned)|plans? to)\b", re.I)
+JUST_BEFORE = re.compile(r"\b(?:until|ahead of|by|before|from|effective|starting|to)\s+(?:the\s+)?(?:\w+day,?\s+)?$", re.I)
+MOVES = re.compile(r"\b(?:moves?|moved|reschedul\w*|postpon\w*|delay(?:s|ed)|push(?:es|ed))\b", re.I)
+HAPPENED = re.compile(r"\b(?!(?:scheduled|slated|expected|planned|united|need|proposed|occupied|armed|speed|limited|combined|red|"
+                      r"moved|rescheduled|postponed|delayed|pushed|extended|renewed)\b)(?:[a-z]{2,}ed|began|struck|hit|held|took|left|met|fell|won|lost|came|went|broke|shot|fought)\b", re.I)
+NEGATED = re.compile(r"\b(?:not|never|no longer|nor|without|den(?:y|ies|ied)|rul(?:es?|ed|ing) out|reject\w*|unlikely|fake|false|rumou?r\w*)\b|n['’]t\b", re.I)
+UNSURE = re.compile(r"\b(?:if|unless|could|might|would|should|whether|possibl[ey]|perhaps|threat\w*)\b", re.I)
+CALLED_OFF = re.compile(r"\b(?:cancel\w*|call(?:ed|s)? off|postpon\w*|suspend\w*|scrap(?:s|ped)?|indefinitely|abandon\w*)\b", re.I)
+FUNCTION = set("the a an and or of in on for to at by with from between over under into its their his her as is are be will that this after".split())
 
 
 def fold(text):
@@ -60,33 +66,58 @@ def wording(text):
     return " ".join(re.findall(r"[\w']+", fold(text)))
 
 
-def dates_in(text, published):
-    """Future dates the text names, by the day it was published. A day without a year is its next occurrence, and only in a sentence
-    that looks ahead: news also names the days of past events."""
-    found = []
-    for m in DATE.finditer(text):
-        before, after = text[:m.start()], text[m.end():]
-        if PAST.search(before) or PAST_AFTER.search(after):
-            continue
-        sentence = re.split(r"(?<=[a-z\d)][.!?;])\s+(?=[A-Z“\"])", before)[-1] + m[0] + re.split(r"(?<=[a-z\d)][.!?;])\s", after)[0]
-        if not m["y"] and not AHEAD.search(sentence):
-            continue
-        day = int(re.match(r"\d+", m["d1"] or m["d2"])[0])
-        month = MONTHS[(m["m1"] or m["m2"]).lower().rstrip(".")]
-        for year in [int(m["y"])] if m["y"] else [published.year, published.year + 1]:
-            try:
-                when = date(year, month, day)
-            except ValueError:
+def sentences(text):
+    """Split into sentences. A full stop after a month, an initial or a title does not end one; each field of a report is its own."""
+    out = []
+    for part in str(text).split("\n"):
+        start = 0
+        for m in re.finditer(r"[.!?][\"”’')]*\s+(?=[\"“‘'(]?[A-Z0-9])", part):
+            word = re.search(r"([\w.]+)$", part[start:m.start()])
+            if part[m.start()] == "." and word and (re.fullmatch(r"(?:\w\.)*\w|Mr|Mrs|Ms|Dr|St|Gen|Lt|Col|Sen|Rep|Gov|No", word[1])
+                                                    and not word[1].isdigit() or word[1].lower() in MONTHS and word[1].lower() != "may"):
                 continue
-            if when > published:
-                if when <= published + timedelta(days=HORIZON):
-                    found.append(when.isoformat())
-                break
+            out.append(part[start:m.end()].strip())
+            start = m.end()
+        out.append(part[start:].strip())
+    return [x for x in out if x]
+
+
+def looks_ahead(before, sentence):
+    cue = None
+    for cue in AHEAD.finditer(before):
+        pass   # the last one
+    if cue and not HAPPENED.search(before[cue.end():]):
+        return True
+    return bool(JUST_BEFORE.search(before)) and not HAPPENED.search(sentence) and not re.search(r"\b(?:was|were|had)\b", sentence, re.I)
+
+
+def dates_in(text, published):
+    """Future dates the text names, by the day it was published. A day without a year is its next occurrence, and only where the
+    sentence looks ahead: news also names the days of past events."""
+    found = []
+    for sentence in sentences(text):
+        for m in DATE.finditer(sentence):
+            before, after = sentence[:m.start()], sentence[m.end():]
+            if PAST.search(before) or PAST_AFTER.search(after) or RANGE.search(before) or RANGE_AFTER.search(after):
+                continue
+            if not m["y"] and not looks_ahead(before, sentence):
+                continue
+            day = int(re.match(r"\d+", m["d1"] or m["d2"])[0])
+            month = MONTHS[(m["m1"] or m["m2"]).lower().rstrip(".")]
+            for year in [int(m["y"])] if m["y"] else [published.year, published.year + 1]:
+                try:
+                    when = date(year, month, day)
+                except ValueError:
+                    continue
+                if when > published:
+                    if when <= published + timedelta(days=HORIZON):
+                        found.append(when.isoformat())
+                    break
     return sorted(set(found))
 
 
 def body(row):
-    return " ".join(" ".join(str(row.get(k) or "") for k in ("title", "summary", "snippet")).split())
+    return "\n".join(" ".join(str(row.get(k) or "").split()) for k in ("title", "summary", "snippet") if row.get(k))
 
 
 def fetch(url):
@@ -118,14 +149,20 @@ def seen_key(row):
     return hashlib.sha256((row["url"] + "\n" + body(row)).encode()).hexdigest()[:16]
 
 
-def subject(text):
-    return {w for w in re.findall(r"\w{3,}", fold(text)) if w not in PLAIN}
+def stem(word):
+    word = fold(word).removesuffix("'s").rstrip(".'")
+    return word if any(c.isdigit() for c in word) else re.sub(r"(?<=\w{3})(?:ing|ed|es|e|s)$", "", word)
+
+
+def content(text):
+    """The words that carry meaning, in order, without their endings."""
+    return [stem(w) for w in re.findall(r"[^\W_][\w'’.-]*", str(text)) if stem(w) and fold(w).rstrip(".") not in FUNCTION]
 
 
 def about(title, text):
-    """Whether the text is about the listed event: it has most of the words that set the title apart, two at least where it has two."""
-    words = subject(title)
-    return bool(words) and len(words & subject(text)) >= max(min(2, len(words)), 0.6 * len(words))
+    """Whether the text is about the listed event: it has most of the words of the title, three at least where it has three."""
+    words = set(content(title))
+    return bool(words) and len(words & set(content(text))) >= max(min(3, len(words)), 0.6 * len(words))
 
 
 def candidates(feed, holds, seen, today, held=()):
@@ -155,53 +192,59 @@ def prompt(found, held):
         "notices, sport, culture, weather, routine data releases, central bank meetings, OPEC+ meetings, past events and anniversaries, and any "
         "date that is not the date of the event itself. If several reports name one event, use the clearest.\n"
         'Reply with a JSON object {"dates": [...]}, an empty list if nothing fits. Each entry: {"report": id, "date": one of that report\'s dates, '
-        '"title": "what happens, at most 90 characters, in the words of the quote", '
-        '"quote": "the exact words of the report, 6 to 60 words, that name the event, who takes part and its date, and no other date", '
+        '"title": "what happens, at most 90 characters: the words of that sentence in the same order, with the needless ones left out", '
+        '"quote": "the one sentence of the report, word for word, that names the event and its date", '
         '"relevance": "high" or "medium" or "low", "listed": null}.\n'
         'If the event is already listed on the same date, leave it out. If the report moves a listed event to another date, set "listed" to '
         'its id. If the report says a listed event is called off, add an entry {"report": id, "listed": "K1", "cancelled": true, "quote": "..."}.')
 
 
-def supported(title, quote):
-    """Whether the quote contains what the title says: names and figures as they are, other words at least by their stem."""
-    clean = lambda w: fold(w).removesuffix("'s").rstrip(".")
-    have = {clean(w) for w in re.findall(r"[^\W_][\w'’.-]*", quote)}
-    stems = {w[:5] for w in have if len(w) >= 5}
-    for n, word in enumerate(re.findall(r"[^\W_][\w'’.-]*", title)):
-        key = clean(word)
-        if key in have or key in PLAIN:
-            continue
-        if any(c.isdigit() for c in word) or word[0].isupper() and n or len(key) < 5 or key[:5] not in stems:
-            return False
-    return True
+def abridges(title, sentence):
+    """Whether the title only leaves words out of the sentence. Its order stays, so that nobody changes place in an event."""
+    words = iter(content(sentence))
+    return len(content(title)) >= 2 and all(word in words for word in content(title))
 
 
 def accept(raw, found, held, now, dropped=()):
-    """(new rows, rows that a report moved or called off). Anything that cannot be checked is left out."""
-    rows, gone = [], []
+    """(new rows, rows that a report moved or called off, listed dates to look at by hand). What cannot be checked is left out."""
+    rows, gone, review = [], [], []
     ids = {f"K{n}": r for n, r in enumerate(held, 1)}
-    for entry in raw if isinstance(raw, list) else []:
-        if not isinstance(entry, dict) or not isinstance(entry.get("report"), int) or not 1 <= entry["report"] <= len(found):
-            continue
+    entries = [e for e in raw if isinstance(e, dict) and type(e.get("report")) is int and 1 <= e["report"] <= len(found)] if isinstance(raw, list) else []
+    for entry in sorted(entries, key=lambda e: e["report"]):   # the newest report first, so that it wins
         c = found[entry["report"] - 1]
-        quote, published, stamp = entry.get("quote"), c["published"].date(), drafts.iso(c["published"])
-        if (not isinstance(quote, str) or len(quote.split()) < 5 or f" {wording(quote)} " not in f" {wording(body(c['row']))} "
-                or NEGATED.search(quote)):
+        text, quote, published, stamp = body(c["row"]), entry.get("quote"), c["published"].date(), drafts.iso(c["published"])
+        if not isinstance(quote, str) or len(quote.split()) < 5:
+            continue
+        # The whole sentence is judged, so a quote cannot leave out "it is not true that".
+        sentence = next((x for x in sentences(text) if f" {wording(quote)} " in f" {wording(x)} "), "")
+        if not sentence or NEGATED.search(sentence):
             continue
         listed = ids.get(entry.get("listed")) if isinstance(entry.get("listed"), str) else None
-        if entry.get("listed") and (not listed or not about(listed["title"], quote) or listed.get("reportedAt", "") > stamp):
-            continue   # another event, or an older report than the one behind the row
-        if listed and not listed["id"].startswith("reported-"):
-            # The page also reads the hand-kept and official lists directly, so a second row would contradict the first.
-            print(f"::warning title=A listed date may have changed::{listed['date']} {listed['title']}: see {c['row']['url']}")
-            continue
-        if entry.get("cancelled") is True:
-            if listed and CALLED_OFF.search(quote):
-                gone.append({"date": listed["date"], "title": listed["title"], "at": stamp})
+        if entry.get("listed") and not listed:
             continue
         when, title = entry.get("date"), drafts.tidy(entry.get("title"), 90)
-        if (when not in c["dates"] or dates_in(quote, published) != [when] or len(DATE.findall(quote)) != 1
-                or not title or not supported(title, quote)):
+        if not listed and not entry.get("cancelled"):   # the same event on another date, which the model did not say
+            listed = next((r for r in held if r["date"] != when and about(r["title"], sentence)), None)
+        if listed and (not about(listed["title"], sentence) or listed.get("reportedAt", "") > stamp
+                       or any((g["date"], g["title"]) == (listed["date"], listed["title"]) for g in gone)):
+            continue   # another event, an older report than the one behind the row, or a row already dealt with
+        off = entry.get("cancelled") is True
+        if off and not (listed and CALLED_OFF.search(sentence) and not UNSURE.search(sentence)):
+            continue
+        if not off:
+            if (when not in c["dates"] or dates_in(sentence, published) != [when] or len(DATE.findall(sentence)) != 1
+                    or UNSURE.search(sentence) or not title or not abridges(title, sentence)):
+                continue
+            if CALLED_OFF.search(text) and not (listed and MOVES.search(sentence)) or MOVES.search(sentence) and re.search(
+                    r"\bfrom\s+(?:the\s+)?(?:\w+day,?\s+)?$", sentence[:DATE.search(sentence).start()], re.I):
+                continue
+        if listed and not listed["id"].startswith("reported-"):
+            # The page also reads the hand-kept and official lists directly, so a second row would contradict the first.
+            review.append({"date": listed["date"], "title": listed["title"], "url": c["row"]["url"]})
+            continue
+        if listed:
+            gone.append({"date": listed["date"], "title": listed["title"], "at": stamp})
+        if off:
             continue
         source = c["row"].get("source") or "the publisher"
         row = {"id": "reported-" + hashlib.sha256(f"{when}\n{fold(title)}".encode()).hexdigest()[:12], "date": when, "title": title,
@@ -209,21 +252,17 @@ def accept(raw, found, held, now, dropped=()):
                "context": f"Date as reported by {source} on {published.day} {published:%B %Y}.",
                "status": "tentative", "relevance": entry.get("relevance") if entry.get("relevance") in ("high", "medium", "low") else "medium",
                "reportTitle": c["row"].get("title") or "", "reportedAt": stamp}
-        if any(same_event(row, other) for other in [*rows, *(h for h in held if h is not listed)]):
+        if any(same_event(row, r) for r in held if r is not listed) or any(same_event(row, r) or about(r["title"], sentence) for r in rows):
             continue
-        if any(same_event(row, old) and stamp <= old["at"] for old in [*dropped, *gone]):   # what a later report took off stays off
+        if any(same_event(row, old) and stamp <= old["at"] for old in dropped):   # what a later report took off stays off
             continue
-        if listed:
-            gone.append({"date": listed["date"], "title": listed["title"], "at": stamp})
         rows.append(row)
-    return rows, gone
+    return rows, gone, review
 
 
 def same_event(a, b):
-    if a["date"] != b["date"]:
-        return False
-    words = [subject(r["title"]) for r in (a, b)]
-    return not all(words) or len(words[0] & words[1]) >= 0.5 * min(map(len, words))
+    words = [set(content(r["title"])) for r in (a, b)]
+    return a["date"] == b["date"] and (not all(words) or len(words[0] & words[1]) >= 0.5 * min(map(len, words)))
 
 
 def run(feed, previous, others, models, now, holds):
@@ -232,6 +271,7 @@ def run(feed, previous, others, models, now, holds):
             and news_url_allowed({"url": r["url"], "title": r.get("reportTitle")}, holds)]
     dropped = [r for r in previous.get("dropped") or [] if r["date"] >= today]
     seen = {k: at for k, at in (previous.get("seen") or {}).items() if (drafts.parse_time(at) or now) > now - KEEP_SEEN}
+    review = [r for r in previous.get("review") or [] if r["date"] >= today]
     found = candidates(feed, holds, seen, date.fromisoformat(today), held)
     if found:
         listed = held + [dict(o, id=str(o.get("id") or "listed")) for o in others if str(o.get("date")) >= today and o.get("title")]
@@ -239,13 +279,14 @@ def run(feed, previous, others, models, now, holds):
         raw = drafts.extract_json(text).get("dates")
         if not isinstance(raw, list):
             raise drafts.DraftError("the reply is not a list")
-        new, gone = accept(raw, found, listed, now, dropped)
+        new, gone, checks = accept(raw, found, listed, now, dropped)
         held = [r for r in held if not any((r["date"], r["title"]) == (g["date"], g["title"]) for g in gone)] + new
         dropped += gone
+        review = [r for r in review if (r["date"], r["title"]) not in {(x["date"], x["title"]) for x in checks}] + checks
         seen.update({seen_key(c["row"]): drafts.iso(now) for c in found})
         print(f"{len(found)} reports read, {len(raw)} proposed, {len(new)} added, {len(gone)} moved or called off ({model})")
     held.sort(key=lambda r: (r["date"], r["title"]))
-    return {"version": 1, "checkedAt": drafts.iso(now), "items": held[:MAX_ROWS], "dropped": dropped, "seen": seen}
+    return {"version": 1, "checkedAt": drafts.iso(now), "items": held[:MAX_ROWS], "dropped": dropped, "review": review, "seen": seen}
 
 
 def listed_elsewhere(data):

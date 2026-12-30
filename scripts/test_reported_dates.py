@@ -11,7 +11,7 @@ NOW = datetime(2026, 12, 30, 17, tzinfo=timezone.utc)
 VOTE = {"title": "Libya’s Parliament Forms Committee To Review 2027 Budget Ahead Of 11 January Vote", "source": "Libya Review", "label": "regional",
         "url": "https://libyareview.com/a", "publishedAt": "2026-12-30T09:00:00Z", "theatre": "libya", "summary": "", "snippet": ""}
 QUOTE = VOTE["title"]
-GOOD = {"report": 1, "date": "2027-01-11", "title": "Libya’s parliament votes on the 2027 budget", "quote": QUOTE, "relevance": "medium", "listed": None}
+GOOD = {"report": 1, "date": "2027-01-11", "title": "Libya’s parliament to review 2027 budget ahead of vote", "quote": QUOTE, "relevance": "medium", "listed": None}
 
 
 class Model:
@@ -29,7 +29,7 @@ def go(*entries, rows=(VOTE,), previous=None, others=(), holds=frozenset()):
 
 def test_days_without_a_year_are_the_next_ones_and_datelines_are_not_future():
     seen = date(2026, 12, 30)
-    assert rd.dates_in("talks are due on 14 January and Feb. 3, 2027", seen) == ["2027-01-14", "2027-02-03"]
+    assert rd.dates_in("talks are due on 14 January. They end on Feb. 3, 2027", seen) == ["2027-01-14", "2027-02-03"]
     assert rd.dates_in("will meet on the 5th of March and on January 20th", seen) == ["2027-01-20", "2027-03-05"]
     assert rd.dates_in("TEHRAN, Dec. 30 (MNA) and on Dec 29", seen) == []
     assert rd.dates_in("since January 4, last January 9, dated 2 Feb", seen) == []
@@ -47,8 +47,8 @@ def test_a_sourced_date_becomes_a_tentative_row():
 
 
 @pytest.mark.parametrize("change", [
-    {"date": "2027-01-12"}, {"quote": "Parliament will vote on the budget on 11 January"}, {"quote": "Committee To Review 2027 Budget"},
-    {"title": "Haftar and parliament vote on the 2027 budget"}, {"title": "Libya’s parliament votes on a $40bn budget"}, {"title": ""},
+    {"date": "2027-01-12"}, {"quote": "Parliament will vote on the budget on 11 January"}, 
+    {"title": "Haftar’s parliament to review 2027 budget"}, {"title": "Libya’s parliament to review $40bn budget"}, {"title": ""},
     {"report": 2}, {"report": "1"}, {"quote": None}, {"date": None}, {"title": "x " * 60},
     {"title": "Libya’s parliament attacks the 2027 budget"}])
 def test_what_the_report_does_not_say_is_left_out(change):
@@ -69,10 +69,10 @@ def test_a_date_is_listed_once_and_can_move_or_be_called_off():
     assert go(GOOD, {**GOOD, "title": "Libya’s 2027 budget vote"})["items"] == listed["items"]
     same = {"id": "regional-1", "date": "2027-01-11", "title": "Libya budget vote in the parliament"}
     assert go(GOOD, others=[same])["items"] == []
-    later = {**VOTE, "url": "https://libyareview.com/b", "title": "Libya’s parliament says the 2027 budget vote is due on 18 January after talks fail"}
-    moved = go({**GOOD, "date": "2027-01-18", "quote": later["title"], "listed": "K1"}, rows=[later], previous=listed)
+    later = {**VOTE, "url": "https://libyareview.com/b", "title": "Libya’s parliament says the 2027 budget review vote is due on 18 January after talks fail"}
+    moved = go({**GOOD, "date": "2027-01-18", "title": "Libya’s parliament says 2027 budget vote is due", "quote": later["title"], "listed": "K1"}, rows=[later], previous=listed)
     assert [r["date"] for r in moved["items"]] == ["2027-01-18"]
-    off = {**later, "title": "Libya’s parliament postpones the 11 January budget vote indefinitely"}
+    off = {**later, "title": "Libya’s parliament postpones the 2027 budget review vote indefinitely"}
     drop = {"report": 1, "listed": "K1", "cancelled": True, "quote": off["title"]}
     assert go(drop, rows=[off], previous=listed)["items"] == []
     assert len(go({**drop, "quote": "Libya’s parliament budget vote is certain"}, rows=[off], previous=listed)["items"]) == 1
@@ -94,7 +94,8 @@ def test_a_title_belongs_to_the_one_date_in_its_quote():
     entry = {"report": 1, "date": "2027-01-12", "title": "Riyadh summit", "quote": two["title"]}
     assert go(entry, rows=[two])["items"] == []
     assert go({**entry, "quote": "Meeting in Doha is due on 12 January"}, rows=[two])["items"] == []
-    ok = go({**entry, "title": "Meeting in Doha", "quote": "Meeting in Doha is due on 12 January"}, rows=[two])
+    apart = report("Meeting in Doha is due on 12 January. The summit in Riyadh is due on 20 January")
+    ok = go({**entry, "title": "Meeting in Doha", "quote": "Meeting in Doha is due on 12 January"}, rows=[apart])
     assert [r["title"] for r in ok["items"]] == ["Meeting in Doha"]
     denied = report("Iran says it will not hold talks with Israel in Geneva on 12 January")
     assert go({"report": 1, "date": "2027-01-12", "title": "Iran and Israel hold talks in Geneva", "quote": denied["title"]}, rows=[denied])["items"] == []
@@ -112,7 +113,7 @@ def test_only_a_report_about_the_event_can_move_it_or_take_it_off():
 
 def test_a_cancellation_without_a_date_is_read_and_the_old_date_does_not_return():
     listed = go(GOOD)
-    off = report("Libya’s parliament has cancelled the vote on the 2027 budget", at="2026-12-30T12:00:00Z")
+    off = report("Libya’s parliament has cancelled the review vote on the 2027 budget", at="2026-12-30T12:00:00Z")
     after = go({"report": 1, "listed": "K1", "cancelled": True, "quote": off["title"]}, rows=[off], previous=listed)
     assert after["items"] == [] and after["dropped"][0]["date"] == "2027-01-11"
     assert go(GOOD, previous={**after, "seen": {}})["items"] == []          # the older report, read again
@@ -121,17 +122,58 @@ def test_a_cancellation_without_a_date_is_read_and_the_old_date_does_not_return(
 
 
 def test_an_older_report_does_not_move_a_row_back():
-    listed = go({**GOOD, "date": "2027-01-18", "quote": "Libya’s parliament will vote on the 2027 budget on 18 January"},
-                rows=[report("Libya’s parliament will vote on the 2027 budget on 18 January", at="2026-12-30T12:00:00Z")])
+    listed = go({**GOOD, "date": "2027-01-18", "title": "Libya’s parliament to review and vote on 2027 budget", "quote": "Libya’s parliament will review and vote on the 2027 budget on 18 January"},
+                rows=[report("Libya’s parliament will review and vote on the 2027 budget on 18 January", at="2026-12-30T12:00:00Z")])
     assert [r["date"] for r in listed["items"]] == ["2027-01-18"]
     assert go({**GOOD, "listed": "K1"}, previous=listed)["items"] == listed["items"]
 
 
-def test_a_change_to_a_hand_kept_date_is_a_warning_and_not_a_second_row(capsys):
+def test_a_change_to_a_hand_kept_date_is_named_for_review_and_not_a_second_row():
     kept = {"id": "regional-1", "date": "2027-01-11", "title": "Libya budget vote"}
     moved = report("Libya’s parliament moves the 2027 budget vote to 18 January")
-    out = go({**GOOD, "date": "2027-01-18", "quote": moved["title"], "listed": "K1"}, rows=[moved], others=[kept])
-    assert out["items"] == [] and "A listed date may have changed" in capsys.readouterr().out
+    entry = {**GOOD, "date": "2027-01-18", "title": "Libya’s parliament moves 2027 budget vote", "quote": moved["title"]}
+    for listed in ("K1", None):   # also when the model does not say so
+        out = go({**entry, "listed": listed}, rows=[moved], others=[kept])
+        assert out["items"] == [] and out["review"] == [{"date": "2027-01-11", "title": "Libya budget vote", "url": moved["url"]}]
+
+
+@pytest.mark.parametrize("text", [
+    "Hamas deputy leader killed in Beirut by Israel on 2 January", "Strikes on Iran launched by Israel and the US on 28 February",
+    "He was killed in Beirut on 2 January. Hamas will respond", "Iran will respond to strikes launched on 2 January",
+    "Those killed on 2 January will be buried in Beirut", "Talks were due on 12 January in Doha", "Iran and Oman will meet on 5 and 6 January",
+    "The summit will be held on 10-12 January"])
+def test_sentences_that_do_not_name_one_coming_day(text):
+    assert rd.dates_in(text, date(2026, 12, 30)) == []
+
+
+def test_abbreviations_do_not_split_a_sentence():
+    assert rd.sentences("The U.S. Congress will meet on Jan. 12 in Washington. Iran waits.") == ["The U.S. Congress will meet on Jan. 12 in Washington.", "Iran waits."]
+    assert rd.sentences("Vote is due on 12 January 2027. Talks go on") == ["Vote is due on 12 January 2027.", "Talks go on"]
+
+
+@pytest.mark.parametrize("text, title", [
+    ("The Doha talks are due on 12 January 2027 but have been cancelled", "Doha talks"),
+    ("The Doha talks are due on 12 January. They have since been called off", "Doha talks are due"),
+    ("The Doha talks are moved from 12 January to a later day", "Doha talks moved"),
+    ("It is not true that Iran will hold talks with Israel on 12 January", "Iran will hold talks with Israel"),
+    ("Iran will quit the treaty if no deal is made by 12 January", "Iran will quit the treaty"),
+    ("Iran will hold talks with Oman on 12 January", "Iran election"), ("Sanctions on Iraq oil expire on 12 January", "Iraq oil sanctions takes effect"),
+    ("Iran will host Oman on 12 January", "Oman will host Iran")])
+def test_what_is_off_unsure_or_named_wrongly_is_left_out(text, title):
+    quote = rd.sentences(text)[0]
+    assert go({"report": 1, "date": "2027-01-12", "title": title, "quote": quote}, rows=[report(text)])["items"] == []
+    assert go({"report": 1, "date": "2027-01-12", "title": title, "quote": " ".join(quote.split()[-9:])}, rows=[report(text)])["items"] == []
+
+
+def test_the_newest_of_two_reports_sets_the_date():
+    listed = go(GOOD)
+    say = "Libya’s parliament will review the 2027 budget ahead of a vote due on {} January"
+    first, second = report(say.format(19), "2026-12-30T12:00:00Z"), report(say.format(15), "2026-12-30T11:00:00Z", "https://example.com/y")
+    entry = {"title": "Libya’s parliament will review the 2027 budget ahead of a vote"}
+    for ids in (("K1", "K1"), (None, None)):
+        out = go({**entry, "report": 2, "date": "2027-01-15", "quote": second["title"], "listed": ids[1]},
+                 {**entry, "report": 1, "date": "2027-01-19", "quote": first["title"], "listed": ids[0]}, rows=[second, first], previous=listed)
+        assert [r["date"] for r in out["items"]] == ["2027-01-19"]
 
 
 def test_the_councils_programme_is_read_and_a_missing_page_is_no_failure():
