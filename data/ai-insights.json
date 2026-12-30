@@ -1,88 +1,81 @@
 {
  "version": 1,
- "generatedAt": "2026-12-30T00:30:45Z",
- "expiresAt": "2026-12-30T03:30:45Z",
+ "generatedAt": "2026-12-30T02:31:52Z",
+ "expiresAt": "2026-12-30T05:31:52Z",
  "model": "openai/gpt-6-luna",
  "cards": {
   "watch": {
-   "headline": "Iran’s warning and Houthi claims raise Gulf security pressure",
+   "headline": "Sudan border fighting and Iraq’s weapons accord keep security in focus",
    "what": {
-    "text": "On 29 Dec, Al Jazeera reported Iran warned Seoul after South Korea extended a naval unit’s mandate south of Oman; Shafaq said the Houthis claimed four operations against Saudi energy facilities.",
+    "text": "The New Arab reported fires and destruction in Gallabat after an RSF offensive; Reuters reported Kataib Hezbollah reaffirmed its weapons agreement with Iraq’s government.",
     "refs": [
      0,
      1
     ]
    },
    "why": {
-    "text": "If the mandate expansion and claimed strikes persist, governments may face greater pressure to protect Gulf transit and energy sites, raising the risk of a wider security response.",
+    "text": "If Sudan’s fighting persists or Iraq’s accord falters, authorities could face greater pressure to contain armed actors and maintain security coordination.",
     "refs": [
      0,
      1
     ]
    },
    "watch": {
-    "text": "Further UKMTO incident notices in the Strait of Hormuz, or a new Iran-Seoul response, would test whether the security pressure is building.",
+    "text": "Further imagery or displacement reporting from Gallabat, and any Iraqi government step on the weapons accord, would test whether these pressures are growing.",
     "refs": [
-     3,
-     0
+     0,
+     1
     ]
    }
   },
   "markets": {
-   "headline": "Hormuz tanker hit contrasts with plentiful crude, costly fuels",
+   "headline": "Hormuz tanker strike and claimed Saudi facility attacks raise shipping exposure",
    "what": {
-    "text": "On 29 Dec, Arab News reported UKMTO said a tanker was hit by a projectile in the Strait of Hormuz; Gulf Daily News described plentiful crude but expensive fuels.",
+    "text": "Gulf News reported UKMTO said a tanker was struck in the Strait of Hormuz; Shafaq News said the Houthis claimed four operations against Saudi energy facilities.",
     "refs": [
      2,
-     4
+     3
     ]
    },
    "why": {
-    "text": "If further transit incidents disrupt shipping despite ample crude, delivery costs could remain elevated independently of crude availability.",
+    "text": "If incidents persist or prompt risk reassessments, carriers could face higher insurance or routing costs; sustained threats to facilities could add energy-supply risk.",
     "refs": [
      2,
-     4
+     3
     ]
    },
    "watch": {
-    "text": "A further UKMTO incident notice and subsequent reporting on fuel costs would test whether transit risk is translating into delivery pressure.",
+    "text": "Further UKMTO incident notices or carrier advisories on Hormuz transit would show whether shipping exposure is persisting.",
     "refs": [
-     3,
-     4
+     2
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://www.aljazeera.com/news/2026/12/29/iran-warns-seoul-over-expanding-naval-operations-near-strait-of-hormuz?traffic_source=rss",
-   "title": "Iran warns Seoul over expanding naval operations near Strait of Hormuz",
-   "publisher": "Al Jazeera English",
-   "publishedAt": "2026-12-29T23:42:03Z"
+   "url": "https://www.newarab.com/news/satellite-images-show-destruction-after-rsf-offensive-sudan",
+   "title": "Satellite images show destruction after RSF offensive in Sudan",
+   "publisher": "The New Arab",
+   "publishedAt": "2026-12-30T01:02:21Z"
+  },
+  {
+   "url": "https://www.al-monitor.com/originals/2026/12/iraqs-kataib-hezbollah-reaffirms-commitment-weapons-agreement-government-amid",
+   "title": "Iraq's Kataib Hezbollah reaffirms commitment to weapons agreement with government amid tensions",
+   "publisher": "Al-Monitor",
+   "publishedAt": "2026-12-30T00:46:31Z"
+  },
+  {
+   "url": "https://gulfnews.com/business/energy/another-tanker-hit-in-hormuz-ukmto-issues-fresh-warning-as-gulf-shipping-risks-mount-1.500800033",
+   "title": "Another tanker hit in Hormuz: UKMTO issues fresh warning as Gulf shipping risks mount",
+   "publisher": "Gulf News",
+   "publishedAt": "2026-12-29T23:31:22Z"
   },
   {
    "url": "https://shafaq.com/en/Middle-East/Houthis-claim-four-operations-against-Saudi-energy-facilities",
    "title": "Houthis claim four operations against Saudi energy facilities",
    "publisher": "Shafaq News",
    "publishedAt": "2026-12-29T23:22:23Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNYVFwYWY4WkcyY2taTjhKZHNwdF9icHNfS24yZVVialhMUEpWUEo1TVFUT3p4ZGo1NjBiYUw4aWUzNm4xNTN1TEdsTW1jb3lrcjR3LXBDLXRKUFpoUzBjc3Z3cENrRjFHLTAxREwwUWY2TDBFUE44OGl0Z1JVY1ZQTVQ5cE1jNDJNWlh5NnJSLThuakdCUGxsNTVfVkhQSzV1UU9rNXdSTjZmTTBmbnZHU2RB?oc=5",
-   "title": "Tanker hit by projectile during Strait of Hormuz transit, UKMTO says",
-   "publisher": "Arab News (via Google News)",
-   "publishedAt": "2026-12-29T22:20:24Z"
-  },
-  {
-   "url": "https://www.ukmto.org/recent-incidents?incident=da37d29a-5102-4d2f-90c9-6d8bee2d2ba5",
-   "title": "UKMTO #279 · Attack · Strait of Hormuz",
-   "publisher": "UKMTO",
-   "publishedAt": "2026-12-29T22:05:45Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5WV1hHcGNVeTJ4QV90RHFDOHo3LXhZNjlUaHhFN2RkSnZKOFB0QzRiUmF3VTFNZGJfSUc2TkVxQ2NPMF82eExxSHR0eHVDdjhFcDU4?oc=5",
-   "title": "International Business: Plentiful crude oil but expensive fuels",
-   "publisher": "Gulf Daily News (Bahrain) (via Google News)",
-   "publishedAt": "2026-12-29T21:02:17Z"
   }
  ]
 }
