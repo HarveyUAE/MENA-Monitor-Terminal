@@ -68,7 +68,8 @@ STATE_IDS = tuple(STATES)
 STATE_SCOPE = {key: f"{name}'s own land, airspace, ports and terminals. Not attacks that {name} carries out elsewhere, and not "
                     "ships hit at sea, unless in its port" for key, (name, _) in STATES.items()}
 MEMBERS = {"gulf": ("SA", "AE", "QA", "KW", "BH", "OM"), "redsea": ("YE",)}
-CHOKE = {"hormuz": ("hormuz",), "redsea": ("babelmandeb", "suez")}
+# Iran's ports lie behind the strait and under the same blockade, so its status is a minimum for Iran as well.
+CHOKE = {"hormuz": ("hormuz",), "iran": ("hormuz",), "redsea": ("babelmandeb", "suez")}
 LADDER_FLOOR = {"Open": 0, "Conditional": 3, "Restricted": 4, "Closed": 5}
 HOLD = timedelta(days=5)
 EVIDENCE_WINDOW = timedelta(days=7)
@@ -83,7 +84,7 @@ HISTORY_LIMIT = 300
 BATCH = 8  # theatres per model call, to keep each reply within the time limit
 MODEL_TIMEOUT = 200
 # Bump when the way levels are derived changes, so earlier state is not carried into the new comparison.
-METHOD = 4
+METHOD = 5
 HISTORY_WINDOW = timedelta(days=120)
 # A tracker's count of ships ("estimate", from refresh_portwatch.estimates) tells a review how large the disruption is. It
 # is not a report of an event, so it never meets the evidence rule, adds a day or renews a level.

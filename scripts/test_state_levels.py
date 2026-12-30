@@ -232,3 +232,8 @@ def test_calm_cannot_rest_on_a_report_of_harm(monkeypatch):
         row.update(title="Bahrain Bourse index closes marginally lower", severity=3)
     out = risk.state_levels(prior, evidence, model, NOW, [], {}, {"chokepoints": {"hormuz": {"ladder": "Open"}}})
     assert out["BH"]["level"] == 1, "a routine story does not stand in its way"
+
+
+def test_a_restricted_hormuz_is_a_minimum_for_iran_too():
+    snap = {"chokepoints": {"hormuz": {"ladder": "Restricted"}, "babelmandeb": {"ladder": "Conditional"}, "suez": {"ladder": "Open"}}}
+    assert {k: levels.chokepoint_floor(k, snap) for k in ("hormuz", "iran", "redsea", "sudan")} == {"hormuz": 4, "iran": 4, "redsea": 3, "sudan": 0}

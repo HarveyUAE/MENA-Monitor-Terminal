@@ -24,6 +24,12 @@ RULE = {"id": "strikes20", "label": "UKMTO attack reports near Hormuz above 20 i
                    "expect insurers to tighten cover and transits to fall.",
         "watch": "UKMTO notices, war-risk premiums, weekly transit counts"}
 SERIES = ((re.compile(r"^Brent\b"), "brent"), (re.compile(r"^Egyptian pound\b"), "egp"), (re.compile(r"\(JKM\)"), "jkm"))
+# The ranges as first set, on 27 November. A price that comes back up to them brings them back.
+FIRST = {("iran", "brent"): {"base": [85, 105], "esc": [120, 150], "settle": [70, 85], "now": 90.4},
+         ("iran", "egp"): {"base": [56, 61], "esc": [62, 72], "settle": [50, 55], "now": 56},
+         ("iran", "jkm"): {"base": [24, 32], "esc": [38, 55], "settle": [14, 20], "now": 28.4},
+         ("redsea", "brent"): {"base": [88, 105], "esc": [110, 135], "settle": [80, 92], "now": 90.4},
+         ("redsea", "egp"): {"base": [56, 60], "esc": [61, 70], "settle": [52, 57], "now": 56}}
 SETTLED = timedelta(days=10)   # how long the price must have been outside the range
 CLOSES = 5
 
@@ -122,6 +128,11 @@ def set_ranges(scenario, commodities, now):
         at, price = rows[-1]
         # A price that moves toward the escalation case is a warning, not a new normal: the ranges must go on saying so.
         if "esc" in ids and (price > high) == (row["esc"][0] >= high):
+            first = FIRST.get((scenario.get("id"), series))
+            if first and row.get("rebasedAt") and all(p >= first["base"][0] for p in recent):
+                row.update(json.loads(json.dumps(first)), nowNote="as first set")
+                row.pop("rebasedAt")
+                moved.append(row["asset"])
             continue
         factor = price / row["now"]
         for i in ids:
@@ -131,6 +142,8 @@ def set_ranges(scenario, commodities, now):
         row.update(now=price, nowNote=f"close on {day(parse(at))}; ranges moved with it", rebasedAt=now.date().isoformat())
         moved.append(row["asset"])
     dates = {row["asset"]: row["rebasedAt"] for row in ranges.get("rows") or [] if row.get("rebasedAt")}
+    if moved and not dates:
+        ranges["note"] = "Ranges for the end of the horizon under each case, fixed with the scenario framework."
     if dates:
         ranges["note"] = ("Ranges for the end of the horizon under each case. One moves only when the price has been outside the range of the most "
                           "likely case for 10 days, and not toward escalation, and each case then keeps its distance from the price. Last moved: "
