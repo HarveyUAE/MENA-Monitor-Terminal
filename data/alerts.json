@@ -1,40 +1,204 @@
 {
- "generated": "2026-12-30T11:46:01Z",
+ "generated": "2026-12-30T12:01:10Z",
  "alerts": [
   {
-   "key": "7fd5ae5db8",
-   "eventId": "7fd5ae5db8",
-   "title": "Projectile hits vehicle carrier in Gulf of Oman, UKMTO says",
-   "theatre": "hormuz",
+   "key": "5f64d515b2",
+   "eventId": "5f64d515b2",
+   "title": "Iran accuses Israel of assassinating scientist killed in truck explosion near Tehran",
+   "theatre": "iran",
    "tag": "Other",
    "countries": [
-    "GB",
-    "AE"
+    "IL",
+    "IR"
    ],
-   "severity": 4,
+   "severity": 3,
    "evidence": {
-    "status": "attributed",
-    "newsrooms": 3,
+    "status": "claimed",
+    "newsrooms": 2,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Reuters",
-     "Al Arabiya English"
+     "The Jerusalem Post",
+     "Ynetnews"
     ],
-    "outlets": 5,
-    "origins": 1,
-    "speaker": "UKMTO",
-    "independentCount": 3,
+    "outlets": 2,
+    "origins": 0,
+    "speaker": "Iran",
+    "independentCount": 2,
     "provenance": true,
     "contestChecked": true,
-    "label": "Attributed to UKMTO, not independently confirmed"
+    "label": "Claim, not confirmed"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-30T11:43:46Z",
+   "updated": "2026-12-30T11:56:42Z",
+   "url": "https://www.jpost.com/middle-east/iran-news/article-919816"
+  },
+  {
+   "key": "8c6950990b",
+   "eventId": "8c6950990b",
+   "title": "Iran Says Two More Oil Tankers Explode Near the Strait of Hormuz",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "OilPrice"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "speaker": "Iran",
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-29T22:27:52Z",
+   "first": "2026-12-30T09:30:00Z",
+   "updated": "2026-12-30T11:54:34Z",
+   "url": "https://oilprice.com/Latest-Energy-News/World-News/Iran-Says-Two-More-Oil-Tankers-Explode-Near-the-Strait-of-Hormuz.html"
+  },
+  {
+   "key": "f3dcc4acc7",
+   "eventId": "f5ab653bad",
+   "title": "Hezbollah riots block roads in Beirut ahead of New Year celebrations",
+   "theatre": "lebanon",
+   "tag": "Politics",
+   "countries": [
+    "LB"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 6,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Al Jazeera English",
+     "The National"
+    ],
+    "outlets": 6,
+    "origins": 1,
+    "independentCount": 6,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 6 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-29T20:31:00Z",
+   "updated": "2026-12-30T11:53:06Z",
+   "url": "https://www.thenationalnews.com/news/mena/2026/12/30/hezbollah-riots-block-roads-in-beirut-ahead-of-new-year-celebrations/"
+  },
+  {
+   "key": "a4cd9704b7",
+   "eventId": "a4cd9704b7",
+   "title": "UAE pledges Dh20 million to boost Gaza aid efforts",
+   "theatre": "levant",
+   "tag": "Markets",
+   "countries": [
+    "AE",
+    "PS"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The National"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-30T11:44:19Z",
+   "updated": "2026-12-30T11:44:19Z",
+   "url": "https://www.thenationalnews.com/news/uae/2026/12/30/uae-pledges-dh20-million-to-boost-gaza-aid-efforts/"
+  },
+  {
+   "key": "32961b617a",
+   "eventId": "32961b617a",
+   "title": "7,700 Palestinians arrested by Israel in occupied West Bank in 2026: Rights groups",
+   "theatre": "levant",
+   "tag": "Markets",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "State media only",
+    "contestChecked": true,
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-30T11:41:33Z",
+   "updated": "2026-12-30T11:41:33Z",
+   "url": "https://www.aa.com.tr/en/middle-east/7-700-palestinians-arrested-by-israel-in-occupied-west-bank-in-2026-rights-groups/4175759"
+  },
+  {
+   "key": "b588991e13",
+   "eventId": "b588991e13",
+   "title": "Vessel catches fire after strike off UAE",
+   "theatre": "gulf",
+   "tag": "Conflict",
+   "countries": [
+    "AE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Associated Press",
+     "Naharnet"
+    ],
+    "outlets": 2,
+    "origins": 1,
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 2 newsrooms"
+   },
+   "phase": "developing",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-30T10:12:00Z",
    "updated": "2026-12-30T11:39:00Z",
-   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOWlppOGdCTFpuRGRIY19MYS1DY0Y5eVRkVWlqYm1RZGlkU1hhbkp6Z3k1WUVLMTQ3WjVMVFA5TGJvdHB0MnRVUnZPT2xpakpJLWdKTm5jbjkydUsxNm9raDdNWFQtRldyN1VOV09wMGhFRU1IbGl4d1JuQlJuU2loTTREWjVuMExrN2VoRkgteVNnZUxVekRzY2JtOUNPWkxhN1FrY2M1UW1jdw?oc=5"
+   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOWnBwTVpqbHNWa2I4SVNXMGVMRXR3WVJSUmNrWkdjTmMzSjhTR2lrRGZuaVp2X1VoOFFZYUZ5dUFKcXJPMXp6QURaaTRNcDRUczRMeGhVdHlvY2VGSFZZVW1remZZMFptQkhZV2FQTUFLNHppVlZsMEM5U2p4bXpGYmg0U0pxMUpNdFZj?oc=5"
   },
   {
    "key": "27edee8427",
@@ -167,38 +331,6 @@
    "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNTHNtRlVpUXdoc2ZGcmRVS09Jc3NmVDR0clJSeFFXSlIwanRGUGVGNW1FUmNudkk1UkllZ3dDdnF6WTVvQzZ5TlhQcHIta1BnVkpyUnVBQkRfS1ZuajBPWFdrYUlVdVpGSk1semVUX1Jna2llQW5WMVdtR3BFSUxHaFgxcjR1ckhfTGZJUVJXTy1aNWF5Sy1UMTJ2TjY3N1hBV3hYOXExSzFpVk0?oc=5"
   },
   {
-   "key": "fb3f7e18f8",
-   "eventId": "fb3f7e18f8",
-   "title": "ERC launches 344th aid convoy to Gaza carrying over 1,253 tons of supplies",
-   "theatre": "levant",
-   "tag": "Shipping",
-   "countries": [
-    "PS"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Egypt Independent"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-30T11:07:48Z",
-   "updated": "2026-12-30T11:07:48Z",
-   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNbkJPaEFqTndsZk14QV81YUtkejVTODlTV0lCWllrTTJ5UzRQOGh3QzFXUnhiOU1pbXJWcFl5d1IyWEgyamFaUlVyeG42RnI1VFY5QThEOFN0a09sSmR2akRscVVDWGJLbUNPZVZUdm1zaVpFSGg0RlBtQmZGS2pHQ0Y2clM4TWxDbHJGa21ldUZ6b0dNYjlua1RHTXNIR0VSWjZZTU5udFpqckU?oc=5"
-  },
-  {
    "key": "a3fd2541cf",
    "eventId": "8928dca48f",
    "title": "Tanker at Aramco refinery struck by projectile, UKMTO says",
@@ -301,6 +433,39 @@
    "url": "https://yemenonline.info/gulf-news/15090"
   },
   {
+   "key": "2d303f73fe",
+   "eventId": "2d303f73fe",
+   "title": "ERC launches 344th aid convoy to Gaza carrying over 1,253 tons of supplies",
+   "theatre": "levant",
+   "tag": "Shipping",
+   "countries": [
+    "EG",
+    "PS"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Egypt Independent"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-30T10:59:12Z",
+   "updated": "2026-12-30T10:59:12Z",
+   "url": "https://www.egyptindependent.com/erc-launches-344th-aid-convoy-to-gaza-carrying-over-1253-tons-of-supplies/"
+  },
+  {
    "key": "530beac4b3",
    "eventId": "530beac4b3",
    "title": "Father and Son Killed in Gaza Envelope Accident: Uzi and Yehonatan Naim From Moshav Ma'agalim",
@@ -363,39 +528,6 @@
    "first": "2026-12-30T10:52:48Z",
    "updated": "2026-12-30T10:52:48Z",
    "url": "https://shafaq.com/en/Economy/Iraq-seeks-to-boost-industry-cut-imports"
-  },
-  {
-   "key": "80cfd72b62",
-   "eventId": "80cfd72b62",
-   "title": "UK voices concern over RSF offensive into eastern Sudan from Ethiopian territory",
-   "theatre": "sudan",
-   "tag": "Conflict",
-   "countries": [
-    "ET",
-    "GB",
-    "SD"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "State media only",
-    "contestChecked": true,
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-30T10:50:46Z",
-   "updated": "2026-12-30T10:50:46Z",
-   "url": "https://www.aa.com.tr/en/europe/uk-voices-concern-over-rsf-offensive-into-eastern-sudan-from-ethiopian-territory/4175690"
   },
   {
    "key": "f78f8f8dde",
@@ -858,139 +990,6 @@
    "first": "2026-12-30T10:13:07Z",
    "updated": "2026-12-30T10:13:07Z",
    "url": "https://www.haaretz.com/israel-news/2026-12-30/ty-article/.premium/israels-detention-of-u-s-citizen-draws-backlash-from-democratic-lawmakers/000001a2-c60a-da91-afeb-ee9fdc8c0000"
-  },
-  {
-   "key": "d931650689",
-   "eventId": "d931650689",
-   "title": "A vessel is ablaze after a projectile strike off the UAE coast and other Mideast news",
-   "theatre": "hormuz",
-   "tag": "Conflict",
-   "countries": [
-    "AE"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Associated Press"
-    ],
-    "outlets": 1,
-    "origins": 1,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-30T10:12:00Z",
-   "updated": "2026-12-30T10:12:00Z",
-   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQMnFucWNnTVZzVENWQWd1VUhuOHg5SHJXSVczRmhpMEdZRDRUanpMekpDcVIxVWFkZWY4QXVCQ29JWjBqclYxWTdvbDY5cmZZdFZ6d3IwWlYwN25IcWFMbVdMYmdZUnlXSGprTms5bEhVYnZ1Skdzb2d4cl9iRFF5NmgyYnZyUHJCdTdkaTlPMmpmaURrQ2w5M2lBRHhNZzY1VVl0aUFDcw?oc=5"
-  },
-  {
-   "key": "60de299c01",
-   "eventId": "60de299c01",
-   "title": "US strikes on Cuba put another longtime Iranian ally under pressure",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "Partisan media only",
-    "contestChecked": true,
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-30T10:08:52Z",
-   "updated": "2026-12-30T10:08:52Z",
-   "url": "https://www.iranintl.com/en/202612299226"
-  },
-  {
-   "key": "2ded9d4c21",
-   "eventId": "7cba7b588a",
-   "title": "Houthis demand evacuation of Saudi Red Sea ports",
-   "theatre": "redsea",
-   "tag": "Shipping",
-   "countries": [
-    "SA",
-    "YE",
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 6,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Jerusalem Post",
-     "Al Jazeera English"
-    ],
-    "outlets": 7,
-    "origins": 0,
-    "independentCount": 6,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 6 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-29T20:39:00Z",
-   "updated": "2026-12-30T09:44:25Z",
-   "url": "https://splash247.com/houthis-demand-evacuation-of-saudi-red-sea-ports/"
-  },
-  {
-   "key": "576dfbb74d",
-   "eventId": "576dfbb74d",
-   "title": "UKMTO reports a maritime incident near UAE’s Fujairah",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "AE",
-    "GB",
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "UKMTO",
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "State media only",
-    "contestChecked": true,
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-30T09:44:05Z",
-   "updated": "2026-12-30T09:44:05Z",
-   "url": "https://en.mehrnews.com/news/250481/UKMTO-reports-a-maritime-incident-near-UAE-s-Fujairah"
   }
  ]
 }
