@@ -44,6 +44,9 @@
 .mp-score strong{font-size: var(--fs-lg,16px)}
 .mp-acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .maplibregl-ctrl-attrib{font-size: var(--fs-xs,11px)}
+/* The map's own zoom buttons in the panel style of every other control; their dark marks turn light on a dark ground */
+.maplibregl-ctrl-group:not(:empty){background:var(--panel);border:1px solid var(--line);border-radius:4px;box-shadow:none}.maplibregl-ctrl-group button + button{border-top-color:var(--line)}
+@media(prefers-color-scheme:dark){html:not([data-theme]) .maplibregl-ctrl-group .maplibregl-ctrl-icon{filter:invert(1)}}html[data-theme="dark"] .maplibregl-ctrl-group .maplibregl-ctrl-icon{filter:invert(1)}
 @media (max-width:839px){
   .map-shell{display:flex;flex-direction:column;height:auto}
   .map-stage{height:clamp(340px, 52svh, 510px);min-height:340px;order:1}
@@ -161,7 +164,7 @@
 .map-range span{font:600 11px/1 var(--mono,monospace);letter-spacing:.08em;text-transform:uppercase;opacity:.65;margin-right:6px}
 .map-range button{font:600 11px/1 var(--mono,monospace);padding:4px 8px;background:transparent;color:inherit;border:1px solid transparent;border-radius:4px;cursor:pointer}
 .map-range button:hover{border-color:var(--line,#24344a)}
-.map-range button.on{background:#19d3a2;color:#04130f}
+.map-range button.on{border-color:currentColor;color:light-dark(#0b6b62,#61e0c8)}
 .map-range button:focus-visible{outline:2px solid #19d3a2;outline-offset:1px}
 @media (max-width:839px){.map-range span{display:none}.map-range{top:6px;left:6px}}
 
@@ -174,7 +177,7 @@
 /* 2D / 3D projection toggle */
 .map-proj{color:#edf3f5;position:absolute;top:8px;right:8px;z-index:5;display:flex;gap:2px;padding:4px;background:rgba(8,16,28,.82);border:1px solid var(--line,#24344a);border-radius:4px;backdrop-filter:blur(4px)}
 .map-proj button{font:600 11px/1 var(--mono,monospace);padding:4px 8px;background:transparent;color:inherit;border:1px solid transparent;border-radius:4px;cursor:pointer}
-.map-proj button.on{background:#19d3a2;color:#04130f}
+.map-proj button.on{border-color:currentColor;color:#61e0c8}
 .map-proj button:focus-visible{outline:2px solid #19d3a2;outline-offset:1px}
 .map-proj [data-fs]{font-size:14px;padding:4px 8px}
 .map-stage:fullscreen{background:var(--bg,#0a121d)}
@@ -227,6 +230,7 @@
   @keyframes news-arrival{from{transform:scale(.65);opacity:1}to{transform:scale(2.4);opacity:0}}
 }
 #mapActivity{padding:8px 12px;border-bottom:1px solid var(--line);font-size:12px;font-variant-numeric:tabular-nums}
+#mapActivity p{margin:0;color:var(--mute)}
 .activity-bars,.activity-axis,.activity-mix{display:flex;gap:4px}
 .activity-bars{align-items:end;height:38px;margin:6px 0 4px}
 .activity-bars span{flex:1;background:light-dark(#2b7c87,#61c9c5);border-radius:2px 2px 0 0;min-height:1px}
@@ -294,7 +298,10 @@
 .map-feed .map-replay button { display:inline-flex; width:auto; padding:4px 8px; border:1px solid var(--line); }
 
 /* One geographic label on both the interactive and offline maps. */
-.map-crossing, #mapFallback .crossing-tag {color:#ffce76}
+.map-crossing, #mapFallback .crossing-tag {color:#c6d3da}
+.map-crossing[data-status="Open"], #mapFallback .crossing-tag[data-status="Open"] {color:#6cc08b}
+.map-crossing[data-status="Conditional"], #mapFallback .crossing-tag[data-status="Conditional"] {color:#e8b75a}
+.map-crossing:is([data-status="Restricted"],[data-status="Closed"]), #mapFallback .crossing-tag:is([data-status="Restricted"],[data-status="Closed"]) {color:#f0806e}
 .map-crossing {
   display:block; padding:4px 8px; background:#102030; border:1px solid currentColor;
   border-radius:4px; font:600 12px/1.35 var(--font-reading); white-space:nowrap;

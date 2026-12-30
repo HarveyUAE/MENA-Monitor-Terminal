@@ -210,6 +210,7 @@ test("the status line gives severity, reach, evidence and report count once each
   assert.equal(html.match(/2 newsrooms/g).length, 1);
   assert.match(html, /2 reports in 2h/);
   assert.match(SR.scorecardHtml({...model, evidence:{status:"claimed",label:"<b>x"}}, h), /Serious if confirmed.*&lt;b&gt;x/s);
+  assert.match(SR.scorecardHtml({...model, evidence:{status:"attributed",speaker:"UKMTO",ukmto:true,label:"Attributed to UKMTO"}}, h), />Serious</, "the maritime office is no side in the war");
   assert.match(html, /data-rd-jump="rdTlH"/);
 });
 
@@ -256,7 +257,7 @@ test("the reader links the counted family and distinguishes shared, secondary an
   const html=SR.countsHtml({sources,event:{publisherCoverage:{families:["Reuters","Other"]}},
      evidence:{provenance:true,independentCount:1,status:"attributed"}},h);
   assert.match(html,/publisher families across the story/);
-  assert.match(html,/1<\/b> eligible newsroom/);
+  assert.match(html,/1<\/b> independent newsroom/);
   assert.match(html,/href="https:\/\/e.test\/1">Reuters via Outlet 1/);
   assert.match(html,/Same family or repeated text/);
   assert.match(html,/Cites other coverage/);

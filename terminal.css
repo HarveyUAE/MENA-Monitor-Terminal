@@ -577,21 +577,10 @@ html.term #eventCalendar .evl { max-height: none; overflow: visible; }
 }
 .wire-feed-note { display: none; margin: 0; padding: 4px var(--sp-3, 12px); font-size: var(--fs-sm,12px); color: var(--mute); }
 @media (max-width: 839px) {
-  [data-view="wires"] .workspace-title > p { display: none; }
-  [data-view="wires"] .workspace-head { gap: 0 8px; flex-wrap: wrap; align-items: center; }
-  [data-view="wires"] .workspace-head > .workspace-title { flex: 0 0 auto; }
-  [data-view="wires"] .workspace-head > .wire-status { flex: 1 1 0; min-width: 0; }
   [data-view="wires"] .wire-status [data-wire-state] { font-size: var(--fs-sm,12px); overflow-wrap: anywhere; }
   [data-view="wires"] .wire-status .wire-details { display: none; }
   [data-view="wires"] .wire-status { flex-wrap: nowrap; justify-content: space-between; }
   .wire-feed-note { display: block; }
-  [data-view="wires"] #since { margin-block: 4px; flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
-  [data-view="wires"] #since::-webkit-scrollbar { display: none; }
-  [data-view="wires"] #since > * { flex: 0 0 auto; }
-  [data-view="wires"] #since { margin-block: 2px 0; padding-block: 2px; }
-  [data-view="wires"] .workspace-head { padding-block-end: 2px; }
-  [data-view="wires"] .workspace-head > .wire-status { padding-block: 0; margin-block: 0; }
-  [data-view="wires"] #since > a { display: none; }
 }
 .view-banner { margin: 0 0 var(--desk-gap, 8px); padding: 6px var(--sp-3, 12px); border-inline-start: 3px solid var(--warn, var(--data)); background: var(--panel2); color: var(--ink); font-size: var(--fs-md,14px); line-height: var(--lh-snug, 1.35); }
 
@@ -606,12 +595,6 @@ html.term #eventCalendar .evl { max-height: none; overflow: visible; }
   /* Daily brief: the side rail sticks and scrolls */
   .view[data-view="brief"] .workspace-split > .side { position: sticky; top: calc(var(--terminal-height, 44px) + var(--desk-gap)); max-block-size: calc(100dvh - var(--terminal-height, 44px) - 2 * var(--desk-gap)); overflow: auto; }
   /* Methodology: two-column masonry */
-  .view[data-view="method"] .mgrid { display: block; columns: 2 560px; column-gap: var(--desk-gap); }
-  .view[data-view="method"] .mgrid > .card { break-inside: avoid; margin: 0 0 var(--desk-gap); display: block; }
-  /* Situation: Developments takes the height of the right column and scrolls inside it */
-  .sit-grid .sit-developments { contain: size; align-self: stretch; display: flex; flex-direction: column; min-block-size: 36rem; }
-  .sit-grid .sit-developments > .ch { flex: none; }
-  .sit-grid .sit-developments > .sit-news { flex: 1 1 auto; min-block-size: 0; overflow: auto; overscroll-behavior: contain; }
 }
 
 /* ---------- Today visuals: intro, trust line, risk-level strip, market tiles, scenario drift, map key ---------- */
@@ -674,8 +657,8 @@ html.term #eventCalendar .evl { max-height: none; overflow: visible; }
 .res-adv { font-size: var(--fs-xs); }
 
 /* Status strip links to the method, and the About card on Methodology */
-.about-card .about-body { padding: 4px var(--desk-inset, 16px) 12px; display: grid; gap: 8px; max-width: 72ch; }
-.about-card .about-body p { margin: 0; line-height: 1.55; }
+.about-body { padding: 12px; columns: 2 48ch; column-gap: 40px; }
+.about-body p { margin: 0 0 8px; line-height: 1.55; break-inside: avoid; }
 #deskMenu > summary[data-current] { box-shadow: inset 0 -2px 0 var(--accent); }
 /* A standing alert has been breached for two weeks or more: amber, not red, and out of the badge */
 .pill.warn { background: color-mix(in srgb, var(--amber) 16%, transparent); color: color-mix(in srgb, var(--amber) 85%, var(--ink)); }
@@ -727,10 +710,8 @@ html.term #eventCalendar .evl { max-height: none; overflow: visible; }
   body { padding-bottom: calc(48px + env(safe-area-inset-bottom)); }
 }
 
-/* AI daily brief: the label beside a model brief's headline, the reports-by-theatre and scenario bars, and the
+/* AI daily brief: the reports-by-theatre and scenario bars, and the
    compact panel on Today. Bars show shares only; the key under each bar carries the words and numbers. */
-.ai-tag { display: inline-flex; align-items: center; padding: 2px 8px; border: 1px solid var(--line); border-radius: 999px; color: var(--mute); font: 600 var(--label-size, .6875rem) var(--font-data); text-transform: uppercase; letter-spacing: var(--label-tracking, .06em); white-space: nowrap; }
-.ai-tag[hidden] { display: none; }
 .bt, .b-odds { margin: 8px 0 12px; }
 .bt-h { margin: 0 0 6px; color: var(--mute); font-weight: 600; font-size: var(--label-size, .6875rem); text-transform: uppercase; letter-spacing: var(--label-tracking, .06em); }
 .bt-h .mute { text-transform: none; letter-spacing: 0; font-weight: 400; }

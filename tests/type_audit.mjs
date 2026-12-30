@@ -254,8 +254,7 @@ const ratio = (a, b) => { const [x, y] = [lum(rgb(a)), lum(rgb(b))].sort((m, n) 
       ['country drawer', 'dialog#drawer[open]', async () => { await page.evaluate(() => openCountry('AE')); }],
       ['theatre panel', '#theatrePanel:not([hidden])', async () => { await go('theatres'); await page.locator('.view[data-view="theatres"] tr[data-th] td').first().click(); }],
       ['chart drawer', 'dialog#drawer[open]', async () => { await go('markets'); await page.locator('.view[data-view="markets"] [data-equity-chart]').first().click(); }],
-      ['what is new drawer', 'dialog#drawer[open]', async () => { await go('overview'); await page.evaluate(() => openNewList('news')); }],
-      ['toast', '.toast', async () => { await go('brief'); await page.locator('#bEmail').click(); }],
+      ['toast', '.toast', async () => { await go('brief'); await page.locator('.view[data-view="brief"] .exp').click(); await page.locator('#bEmail').click(); }],
     ];
     for (const [label, root, open] of OVERLAYS) {
       if (mobile && label === 'theatre map tooltip') { info(`${name} overlay ${label}: hover only, not exercised on touch`); continue; }

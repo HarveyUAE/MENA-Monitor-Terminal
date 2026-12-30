@@ -76,8 +76,8 @@ const TYPES = {html:'text/html', js:'text/javascript', css:'text/css', json:'app
     check(/Red Sea/.test(R), `${name}: Red Sea event links to the Red Sea scenario set`);
     // Situation view side panel shows the compact version.
     await page.goto(BASE + 'index.html#situation/hormuz/7d', {waitUntil:'domcontentloaded'});
-    await page.waitForSelector('#sitInsight [data-implications="ready"]', {timeout:30000}).catch(() => {});
-    check(await page.locator('#sitInsight [data-implications="ready"] .impl-row').count() >= 3, `${name}: situation panel shows the compact block`);
+    await page.locator('#sitInsight a[href^="#event/"]').waitFor();
+    check(await page.locator('#sitInsight .impl-row').count() === 0, `${name}: what an event touches is on its own page, not repeated on the timeline`);
     check((await page.locator('#sitInsightAge').innerText()).trim() === '', `${name}: assessment age label is empty`);
     check(errors.length === 0, `${name}: no page errors ${errors.slice(0, 2).join(' | ')}`);
     await ctx.close();

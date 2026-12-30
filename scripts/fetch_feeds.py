@@ -15,7 +15,7 @@ from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from digest_quality import conflict as headline_conflict, digest_eligible, independent_reports, independent_sources, secondary_report, mine_claim, signatures, retrospective_feature
-from maritime_incidents import leader_conflict, leader_group, location_conflict, summary_matches
+from maritime_incidents import is_incident, leader_conflict, leader_group, location_conflict, summary_matches
 from incident_sites import incident_site, site_conflict
 from atomic_io import write_json  # noqa: E402
 from developments import STAGE_RANK, TITLES, coverage, recognise  # noqa: E402
@@ -2651,6 +2651,25 @@ def new_fact_at(members, headline=""):
     return last_step(members, headline)["t"]
 
 
+NOTICE_HOURS = 12
+NOTICE_PLACE = re.compile(r"UKMTO #?[\d-]+ · Attack · .*?\b(Hormuz|Red Sea|Gulf of Oman|Gulf of Aden|Bab el-Mandeb)\b", re.I)
+
+
+def struck_again(step, members, notices):
+    """A second ship hit in the same waters is told in the words of the first ("Tanker hit by projectile in Strait of Hormuz, UKMTO
+    says"). A UKMTO notice of an attack there, issued since the story last moved, dates it: the first report on UKMTO's word filed
+    after the notice is then the story's last new fact. A late repeat or a reaction that does not name UKMTO moves nothing."""
+    for notice in sorted(notices, key=lambda n: n["_ts"], reverse=True):
+        place = NOTICE_PLACE.match(notice.get("title", ""))
+        if not place or notice["_ts"] <= step["_ts"]:
+            continue
+        told = [m for m in members if timedelta(0) <= m["_ts"] - notice["_ts"] <= timedelta(hours=NOTICE_HOURS)
+                and MARITIME_OFFICE.search(m.get("title", "")) and is_incident(m.get("title", "")) and place[1].lower() in m.get("title", "").lower()]
+        if told:
+            return min(told, key=lambda m: m["_ts"])
+    return step
+
+
 # Spelled-out tolls ("Thirteen people die", "dozens killed") count like figures.
 WORD_NUMBERS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9,
                 "ten": 10, "eleven": 11, "twelve": 12, "thirteen": 13, "fourteen": 14, "fifteen": 15, "sixteen": 16,
@@ -3194,6 +3213,20 @@ FRESH_LEAD_SIZE, FRESH_LEAD_HOURS = 6, 8
 
 
 def lead_report(members):
+    """The report whose headline stands for the story, with the latest toll when a later report of the same standing gives it in the
+    same words: "Saudi airstrike kills 37 in Mocha" after "Saudi airstrike kills 28 in Mocha"."""
+    lead = best_report(members)
+    deaths = lambda m: claims.stated_counts(m.get("title", "")).get("deaths", 0)
+    words = lambda m: re.sub(r"\d[\d,.]*", "#", m.get("title", "")).casefold().split()
+    if not deaths(lead):
+        return lead
+    sided = lambda m: m.get("label") in {"state", "partisan"}
+    later = [m for m in members if m["_ts"] > lead["_ts"] and deaths(m) > deaths(lead) and words(m) == words(lead)
+             and grade_rank(m)[0] <= grade_rank(lead)[0] and sided(m) <= sided(lead)]
+    return max(later, key=lambda m: m["_ts"], default=lead)
+
+
+def best_report(members):
     """The report whose headline stands for the story: the event before reactions, round-ups and live pages, then the best
     grade, then an independent outlet before a state or partisan one, then one that comes with its own text (so the headline and its summary match), then the earliest.
     A long-running story is led from its latest hours, by the headline most of that reporting agrees with. In every story, a
@@ -3332,6 +3365,7 @@ def build_events(clusters, now, limit=MAX_EVENTS, candidates=(), previous_items=
     clusters_by_key = {}
     clusters = list(clusters)
     contests = claim_contests([r for c in clusters for r in c["members"]], previous_items)
+    notices = [r for c in clusters for r in c["members"] if NOTICE_PLACE.match(r.get("title", ""))]
     for c in clusters:
         members = sorted(c["members"], key=lambda m: m["_ts"])
         eligible_leads = [m for m in members if digest_eligible(m)]
@@ -3416,7 +3450,7 @@ def build_events(clusters, now, limit=MAX_EVENTS, candidates=(), previous_items=
         weight = sev
         # Reports can add corroboration without moving the event clock. A correction,
         # denial or new consequence advances it through the same detector as the timeline.
-        step = last_step(members, lead.get("title", ""))
+        step = struck_again(last_step(members, lead.get("title", "")), members, notices)
         fact_h = max(0, (now - step["_ts"]).total_seconds() / 3600)
         if all(map(key_events.skipped, members)):
             fact_h += NO_STEP_HOURS

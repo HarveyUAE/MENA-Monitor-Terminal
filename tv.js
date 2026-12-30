@@ -259,8 +259,7 @@
   function ownership(name) {
     const c = info(name) || {};
     const f = c.funding || "Ownership not recorded";
-    const warn = /qatar|state|partisan|aligned/i.test(f) ? " tv-own-flag" : "";
-    return `<span class="tv-own${warn}" data-tv-funding title="${esc(c.perspective || "")}">${esc(f)}</span>`;
+    return `<span class="tv-own" data-tv-funding title="${esc(c.perspective || "")}">${esc(f)}</span>`;
   }
   function checkedChip(name) {
     const c = info(name);
@@ -424,29 +423,20 @@
     if (!links || scope === "all") return "#wires/wire";
     return links.feedHref(theatre ? { theatre } : scope === "sanctions" ? { topic: "Sanctions" } : {});
   }
-  function renderWallHeads() {
-    const h = $("tvWallHeads");
-    if (!h) return;
-    const sc = SCOPES[st.scope] || SCOPES.all;
-    const all = $("tvNewsAll");
-    if (all) { all.href = scopeFeedHref(st.scope); all.textContent = st.scope === "all" ? "Full wire" : `All ${sc.label} stories`; }
-    for (const b of document.querySelectorAll("[data-tv-scope]")) b.setAttribute("aria-pressed", String(b.dataset.tvScope === st.scope));
-    if (!st.feed) { h.innerHTML = `<li class="empty">Wire headlines are not available.</li>`; return; }
-    const rows = itemsForScope(Infinity);
-    const groups = window.MenaEvents?.relatedGroups?.(rows) || rows.map(first => ({first, related:[]}));
-    const evidence = new Map((Array.isArray(st.feed.events) ? st.feed.events : []).map(event => [event.key, event.evidence?.label]));
-    const report = x => {
-      const status = evidence.get(x.eventKey);
-      const source = (x.source || "Source unavailable").replace(/ \(via Google News\)$/, "");
-      return `${headlineLink(x)}<span class="tv-src">${esc(source)} · <time datetime="${esc(x.t)}" title="${esc(x.t)}">${esc(age(x.t))}</time>${status ? " · "+esc(status) : ""}</span>`;
-    };
-    h.innerHTML = groups.length
-      ? groups.slice(0,6).map(({first,related}) => `<li>${report(first)}${related.length ? `<details class="related-reports"><summary>${related.length} related report${related.length===1?"":"s"}</summary>${related.map(x=>`<div>${report(x)}</div>`).join("")}</details>` : ""}</li>`).join("")
-      : `<li class="empty">No ${esc(sc.label)} headlines in the current wire.</li>`;
-
+  /* The title: how many channels can play here now. */
+  function renderTitle() {
+    const all = names(), live = all.filter(n => canEmbed(n) && !info(n).stale && !info(n).checkFailed).length, h = $("tvTitle");
+    if (h) h.textContent = !all.length ? "Live TV" : live ? `${live} of ${all.length} channels can play here now.` : "No channel is confirmed live right now.";
+  }
+  /* A story's link names a topic: say which channels follow it, rather than repeat the news about it here. */
+  function renderFor() {
+    const box = $("tvFor"), sc = SCOPES[st.scope];
+    if (!box) return;
+    box.hidden = !sc || st.scope === "all";
+    if (box.hidden) { box.textContent = ""; return; }
+    box.innerHTML = `<span>Channels that follow ${esc(sc.label)}</span>${sc.channels.filter(canEmbed).map((n) => `<button class="btn sm" type="button" data-tv-wallpick="${esc(n)}">${esc(n)}</button>`).join("")}<a href="${esc(scopeFeedHref(st.scope))}">Stories on this topic</a>`;
   }
   function renderCardHeads() {
-    renderWallHeads();
     const h = $("tvCardHeads");
     if (!h) return;
     const sc = SCOPES[st.scope] || SCOPES.all;
@@ -482,6 +472,7 @@
     st.scope = SCOPES[scope] ? scope : "all";
     if (st.auto || force || !st.cardName) setCardChannel(pickForScope(st.scope));
     else { renderCardMeta(); renderCardHeads(); }
+    renderFor();
     document.dispatchEvent(new CustomEvent("mena:tv", { detail: { scope: st.scope, channel: st.cardName } }));
   }
 
@@ -502,8 +493,8 @@
     document.documentElement.classList.add("tv-modern");
     m.innerHTML = `
       <section class="card tv-wall-card" aria-labelledby="tvWallTitle">
-        <div class="ch"><h2 id="tvWallTitle">Watch wall</h2><button type="button" class="btn sm" id="tvBrowse">Channel directory ↓</button></div>
-        <div class="tv-wall-bar" id="tvWallBar"></div>
+        <div class="ch"><h2 id="tvWallTitle">Four at a time</h2><div class="tv-wall-bar" id="tvWallBar"></div><button type="button" class="more" id="tvBrowse">All channels</button></div>
+        <p class="tv-for" id="tvFor" hidden></p>
         <div class="tv-wall" id="tvWallGrid"></div>
       </section>
       <section class="card" id="tvCameras" aria-labelledby="tvCamerasTitle" hidden>
@@ -511,21 +502,15 @@
         <div class="tv-wall-bar" id="tvCameraPick" role="group" aria-label="City"></div>
         <div class="tv-camera"><div class="tv-stage" id="tvCameraStage" hidden></div><p class="tv-persp" id="tvCameraNote"></p></div>
       </section>
-      <section class="card tv-news-card" aria-labelledby="tvNewsTitle">
-        <div class="ch"><h2 id="tvNewsTitle">Regional wire</h2><a class="more" id="tvNewsAll" href="#wires">Full wire</a></div>
-        <p class="desk-caption">Wire reports follow the selected topic, independently of the channels playing.</p>
-        <div class="tv-scopes" role="group" aria-label="Regional wire topic">${Object.entries(SCOPES).map(([id, sc]) => `<button class="btn sm" type="button" data-tv-scope="${id}" aria-pressed="${id === st.scope}">${esc(sc.label)}</button>`).join("")}</div>
-        <ul class="tv-hl" id="tvWallHeads"><li class="empty">Loading headlines…</li></ul>
-      </section>
-      <section class="card tv-dir-card" aria-labelledby="tvDirTitle">
-        <div class="ch"><h2 id="tvDirTitle">Channel directory</h2><span class="tv-count" id="tvDirCount" role="status"></span></div>
+      <details class="card dcard tv-dir-card" id="tvDirCard">
+        <summary class="ch"><h2 id="tvDirTitle">All channels, and who owns them</h2><small id="tvDirCount" role="status"></small></summary>
         <div class="tv-dir-tools">
           <input type="search" id="tvQuery" aria-label="Find channel" placeholder="Find channel">
           <select class="btn sm" id="tvLanguage" aria-label="Channel language"><option value="">All languages</option><option>English</option><option>Arabic</option></select>
           <button class="btn sm" id="tvClear" type="button">Reset</button>
         </div>
-        <div class="scroll" tabindex="0" role="region" aria-label="Live TV channel directory"><table class="t tv-dir" id="tvDir"></table></div>
-      </section>`;
+        <div class="scroll" tabindex="0" role="region" aria-label="Live TV channel directory"><table class="an-table tv-dir" id="tvDir"></table></div>
+      </details>`;
     return m;
   }
   function stopSlot(i) { try { st.wallStops[i]?.(); } catch (e) { /* ignore */ } st.wallStops[i] = null; st.wallPlaying[i] = false; }
@@ -572,7 +557,7 @@
     const w = $("tvWallGrid");
     if (!w) return;
     stopWall();
-    renderWallBar(); renderWallHeads();
+    renderWallBar();
     w.innerHTML = st.slots.map((n, i) => {
       const c = info(n);
       return `<div class="tv-slot" data-tv-slot="${i}">
@@ -582,7 +567,7 @@
       </div>`;
     }).join("");
     st.slots.forEach((_, i) => renderSlotStage(i));
-    renderDirectory();
+    renderDirectory(); renderTitle(); renderFor();
   }
   function filterDirectory() {
     const q=$("tvQuery").value.trim().toLowerCase(),lang=$("tvLanguage").value;
@@ -596,6 +581,7 @@
   }
   function findChannel(name) {
     ensureWall();
+    $("tvDirCard").open=true;
     $("tvQuery").value=name;
     $("tvLanguage").value="";
     filterDirectory();
@@ -609,7 +595,7 @@
     if (!t) return;
     const all = names().sort((a, b) => SLOT_ORDER.indexOf(info(a).slot) - SLOT_ORDER.indexOf(info(b).slot));
 
-    t.innerHTML = `<thead><tr><th scope="col">Channel</th><th scope="col">Language</th><th scope="col">Ownership / funding</th><th scope="col">Stream</th><th scope="col"></th></tr></thead><tbody>${all.map((n) => {
+    t.innerHTML = `<thead><tr><th scope="col">Channel</th><th scope="col">Language</th><th scope="col">Owner or funder</th><th scope="col">Stream</th><th scope="col"><span class="watch-sr">Actions</span></th></tr></thead><tbody>${all.map((n) => {
       const c = info(n);
       const status = c.stale ? "Unverified" : c.checkFailed ? "Check failed" : canEmbed(n) ? `Live${canHls(n) ? " · direct" : ""}` : c.linkOnly || c.embeddable === false ? "Link only" : "Not live";
       return `<tr><th scope="row">${esc(n)}<div class="tv-slotname">${esc(SLOT_LABEL[c.slot] || "")}</div></th><td>${esc(c.lang || "")}</td><td>${ownership(n)}<div class="tv-persp">${esc(c.perspective || "")}</div></td><td>${esc(status)}<div>${checkedChip(n)}</div></td><td class="tv-act">${canEmbed(n) ? `<button class="btn sm" type="button" data-tv-wallpick="${esc(n)}">Add to wall</button>` : ""}${linkButtons(n)}</td></tr>`;
@@ -675,14 +661,12 @@
   }
   function renderWallWhenOpen() {
     if (window.menaLater?.("tv", renderWallWhenOpen)) return;
-    if (ensureWall()) { if(st.wallPlaying.some(Boolean)) renderDirectory(); else renderWall(); renderWallHeads(); renderCameras(); }
+    if (ensureWall()) { if(st.wallPlaying.some(Boolean)) { renderDirectory(); renderTitle(); renderFor(); } else renderWall(); renderCameras(); }
   }
 
   function onClick(e) {
     const t = e.target;
     if (!(t instanceof Element)) return;
-    const tvScope = t.closest("[data-tv-scope]");
-    if (tvScope) { applyScope(tvScope.dataset.tvScope, { force: true }); window.MenaTerminalFlow?.replaceCurrent?.("#tv" + (tvScope.dataset.tvScope === "all" ? "" : "?scope=" + tvScope.dataset.tvScope)); return; }
     if (t.closest("#mapTvOpen")) { dockTv(true); return; }
     if (t.closest("#mapTvClose")) { dockTv(false); return; }
     if (t.closest("[data-tv-cardplay]")) { playCard(); return; }

@@ -40,6 +40,7 @@ try {
     await page.waitForFunction(() => document.querySelector("#ago").textContent.includes("Ask"));
     await page.waitForFunction(()=>buildRefs("Hormuz").some(x=>x?.k==="Terminal forecast") &&
       buildRefs("Hormuz").some(x=>x?.k==="Country assessment"));
+    await page.locator('#presets [data-example="0"]').click();   // the box opens empty; an example fills it
     await page.locator("#ago").click();
     await page.waitForFunction(() => document.querySelector("#aout").textContent.includes("test answer"));
     const output=await page.innerText("#aout");

@@ -95,15 +95,15 @@ try{
           assert.doesNotMatch(text,/Breached|\bOK\b/i);
         }
       }
-      const notes=await page.evaluate(()=>notifications.filter(s=>/FX warning|Escalation warning/.test(s)));
+      const notes=await page.evaluate(()=>notifications.filter(s=>/FX warning|Renewed full-scale war at/.test(s)));
       assert.equal(notes.length,age==="current"?2:0,age+" alerts "+notes);
       await fits();
     }
     await row("levels").locator("summary").click();
     const regions=await row("levels").locator(".actx > ul > li").allInnerTexts();
     assert.equal(regions.length,6);
-    assert.equal(regions.filter(s=>/^Held/i.test(s)).length,1);
-    assert.equal(regions.filter(s=>/^Current/i.test(s)).length,5);
+    assert.equal(regions.filter(s=>/so it holds until 29 Dec/i.test(s)).length,1);
+    assert.equal(regions.filter(s=>!/holds until/i.test(s)).length,5);
     await fits();
     await row("war").locator("summary").click();
     await row("war").locator('a[href="#scenarios?set=iran&case=esc"]').click();

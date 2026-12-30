@@ -67,14 +67,14 @@ try {
   assert.doesNotMatch(await page.locator(".event-lead").textContent(),/mine allegation/);
   // The count is of newsrooms that report the event's headline. It must not stand under a report of something else in the story,
   // in the reader or on the card a filter leaves when it hides the lead.
-  assert.doesNotMatch(await page.locator("#storyReader, .rd").first().textContent(),/7 newsrooms|Corroborated/);
+  assert.doesNotMatch(await page.locator("#storyReader, .rd").first().textContent(),/7 newsrooms|Confirmed by|Corroborated/);
   const card = page.locator("#feed .sc", {hasText:focused.title}).first();
   await page.goto(new URL("#wires?topic=Energy&triage=all",base).href);
   await card.waitFor();
-  assert.doesNotMatch(await card.innerHTML(),/7 newsrooms|Corroborated|outlets report this/);
+  assert.doesNotMatch(await card.innerHTML(),/7 newsrooms|Confirmed by|Corroborated|outlets report this/);
   await page.goto(new URL("#wires?topic=Shipping&triage=all",base).href);
   await page.locator("#feed .sc", {hasText:lead.title}).first().waitFor();
-  assert.match(await page.locator("#feed .sc", {hasText:lead.title}).first().innerHTML(),/7 newsrooms/);
+  assert.match(await page.locator("#feed .sc", {hasText:lead.title}).first().innerHTML(),/Confirmed by 7/);
 
   await page.goto(new URL("#brief",base).href);
   await page.getByRole("heading",{name:"Regional wire brief",exact:true}).waitFor();

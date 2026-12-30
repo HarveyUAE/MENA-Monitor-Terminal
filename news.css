@@ -26,12 +26,7 @@ html.term [data-view="wires"] .news-head .wire-details { margin: 0; }
 .nfil-body select { font-size: 14px; min-block-size: 36px; max-inline-size: 185px; }
 .nfil-body .news-check { color: var(--ink); justify-content: flex-start; }
 .nfil-body input[type=checkbox] { inline-size: 16px; block-size: 16px; margin: 0; }
-.news-lenses { display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-bottom: 1px solid var(--line); background: var(--panel); overflow-x: auto; scrollbar-width: none; }
-.news-lenses::-webkit-scrollbar { display: none; }
 .lens-label { font: 600 12px/1 var(--font-data); letter-spacing: .04em; text-transform: uppercase; color: var(--mute); flex: none; margin-inline-end: 2px; }
-.lens-pill { flex: none; border: 1px solid var(--line); background: var(--panel2); color: var(--mute); border-radius: 999px; padding: 4px 12px; min-block-size: 28px; font: 500 12px/1.2 var(--font-reading); cursor: pointer; white-space: nowrap; transition: border-color .12s, color .12s, background .12s; }
-.lens-pill:hover, .lens-pill:focus-visible { color: var(--ink); border-color: var(--data); }
-.lens-pill[aria-pressed="true"] { color: var(--data); border-color: var(--data); background: color-mix(in srgb, var(--data) 12%, var(--panel)); font-weight: 600; }
 .news-active { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding: 6px 12px; border-bottom: 1px solid var(--line); font-size: 14px; }
 .news-chip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: var(--panel2); color: var(--ink); border-radius: 999px; padding: 2px 8px; font: 500 14px var(--font-reading); cursor: pointer; min-block-size: 28px; }
 .news-chip:hover, .news-chip:focus-visible { border-color: var(--data); }
@@ -39,7 +34,6 @@ html.term [data-view="wires"] .news-head .wire-details { margin: 0; }
 .news-link { color: var(--data); font-size: 14px; margin-inline-start: auto; }
 .news-link + .news-link { margin-inline-start: 8px; }
 .news-active .news-clear + .news-link { margin-inline-start: auto; }
-#since { border-bottom: 1px solid var(--line); }
 
 /* ---------- theatre rail ---------- */
 .wire-layout { display: grid; grid-template-columns: clamp(190px, 17vw, 240px) minmax(0, 1fr); align-items: start; }
@@ -208,8 +202,7 @@ ul.list > .sc-compact:last-child { border-bottom: 0; }
   .sc-ind { display: none; }
   .sc-foot { gap: 4px; }
   .sc-act { opacity: 1; }
-  .sc-act .sc-act-btn:not(.sc-read) { display: none; }
-  html.term .view .sc a.sc-read.sc-act-btn:not(.btn):not(.more) { color: var(--data); border: 1px solid color-mix(in srgb, var(--data) 55%, transparent); white-space: nowrap; }
+  .sc-act .sc-act-btn { display: none; }
   .sc-act-btn, .sc-save { min-block-size: 32px; min-inline-size: 34px; justify-content: center; }
   .sc-wire { grid-template-columns: minmax(0, 1fr) auto; column-gap: 8px; }
   .sc-wire .sc-body { display: flex; grid-column: 1; grid-row: 1; }
@@ -222,7 +215,6 @@ ul.list > .sc-compact:last-child { border-bottom: 0; }
   .sc-wire .sc-th { display: none; }
   .sc-wire .sc-src { max-inline-size: none; }
   .sc-wire .sc-side { flex-wrap: wrap; }
-  #since { display: none; }
   .sc-compact { padding-inline: 8px; }
 }
 @media (hover: none) { .sc-act { opacity: 1; } }
@@ -299,7 +291,6 @@ tr.ind-hit > td { background: color-mix(in srgb, var(--amber, #c98a2b) 18%, tran
 @media (prefers-reduced-motion: no-preference) { .sc-skel { animation: scShimmer 1.4s ease-in-out infinite; } @keyframes scShimmer { from { background-position: 200% 0, 14px 18px, 14px 44px, 14px 66px; } to { background-position: -100% 0, 14px 18px, 14px 44px, 14px 66px; } } }
 #feed > li.empty { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 12px; font-size: 14px; color: var(--mute); }
 .sc-hidden-note { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 8px 12px; font-size: 14px; color: var(--mute); border-top: 1px solid var(--line); }
-#since .btn { min-block-size: 28px; }
 /* Cards below the fold skip layout until they scroll near (cuts a 60-story repaint to a few milliseconds); 110 px is the typical card height. */
 #feed > .sc { content-visibility: auto; contain-intrinsic-block-size: auto 110px; }
 
@@ -334,12 +325,6 @@ html.term #feed > .sc-divider {
   color:var(--ink); background:var(--panel2); padding:0 12px; min-height:28px;
   font-weight:600; letter-spacing:0;
 }
-html.term [data-view=wires] #since {
-  border:0; border-radius:0; border-bottom:1px solid var(--line); background:none;
-  margin:0; padding:2px 8px; gap:6px;
-}
-html.term #since button.btn:not(:hover) {background:none;border-color:transparent;color:var(--data)}
-html.term #since #markCaughtUp.btn:not(:hover) { color:var(--mute) }
 html.term .news-bar #nq { border-radius:4px }
 html.term .news-bar #newsCount {font:14px/1.35 var(--font-reading);font-variant-numeric:tabular-nums}
 @media(min-width:840px){
@@ -373,7 +358,6 @@ html.term .news-bar #newsCount {font:14px/1.35 var(--font-reading);font-variant-
   html.term #wireRegions button {border:0;border-radius:4px;padding-inline:8px}
   html.term #wireRegions button[aria-pressed=true] {box-shadow:inset 0 -2px var(--data)}
   html.term #feed .sc {padding:8px 8px}
-  html.term #feed .sc a.sc-read.sc-act-btn:not(.btn):not(.more) {border-color:transparent;padding-inline:4px}
 }
 
 /* The horizontal theatre list puts the count key in its first button. */
@@ -393,8 +377,6 @@ html.term .news-bar #newsCount {font:14px/1.35 var(--font-reading);font-variant-
 .pulse-chart i:hover { background:var(--data) }
 .pulse-axis,.pulse-check { grid-column:1/-1; display:flex; justify-content:space-between; font:400 12px/1.35 var(--font-data); color:var(--mute) }
 .pulse-check { font:400 14px/1.35 var(--font-reading) }
-.pulse-langs { grid-column:1/-1; font:500 12px/1.35 var(--font-data); color:var(--data); padding-top:4px; border-top:1px dashed var(--line); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.pulse-langs:hover { text-decoration:underline; }
 html.term #wireRegions { position:static; max-height:none; padding:8px; gap:2px }
 html.term #wireRegions > span,#newsMix h3 { display:flex; align-items:baseline; justify-content:space-between; text-transform:none; margin:0; letter-spacing:0; color:var(--ink); font:600 14px/1.55 var(--font-reading) }
 html.term #wireRegions button { padding:8px 6px }
@@ -455,7 +437,6 @@ html.term #feed .sc-row .sc-chip { flex:none }
   html.term #feed.front-page .sc-lead .sc-act-btn { padding:2px 4px }
   html.term #feed.front-page .sc-lead:not(:nth-child(2)) { gap:4px; padding-block:8px 6px }
   html.term #feed.front-page .sc-lead:nth-child(2) .sc-act { opacity:1; border-top:1px solid var(--line); padding-top:8px; margin-top:8px }
-  html.term #feed.front-page .sc-lead:nth-child(2) .sc-read { color:var(--data); font-weight:600 }
   html.term #feed.front-page .sc-lead:not(:nth-child(2)) .sc-src-row { display:none }
   html.term #feed.front-page .sc-lead .sc-src-row { flex-wrap:wrap }
   html.reader-open:not(.reader-sheet) .wire-layout { display:block }
@@ -584,11 +565,8 @@ html.term #feed .sc-incident > div { border:0; padding-inline:0 }
 .sc .sc-top { flex-wrap: wrap; }
 
 /* Lenses sit in the news bar on wide screens so they cost no extra row above the stories; below that they take their own row. */
-.news-bar .news-lenses { order: 1; flex: 1 0 100%; min-inline-size: 0; padding: 0; border: 0; background: none; }
-@media (min-width: 1200px) { .news-bar .news-lenses { order: 0; flex: 0 1 auto; } }
-@media (max-width: 839px) { .news-bar .news-lenses { grid-column: 1 / -1; } }
 /* One row at this width: the lenses take the space left over and scroll inside it, so late-arriving text never wraps the bar. */
-@media (min-width: 1200px) { .news-bar { flex-wrap: nowrap; } .news-bar .news-lenses { flex: 1 1 0; } .news-bar #newsCount { flex: none; } }
+@media (min-width: 1200px) { .news-bar { flex-wrap: nowrap; } .news-bar #newsCount { flex: none; } }
 /* On a phone the status shares the tab row. One line, clipped, so "checking" never pushes the list down. */
 @media (max-width: 599px) {
   html.term [data-view="wires"] .news-head .wire-status { flex: 1 1 0; min-inline-size: 0; justify-content: flex-end; }

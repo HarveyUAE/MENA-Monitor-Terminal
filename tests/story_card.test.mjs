@@ -33,7 +33,7 @@ test("every variant renders a list item that carries the story key, severity and
 
 test("a story card shows the evidence chip in plain words, the sources and the impact chips", () => {
   const html = render(model(), { variant: "row" });
-  assert.match(html, /class="ev-chip sc-ev ev-confirmed" title="Independent newsrooms confirm the event\."[^>]*>Corroborated · 2 newsrooms</);
+  assert.match(html, /class="ev-chip sc-ev ev-confirmed" title="Independent newsrooms confirm the event\."[^>]*>Confirmed by 2</);
   assert.match(html, /6 outlets|3 outlets/);
   assert.match(html, /<a class="sc-chip sc-theatre" href="#wires\?theatre=redsea"/);
   assert.match(html, /<a class="sc-chip sc-market" href="#markets"/);
@@ -44,15 +44,23 @@ test("a story card shows the evidence chip in plain words, the sources and the i
 
 test("evidence wording never invents verification", () => {
   const e = (status, extra = {}) => SC.evidenceShort({ status, ...extra }, 3).text;
-  assert.equal(e("confirmed", { newsrooms: 4 }), "Corroborated · 4 newsrooms");
+  assert.equal(e("confirmed", { newsrooms: 4 }), "Confirmed by 4");
   assert.equal(e("confirmed", { official: true }), "Official record");
-  assert.equal(e("attributed"), "Attributed");
-  assert.equal(e("attributed", { speaker: "Iran" }), "Attributed · Iran");
-  assert.equal(e("claimed", { partisanOnly: true }), "Unverified · State/partisan");
-  assert.equal(e("claimed", { partisanOnly: true, sourceScope: "State media only" }), "Unverified · State only");
+  assert.equal(e("attributed"), "One side\u2019s account");
+  assert.equal(e("attributed", { speaker: "Iran" }), "One side\u2019s account");
+  assert.equal(e("claimed", { partisanOnly: true }), "Partisan or state media only");
+  assert.equal(e("claimed", { partisanOnly: true, sourceScope: "State media only" }), "State media only");
   assert.equal(SC.evidenceShort({ status: "reported", newsrooms: 1 }, 1).text, "Single source");
-  assert.equal(SC.evidenceShort({ status: "reported", newsrooms: 1 }, 3).text, "1 origin · 3 outlets");
-  assert.equal(SC.evidenceShort(null, 1).text, "1 report");
+  assert.equal(SC.evidenceShort({ status: "reported", newsrooms: 1 }, 3).text, "One original report");
+  assert.equal(SC.evidenceShort(null, 1).text, "Single source");
+  // UKMTO takes its reports from the ships: neither a side's account nor a bare claim, whoever repeats it.
+  assert.equal(SC.evidenceShort({ status: "attributed", speaker: "UKMTO", newsrooms: 5 }, 9).text, "Reported by UKMTO");
+  const cited = title => SC.normalizeEvidence({ status: "reported", newsrooms: 1 }, title).ukmto === true;
+  assert.ok(cited("Another tanker hit in Hormuz: UKMTO issues fresh warning") && cited("Tanker struck in Strait of Hormuz: UKMTO"));
+  assert.ok(!cited("Iran rejects UKMTO account of tanker attack"));
+  for (const [status, speaker, title] of [["claimed", "Houthis", "Houthis claim attack on tanker in Red Sea after UKMTO reports incident"], ["attributed", "Iran", "Iran denies role after UKMTO reports tanker attack"], ["claimed", "", "Tanker hit a mine, UKMTO reports"]])
+    assert.equal(SC.normalizeEvidence({ status, speaker }, title).ukmto, undefined, title);
+  assert.equal(SC.normalizeEvidence({ status: "claimed", partisanOnly: true, speaker: "UKMTO" }).ukmto, undefined, "state media alone stays state media alone");
   assert.equal(SC.evidenceShort(null, 5).text, "5 reports");
   assert.equal(SC.severityLabel(5), "Critical");
   assert.equal(SC.severityLabel(9), "Critical");
@@ -95,7 +103,7 @@ test("missing fields leave the card valid: no summary, evidence, theatre, time o
   }
   const row = render(bare, { variant: "row" });
   assert.match(row, /<span class="sc-title" dir="auto">Headline only<\/span>/, "no link and no row index: plain text");
-  assert.match(row, /1 report/);
+  assert.match(row, /Single source/);
   assert.match(row, /sev0/);
   assert.match(row, /Severity not rated/);
 });
@@ -151,7 +159,7 @@ test("a state-only tanker warning keeps its severity without asserting confirmat
     const html = render(model({evidence,independent:0,summary:null}), {variant});
     assert.match(html,/Serious if confirmed/);
     assert.match(html,/Potential consequences/);
-    assert.match(html,/Unverified · State only/);
+    assert.match(html,/State media only/);
     assert.match(html,/Unverified claim · State media only · 0 independent reporting origins/);
     assert.doesNotMatch(html,/Confirmed ·|ev-confirmed/);
   }
@@ -172,7 +180,7 @@ test("grounded impact note and Gulf direct micro-badge show on lead and high-sev
 
 test("coverage from other sources cannot inflate the count displayed on a provenance card", () => {
   const evidence = {status:"reported", provenance:true, independentCount:1};
-  assert.equal(SC.evidenceShort(evidence,5).text,"1 eligible newsroom");
+  assert.equal(SC.evidenceShort(evidence,5).text,"One original report");
   assert.equal(SC.evidenceShort({...evidence,unverifiedFigures:["injured"]},4).text,"Figures unconfirmed");
   assert.equal(SC.evidenceShort({status:"confirmed",official:true,independentCount:0,provenance:true},1).text,"Official record");
 });

@@ -25,7 +25,7 @@ try{
     const fits=async()=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),page.url());
     await page.goto(new URL('#situation',base).href);
     await page.waitForSelector('#sitStatus[data-level="limited"]');
-    assert.match(await page.innerText('#sitStatus'),/snapshot .* old/);
+    assert.match(await page.innerText('#sitStatus'),/feeds read .*: .* ago/);
     await page.waitForSelector('#sitList .sit-day');
     assert.equal(await page.getAttribute('#timelineMap','href'),'#map/7d');
     await page.click('#sitSources');

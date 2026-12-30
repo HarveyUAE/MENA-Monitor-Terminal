@@ -38,7 +38,7 @@
       }));
       const html = sections.hidden ? "" : `<h3>Storylines</h3>
         ${choices.map(c => `<button type="button" data-section="${c.index}"><span>${c.name}</span><b>${c.count}</b></button>`).join("")}
-        <select aria-label="Jump to storyline"><option value="">Jump</option>
+        <select aria-label="Go to a storyline"><option value="">Go to…</option>
         ${choices.map(c => `<option value="${c.index}">${c.name} (${c.count})</option>`).join("")}</select>`;
       if (sections.dataset.items !== html) {
         sections.innerHTML = html;
@@ -100,9 +100,9 @@
     const FACETS = [
       ["hours", s => s.hours, s => s.start ? window.MenaNewsCoverage.range(s.start, s.hours) :
         s.hours === 1 ? "Last hour" : "Last " + s.hours + " hours", { hours: 0, start: 0 }],
-      ["exp", s => s.exp === "gulf", () => "Gulf Direct", { exp: "all" }],
-      ["lens", s => s.lens === "energy", () => "Energy & Shipping", { lens: "" }],
-      ["confirmedOnly", s => s.confirmedOnly, () => "Corroborated only", { confirmedOnly: false }],
+      ["exp", s => s.exp === "gulf", () => "Gulf states and the straits", { exp: "all" }],
+      ["lens", s => s.lens === "energy", () => "Energy and shipping", { lens: "" }],
+      ["confirmedOnly", s => s.confirmedOnly, () => "Confirmed only", { confirmedOnly: false }],
       ["tag", s => s.tag !== "All", s => topicLabel(s.tag), { tag: "All" }],
       ["country", s => s.country !== "all", s => env.countryName(s.country), { country: "all" }],
       ["label", s => s.label !== "all", s => s.label + " sources", { label: "all" }],
@@ -120,11 +120,8 @@
         b.setAttribute("aria-pressed", String(b.dataset.triage === shown));
         if (b.dataset.triage === "signal") { b.disabled = headline; b.title = headline ? "Signal applies to Stories. The Wire lists every story." : "Severity 3 and up includes unverified claims. Severity 2 requires two independent reporting origins."; }
       });
-      const lensBox = $("newsLenses");
-      if (lensBox) {
-        const lensOn = { gulf: state.exp === "gulf", energy: state.lens === "energy", confirmed: state.confirmedOnly, "6h": state.hours === 6 && !state.start, primary: state.primaryOnly };
-        lensBox.querySelectorAll("[data-lens]").forEach(b => b.setAttribute("aria-pressed", String(!!lensOn[b.dataset.lens])));
-      }
+      $("nGulf").checked = state.exp === "gulf";
+      $("nEnergy").checked = state.lens === "energy";
       if ($("nctry").value !== state.country) $("nctry").value = state.country;
       const hours = $("nHours");
       hours.querySelector('[value="fixed"]')?.remove();
@@ -376,6 +373,7 @@
       if ($("newsModeNote").textContent !== note) $("newsModeNote").textContent = note;
       const incidents = incidentIndex();
       const card = (c, variant) => env.card(c, variant, {detail: c.kept ? keptNote(c) : relatedLinks(c, incidents)});
+      showTitle(model, live, saved);
       $("newsCount").textContent = model.count.text;
       $("newsCount").title = model.count.title;
       const { cl, shown, groups, leadRows } = model;
@@ -422,10 +420,11 @@
       const lostNote = lost ? `${lost === 1 ? "One story" : lost + " stories"} you saved earlier left the wire before the terminal kept copies, so ${lost === 1 ? "it" : "they"} can't be shown.` : "";
       const forgetBtn = lost ? `<button type="button" class="btn sm" data-empty-act="saved-forget">Remove ${lost === 1 ? "it" : "them"} from Saved</button>` : "";
       const lostRow = lost ? `<li class="sc-hidden-note"><span>${lostNote}</span> ${forgetBtn}</li>` : "";
-      const savedRow = `<li class="empty saved-empty"><h2>No saved stories${lost ? " to show" : " yet"}</h2>
-        <p>Select the star on any story, or press <kbd>s</kbd>, to keep it here, even after it leaves the wire. Saved stories stay in this browser and are not sent anywhere.</p>
+      const savedRow = `<li class="empty saved-empty">
+        <p>Select the star on any story, or press <kbd>s</kbd>, to keep it here, even after it leaves the wire. They are not sent anywhere.</p>
         ${lost ? `<p>${lostNote} ${forgetBtn}</p>` : ""}
-        <p class="saved-actions"><a class="btn sm pri" href="#wires">Browse stories</a><a class="btn sm" href="#following/saved">Saved briefings</a></p></li>`;
+        <p class="saved-actions"><a class="btn sm" href="#wires">Browse stories</a><a class="btn sm" href="#following/saved">Saved briefings</a></p></li>`;
+      if (bareSaved) $("newsTitle").textContent = `No saved stories ${lost ? "to show" : "yet"}.`;
       terminalFlow.updateList(feed, cl.length ? body + hiddenNote + lostRow : bareSaved ? savedRow : emptyRow, { reset, scrollReset: reset });
       if (publicRow) document.dispatchEvent(new Event("mena:news-public"));
       for (const d of feed.querySelectorAll("details")) d.open = opened.has(expansion(d));
@@ -434,6 +433,18 @@
       refreshUnread();
     }
 
+    /* The title says what the list below holds, whatever the filters; the line under it says how the list was chosen. */
+    function showTitle(model, live, saved) {
+      const A = window.MenaAnswers, clock = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Dubai" });
+      const rows = model.cl.map(c => ({ place: env.theatreName(model.eventTheatre(c)), confirmed: model.isConfirmed(c), kept: !!c.kept,
+        at: Math.max(...(c.matchItems || c.items).map(x => Date.parse(x.t) || 0)) }));
+      const place = state.theatre === "all" ? "" : env.theatreName(state.theatre), narrowed = !!(facetCount(state) || state.q.trim() || state.triage === "unread");
+      const title = saved ? A.saved(rows) : live ? A.wire(rows, { now: Date.now(), clock: at => clock.format(at) + " Dubai", place, narrowed }) : A.news(rows, { place, narrowed });
+      const sub = !title ? "" : saved ? "Kept in this browser only." : live ? "Every story, newest update first. Stories ranks them instead." :
+        model.signalOn ? "Serious stories, and lesser ones that two newsrooms report independently, grouped by theme. All shows the rest." : state.triage === "unread" ? "Stories you have not opened yet." : "Every story that matches, most serious first.";
+      if ($("newsTitle").textContent !== (title || "News")) $("newsTitle").textContent = title || "News";
+      if ($("newsSub").textContent !== sub) $("newsSub").textContent = sub;
+    }
     /* Stories mode: "Earlier than your last visit" divides new stories from old ones inside a block that holds both.
        pairs: [[story, html]...]. The Wire builds the same divider itself because it is one flat list. */
     function withDivider(pairs) {
@@ -606,16 +617,6 @@
       const tr = e.target.closest("[data-triage]");
       if (tr) apply({ triage: tr.dataset.triage });
     });
-    $("newsLenses")?.addEventListener("click", e => {
-      const b = e.target.closest("[data-lens]");
-      if (!b) return;
-      const k = b.dataset.lens;
-      if (k === "gulf") apply({ exp: state.exp === "gulf" ? "all" : "gulf" });
-      else if (k === "energy") apply({ lens: state.lens === "energy" ? "" : "energy" });
-      else if (k === "confirmed") apply({ confirmedOnly: !state.confirmedOnly });
-      else if (k === "6h") apply({ hours: state.hours === 6 && !state.start ? 0 : 6, start: 0 });
-      else if (k === "primary") apply({ primaryOnly: !state.primaryOnly });
-    });
     $("newsMix")?.addEventListener("click", e => {
       const b = e.target.closest("[data-rail-topic]");
       if (!b) return;
@@ -634,6 +635,8 @@
     $("nfilBody").addEventListener("change", e => {
       const id = e.target.id;
       if (id === "nHours") apply({hours: Number(e.target.value) || 0, start: 0});
+      else if (id === "nGulf") apply({ exp: e.target.checked ? "gulf" : "all" });
+      else if (id === "nEnergy") apply({ lens: e.target.checked ? "energy" : "" });
       else if (id === "ntag") apply({ tag: e.target.value });
       else if (id === "nlab") apply({ label: e.target.value });
       else if (id === "nctry") apply({ country: e.target.value });

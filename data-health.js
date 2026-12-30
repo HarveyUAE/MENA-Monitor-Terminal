@@ -1,5 +1,5 @@
 (() => {
-  const SITUATION_INTERVAL = 20 * 60e3;
+  const SITUATION_INTERVAL = 60 * 60e3;   // read every 15 minutes; one slow round is no gap
   const validTime = value => Number.isFinite(Date.parse(value));
   const sourceState = {ok:"Checked", retained:"Previous data retained", unavailable:"Unavailable"};
   const timestamp = value => validTime(value) ? new Date(value).toISOString() : null;
@@ -24,9 +24,10 @@
       !validTime(row.lastSuccessAt) || now - Date.parse(row.lastSuccessAt) > SITUATION_INTERVAL);
     if (!sources.length) return "No official sanctions feeds configured";
     if (!affected.length) return "";
-    return "Official sanctions coverage degraded · " + affected.map(row =>
-      row.name + (validTime(row.lastSuccessAt) ? " last succeeded " + formatTime(row.lastSuccessAt) :
-        " has no recorded successful check")).join(" · ");
+    const dubai = value => new Intl.DateTimeFormat("en-GB", {day:"numeric", month:"short", hour:"2-digit", minute:"2-digit", timeZone:"Asia/Dubai"}).format(Date.parse(value));
+    return "Some official sanctions notices may be missing: " + affected.map(row =>
+      row.name + (validTime(row.lastSuccessAt) ? " was last read on " + dubai(row.lastSuccessAt) + " Dubai" :
+        " has not been read yet")).join("; ") + ".";
   }
 
   function situation(snapshot, drafts, failed) {
@@ -79,7 +80,7 @@
     const table = (label, rows) => `<div class="scroll" tabindex="0" role="region" aria-label="${label}"><table class="t"><tbody>${rows.join("")}</tbody></table></div>`;
     const html = `
       ${status.warning ? `<p class="stale">${esc(status.warning)}</p>` : ""}
-      <details>${summary("News coverage and feed checks", feeds?.usable, feeds?.configured, "configured feeds usable")}
+      <details>${summary("News feeds", feeds?.usable, Number.isInteger(feeds?.configured) ? feeds.configured - (feeds.standby || 0) : null, "usable at the last check")}
         ${table("News coverage",[
           row("Attempted feeds", ratio(feeds?.attempted, feeds?.configured, "configured feeds", count(feeds?.attempted))),
           row("Reachable feeds", ratio(feeds?.reachable, feeds?.attempted, "attempted feeds", count(feeds?.reachable))),
@@ -91,8 +92,8 @@
           ...newsHealth.map(source => row(source.name, `${esc(source.status || "Unknown")} · Last success ${time(source.lastOk)}`)),
         ])}
       </details>
-      <details>${summary("Situation and official source checks", succeeded(status.sources),
-        status.checkedAt ? status.sources.length : null, "monitored sources checked successfully")}
+      <details>${summary("Timeline and official sources", succeeded(status.sources),
+        status.checkedAt ? status.sources.length : null, "read at the last check")}
         ${table("Situation coverage",[
           row("Last completed snapshot", time(status.checkedAt)),
           row("Latest request", status.failed ? "Failed" : status.checkedAt ? "Snapshot available" : "Pending"),
@@ -101,8 +102,8 @@
             ${esc((source.scopes || []).join(", "))} · Checked ${time(source.checkedAt)} · Last success ${time(source.lastSuccessAt)}`)),
         ])}
       </details>
-      <details>${summary("Assessments and desk publication times", status.matched,
-        status.checkedAt ? status.total : null, "timeline events have drafts matching current evidence")}
+      <details>${summary("Notes on the timeline", status.matched,
+        status.checkedAt ? status.total : null, "events have a note written from their current reports")}
         ${table("Assessment and desk clocks",[
           row("Latest matching draft", time(status.assessedAt)),
           ...deskClocks(desk).map(([label, stamp]) => row(label, time(stamp))),

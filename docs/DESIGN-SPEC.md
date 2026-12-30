@@ -109,7 +109,9 @@ Today answers one question in under a minute: what is the situation across the G
 
 **Every period side by side.** A price table shows the move since the war with a bar, then one day, one week and one month (`menaMarketTable` in `commodities.js`). A period that no row can show is left out. A phone keeps the latest price, the move since the war and one month. A page that opens on several tables gives each question one panel, and links to the sections with one line that is that section's own title.
 
-**Scenarios** use green, amber and red for good, in-between and bad outcomes, as on Today, always beside the name and number. **Theatres** show the level, five steps, the daily levels since the scale last changed, and why a level is held. Styles: `analysis-pages.css`. A page joins the pattern with the class `an-view` on its section. Pages not yet moved keep the older styles until they are.
+**Scenarios** use green, amber and red for good, in-between and bad outcomes, as on Today, always beside the name and number. **Theatres** show the level, five steps, the daily levels since the scale last changed, and why a level is held. Styles: `analysis-pages.css`. A page joins the pattern with the class `an-view` on its section.
+
+**Every tab follows it.** News, Map, Markets, Live TV, My monitor (watchlist, saved briefings, alerts), Ask AI and Methodology open the same way: the section bar, one sentence that says what is there now, a line on what it covers, then the panel that answers it. A page with nothing to report says what it is for. Raw data status, such as "Evaluation paused", stays behind "About this reading"; the row says why in plain words. The main action on a page is an outline button, not a solid block of colour. On a phone a wire row is the headline with its age, then the source, its confirmation and the star on one line.
 
 ## Accessibility
 

@@ -191,9 +191,7 @@
 
 // IMF PortWatch counts are a separate series from the desk's tanker estimates.
 (() => {
-  const mounts = document.querySelectorAll("[data-portwatch]");
-  const markets = document.getElementById("marketChokepoints");
-  const date = new Intl.DateTimeFormat("en-GB",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"});
+  const mount = document.getElementById("chokepointDetails");
   const day = 86400000;
   let loading = false, last = 0;
   const el = (tag, text, cls) => { const n = document.createElement(tag); if (text != null) n.textContent = text; if (cls) n.className = cls; return n; };
@@ -260,7 +258,7 @@
   }
   const dayOf = new Intl.DateTimeFormat("en-GB", {day: "numeric", month: "short", year: "numeric", timeZone: "UTC"});
   // Markets shows the straits in its own table (index.html drawChoke), so only what that table leaves out is drawn here.
-  function paintMarkets(mount, data) {
+  function paint(data) {
     mount.textContent = "";
     // Every value is checked and escaped by trackerTable() before it is written.
     const html = window.MenaTodayHub?.pure?.trackerTable?.(data, {crossings: false});   // the straits table gives the crossings
@@ -273,58 +271,13 @@
     }
     ports(mount, data?.ports);
   }
-  function paint(mount, data) {
-    if (markets.contains(mount)) return paintMarkets(mount, data);
-    const end = Date.parse(data?.through);
-    mount.innerHTML = '<div class="pw-head"><strong>All tracked vessel transits / week</strong><a target="_blank" rel="noopener" href="https://portwatch.imf.org/">IMF PortWatch</a></div>';
-    const note = text => {
-      const p = document.createElement("p");
-      p.textContent = text;
-      mount.append(p);
-      return p;
-    };
-    if (!Number.isFinite(end) || !data?.rows?.length || end > Date.now()) {
-      note("Transit data unavailable. Check IMF PortWatch.");
-      return;
-    }
-    const checked=Date.parse(data.checked);
-    const delayed = !data.ok || !Number.isFinite(checked) || Date.now()-checked>3*3600000 || Date.now()-end>10*day;
-    const span = offset => date.format(end-(offset+6)*day)+" – "+date.format(end-offset*day);
-    const range = note((delayed?"Last available · ":"")+span(0)+" vs "+span(7)+" (UTC)");
-    if (delayed) range.className = "os-warning";
-    const table = document.createElement("table");
-    table.setAttribute("aria-label","Estimated weekly ship transits");
-    const normal = data.rows.some(row=>row.usual>0 && row.usualYear);
-    table.innerHTML = "<thead><tr><th>Passage</th>"+(normal?"<th>Normal year</th>":"")+"<th>Prior</th><th>Latest</th><th>Change</th></tr></thead>";
-    const body = table.createTBody();
-    for (const {name,prior,current,usual,usualYear} of data.rows) {
-      if (![prior,current].every(v=>Number.isSafeInteger(v)&&v>=0)) continue;
-      const tr = body.insertRow();
-      const change = prior ? ((current-prior)*100/prior).toFixed(1) : null;
-      const label = document.createElement("th");
-      label.scope = "row";
-      label.textContent = name.replace(/^Strait of | Strait$| Canal$/g,"");
-      tr.append(label);
-      if (normal) tr.insertCell().textContent = usual>0 && usualYear ? `${usual} (${Number(usualYear)})` : "—";
-      tr.insertCell().textContent = prior;
-      tr.insertCell().textContent = current;
-      tr.insertCell().textContent = change===null ? "—" : (change>0?"+":"")+change+"%";
-    }
-    mount.append(table);
-    // Every value is checked and escaped by trackerTable() before it is written.
-    mount.insertAdjacentHTML("beforeend", window.MenaTodayHub?.pure?.trackerTable?.(data) || "");
-    const checkedText=Number.isFinite(checked)?" Source checked "+date.format(checked)+".":"";
-    note("Seven daily AIS estimates summed per passage. Ships with no AIS signal may be missed."+(normal?" Normal year: the weekly average of the last full year before each passage was disrupted.":"")+" The Vortexa figure is a daily tanker average for a separate period and vessel population."+checkedText);
-  }
   async function refresh(){
-    if(loading || document.hidden || Date.now()-last<300000 ||
-       ![...mounts].some(m=>!m.closest("[hidden]") && (!markets.contains(m)||!markets.hidden)))return;
+    if(loading || document.hidden || Date.now()-last<300000 || !mount || mount.closest("[hidden]"))return;
     loading = true;
     try {
       const data = await window.menaSiteJson("data/portwatch.json");
-      for(const mount of mounts)paint(mount,data);
-      const inMarkets=[...mounts].find(m=>markets.contains(m));
-      if(inMarkets)bypass(inMarkets,await window.menaSiteJson("data/bypass-routes.json").catch(()=>null),data?.ports);
+      paint(data);
+      bypass(mount,await window.menaSiteJson("data/bypass-routes.json").catch(()=>null),data?.ports);
       if(data)last=Date.now();
     }finally{loading=false}
   }

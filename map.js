@@ -24,12 +24,14 @@
     IR:"Iran", IL:"Israel", PS:"Palestine", TR:"Turkey", LB:"Lebanon", SD:"Sudan", YE:"Yemen", SY:"Syria", LY:"Libya", TN:"Tunisia", DZ:"Algeria", MA:"Morocco"};
   const ADSB = "https://api.adsb.lol/v2/";
   // Centres of 250 nm sampling circles that together cover most MENA airspace.
-  // HOME is only the centre/zoom used to draw the static SVG fallback; the live map always fits MENA_BOUNDS.
-  const HOME = {center:[26, 25], zoom:3.1};
+  // The page opens on the Gulf and the Red Sea, where the levels, the straits and most stories are; the whole region is one choice away.
+  // HOME is the same view for the static SVG fallback.
+  const HOME = {center:[46.5, 25], zoom:4.05};
+  const CORE_BOUNDS = [[31, 11.5], [62, 38.5]];
   const MENA_BOUNDS = [[-17.5, 12], [63.5, 42]];
   // Region quick-jumps: [key, label, bounds].
   const REGIONS = [
-    ["region", "Whole region", MENA_BOUNDS], ["gulf", "Gulf", [[46, 22], [60, 31]]], ["hormuz", "Hormuz", [[51, 23.5], [60, 28]]],
+    ["core", "Gulf and Red Sea", CORE_BOUNDS], ["region", "Whole region, Morocco to Iran", MENA_BOUNDS], ["gulf", "Gulf", [[46, 22], [60, 31]]], ["hormuz", "Hormuz", [[51, 23.5], [60, 28]]],
     ["redsea", "Red Sea and Bab el-Mandeb", [[32, 11], [45, 30.5]]], ["levant", "Levant", [[33, 29.3], [42, 37.5]]],
     ["iran", "Iran", [[43, 24], [64, 40]]], ["iraq", "Iraq", [[38, 28], [50, 38]]], ["nile", "Egypt, Sudan and the Horn", [[22, -1], [53, 32]]],
     ["libya", "Libya and the Maghreb", [[-14, 20], [26, 38]]],
@@ -38,7 +40,11 @@
   // Topic colours follow the site palette (reading.css: petrol, brick, ochre, sage, brass) at mid tones that read on
   // both the light and the dark basemap.
   const TAG_COLORS = {Conflict:"#b5462c", Shipping:"#2b7c87", Energy:"#c98a2b", Sanctions:"#7b5592", Regulation:"#3f7f74", Diplomacy:"#55805f", Politics:"#55805f", Negotiations:"#55805f", Humanitarian:"#8a6e5a", Other:"#8b918d", Markets:"#a99038"};
-  const MARITIME_COLOR = "#0e5f6a", MARITIME_UNOFFICIAL = "#7fb8bd", CHOKEPOINT_COLOR = "#d9a648";
+  const MARITIME_COLOR = "#0e5f6a", MARITIME_UNOFFICIAL = "#7fb8bd", CHOKEPOINT_COLOR = "#9fb3bd";
+  /* A strait takes the colour of its status, the same as on Today and in Markets; the two without a status stay grey. */
+  const STRAITS = {"Strait of Hormuz":"hormuz", "Bab el-Mandeb":"babelmandeb", "Suez Canal":"suez"};
+  const STRAIT_TONES = {Open:"#6cc08b", Conditional:"#d9a648", Restricted:"#f0806e", Closed:"#f0806e"};
+  const straitStatus = name => STRAITS[name] ? window.menaStraitStatus?.(STRAITS[name]) || "" : "";
 
   // id, group, label, color, kind. Wire layers are one per tag so each can be toggled.
   const LAYERS = [
@@ -160,7 +166,7 @@
   const state = {globe:(() => { try { return localStorage.getItem("menaMapGlobe") === "1"; } catch { return false; } })(), window:"24h", layers:new Set(PRESETS.default), preset:"default", view:null, inView:false};
   // Which worker features are configured, from WORKER/health (null until known; null/failed hides the worker layers).
   let features = null, healthPromise = null;
-  let fitTarget = MENA_BOUNDS, userMoved = false, airLoading = false;
+  let fitTarget = CORE_BOUNDS, userMoved = false, airLoading = false;
   const data = {wire:[], maritime:[], quakes:[], natural:[], aircraft:[], outages:[], fires:null, gps:null, airAt:0, risk:null, cables:null, loaded:{}, errors:{}};
   const available = id => {
     if (LAYERS.find(l => l[0] === id)?.[5] !== "worker") return true;
@@ -438,7 +444,7 @@
       const materialTimes = group.filter(({report}) => report.label === "official" ||
         isStrongSource(report) && (report.why || isMaterial(report))).map(row => row.time);
       return {
-        id:"w" + hash(key), layer:"w-" + report.tag.toLowerCase(), title:report.title,
+        id:"w" + hash(key), layer:"w-" + report.tag.toLowerCase(), title:report.title, text:/^UKMTO /.test(report.title) ? report.summary || "" : "",
         source:report.source, url:report.url, time:Math.max(...group.map(row => row.time)),
         arrived:Math.min(...group.map(({report,time}) =>
           Date.parse(report.storyFirstSeenAt || report.firstSeenAt) || time)),
@@ -479,7 +485,7 @@
         const exact = [...ev.reports].filter(r => r.kind === "official" && validPoint(r.position)).sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt))[0];
         const loc = exact ? officialPlace(exact.publisher, exact.position) : named;
         if (!loc || !Number.isFinite(t) || ev.scope === "sanctions") return [];
-        return [{id:"m" + ev.id, layer:"maritime", title:ev.title, source:lead?.publisher, url:lead?.url, time:t,
+        return [{id:"m" + ev.id, layer:"maritime", title:ev.title, text:lead?.excerpt || "", source:lead?.publisher, url:lead?.url, time:t,
                  tag:ev.status === "official" ? "Official record" : "Report", where:loc.where, approx:!exact,
                  status:ev.status, reports:ev.reports.length, pt:exact ? loc.pt : jitter(loc.pt, ev.id, 0.35), event:ev.id,
                  countries:[...new Set(ev.reports.flatMap(countries))],
@@ -710,6 +716,11 @@
     properties:{id:item.id, title:item.title, color:extra.color || "#fff", layer:item.layer, tag:item.tag, ...extra}});
   const staticPoints = (rows, layer, color) => ({type:"FeatureCollection", features:rows.map(([name, lon, lat, note, link]) => ({
     type:"Feature", geometry:{type:"Point", coordinates:[lon, lat]}, properties:{id:layer + name, title:name, note, link:link || "", layer, color}}))});
+  function straitPoints() {
+    const fc = staticPoints(D.chokepoints, "chokepoints", CHOKEPOINT_COLOR);
+    for (const f of fc.features) f.properties.tone = STRAIT_TONES[straitStatus(f.properties.title)] || CHOKEPOINT_COLOR;
+    return fc;
+  }
   // Aircraft are current positions, so the time window does not apply to them.
   const allItems = () => [...data.wire, ...data.maritime, ...data.quakes, ...data.natural, ...data.aircraft, ...data.outages];
   function visibleWire() {
@@ -725,8 +736,14 @@
     }
     return picked;
   }
-  const timed = () => [...visibleWire(), ...allItems().filter(i => !i.layer.startsWith("w-") &&
-    state.layers.has(i.layer) && (i.live || inWindow(i)))];
+  // A sea notice comes in both the news wire and the notice list, so it is drawn once, from the list, at the position it gives.
+  const timed = () => {
+    const rest = allItems().filter(i => !i.layer.startsWith("w-") && state.layers.has(i.layer) && (i.live || inWindow(i)));
+    const listed = new Set(rest.map(i => noticeNumber(i.title)).filter(Boolean));
+    return [...visibleWire().filter(i => !listed.has(noticeNumber(i.title))), ...rest];
+  };
+  const plainTitle = i => window.MenaAnswers?.notice(i.title, i.text)?.title || i.title;
+  const isStory = i => i.layer.startsWith("w-") || i.layer === "maritime", topicOf = i => i.layer === "maritime" ? "Shipping" : i.tag;
   function isHighlight(item) {
     const age = Date.now() - (item.firstMaterialAt ?? item.materialAt);
     return age >= 0 && age <= HIGHLIGHT_WINDOW;
@@ -741,7 +758,7 @@
   }
 
   function sources() {
-    const wire = visibleWire();
+    const wire = timed().filter(i => i.layer.startsWith("w-"));
     const colorOf = id => LAYERS.find(l => l[0] === id)?.[3];
     return {
       wire:{type:"FeatureCollection", features:wire.map(i => point(i, {color:TAG_COLORS[i.tag], watch:watchHit(i) ? 1 : 0}))},
@@ -806,10 +823,10 @@
       type:"Feature", properties:{id:"p" + name, title:name, note, layer:"pipelines"}, geometry:{type:"LineString", coordinates:coords}}))}});
     map.addLayer({id:"pipelines", type:"line", source:"pipelines", paint:{"line-color":"#ff7043", "line-width":2.2, "line-dasharray":[2, 1.2], "line-opacity":0.85}});
     for (const [id, rows, color] of [["chokepoints", D.chokepoints, CHOKEPOINT_COLOR], ["energy", D.energy, "#ff9800"], ["bases", D.bases, "#90a4ae"], ["nuclear", D.nuclear, "#c6ff00"]]) {
-      add(id, {type:"geojson", data:staticPoints(rows, id, color)});
+      add(id, {type:"geojson", data:id === "chokepoints" ? straitPoints() : staticPoints(rows, id, color)});
       map.addLayer({id, type:"circle", source:id, paint:{
-        "circle-radius":id === "chokepoints" ? 8 : 5, "circle-color":id === "chokepoints" ? "rgba(253,216,53,0.15)" : color,
-        "circle-stroke-color":color, "circle-stroke-width":id === "chokepoints" ? 2.5 : 1.2, "circle-opacity":0.9}});
+        "circle-radius":id === "chokepoints" ? 8 : 5, "circle-color":id === "chokepoints" ? "rgba(16,32,48,0.6)" : color,
+        "circle-stroke-color":id === "chokepoints" ? ["get", "tone"] : color, "circle-stroke-width":id === "chokepoints" ? 2.5 : 1.2, "circle-opacity":0.9}});
     }
     add("gps", {type:"geojson", data:{type:"FeatureCollection", features:[]}});
     map.addLayer({id:"gps", type:"fill", source:"gps", paint:{
@@ -908,7 +925,7 @@
       return;
     }
     const html = `<div class="mp-tag">${esc(items.length)} wire ${items.length === 1 ? "story" : "stories"} here</div><ul class="mp-leaves" aria-label="Wire stories" tabindex="0">${items.map(i =>
-      `<li><button type="button" data-map-item="${esc(i.id)}"><i style="--c:${esc(TAG_COLORS[i.tag] || "#fff")}"></i><span>${esc(i.title)}</span><small>${esc(i.source || "")} · ${esc(ago(i.time))}${i.reports > 1 ? ` · ${i.reports} reports` : ""}</small></button></li>`).join("")}</ul>
+      `<li><button type="button" data-map-item="${esc(i.id)}"><i style="--c:${esc(TAG_COLORS[i.tag] || "#fff")}"></i><span>${esc(plainTitle(i))}</span><small>${esc(i.source || "")} · ${esc(ago(i.time))}${i.reports > 1 ? ` · ${i.reports} reports` : ""}</small></button></li>`).join("")}</ul>
       ${total > items.length ? `<div class="mp-meta">Some stories have moved since the last update.</div>` : ""}`;
     // Keep the cluster position and reading order while inspecting its stories.
     function listStories(position = 0, selected = "") {
@@ -946,7 +963,7 @@
     const rows = data.wire.filter(i => i.theatre === theatre && coverageHref(i)).sort((a, b) => b.time - a.time).slice(0, 3);
     if (!rows.length) return "";
     return `<ul class="mp-leaves mp-stories" aria-label="Latest stories here">${rows.map(i =>
-      `<li><a href="${esc(coverageHref(i))}"><i style="--c:${esc(TAG_COLORS[i.tag] || "#fff")}"></i><span>${esc(i.title)}</span><small>${esc(i.source || "")} · ${esc(ago(i.time))}</small></a></li>`).join("")}</ul>`;
+      `<li><a href="${esc(coverageHref(i))}"><i style="--c:${esc(TAG_COLORS[i.tag] || "#fff")}"></i><span>${esc(plainTitle(i))}</span><small>${esc(i.source || "")} · ${esc(ago(i.time))}</small></a></li>`).join("")}</ul>`;
   }
   // Keep every source inspectable, including when distinct published events
   // share a marker. Each coverage link points to its own unmodified record.
@@ -1017,7 +1034,7 @@
     if (item) {
       const url = safeUrl(item.url), coverage = coverageHref(item);
       return `<div class="mp-tag" style="--c:${esc(p.color)}">${esc(window.MenaTopicLabel?.(item.tag) || item.tag)}</div>
-        <b>${esc(item.title)}</b>
+        <b>${esc(plainTitle(item))}</b>
         <div class="mp-meta">${esc(String(item.source || "").replace(/\s*\(via Google News\)\s*$/i, ""))} · ${esc(timeFmt.format(item.publishedAt || item.time))} Dubai</div>
         <div class="mp-meta">${item.approx || /^Theatre: /.test(item.where || "") ? "Approximate position" : /^Position given by /.test(item.where || "") ? esc(item.where) : "Located from: " + esc(item.where)}${item.reports > 1 ? ` · ${item.reports} grouped reports` : ""}</div>
         <div class="mp-acts">${coverage ? `<a class="btn sm pri" href="${esc(coverage)}">Full coverage</a>` : ""}
@@ -1097,13 +1114,13 @@
   // Label only visible crossings. Reserve space around other crossing points and labels.
   function crossingLabels(project,width,height,size,clusters=[]){
     const points=D.chokepoints.map(([name,lon,lat,,theatre])=>{
-      const [x,y]=project([lon,lat]);
-      return {name,lon,lat,theatre,x,y};
+      const [x,y]=project([lon,lat]),status=straitStatus(name);
+      return {name,lon,lat,theatre,x,y,status,label:name+(status?" "+status:"")};
     }).filter(p=>p.x>=0&&p.x<=width&&p.y>=0&&p.y<=height);
     const placed=[];
     for(const point of points){
-      const {name,x,y}=point;
-      const w=size*(name.length*.54+1.3),h=size*1.8;
+      const {label,x,y}=point;
+      const w=size*(label.length*.54+(point.status?2:1.3)),h=size*1.8;
       const options=[];
       for(const top of [y+size,y-size-h]){
         if(top<3||top+h>height-3)continue;
@@ -1138,19 +1155,23 @@
         crossingMarkers.delete(name);
       }
     }
-    for(const {name,lon,lat,theatre,x,y,left,top,w,h} of labels){
+    for(const {name,lon,lat,theatre,status,x,y,left,top,w,h} of labels){
       let marker=crossingMarkers.get(name);
       if(!marker){
         const tag=document.createElement("a");
         tag.className="map-crossing";
-        tag.textContent=name;
+        tag.dataset.name=name;
         tag.href="#theatres/"+theatre;
-        tag.setAttribute("aria-label",name+" context");
         tag.addEventListener("click",event=>event.stopPropagation());
         marker=new maplibregl.Marker({element:tag}).setLngLat([lon,lat]).addTo(map);
         crossingMarkers.set(name,marker);
       }
       const tag=marker.getElement();
+      if(tag.dataset.status!==status){
+        tag.dataset.status=status;
+        tag.replaceChildren(name,...(status?[" ",Object.assign(document.createElement("b"),{textContent:status})]:[]));
+        tag.setAttribute("aria-label",name+(status?", "+status:"")+". Open its theatre");
+      }
       tag.classList.toggle("above",top<y);
       tag.style.setProperty("--pin",x-left-w/2+"px");
       const offset=[left+w/2-x,top+h/2-y];
@@ -1211,11 +1232,11 @@
     const recent = mapped.slice(0,45);
     const size=fallback.clientWidth<600 ? 21 : 15;
     const crossings=state.layers.has("chokepoints")?crossingLabels(project,width,height,size):[];
-    const corridors=crossings.map(({name,theatre,x,y,left,top,w,h})=>
-      `<a href="#theatres/${esc(theatre)}" aria-label="${esc(name)} context" class="crossing-tag">
+    const corridors=crossings.map(({name,theatre,status,x,y,left,top,w,h})=>
+      `<a href="#theatres/${esc(theatre)}" aria-label="${esc(name)}${status?", "+esc(status):""}. Open its theatre" class="crossing-tag" data-status="${esc(status)}">
         <g><path d="M${x} ${y}V${top>y?top:top+h}"/><circle cx="${x}" cy="${y}" r="5"/></g>
         <rect x="${left}" y="${top}" width="${w}" height="${h}" rx="4"/>
-        <text x="${left+w/2}" y="${top+h/2}" text-anchor="middle" dominant-baseline="central" style="font-size:${size}px">${esc(name)}</text></a>`
+        <text x="${left+w/2}" y="${top+h/2}" text-anchor="middle" dominant-baseline="central" style="font-size:${size}px">${esc(name)}${status?` <tspan>${esc(status)}</tspan>`:""}</text></a>`
     ).join("");
     const lineRows = [
       ["pipelines",D.pipelines.map(([name,,coords])=>({name,lines:[coords]}))],
@@ -1245,8 +1266,8 @@
       const color = TAG_COLORS[item.tag] || LAYERS.find(layer=>layer[0]===item.layer)?.[3] || "#4fc3cf";
       const until = arrivals.get(item.id);
       const ring = until ? `<circle aria-hidden="true" class="arrival-ring" style="animation-delay:${until-Date.now()-6000}ms" cx="${x}" cy="${y}" r="7"/>` : "";
-      const marker = `${ring}<circle cx="${x}" cy="${y}" r="${item.event?5:2.8}" fill="${color}"><title>${esc(item.title)} · ${esc(item.where || "approximate location")}</title></circle>`;
-      return url ? `<a href="${esc(url)}"${coverage?"":' target="_blank" rel="noopener"'} aria-label="${esc(item.title)}">${marker}</a>` : marker;
+      const marker = `${ring}<circle cx="${x}" cy="${y}" r="${item.event?5:2.8}" fill="${color}"><title>${esc(plainTitle(item))}${noticeNumber(item.title) ? ` · UKMTO notice ${esc(noticeNumber(item.title).replace("#", ""))}` : ""} · ${esc(item.where || "approximate location")}</title></circle>`;
+      return url ? `<a href="${esc(url)}"${coverage?"":' target="_blank" rel="noopener"'} aria-label="${esc(plainTitle(item))}">${marker}</a>` : marker;
     }).join("");
     // A refresh redraws the map: a keyboard reader on one of its links stays there.
     const focused = fallback.contains(document.activeElement) && document.activeElement.getAttribute("href");
@@ -1286,6 +1307,7 @@
     }
   }
 
+  let straitSig = "";
   function render() {
     slider.max = WINDOWS[state.window];
     if (replayHours && (replayHours > +slider.max)) return seek(0);
@@ -1296,6 +1318,8 @@
     if (!mapReady) fallbackMap();
     syncCrossings();
     if (!map || !map.getSource("wire")) { if (mapUnavailable) focusStory(); return; }
+    const straits = straitPoints(), sig = straits.features.map(f => f.properties.tone).join();
+    if (sig !== straitSig) { straitSig = sig; map.getSource("chokepoints")?.setData(straits); }
     const s = sources();
     for (const [id, fc] of Object.entries(s)) map.getSource(id)?.setData(fc);
     if (data.risk) map.getSource("risk")?.setData({...data.risk, features:data.risk.features.map(feature => ({
@@ -1405,6 +1429,11 @@
   function updateStatus() {
     const status = state.preset === "risk" ? "Country scores" + (layerStatus("risk").text ? " · " + layerStatus("risk").text : "") : eventStatus(visibleItems().length);
     setText($("mapStatus"), status);
+    /* The title already gives the count, so the status is seen only when it adds a gap or the count in view. */
+    const spans = {"1h":"the past hour", "6h":"the past 6 hours", "24h":"the past 24 hours", "48h":"the past 48 hours", "72h":"the past 72 hours", "7d":"the past 7 days"};
+    const title = state.preset === "risk" ? "Country scores on the map" : window.MenaAnswers?.map(timed().filter(isStory).map(topicOf), replayHours ? `${spans[state.window]}, as it stood ${replayHours} ${replayHours === 1 ? "hour" : "hours"} ago` : spans[state.window], timed().filter(i => !isStory(i)).length) || "Regional map";
+    setText($("mapTitle"), title);
+    $("mapStatus").classList.toggle("watch-sr", title.startsWith(String(timed().filter(isStory).length) + " ") && !/·/.test(status));
     $("mapRetry").hidden = !mapUnavailable;
     $("mapRetry").disabled = !!initializingMap;
   }
@@ -1465,7 +1494,7 @@
   let listHtml = "";
   function renderActivity(items) {
     const box = $("mapActivity");
-    const stories = items.filter(i => i.layer.startsWith("w-"));
+    const stories = items.filter(isStory);
     box.hidden = !stories.length;
     if (box.hidden) return;
     const bins = Array(12).fill(0), topics = new Map();
@@ -1473,7 +1502,7 @@
     for (const story of stories) {
       const age = Math.max(0, now - story.time);
       bins[Math.max(0, 11 - Math.floor(age / step))]++;
-      topics.set(story.tag, (topics.get(story.tag) || 0) + 1);
+      topics.set(topicOf(story), (topics.get(topicOf(story)) || 0) + 1);
     }
     const peak = Math.max(...bins);
     const unit = step >= 3600e3 ? "h" : "min";
@@ -1483,10 +1512,10 @@
     const mix = [...topics].sort((a,b) => b[1]-a[1]).map(([tag,n]) =>
       `<span style="--topic:${TAG_COLORS[tag]}">${esc(tag)} <b>${n}</b></span>`).join("");
     const reports = stories.reduce((n, story) => n + story.reports, 0);
-    box.innerHTML = `<strong>${stories.length} news ${stories.length===1?"story":"stories"} · ${reports} ${reports===1?"report":"reports"}</strong>
+    box.innerHTML = `<p>${stories.length} ${stories.length===1?"development":"developments"} from ${reports} ${reports===1?"report":"reports"}, by topic</p>
+      <div class="activity-mix">${mix}</div>
       <div class="activity-bars" role="img" aria-label="Stories by latest report, oldest first, every ${interval} ${unit}: ${bins.join(", ")}">${bars}</div>
-      <div class="activity-axis"><span>${state.window} ago</span><span>Latest report</span><span>Now</span></div>
-      <div class="activity-mix">${mix}</div>`;
+      <div class="activity-axis"><span>${state.window} ago</span><span>Latest report</span><span>Now</span></div>`;
   }
 
   function renderList() {
@@ -1499,9 +1528,10 @@
       const color = TAG_COLORS[i.tag] || LAYERS.find(l => l[0] === i.layer)?.[3];
       const when = i.live ? "live" : ago(i.time);
       const isNew = state.preset === "default" && isHighlight(i);
-      const meta = [String(i.source || "").replace(/\s*\(via Google News\)\s*$/i, ""), when,
+      const notice = window.MenaAnswers?.notice(i.title, i.text);
+      const meta = [String(i.source || "").replace(/\s*\(via Google News\)\s*$/i, "") + (notice ? " notice " + notice.number : ""), when,
         i.reports > 1 ? `${i.reports} reports` : "", i.possible?.length ? "Possible link" : ""].filter(Boolean).join(" · ");
-      const label = `<i style="--c:${color}"></i><span class="mi-title">${isNew ? '<span class="map-new">New</span> ' : ""}${esc(i.title)}</span>
+      const label = `<i style="--c:${color}"></i><span class="mi-title">${isNew ? '<span class="map-new">New</span> ' : ""}${esc(notice?.title || i.title)}</span>
         <span class="mi-meta">${esc(meta)}</span>`;
       if (mapReady) return `<li><button type="button" data-map-item="${esc(i.id)}">${label}</button></li>`;
       const coverage = coverageHref(i), source = coverage || safeUrl(i.url);
@@ -1539,9 +1569,10 @@
     if (["aircraft-mil", "aircraft-emg", "gps"].some(id => state.layers.has(id) && !airBefore.includes(id))) loadAir(true).then(render);
     if ((WORKER && state.layers.has("fires") && !data.fires) || (state.layers.has("outages") && !data.loaded.outages)) loadWorkerLayers().then(render);
   }
+  document.addEventListener("mena:straits", () => { if (isActive()) render(); });   // the strait statuses can arrive after the map
   function resetView(animate = true) {
     userMoved = false; state.view = null;
-    fitTarget = MENA_BOUNDS;
+    fitTarget = CORE_BOUNDS;
     if (mapReady) fitTo(fitTarget, {animate}); else render();
     saveHash();
   }
@@ -1728,7 +1759,7 @@
     out.sort((a, b) => a.rank - b.rank || (a.kind === "Country" ? -1 : 1));
     const res = out.slice(0, 5);
     for (const a of data.aircraft.filter(a => state.layers.has(a.layer) && fold(`${a.title} ${a.reg} ${a.hex}`).includes(q)).slice(0, 2)) res.push({kind:"Aircraft", name:a.title, item:a, pt:a.pt});
-    for (const i of timed().filter(i => !i.live && fold(i.title).includes(q)).sort((a, b) => b.time - a.time).slice(0, 4)) res.push({kind:i.layer === "maritime" ? "Incident" : "Headline", name:i.title, item:i, pt:i.pt});
+    for (const i of timed().filter(i => !i.live && fold(`${i.title} ${plainTitle(i)}`).includes(q)).sort((a, b) => b.time - a.time).slice(0, 4)) res.push({kind:i.layer === "maritime" ? "Incident" : "Headline", name:plainTitle(i), item:i, pt:i.pt});
     return res;
   }
   function initSearch() {

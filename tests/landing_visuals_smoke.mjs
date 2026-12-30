@@ -94,7 +94,7 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
     // The site shows one Brent: the delayed quote when it is newer than the last settlement.
     const live = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/market-quotes.json'), 'utf8')).BZ;
     const obsValue = live && new Date(live.at * 1000).toISOString().slice(0, 10) >= obsDate ? live.price : settled;
-    await page.locator('#lwChanges :is(.chg-title, .chg-empty)').first().waitFor();
+    await page.locator('#lwChanges :is(.chg-title, .chg-empty, .chg-above)').first().waitFor();
     const ST = await page.evaluate(() => {
       const top = sel => document.querySelector(sel)?.getBoundingClientRect().top ?? Infinity;
       return {

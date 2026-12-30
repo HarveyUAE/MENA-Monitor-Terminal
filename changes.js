@@ -740,6 +740,11 @@
 
   const wireHref = url => { try { return window.MenaBriefings?.wireHref?.(url) || ""; } catch { return ""; } };
 
+  const MATCH_ROWS = 12;
+  document.addEventListener("click", e => {
+    if (!e.target.closest?.("[data-wl-all]")) return;
+    S.allMatches = !S.allMatches; renderWatchlist(); document.querySelector("[data-wl-all]")?.focus({ preventScroll: true });
+  });
   function renderWatchlist() {
     const mount = document.getElementById("todayWatchlist");
     if (!mount) return false;
@@ -766,18 +771,27 @@
       for (const i of hits.moves) rows.push(`<li class="wl-hit" data-kind="${i.type}"><span class="chg-type">${TYPE_LABEL[i.type]}</span><a href="${esc(i.href)}">${esc(i.title)}</a>
         ${i.before !== "" || i.after !== "" ? `<span class="chg-delta" data-dir="${i.dir}">${esc(i.before)}${i.before !== "" ? "→" : ""}${esc(i.after)}</span>` : ""}<span class="chg-meta">${provHtml(i)}</span></li>`);
       for (const { r } of hits.reg.slice(0, 4)) rows.push(`<li class="wl-hit" data-kind="reg"><span class="chg-type">Regwire</span><a href="${esc(safeExt(r.url) || "#brief")}"${safeExt(r.url) ? ' target="_blank" rel="noopener noreferrer"' : ""}>${esc((r.regulator || "") + ": " + (r.title || ""))}</a><span class="chg-meta"><span class="chg-age">${esc(dayText(r.published))}</span>${chip("automated", S.cur?.meta.regAsOf)}</span></li>`);
-      const wireRow = ({x, hits: h}) => `<li class="wl-hit" data-kind="wire"><span class="chg-type">Wire</span><a href="${esc(wireHref(x.url))}">${esc(x.title)}</a>
+      const wireRow = ({x, hits: h}) => `<li class="wl-hit" data-kind="wire"><a href="${esc(wireHref(x.url))}">${esc(window.MenaAnswers?.notice(x.title, x.summary)?.title || x.title)}</a>
         <span class="chg-meta"><span class="chg-why">${esc([...new Set(h.map(y => y.label))].slice(0, 3).join(", "))}</span><span class="chg-age">${esc(x.source || "")} · ${esc(ago(x.t || x.publishedAt))}</span></span></li>`;
       const panel = document.getElementById("watchMatches");
       if (panel) panel.hidden = !chips || location.hash.split("/")[0] !== "#following" || location.hash.split("/")[1] === "saved";
       if (panel && !panel.hidden) {
-        const results = [...hits.wire.map(wireRow), ...rows.slice(topicRows.length)];
-        const content = `<div class="ch"><h2>Matching updates${results.length ? " ("+results.length+")" : ""}</h2><a href="#wires">News wire</a></div>
-          ${!S.loaded ? '<p class="empty">Loading matches…</p>' : results.length ? `<ul class="wl-hits">${results.join("")}</ul>` : '<p class="empty">No recent matches.</p>'}`;
+        // Each story once, the newest first in its group; the rest opens on request.
+        const seen = new Set(), results = [...hits.wire.map(w => [w.x.title, wireRow(w)]), ...hits.moves.map((m, i) => [m.title, rows[topicRows.length + i]]), ...hits.reg.slice(0, 4).map(({ r }, i) => [r.title || "", rows[topicRows.length + hits.moves.length + i]])]
+          .filter(([title]) => !seen.has(title) && seen.add(title)).map(([, row]) => row), most = S.allMatches ? results.length : MATCH_ROWS;
+        const content = `<div class="ch"><h2>Matching updates</h2><small>Past 72 hours</small><a class="more" href="#wires">All news</a></div>
+          ${!S.loaded ? '<p class="empty">Loading matches…</p>' : results.length ? `<ul class="wl-hits">${results.slice(0, most).join("")}</ul>${results.length > MATCH_ROWS ? `<p class="wl-more"><button class="btn sm" type="button" data-wl-all aria-expanded="${!!S.allMatches}">${S.allMatches ? "Show fewer" : `Show all ${results.length}`}</button></p>` : ""}` : '<p class="empty">No recent matches.</p>'}`;
         if (painted.get(panel) !== content) {
           panel.innerHTML = content;
           painted.set(panel, content);
         }
+      }
+      const title = document.getElementById("followingTitle");
+      if (title && location.hash.split("/")[0] === "#following" && location.hash.split("/")[1] !== "saved") {
+        // The panel under it lists the same stories; followed timelines are counted in it only when nothing else is followed.
+        const seen = new Set(chips ? [...hits.wire.map(({ x }) => x.title), ...hits.reg.slice(0, 4).map(({ r }) => r.title), ...hits.moves.map(i => i.title)]
+          : selectedTopics.flatMap(id => following.topicEvents(id).filter(event => ts(event.updatedAt || event.firstSeenAt) >= horizon).map(event => event.title)));
+        title.textContent = initial ? window.MenaAnswers.watching(0, false) : S.loaded ? window.MenaAnswers.watching(seen.size, true) : "Watchlist";
       }
       // Today shows five at most, each notice or story once; the rest is under Manage.
       const told = new Set(), short = title => (/^UKMTO #\d+/.exec(title) || [title])[0], fresh = [], WATCH_ROWS = 5;

@@ -36,8 +36,11 @@
   }
 
   /* The evidence chip is the collector's computed status in few words. Never a grade, never invented. */
-  function normalizeEvidence(ev) {
+  /* UKMTO, the UK's maritime office, takes reports from the ships themselves. What it says is no side's account and no bare claim. */
+  const UKMTO_SAYS = /\bUKMTO (?:says|said|reports?|issues?|warns?|confirms?)\b|^UKMTO: |: UKMTO$/i;
+  function normalizeEvidence(ev, title) {
     if (!ev || ev.official || ev.status === "disputed") return ev;
+    if (!ev.ukmto && !ev.partisanOnly && ev.status !== "confirmed" && (/^(?:UKMTO|UK Maritime Trade Operations)\b/.test(ev.speaker || "") || !ev.speaker && ev.status !== "claimed" && UKMTO_SAYS.test(title || ""))) ev = { ...ev, ukmto:true };
     if (ev.partisanOnly) return { ...ev, status:"claimed", independentCount:0, confirmers:[] };
     if (ev.status === "confirmed" && !(Number(ev.independentCount ?? ev.newsrooms) >= 2))
       return { ...ev, status:"reported", confirmers:[], tip:"Insufficient independent reporting for confirmation." };
@@ -46,33 +49,32 @@
 
   const clipWord = (s, max) => { const t = String(s || "").trim(); return t.length > max ? t.slice(0, max - 1).trimEnd() + "\u2026" : t; };
 
+  /* How far a report can be trusted, in the words Today uses (trust() in situation-now.js), so one story never carries two labels. */
   function evidenceShort(ev, n) {
     ev = normalizeEvidence(ev);
     const k = Number(n) || 1;
-    if (!ev || !ev.status) return { text: k > 1 ? k + " reports" : "1 report", status: "" };
+    if (!ev || !ev.status) return { text: k > 1 ? k + " reports" : "Single source", status: "" };
     const rooms = Number(ev.independentCount ?? ev.newsrooms) || 0;
     if (ev.status === "disputed") {
       const label = ev.contest?.state === "unresolved" ? "Unresolved" : "Disputed";
       return { text: label + (ev.contest?.scope ? " · " + ev.contest.scope : ""), status:"disputed" };
     }
+    if (ev.ukmto) return { text: "Reported by UKMTO", status: "attributed" };
     if (ev.amendment) return {text:"Corrected notice · " + ev.amendment.label, status:ev.status};
     switch (ev.status) {
       case "confirmed":
         if (ev.official) return { text: "Official record", status: "confirmed" };
-        return { text: rooms > 1 ? "Corroborated \u00b7 " + rooms + " newsrooms" : "Confirmed", status: "confirmed" };
+        return { text: rooms > 1 ? "Confirmed by " + rooms : "Confirmed", status: "confirmed" };
       case "attributed":
-        return { text: ev.speaker ? "Attributed \u00b7 " + clipWord(ev.speaker, 16) : "Attributed", status: "attributed" };
+        return { text: "One side\u2019s account", status: "attributed" };
       case "claimed": {
-        if (!ev.partisanOnly) return { text: "Claim \u00b7 unconfirmed", status: "claimed" };
-        const scope = ev.sourceScope === "State media only" ? "State only"
-          : ev.sourceScope === "Partisan media only" ? "Partisan only" : "State/partisan";
-        return { text: "Unverified \u00b7 " + scope, status: "claimed" };
+        return { text: ev.partisanOnly ? ev.sourceScope || "Partisan or state media only" : "Unconfirmed claim", status: "claimed" };
       }
       default:
         if (ev.unverifiedFigures?.length) return { text:"Figures unconfirmed", status:"reported" };
-        if (ev.provenance && rooms <= 1) return {text:rooms ? "1 eligible newsroom" : "No independent reporting",status:"reported"};
-        if (rooms > 1) return { text: rooms + " newsrooms \u00b7 unconfirmed", status: "reported" };
-        if (k > 1) return { text: "1 origin \u00b7 " + k + " outlets", status: "reported" };
+        if (rooms > 1) return { text: rooms + " newsrooms, unconfirmed", status: "reported" };
+        if (ev.provenance && !rooms) return { text: "No independent report", status: "reported" };
+        if (k > 1) return { text: "One original report", status: "reported" };
         return { text: "Single source", status: "reported" };
     }
   }
@@ -103,26 +105,28 @@
   function titleHtml(m, o) { return linkedTitle(m, o) + disputeHtml(m); }
   function linkedTitle(m, o) {
     const cls = `sc-title${o.titleClass ? " " + esc(o.titleClass) : ""}`;
-    const href = link(m.href);
-    if (href) return `<a class="${cls}" href="${esc(href)}" data-wire-url="${esc(m.localKey || m.url || "")}" dir="auto">${esc(m.title)}</a>`;
-    if (m.idx >= 0 && m.idx != null) return `<button class="${cls}" type="button" data-rd="n:${Number(m.idx)}" data-wire-url="${esc(m.localKey || m.url || "")}" dir="auto">${esc(m.title)}</button>`;
-    return `<span class="${cls}" dir="auto">${esc(m.title)}</span>`;
+    const href = link(m.href), title = globalThis.MenaAnswers?.notice(m.title, m.notice)?.title || m.title;   // a sea notice in plain words
+    if (href) return `<a class="${cls}" href="${esc(href)}" data-wire-url="${esc(m.localKey || m.url || "")}" dir="auto">${esc(title)}</a>`;
+    if (m.idx >= 0 && m.idx != null) return `<button class="${cls}" type="button" data-rd="n:${Number(m.idx)}" data-wire-url="${esc(m.localKey || m.url || "")}" dir="auto">${esc(title)}</button>`;
+    return `<span class="${cls}" dir="auto">${esc(title)}</span>`;
   }
 
   function sevHtml(m) {
     const sev = Math.max(0, Math.min(5, Number(m.sev) || 0));
     const ev = normalizeEvidence(m.evidence);
-    const suffix = sev >= 3 && ev && ev.status !== "confirmed" ? " if confirmed" : "";
+    const suffix = sev >= 3 && ev && ev.status !== "confirmed" && !ev.ukmto ? " if confirmed" : "";
     const name = sev ? `Severity ${sev} of 5, ${SEV[sev]}${suffix}` : "Severity not rated";
     const text = sev >= 3 ? `<span class="sc-sevtext" aria-hidden="true">${esc(SEV[sev] + suffix)}</span>` : "";
     return `<span class="sc-sev" title="${esc(name + " · Potential consequences inferred from the headline. Evidence is assessed separately.")}"><span class="sr">${esc(name)}</span>${text}</span>`;
   }
 
-  function timeHtml(m, now) {
-    if (!m.time) return "";
-    const age = fmtAge(m.time, now);
-    const label = (m.updated ? "Updated " : "First reported ") + age;
-    return `<time class="sc-time" datetime="${esc(m.time)}" title="${esc(label + (m.first && m.first !== m.time ? " · first reported " + fmtAge(m.first, now) : ""))}">${esc(age)}</time>`;
+  /* A story is as old as its last new fact, the clock Today uses. The wire, which lists what came in last, shows the last report. */
+  function timeHtml(m, now, wire) {
+    const at = !wire && m.news || m.time;
+    if (!at) return "";
+    const age = fmtAge(at, now), said = [m.updated ? "" : "First reported " + age, m.updated && !wire && m.news ? "Last new fact " + age : "",
+      m.updated ? "last report " + fmtAge(m.time, now) : "", m.updated && m.first && m.first !== m.time ? "first reported " + fmtAge(m.first, now) : ""].filter(Boolean).join(" · ");
+    return `<time class="sc-time" datetime="${esc(at)}" title="${esc(said.replace(/^./, c => c.toUpperCase()))}">${esc(age)}</time>`;
   }
 
   function evidenceHtml(m) {
@@ -133,7 +137,7 @@
     const ev = normalizeEvidence(m.evidence);
     const tip = ev?.partisanOnly
       ? `Unverified claim \u00b7 ${ev.sourceScope || "Partisan or state media only"} \u00b7 0 independent reporting origins. Repeated coverage does not establish the incident.`
-      : ev?.tip || "How many reports carry this story. No independent confirmation is computed for it.";
+      : (ev?.status === "attributed" && ev.speaker ? `Attributed to ${clipWord(ev.speaker, 60)}. ` : "") + (ev?.tip || "") || "How many reports carry this story. No independent confirmation is computed for it.";
     return `<span class="ev-chip sc-ev${e.status ? " ev-" + e.status : ""}" title="${esc(tip)}">${esc(e.text)}</span>`;
   }
 
@@ -154,12 +158,11 @@
 
   function actionsHtml(m) {
     const star = `<button type="button" class="sc-save" data-save="${m.idx >= 0 && m.idx != null ? Number(m.idx) : -1}" data-wire-url="${esc(m.localKey || m.url || "")}" aria-pressed="${!!m.saved}" aria-label="${m.saved ? "Remove from saved" : "Save story"}" title="${m.saved ? "Remove from saved" : "Save story"}">${m.saved ? "\u2605" : "\u2606"}</button>`;
-    const quick = link(m.href) ? `<a class="sc-act-btn sc-read" href="${esc(link(m.href))}" data-wire-url="${esc(m.localKey || m.url || "")}" aria-label="${esc("Read story: " + m.title)}">Read story</a>` : "";
     const orig = !m.localKey && /^https:\/\//i.test(m.url || "") ? `<a class="sc-act-btn publisher-link" href="${esc(m.url)}" target="_blank" rel="noopener noreferrer" data-wire-url="${esc(m.localKey || m.url)}" aria-label="${esc("Original at " + (m.lead || "the publisher") + ": " + m.title + " (opens in new tab)")}">Original<svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13L13 3M4 3H13V12" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>` : "";
     const mapUrl = link(m.mapHref);
     const map = mapUrl ? `<a class="sc-act-btn sc-map" href="${esc(mapUrl)}" aria-label="${esc("Show on map: " + m.title)}">Map</a>` : "";
     const ask = `<button type="button" class="sc-act-btn" data-askabout="${esc(m.title)}" data-asksum="${esc(m.summary && m.summary.text ? m.summary.text : m.title)}" aria-label="${esc("Ask AI about: " + m.title)}">Ask AI</button>`;
-    return `<div class="sc-act">${quick}${orig}${map}${ask}${star}</div>`;
+    return `<div class="sc-act">${orig}${map}${ask}${star}</div>`;
   }
 
   function summaryHtml(m) {
@@ -202,7 +205,7 @@
       const names = (m.outlets || []).slice(0, 3).map(esc).join(" \u00b7 ");
       const rest = (m.outlets || []).length - 3;
       const outlets = names ? `<span class="sc-src" title="${esc((m.outlets || []).join(", "))}">${names}${rest > 0 ? " +" + rest : ""}</span>` : "";
-      return `<li class="${cls}" ${attrs}><div class="sc-when">${newDot}${timeHtml(m, now)}</div><div class="sc-body"><h3 class="sc-h">${titleHtml(m, o)}</h3><div class="sc-foot"><div class="sc-meta">${outlets}${m.theatre && m.theatre.name ? `<span class="sc-th">${esc(m.theatre.name)}</span>` : ""}</div>${actionsHtml(m)}</div>${o.detail || ""}</div><div class="sc-side">${sevHtml(m)}${evidenceHtml(m)}</div></li>`;
+      return `<li class="${cls}" ${attrs}><div class="sc-when">${newDot}${timeHtml(m, now, true)}</div><div class="sc-body"><h3 class="sc-h">${titleHtml(m, o)}</h3><div class="sc-foot"><div class="sc-meta">${outlets}${m.theatre && m.theatre.name ? `<span class="sc-th">${esc(m.theatre.name)}</span>` : ""}</div>${actionsHtml(m)}</div>${o.detail || ""}</div><div class="sc-side">${sevHtml(m)}${evidenceHtml(m)}</div></li>`;
     }
     return `<li class="${cls}" ${attrs}><div class="sc-body"><h3 class="sc-h">${titleHtml(m, o)}</h3>${summaryHtml(m)}${whyHtml(m, variant)}<div class="sc-foot"><div class="sc-chips">${watch}${chips}</div>${actionsHtml(m)}</div>${o.detail || ""}</div>` +
       `<div class="sc-side"><span class="sc-top">${sevHtml(m)}<span class="sc-when">${newDot}${timeHtml(m, now)}</span></span>${evidenceHtml(m)}<span class="sc-src-row">${sourcesHtml(m)}${sparkline(m.spark, m.sparkTitle)}</span></div></li>`;

@@ -22,9 +22,9 @@ test("an official sanctions warning follows the last source success", () => {
   const ofac = {name:"OFAC",kind:"official",scopes:["sanctions"],status:"ok",lastSuccessAt:current};
   const snapshot = source => ({checkedAt:current,sources:{ofac:source}});
   assert.equal(sanctions(snapshot(ofac),false,now),"");
-  assert.match(sanctions(snapshot({...ofac,status:"retained"}),false,now),/OFAC last succeeded/);
-  assert.match(sanctions(snapshot({...ofac,lastSuccessAt:older}),false,now),/2026-12-18 23:30 UTC/);
-  assert.match(sanctions(snapshot(ofac),true,now),/degraded/);
+  assert.match(sanctions(snapshot({...ofac,status:"retained"}),false,now),/OFAC was last read on/);
+  assert.match(sanctions(snapshot({...ofac,lastSuccessAt:older}),false,now),/19 Dec, 03:30 Dubai/);
+  assert.match(sanctions(snapshot(ofac),true,now),/may be missing/);
   assert.match(sanctions(null,true,now),/unavailable/);
 });
 
@@ -48,16 +48,17 @@ test("coverage uses the published counts at each stage of collection", () => {
   const feed = {sources:{configured:12, attempted:10, reachable:8, usable:5}, health:{one:{status:"ok",name:"One"}}};
   const html = coverageHtml(feed);
   assert.match(html, /<meter aria-hidden="true" min="0" max="12" value="5"/);
-  assert.match(html, /5 of 12 configured feeds usable/);
+  assert.match(html, /5 of 12 usable at the last check/);
   assert.match(html, /10 of 12 configured feeds/);
   assert.match(html, /8 of 10 attempted feeds/);
   assert.match(html, /5 of 8 reachable feeds/);
+  assert.match(coverageHtml({sources:{configured:12, standby:2, usable:5}}), /5 of 10 usable at the last check/, "feeds on standby are not counted");
 });
 
 test("missing, empty and inconsistent denominators do not render a meter", () => {
   assert.doesNotMatch(coverageHtml(null), /<meter/);
   const empty = coverageHtml({sources:{configured:0, attempted:0, reachable:0, usable:0}});
-  assert.match(empty, /0 of 0 configured feeds usable/);
+  assert.match(empty, /0 of 0 usable at the last check/);
   assert.doesNotMatch(empty, /<meter/);
   assert.match(coverageHtml({sources:{configured:2, usable:3}}), /Coverage unavailable/);
   assert.doesNotMatch(coverageHtml({sources:{configured:2, usable:3}}), /<meter/);

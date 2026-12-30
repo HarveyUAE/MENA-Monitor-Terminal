@@ -300,7 +300,7 @@
   const stripIds = text => String(text ?? "").replace(/\s*\[[0-9a-f]{16,}\]/gi, "").trim();
 
   // fold: event page. Touches, next trigger and the note stay visible; exposure and markets sit in a nested details.
-  function html(m, {compact = false, fold = false} = {}) {
+  function html(m, {fold = false} = {}) {
     const heading = `<h2 class="impl-h">So what ${m?.ok ? chip(m.asOf, {method:METHOD}) : ""}</h2>`;
     if (!m?.ok) return `<section class="impl" data-implications="unavailable">${heading}<p class="mute">Implications unavailable: the automated scenario data did not load.</p></section>`;
     const rows = [];
@@ -351,7 +351,7 @@
       }).join("");
       const impact = m.markets.impact ? `<details class="impl-more"><summary>If ${esc(m.markets.escName || "escalation")}${Number.isFinite(m.markets.escProb) ? ` (${esc(m.markets.escProb)}%)` : ""}: sector impacts</summary><ul>${
         Object.entries(m.markets.impact).map(([k, v]) => `<li><strong>${esc(k)}</strong> ${esc(v)}</li>`).join("")}</ul></details>` : "";
-      addFold(row("Markets", body + (compact ? "" : impact), "markets"));
+      addFold(row("Markets", body + impact, "markets"));
     }
 
     if (m.triggers.length) {
@@ -359,11 +359,11 @@
       const one = t => `<span class="impl-date">${esc(shortDay(t.date))}</span> ${esc(t.label)} <span class="mute">(${when(t.date)})</span> `
         + (t.source === "calendar" ? `<span class="impl-src">${link(t.publisher || "calendar", t.url)}${t.status ? " · " + esc(t.status) : ""}</span>`
           : `<span class="impl-src">Scenario key date · <a href="#scenarios">${esc(voice(t.scenario || "scenario"))}</a></span>`);
-      rows.push(row("Next trigger", `<div>${one(first)}</div>${compact || fold ? "" : rest.map(t => `<div class="mute">${t.source === "calendar" ? "Also dated" : "Then"}: ${one(t)}</div>`).join("")}`, "next"));
+      rows.push(row("Next trigger", `<div>${one(first)}</div>${fold ? "" : rest.map(t => `<div class="mute">${t.source === "calendar" ? "Also dated" : "Then"}: ${one(t)}</div>`).join("")}`, "next"));
     } else if (!fold) rows.push(row("Next trigger", '<span class="mute">No dated trigger on file for this theatre.</span>', "next"));
 
     const touched = m.indicatorsSpecific !== false && m.indicators?.length || m.signposts?.length;
-    const table = compact || fold && !touched && !m.triggers.length ? "" : consequenceTable(m, th, fold);
+    const table = fold && !touched && !m.triggers.length ? "" : consequenceTable(m, th, fold);
     const note = m.model?.note;
     const reports = m.input?.reports || {};
     const noteHtml = note ? `<p class="impl-note">${esc(stripIds(note.text))} ${note.refs.map(id => reports[id] ? link(reports[id].publisher || "source", reports[id].url) : "").filter(Boolean).join(" · ")}</p>` : "";

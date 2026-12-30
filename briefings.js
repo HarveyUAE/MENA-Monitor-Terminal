@@ -238,7 +238,7 @@
         analysis:alignedUpdates.length ? `<h2 class="sr-only">Reported updates</h2>${alignedUpdates.map(row=>`<p class="story-summary">${window.MenaNewsEvidence.statusLabel?.(row)?`<strong>${esc(window.MenaNewsEvidence.statusLabel(row))}. </strong>`:""}${esc(window.MenaNewsEvidence.update(row).text)} ${window.MenaNewsEvidence.citations(row).map(ref=>link(ref,esc(shownPublisher(ref.publisher)||"Source"))).join(" ")}</p>`).join("")}`
           : "",
         development:group.development,
-        evidence:lead.claimRole ? null : event?.evidence, linkStory:event||null,
+        evidence:lead.claimRole ? null : window.MenaStoryCard?.normalizeEvidence?.(event?.evidence, lead.title) ?? event?.evidence, linkStory:event||null,
       };
     }
     function situationModel(event, archived, published, wire) {
@@ -525,7 +525,7 @@
       // stories. A placeholder ("not assessed") told readers nothing, and the correction link lives in More.
       // A confirmed story needs no second line: the status row above the summary already says so.
       const evidenceLine=!model.evidence || model.assessment || model.evidence.status==="confirmed" ? "" :
-        [model.evidence.label||evShort?.text||"",sev>=4?"Check the source before acting.":""].filter(Boolean).join(" · ");
+        [model.evidence.ukmto?"UKMTO takes its reports from the ships themselves":model.evidence.label||evShort?.text||"",sev>=4?"Check the source before acting.":""].filter(Boolean).join(" · ");
       const last=model.event?.last||model.sources.map(row=>row.publishedAt).filter(Boolean).sort().pop();
       const saveRow=model.kept?.localKey ? savedCopy(model.kept.localKey)?.lead : lead&&(liveNews().find(row=>canonicalUrl(row.url)===canonicalUrl(lead.url)) || model.kept && savedCopy(lead.url)?.lead);
       const saved=saveRow&&isSaved(saveRow);

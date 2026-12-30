@@ -26,7 +26,7 @@ try{
     await page.waitForFunction(()=>window.MenaChanges?.isReady());
     await page.click('#aNew');
     assert.ok(await page.isDisabled('#ago'));
-    await page.selectOption('#presets','0');
+    await page.click('[data-example="0"]');
     await page.press('#aq','Control+Enter');
     await page.waitForSelector('#aRefs li');
     const citation=await page.innerText('#aRefs li');

@@ -54,12 +54,6 @@ html.term [data-view=wires] #feed .sl-head h3 {
   color: var(--en-gold);
 }
 html.term #feed .sc .sc-act { opacity: 1 }
-html.term [data-view=wires] #feed .sc a.sc-read:not(.btn):not(.more) {
-  text-decoration: none;
-  color: var(--data);
-  font-weight: 600;
-}
-html.term [data-view=wires] #feed .sc a.sc-read::after { content: " →"; margin-left: 4px }
 html.term #feed .sc .related-reports {
   border-inline-start: 2px solid var(--data);
   background: var(--en-ground);
@@ -120,8 +114,7 @@ html.term #feed .related-reports > div a:hover { color: var(--data) }
   }
 }
 @media(min-width:840px) and (hover:hover) {
-  html.term #feed .sc:not(:hover,:focus-within,[aria-current=true]) .sc-act-btn:not(.sc-read) { opacity: 0 }
-  html.term #feed .sc-act .sc-read { order: 1 }
+  html.term #feed .sc:not(:hover,:focus-within,[aria-current=true]) .sc-act-btn { opacity: 0 }
   html.term #feed .sc-act .sc-save { order: 2 }
 }
 @media(max-width:1199px) {
@@ -129,8 +122,8 @@ html.term #feed .related-reports > div a:hover { color: var(--data) }
   .news-sections :is(h3,button) { display: none }
   .news-sections select {
     display: block;
-    width: 78px;
-    padding-inline: 8px;
+    width: 84px;
+    padding-inline: 8px 4px;
     min-height: 32px;
     border: 1px solid var(--line);
     border-radius: 4px;

@@ -57,11 +57,11 @@ try {
     assert.match(await warning.getAttribute("title"), /7 of 10 feeds usable/);
     if (width < 800) {
       // Phone News rows scroll sideways by touch; native scrollbars would draw a grey bar under each row.
-      const bars = await page.evaluate(()=>["#since","#wireRegions"].map(selector=>{
+      const bars = await page.evaluate(()=>["#wireRegions"].map(selector=>{
         const element=document.querySelector(selector);
         return element ? `${selector}:${getComputedStyle(element).scrollbarWidth}` : `${selector}:missing`;
       }));
-      assert.deepEqual(bars,["#since:none","#wireRegions:none"]);
+      assert.deepEqual(bars,["#wireRegions:none"]);
     }
     // The fixture reports carry no severity, so the default Signal view hides them by design; read them under Everything.
     await page.locator('[data-triage="all"]').first().evaluate(button => button.click());
@@ -189,7 +189,7 @@ try {
 
     // With nothing saved the page explains itself and leads back, without filters or coverage around it.
     await page.getByRole("heading",{name:"No saved stories yet"}).waitFor();
-    assert.equal(await page.locator(".news-bar:visible, .news-rail:visible, .since:visible").count(),0);
+    assert.equal(await page.locator(".news-bar:visible, .news-rail:visible").count(),0);
     await page.getByRole("link",{name:"Browse stories",exact:true}).click();
     await page.locator("#nq").waitFor();
     await page.locator('[data-triage="all"]').first().evaluate(button => button.click()); // reset returns to Signal

@@ -187,7 +187,7 @@ html.term .event-brief .workspace-title h1 {
   clip-path: inset(50%);
   white-space: nowrap;
 }
-.following-nav, .following-filter, .following-topic-actions, .event-follow-actions {
+.following-filter, .following-topic-actions, .event-follow-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -195,9 +195,8 @@ html.term .event-brief .workspace-title h1 {
 }
 .event-brief .workspace-controls { flex-wrap: wrap; }
 .event-follow-actions:empty { display: none; }
-.following-nav { margin-block: 8px 12px; }
 .following-filter { margin-bottom: 12px; }
-.following-nav .btn[aria-current="page"], .following-filter .btn[aria-pressed="true"] {
+.following-filter .btn[aria-pressed="true"] {
   color: var(--onData);
   background: var(--data);
   border-color: var(--data);
@@ -289,8 +288,6 @@ html.term .watch-tape .watch-observed { display: block; overflow: hidden; text-o
 @media (min-width: 840px) {
   html.term[data-density="compact"] [data-view="wires"] .workspace-title p { display: none; }
   html.term[data-density="compact"] [data-view="wires"] .workspace-head { padding-block: 4px; gap: 2px 12px; display: flex; align-items: center; flex-wrap: wrap; }
-  html.term[data-density="compact"] [data-view="wires"] .since { margin: 0; padding: 2px 8px; }
-  html.term[data-density="compact"] [data-view="wires"] .since .btn { min-block-size: 22px; padding-block: 0; }
   html.term[data-density="compact"] [data-view="wires"] .wire-status .btn { min-block-size: 22px; }
 }
 html.term[data-skin="terminal"] :is(.btn[aria-pressed="true"], .filters .btn[aria-pressed="true"]) { background: var(--amber); border-color: var(--amber); color: #1a1000; }
@@ -367,7 +364,7 @@ html.term :is(.view, .desk-dialog) :is(h3.sub, .bsec h3, .event-block h2, .event
 }
 html.term :is(.view, .desk-dialog) :is(h3.sub, .bsec h3, .event-block h2, .event-block h3, .story-section h3):first-child { margin-block-start: 0; }
 /* Label: uppercase is only for this role */
-html.term :is(.view, .desk-dialog) :is(th, .kpi .lab, .impl-rows dt, .bluf-grid h4, .since .lbl2, .trig h4, .knum small, .cp-tile b, .lbl, .eyebrow) {
+html.term :is(.view, .desk-dialog) :is(th, .kpi .lab, .impl-rows dt, .bluf-grid h4, .trig h4, .knum small, .cp-tile b, .lbl, .eyebrow) {
   font-size: var(--label-size); font-weight: var(--label-weight); letter-spacing: var(--label-tracking);
   text-transform: uppercase; color: var(--mute);
 }
@@ -496,7 +493,6 @@ html.term .view summary { font-weight: var(--fw-regular); line-height: var(--lh-
 html.term :is(#watchMarket, .watch-tape) :is(button, span, small, b) { line-height: var(--lh-snug); }
 html.term :is(.ev-foot button, .actx, .actx *) { font-size: var(--fs-sm); line-height: var(--lh-snug); font-weight: var(--fw-regular); }
 html.term .actx b { font-weight: var(--fw-bold); }
-html.term .tv-own-flag { font-size: var(--fs-xs); font-weight: 600; line-height: var(--lh-snug); }
 html.term :is(.chg-prov, .chg-arrow) { font-size: var(--fs-sm); line-height: var(--lh-snug); }
 html.term .chg-prov { font-weight: var(--fw-regular); }
 html.term .chg-arrow { font-weight: inherit; }

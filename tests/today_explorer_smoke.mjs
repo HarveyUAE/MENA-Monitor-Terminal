@@ -36,7 +36,8 @@ try {
   await p.waitForFunction(()=>window.testCluster);
   for(const count of [3,6,15]){
    await p.evaluate(n=>window.testCluster(n),count);
-   await p.locator('#mapCanvas canvas.maplibregl-canvas').click();
+   // Away from the straits: on a phone the label of Hormuz, with its status, lies over the middle of the map.
+   await p.locator('#mapCanvas canvas.maplibregl-canvas').click({position:await p.locator('#mapCanvas').evaluate(el=>({x:el.clientWidth*.35|0,y:el.clientHeight*.55|0}))});
    if(count===6){
     const pin=p.getByRole('dialog',{name:'Strait of Hormuz'});
     await pin.locator('a[href="#theatres/hormuz"]').waitFor({state:'attached'});
