@@ -1,6 +1,39 @@
 {
- "generated": "2026-12-30T20:01:26Z",
+ "generated": "2026-12-30T20:16:27Z",
  "alerts": [
+  {
+   "key": "7275e66527",
+   "eventId": "7275e66527",
+   "title": "Ethiopia: We Have Not Launched Attacks on Sudan",
+   "theatre": "sudan",
+   "tag": "Conflict",
+   "countries": [
+    "ET",
+    "SD"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Yemen Online"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-30T20:10:51Z",
+   "updated": "2026-12-30T20:10:51Z",
+   "url": "https://yemenonline.info/middle-east/15106"
+  },
   {
    "key": "56b5217502",
    "eventId": "56b5217502",
@@ -33,7 +66,7 @@
    "reason": "developing",
    "label": "",
    "first": "2026-12-30T19:43:42Z",
-   "updated": "2026-12-30T19:56:26Z",
+   "updated": "2026-12-30T19:57:35Z",
    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQQVlpTnYweGRrdlktUEVGZG15V0JhTkozVDIzRUw4QmU1UGdwSEZNcjA0Q3JWa2xoM3RGQ0thMUY1RVNpYWdBZ09LUy1PanAzR3JzUTR6X0ZpbmNsWkgyM25QZi0yb2MwZ1h1YnFzd3VrWUlPbnpkTHkwczl3eUE3XzVpZmFsSDJucEVxR3dDNkZ1aGo3WmFBdjNnV1dKM3F6Z1JhVVcxV2lZX0JyNnpMUnB3S0s?oc=5"
   },
   {
@@ -404,41 +437,6 @@
    "url": "https://yemenonline.info/special-reports/15104"
   },
   {
-   "key": "70756c33c6",
-   "eventId": "5f64d515b2",
-   "title": "Iran accuses Israel of assassinating scientist",
-   "theatre": "iran",
-   "tag": "Other",
-   "countries": [
-    "IL",
-    "IR"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 7,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Financial Times",
-     "The Jerusalem Post"
-    ],
-    "outlets": 8,
-    "origins": 0,
-    "speaker": "Iran",
-    "independentCount": 7,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Claim, not confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-30T11:45:55Z",
-   "updated": "2026-12-30T18:41:03Z",
-   "url": "https://www.ft.com/content/f2d9760e-312f-456b-bc14-cfa251d2a426?syn-25a6b1a6=1"
-  },
-  {
    "key": "8c6950990b",
    "eventId": "8c6950990b",
    "title": "Iran Says Two More Oil Tankers Explode Near the Strait of Hormuz",
@@ -471,6 +469,41 @@
    "first": "2026-12-30T09:30:00Z",
    "updated": "2026-12-30T18:38:19Z",
    "url": "https://oilprice.com/Latest-Energy-News/World-News/Iran-Says-Two-More-Oil-Tankers-Explode-Near-the-Strait-of-Hormuz.html"
+  },
+  {
+   "key": "70756c33c6",
+   "eventId": "5f64d515b2",
+   "title": "Iran accuses Israel of assassinating scientist",
+   "theatre": "iran",
+   "tag": "Other",
+   "countries": [
+    "IL",
+    "IR"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 7,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Financial Times",
+     "The Jerusalem Post"
+    ],
+    "outlets": 8,
+    "origins": 0,
+    "speaker": "Iran",
+    "independentCount": 7,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Claim, not confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-30T11:45:55Z",
+   "updated": "2026-12-30T18:35:31Z",
+   "url": "https://www.ft.com/content/f2d9760e-312f-456b-bc14-cfa251d2a426?syn-25a6b1a6=1"
   },
   {
    "key": "a4d4de4834",
@@ -506,9 +539,9 @@
    "url": "https://shafaq.com/en/Security/Source-Nine-arrested-over-Kataib-Hezbollah-letter"
   },
   {
-   "key": "1d467fc334",
+   "key": "da94f6fa40",
    "eventId": "c0cb1e34ac",
-   "title": "Houthi projectile lands in Jazan, authorities assessing damage",
+   "title": "Saudi-led coalition says projectile launched by Houthis fell in Jazan",
    "theatre": "redsea",
    "tag": "Politics",
    "countries": [
@@ -517,26 +550,28 @@
    ],
    "severity": 4,
    "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
+    "status": "attributed",
+    "newsrooms": 3,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
+     "Khaleej Times",
      "Saudi Gazette"
     ],
-    "outlets": 2,
+    "outlets": 4,
     "origins": 0,
-    "independentCount": 1,
+    "speaker": "Saudi-led coalition",
+    "independentCount": 3,
     "provenance": true,
     "contestChecked": true,
-    "label": "One eligible newsroom"
+    "label": "Attributed to Saudi-led coalition, not independently confirmed"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-30T16:17:30Z",
+   "first": "2026-12-30T03:27:35Z",
    "updated": "2026-12-30T18:21:14Z",
-   "url": "https://saudigazette.com.sa/article/667338/saudi-arabia/houthi-projectile-lands-in-jazan-authorities-assessing-damage"
+   "url": "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-30-2026"
   },
   {
    "key": "fb81a7f5cf",
@@ -636,71 +671,6 @@
    "first": "2026-12-30T18:18:03Z",
    "updated": "2026-12-30T18:18:03Z",
    "url": "https://www.aa.com.tr/en/middle-east/3-palestinians-killed-11-injured-in-israeli-attacks-in-gaza-despite-ceasefire/4176171"
-  },
-  {
-   "key": "208d758a53",
-   "eventId": "208d758a53",
-   "title": "Yemen urges international action to lift Houthi siege of Taiz, sanction group’s leaders",
-   "theatre": "redsea",
-   "tag": "Politics",
-   "countries": [
-    "YE"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "State media only",
-    "contestChecked": true,
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-30T18:12:56Z",
-   "updated": "2026-12-30T18:12:56Z",
-   "url": "https://www.aa.com.tr/en/middle-east/yemen-urges-international-action-to-lift-houthi-siege-of-taiz-sanction-group-s-leaders/4176167"
-  },
-  {
-   "key": "7412d9a7ba",
-   "eventId": "7412d9a7ba",
-   "title": "Turkish-made drone shot down over Yemen's Saada",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "SA",
-    "TR",
-    "YE"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "State media only",
-    "contestChecked": true,
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-30T18:12:22Z",
-   "updated": "2026-12-30T18:12:22Z",
-   "url": "https://en.mehrnews.com/news/250493/Turkish-made-drone-shot-down-over-Yemen-s-Saada"
   },
   {
    "key": "900d38fdb9",
@@ -1005,6 +975,38 @@
    "first": "2026-12-30T11:51:21Z",
    "updated": "2026-12-30T11:51:21Z",
    "url": "https://www.haaretz.com/middle-east-news/iran/2026-12-30/ty-article/iran-says-israel-responsible-for-strike-killing-chemical-weapons-scientist/000001a2-c6ca-da91-afeb-eedf620a0000"
+  },
+  {
+   "key": "27edee8427",
+   "eventId": "27edee8427",
+   "title": "Iran forces’ gunfire and chases killed 28 Baluch fuel carriers in 2026, rights group says",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "rights group",
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "Partisan media only",
+    "contestChecked": true,
+    "label": "Unverified claim · Partisan media only"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-30T11:34:51Z",
+   "updated": "2026-12-30T11:34:51Z",
+   "url": "https://www.iranintl.com/en/202612302264"
   }
  ]
 }
