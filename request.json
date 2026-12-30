@@ -1,47 +1,44 @@
 {
  "shots": [
   {
-   "hash": "wires/story/8ea6120e61",
+   "hash": "overview",
    "w": 1440,
-   "name": "reader-ukmto-1440",
+   "h": 900,
+   "name": "foot-reset",
    "full": false,
-   "wait": 5000
+   "store": {
+    "menaTodayLayout.v1": "{\"order\":[\"next\",\"prices\",\"changes\",\"deck\",\"elsewhere\",\"sanctions\",\"brief\",\"watch\"],\"hidden\":[\"brief\"]}"
+   },
+   "js": "(()=>{const f=document.getElementById('todayArrange');f.querySelector('[data-arrange=all]').click();f.scrollIntoView({block:'center'});return f.innerText+' | font '+getComputedStyle(f).fontSize+' | btn h '+[...f.querySelectorAll('button')].map(b=>b.getBoundingClientRect().height).join()+' | focus '+document.activeElement.textContent})()"
   },
   {
-   "hash": "wires/story/8ea6120e61",
+   "hash": "overview",
    "w": 390,
-   "name": "reader-ukmto-390",
+   "h": 844,
+   "name": "foot-390",
    "full": false,
-   "wait": 5000
+   "store": {
+    "menaTodayLayout.v1": "{\"order\":[\"next\",\"prices\",\"changes\",\"deck\",\"elsewhere\",\"sanctions\",\"brief\",\"watch\"],\"hidden\":[\"brief\",\"sanctions\",\"elsewhere\",\"deck\"]}"
+   },
+   "js": "(()=>{const f=document.getElementById('todayArrange');f.scrollIntoView({block:'center'});const a=f.innerText;f.querySelector('[data-arrange=all]').click();return a+' => '+f.innerText+' | btn '+[...f.querySelectorAll('button')].map(b=>{const r=b.getBoundingClientRect();return Math.round(r.width)+'x'+Math.round(r.height)}).join()})()"
   },
   {
-   "hash": "following",
-   "w": 1440,
-   "name": "watchlist-empty-1440",
-   "wait": 5000,
-   "js": "document.getElementById('footUpdated').textContent"
+   "hash": "overview",
+   "w": 820,
+   "h": 1180,
+   "name": "dlg-820",
+   "full": false,
+   "js": "(()=>{document.querySelector('[data-arrange=open]').click();const d=document.querySelector('dialog.arrange');return [...d.querySelectorAll('li:first-child button,.arrange-foot button')].map(b=>{const r=b.getBoundingClientRect();return Math.round(r.width)+'x'+Math.round(r.height)}).join()+' coarse '+matchMedia('(pointer: coarse)').matches})()"
   },
   {
-   "hash": "countries",
+   "hash": "overview",
    "w": 1440,
-   "name": "cd",
-   "noshot": true,
-   "wait": 5000,
-   "js": "document.getElementById('footUpdated').textContent"
-  },
-  {
-   "hash": "method/freshness",
-   "w": 1440,
-   "name": "method-freshness-1440",
-   "wait": 5000,
-   "js": "document.getElementById('footUpdated').textContent+' | '+[...document.querySelectorAll('#dataUpdateRows tr')].slice(0,2).map(r=>r.innerText).join(' / ')"
+   "h": 900,
+   "name": "devs",
+   "full": false,
+   "js": "(()=>{const e=[...document.querySelectorAll('.gn *')].filter(x=>/more below/.test(x.textContent)&&!x.children.length)[0];if(!e)return 'none';const p=e.closest('.gn-p');const s=[...p.querySelectorAll('*')].filter(x=>x.scrollHeight>x.clientHeight+4&&/auto|scroll/.test(getComputedStyle(x).overflowY)).map(x=>x.className+' '+x.clientHeight+'/'+x.scrollHeight);return e.tagName+' '+e.outerHTML.slice(0,200)+' scrollers '+s.join(';')})()"
   }
  ],
- "smokes": [
-  "news_reader_smoke",
-  "single_download_smoke",
-  "lazy_views_smoke"
- ],
- "ref": "claude/last-tabs",
- "id": "1798606345"
+ "ref": "93456537c9722f6408e6e744aa303395645d528f",
+ "id": "1798608229"
 }
