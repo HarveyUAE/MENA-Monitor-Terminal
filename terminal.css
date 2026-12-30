@@ -351,8 +351,6 @@ html.wide-view .inner { max-width: 2240px; }
 .corridor-status[data-status="Open"] { color: var(--good); }
 .corridor-status[data-status="Conditional"] { color: var(--amber); }
 .corridor-status:is([data-status="Restricted"], [data-status="Closed"]) { color: var(--bad); }
-.desk-resources { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; margin-top: 6px; }
-.desk-resources .risk-hormuz .pad { padding: 8px 8px; }
 #countryNews { max-height: none; overflow: visible; }
 @media (max-width: 839px) { #countryNews { max-height: 24rem; overflow: auto; } }
 #layoutBtn[aria-expanded="true"] { color: var(--data); border-color: var(--data); }
@@ -571,22 +569,11 @@ html.term .monitor-wire .item { padding-block: var(--sp-1, 4px); }
 .pctl [data-lmove][aria-disabled="true"] { opacity: .45; cursor: default; }
 
 /* Package B: Markets stack, calendar, news velocity chips, mobile News filters */
-.market-stack { display: flex; flex-direction: column; gap: var(--desk-gap, 8px); min-width: 0; }
-.market-stack > .card { margin: 0; }
-.market-stack > [hidden] { display: none; }
 html.term #eventCalendar .evl { max-height: none; overflow: visible; }
 #eventCalendar .more-row { display: flex; align-items: center; gap: var(--sp-2, 8px); padding: var(--sp-2, 8px) var(--sp-3, 12px); list-style: none; }
-.market-basis + .market-basis { margin-block-start: 0; }
 /* The tape and the equity table fill in when the numbers arrive: hold the room they take (measured at 1440 and 390) so nothing below jumps. */
-[data-view="markets"] .market-tape { min-block-size: 93px; }
-[data-view="markets"] #marketIndices { min-block-size: 313px; }
-@media (max-width: 839px) { [data-view="markets"] .market-tape { min-block-size: 126px; } [data-view="markets"] #marketIndices { min-block-size: 385px; } }
 @media (max-width: 839px) {
-  .view > .grid > .market-stack { grid-column: 1 / -1; }
-  [data-view="markets"] .grid > .market-stack { order: 0; }
-  .market-stack > .card { margin-block-end: 0; }
   /* The two news panels fill in once the wire loads: on a phone they close the stack, below the fold, so nothing above them moves. */
-  .market-stack > :is(#marketInsights, #marketNews) { order: 9; }
 }
 .wire-feed-note { display: none; margin: 0; padding: 4px var(--sp-3, 12px); font-size: var(--fs-sm,12px); color: var(--mute); }
 @media (max-width: 839px) {
@@ -651,16 +638,6 @@ html.term #eventCalendar .evl { max-height: none; overflow: visible; }
 #alertForm .af-row :is(select, input) { inline-size: 100%; box-sizing: border-box; block-size: 40px; }
 @media (max-width: 839px) { .today-status.today-trust > * { flex: none; } }
 /* P2: chokepoint ladder and fiscal breakeven bars */
-.be-chart { padding: var(--sp-2) var(--desk-inset) 0; }
-.be-key { margin: 0 0 var(--sp-1); color: var(--mute); font: var(--fw-regular) var(--fs-sm)/var(--lh-snug) var(--font-reading); }
-.be-row { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr) 9.5rem; align-items: center; gap: var(--sp-2); min-block-size: 24px; }
-.be-track { position: relative; block-size: 14px; background: color-mix(in srgb, var(--ink) 6%, transparent); }
-.be-bar { position: absolute; inset-block: 0; inset-inline-start: 0; background: var(--data); opacity: .75; }
-.be-bar.over { background: repeating-linear-gradient(45deg, var(--ink) 0 2px, var(--panel) 2px 5px); opacity: 1; box-shadow: inset 0 0 0 1px var(--ink); }
-.be-brent { position: absolute; inset-block: -3px; inline-size: 2px; background: var(--ink); }
-@media (max-width: 839px) { .be-row { grid-template-columns: 6rem minmax(0, 1fr) 7rem; } }
-html.term .be-row .num { font: var(--fw-bold) var(--fs-md)/var(--lh-snug) var(--font-data); white-space: nowrap; }
-.be-row { grid-template-columns: 7.5rem minmax(0, 1fr) 11rem; }
 @media (max-width: 839px) { .today-status.today-trust { block-size: 28px; min-block-size: 28px; align-items: center; overflow-y: hidden; } }
 .ts-box { position: fixed; inset: auto 12px 12px auto; z-index: 60; }
 
@@ -748,26 +725,6 @@ html.term .be-row .num { font: var(--fw-bold) var(--fs-md)/var(--lh-snug) var(--
   .mobile-nav .on { color: #19d3a2; }
   .mobile-nav :focus-visible { outline: 2px solid #19d3a2; outline-offset: -2px; }
   body { padding-bottom: calc(48px + env(safe-area-inset-bottom)); }
-}
-
-.futures-board .ch {flex-wrap:wrap;gap:4px}
-.futures-board small {color:var(--mute);font-size:11px;font-weight:400}
-.futures-strip {display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.futures-strip a {display:grid;grid-template-columns:1fr 30%;align-items:center;padding:12px 16px;gap:4px;color:inherit;text-decoration:none;border-inline-end:1px solid var(--line)}
-.futures-strip a:hover {background:var(--panel2)}
-.futures-note {margin:0;padding:8px 16px 8px;border-block-start:1px solid var(--line);color:var(--mute);font-size:var(--fs-sm,12px);line-height:1.35}
-.futures-strip .num {font-size:var(--fs-xl,20px);font-weight:600}
-.futures-strip strong {font-size:12px}
-.futures-strip svg {grid-area:1/2/3/3;width:100%}
-.futures-strip a>small {grid-column:1/-1}
-.futures-strip [data-move="1"] :is(strong,svg) {color:light-dark(#00694d,var(--up,#1eb78a))}
-.futures-strip [data-move="-1"] :is(strong,svg) {color:light-dark(#a4332b,var(--down,#ef685e))}
-@media(max-width:839px){
-  .futures-strip {grid-template-columns:1fr}
-  .futures-strip a {padding:8px 12px;border-bottom:1px solid var(--line);grid-template-columns:1fr 1fr 20%}
-  .futures-strip svg {grid-area:1/3/3/4}
-  .futures-strip a>small {grid-column:1/3}
-  .futures-strip .num {font-size:16px}
 }
 
 /* AI daily brief: the label beside a model brief's headline, the reports-by-theatre and scenario bars, and the

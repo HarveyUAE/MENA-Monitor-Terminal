@@ -36,7 +36,7 @@ try {
     assert.equal(rows.length,3,"a Bab el-Mandeb count nine days old is not shown");
     assert.match(rows[0],/small vessels included[^]*Last 24 hours: 30 \(13 in, 17 out\)[^]*162 a week/);
     assert.match(rows[1],/^Oil out through Hormuz, a low estimate[^]*8 tankers found to have left\. Most large tankers hide their signal[^]*1\.1m barrels a day/);
-    assert.match(rows[2],/^Crude loaded at Fujairah, outside Hormuz[^]*7 tankers, against 2\.9m on 12 the week before; the source gives 1\.2m as the 2025 average[^]*1\.4m barrels a day/);
+    assert.match(rows[2],/^Crude loaded at Fujairah, outside Hormuz[^]*7 tankers, against 12 the week before; the source gives 1\.2m as the 2025 average[^]*1\.4m barrels a day\s+down from 2\.9m/);
     const split=await page.locator(".os-side .portwatch .ship-est > ul > li b").evaluateAll(figures=>figures.flatMap(figure=>[...figure.firstChild.data.matchAll(/\S+/g)].filter(word=>{
       const range=document.createRange();range.setStart(figure.firstChild,word.index);range.setEnd(figure.firstChild,word.index+word[0].length);
       return new Set([...range.getClientRects()].map(box=>Math.round(box.top))).size>1}).map(word=>word[0])));
@@ -46,7 +46,7 @@ try {
     assert.equal(await note.locator('a[href="https://hormuz.data-tracking.net/"]').count(),1);
     await page.click(".os-side .portwatch summary");
     assert.deepEqual((await page.locator(".os-side .portwatch details li").allInnerTexts()).map(t=>t.replace(/\s+/g," ")).map(t=>t.replace(/Left \d+ \w+/,"Left D")),
-      ["SESTREA Liberia flag, bound for Indonesia (IDBPN). Left D. 1.1m barrels if full","<b>LONG SAIL</b> destination not updated. Left D. 1.0m barrels if full"]);
+      ["SESTREA Liberia flag, bound for Indonesia. Left D. 1.1m barrels","<b>LONG SAIL</b> destination not updated. Left D. 1.0m barrels"]);
     // Nothing is shown for a missing, malformed, future or old figure, and each page gets only its own waters.
     assert.deepEqual(await page.evaluate(()=>{const f=(d,o)=>(MenaTodayHub.pure.trackerTable(d,o).match(/<li>/g)||[]).length,at=n=>new Date(Date.now()+n*864e5).toISOString().slice(0,10);
       const bab=(current,n)=>({babCrossings:{current,through:at(n)}});
@@ -88,14 +88,19 @@ try {
     await count(2);
     assert.match(await page.title(),/Open sources · MENA Monitor$/);
     await page.goto(new URL("#markets/chokepoints",base).href);
-    await page.waitForSelector("#chokepointDetails .portwatch tbody tr");
+    await page.locator("#chokepointDetails .pw-ports tbody tr").first().waitFor({state:"attached"});
+    await page.locator("#chokepointDetails .pw-bypass tbody tr").first().waitFor({state:"attached"});
+    // On a phone the later panels start closed.
+    await page.locator('#chokepointDetails > [data-pf="closed"] .pf-btn').evaluateAll(folds=>folds.filter(fold=>fold.offsetWidth).forEach(fold=>fold.click()));
     const ports=page.locator('#marketChokepoints table[aria-label="Estimated weekly ship calls at ports"]').first();
-    assert.deepEqual((await ports.locator("tr").allInnerTexts()).map(t=>t.replace(/\s+/g," ").trim().toLowerCase()),["port 2025 average prior latest","inside hormuz","jebel ali 177 28 39","red sea","<b>yanbu</b> 25 0 0"]);
+    assert.deepEqual((await ports.locator("tr").allInnerTexts()).map(t=>t.replace(/\s+/g," ").trim().toLowerCase()),width<600?["port latest week share of usual","inside hormuz","jebel ali 39 22%","red sea","<b>yanbu</b> 0 0%"]:
+      ["port latest week week before usual week in 2025 share of usual","inside hormuz","jebel ali 39 28 177 22%","red sea","<b>yanbu</b> 0 0 25 0%"]);
     assert.equal(await page.locator('.os-side table[aria-label="Estimated weekly ship calls at ports"]').count(),0);
-    const ways=page.locator("#marketChokepoints .pw-bypass"); await ways.locator("dt").first().waitFor();
-    assert.equal(await ways.locator("dt").count(),6);
+    const ways=page.locator("#marketChokepoints .pw-bypass"); await ways.locator("tbody tr").first().waitFor();
+    const routes=ways.locator("tbody tr:has(td)");
+    assert.equal(await routes.count(),6);
     assert.match(await ways.innerText(),/must pass Hormuz first/);
-    assert.equal(await ways.locator("dd").filter({hasNot:page.locator("a[href^='https://']")}).count(),0,"each route has a source");
+    assert.equal(await routes.filter({hasNot:page.locator("a[href^='https://']")}).count(),0,"each route has a source");
     await fits();
     await page.goto(new URL('#overview',base).href);
     await page.waitForSelector('#gnChanges li > a');

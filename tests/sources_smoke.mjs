@@ -39,7 +39,7 @@ try{
     await page.waitForSelector('#events details:visible');
     await fits();
     await page.goto(new URL('#sources/chokepoints',base).href);
-    await page.waitForSelector('#marketChokepoints[open]');
+    await page.waitForSelector('#marketChokepoints .cprow');
     assert.deepEqual(errors,[]);
     await page.close();
     console.log('Sources passed at',width);

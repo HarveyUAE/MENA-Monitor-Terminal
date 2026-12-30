@@ -54,5 +54,68 @@
     const high = here.filter(r => r.score === here[0].score), low = here.filter(r => r.score === here.at(-1).score); if (high.length === here.length) return "";
     return `${words(high.map(r => r.name))} ${high.length === 1 ? "is" : "are"} the most vulnerable GCC ${high.length === 1 ? "state" : "states"} at ${high[0].score.toFixed(1)} of 10, ${words(low.map(r => r.name))} the least at ${low[0].score.toFixed(1)}.`;
   }
-  root.MenaAnswers = {exposure, scores, weakest, scenarios, since, theatres, levels, words, day};
+  const pc = v => `${Math.abs(v).toFixed(1)}%`, way = (v, up = "up", down = "down") => `${v < 0 ? down : up} ${pc(v)}`, signed = v => `${v > 0 ? "+" : v < 0 ? "\u2212" : ""}${pc(v)}`;
+  const level = v => v >= 90 && v < 115 ? "about double" : v >= 185 && v < 215 ? "about triple" : "", cost = v => Math.abs(v) < .05 ? "the same as" : `${pc(v)} ${v < 0 ? "less" : "more"} than`;
+  /** prices: [{id, name, move}], indices: [{name, move}], changes in percent since the war began; left: markets whose close is too old to count. */
+  function markets(prices, indices, left = 0) {
+    const get = id => list(prices).find(p => p.id === id && Number.isFinite(p.move)), gas = get("ttf"), oil = get("brent"), rows = list(indices).filter(r => Number.isFinite(r.move)), up = rows.filter(r => r.move > 0).length;
+    const one = gas || oil, price = gas && oil ? `${oil.name} costs ${cost(oil.move)} before the war and ${gas.name} ${level(gas.move) || cost(gas.move).replace(/ (than|as)$/, "")}` : one ? `${one.name} costs ${level(one.move) ? level(one.move) + " its price" : cost(one.move)} before the war` : "";
+    const stocks = rows.length > 2 ? `${up} of ${left ? "the " : ""}${rows.length} regional stock markets ${left ? "with a recent close " : ""}${up === 1 ? "is" : "are"} above ${up === 1 ? "its" : "their"} last close before the war` : "";
+    return price || stocks ? [price, stocks].filter(Boolean).join("; ") + "." : "";
+  }
+  /** One price and how it has moved lately: {price, day, week}. */
+  function price(prices, id) {
+    const p = list(prices).find(x => x.id === id && x.price > 0); if (!p) return "";
+    const moves = [[p.day, "on the day"], [p.week, "in a week"]].filter(([v]) => Number.isFinite(v)).map(([v, over]) => `${Math.abs(v) < .05 ? "unchanged" : way(v)} ${over}`);
+    return `${p.name} is at $${p.price.toFixed(2)}${moves.length ? ", " + words(moves) : ""}.`;
+  }
+  const ends = rows => { const s = list(rows).filter(r => Number.isFinite(r.move)).sort((a, b) => b.move - a.move); return s.length > 2 ? [s[0], s.at(-1)] : null; };
+  function indices(rows, left = 0) {
+    const e = ends(rows); if (!e) return ""; const [top, low] = e, of = left ? ` with a recent close` : "";
+    if (low.move >= 0) return `Every regional market${of} is above its pre-war close, from ${top.name}, ${way(top.move)}, to ${low.name}, ${way(low.move)}.`;
+    if (top.move <= 0) return `No regional market${of} is above its pre-war close: ${top.name} is ${way(top.move)}, ${low.name} ${way(low.move)}.`;
+    return `${left ? `Of the ${rows.length} markets${of}, ` : ""}${top.name} has gained the most since the war began, ${pc(top.move)}; ${low.name} has lost the most, ${pc(low.move)}.`;
+  }
+  const leaders = rows => { const e = ends(rows); return e ? `${e[0].name} leads at ${signed(e[0].move)}, ${e[1].name} trails at ${signed(e[1].move)}.` : ""; };
+  /* A common name loses its capital inside a sentence; a place or a grade keeps it. */
+  const mid = name => /^(Brent|WTI|US|Dubai|Dutch|Asian|Thai|Henry|Australian|Japan|Urea, )/.test(name) ? name : name.replace(/^[A-Z](?=[a-z])/, c => c.toLowerCase());
+  function commodities(rows) {
+    const e = ends(rows); if (!e) return ""; const [top, low] = e;
+    return `${top.name} has ${top.move < 0 ? "fallen the least" : "risen the most"} since the war began, ${pc(top.move)}; ${mid(low.name)} has ${low.move < 0 ? "fallen the most" : "risen the least"}, ${pc(low.move)}.`;
+  }
+  const above = (rows, what) => { const r = list(rows).filter(x => Number.isFinite(x.move)); return r.length ? `${r.filter(x => x.move > 0).length} of ${r.length} ${what}.` : ""; };
+  /** items: dated events, soonest first. */
+  const calendar = items => list(items).length ? `Next on the calendar: ${items[0].title}, ${items[0].when}.` : "";
+  /** brent: the price now; rows: [{name, value, stuck}], the budget breakeven of each exporter and whether its oil can leave. */
+  function fiscal(brent, rows) {
+    const known = list(rows).filter(r => r.value > 0); if (!(brent > 0) || !known.length) return "";
+    const over = known.filter(r => brent > r.value), stuck = over.filter(r => r.stuck).map(r => r.name).sort();
+    return `At $${Math.round(brent)} Brent is above the budget breakeven of ${over.length} of ${known.length} exporters${stuck.length ? `, but ${words(stuck)} ${stuck.length === 1 ? "has" : "have"} almost no way to ship oil except through Hormuz` : ""}.`;
+  }
+  /** The Gulf sells against Dubai, not Brent: said only when that changes the count. */
+  function dubai(price, brent, rows) {
+    const known = list(rows).filter(r => r.value > 0), lost = known.filter(r => brent > r.value && price <= r.value).map(r => r.name).sort();
+    return price > 0 && brent > 0 && lost.length ? `At Dubai crude's $${Math.round(price)}, nearer to what Gulf exporters are paid, ${words(lost)} ${lost.length === 1 ? "falls" : "fall"} short.` : "";
+  }
+  const says = {Open:"open", Conditional:"open with conditions", Restricted:"restricted", Closed:"closed"};
+  /** row: Hormuz as in straits(), with ships and prior, the count with signals on now and the week before; wide: {current, prior}, a count that adds hidden ships. */
+  function hormuz(row, wide) {
+    const seen = Number.isFinite(row?.share) && row.ships >= 0 ? `${row.ships} ${row.ships === 1 ? "ship" : "ships"} with signals on in the latest week, ${Number.isFinite(row.prior) && row.prior !== row.ships ? `${row.ships > row.prior ? "up" : "down"} from ${row.prior}, and ` : ""}${row.share}% of usual` : "";
+    const all = wide?.current >= 0 ? `a wider count finds ${wide.current}${wide.prior >= 0 && wide.prior !== wide.current ? `, ${wide.current > wide.prior ? "up" : "down"} from ${wide.prior}` : ""}` : "", counts = [seen, all].filter(Boolean).join("; ");
+    return says[row?.status] ? `Hormuz is ${says[row.status]}${counts ? ": " + counts : ""}.` : counts ? `Hormuz: ${counts}.` : "";
+  }
+  /** What the desk wrote about a strait, without what it says of counts: the table beside it has newer ones. A sentence that
+      opens with a count keeps only a clause that names a danger, since the rest of it qualifies the count. */
+  const count = /\b(counts?|crossings?|transits|transponders?|PortWatch|trackers?|supplied|retained)\b/i, danger = /\b(strikes?|struck|attacks?|risks?|threats?|threaten|mines?|missiles?|drones?|hostilit|seiz|sunk|piracy|closed?|blockade)/i;
+  const strait = text => String(text || "").split(/(?<=[.!?])\s+/).flatMap(sentence => { const parts = sentence.split(/;\s+(?![^(]*\))/), counted = count.test(parts[0]); return parts.filter(part => part && !count.test(part) && (!counted || danger.test(part))); }).map(part => part.trim().replace(/[.;]*$/, ".").replace(/^./, c => c.toUpperCase())).join(" ");
+  /** A research house's shorthand in words. */
+  const finance = text => String(text || "").replace(/^[a-z]/, c => c.toUpperCase()).replace(/(^|[\s(])-(?=\d)/g, "$1\u2212").replace(/\b([1-4])Q(?:20)?(\d\d)\b/g, "Q$1 20$2").replace(/\b9M(?:20)?(\d\d)\b/g, "the first nine months of 20$1").replace(/\b([1-4])Q\b/g, "Q$1")
+    .replace(/\bq\/q\b/gi, "on the quarter").replace(/\by\/y\b/gi, "on the year").replace(/\bYTD\b/g, "this year").replace(/\bincl\.\s/g, "including ").replace(/\bGRE\b/g, "state-owned company").replace(/\bUST\b/g, "US Treasuries").replace(/(\d)bp\b/g, "$1 bp").replace(/>\s?(?=USD|~|\d)/g, "over ").replace(/~\s?(?=USD|\d)/g, "about ");
+  /** rows: [{name, status, share}] for the straits, share as a percentage of a usual week. */
+  function straits(rows) {
+    const counted = r => Number.isFinite(r.share);
+    const known = list(rows).filter(r => says[r.status] || counted(r)), first = known.find(counted);
+    return known.length ? known.map(r => `${r.name} is ${[says[r.status], counted(r) ? `at ${r.share}%${r === first ? " of a usual week's ships" : ""}` : ""].filter(Boolean).join(", ")}`).join("; ") + "." : "";
+  }
+  root.MenaAnswers = {exposure, scores, weakest, scenarios, since, theatres, levels, markets, price, indices, leaders, commodities, above, calendar, fiscal, dubai, hormuz, strait, finance, straits, words, day};
 })(typeof window === "undefined" ? globalThis : window);

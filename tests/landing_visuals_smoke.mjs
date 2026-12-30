@@ -81,9 +81,9 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
     const A = await page.evaluate(() => { const a = document.getElementById('afOp').getBoundingClientRect(), v = document.getElementById('afVal').getBoundingClientRect(); return { gap: v.left - a.right, dh: Math.abs(a.height - v.height) }; });
     check(A.gap >= 4 && A.dh < 2, `${name}: Alerts When and Value controls do not overlap and align (${A.gap.toFixed(0)}px, dh ${A.dh})`);
     // markets view: fiscal chart
-    await page.goto(BASE + '#markets/breakevens'); await page.locator('#marketFinance[open]').waitFor();
-    await page.locator('#mkBeChart .be-row').first().waitFor();
-    const B = await page.evaluate(() => ({ rows: document.querySelectorAll('#mkBeChart .be-row').length, key: document.querySelector('.be-key')?.textContent }));
+    await page.goto(BASE + '#markets/breakevens'); await page.locator('#marketFinance').waitFor();
+    await page.locator('#mkBreakeven tbody tr').first().waitFor();
+    const B = await page.evaluate(() => ({ rows: document.querySelectorAll('#mkBreakeven tbody tr').length, key: document.querySelector('#mkBeNote')?.textContent }));
     check(B.rows >= 8 && /Brent/.test(B.key), `${name}: fiscal breakeven bars with labelled Brent line (${B.rows} rows)`);
     // Order: the brief beside the map and What changed/OSINT, then Deep Dives Studio, then more developments
     await page.goto(BASE, { waitUntil: 'domcontentloaded' });
@@ -102,7 +102,6 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
         mapBeside: Math.abs(top('.gn-map') - top('.gn-home')) < 40 || innerWidth < 1200,
         changeTitleW: document.querySelector('#lwChanges .chg-title')?.getBoundingClientRect().width ?? Infinity,
         lights: [...document.querySelectorAll('#lwElse li > a')].map(a => ({ id: a.getAttribute('href').split('/')[1], text: a.textContent.replace(/\s+/g, ' ').trim() })),
-        tape: document.querySelector('#tape [data-kpi="brent"] .num')?.textContent.trim(),
       };
     });
     check(ST.order[0] < ST.order[1] && ST.order[1] < ST.order[2] && ST.mapBeside, `${name}: the situation, then What changed, then the other theatres`);
@@ -110,9 +109,9 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
     check(ST.changeTitleW > 160, `${name}: What changed titles have room to read (${Math.round(ST.changeTitleW)}px)`);
     check(ST.lights.length === 6 && ST.lights.every(l => l.text.startsWith(String(published[l.id])) && /[A-Za-z]{4,}/.test(l.text)), `${name}: each shows its published level and word (${ST.lights.map(l => l.text.slice(0, 40)).join(' | ')})`);
     // Container rates moved to Markets, Shipping.
-    await page.goto(BASE + '#markets/chokepoints'); await page.locator('#freightRates tbody tr').first().waitFor();
+    await page.goto(BASE + '#markets/chokepoints'); await page.locator('#freightRates .mkt-move').nth(1).waitFor();
     const rates = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/shipping.json'), 'utf8')).rates;
-    const moves = await page.locator('#freightRates tbody td:last-child').allTextContents();
+    const moves = await page.locator('#freightRates tbody .mkt-move').allTextContents();
     check(moves.length === rates.length && moves.every((v, i) => parseFloat(v) === rates[i].changePct), name + ': freight moves match the published baseline');
     await page.goto(BASE + '#scenarios', { waitUntil: 'domcontentloaded' });
     if (mobile) await page.locator('.card:has(> #ranges) .pf-btn').click();

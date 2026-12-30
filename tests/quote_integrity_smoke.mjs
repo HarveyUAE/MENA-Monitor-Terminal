@@ -46,9 +46,9 @@ try {
     assert.match(await page.locator("#marketChartBody").textContent(),/83\.33/);
     await page.click("#drX");
     if(!futures){await page.close();continue}
-    assert.equal(await page.evaluate(()=>marketLabel({id:"hormuz",label:"Hormuz transits",source:"IMF PortWatch"})),"Hormuz transits, all ships");
-    await page.goto(new URL("#markets",base).href);
-    await page.locator(".market-snapshots-summary").click();
+    assert.equal(await page.evaluate(()=>marketLabel({id:"hormuz",label:"Hormuz transits",source:"IMF PortWatch"})),"Hormuz, ships with signals on");
+    await page.goto(new URL("#markets/commodities",base).href);
+    await page.locator("#marketTape > summary").click();
     await page.locator("#tape [data-kpi=jkm]").filter({hasText:"Asian LNG (JKM)"}).waitFor();
     assert.match(await page.locator("#tape [data-kpi=hormuz]").textContent(),/Nov 2026/);
     assert.doesNotMatch(await page.locator("#tape [data-kpi=egp]").textContent(),/monthly/i);

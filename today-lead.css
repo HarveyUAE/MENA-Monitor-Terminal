@@ -173,16 +173,6 @@ html.term #mainc#mainc#mainc #todayMkt .market-name { white-space: normal; text-
 html.term #mainc#mainc#mainc #todayMkt .age-badge { display: inline-block; padding: 0; background: none; color: var(--amber); font: 500 var(--fs-xs)/1.2 var(--font-reading); white-space: nowrap; }
 @media (max-width: 599px) { html.term #mainc#mainc#mainc #todayMkt .mk-narrow { display: block; color: var(--mute); font: 400 var(--fs-sm)/1.35 var(--font-reading); } }
 /* Markets: the pre-war price has its own column. */
-html.term #mainc#mainc#mainc .market-rows thead th:first-child { inline-size: 32%; }
-html.term #mainc#mainc#mainc .market-rows thead th:nth-child(2) { inline-size: 18%; }
-html.term #mainc#mainc#mainc .market-rows thead th:last-child { inline-size: 20%; }
-html.term #mainc#mainc#mainc .market-rows td:nth-child(2):not([colspan]) { color: var(--mute); }
-@media (max-width: 599px) {
-  html.term #mainc#mainc#mainc .market-rows thead th { white-space: normal; letter-spacing: 0; padding-inline: 4px; }
-  html.term #mainc#mainc#mainc .market-rows thead th:first-child { inline-size: 30%; } html.term #mainc#mainc#mainc .market-rows thead th:nth-child(2) { inline-size: 21%; } html.term #mainc#mainc#mainc .market-rows thead th:last-child { inline-size: 22%; }
-  html.term #mainc#mainc#mainc .market-rows tbody td { font-size: var(--fs-sm); padding-inline: 4px; } html.term #mainc#mainc#mainc .market-rows tbody td .t-data { font-size: inherit; }
-}
-.futures-war [data-direction="up"] { color: var(--good); } .futures-war [data-direction="down"] { color: var(--bad); }
 /* Theatre risk: all theatres in view, worst first. */
 
 /* Risk level: one scale, five steps */

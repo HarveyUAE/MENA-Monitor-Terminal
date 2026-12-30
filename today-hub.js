@@ -46,7 +46,7 @@
     const add = (theatre, row, label, value, note, ...needed) => {
       const age = nowMs - Date.parse(row?.through || "");
       if ((!theatres || theatres.includes(theatre)) && age >= 0 && age < 5 * 864e5 && [row.current, ...needed].every(whole))
-        rows.push({label, value:value(), note:note(), through:row.through});
+        rows.push({label, value:value(), note:note(), through:row.through, change:row === port && row.prior !== row.current ? `${row.current > row.prior ? "up" : "down"} from ${millions(row.prior)}` : ""});
     };
     const millions = n => (n / 1e6).toFixed(1) + "m", ships = (n, one, many) => `${n} ${n === 1 ? one : many}`;
     add("hormuz", all, "Hormuz crossings, small vessels included", () => `${all.current} a week`, () =>
@@ -59,7 +59,7 @@
     add("hormuz", cargo, "Dry cargo through Hormuz", () => `${ships(cargo.current, "ship", "ships")} a week`, () =>
       `Bulk, container and general cargo: at least ${millions(cargo.tonsIn)} tonnes in, ${millions(cargo.tonsOut)} out, as some ships give no size`, cargo?.tonsIn, cargo?.tonsOut);
     add("gulf", port, "Crude loaded at Fujairah, outside Hormuz", () => `${millions(port.current)} barrels a day`, () =>
-      `${ships(port.loadings, "tanker", "tankers")}, against ${millions(port.prior)} on ${port.priorLoadings} the week before${whole(port.usual) ? `; the source gives ${millions(port.usual)} as the 2025 average` : ""}. Leaves out mid-size tankers at the port, which may carry fuel oil`, port?.loadings, port?.prior, port?.priorLoadings);
+      `${ships(port.loadings, "tanker", "tankers")}, against ${port.priorLoadings} the week before${whole(port.usual) ? `; the source gives ${millions(port.usual)} as the 2025 average` : ""}. Leaves out mid-size tankers at the port, which may carry fuel oil`, port?.loadings, port?.prior, port?.priorLoadings);
     add("gulf", port?.atSea && {...port.atSea, through:port.through}, "Oil moved between ships in the Gulf of Oman, then exported", () => `${millions(port.atSea.current)} barrels a day`, () =>
       `${ships(port.atSea.transfers, "transfer", "transfers")}, less barrels already counted at Hormuz or Fujairah`, port?.atSea?.transfers);
     add("redsea", bab, "Bab el-Mandeb crossings", () => `${bab.current} a week`, () => "Also counts ships whose signal disappeared on the way");
@@ -69,25 +69,27 @@
   const country = new Intl.DisplayNames(["en"], {type:"region", fallback:"none"});
   const countryOf = code => { try { return country.of(code) || ""; } catch { return ""; } };
   // Where a tanker says it is going. A port code (KRUSN, MY PGG) gets its country, for the countries this oil goes to: any
-  // five letters look like a code. Other text is shown as sent.
+  // five letters look like a code. A country in plain words is named; other text, often a message to attackers, is not a port.
   const PORTS = new Set("SG MY ID KR CN JP IN TH TW VN PH PK LK BD EG ZA KE NL IT ES FR GB US AE OM SA".split(" "));
   function boundFor(text) {
     if (!text) return "no destination given";
     if (/^AE ?FJR$|FUJ/.test(text)) return "destination not updated";   // still names the port it has left
     const code = /^([A-Z]{2}) ?[A-Z]{3}$/.exec(text)?.[1];
-    return `bound for ${PORTS.has(code) ? `${countryOf(code)} (${text})` : text}`;
+    if (PORTS.has(code)) return `bound for ${countryOf(code)}`;
+    const named = !/\b(NO|NOT|ALL)\b/i.test(text) && [...PORTS].map(countryOf).find(name => name && text.toUpperCase().includes(name.toUpperCase()));
+    return named ? `bound for ${named}` : "destination unclear";
   }
 
-  function trackerTable(data, {theatres = null, ships = true, title = "Oil and ships, 7 days to"} = {}, nowMs = Date.now()) {
-    const rows = trackerRows(data, theatres, nowMs);
+  function trackerTable(data, {theatres = null, ships = true, crossings = true, title = "Oil and ships, 7 days to"} = {}, nowMs = Date.now()) {
+    const rows = trackerRows(data, theatres, nowMs).filter(r => crossings || !/crossings/i.test(r.label));
     if (!rows.length) return "";
     const day = value => shortDay.format(Date.parse(value)), through = rows.map(r => r.through).sort().at(-1);
     const left = ships && (!theatres || theatres.includes("gulf")) && nowMs - Date.parse(data.fujairah?.through || "") < 5 * 864e5 ? arr(data.fujairah.ships)
       .filter(s => s && typeof s.name === "string" && Number.isSafeInteger(s.barrels) && Number.isFinite(Date.parse(s.left))) : [];
     return `<div class="ship-est"><p class="ship-est-head">${title} ${day(through)}</p><ul>${rows.map(r =>
-        `<li><span>${esc(r.label)}<small>${esc(r.note)}${r.through === through ? "" : `. To ${day(r.through)}`}.</small></span><b>${esc(r.value)}</b></li>`).join("")}</ul>
+        `<li><span>${esc(r.label)}<small>${esc(r.note)}${r.through === through ? "" : `. To ${day(r.through)}`}.</small></span><b>${esc(r.value)}${r.change ? `<small>${esc(r.change)}</small>` : ""}</b></li>`).join("")}</ul>
       ${left.length ? `<details><summary>Latest tankers loaded at Fujairah</summary><ul>${left.map(s =>
-        `<li><span>${esc(s.name)}<small>${countryOf(s.flag) ? `${esc(countryOf(s.flag))} flag, ` : ""}${esc(boundFor(s.to))}. Left ${day(s.left)}.</small></span><b>${(s.barrels / 1e6).toFixed(1)}m barrels if full</b></li>`).join("")}</ul></details>` : ""}
+        `<li><span>${esc(s.name)}<small>${countryOf(s.flag) ? `${esc(countryOf(s.flag))} flag, ` : ""}${esc(boundFor(s.to))}. Left ${day(s.left)}.</small></span><b>${(s.barrels / 1e6).toFixed(1)}m barrels</b></li>`).join("")}</ul></details>` : ""}
       <p class="ship-est-note">Estimates from ship signals. Tankers are taken as 95% full, and recent days can still change. Not comparable with PortWatch or with total exports from other sources. Source: <a href="https://hormuz.data-tracking.net/" target="_blank" rel="noopener">hormuz.data-tracking.net</a> (CC BY 4.0), added up here.</p></div>`;
   }
 

@@ -29,7 +29,6 @@ html.term .view[data-view="overview"] :is(.hub-exec-row, .hub-geo-grid, .today-u
 @media (min-width: 1024px) {
 
   /* Chokepoints: one line per strait. */
-  #freightRates tbody :is(th, td) { padding-block: 4px; font-size: 14px; }
   /* Show whole rows, not a clipped third entry. */
   html.term #mainc .today-utility :is(#todayNext, #todayWatchlist) { max-height: 250px; }
 }

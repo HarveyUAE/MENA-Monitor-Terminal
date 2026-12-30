@@ -1,49 +1,25 @@
-// Quotes and baselines are observations of the same route and container size.
+// Quotes and baselines are observations of the same route and container size, in the table every price uses.
 (async () => {
-  const box = document.getElementById("freightRates");
-  const money = n => n.toLocaleString("en-US", { style:"currency", currency:"USD", maximumFractionDigits:0 });
-  const date = s => new Date(s).toLocaleDateString("en-GB", { day:"numeric", month:"short", year:"numeric", timeZone:"UTC" });
-  function add(parent, tag, text) {
-    const el = document.createElement(tag);
-    el.textContent = text;
-    parent.append(el);
-    return el;
-  }
+  const $ = id => document.getElementById(id), table = $("freightRates"), note = $("freightNote");
+  const day = (s, year) => new Date(s).toLocaleDateString("en-GB", { day:"numeric", month:"short", ...(year ? { year:"numeric" } : {}), timeZone:"UTC" });
+  const whole = n => n.toLocaleString("en-GB", { maximumFractionDigits:0 });
+  const esc = t => String(t ?? "").replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+  const link = (href, label) => { const url = new URL(href); if (url.protocol !== "https:") throw Error(); return `<a href="${esc(url.href)}" target="_blank" rel="noopener">${esc(label)}</a>`; };
   try {
     const path = "data/shipping.json";   // Today's cost panel reads the same file: one download serves both
     const {rates} = await (window.menaSiteJson ? window.menaSiteJson(path) : fetch(path, {cache:"no-cache"}).then(r => { if (!r.ok) throw Error(); return r.json(); }));
-    const fragment = document.createDocumentFragment();
-    const table = document.createElement("table");
-    fragment.append(table);
-    const header = table.createTHead().insertRow();
-    for (const label of ["USD / 40 ft","Pre-war","Latest","Change"]) add(header,"th",label);
-    const body = table.createTBody();
-    for (const q of rates) {
-      if (![q.price,q.basePrice].every(x => Number.isFinite(x) && x>0) ||
-          ![q.asOf,q.baseDate].every(s => Number.isFinite(Date.parse(s)))) continue;
-      const row = body.insertRow();
-      add(row,"th",q.title).scope="row";
-      add(row,"td",money(q.basePrice));
-      add(row,"td",money(q.price));
-      const pct = 100*(q.price/q.basePrice-1);
-      add(row,"td",(pct>0?"+":"")+pct.toFixed(1)+"%").className=pct>0?"higher":"lower";
-    }
-    if (!body.rows.length || body.rows.length!==rates.length) throw Error();
     const first = rates[0];
-    if (!rates.every(q => q.unit==="USD/40ft" && q.asOf===first.asOf && q.baseDate===first.baseDate)) throw Error();
-    const footer = add(fragment,"div","");
-    function source(label,href) {
-      const url = new URL(href);
-      if (url.protocol!=="https:") throw Error();
-      add(footer,"a",label).href=url.href;
-    }
-    source(first.source+" · "+date(first.asOf), first.sourceUrl);
-    footer.append("  /  ");
-    source("Pre-war · "+date(first.baseDate), first.baseSourceUrl);
-    if (rates.some(q=>q.status==="retained") || Date.now()-Date.parse(first.asOf)>14*86400000) footer.append(" · Last available");
-    add(fragment,"small","Asia–Europe spot rates and global index. Gulf port charges and war-risk premiums vary.");
-    box.replaceChildren(fragment);
+    if (!first || !rates.every(q => q.unit === "USD/40ft" && q.asOf === first.asOf && q.baseDate === first.baseDate && [q.price, q.basePrice].every(x => Number.isFinite(x) && x > 0)) ||
+        ![first.asOf, first.baseDate].every(s => Number.isFinite(Date.parse(s)))) throw Error();
+    const lines = rates.map(q => ({ name:esc(q.title), before:whole(q.basePrice), beforeTitle:day(q.baseDate, true), now:whole(q.price), move:100 * (q.price / q.basePrice - 1) }));
+    const old = Math.floor((Date.now() - Date.parse(first.asOf)) / 864e5);   // the index comes out once a week
+    table.innerHTML = window.menaMarketTable("Route, USD for a 40 ft box", lines, { caption:"Container freight rates before the war and now" });
+    $("freightDate").innerHTML = esc(day(first.asOf)) + (old > 10 || rates.some(q => q.status === "retained") ? ` <span class="age-badge">${old} days old</span>` : "");
+    const index = lines.find(l => /index/i.test(l.name)) || lines[0];
+    $("freightKey").textContent = `${index === lines[0] ? "First route" : "World index"} ${index.move < 0 ? "\u2212" : "+"}${Math.abs(index.move).toFixed(0)}%`;
+    note.innerHTML = `Spot rates from Asia to Europe and the global index: ${link(first.sourceUrl, first.source)}, against ${link(first.baseSourceUrl, day(first.baseDate, true))}. Gulf port charges and war-risk premiums vary.`;
   } catch {
-    box.textContent="Freight quotes unavailable. The shipping map shows route activity.";
+    table.innerHTML = '<tbody><tr><td class="empty">Freight rates are not available right now.</td></tr></tbody>';
+    note.textContent = "";
   }
 })();

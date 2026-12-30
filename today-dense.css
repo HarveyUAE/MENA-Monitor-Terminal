@@ -45,28 +45,9 @@ html.term .today-utility .desk-panel > .assessment-date {
 }
 
 /* Keep the map, headlines and broadcast visible together on a laptop. */
-#freightRates {padding:6px 8px;font:12px/1.35 var(--font-reading);color:var(--mute)}
-#freightRates table {width:100%;border-collapse:collapse;text-align:right}
-#freightRates th {text-align:left;font-weight:500}
-#freightRates thead th:not(:first-child) {text-align:right}
-#freightRates :is(th,td) {padding:4px}
-#freightRates tbody th,#freightRates td {color:var(--ink);font-weight:600}
-#freightRates td {font-family:var(--font-data)}
-#freightRates td.higher:not([colspan]) {color:var(--amber)}
-#freightRates td.lower:not([colspan]) {color:var(--data)}
-#freightRates tbody tr {border-top:1px solid var(--line)}
-#freightRates tbody :is(th,td) {padding-block:4px;font-size:14px}
-#freightRates div {margin-top:4px}
-#freightRates small {display:block;font-size:11px;margin-top:4px}
-@media(max-width:375px){
-  #freightRates {padding-inline:4px}
-  #freightRates tbody :is(th,td) {font-size:12px}
-}
-#freightRates a {color:var(--data)}
 @media(min-width:840px){
   html.term #regionalTape button {padding-block:4px;gap:2px 6px}
 }
-html.term #freightRates tbody th {text-transform:none;letter-spacing:0}
 
 /* A single ranked list, with the selection window above all three columns. */
 html.term .desk-caption {margin:0;padding:4px 8px;color:var(--mute);font:400 12px/1.35 var(--font-reading)}

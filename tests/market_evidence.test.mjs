@@ -1,15 +1,17 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import "../market-observations.js";
-const {equityEvidence,issuanceEvidence,creditEvidence}=globalThis.MenaObservations;
+const {equityEvidence,issuanceEvidence,creditEvidence,missedSessions}=globalThis.MenaObservations;
 const now=Date.parse("2026-12-27T03:00:00Z");
 test("credit distinguishes historical actions from short-lived dated levels",()=>{
   const c={country:"BH",metric:"5y CDS",date:"2026-11-27",value:"101 bp"};
   const rating={...c,metric:"Rating",date:"2026-11-13/14",value:"Fitch B (stale)"};
-  const {rows,withheld}=creditEvidence([c,c,rating,{...c,value:"level not found"},...[
+  const {rows,withheld,noSwap}=creditEvidence([c,c,rating,{...c,value:"level not found"},...[
     "2026-11-26","2026-11-31","2026-12-28","2026-12-22 (week of)","2026-12-21/22"
   ].map(date=>({...c,date}))],now);
   assert.equal(withheld,6);
+  assert.deepEqual(noSwap,[],"Bahrain has a current level");
+  assert.deepEqual(creditEvidence([{...c,date:"2026-08-03"},{...c,country:"OM",value:"not found"},rating],now).noSwap,["BH","OM"]);
   assert.deepEqual(rows.map(r=>r.value),[c.value,rating.value]);
   assert.equal(rows[1].date,rating.date);
 });
@@ -39,4 +41,14 @@ test("equity close, source and session must all agree",()=>{
     assert.equal(evidence(diff).last,null);
   assert.equal(evidence({previousDate:"2026-12-22"}).prev,null);
   assert.equal(evidence({previousClose:110}).prev,null);
+});
+
+test("only finished sessions count against a close",()=>{
+  const early=Date.parse("2026-12-30T02:45:00Z"),late=Date.parse("2026-12-30T13:00:00Z");   // 06:45 and 17:00 in Dubai, a Wednesday
+  assert.equal(missedSessions("bhb","2026-12-28",early),1,"today's session has not opened");
+  assert.equal(missedSessions("bhb","2026-12-28",late),2);
+  assert.equal(missedSessions("dfm","2026-12-24",Date.parse("2026-12-28T02:00:00Z")),1,"a UAE weekend is not missed: only Friday counts");
+  assert.equal(missedSessions("dfm","2026-12-01",Date.parse("2026-12-03T02:00:00Z")),0,"nor is a holiday");
+  assert.equal(missedSessions("tasi","2026-12-28","2026-12-29"),1,"up to the end of a named day");
+  assert.equal(missedSessions("none","2026-12-24",late),3,"an unknown exchange keeps a Sunday to Thursday week");
 });

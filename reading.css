@@ -10,6 +10,7 @@
 /* ---------- Design tokens (package A): the only place type, spacing and scheme values are defined ---------- */
 :root {
   /* family: Plex Sans for reading, Plex Mono for figures and times, Source Serif 4 for headlines */
+  font-synthesis-weight: none;   /* the figures' font stops at 500: a browser-made bold smears them */
   --font-reading: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", "Noto Sans Arabic", sans-serif;
   --font-head: "Source Serif 4", Georgia, "Times New Roman", "Noto Naskh Arabic", serif;
   --font-data: "IBM Plex Mono", ui-monospace, "SF Mono", Consolas, monospace;
@@ -144,39 +145,18 @@ html.term .event-brief .workspace-title h1 {
 .event-paper [dir="rtl"] { unicode-bidi: isolate; }
 .event-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
-[data-view="markets"] .grid { align-items: start; }
-[data-view="markets"] .market-tape .tape {
-  grid-template-columns: none; grid-auto-flow: column;
-  grid-auto-columns: minmax(7.3rem, 1fr); overflow-x: auto; overscroll-behavior-x: contain;
-}
-[data-view="markets"] .market-tape .kpi { border-bottom: 0; border-inline-end: 1px solid var(--line); }
 /* While the wire loads, its list already reaches past the fold, so the page footer is never pulled into view and then pushed away. */
 #feed:has(> .feed-loading) { min-block-size: 100vh; }
-.market-panel .scroll { max-block-size: none; }
 /* The index table fills after the page has drawn, so its box is held at about its usual size and the calendar below it stays put. */
-.market-panel .scroll:has(> #mkIdx) { min-block-size: calc(var(--panel-head-h) + 9 * 2.75rem); }
-@media (max-width: 1199px) {
-  .market-panel .scroll { max-block-size: calc(var(--panel-head-h) + 8 * var(--row-h)); }
-  .market-panel .scroll:has(> #mkIdx) { min-block-size: calc(var(--panel-head-h) + 8 * var(--row-h)); }
-}
-.market-rows { min-width: 0; }
-.market-rows :is(th, td) { padding: 4px 8px; }
-.market-rows thead th { position: sticky; top: 0; background: var(--panel2); z-index: 1; }
-.market-rows th[scope="row"] { text-align: start; }
-.market-rows tbody td { white-space: nowrap; }
-.market-rows small { display: block; color: var(--mute); font: var(--fs-sm) var(--font-reading); }
 .market-name {
   background: none; border: 0; color: var(--ink); padding: 0;
   text-align: start; font-weight: 600; cursor: pointer;
 }
 .market-name:hover, .market-name:focus-visible { color: var(--data); text-decoration: underline; }
-.market-rows [data-direction="up"] { color: var(--good); }
-.market-rows [data-direction="down"] { color: var(--bad); }
-.market-basis { padding-inline: 8px; margin-block: 4px; }
 .market-comparisons { display: flex; gap: 6px; flex-wrap: wrap; padding: 0 8px 8px; }
 .market-detail > summary { cursor: pointer; font-weight: 600; padding: 8px; }
 .market-detail[open] > summary { border-bottom: 1px solid var(--line); }
-.market-detail > .grid, .market-detail > .desk-resources { margin: 6px; }
+.market-detail > .grid { margin: 6px; }
 #eventCalendar .evl { max-height: 20rem; overflow: auto; }
 #eventCalendar #evStatus { margin: 0; padding-block: 4px; }
 .market-chart-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 6px; margin-bottom: 8px; }
@@ -463,7 +443,7 @@ html.term[data-density="compact"] .workspace-title time { margin-top: 2px; }
 /* Citation marker: one 11px superscript everywhere. A button that reuses .fn as a source-title link carries .fn-link (or .srclink) and reads as a link. */
 html.term .fn { font: var(--fw-bold) var(--fs-xs)/1 var(--font-reading); vertical-align: super; }
 html.term :is(.fn.fn-link, button.fn.srclink) { font: var(--fw-medium) var(--fs-md)/var(--lh-snug) var(--font-reading); vertical-align: baseline; color: var(--ink); }
-html.term :is(.dchip, .dchip .to, .ex-chip, .impl-src, .impl-cc, .sit-pin, .snapban, .evd, .actx, .tvlead, .up, .lv, .chg-delta) { font-size: var(--fs-sm); }
+html.term :is(.dchip, .dchip .to, .ex-chip, .impl-src, .impl-cc, .sit-pin, .snapban, .actx, .tvlead, .up, .lv, .chg-delta) { font-size: var(--fs-sm); }
 html.term :is(.stance, .stale, .status, .flag, .prov-flag, .span.stale) { font-size: var(--fs-xs); font-weight: 600; }
 html.term :is(.impl-ind, .impl-mkt, button.market-name, td, label) { font-size: var(--fs-md); }
 html.term button.market-name { font-weight: var(--fw-bold); }
@@ -496,15 +476,14 @@ html.term .map-new { font-size: var(--fs-xs); font-weight: 600; }
 /* One line-height per role: inline runs inherit the paragraph strut, so snug here never shrinks a prose line. */
 html.term :is(.view, .event-paper, dialog) :is(span, small, b, strong, em, a, time, button, summary, th, td, dt, dd, label, h2, h3, h4) { line-height: var(--lh-snug); }
 /* Controls and strong inline text use the one bold weight (600 stays for uppercase labels and chips only). */
-html.term :is(.view, .event-paper, dialog) :is(.btn, .btn.sm, .ib, .preset button, button.btn, .rev, td a, .evd, .today-context-label) { font-weight: var(--fw-bold); }
+html.term :is(.view, .event-paper, dialog) :is(.btn, .btn.sm, .ib, .preset button, button.btn, .rev, td a, .today-context-label) { font-weight: var(--fw-bold); }
 html.term .view .sig :is(span, b) { font-weight: var(--fw-bold); }
 
 /* ---------- Pass 2 (package A): one line-height per size and role ----------
    Titles 1.2, rows and meta 1.35, paragraphs 1.55. Weight 600 is for uppercase labels and chips; everything else 400/500/650. */
-html.term :is(.ev-tg, .snapban, #mapStatus, a.more, .evd, .watch-observed, .ev-sev, .chg-delta, .chg-vals, .kpi .lab, #fresh, #fresh span, div.mute, .mute) { line-height: var(--lh-snug); }
+html.term :is(.ev-tg, .snapban, #mapStatus, a.more, .watch-observed, .ev-sev, .chg-delta, .chg-vals, .kpi .lab, #fresh, #fresh span, div.mute, .mute) { line-height: var(--lh-snug); }
 html.term .view :is(.ev-tg, .snapban) { font-size: var(--fs-sm); line-height: var(--lh-snug); font-weight: var(--fw-regular); }
 html.term :is(.snapban, .ev-tg, #mapStatus) { font-size: var(--fs-sm); line-height: var(--lh-snug) !important; }
-html.term :is(.evd) { font-weight: var(--fw-bold); }
 html.term :is(.ev-sev, .kpi .lab, #markCaughtUp b, .review-note h4, :is(.view, .desk-dialog) h4) { font-size: var(--fs-xs); line-height: var(--lh-snug) !important; font-weight: 600; }
 html.term :is(.watch-observed, #fresh span, .view div.mute) { font-size: var(--fs-sm); line-height: var(--lh-snug); font-weight: var(--fw-regular); }
 html.term :is(.chg-delta, .chg-vals) { font-weight: var(--fw-bold); }
@@ -515,7 +494,7 @@ html.term :is(.view, .event-paper, dialog) a.t { line-height: var(--lh-snug); }
 html.term .kpi span.num { font-size: var(--fs-xl); line-height: var(--lh-tight); font-weight: var(--fw-bold); }
 html.term .view summary { font-weight: var(--fw-regular); line-height: var(--lh-snug); }
 html.term :is(#watchMarket, .watch-tape) :is(button, span, small, b) { line-height: var(--lh-snug); }
-html.term :is(.ev-foot button, .actx, .actx *, .view .cprow p) { font-size: var(--fs-sm); line-height: var(--lh-snug); font-weight: var(--fw-regular); }
+html.term :is(.ev-foot button, .actx, .actx *) { font-size: var(--fs-sm); line-height: var(--lh-snug); font-weight: var(--fw-regular); }
 html.term .actx b { font-weight: var(--fw-bold); }
 html.term .tv-own-flag { font-size: var(--fs-xs); font-weight: 600; line-height: var(--lh-snug); }
 html.term :is(.chg-prov, .chg-arrow) { font-size: var(--fs-sm); line-height: var(--lh-snug); }
