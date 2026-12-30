@@ -100,7 +100,7 @@
   const says = {Open:"open", Conditional:"open with conditions", Restricted:"restricted", Closed:"closed"};
   /** row: Hormuz as in straits(), with ships and prior, the count with signals on now and the week before; wide: {current, prior}, a count that adds hidden ships. */
   function hormuz(row, wide) {
-    const seen = Number.isFinite(row?.share) && row.ships >= 0 ? `${row.ships} ${row.ships === 1 ? "ship" : "ships"} with signals on in the latest week, ${row.prior >= 0 && row.prior !== row.ships ? `${row.ships > row.prior ? "up" : "down"} from ${row.prior} and ` : ""}${row.share}% of usual` : "";
+    const seen = Number.isFinite(row?.share) && row.ships >= 0 ? `${row.ships} ${row.ships === 1 ? "ship" : "ships"} with signals on in the latest week, ${row.prior >= 0 && row.prior !== row.ships ? `${row.ships > row.prior ? "up" : "down"} from ${row.prior}, and ` : ""}${row.share}% of usual` : "";
     const all = wide?.current >= 0 ? `a wider count finds ${wide.current}${wide.prior >= 0 && wide.prior !== wide.current ? `, ${wide.current > wide.prior ? "up" : "down"} from ${wide.prior}` : ""}` : "", counts = [seen, all].filter(Boolean).join("; ");
     return says[row?.status] ? `Hormuz is ${says[row.status]}${counts ? ": " + counts : ""}.` : counts ? `Hormuz: ${counts}.` : "";
   }
