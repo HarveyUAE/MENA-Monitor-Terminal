@@ -36,7 +36,7 @@ for(const width of [1440,390,320]){
   await stories.first().click();
   await page.waitForFunction(title=>document.body.innerText.includes(title)&&location.hash.startsWith("#event/wire/"),wanted);
 
-  await page.goto(base+"#tv"); await page.reload();
+  await page.goto("about:blank"); await page.goto(base+"#tv");   // a fresh load: the story just opened can still be moving the address
   const cards=page.locator("#tvCameras"); await cards.waitFor();
   assert.deepEqual(await cards.locator("[data-tv-camera]").allTextContents(),["Mecca","Jerusalem"],"a camera that cannot be embedded is left out");
   assert.equal(await cards.locator("iframe").count(),0,"nothing plays by itself");

@@ -415,7 +415,8 @@
     if (claim(x) && claim(x) === claim(y)) return true;
     // Car carriers are few, so two hit within four hours are one ship. Tankers are many: two of those stay two.
     const car = title => /\b(?:vehicle|car)[ -]carrier\b/i.test(title) && SHIP_HIT.test(title);
-    return car(x) && car(y) && Math.abs(rowTime(a) - rowTime(b)) <= 4 * 3600e3;
+    const began = row => Date.parse(row.first || row.last);   // a story goes on being updated for hours
+    return car(x) && car(y) && Math.abs(began(a) - began(b)) <= 4 * 3600e3;
   }
   const GUIDE = /\b(?:what|everything) (?:\w+ ){0,4}(?:needs?|have|has) to know\b|\bresidents[\u2019'] update\b/i;   // a list of the day's news, not a development
   function mainRows(rows, limit, now = Date.now()) {

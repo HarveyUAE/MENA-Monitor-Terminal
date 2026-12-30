@@ -112,6 +112,11 @@ test("the main developments drop a plain repeat and never a second attack", () =
   assert.equal(main(["UKMTO #300 · Attack · Southern Red Sea"], ["Tanker struck by projectile in Red Sea near Jizan refinery"]), 1, "a newspaper has it");
   assert.equal(main(["UKMTO #300 · Attack · Southern Red Sea"], ["Two crew die as tanker hit off Djibouti sinks"]), 2, "another ship, somewhere else");
   // What is listed beside a notice from two hours ago in the Strait of Hormuz.
+  const hour0 = h => new Date(Date.now() - h * 36e5).toISOString();
+  const cars = (first, other) => events.main([["Vehicle Carrier Ablaze After Attack Off UAE Coast", first, 1], ["Projectile hits vehicle carrier in Gulf of Oman, UKMTO says", other, 8]]
+    .map(([title, began, last], i) => ({ title, theatre: "hormuz", eventId: "c" + i, key: "c" + i, first: hour0(began), last: hour0(last), severity: 4 })), 10).length;
+  assert.equal(cars(9, 12), 1, "one attack, though one story was updated for hours");
+  assert.equal(cars(9, 15), 2, "two attacks, six hours apart");
   const beside = (title, first, extra = {}, notice = 2) => events.main([{ title, theatre: "hormuz", eventId: "p", key: "p", first: new Date(Date.now() - first * hour).toISOString(), last: new Date().toISOString(), severity: 4, ...extra },
     { title: "UKMTO #300 · Attack · Strait of Hormuz", theatre: "hormuz", eventId: "n", key: "n", first: new Date(Date.now() - notice * hour).toISOString(), last: new Date(Date.now() - notice * hour).toISOString(), severity: 4 }], 10).length;
   assert.equal(beside("Tanker struck by projectile in Strait of Hormuz", 1), 1, "a newspaper has it");
