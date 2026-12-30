@@ -239,4 +239,5 @@ def test_a_story_set_elsewhere_is_not_a_story_on_these_routes():
     assert m.classify("Israeli former PM Bennett submits bill to designate Qatar as ‘enemy state’") == ""
     assert m.classify("US designates Houthi leaders as terrorists") == "sanctions"
     assert m.classify("Venezuela tanker reroutes to Red Sea after Houthi threat") == "redsea"
-    assert m.classify("OFAC designates Iran oil traders") == "sanctions"
+    for title in ("OFAC designates Iran oil traders", "US designates Houthi financiers", "EU designates IRGC-linked firms over Iran drones"):
+        assert m.classify(title) == "sanctions"

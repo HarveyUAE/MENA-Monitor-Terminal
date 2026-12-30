@@ -54,7 +54,7 @@ SIGN_STATUS = ("seen", "watch", "absent")
 # Scenario indicators use the site's red, amber, green scale; the rewrite prompt asks in the signpost words.
 INDICATOR_STATUS = {"seen": "red", "watch": "amber", "absent": "green", "red": "red", "amber": "amber", "green": "green"}
 # "No Brent quote appears in the 24 December reports" says something about the reports and nothing about the oil price.
-NO_READING = re.compile(r"\b(?:no|not|lacks?|without)\b.*\b(?:in|by) (?:the |these )?(?:[\w–-]+ ){0,3}(?:reports|batch|sources|reporting)\b.*|\bnot (?:reported|given|updated)\b.*\bbatch\b", re.I)
+NO_READING = re.compile(r"\b(?:no|not|lacks?|without)\b.*\b(?:in|by) (?:the |these )?(?:\d[\w–-]*(?: \w+)?|week.s|available|supplied|provided) (?:reports|batch|sources|reporting)\b", re.I)
 ASSUMPTION_STATUS = ("holding", "strained", "broken")
 SCENARIO_REVIEW_AGE = timedelta(hours=8)
 SCENARIO_METHOD = ("Automated daily review by an AI model of the past week's reports, with the rules applied in code: "

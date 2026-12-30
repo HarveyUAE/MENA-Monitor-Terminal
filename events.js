@@ -409,12 +409,13 @@
       const victim = title => { const word = VICTIM.exec(title)?.[1].toLowerCase(); return /physicist|chemist/.test(word) ? "scientist" : word; };
       if (victim(x) && victim(x) === victim(y) && !/\b(?:another|second|two|three)\b/i.test(x + " " + y)) return true;
     }
-    const claim = title => /\bhouthis?\b/i.test(title) && /\b(?:claims?|claimed|say|says|said)\b/i.test(title) &&
-      (m => m && (COUNT[m[1].toLowerCase()] || Number(m[1])))(/\b(two|three|four|five|six|seven|eight|nine|ten|\d{1,2})\s+(?:\w+\s+)?(?:attacks?|sites?|targets?|strikes?|facilities|operations?)\b/i.exec(title));
+    // Their own attacks on Saudi Arabia, counted: "claim four attacks on Saudi…", "say they attacked four sites across Saudi Arabia".
+    const claim = title => /\bSaudi\b/.test(title) && (m => m && (COUNT[(m[1] || m[2]).toLowerCase()] || Number(m[1] || m[2])))(
+      /\bhouthis?\b.{0,12}\b(?:claims? (\w+) (?:attacks|strikes|operations) (?:on|against)|(?:say|claim) they (?:attacked|struck|hit|targeted) (\w+) (?:sites|targets|facilities))\b/i.exec(title));
     if (claim(x) && claim(x) === claim(y)) return true;
-    // Car carriers are few, so two hit within hours are one ship. Tankers are many: two of those stay two.
+    // Car carriers are few, so two hit within four hours are one ship. Tankers are many: two of those stay two.
     const car = title => /\b(?:vehicle|car)[ -]carrier\b/i.test(title) && SHIP_HIT.test(title);
-    return car(x) && car(y) && Math.abs(rowTime(a) - rowTime(b)) <= 12 * 3600e3;
+    return car(x) && car(y) && Math.abs(rowTime(a) - rowTime(b)) <= 4 * 3600e3;
   }
   const GUIDE = /\b(?:what|everything) (?:\w+ ){0,4}(?:needs?|have|has) to know\b|\bresidents[\u2019'] update\b/i;   // a list of the day's news, not a development
   function mainRows(rows, limit, now = Date.now()) {

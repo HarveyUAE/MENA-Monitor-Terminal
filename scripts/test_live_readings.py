@@ -63,6 +63,10 @@ def test_ranges_stay_while_the_price_is_new_or_another_case_leads():
     assert l.set_ranges(scenario(), prices("jkm", [26.0] * 8 + [20.0] * 4), NOW) == []
     assert l.set_ranges(scenario(lead=30), prices("jkm", [60.0] * 12), NOW) == []
     assert l.set_ranges(scenario(), {}, NOW) == []
+    assert l.set_ranges(scenario(), prices("jkm", [60.0] * 12), NOW) == [], "at the price of the escalation case"
+    odd = scenario()
+    odd["ranges"]["rows"][0]["now"] = "28.4"
+    assert l.set_ranges(odd, prices("jkm", [20.0] * 12), NOW) == []
 
 
 def test_price_indicators_show_the_price():
@@ -78,5 +82,5 @@ def test_price_indicators_show_the_price():
 def test_an_indicator_never_reports_on_the_reports():
     assert refresh_risk.NO_READING.search("No Brent quote in 24 December reports; AP noted that prices eased.")
     assert refresh_risk.NO_READING.search("Vortexa transit average is not reported in the 24 December batch.")
-    for text in ("No loading halt reported. On 24 Dec, Houthis claimed hits on 3 sites.", "Strikes were noted in Reuters reports on 24 December."):
+    for text in ("No loading halt reported. On 24 Dec, Houthis claimed hits on 3 sites.", "Strikes were noted in Reuters reports on 24 December.", "No convoy has sailed, in several reports."):
         assert not refresh_risk.NO_READING.search(text)

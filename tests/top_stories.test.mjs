@@ -98,6 +98,8 @@ test("the main developments drop a plain repeat and never a second attack", () =
   assert.equal(main(["Iran accuses Israel of assassinating scientist"], ["Second Iranian scientist assassinated in Isfahan"]), 2, "a second killing");
   assert.equal(main(["Houthis say they attacked four sites across Saudi Arabia"], ["'Siege for a siege': Houthis claim four attacks on Saudi infrastructure, vow to continue strikes"]), 1, "one claim");
   assert.equal(main(["Houthis say they attacked four sites across Saudi Arabia"], ["Houthis claim two attacks on Saudi ports"]), 2, "two claims");
+  assert.equal(main(["Houthis claim three attacks on tankers in Red Sea"], ["Houthis say three strikes hit Sanaa airport"]), 2, "attacks by them and on them");
+  assert.equal(main(["Houthis claim three attacks on Saudi ports"], ["Houthis say three Saudi strikes hit Sanaa airport"]), 2, "attacks by them and on them");
   assert.equal(main(["Vehicle Carrier Ablaze After Attack Off UAE Coast"], ["Projectile hits vehicle carrier in Gulf of Oman, UKMTO says"]), 1, "one car carrier");
   assert.equal(main(["Tanker ablaze after attack off UAE coast"], ["Projectile hits tanker in Gulf of Oman, UKMTO says"]), 2, "tankers are many");
   assert.equal(main(["US-Iran war: What UAE residents need to know today (Dec. 30, 2026) as tanker attacks spread"], ["Houthi drone downed near Riyadh as fighting intensifies"]), 1, "a guide is no development");

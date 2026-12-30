@@ -101,8 +101,8 @@ def classify(title, summary="", official=False):
     if ELSEWHERE.search(title) and not ON_ROUTE.search(title):
         return ""
     context = title + " " + summary
-    # A bill that names a state an enemy "designates" too. In a report the word needs a sign that a sanctions list is meant.
-    if not official and not re.search(r"\b(?:sanction\w*|terror\w*|OFAC|Treasury|asset freeze|export controls?)\b", title, re.I):
+    # A bill that would name a state an enemy "designates" too, and adds nothing to a sanctions list.
+    if not official and re.search(r"\bbill\b|\benemy (?:state|country|entity)\b", title, re.I) and not re.search(r"\bsanction\w*|\bOFAC\b", title, re.I):
         title = re.sub(r"\bdesignat\w*", "", title, flags=re.I)
     if SANCTIONS.search(title) and GULF.search(context):
         return "sanctions"

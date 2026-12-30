@@ -112,7 +112,7 @@ def set_ranges(scenario, commodities, now):
     for row in ranges.get("rows") or []:
         series = next((s for pattern, s in SERIES if pattern.search(str(row.get("asset")))), None)
         ids = [c["id"] for c in cases]
-        if not series or not all(isinstance(row.get(i), list) and len(row[i]) == 2 for i in ids) or not row.get("now"):
+        if not series or not all(isinstance(row.get(i), list) and len(row[i]) == 2 for i in ids) or not isinstance(row.get("now"), (int, float)) or not row["now"]:
             continue
         rows, _ = closes(commodities, series)
         recent = [p for at, p in rows if now - parse(at) <= SETTLED]
@@ -120,6 +120,9 @@ def set_ranges(scenario, commodities, now):
         if len(recent) < CLOSES or not (all(p < low for p in recent) or all(p > high for p in recent)):
             continue
         at, price = rows[-1]
+        # A price at the level of the escalation case is a warning, not a new normal: the ranges must go on saying so.
+        if "esc" in ids and (price >= row["esc"][0] if row["esc"][0] >= high else price <= row["esc"][1]):
+            continue
         factor = price / row["now"]
         for i in ids:
             # The base range must hold the price it is drawn from, so its ends round outwards.
