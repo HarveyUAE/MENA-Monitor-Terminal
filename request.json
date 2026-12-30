@@ -4,27 +4,17 @@
    "hash": "map",
    "w": 390,
    "name": "map-390",
-   "js": "(()=>JSON.stringify([...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().right>391&&getComputedStyle(e).position!=='fixed').slice(0,40).map(e=>[e.tagName,e.id,e.className&&String(e.className).slice(0,40),Math.round(e.getBoundingClientRect().right),getComputedStyle(e.parentElement).overflowX])))()"
-  },
-  {
-   "hash": "wires/stories",
-   "w": 1440,
-   "name": "stories-1440"
-  },
-  {
-   "hash": "wires/stories",
-   "w": 390,
-   "name": "stories-390"
-  },
-  {
-   "hash": "wires/wire",
-   "w": 1440,
-   "name": "wire-1440"
+   "js": "(()=>JSON.stringify([...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().right>391&&getComputedStyle(e).position!=='fixed').slice(0,8).map(e=>e.outerHTML.slice(0,160)+' IN '+e.parentElement.outerHTML.slice(0,160))))()"
   },
   {
    "hash": "wires/wire",
    "w": 390,
    "name": "wire-390"
+  },
+  {
+   "hash": "wires/wire",
+   "w": 320,
+   "name": "wire-320"
   },
   {
    "hash": "wires/saved",
@@ -37,59 +27,9 @@
    "name": "saved-390"
   },
   {
-   "hash": "situation",
-   "w": 1440,
-   "name": "timeline-1440"
-  },
-  {
-   "hash": "situation",
-   "w": 390,
-   "name": "timeline-390"
-  },
-  {
-   "hash": "signals",
-   "w": 1440,
-   "name": "sources-1440"
-  },
-  {
-   "hash": "signals",
-   "w": 390,
-   "name": "sources-390"
-  },
-  {
-   "hash": "countries",
-   "w": 1440,
-   "name": "countries-1440"
-  },
-  {
-   "hash": "countries",
-   "w": 390,
-   "name": "countries-390"
-  },
-  {
-   "hash": "reports",
-   "w": 1440,
-   "name": "reports-1440"
-  },
-  {
    "hash": "reports",
    "w": 390,
    "name": "reports-390"
-  },
-  {
-   "hash": "alerts",
-   "w": 1440,
-   "name": "alerts-1440"
-  },
-  {
-   "hash": "alerts",
-   "w": 390,
-   "name": "alerts-390"
-  },
-  {
-   "hash": "method/freshness",
-   "w": 1440,
-   "name": "fresh-1440"
   },
   {
    "hash": "method/freshness",
@@ -97,22 +37,39 @@
    "name": "fresh-390"
   },
   {
-   "hash": "method",
-   "w": 1440,
-   "name": "method-1440"
-  },
-  {
-   "hash": "method",
+   "hash": "signals",
    "w": 390,
-   "name": "method-390"
+   "name": "sources-390"
   },
   {
-   "hash": "following",
+   "hash": "alerts",
+   "w": 390,
+   "name": "alerts-390"
+  },
+  {
+   "hash": "brief",
    "w": 1440,
-   "name": "following-set-1440",
-   "store": {
-    "menaWatchlist.v1": "{\"countries\": [\"KW\"], \"theatres\": [], \"chokepoints\": [\"hormuz\"], \"keywords\": [\"OFAC\"], \"sectors\": [], \"searches\": []}"
-   }
+   "name": "brief-1440"
+  },
+  {
+   "hash": "brief",
+   "w": 390,
+   "name": "brief-390"
+  },
+  {
+   "hash": "tv",
+   "w": 1440,
+   "name": "tv-1440"
+  },
+  {
+   "hash": "tv",
+   "w": 390,
+   "name": "tv-390"
+  },
+  {
+   "hash": "wires/stories",
+   "w": 1440,
+   "name": "stories-1440"
   },
   {
    "hash": "following",
@@ -121,21 +78,18 @@
    "store": {
     "menaWatchlist.v1": "{\"countries\": [\"KW\"], \"theatres\": [], \"chokepoints\": [\"hormuz\"], \"keywords\": [\"OFAC\"], \"sectors\": [], \"searches\": []}"
    }
-  },
-  {
-   "hash": "wires/wire",
-   "w": 320,
-   "name": "wire-320"
   }
  ],
  "smokes": [
-  "ask_smoke",
   "market_alerts_smoke",
-  "map_smoke",
   "news_layout_smoke",
-  "phone_folds_smoke",
-  "changes_smoke"
+  "news_reader_smoke",
+  "saved_stories_smoke",
+  "news_a11y_smoke",
+  "incident_positions_smoke",
+  "sources_smoke",
+  "type_audit"
  ],
  "ref": "claude/last-tabs",
- "id": "1798602668"
+ "id": "1798603021"
 }
