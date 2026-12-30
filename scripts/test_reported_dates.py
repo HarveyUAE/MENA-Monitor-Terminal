@@ -167,6 +167,8 @@ def test_a_title_names_its_country():
     assert rd.named(rd.named(row))["title"].count("Libya") == 1
     assert rd.named({"title": "EU tariffs on steel take effect", "reportTitle": "x"})["title"] == "EU tariffs on steel take effect"
     assert rd.named({"title": "Council to vote on mandate", "reportTitle": "Iran and Iraq await the Council"}) is None
+    assert rd.named({"title": "Presidential election in Cyprus", "reportTitle": "Turkey watches"})["title"] == "Presidential election in Cyprus"
+    assert rd.named({"title": "Presidential election runoff", "reportTitle": "Turkey backs Somalia before the vote"}) is None
     held = {**go(GOOD)["items"][0], **row}
     assert rd.run({"items": []}, {"items": [held]}, [], None, NOW, frozenset())["items"][0]["title"].startswith("Libya: ")   # rows listed before
 

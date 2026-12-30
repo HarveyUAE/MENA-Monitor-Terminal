@@ -218,7 +218,7 @@ NAMES = {"AE": "UAE", "SA": "Saudi Arabia", "QA": "Qatar", "KW": "Kuwait", "OM":
          "DZ": "Algeria", "MA": "Morocco", "PS": "Palestinian territories"}
 MISSIONS = {"UNIFIL": "LB", "UNDOF": "SY", "UNMHA": "YE", "UNSMIL": "LY", "UNAMI": "IQ", "UNITAMS": "SD", "MINURSO": "MA"}   # a mission is as good as its country
 PLACES = {**DIRECT, "PS": re.compile(r"\b(?:Palestin\w*|Gaza|West Bank|Ramallah)\b", re.I)}
-ELSEWHERE = re.compile(r"\b(?:US|U\.S\.?|United States|EU|European|Russian?|China|Chinese|UK|British|France|French|Germany?|Ukrain\w*|Pakistan\w*|India|Indian)\b")
+ELSEWHERE = re.compile(r"\b(?:US|U\.S\.?|United States|EU|European|Russian?|China|Chinese|UK|British|France|French|Germany?|Ukrain\w*|Pakistan\w*|India|Indian|Somali\w*|Ethiopia\w*|Eritrea\w*|Djibouti|Cypr\w+|Greece|Greek|Azerbaijan\w*|Armenia\w*|Afghan\w*|Venezuela\w*|Cuba\w*)\b")
 
 
 def places(text):
@@ -229,12 +229,13 @@ def named(row):
     """The row with its country in the title: "Parliamentary vote" alone does not say whose. The country comes from the title, or else
     from the report's headline when that names only one. Without either the row is of no use to a reader, so there is none."""
     title = row["title"]
-    if places(title):
+    if places(title) or ELSEWHERE.search(title):
         return row
-    found = [code for name, code in MISSIONS.items() if name in title] or places(row.get("reportTitle"))
+    found = [code for name, code in MISSIONS.items() if name in title] or (
+        [] if ELSEWHERE.search(str(row.get("reportTitle") or "")) else places(row.get("reportTitle")))   # with two countries it is not certain whose
     if len(found) == 1:
         return {**row, "title": f"{NAMES[found[0]]}: {title}"}
-    return row if ELSEWHERE.search(title) else None
+    return None
 
 
 def accept(raw, found, held, now, dropped=()):

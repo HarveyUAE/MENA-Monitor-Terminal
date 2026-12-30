@@ -5,6 +5,7 @@ from datetime import datetime, timedelta, timezone
 
 from event_monitor import ROOT, load_json, write_json
 from fetch_feeds import canonical_url, held_news_urls, mentions_held, moderation_revision, news_url_allowed, to_utc
+from google_links import article_id
 from publisher_dates import redate
 
 DATA = ROOT / "data"
@@ -16,8 +17,11 @@ def wire_archive(feed, previous, now, holds, approved_reviews=None):
     cutoff = now - timedelta(days=7)
     rows = {}
     for raw in redate([*previous.get("items", []), *feed.get("items", [])], feed.get("publisherDates")):
-        published = to_utc(raw.get("t"))
+        published, first = to_utc(raw.get("t")), to_utc(raw.get("firstSeenAt"))
         url = canonical_url(raw.get("url"))
+        if url and published and first and first < published and article_id(url):   # Google dated it after the wire first carried it
+            doubt = published - first > timedelta(days=1) and not (feed.get("publisherDates") or {}).get(article_id(url))
+            published, raw = first, {**raw, "t": raw["firstSeenAt"], **({"undated": True} if doubt else {})}
         if not url or not published or not cutoff <= published <= now + timedelta(hours=1):
             continue
         if raw.get("title") and news_url_allowed(raw, holds):

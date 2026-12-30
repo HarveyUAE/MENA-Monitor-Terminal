@@ -4094,10 +4094,10 @@ const BRIEF_UPD={reversed:"Overtaken",detail:"Corrected",disputed:"Disputed",ear
 const briefUpdates=b=>arr(b?.updates).filter(u=>u&&u.now&&BRIEF_UPD[u.kind]);
 const updMark=(b,key)=>{const u=briefUpdates(b).find(x=>x.key===key);return u?` <span class="b-mark" title="${esc(u.now)}">${BRIEF_UPD[u.kind]}</span>`:""};
 const updWhen=u=>{const d=new Date(u.changedAt);return isFinite(d)?d.toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",timeZone:"Asia/Dubai"})+" Dubai":""};
-const updText=u=>`${BRIEF_UPD[u.kind]} (${updWhen(u)}): ${u.now} The brief says: "${u.quote}"`;
+const updText=u=>`${BRIEF_UPD[u.kind]} (${updWhen(u)}): ${u.now} The brief ${u.removed?"said":"says"}: "${u.quote}"`;
 function briefUpdHtml(b,max=8){const by=new Map();for(const u of briefUpdates(b)){const x=by.get(u.now);if(x){if(!x.quotes.includes(u.quote))x.quotes.push(u.quote)}else by.set(u.now,{...u,quotes:[u.quote]})}
   const rows=[...by.values()].slice(0,max);if(!rows.length)return "";
-  return `<aside class="b-upd" aria-label="Changed since this brief was written"><p class="bt-h">Changed since this brief was written</p><ul>${rows.map(u=>{const r=arr(u.refs).find(x=>safeUrl(x.url));return `<li><span class="b-mark">${BRIEF_UPD[u.kind]}</span> ${esc(u.now)} <span class="mute">${esc(updWhen(u))}</span>${r?` <a href="${esc(safeUrl(r.url))}" target="_blank" rel="noopener">${esc(r.publisher||"Source")}</a>`:""}<p class="b-why"><b>The brief says</b> ${u.quotes.slice(0,3).map(q=>`“${esc(q)}”`).join("; ")}</p></li>`}).join("")}</ul></aside>`}
+  return `<aside class="b-upd" aria-label="Changed since this brief was written"><p class="bt-h">Changed since this brief was written</p><ul>${rows.map(u=>{const r=arr(u.refs).find(x=>safeUrl(x.url));return `<li><span class="b-mark">${BRIEF_UPD[u.kind]}</span> ${esc(u.now)} <span class="mute">${esc(updWhen(u))}</span>${r?` <a href="${esc(safeUrl(r.url))}" target="_blank" rel="noopener">${esc(r.publisher||"Source")}</a>`:""}<p class="b-why"><b>The brief ${u.removed?"said":"says"}</b> ${u.quotes.slice(0,3).map(q=>`“${esc(q)}”`).join("; ")}</p></li>`}).join("")}</ul></aside>`}
 const dubaiISO=(days=0)=>new Date(Date.now()+4*36e5+days*864e5).toISOString().slice(0,10);
 function briefIdentity(b){
   if(b.wire)return {kind:"Wire brief",note:"Compiled from source-attributed updates",title:b.title||"Regional wire brief"};

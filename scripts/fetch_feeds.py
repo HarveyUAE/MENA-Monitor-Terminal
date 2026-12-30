@@ -3814,11 +3814,18 @@ def refresh_headlines():
     invalidate_missing_publishers(health, old)
     fresh_background = []
     new, reachable, attempted = collect(now, health, fresh_background)
+    try:
+        archive = json.loads(Path(FEED_OUT).with_name("wire-archive.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError) as error:
+        print(f"Wire archive unavailable: {type(error).__name__}", file=sys.stderr)
+        archive = {}
     # Google News dates an old article anew when it indexes it again. Take the publisher's own date before anything is ranked.
     google_links, publisher_dates = previous.get("googleLinks") or {}, previous.get("publisherDates") or {}
     try:
         from publisher_dates import look_up, redate
-        google_links, publisher_dates = look_up([*new, *old], google_links, publisher_dates, budget=40, seconds=60)
+        google_links, publisher_dates = look_up(
+            [*({**row, "tag": report_tag(row.get("title", ""), "")} for row in new), *old,
+             *(row for row in archive.get("items") or [] if row.get("tag") == "Conflict")], google_links, publisher_dates, budget=40, seconds=60)
         new, old = redate(new, publisher_dates), redate(old, publisher_dates)
     except Exception as error:  # A date lookup never stops the wire.
         print(f"Publisher dates unavailable: {type(error).__name__}", file=sys.stderr)
@@ -3840,11 +3847,6 @@ def refresh_headlines():
     except Exception as error:
         print(f"review registry unavailable: {type(error).__name__}", file=sys.stderr)
         reviews, blocked = None, set()
-    try:
-        archive = json.loads(Path(FEED_OUT).with_name("wire-archive.json").read_text(encoding="utf-8"))
-    except (OSError, ValueError) as error:
-        print(f"Wire archive unavailable: {type(error).__name__}", file=sys.stderr)
-        archive = {}
     arrivals = archive_arrivals(archive, now, holds) if reachable and not previous.get("curatedOnly") else {}
     filtered_summaries = set()
     candidate = tidy(collapse_report_sections(merge(allowed_new, allowed_old, now, reviews, blocked,

@@ -16,8 +16,10 @@ from google_links import UA, article_id, resolve
 from safe_http import fetch_bytes
 
 SLACK = timedelta(hours=36)     # time zones, and a page that was updated the day after
-IN_URL = re.compile(r"(?<!\d)(20\d\d)([/-])(\d{1,2})\2(\d{1,2})(?!\d)")
-META = re.compile(r"""<meta[^>]+(?:property|name|itemprop)=["'](?:article:published_time|datePublished|parsely-pub-date)["'][^>]*>""", re.I)
+# A dated folder, or a date that ends the address. One inside a headline can be the day of what the article is about.
+IN_URL = re.compile(r"/(20\d\d)[/-](\d{1,2})[/-](\d{1,2})/|-(20\d\d)-(\d\d)-(\d\d)/?(?:[?#]|$)")
+REFUSED = {400, 401, 403, 404, 405, 406, 410, 451}   # asking again would not help
+META = re.compile(r"""<meta[^>]+(?:property|name)=["'](?:article:published_time|parsely-pub-date)["'][^>]*>""", re.I)
 CONTENT = re.compile(r"""content=["']([^"']+)["']""", re.I)
 LD = re.compile(r"""<script[^>]+application/ld\+json[^>]*>(.*?)</script>""", re.I | re.S)
 
@@ -28,16 +30,17 @@ def stamp(value):
     try:
         if re.fullmatch(r"\d{4}-\d{2}-\d{2}", text):
             day = date.fromisoformat(text)
-            return datetime(day.year, day.month, day.day, 23, 59, 59, tzinfo=timezone.utc)
+            return datetime(day.year, day.month, day.day, 23, 59, 59, tzinfo=timezone.utc) if day.year >= 2000 else None
         when = datetime.fromisoformat(re.sub(r"([+-]\d\d)(\d\d)$", r"\1:\2", text.replace("Z", "+00:00")))
-    except ValueError:
+        when = (when if when.tzinfo else when.replace(tzinfo=timezone.utc)).astimezone(timezone.utc)
+    except (ValueError, OverflowError):
         return None
-    return (when if when.tzinfo else when.replace(tzinfo=timezone.utc)).astimezone(timezone.utc)
+    return when if when.year >= 2000 else None   # 1970 is an empty field, not a date
 
 
 def from_url(url):
     m = IN_URL.search(str(url or ""))
-    return stamp(f"{m[1]}-{int(m[3]):02d}-{int(m[4]):02d}") if m else None
+    return stamp("{}-{:0>2}-{:0>2}".format(*(g for g in m.groups() if g))) if m else None
 
 
 def words(text):
@@ -72,10 +75,19 @@ def from_page(page, title):
     return None
 
 
+def serious(row):
+    return row.get("tag") == "Conflict" or int(row.get("severity") or 0) >= 3
+
+
+def moved(row):
+    """Google gave it a later date than the day the wire first carried it, so it is the likeliest to be old."""
+    return str(row.get("t") or "") > str(row.get("firstSeenAt") or "9")
+
+
 def look_up(rows, links, known, fetch=fetch_bytes, budget=25, seconds=40, clock=time.monotonic):
     """(links, {id: date, or "" where the publisher does not say}). Each article is asked about once while it is on offer."""
     known, start, asked, out = known if isinstance(known, dict) else {}, clock(), 0, {}
-    rows = [row for row in rows if article_id(row.get("url"))]
+    rows = sorted((row for row in rows if article_id(row.get("url"))), key=lambda row: (not serious(row), not moved(row)))   # those that matter most first
     fresh = [row for row in rows if article_id(row["url"]) not in known]
     links = {**(links or {}), **resolve(fresh, links, fetch=fetch, budget=budget, seconds=seconds / 2)}
     for row in rows:
@@ -93,7 +105,9 @@ def look_up(rows, links, known, fetch=fetch_bytes, budget=25, seconds=40, clock=
             asked += 1
             try:
                 when = from_page(fetch(url, headers={"User-Agent": UA}, timeout=6).decode("utf-8", "replace"), row.get("title"))
-            except (OSError, ValueError):
+            except Exception as error:   # whatever one page does, the others are still dated
+                if getattr(error, "code", None) not in REFUSED:
+                    continue   # a slow or broken answer: the next run asks again
                 when = None
         if url:
             out[gid] = when.strftime("%Y-%m-%dT%H:%M:%SZ") if when else ""
@@ -119,5 +133,5 @@ def mark_undated(clusters, dates, family):
         for row in rows:
             row.pop("undated", None)
             gid = article_id(row.get("url"))
-            if gid and alone and not (dates or {}).get(gid) and int(row.get("severity") or 0) >= 4:
+            if gid and alone and not (dates or {}).get(gid) and serious(row):
                 row["undated"] = True
