@@ -1,6 +1,37 @@
 {
- "generated": "2026-12-30T05:16:03Z",
+ "generated": "2026-12-30T05:31:03Z",
  "alerts": [
+  {
+   "key": "f0fca698a3",
+   "eventId": "f0fca698a3",
+   "title": "Former Israeli PM Netanyahu is refusing to leave the Prime Minister's residence in Jerusalem until security work at his own house is finished, according to Israeli media reports.",
+   "theatre": "levant",
+   "tag": "Politics",
+   "countries": [
+    "IL"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "No independent reporting",
+    "contestChecked": true,
+    "label": "Unverified claim · No independent reporting"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-30T05:19:00Z",
+   "updated": "2026-12-30T05:19:00Z",
+   "url": "https://bsky.app/profile/spectatorindexen.bsky.social/post/3n5ugbgzw7o2v"
+  },
   {
    "key": "35f47c8f52",
    "eventId": "35f47c8f52",
@@ -581,20 +612,20 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 4,
+    "newsrooms": 3,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Gulf News",
      "Gulf Business"
     ],
-    "outlets": 4,
+    "outlets": 3,
     "origins": 0,
-    "independentCount": 4,
+    "independentCount": 3,
     "provenance": true,
     "reactions": 1,
     "contestChecked": true,
-    "label": "Corroborated by 4 newsrooms"
+    "label": "Corroborated by 3 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
@@ -968,39 +999,6 @@
    "first": "2026-12-29T16:08:35Z",
    "updated": "2026-12-29T16:08:35Z",
    "url": "https://gcaptain.com/qatars-lng-fleet-comes-under-mounting-attack-as-hormuz-shipping-crisis-deepens/"
-  },
-  {
-   "key": "4799921770",
-   "eventId": "4799921770",
-   "title": "Qatari gas carrier struck by unidentified objects in Strait of Hormuz",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "QA"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 8,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al Jazeera English",
-     "Arab News"
-    ],
-    "outlets": 8,
-    "origins": 0,
-    "independentCount": 8,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 8 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-29T05:43:22Z",
-   "updated": "2026-12-29T15:30:33Z",
-   "url": "https://www.aljazeera.com/news/2026/12/29/qatari-gas-carrier-struck-by-unidentified-objects-in-strait-of-hormuz?traffic_source=rss"
   }
  ]
 }
