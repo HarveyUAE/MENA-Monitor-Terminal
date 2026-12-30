@@ -181,6 +181,9 @@ def test_abbreviations_do_not_split_a_sentence():
     ("Israel will investigate the killing of medics in Rafah on 12 January", "Israel will investigate killing of medics in Rafah"),
     ("The Council will vote on extending the mandate, which expires on 12 January", "Council will vote on extending mandate"),
     ("Iraq vote is due on 5 and the Oman summit on 12 January", "Iraq vote is due"),
+    ("Talks between Iran and Oman will begin after 12 January", "Talks between Iran and Oman will begin"),
+    ("Israel will withdraw from southern Lebanon within 60 days of 12 January", "Israel will withdraw from southern Lebanon"),
+    ("Istanbul’s mayor will go on trial over the protests of 12 January", "Istanbul’s mayor will go on trial over protests"),
     ("Iran will mark the anniversary of the general’s death on 12 January", "Iran will mark anniversary of general’s death")])
 def test_what_is_off_unsure_or_named_wrongly_is_left_out(text, title):
     quote = rd.sentences(text)[0]

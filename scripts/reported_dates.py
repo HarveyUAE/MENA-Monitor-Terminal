@@ -57,7 +57,7 @@ CALLED_OFF = re.compile(r"\b(?:cancel\w*|call(?:ed|s)? off|postpon\w*|suspend\w*
 # An event that was put off or prolonged: the day in the sentence is the old one.
 PUT_OFF = re.compile(r"\b(?:extends?|extended|to extend|prolong\w*|renews?|renewed|delay\w*|put(?:s|ting)? (?:off|back)|push(?:es|ed|ing)? back|adjourn\w*|shelv\w*|"
                      r"(?:was|were|had been) (?:\w+ )?(?:due|set|scheduled|expected|planned|to)|anniversary)\b", re.I)
-LIMIT = re.compile(r"\b(?:by|before|no later than|as early as|as soon as|around|about)\s+(?:the\s+)?(?:\w+day,?\s+)?$", re.I)   # a day for something else, or a guess
+LIMIT = re.compile(r"\b(?:after|(?<!ahead )of|by|before|no later than|as early as|as soon as|around|about)\s+(?:the\s+)?(?:\w+day,?\s+)?$", re.I)   # a day for something else, or a guess
 KILLING = re.compile(r"\b(?:killings?|murders?|bombings?|assassinations?|attacks?|massacres?|deaths?|raids?|strikes?|shootings?)\b[^,;]*$", re.I)
 OTHER_DAY = re.compile(r"\bon (?:the )?\d{1,2}(?:st|nd|rd|th)?\b(?!\s+(?:of\s+)?" + MONTH + r")", re.I)
 FUNCTION = set("the a an and or of in on for to at by with from between over under into its their his her as is are be will that this after".split())
