@@ -154,7 +154,7 @@
 }
 .map-highlights[hidden] { display: none; }
 .map-highlights > span { flex-basis: 100%; }
-.map-highlights a { font-weight: 600; }
+.map-highlights a { font-weight: 600; min-block-size: 24px; display: inline-flex; align-items: center; gap: .3em; }
 .map-highlights a span { font-variant-numeric: tabular-nums; }
 .map-outline-legend { border-inline-start: 2px solid #38bdf8; padding-inline-start: .5rem; }
 #mapFallback .fallback-land.country-new { stroke: #38bdf8; stroke-width: 2; }

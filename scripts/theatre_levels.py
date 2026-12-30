@@ -83,7 +83,7 @@ HISTORY_LIMIT = 300
 BATCH = 8  # theatres per model call, to keep each reply within the time limit
 MODEL_TIMEOUT = 200
 # Bump when the way levels are derived changes, so earlier state is not carried into the new comparison.
-METHOD = 3
+METHOD = 4
 HISTORY_WINDOW = timedelta(days=120)
 # A tracker's count of ships ("estimate", from refresh_portwatch.estimates) tells a review how large the disruption is. It
 # is not a report of an event, so it never meets the evidence rule, adds a day or renews a level.
@@ -126,7 +126,7 @@ def supported(claim, rows):
              for row in rows if not is_weak(row)]
     broad = (len({name.casefold() for name in independent_sources(names)}) >= 2
              or any(row["grade"][:1] == "A" and not is_weak(row) for row in rows))
-    if claim >= 5 and len(days) >= 3 and broad:
+    if claim >= 5 and len(days) >= 4 and broad:   # "most days of the past week"
         return 5
     if claim >= 4 and len(days) >= 2 and broad:
         return 4
@@ -449,11 +449,12 @@ def build_prompt(evidence, keys=THEATRE_IDS):
         "Rate each theatre from 1 to 5 against these criteria, using only its numbered reports.\n"
         f"{table}\n"
         "Rules: rate only what is happening inside the area the theatre covers. Ignore spillover, price effects, "
-        "statements, anniversaries and wars in other theatres, even when a report mentions them. Take the highest "
+        "statements, anniversaries and wars in other theatres, even when a report mentions them. Routine policy, such as a yearly "
+        "budget, a minimum wage or a central bank meeting, is not a crisis. Take the highest "
         "level whose criterion is met by the reports you cite. Ordinary crime, accidents, business and diplomatic visits are "
         "not incidents. Drones or missiles intercepted over a state's territory "
         "count as strikes on it. A blockade, siege or occupation counts every day the reports show it still in force, "
-        "even with no new incident. Level 5 needs reports of fighting or strikes from at least three different days, level 4 from "
+        "even with no new incident. Level 5 needs reports of fighting or strikes from at least four different days, level 4 from "
         "at least two, so cite every report that shows it. A criterion needs at least one source graded B3 or "
         "better, or two independent sources; partisan or state media alone cannot raise a level.\n"
         f"{ESTIMATE_RULE}\n"

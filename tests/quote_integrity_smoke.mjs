@@ -52,7 +52,7 @@ try {
     await page.locator("#tape [data-kpi=jkm]").filter({hasText:"Asian LNG (JKM)"}).waitFor();
     assert.match(await page.locator("#tape [data-kpi=hormuz]").textContent(),/Nov 2026/);
     assert.doesNotMatch(await page.locator("#tape [data-kpi=egp]").textContent(),/monthly/i);
-    assert.match(await page.locator("#tape [data-kpi=strikes]").textContent(),/Ships struck[\s\S]*1–14 Dec/);
+    assert.match(await page.locator("#tape [data-kpi=strikes]").textContent(),/Attacks near Hormuz[\s\S]*1–14 Dec/);
     assert.equal(await page.locator("#tape [data-kpi=gccgdp]").count(),0);
     // The war-risk premium was last entered for July: over 30 days old, so it is not shown.
     assert.equal(await page.locator("#tape [data-kpi=warrisk]").count(),0);

@@ -321,7 +321,7 @@ class Models:
                 self.calls += 1
                 data = post_json(OPENROUTER_URL, payload, {
                     "Authorization": f"Bearer {self.openrouter_key}",
-                    "HTTP-Referer": SITE, "X-Title": "MENA Risk Terminal"}, timeout=allowed)
+                    "HTTP-Referer": SITE, "X-Title": "MENA Monitor"}, timeout=allowed)
                 ai_usage.record(task, data.get("model") or model, "openrouter", data.get("usage"))
                 text, answered = reply_text(data)
                 if text.strip():

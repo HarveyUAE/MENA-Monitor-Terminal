@@ -79,13 +79,14 @@ class DecideTests(unittest.TestCase):
         self.assertIn("1.1 million barrels a day", prompt)
 
     def test_breadth_caps_a_claim(self):
-        days = lambda *n: [row(i, "B2", origin=o, title=f"Report {o}", published=ago(days=d)) for i, (o, d) in enumerate(zip("ABC", n), 1)]
+        days = lambda *n: [row(i, "B2", origin=o, title=f"Report {o}", published=ago(days=d)) for i, (o, d) in enumerate(zip("ABCD", n), 1)]
         level = lambda rows, top=5: self.decide(prior(2), claim(top, [r["id"] for r in rows]), rows)["level"]
-        self.assertEqual(level(days(0, 1, 2)), 5)
+        self.assertEqual(level(days(0, 1, 2, 3)), 5)
+        self.assertEqual(level(days(0, 1, 2)), 4)   # three days are not most of a week
         self.assertEqual(level(days(0, 1, 1)), 4)
         self.assertEqual(level(days(0, 0, 0)), 3)
         self.assertEqual(level(days(0, 1, 2), 4), 4)
-        one = days(0, 1, 2)
+        one = days(0, 1, 2, 3)
         for r in one:
             r["origin"], r["title"] = "Reuters", "Strike reported"
         self.assertEqual(level(one), 3)

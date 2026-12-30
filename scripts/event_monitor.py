@@ -92,8 +92,18 @@ def changed_key(*values):
     return hashlib.sha256(data.encode()).hexdigest()[:20]
 
 
+# "Houthis of the Caribbean" is about Cuba. A title set elsewhere needs a place on these routes too.
+ELSEWHERE = re.compile(r"\b(?:Cuba\w*|Caribbean|Venezuela\w*|Black Sea|Baltic|South China Sea|Taiwan\w*)\b", re.I)
+ON_ROUTE = re.compile(r"\b(?:Hormuz|Gulf|Red Sea|Bab el.Mandeb|Suez|Aden|Yemen|Iran\w*|Saudi|UAE|Oman)\b", re.I)
+
+
 def classify(title, summary="", official=False):
+    if ELSEWHERE.search(title) and not ON_ROUTE.search(title):
+        return ""
     context = title + " " + summary
+    # A bill that would name a state an enemy "designates" too, and adds nothing to a sanctions list.
+    if not official and re.search(r"\bbill\b|\benemy (?:state|country|entity)\b", title, re.I) and not re.search(r"\bsanction\w*|\bOFAC\b", title, re.I):
+        title = re.sub(r"\bdesignat\w*", "", title, flags=re.I)
     if SANCTIONS.search(title) and GULF.search(context):
         return "sanctions"
     if official or MARITIME.search(title) or HORMUZ.search(title) and MARITIME.search(summary):
@@ -447,7 +457,9 @@ def collect_snapshot(snapshot_path, *, now=None, broad=None):
     carried = defaultdict(list)
     for event in before:
         for row in event["reports"]:
-            carried[row["source"]].append(row)
+            if row.get("kind") == "official" or not re.search(r"designat", row["title"], re.I) and not ELSEWHERE.search(row["title"]) \
+                    or classify(row["title"], row.get("excerpt") or ""):   # kept under an earlier rule, and off the topic by this one
+                carried[row["source"]].append(row)
     older_status = previous.get("sources", {})
 
     def run(key):

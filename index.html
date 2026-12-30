@@ -30,12 +30,12 @@ if(!window.claude && /^https?:$/.test(location.protocol) && window.fetch && wind
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="MENA Risk Terminal. Graded, sourced risk monitor for the Gulf and wider MENA.">
+<meta property="og:image:alt" content="MENA Monitor. Graded, sourced risk monitor for the Gulf and wider MENA.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="MENA Monitor · Regional risk, markets and open sources">
 <meta name="twitter:description" content="Follow regional developments into shipping, energy and country risk. Check original sources and compare weekly vessel traffic.">
 <meta name="twitter:image" content="https://harveyuae.github.io/MENA-Monitor-Terminal/og-card.png">
-<meta name="twitter:image:alt" content="MENA Risk Terminal. Graded, sourced risk monitor for the Gulf and wider MENA.">
+<meta name="twitter:image:alt" content="MENA Monitor. Graded, sourced risk monitor for the Gulf and wider MENA.">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4efe6">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101314">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
@@ -58,7 +58,7 @@ html[data-settling][data-boot-view] #mainc::before,html[data-settling] .view.an-
 (function(){
   "use strict";
   var H=3600e3,D=24*H;
-  var THRESHOLDS={wire:30*60e3,records:2*H,snapshot:8*H,insight:24*H,sitassess:48*H,scenarios:48*H,briefs:48*H,scores:7*D,profiles:72*H,theatres:72*H,context:72*H,markets:72*H,reports:8*D,regwire:7*D,alerts:7*D};
+  var THRESHOLDS={wire:30*60e3,records:2*H,snapshot:8*H,insight:24*H,sitassess:48*H,scenarios:48*H,briefs:48*H,scores:7*D,profiles:6*D,theatres:72*H,context:6*D,markets:72*H,reports:8*D,regwire:7*D,alerts:7*D};
   var MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   var PIPE={automated:"Generated automatically from cited sources without human review."};
   function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(m){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]})}
@@ -101,7 +101,7 @@ html[data-settling][data-boot-view] #mainc::before,html[data-settling] .view.an-
 <meta name="mena-worker" content="https://mena-desk.mena-terminal.workers.dev">
 <meta name="mena-turnstile" content="">
 <!-- styles: situation.css map.css base.css terminal.css overlays.css reading.css theatre-guides.css changes.css tv.css compact.css news-nav.css story.css markets.css workspace.css news.css today-dense.css today-hub.css edition.css edition-today.css edition-news.css edition-analysis.css navigation-refine.css pulse.css redesign-news.css redesign-reader.css today-layout.css today-glance.css design-system.css compact-pages.css today-lead.css analysis-pages.css -->
-<link rel="stylesheet" href="site.css?v=b9c9be1d">
+<link rel="stylesheet" href="site.css?v=4bf6885f">
 <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -793,6 +793,7 @@ html[data-settling][data-boot-view] #mainc::before,html[data-settling] .view.an-
       <p><b>Who runs it.</b> It is maintained by the owner of the <a href="https://github.com/HarveyUAE/MENA-Monitor-Terminal" rel="noopener">public GitHub repository</a>, where every change to the code and the rules is recorded. Analysis, scores and briefs are written by an automated pipeline from cited sources and are not reviewed by a person before they publish.</p>
       <p><b>How fresh it is.</b> Market data comes in several times a day. Each figure shows its own date, and <a href="#method/freshness">Data freshness</a> flags anything late.</p>
       <p><b>How levels are set.</b> Each theatre takes the highest level whose written criterion is met, on dated reporting from a well-graded source or two independent ones. Only events inside the theatre count, and a level comes down after 5 days without its criterion. <a href="#method">Rules</a> lists every criterion.</p>
+      <p><b>Privacy.</b> There are no accounts, advertising or visitor analytics. Saved stories, notes, alert rules and settings stay in your browser. A question to Ask AI goes through this site’s server on Cloudflare to OpenAI or, as a backup, Google, whose own terms then apply. A search of the headline archive also goes to that server. It uses your network address to limit how many requests one visitor makes, and Cloudflare keeps short-lived technical logs. GitHub hosts the pages, and maps, video players and links load from other companies, which can see that you opened them.</p>
       <p><b>Follow it.</b> <a href="feed.xml">Atom feed</a> of material events and the daily brief, for any feed reader.</p>
     </div>
   </section>
@@ -814,7 +815,7 @@ html[data-settling][data-boot-view] #mainc::before,html[data-settling] .view.an-
 <li><b>News evidence.</b> Severity estimates consequences if the report is accurate. Explicit claim or allegation wording without casualties caps severity at 3. A state outlet can still report a Serious incident. Signal includes eligible events at 3–5 even when unverified. Automated brief and market summaries require separate source approval.</li>
 <li><b>Publisher coverage.</b> “Confirmed by N” counts independent reporting origins after grouping known wire copies and repeated reports. Multiple publishers can repeat one claim. Official records are labelled separately. Social leads do not count.</li>
 <li><b>Inside the theatre.</b> Only events in the area count. A price rise, a statement or a war next door does not raise a level.</li>
-<li><b>Breadth.</b> Level 4 needs reports from at least two days and level 5 from at least three, with two independent sources or an official record. A claim that falls short is lowered.</li>
+<li><b>Breadth.</b> Level 4 needs reports from at least two days of the past week and level 5 from at least four, with two independent sources or an official record. A claim that falls short is lowered.</li>
 <li><b>Chokepoint floor.</b> A theatre is never rated below the status of its chokepoint: Conditional 3, Restricted 4, Closed 5. The Gulf states lie on Hormuz or behind it, so none is rated more than one level below that minimum. Other criteria can raise the theatre above this minimum.</li>
 <li><b>Ship counts.</b> Theatre levels, chokepoint reviews and projections also weigh trackers’ estimates of ships, oil, gas and Fujairah loadings. These see only part of the traffic, so none of these moves on them alone.</li>
 <li><b>Coming down.</b> A level is lowered only after its criterion has not been met for 5 days, so one quiet day does not reset it.</li>
@@ -860,7 +861,7 @@ html[data-settling][data-boot-view] #mainc::before,html[data-settling] .view.an-
 <section class="view an-view" data-view="ask" hidden>
   <header class="workspace-head">
     <div class="analysis-nav"><p class="section-label">Ask AI</p></div>
-    <div class="workspace-title"><h1 tabindex="-1">Ask about the region and get an answer with its sources.</h1><p class="an-sub">Written by AI from the public sources on this site, with no human review. Do not enter confidential information.</p></div>
+    <div class="workspace-title"><h1 tabindex="-1">Ask about the region and get an answer with its sources.</h1><p class="an-sub">Written by AI from the public sources on this site, with no human review. Your question goes to OpenAI or Google to be answered, so do not enter confidential information. <a href="#method/about">Privacy</a></p></div>
   </header>
   <div class="grid">
     <div class="card ask c8">
@@ -985,7 +986,7 @@ html[data-settling][data-boot-view] #mainc::before,html[data-settling] .view.an-
 <link rel="preload" href="terminal-flow.js?v=9fe829bb" as="script">
 <link rel="preload" href="english-coverage.js?v=8c613f1a" as="script">
 <link rel="preload" href="changes.js?v=b710f7da" as="script">
-<link rel="preload" href="events.js?v=eb3173d7" as="script">
+<link rel="preload" href="events.js?v=345763e9" as="script">
 <link rel="preload" href="implications.js?v=041639d7" as="script">
 <link rel="preload" href="tv.js?v=9ac80b85" as="script">
 <link rel="preload" href="exposure.js?v=2e7c04e2" as="script">
@@ -1015,13 +1016,13 @@ html[data-settling][data-boot-view] #mainc::before,html[data-settling] .view.an-
 <link rel="preload" href="market-chart.js?v=fa30c90e" as="script">
 <link rel="preload" href="ask-evidence.js?v=b8051a03" as="script">
 <link rel="preload" href="scenario-review.js?v=23ba4f29" as="script">
-<link rel="preload" href="weekly-pack.js?v=9b825fd7" as="script">
+<link rel="preload" href="weekly-pack.js?v=a66842ed" as="script">
 <link rel="preload" href="market-observations.js?v=aaae49c6" as="script">
 <link rel="preload" href="commodities.js?v=186d6a1f" as="script">
 <link rel="preload" href="data-health.js?v=6a51c775" as="script">
 <link rel="preload" href="situation.js?v=363ee93f" as="script">
 <link rel="preload" href="map-data.js?v=fc071ce5" as="script">
-<link rel="preload" href="map.js?v=753abb6e" as="script">
+<link rel="preload" href="map.js?v=ef962526" as="script">
 <link rel="preload" href="today-hub.js?v=e02ac4f4" as="script">
 <link rel="preload" href="page-answers.js?v=9e428368" as="script">
 <link rel="preload" href="today-more.js?v=60bbf542" as="script">
@@ -1050,7 +1051,7 @@ html[data-settling][data-boot-view] #mainc::before,html[data-settling] .view.an-
 <script src="terminal-flow.js?v=9fe829bb"></script>
 <script src="english-coverage.js?v=8c613f1a"></script>
 <script src="changes.js?v=b710f7da" defer onerror="this.remove()"></script>
-<script src="events.js?v=eb3173d7" defer onerror="this.remove()"></script>
+<script src="events.js?v=345763e9" defer onerror="this.remove()"></script>
 <script src="implications.js?v=041639d7" defer onerror="this.remove()"></script>
 <script src="tv.js?v=9ac80b85" defer onerror="this.remove()"></script>
 <script src="exposure.js?v=2e7c04e2" defer onerror="this.remove()"></script>
@@ -1080,13 +1081,13 @@ html[data-settling][data-boot-view] #mainc::before,html[data-settling] .view.an-
 <script src="market-chart.js?v=fa30c90e"></script>
 <script src="ask-evidence.js?v=b8051a03"></script>
 <script src="scenario-review.js?v=23ba4f29"></script>
-<script src="weekly-pack.js?v=9b825fd7"></script>
+<script src="weekly-pack.js?v=a66842ed"></script>
 <script src="market-observations.js?v=aaae49c6"></script>
 <script src="commodities.js?v=186d6a1f"></script>
 <script src="data-health.js?v=6a51c775"></script>
 <script src="situation.js?v=363ee93f"></script>
 <script src="map-data.js?v=fc071ce5"></script>
-<script src="map.js?v=753abb6e"></script>
+<script src="map.js?v=ef962526"></script>
 <script src="today-hub.js?v=e02ac4f4"></script>
 <script src="page-answers.js?v=9e428368"></script>
 <script src="today-more.js?v=60bbf542"></script>
@@ -1179,7 +1180,7 @@ const COVERAGE_WORDS={"Multiple families":"several independent outlets","Single 
 window.menaCoverageWords=label=>COVERAGE_WORDS[label]||String(label||"");
 const sev=MenaCountryRisk.band;
 /* Country scores have one neutral hue, deeper as a country is weaker. The five risk colours stay with the 1 to 5 risk level. */
-const heatBg=v=>Number(v)>=1?`color-mix(in srgb,var(--data) ${Math.round(8+(Math.min(10,Number(v))-1)/9*40)}%,var(--panel))`:"var(--panel2)";
+const heatBg=v=>Number(v)>=1?`color-mix(in srgb,var(--data) ${Math.round(8+(Math.min(10,Number(v))-1)/9*35)}%,var(--panel))`:"var(--panel2)";
 const heatInk=()=>"var(--ink)";
 const fmtT=t=>{const d=new Date(t);if(!isFinite(d))return String(t||"");const m=(Date.now()-d)/6e4;if(m>=0&&m<60)return Math.max(1,Math.round(m))+"m";if(m>=0&&m<1440)return Math.round(m/60)+"h";return d.toLocaleDateString("en-GB",{day:"numeric",month:"short"})};
 /* Making a date formatter takes far longer than using one, and the same few dates are written over and over. */
@@ -1482,7 +1483,7 @@ function route(){
     $("aboutCard").hidden=section!=="about";
     $("dataUpdates").hidden=section!=="freshness";
     $("dataUpdates").open=section==="freshness";
-    $("feedCard").hidden=section!=="freshness"||!reg;
+    $("feedCard").hidden=section!=="freshness"||!auditShown();
     $("marketSourceDirectory").hidden=section!=="sources";
     $("marketSourceDirectory").open=section==="sources";
     document.querySelectorAll('[data-view="method"] .news-modes a').forEach(a=>{
@@ -1571,7 +1572,7 @@ const basisPill=id=>lvl(id).basis==="structural"?`<span class="pill struct" titl
 
 /* ---------- overview ---------- */
 function renderSignals(){const el=$("signals");if(!el)return;const s=arr(snap?.signals).slice(0,4);el.innerHTML=s.length?s.map((x,i)=>{const n=Math.max(1,Math.min(5,Number(x.level)||3));return `<li><button class="sig" data-url="${esc(safeUrl(x.url)||"")}" data-title="${esc(x.text)}"><span class="lv" style="background:${RC[n]};color:${RI[n]}" aria-label="Level ${n}">${n}</span><span>${esc(x.text)}</span></button></li>`}).join(""):`<li class="empty">No signals yet.</li>`}
-const KSHORT={brent:"Brent futures",hormuz:"Hormuz transits",strikes:"Ships struck",warrisk:"War-risk premium",jkm:"Asian LNG (JKM)",egp:"EGP per USD",irr:"Iran rial (open)",gccgdp:"GCC GDP 2026"};
+const KSHORT={brent:"Brent futures",hormuz:"Hormuz transits",strikes:"Attacks near Hormuz",warrisk:"War-risk premium",jkm:"Asian LNG (JKM)",egp:"EGP per USD",irr:"Iran rial (open)",gccgdp:"GCC GDP 2026"};
 function marketLabel(x,labels=MK_LAB){
   // The Hormuz tile follows its source: IMF PortWatch counts every ship, older desk figures counted tankers only.
   if(x.id==="hormuz")return /portwatch/i.test(x.source||"")?"Hormuz, ships with signals on":x.label||labels.hormuz;
@@ -1967,7 +1968,8 @@ function renderDataUpdates() {
     ["#theatres","Regional risk assessment","Assessed",regionalStamp(),MenaProv.THRESHOLDS.snapshot,"Intraday"],
     ...Object.entries(scenSets).map(([id,set])=>["#scenarios?set="+encodeURIComponent(id),SCSHORT[id]||set.title,"Assessed",set.asOf,2*DAY,"Daily assessment target"]),
     ["#scorecards","Country scores","Assessed",score?.asOf,MenaProv.THRESHOLDS.scores,"Every five days"],
-    ["#countries","Country profiles","Oldest profile",Object.values(profiles).map(row=>Date.parse(row.asOf)).filter(Number.isFinite).sort((a,b)=>a-b).map(t=>new Date(t).toISOString().slice(0,10))[0],Infinity,"As reviewed"],
+    ["#countries","Country profiles","Oldest profile",Object.values(profiles).map(row=>Date.parse(row.asOf)).filter(Number.isFinite).sort((a,b)=>a-b).map(t=>new Date(t).toISOString().slice(0,10))[0],MenaProv.THRESHOLDS.profiles,"Every four days"],
+    ["#scenarios","Scenario analysis","Oldest text",Object.values(scenSets).map(set=>set.textAssessedAt).filter(Boolean).sort()[0],4*DAY,"Every two days"],
     ["#countries","Country economy figures","IMF outlook",imfData&&imfData.vintage+"-01",Infinity,"April and October"],
     ["#markets","Gulf equities","Latest close",latestEquityDate(),4*DAY,"As sourced"],
     ["#markets","Commodities","Source check",commodityCheckedAt,30*HOUR,"Twice daily; observation dates vary"],
@@ -2551,7 +2553,7 @@ function marketObservation(id,now=Date.now()){
     frequency:k?.frequency||(id==="hormuz"&&transitAverage(k)?"7-day average":"Published snapshot")
   },now);
   if(value==null&&k?.value!=null&&/[0-9]/.test(k.value))return {...observation,status:"Estimate or bound",usable:false};
-  if(id==="strikes"&&value!=null&&!/^tanker strikes\/month$/i.test(k.unit||""))
+  if(id==="strikes"&&value!=null&&k.unit!=="attack reports/30 days")
     return {...observation,status:"Incompatible period or unit",usable:false};
   return observation;
 }
@@ -2779,9 +2781,12 @@ $("scJump").addEventListener("click",event=>{
   card?.focus({preventScroll:true});
   card?.scrollIntoView({block:"start"});
 });
+/* A Google News address names no publisher: the resolved page does, or the report on the wire, and otherwise the link says only that it is a report. */
+window.menaLinkHost=url=>{const host=new URL(publisherFor(url)||url,location.href).hostname.replace(/^www\./,"");
+  return host!=="news.google.com"?host:outletName(news.find(row=>row.url===url)||{source:"Report"})};
 function evidenceLinks(urls){
   return [...new Set(arr(urls).filter(u=>safeUrl(u)))].map(u=>
-    '<a class="fn" target="_blank" rel="noopener noreferrer" href="'+esc(u)+'">'+esc(new URL(u,location.href).hostname.replace(/^www\./,""))+' ↗</a>').join(" ");
+    '<a class="fn" target="_blank" rel="noopener noreferrer" href="'+esc(u)+'">'+esc(window.menaLinkHost(u))+' ↗</a>').join(" ");
 }
 function statusReports(sign){
   const evidence=sign?.statusEvidence,review=Date.parse(evidence?.reviewedAt);
@@ -4459,7 +4464,7 @@ const S=[["Reliable news: wires and global",[["Reuters Middle East","https://www
 ["Geoeconomics, energy and shipping",[["Oxford Institute for Energy Studies","https://www.oxfordenergy.org","Oil and gas"],["Columbia CGEP","https://www.energypolicy.columbia.edu","Energy geopolitics"],["KAPSARC","https://www.kapsarc.org","Saudi energy research"],["PIIE","https://www.piie.com","Trade, sanctions, finance"],["IMF Regional Outlook","https://www.imf.org/en/Publications/REO/MECA","Growth, breakevens"],["World Bank MENA","https://www.worldbank.org/en/region/mena","Economic updates"],["IEA Oil Market Report","https://www.iea.org/topics/oil-market-report","Balances"],["S&P Global Commodity Insights","https://www.spglobal.com/energy/en/","Platts prices, shipping"],["Lloyd's List Intelligence","https://www.lloydslistintelligence.com","Hormuz briefs"],["Kpler","https://www.kpler.com","Cargo flows"],["TankerTrackers","https://tankertrackers.com","Iranian exports"],["Windward","https://windward.ai","Maritime risk"],["Global SWF","https://globalswf.com","Sovereign funds"]]],
 ["Data, maps and advisories",[["IMF PortWatch","https://portwatch.imf.org","Strait and canal transits"],["NASA Earth Observatory","https://visibleearth.nasa.gov/collection/1484/blue-marble","Land colour (Blue Marble) and night lights (Black Marble, 2012) on the Today map"],["Terrain Tiles","https://registry.opendata.aws/terrain-tiles/","Height and sea depth on the Today map (SRTM, GMTED2010, ETOPO1 and others)"],["Natural Earth","https://www.naturalearthdata.com","Coastlines and borders on the Today map"],["ACLED","https://acleddata.com","Conflict events"],["CrisisWatch","https://www.crisisgroup.org/crisiswatch","Monthly tracker"],["UKMTO / JMIC","https://www.ukmto.org","Maritime advisories"],["US travel advisories","https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories.html","State Department levels, 1 to 4"],["UK travel advice","https://www.gov.uk/foreign-travel-advice","Foreign Office. Contains public sector information licensed under the Open Government Licence v3.0"],["Canadian travel advice","https://travel.gc.ca/travelling/advisories","Contains information licensed under the Open Government Licence – Canada"],["German travel advice","https://www.auswaertiges-amt.de/de/ReiseUndSicherheit","Source: Auswärtiges Amt (Federal Foreign Office), open data; summarised here from the German"],["US embassy alerts","https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories.html","Security alerts from the embassies' own pages"],["US CDC travel health notices","https://wwwnc.cdc.gov/travel/notices","Outbreaks by country"],["CRS reports","https://www.congress.gov/crs-products","US congressional research"],["The Spectator Index","https://bsky.app/profile/spectatorindexen.bsky.social","Rapid-fire global & MENA breaking alerts (Bluesky RSS). Tracked as uncorroborated leads; excluded from newsroom confirmation."],["World Monitor","https://www.worldmonitor.app","Unvetted aggregator: situational awareness only"]]],
 ["US economic statecraft",[["OFAC recent actions","https://ofac.treasury.gov/recent-actions","US designations"],["BIS export controls","https://www.bis.gov","Technology controls"]]]];
-let reg=null;function renderFeeds(){if(later("method",renderFeeds))return;if(!reg){$("feedCard").hidden=true;return}$("feedCard").hidden=location.hash!=="#method/freshness";const S0=arr(reg.sources);const ok=S0.filter(s=>String(s.status)==="200"&&(s.items_found||0)>0);$("feedSum").textContent=`${reg.generated?gulfTime(reg.generated):"Date unavailable"} · ${ok.length}/${S0.length} returned items`;$("feedTable").innerHTML=`<thead><tr><th>Source</th><th>Type</th><th>Status</th><th>Notes</th></tr></thead><tbody>${[...S0].sort((a,b)=>(String(b.status)==="200")-(String(a.status)==="200")).map(s=>`<tr><td><b>${esc(s.source)}</b></td><td><span class="label">${esc(s.label||"")}</span></td><td>${String(s.status)==="200"&&(s.items_found||0)>0?'<span class="pill ok">Returned items</span>':`<span class="pill absent">${String(s.status)==="200"?"Empty":esc(s.status||"—")}</span>`}</td><td class="mute t-meta">${esc(String(s.notes||"").slice(0,120))}</td></tr>`).join("")}</tbody>`;$("feedX").textContent=reg.x?.summary?"X (Twitter): "+reg.x.summary:""}
+let reg=null;const auditShown=()=>reg&&MenaProv.stale("regwire",reg.generated)!=="dated";function renderFeeds(){if(later("method",renderFeeds))return;if(!auditShown()){$("feedCard").hidden=true;return}$("feedCard").hidden=location.hash!=="#method/freshness";const S0=arr(reg.sources);const ok=S0.filter(s=>String(s.status)==="200"&&(s.items_found||0)>0);$("feedSum").textContent=`${reg.generated?gulfTime(reg.generated):"Date unavailable"} · ${ok.length}/${S0.length} returned items`;$("feedTable").innerHTML=`<thead><tr><th>Source</th><th>Type</th><th>Status</th><th>Notes</th></tr></thead><tbody>${[...S0].sort((a,b)=>(String(b.status)==="200")-(String(a.status)==="200")).map(s=>`<tr><td><b>${esc(s.source)}</b></td><td><span class="label">${esc(s.label||"")}</span></td><td>${String(s.status)==="200"&&(s.items_found||0)>0?'<span class="pill ok">Returned items</span>':`<span class="pill absent">${String(s.status)==="200"?"Empty":esc(s.status||"—")}</span>`}</td><td class="mute t-meta">${esc(String(s.notes||"").slice(0,120))}</td></tr>`).join("")}</tbody>`;$("feedX").textContent=reg.x?.summary?"X (Twitter): "+reg.x.summary:""}
 S.forEach(([title],i)=>$("sourceGroup").add(new Option(title,i)));
 function renderS(){if(later("method",renderS))return;
   const terms=$("sq").value.toLowerCase().trim().split(/\s+/).filter(Boolean);
@@ -4488,7 +4493,7 @@ async function chartPng0(el,title,sourceLine,asOf){let svgs=[...el.querySelector
   for(const s of svgs){const c=inlineSvg(s);c.setAttribute("width",s.clientWidth);c.setAttribute("height",s.clientHeight);if(!c.getAttribute("xmlns"))c.setAttribute("xmlns","http://www.w3.org/2000/svg");const xml=new XMLSerializer().serializeToString(c);const img=new Image();await new Promise((res,rej)=>{img.onload=res;img.onerror=rej;img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(xml)});g.drawImage(img,pad,y,s.clientWidth,s.clientHeight);y+=s.clientHeight+6}
   if(s0tmp){s0tmp.remove();s0tmp=null}
   g.fillStyle=resolveCol("var(--mute)");g.font="11px system-ui, sans-serif";g.fillText((sourceLine||"Source: MENA Monitor, regional assessment based on cited public sources")+" · accessed "+new Date().toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})+" · MENA Monitor",pad,H-16);
-  const blob=await new Promise(r=>cv.toBlob(r,"image/png"));if(!downloads){toast("Downloads aren't available in this view");return}try{await downloads.save({filename:`MENA-Risk-Terminal-${title.replace(/[^a-z0-9]+/gi,"-").toLowerCase()}-${calendarDate(new Date())}.png`,data:blob})}catch(e){if(!["cancelled","dismissed"].includes(e?.code))toast("Download not completed")}}
+  const blob=await new Promise(r=>cv.toBlob(r,"image/png"));if(!downloads){toast("Downloads aren't available in this view");return}try{await downloads.save({filename:`MENA-Monitor-${title.replace(/[^a-z0-9]+/gi,"-").toLowerCase()}-${calendarDate(new Date())}.png`,data:blob})}catch(e){if(!["cancelled","dismissed"].includes(e?.code))toast("Download not completed")}}
 const PNG={map:[()=>$("map"),"MENA risk map","Theatre levels and chokepoint status: MENA Monitor analysis"],ranges:[()=>$("ranges"),"Market ranges by scenario","Scenario estimate for end-Feb 2027; dashed line = last reading"],scHist:[()=>$("scHistBox"),"Scenario probabilities over time","MENA Monitor analysis log"],radar:[()=>$("radar"),"Country score","MENA Monitor, automated. 1 strong to 10 weak; the line marks the average"],cmpRadar:[()=>$("cmpRadar"),"Country score comparison","MENA Monitor, automated. 1 strong to 10 weak"],scoreHist:[()=>$("scoreHistBox"),"Country scores over time","MENA Monitor, automated. 1 strong to 10 weak"]};
 document.addEventListener("click",e=>{const b=e.target.closest("[data-png]");if(!b)return;const p=PNG[b.dataset.png];if(!p)return;let title=p[1];if(b.dataset.png==="radar")title+=": "+$("profT").textContent;chartPng(p[0](),title,p[2]).catch(()=>toast("Could not export the chart"))});
 
@@ -4546,7 +4551,7 @@ exportDialog.addEventListener("click",event=>{
 bindDeskDialog(exportDialog,closeExport);
 const dateTag=()=>calendarDate(new Date());
 async function saveFile(name,blob){if(!downloads){toast("Downloads aren't available in this view.");return}try{await downloads.save({filename:name,data:blob})}catch(err){if(!["cancelled","dismissed"].includes(err?.code))toast("Download not completed")}}
-async function exportPack(kind){toast("Building the "+(kind==="pdf"?"PDF":"deck")+"…");try{await window.MenaPricesReady;const data=packData();const blob=kind==="pdf"?await buildPdf(data):await buildPptx(data);await saveFile(`MENA-Risk-Terminal-weekly-pack-${dateTag()}.${kind}`,blob)}catch(err){console.error("Weekly pack export failed",err);toast("Could not build the file.")}}
+async function exportPack(kind){toast("Building the "+(kind==="pdf"?"PDF":"deck")+"…");try{await window.MenaPricesReady;const data=packData();const blob=kind==="pdf"?await buildPdf(data):await buildPptx(data);await saveFile(`MENA-Monitor-weekly-pack-${dateTag()}.${kind}`,blob)}catch(err){console.error("Weekly pack export failed",err);toast("Could not build the file.")}}
 function packData(){
   reconcileRanges();
   const b=briefs[0]||{},r=reports[0]||{},now=Date.now();
@@ -4616,7 +4621,7 @@ $("onePager").addEventListener("click",async()=>{
   const model=MenaCountryBrief.snapshot({release:score,id:selC,iran:scenSets.iran,snap,now:Date.now(),
     format:MenaProv.fmtFull,stale:MenaProv.stale,assessment:MenaProv.assessment,terminalSource,safeUrl,risk:MenaCountryRisk});
   if(!model)return toast("Country assessment unavailable");
-  const filename=`MENA-Risk-Terminal-${model.name.replace(/\s+/g,"-")}-one-pager-${dateTag()}.pdf`;
+  const filename=`MENA-Monitor-${model.name.replace(/\s+/g,"-")}-one-pager-${dateTag()}.pdf`;
   toast("Building one-pager…");
   try{
     await loadJs("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js");
@@ -4781,10 +4786,12 @@ function renderPeriod(){
 }
 function renderToday(){window.MenaChanges?.setAbove?.(listedStories());renderPeriod();renderTodayStatus();renderTodayNext();window.MenaTodayMore?.render({lvl,lv,RN,regionalStamp,menaDeskNone,curView,briefs,dubaiISO,briefIdentity,confChip,latestBreachedAlerts,todayChanges})}
 
+/* A link to one country or theatre carries its name into the tab, a bookmark or a shared link. */
+const placeOf=view=>{const id=location.hash.slice(1).split(/[/?]/)[1]||"";return view==="scorecards"?CNAME[id.toUpperCase()]:view==="theatres"?TM[id]?.[1]:""};
 function updateTabTitle(){
   const view=curView(), group=workspaceFor(view);
   const section=group?.sections?.find(([id])=>id===view)?.[1];
-  const name=view==="method"?$("methodHeading").textContent:view==="event"?"Event coverage":
+  const name=view==="method"?({about:"About",freshness:"Data freshness",sources:"Sources"}[methodSection]||"Methodology"):placeOf(view)?placeOf(view):view==="event"?"Event coverage":
     section||group?.label||MORE_VIEWS.find(([id])=>id===view)?.[1]||"Today";
   document.title=(todayChanges&&!firstVisit?"("+todayChanges+") ":"")+name+" · MENA Monitor";
 }
@@ -5392,7 +5399,7 @@ async function briefPdf(){const b=curBrief();if(!b)return;toast("Building brief 
   if(arr(b.watch).length){h2("Watch in the next 72 hours");b.watch.forEach(x=>text("- "+x,10,{after:2}))}
   if(arr(b.questions).length){h2("Open questions");b.questions.forEach((x,i)=>text(`${i+1}. ${x}`,10,{after:2}))}
   if(arr(b.sources).length){h2("Sources");b.sources.forEach((s,i)=>text(`[${i+1}] ${s.t} - ${s.url||""}`,8.5,{color:[10,111,122],after:1}))}
-  K.foot();await saveFile(`MENA-Risk-Terminal-brief-${b.date}.pdf`,doc.output("blob"))}catch(e){toast("Could not build the brief PDF")}}
+  K.foot();await saveFile(`MENA-Monitor-brief-${b.date}.pdf`,doc.output("blob"))}catch(e){toast("Could not build the brief PDF")}}
 const EXL={high:5,medium:3,low:2,none:1,hurt:5,mixed:3,benefits:1};
 const exTile=(lab,s,ev)=>{
   const when=ev?.basisAt;

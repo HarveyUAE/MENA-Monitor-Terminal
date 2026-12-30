@@ -231,3 +231,13 @@ class EventMonitorTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_a_story_set_elsewhere_is_not_a_story_on_these_routes():
+    import event_monitor as m
+    assert m.classify("‘Houthis of the Caribbean’: Could Cuba threaten shipping as the US claims?") == ""
+    assert m.classify("Israeli former PM Bennett submits bill to designate Qatar as ‘enemy state’") == ""
+    assert m.classify("US designates Houthi leaders as terrorists") == "sanctions"
+    assert m.classify("Venezuela tanker reroutes to Red Sea after Houthi threat") == "redsea"
+    for title in ("OFAC designates Iran oil traders", "US designates Houthi financiers", "EU designates IRGC-linked firms over Iran drones"):
+        assert m.classify(title) == "sanctions"

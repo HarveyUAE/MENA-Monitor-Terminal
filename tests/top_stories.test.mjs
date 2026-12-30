@@ -93,6 +93,16 @@ test("the main developments drop a plain repeat and never a second attack", () =
   const { MenaEvents: events } = modules(), now = new Date().toISOString();
   const main = (...rows) => events.main(rows.map(([title, relatedEvents = []], i) => ({ title, relatedEvents, eventId: "e" + i, key: "k" + i, theatre: "redsea", first: now, last: now, severity: 4 })), 10).length;
   assert.equal(main(["Saudi air defences intercept Houthi drones over Riyadh"], ["Saudi Arabia's air defences intercept Houthi drones over Riyadh"]), 1);
+  assert.equal(main(["Iran accuses Israel of assassinating scientist"], ["Iranian scientist was assassinated by Israel, Tasnim news agency reports"]), 1, "one killing");
+  assert.equal(main(["Iran accuses Israel of assassinating scientist"], ["Iranian general was assassinated by Israel, Tasnim news agency reports"]), 2, "two victims");
+  assert.equal(main(["Iran accuses Israel of assassinating scientist"], ["Second Iranian scientist assassinated in Isfahan"]), 2, "a second killing");
+  assert.equal(main(["Houthis say they attacked four sites across Saudi Arabia"], ["'Siege for a siege': Houthis claim four attacks on Saudi infrastructure, vow to continue strikes"]), 1, "one claim");
+  assert.equal(main(["Houthis say they attacked four sites across Saudi Arabia"], ["Houthis claim two attacks on Saudi ports"]), 2, "two claims");
+  assert.equal(main(["Houthis claim three attacks on tankers in Red Sea"], ["Houthis say three strikes hit Sanaa airport"]), 2, "attacks by them and on them");
+  assert.equal(main(["Houthis claim three attacks on Saudi ports"], ["Houthis say three Saudi strikes hit Sanaa airport"]), 2, "attacks by them and on them");
+  assert.equal(main(["Vehicle Carrier Ablaze After Attack Off UAE Coast"], ["Projectile hits vehicle carrier in Gulf of Oman, UKMTO says"]), 1, "one car carrier");
+  assert.equal(main(["Tanker ablaze after attack off UAE coast"], ["Projectile hits tanker in Gulf of Oman, UKMTO says"]), 2, "tankers are many");
+  assert.equal(main(["US-Iran war: What UAE residents need to know today (Dec. 30, 2026) as tanker attacks spread"], ["Houthi drone downed near Riyadh as fighting intensifies"]), 1, "a guide is no development");
   assert.equal(main(["Houthi drone strike hits power station in Jeddah"], ["Houthi drone strike hits power station in Riyadh"]), 2, "two cities");
   assert.equal(main(["Seven killed in Saudi strike on Taiz, Yemen"], ["Seven killed in Saudi strike on Sanaa, Yemen"]), 2, "the same toll in two cities");
   assert.equal(main(["Houthi drone downed near Riyadh as fighting intensifies"], ["Saudi air strikes target Houthis in Taiz", ["e0"]]), 2, "linked, but two events");

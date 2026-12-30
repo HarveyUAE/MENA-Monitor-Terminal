@@ -28,7 +28,7 @@ const PAGES = [
   ['markets', '#markets/chokepoints', '#cpLadder .cprow', 3],
   ['markets', '#markets/breakevens', '#mkBreakeven .fiscal-country', 5],
   ['reports', '#reports', '#rfeed > li.item', 5],
-  ['method', '#method/freshness', '#feedTable tr', 5],
+  ['method', '#method/freshness', '#dataUpdateRows tr', 10],
   ['tv', '#tv', '#tvTable tbody tr', 5],
   ['tv', '#tv', '#tvDir tbody tr', 5],
 ];

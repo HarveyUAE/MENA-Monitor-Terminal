@@ -1,6 +1,6 @@
 import {recordEdition,searchHistory} from "./history.js";
 import {takeQuestion,questionsToday,takeSearch,addSearchRows} from "./quota.js";
-// MENA Risk Terminal edge worker (Cloudflare Workers, no dependencies).
+// MENA Monitor edge worker (Cloudflare Workers, no dependencies).
 //
 // Routes (all GET unless noted; every response carries CORS for ALLOWED_ORIGIN):
 //   /health                       status, which optional features are configured, and the last cron dispatch result

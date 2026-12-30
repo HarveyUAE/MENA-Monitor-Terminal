@@ -1818,7 +1818,7 @@
     if (!style?.layers || !isActive()) throw Error("Map style unavailable");
     map = new maplibregl.Map({container:"mapCanvas", style,
       ...opts, minZoom:1.5, maxZoom:12,
-      attributionControl:{compact:true, customAttribution:"Risk scores, wire and incidents: MENA Risk Terminal · USGS · NASA EONET"}});
+      attributionControl:{compact:true, customAttribution:"Risk scores, wire and incidents: MENA Monitor · USGS · NASA EONET"}});
     $("mapHome").hidden = false;
     map.addControl(new maplibregl.NavigationControl({showCompass:false}), "bottom-right");
     collapseAttribution();

@@ -184,6 +184,9 @@ jobs:
         run: python scripts/issuer_coverage.py || rm -f data/issuer-coverage.json
       - name: Keep the brief's scenario odds and the Hormuz tile in step with their sources
         run: python scripts/brief_odds.py
+      - name: Keep the ship attack count, scenario price indicators and market ranges current (no model)
+        continue-on-error: true
+        run: python scripts/live_readings.py
       - name: Label published texts that the news has overtaken
         continue-on-error: true
         env:
