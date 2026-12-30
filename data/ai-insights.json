@@ -1,87 +1,82 @@
 {
  "version": 1,
- "generatedAt": "2026-12-30T06:31:38Z",
- "expiresAt": "2026-12-30T09:31:38Z",
+ "generatedAt": "2026-12-30T10:30:55Z",
+ "expiresAt": "2026-12-30T13:30:55Z",
  "model": "openai/gpt-6-luna",
  "cards": {
   "watch": {
-   "headline": "Iraq’s arms-control pledge faces a test of implementation",
+   "headline": "Iraq’s disarmament track advances as Syria-Israel talks remain undated",
    "what": {
-    "text": "Asharq Al-Awsat reports Kataib Hezbollah reaffirmed support for an arms-control pact; IraqiNews reports Iran is boosting the group despite Iraq’s disarmament demands.",
+    "text": "Shafaq News reports Iraq is nearing completion of faction disarmament, with two factions remaining; The New Arab reports no date has been set for Syria-Israel talks.",
     "refs": [
      0,
-     3
+     1
     ]
    },
    "why": {
-    "text": "If backing for the pact does not translate into disarmament steps, Baghdad’s effort to control armed groups could face a credibility test.",
+    "text": "If disarmament advances while talks remain unscheduled, regional security progress may depend more on domestic enforcement than near-term diplomacy.",
     "refs": [
      0,
-     3
+     1
     ]
    },
    "watch": {
-    "text": "Watch for an Iraqi government disarmament decision or a further statement from Kataib Hezbollah; either would test whether stated support leads to action.",
+    "text": "Watch for an Iraqi update on the remaining factions and any announcement of a date or format for Syria-Israel talks.",
     "refs": [
      0,
-     3
+     1
     ]
    }
   },
   "markets": {
-   "headline": "Oil-price reaction weighs inventory news against regional risk",
+   "headline": "Fujairah vessel strike puts Gulf shipping operations in focus",
    "what": {
-    "text": "OilPrice reported oil prices slipped as a large US crude build overshadowed Houthi attacks.",
+    "text": "Anadolu, citing UKMTO, reports a vehicle carrier was hit by a projectile and caught fire off Fujairah.",
     "refs": [
-     2
+     2,
+     3
     ]
    },
    "why": {
-    "text": "If inventory concerns continue to outweigh Mehr’s report of tanker fires east of Hormuz, regional shipping risk may have less influence on oil pricing; further incidents could change that balance.",
+    "text": "If the incident prompts added caution or routing changes, Gulf transit times and freight costs could face pressure; the reports do not establish any disruption.",
     "refs": [
-     1,
-     2
+     2,
+     3
     ]
    },
    "watch": {
-    "text": "Watch for the next US stockpile update and any further Hormuz incident notices; these would test whether inventory news or shipping risk is weighing more heavily.",
+    "text": "Watch for a follow-up UKMTO notice or carrier update on the vessel’s status and any operational effects.",
     "refs": [
-     1,
-     4
+     2,
+     3
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://english.aawsat.com/node/5358348",
-   "title": "Iraq’s Kataib Hezbollah Reaffirms Backing for Arms Control Pact",
-   "publisher": "Asharq Al-Awsat",
-   "publishedAt": "2026-12-30T06:15:30Z"
+   "url": "https://shafaq.com/en/Security/Iraq-nears-disarmament-completion-with-only-two-factions-remaining",
+   "title": "Iraq nears disarmament completion with only two factions remaining",
+   "publisher": "Shafaq News",
+   "publishedAt": "2026-12-30T10:05:06Z"
   },
   {
-   "url": "https://en.mehrnews.com/news/250473/3-more-violating-oil-tankers-catch-fire-in-east-Hormuz",
-   "title": "3 more violating oil tankers catch fire in east Hormuz",
-   "publisher": "Mehr News",
-   "publishedAt": "2026-12-30T06:06:29Z"
+   "url": "https://www.newarab.com/news/us-envoy-tom-barrack-says-no-date-set-syria-israel-talks",
+   "title": "US envoy Tom Barrack says no date set for Syria-Israel talks",
+   "publisher": "The New Arab",
+   "publishedAt": "2026-12-30T09:56:38Z"
   },
   {
-   "url": "https://oilprice.com/Latest-Energy-News/World-News/Oil-Prices-Slip-as-Massive-US-Crude-Build-Overshadows-Houthi-Attacks.html",
-   "title": "Oil Prices Slip as Massive U.S. Crude Build Overshadows Houthi Attacks",
-   "publisher": "OilPrice",
-   "publishedAt": "2026-12-30T06:00:00Z"
+   "url": "https://www.aa.com.tr/en/middle-east/vehicle-carrier-hit-by-projectile-catches-fire-off-uae-s-fujairah-ukmto/4175550",
+   "title": "Vehicle carrier hit by projectile, catches fire off UAE’s Fujairah: UKMTO",
+   "publisher": "Anadolu Agency",
+   "publishedAt": "2026-12-30T09:06:10Z"
   },
   {
-   "url": "https://www.iraqinews.com/iraq/iran-boosts-kataib-hezbollah-despite-iraqs-disarmament-demands/",
-   "title": "Iran boosts Kataib Hezbollah despite Iraq’s disarmament demands",
-   "publisher": "IraqiNews",
-   "publishedAt": "2026-12-30T05:55:11Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPYWVYdEthQ2VLSmltTnZKdWpyTDRqUVlqTkt0V0tGU25EZ2tWdHI2NHJCQUs4Z2JuQUg0Q3IzTjdSdmJMRURESTZ5c1VyMjFzMFMxSnctZGtLa3hhczdnV0VrWERJdi0xSnFJZ0liRzVZcHpUb2N4cEw2NDhPdTA5dUtJVVZPNTBEVUViRndaSXd6akZxTEp4M3FGWXA2aEFjb0tnUVNhM0d3NnhDU2lZTGpyYTM5eWVDVWNN?oc=5",
-   "title": "Oil falls more than 1% as US stockpiles rise",
-   "publisher": "Reuters (via Google News)",
-   "publishedAt": "2026-12-30T04:41:48Z"
+   "url": "https://www.ukmto.org/recent-incidents#925fe33c-41ff-46c9-b8c1-16503faf7006",
+   "title": "UKMTO #281 · Attack · Gulf of Oman",
+   "publisher": "UKMTO",
+   "publishedAt": "2026-12-30T09:00:18Z"
   }
  ]
 }
