@@ -1,82 +1,87 @@
 {
  "version": 1,
- "generatedAt": "2026-12-30T10:30:55Z",
- "expiresAt": "2026-12-30T13:30:55Z",
+ "generatedAt": "2026-12-30T12:31:01Z",
+ "expiresAt": "2026-12-30T15:31:01Z",
  "model": "openai/gpt-6-luna",
  "cards": {
   "watch": {
-   "headline": "Iraq’s disarmament track advances as Syria-Israel talks remain undated",
+   "headline": "Lebanon roadblocks and Iraq militia integration put state control in focus",
    "what": {
-    "text": "Shafaq News reports Iraq is nearing completion of faction disarmament, with two factions remaining; The New Arab reports no date has been set for Syria-Israel talks.",
+    "text": "Anadolu Agency reports Hezbollah supporters blocked roads in Beirut; Iran International reports Iraq is moving to absorb Kataib Hezbollah into state forces.",
     "refs": [
      0,
-     1
+     2
     ]
    },
    "why": {
-    "text": "If disarmament advances while talks remain unscheduled, regional security progress may depend more on domestic enforcement than near-term diplomacy.",
+    "text": "If both developments persist, authorities could face harder choices balancing public access and militia integration against escalation with armed factions.",
     "refs": [
      0,
      1
     ]
    },
    "watch": {
-    "text": "Watch for an Iraqi update on the remaining factions and any announcement of a date or format for Syria-Israel talks.",
+    "text": "Watch for an Iraqi integration decision and any reported reopening of blocked Beirut roads; either would test whether state control is advancing.",
     "refs": [
      0,
-     1
+     2
     ]
    }
   },
   "markets": {
-   "headline": "Fujairah vessel strike puts Gulf shipping operations in focus",
+   "headline": "Saudi refinery tanker incident keeps shipping-security risks in focus",
    "what": {
-    "text": "Anadolu, citing UKMTO, reports a vehicle carrier was hit by a projectile and caught fire off Fujairah.",
+    "text": "Gulf News reports maritime agencies said drones hit a tanker at a Saudi refinery.",
     "refs": [
-     2,
      3
     ]
    },
    "why": {
-    "text": "If the incident prompts added caution or routing changes, Gulf transit times and freight costs could face pressure; the reports do not establish any disruption.",
+    "text": "If incidents and Iran’s warning to South Korea over naval operations near Hormuz heighten operator caution, shipping could face delays or rerouting.",
     "refs": [
-     2,
-     3
+     3,
+     4
     ]
    },
    "watch": {
-    "text": "Watch for a follow-up UKMTO notice or carrier update on the vessel’s status and any operational effects.",
+    "text": "Watch for further maritime-agency incident notices and any reported change or clarification to South Korea’s naval operating area near Hormuz.",
     "refs": [
-     2,
-     3
+     3,
+     4
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://shafaq.com/en/Security/Iraq-nears-disarmament-completion-with-only-two-factions-remaining",
-   "title": "Iraq nears disarmament completion with only two factions remaining",
-   "publisher": "Shafaq News",
-   "publishedAt": "2026-12-30T10:05:06Z"
-  },
-  {
-   "url": "https://www.newarab.com/news/us-envoy-tom-barrack-says-no-date-set-syria-israel-talks",
-   "title": "US envoy Tom Barrack says no date set for Syria-Israel talks",
-   "publisher": "The New Arab",
-   "publishedAt": "2026-12-30T09:56:38Z"
-  },
-  {
-   "url": "https://www.aa.com.tr/en/middle-east/vehicle-carrier-hit-by-projectile-catches-fire-off-uae-s-fujairah-ukmto/4175550",
-   "title": "Vehicle carrier hit by projectile, catches fire off UAE’s Fujairah: UKMTO",
+   "url": "https://www.aa.com.tr/en/middle-east/hezbollah-supporters-block-roads-in-lebanese-capital-as-protests-enter-30th-day/4175799",
+   "title": "Hezbollah supporters block roads in Lebanese capital as protests enter 30th day",
    "publisher": "Anadolu Agency",
-   "publishedAt": "2026-12-30T09:06:10Z"
+   "publishedAt": "2026-12-30T12:13:51Z"
   },
   {
-   "url": "https://www.ukmto.org/recent-incidents#925fe33c-41ff-46c9-b8c1-16503faf7006",
-   "title": "UKMTO #281 · Attack · Gulf of Oman",
-   "publisher": "UKMTO",
-   "publishedAt": "2026-12-30T09:00:18Z"
+   "url": "https://www.newarab.com/news/iraqs-kataib-hezbollah-faces-leadership-crisis-amid-arrests",
+   "title": "Iraq's Kataib Hezbollah faces leadership crisis amid arrests",
+   "publisher": "The New Arab",
+   "publishedAt": "2026-12-30T12:06:15Z"
+  },
+  {
+   "url": "https://www.iranintl.com/en/202612309543",
+   "title": "Iraq moves to absorb Iran-backed Kataib Hezbollah into state forces",
+   "publisher": "Iran International",
+   "publishedAt": "2026-12-30T12:03:17Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPY2gtQnhoWGJZUTlQdDZ3eFdpX1ZLWnVlLWZ0MV80NVNPQ1h3a3RpOTVYNW15NllveERUcGcyZW0wUG1yQWRRS1dRSTNwc29KdGx3eFhlNmRTVUlTNVJVaFU4X0h1bm5YYTBUOVg0MEdud1lhUzdfcmtPN0l1ZVF2aXE4U1BNMFp3RXhGQVdkR1dOa1E5MWJMVmtlVlZKamJXMnVYSU5CeVphZ9IBvwFBVV95cUxPem1TYlpzR0RhcEdNYUdjTXZsbFlmTmh4eEVQdjBmR3VDeXdYQ0FGREpSZ2xWeWJacUh1X1RHSlhsajV3bW9IWU9SSTBxR1NEQVZldjhNY2tjQXpobGhTcllpV3hxWnBaYXQ1cnFEZ21iMHM4ajZFUjRYTFR6YWZNaTJGbDZGVk5wczNEckxxVVN1WDhCemlETEhSQVRCNVNOM2pqQnl6NXp6QXNFUUVpNDhaZVRCYUtEazR4OGMyWQ?oc=5",
+   "title": "Tanker at Saudi refinery hit by drones: maritime agencies",
+   "publisher": "Gulf News (via Google News)",
+   "publishedAt": "2026-12-30T11:56:12Z"
+  },
+  {
+   "url": "https://www.aljazeera.com/news/2026/12/30/why-iran-has-warned-south-korea-over-naval-operations-near-hormuz?traffic_source=rss",
+   "title": "Why Iran has warned South Korea over naval operations near Hormuz",
+   "publisher": "Al Jazeera English",
+   "publishedAt": "2026-12-30T10:49:17Z"
   }
  ]
 }
