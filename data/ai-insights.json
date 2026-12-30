@@ -1,51 +1,50 @@
 {
  "version": 1,
- "generatedAt": "2026-12-30T16:30:56Z",
- "expiresAt": "2026-12-30T19:30:56Z",
+ "generatedAt": "2026-12-30T18:30:44Z",
+ "expiresAt": "2026-12-30T21:30:44Z",
  "model": "openai/gpt-6-luna",
  "cards": {
   "watch": {
-   "headline": "Security claims put regional diplomacy and infrastructure defense in focus",
+   "headline": "Iraq’s militia shift and Iran-linked sanctions put implementation in focus",
    "what": {
-    "text": "On Dec. 30, Anadolu said the Houthis claimed four attacks targeting Saudi infrastructure; Sudan’s FM told Al Jazeera Ethiopia allowed rebel groups to use its territory.",
+    "text": "Middle East Eye reports Iraq’s al-Nujaba movement accepted an order to dismantle a brigade; Shafaq News reports US Treasury sanctions over 319 Iran-linked targets.",
     "refs": [
      0,
      2
     ]
    },
    "why": {
-    "text": "If the Houthi claims prompt stronger Saudi defenses and the Sudan-Ethiopia dispute deepens, security deployments and diplomatic pressure could increase.",
+    "text": "If the reported order is implemented alongside sanctions pressure, armed-group integration or restraint could test Baghdad’s ability to limit escalation.",
     "refs": [
      0,
      2
     ]
    },
    "watch": {
-    "text": "Further Ethiopian response or Arab League follow-up, alongside corroboration of the Houthi claims, would test whether either tension is widening.",
+    "text": "Watch for an Iraqi announcement on the brigade’s status or further Treasury designation notices; either would test whether pressure is producing concrete change.",
     "refs": [
-     3,
-     0
+     0,
+     2
     ]
    }
   },
   "markets": {
-   "headline": "UAE vessel strike puts nearby shipping exposure in focus",
+   "headline": "Red Sea threats and a separate UAE vessel strike keep shipping risk visible",
    "what": {
-    "text": "On Dec. 30, AP reported a vessel ablaze after a strike off the UAE coast; Jordan News reported an unknown-projectile hit off the UAE.",
+    "text": "AP reports a vessel was ablaze after a strike off the UAE coast.",
     "refs": [
-     1,
      4
     ]
    },
    "why": {
-    "text": "If operators avoid affected waters, transit delays or higher freight costs could follow; the reports do not establish any disruption so far.",
+    "text": "If Houthi threats to Saudi Red Sea ports persist alongside Saudi focus on oil targets in Houthi ports, operators could face greater routing or insurance uncertainty.",
     "refs": [
      1,
-     4
+     3
     ]
    },
    "watch": {
-    "text": "A follow-up vessel-status report or maritime notice on the UAE incident would test whether shipping disruption persists.",
+    "text": "Watch for a maritime notice on the UAE vessel’s status or a report of disruption at a Saudi Red Sea port; either would test whether shipping risks are affecting operations.",
     "refs": [
      1,
      4
@@ -55,34 +54,34 @@
  },
  "sources": [
   {
-   "url": "https://www.aa.com.tr/en/middle-east/houthis-claim-4-attacks-targeting-infrastructure-in-saudi-arabia/4176092",
-   "title": "Houthis claim 4 attacks targeting infrastructure in Saudi Arabia",
-   "publisher": "Anadolu Agency",
-   "publishedAt": "2026-12-30T16:12:47Z"
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/iraqs-al-nujaba-movement-accepts-order-dismantle-brigade",
+   "title": "Iraq's al-Nujaba movement accepts order to dismantle brigade",
+   "publisher": "Middle East Eye",
+   "publishedAt": "2026-12-30T17:58:33Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1MVXRZV3ZQZFdRcTZNSGNxellTM0dJZGdZNDZzYTE0ckFZaUdKckZBRzNNd052aHVUZzB5R3h2VUFWR1lQQmQ3Q0hwX05TTXgxSGtESkZ4S2pIbXY1QkVwRFYtdUpBelNMN3ZsMFhlLVhmdw?oc=5",
+   "title": "Houthis Threaten Saudi Red Sea Ports as Tanker Hit",
+   "publisher": "Energy Intelligence (via Google News)",
+   "publishedAt": "2026-12-30T16:47:31Z"
+  },
+  {
+   "url": "https://shafaq.com/en/World/US-Treasury-sanctions-over-319-Iran-linked-targets",
+   "title": "US Treasury sanctions over 319 Iran-linked targets",
+   "publisher": "Shafaq News",
+   "publishedAt": "2026-12-30T16:41:18Z"
+  },
+  {
+   "url": "https://maritime-executive.com/article/saudis-continue-to-focus-on-oil-targets-in-houthi-ports",
+   "title": "Saudis Continue to Focus on Oil Targets in Houthi Ports",
+   "publisher": "Maritime Executive",
+   "publishedAt": "2026-12-30T16:40:35Z"
   },
   {
    "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQMnFucWNnTVZzVENWQWd1VUhuOHg5SHJXSVczRmhpMEdZRDRUanpMekpDcVIxVWFkZWY4QXVCQ29JWjBqclYxWTdvbDY5cmZZdFZ6d3IwWlYwN25IcWFMbVdMYmdZUnlXSGprTms5bEhVYnZ1Skdzb2d4cl9iRFF5NmgyYnZyUHJCdTdkaTlPMmpmaURrQ2w5M2lBRHhNZzY1VVl0aUFDcw?oc=5",
    "title": "Vessel ablaze after being struck off the United Arab Emirates’ coast, and other Mideast news",
    "publisher": "AP News (via Google News)",
    "publishedAt": "2026-12-30T16:12:00Z"
-  },
-  {
-   "url": "https://www.aljazeera.com/news/2026/12/30/sudans-fm-ethiopia-has-allowed-its-territory-to-be-used-by-rebel-groups?traffic_source=rss",
-   "title": "Sudan’s FM: Ethiopia has allowed its territory to be used by rebel groups",
-   "publisher": "Al Jazeera English",
-   "publishedAt": "2026-12-30T15:25:56Z"
-  },
-  {
-   "url": "https://www.dabangasudan.org/en/all-news/article/arab-league-condemns-ethiopian-attacks-on-sudan-as-addis-ababa-rejects-resolution",
-   "title": "Arab League condemns ‘Ethiopian attacks on Sudan’ as Addis Ababa rejects resolution",
-   "publisher": "Radio Dabanga",
-   "publishedAt": "2026-12-30T15:20:49Z"
-  },
-  {
-   "url": "https://www.jordannews.jo/Section-20/Middle%20East/Vessel-Hit-by-Unknown-Projectile-off-UAE-Coast-60656",
-   "title": "Vessel Hit by Unknown Projectile off UAE Coast",
-   "publisher": "Jordan News",
-   "publishedAt": "2026-12-30T15:00:01Z"
   }
  ]
 }
