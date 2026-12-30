@@ -191,7 +191,9 @@ def _ukmto(feed, situation, now, holds):
 def _nga(feed, official, now, holds):
     warnings = official.get("warnings", {})
     if (official.get("curatedOnly") or warnings.get("curatedOnly") or warnings.get("ok") is not True or warnings.get("url") != NGA or NGA in holds
-            or not all(_fresh(warnings.get(field), now, timedelta(hours=9)) for field in ("checkedAt", "asOf"))):
+            or not _fresh(warnings.get("checkedAt"), now, timedelta(hours=9))
+            # NGA dates its lists once a day, about 15:30 UTC, so nine hours here refused a good list most of the day.
+            or not _fresh(warnings.get("asOf"), now, timedelta(hours=33))):
         return _unavailable("nga-check")
     checked = _time(warnings["checkedAt"])
     records = {}

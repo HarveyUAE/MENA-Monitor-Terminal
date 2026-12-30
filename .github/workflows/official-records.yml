@@ -2,7 +2,7 @@ name: Refresh official records
 
 on:
   schedule:
-    - cron: "52 */6 * * *"  # the lists change at most a few times a week, the warnings a few times a day
+    - cron: "52 5,11,17,23 * * *"  # fallback: the Worker starts it at 02:45, 08:45, 14:45 and 20:45 UTC; the lists change at most a few times a week, the warnings a few times a day
   push:
     branches: [main]
     paths:

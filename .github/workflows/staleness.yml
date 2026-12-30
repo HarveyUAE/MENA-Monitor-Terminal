@@ -9,10 +9,12 @@ name: Data staleness check
 # The open bot issue is updated every hour until every check passes.
 on:
   schedule:
-    - cron: "23 * * * *"
+    # The Worker starts this at half past. GitHub skips most of its own runs, so it is asked often: these find a stopped Worker.
+    - cron: "8,23,38,53 * * * *"
   workflow_dispatch:
 
 permissions:
+  actions: read
   contents: read
   issues: write
 
@@ -39,9 +41,16 @@ jobs:
           STALENESS_NOTICES: ${{ runner.temp }}/notices.md
           # The live Worker: its last start of the refresh jobs, and the aircraft route.
           CHECK_WORKER: https://mena-desk.mena-terminal.workers.dev
+          CHECK_JOBS: ${{ runner.temp }}/jobs.json
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           status=0
+          # The last finished runs of every job that runs on a schedule, for the check on failing jobs. Not reading them is a notice.
+          for file in $(grep -lE '^ +- cron:' .github/workflows/*.yml); do
+            gh api "repos/$GH_REPO/actions/workflows/$(basename "$file")/runs?branch=main&status=completed&per_page=8" --jq '{name: (.workflow_runs[0].name // ""),
+              url: (.workflow_runs[0].html_url // ""), runs: [.workflow_runs[] | select(.event != "pull_request") | {conclusion}]}' || true
+          done | jq -s 'map(select((.name // "") != "" and .name != "Data staleness check"))' > "$CHECK_JOBS"
+          if [ "$(jq length "$CHECK_JOBS")" = 0 ]; then rm -f "$CHECK_JOBS"; fi   # reported as unreadable
           env -u GH_TOKEN python3 scripts/check_staleness.py > "$RUNNER_TEMP/check.log" || status=$?
           REPORT="$STALENESS_REPORT"
           # A crash or inconsistent report must never close an active incident.

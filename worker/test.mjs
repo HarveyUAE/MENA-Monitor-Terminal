@@ -166,6 +166,8 @@ test("cron dispatches secondary collectors only at their UTC slots", async () =>
     const time = "2026-12-03T" + String(hour).padStart(2, "0") + ":45:00Z";
     assert.deepEqual(await secondary(time), [["refresh-signals.yml", 204], ["refresh-tv.yml", 204]]);
   }
+  for (const hour of ["02", "08", "14", "20"])
+    assert.deepEqual(await secondary(`2026-12-03T${hour}:45:00Z`), [["refresh-signals.yml", 204], ["official-records.yml", 204]]);
 });
 
 const iso = m => new Date(Date.now() - m * 60e3).toUTCString();

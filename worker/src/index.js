@@ -535,6 +535,8 @@ export async function dispatchRefresh(env, scheduledAt) {
   // 05:00 to 23:00 Dubai. The job writes a brief only when one is due; in the evening, only when the news has reversed it.
   if (minute === 0 && hour >= 1 && hour <= 19) workflows.push("daily-brief.yml");
   if (minute === 15 && hour % 6 === 3) workflows.push("theatre-levels.yml");
+  // Sanctions lists and navigation warnings. GitHub ran this job twice a day of the four asked for.
+  if (minute === 45 && hour % 6 === 2) workflows.push("official-records.yml");
   const results = [];
   const start = async wf => {
     try {

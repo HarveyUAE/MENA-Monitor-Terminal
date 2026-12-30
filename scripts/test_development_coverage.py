@@ -148,3 +148,11 @@ def test_late_recap_can_retrieve_overnight_coverage_without_fabricating_latency(
     assert result["state"] == "review-candidate" and "minutes" not in result
     before[0]["items"][0]["t"] = clock(-1200)
     assert replay([before, edition(-75), edition(-45), edition(0)])["state"] == "no-match"
+
+
+def test_an_unavailable_official_source_is_said_and_does_not_stop_the_audit(monkeypatch):
+    monkeypatch.setattr(d.sources, "summary", lambda data: [])
+    empty = dict(panel={}, editions=0, states={}, publishers=[], details=[])
+    text = d.summary(dict(sources={}, press=empty, controls=empty, ukmto=dict(status="unavailable", reason="wire-check"),
+                          nga=dict(status="ok", named=1, unmatched=1, details=[dict(id="HYDROPAC 1/2026", state="unmatched")])))
+    assert "UKMTO unavailable (wire-check)" in text and "HYDROPAC 1/2026" in text

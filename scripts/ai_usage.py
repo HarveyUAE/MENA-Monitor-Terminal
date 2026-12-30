@@ -30,7 +30,7 @@ PRICES = {
 }
 DAILY_USD = 10.0       # the repository variable AI_DAILY_USD changes it; 0 turns the limit off
 ROUTINE_SHARE = 0.75   # what the frequent small jobs may spend between them, so the deep brief, levels and reviews can still run
-ROUTINE = {"story_notes", "facts", "ai_drafts"}
+ROUTINE = {"story_notes", "facts", "ai_drafts", "reported_dates"}
 
 
 def edit(change, now=None):

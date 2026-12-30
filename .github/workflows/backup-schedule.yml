@@ -1,0 +1,68 @@
+name: Backup schedule
+
+# The Worker starts the refresh jobs. If it stops, or its GitHub token expires, this takes over until it is back: it starts the
+# jobs the Worker would have started, waits for the next quarter hour and runs again. It needs neither the Worker nor its token.
+# GitHub skips many scheduled runs, so every scheduled run of any job also sets off this check: across all jobs the longest gap
+# was three hours in the week to 30 December 2026, against eleven hours for one job alone.
+on:
+  schedule:
+    - cron: "11,26,41,56 * * * *"
+  workflow_run:
+    workflows: [Refresh headlines, Refresh commodities, Refresh open sources, Refresh research publications, Refresh live TV channels,
+      Refresh geoeconomic calendar, Refresh official records, Open-model drafts, Deep daily brief, Data staleness check, News comparison,
+      Shadow theatre levels and scenario review]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      turn:
+        description: "How many quarter hours in a row this has stood in"
+        type: string
+        default: "0"
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: backup-schedule
+  cancel-in-progress: false
+
+jobs:
+  stand-in:
+    # The runs that the Worker starts prove that it works.
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.event == 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: main
+      - name: Ask the Worker whether it starts the jobs
+        id: worker
+        env:
+          CHECK_WORKER: https://mena-desk.mena-terminal.workers.dev
+        run: |
+          status=0
+          python3 scripts/check_staleness.py --worker || status=$?
+          case "$status" in
+            0) ;;
+            3) echo "down=true" >> "$GITHUB_OUTPUT"; echo "::warning title=Standing in for the Worker::The refresh jobs are started from here until it is back." ;;
+            *) exit "$status" ;;
+          esac
+      - name: Start the jobs that are due
+        if: steps.worker.outputs.down == 'true'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/backup_dispatch.mjs
+      - name: Wait for the next quarter hour, then check again
+        if: steps.worker.outputs.down == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TURN: ${{ inputs.turn }}
+        run: |
+          turn=0
+          case "$TURN" in ''|*[!0-9]*) ;; *) turn=$((10#$TURN)) ;; esac
+          # A day at most. After that only the schedule above starts it.
+          if [ "$turn" -ge 96 ]; then echo "::warning::Stood in for a day. Waiting for the schedule."; exit 0; fi
+          sleep $((900 - $(date -u +%s) % 900 + 20))
+          gh workflow run backup-schedule.yml --repo "$GITHUB_REPOSITORY" --ref main -f turn=$((turn + 1))

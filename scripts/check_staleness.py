@@ -328,6 +328,24 @@ def worker_checks(base, now):
     return problems, notices
 
 
+FAILED_IN_A_ROW = 3
+
+
+def job_checks(path):
+    """Jobs whose last runs on main all failed. A job can fail for days while the files it does not own stay fresh. The workflow
+    writes the list: one row a job, its finished runs newest first. Cancelled and skipped runs say nothing."""
+    try:
+        rows = json.loads(Path(path).read_text(encoding="utf8"))
+        ended = [(row["name"], [r["conclusion"] for r in row["runs"] if r["conclusion"] not in ("cancelled", "skipped", "neutral")], row) for row in rows]
+    except (OSError, ValueError, KeyError, TypeError):
+        return [], ["The recent runs of the jobs could not be read, so a failing job would not show"]
+    problems = []
+    for name, results, row in ended:
+        if len(results) >= FAILED_IN_A_ROW and all(r != "success" for r in results[:FAILED_IN_A_ROW]):
+            problems.append(f"Failing job: {name} has failed in each of its last {FAILED_IN_A_ROW} runs. See {row['url']}")
+    return problems, []
+
+
 HAND_CHECKED = {"bypass-routes.json": "Routes around the straits were last checked on {}. Check capacity and flow",
                 "bab-exposure.json": "How Bab el-Mandeb reaches each country was last checked on {}. Check each figure"}
 
@@ -423,7 +441,8 @@ def main(now=None):
                               ("shipping.json", (rates,), timedelta(days=21)),
                               ("travel-advice.json", ("checkedAt",), timedelta(hours=24)),
                               ("connectivity.json", ("generatedAt",), timedelta(hours=8)),
-                              ("official-records.json", ("generatedAt",), timedelta(hours=26)),
+                              ("official-records.json", ("generatedAt",), timedelta(hours=14)),   # every six hours
+                              ("calendar-reported.json", ("checkedAt",), timedelta(hours=48)),
                               ("layers/gps.json", ("generatedAt",), timedelta(hours=12))):
         if (data / file).exists():
             problem = check(f"data/{file}", data / file, keys, limit, now)
@@ -446,6 +465,11 @@ def main(now=None):
         problems += found
         for notice in notices:
             print(f"::warning::{notice}")
+    if os.environ.get("CHECK_JOBS"):
+        found, notices = job_checks(os.environ["CHECK_JOBS"])
+        problems += found
+        for notice in notices:
+            print(f"::warning::{notice}")
     for notice in silent_feeds(data, now):
         print(f"::warning title=Silent news feed::{notice}")
     # Story notes: the headline job rewrites the file every run, and each line is written again after six hours, so a newest one
@@ -458,7 +482,7 @@ def main(now=None):
             if problem and not (problem.endswith("no valid timestamp for this check") and credit_checks(data)):   # already explained
                 problems.append(problem)
     for problem in problems:
-        print(f"::error::{'' if problem.startswith(('figures disagree', 'Worker ', 'AI writing')) else 'Stale data: '}{problem}")
+        print(f"::error::{'' if problem.startswith(('figures disagree', 'Worker ', 'AI writing', 'Failing job')) else 'Stale data: '}{problem}")
     if not problems:
         print("All published data files are within their freshness limits.")
     report = os.environ.get("STALENESS_REPORT")
@@ -506,6 +530,10 @@ def alert(report, previous, now):
 
 
 if __name__ == "__main__":
+    if sys.argv[1:] == ["--worker"]:   # exit 3 when the Worker does not start the refresh jobs; anything else is not an answer
+        found, _ = worker_checks(os.environ["CHECK_WORKER"].rstrip("/"), datetime.now(timezone.utc))
+        print("\n".join(found) or "The Worker starts the refresh jobs.")
+        sys.exit(3 if found else 0)
     if sys.argv[1:2] == ["--alert"]:   # exit 1 when this run should fail
         _, _, report, previous, marker = sys.argv
         fail, text = alert(Path(report).read_text(encoding="utf8"), Path(previous).read_text(encoding="utf8"), datetime.now(timezone.utc))
