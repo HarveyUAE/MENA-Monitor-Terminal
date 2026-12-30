@@ -3,9 +3,9 @@
    print and the roomier densities always show everything. */
 (() => {
   "use strict";
-  // Sections that fold. `open` lists the positions that start open.
+  // Sections that fold. `open` lists the positions that start open, `first` the one that does, wherever it stands.
   const SECTIONS = [
-    { sel: "#todayMore > .gn-p", open: [1] },
+    { sel: "#todayMore > .gn-p", first: "#lwChanges" },
     { sel: "#bBody > .bsec", open: [0] },
     { sel: '[data-view="brief"] .side > .card:not(.dcard)' },
     { sel: "#scCases > .case", open: [0] },
@@ -30,7 +30,7 @@
     section.querySelector(".pf-btn")?.setAttribute("aria-expanded", String(open));
   }
   function markSections() {
-    for (const { sel, open = [] } of SECTIONS) document.querySelectorAll(sel).forEach((section, i) => {
+    for (const { sel, open = [], first } of SECTIONS) document.querySelectorAll(sel).forEach((section, i) => {
       const head = headOf(section);
       if (!head) return;
       const heading = head.matches("h2, h3") ? head : head.querySelector("h2, h3");
@@ -48,7 +48,7 @@
         head.after(button);
       }
       if (button.getAttribute("aria-label") !== title) button.setAttribute("aria-label", title);
-      if (changed) setSection(section, chosen.get(key) ?? (open.includes(i) || !!section.dataset.lower && location.hash === "#overview/" + section.dataset.lower));   // a direct link opens its section
+      if (changed) setSection(section, chosen.get(key) ?? (open.includes(i) || !!first && section.matches(first) || !!section.dataset.lower && location.hash === "#overview/" + section.dataset.lower));   // a direct link opens its section
     });
   }
   function markLists() {

@@ -31,6 +31,12 @@ test('curateUpcoming deduplicates recurring series to next occurrence and priori
   );
 });
 
+test('of two equally relevant dates, Coming up takes the one on the Gulf first', () => {
+  const at = (date, title, theatre, relevance = 'medium') => ({ date, title, theatre, relevance });
+  assert.deepEqual(pure.curateUpcoming([at('2026-12-31', 'UNDOF mandate up for renewal', 'lebanon'), at('2027-01-01', 'EU cut-off of Russian LNG', 'gulf'), at('2027-01-03', 'New US Congress convenes', 'iran', 'high')]).map(e => e.date),
+    ['2027-01-03', '2027-01-01', '2026-12-31']);
+});
+
 test('reasonText says how a level was set in plain words and leaves unknown notes alone', () => {
   assert.equal(pure.reasonText(['held at 5: criterion last met 2026-12-26, hold until 2026-12-31']), 'Stays at 5 until at least 31 Dec. The last event this serious was on 26 Dec.');
   assert.equal(pure.reasonText(['highest of its countries: SA, KW', 'criterion 4 met']), "Set by its highest country: Saudi Arabia, Kuwait. This week's reports meet level 4.");

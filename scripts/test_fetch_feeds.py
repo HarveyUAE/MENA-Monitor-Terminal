@@ -302,6 +302,8 @@ class CardQuality(unittest.TestCase):
             self.assertLessEqual(F.severity_of(title), 2, title)
             self.assertFalse(F.digest_eligible({"title": title}))
         self.assertTrue(F.digest_eligible({"title": "US strike in Iraq under review by Congress"}))
+        self.assertLessEqual(F.severity_of("Our canal, pipeline, and ports took the traffic in 2026 as Hormuz closed"), 3, "a look back on the year is not a closure today")
+        self.assertEqual(F.severity_of("Strait of Hormuz closed after tanker attacks"), 5)
 
     def test_beirut_port_blast_case_is_politics(self):
         self.assertEqual(F.report_tag("Lebanese ex-president Michel Aoun slams port blast findings", ""), "Politics")

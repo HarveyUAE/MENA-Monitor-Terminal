@@ -72,7 +72,7 @@
     const n = $("todayChanges")?.dataset.moves, period = $("changesPeriod")?.textContent.startsWith("Since") ? "since your last review" : "at the latest reviews";
     put("lwChgKey", n ? `<b>${n === "0" ? "No material" : n} ${n === "1" ? "move" : "moves"}</b><span> ${period}</span>` : "");
     const lead = $("todayAsset")?.querySelector("[data-group] :is(small, span):last-child")?.textContent.trim(); if (lead) text("todayMktKey", `${lead} since the war`);
-    const next = $("todayNext")?.querySelector("li"); text("lwNextKey", next ? `Next ${next.querySelector("time")?.textContent || ""}` : "");
+    const next = $("todayNext")?.querySelector("li"), when = next?.querySelector("time")?.textContent || ""; text("lwNextKey", when ? `Next: ${when === day(Date.now()) ? "today" : when}` : "");
     const card = $("todayWatchCard"); if (card) card.hidden = !(window.MenaWatchlist && !window.MenaWatchlist.isEmpty()) && !window.MenaFollowing?.selectedTopics?.().length;
   }
   function render(page) { C = page; for (const draw of [theatres, sanctions, brief, rules, keys]) try { draw(); } catch (e) { console.warn(e); } }

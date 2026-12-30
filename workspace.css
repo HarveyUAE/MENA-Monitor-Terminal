@@ -55,28 +55,6 @@ html.term .os-tools :is(.btn,input) {min-block-size:36px}
 }
 }
 
-/* Only one expanded desk tool shares the space below Today. */
-#todayDesk > summary {justify-content:flex-start;gap:12px}
-#todayDesk > summary::after {margin-left:auto}
-#deskSummary,#panelCount {font-size:12px;color:var(--mute)}
-#todayDesk[open] #deskSummary {display:none}
-.desk-toolbar,.panel-options,#deskSwitch {display:flex;align-items:center;flex-wrap:wrap;gap:6px}
-.desk-toolbar,.panel-options {justify-content:space-between;margin-bottom:8px}
-#todayDesk .today-tools {margin:0}
-#deskSwitch button {color:var(--mute);border:0;border-bottom:2px solid transparent;background:none;font:500 14px/1.35 var(--font-reading);padding:8px;cursor:pointer}
-#deskSwitch button:hover {color:var(--ink)}
-#deskSwitch [aria-pressed=true] {border-color:var(--data);color:var(--data)}
-#todayDesk .monitor-wire {max-height:28rem}
-#todayDesk .today-grid {margin:0}
-#todayDesk .watch-panel-head {flex-wrap:wrap}
-@media(max-width:839px){
- #deskSwitch {display:grid;width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:0}
- #deskSwitch button {font-size:12px;min-height:44px;padding:4px 0}
- #todayDesk .today-tools {width:100%}
- #todayDesk .layoutbar, #todayDesk .layoutbar span {min-width:0;max-width:100%;flex-wrap:wrap}
- #todayDesk select {max-width:100%}
-}
-
 /* The five News pages share one mode switch. */
 html.term .workspace-head .news-modes {display:flex;gap:0;flex-wrap:nowrap;padding:0}
 html.term .workspace-head .news-modes .btn {

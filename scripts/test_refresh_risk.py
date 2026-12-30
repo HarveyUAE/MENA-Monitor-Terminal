@@ -562,6 +562,9 @@ def test_a_tracker_figure_can_be_quoted_but_never_moves_a_chokepoint():
     assert (point["figure"], point["status"]) == ("82 dry cargo ships crossed.", "restricted")
     assert point["history"][-1]["url"] == ROW["url"]
     assert risk.newest([dict(oil, publishedAt="2026-12-20T00:00:00Z"), dict(ROW, publishedAt="2026-12-18T00:00:00Z")]).endswith(ROW["title"])
+    south, both = (dict(ROW, publishedAt="2026-12-29T00:00:00Z", title=t) for t in ("MSF suspends South Sudan clinics after staff attacks", "South Sudan and Sudan agree a truce"))
+    assert risk.newest([south, dict(ROW, publishedAt="2026-12-18T00:00:00Z")]).endswith(ROW["title"]) and risk.newest([south]).endswith(south["title"])
+    assert risk.newest([both, dict(ROW, publishedAt="2026-12-18T00:00:00Z")]).endswith(both["title"])
 
 
 def test_chokepoints_publish_on_snapshot():

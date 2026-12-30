@@ -319,7 +319,7 @@
     const rows = STATES.filter(s => oilOf(s.id) || s.id === "OM").sort((a, b) => rank(a) - rank(b) || (oilOf(b.id)?.total || 0) - (oilOf(a.id)?.total || 0));
     return `<div class="gn-rows"><p aria-hidden="true"><span>Country</span><span>Oil sent, mb/d</span><span>Port calls vs usual</span><span>Way round</span></p><ul>${rows.map(s => {
       const o = oilOf(s.id)?.total, pc = inside(s.id), way = s.id === "OM" ? "Not needed" : roundOf(s).replace(/ pipeline$/, "");
-      return `<li><button type="button" data-pick="${s.id}" ${tip(s.name, o ? `${o.toFixed(1)} million barrels a day through Hormuz in ${data.oil.year}, before the war (IEA)` : "Its main ports lie outside the strait", pc == null ? "No tracked port inside the strait" : `Ports inside: ${portsOf(s.id).filter(r => r.group === "Inside Hormuz").map(r => `${portName(r)} ${r.current}, usually ${r.usual}`).join("; ")}, week to ${portDate()}`, `Way round: ${s.id === "OM" ? "not needed" : roundOf(s)}`)}><b>${esc(s.name)}</b><em>${o ? `<span>${meter(o / top * 100, "var(--data)")}<b>${o.toFixed(1)}</b></span>` : "<small>–</small>"}</em><em>${pc == null ? "<small>–</small>" : `<span>${meter(pc, left(pc))}<b>${pc}%</b></span>`}</em><span class="gn-way r${rank(s)}">${esc(way)}</span></button></li>`; }).join("")}</ul><p class="gn-src"><small>– means none sent, or no tracked port inside the strait</small></p></div>`;
+      return `<li><button type="button" data-pick="${s.id}" ${tip(s.name, o ? `${o.toFixed(1)} million barrels a day through Hormuz in ${data.oil.year}, before the war (IEA)` : "Its main ports lie outside the strait", pc == null ? "No tracked port inside the strait" : `Ports inside: ${portsOf(s.id).filter(r => r.group === "Inside Hormuz").map(r => `${portName(r)} ${r.current}, usually ${r.usual}`).join("; ")}, week to ${portDate()}`, `Way round: ${s.id === "OM" ? "not needed" : roundOf(s)}`)}><b>${esc(s.name)}</b><em>${o ? `<span>${meter(o / top * 100, "var(--data)")}<b>${o.toFixed(1)}</b></span>` : "<small>–</small>"}</em><em>${pc == null ? "<small>–</small>" : `<span>${meter(pc, left(pc))}<b>${pc}%</b></span>`}</em><span class="gn-way r${rank(s)}">${esc(way)}</span></button></li>`; }).join("")}</ul><p class="gn-src"><small>${data.oil?.year ? `Oil in ${data.oil.year}, before the war (IEA). ` : ""}– means none sent, or no tracked port inside the strait</small></p></div>`;
   }
   /** Ports as bars against their usual week, which is the full track. */
   const portBars = rows => `<ul class="gn-ports">${rows.map(r => { const pc = Math.round(r.current / r.usual * 100); return `<li><span>${esc(portName(r))}</span>${meter(pc, left(pc))}<b>${r.current} <small>of ${r.usual}</small></b></li>`; }).join("")}</ul>`;
@@ -329,8 +329,9 @@
   function deck(all) {
     if (!$("gnFlow")) return;
     const oil = data.bab?.oil, max = Math.max(1, ...arr(oil?.rows).flatMap(r => [r.before, r.after])), at = n => (n / max * 100).toFixed(1);
-    put("gnFlow", `<ul class="gn-gates">${all.map(g => { const step = g.row ? g.row.current - g.row.prior : 0; return `<li><button type="button" data-pick="${g.id}" ${tip(g.name, g.row ? `${g.row.current} ships with signals on, week to ${day(data.flows.through)}; usually ${g.row.usual} (${g.row.usualYear})` : "No recent ship count", g.dark?.current ? `About ${g.dark.current} counting ships that go dark` : "", `Attacks in seven days: ${attacks().known ? around(g) : "no current count"}`)}><b>${esc(g.short)}</b><span class="t-${g.tone}">${esc(g.word)}</span>${g.share == null ? "<small>No recent count</small>" : `<i class="gn-bar" aria-hidden="true"><i class="t-${g.tone}" style="inline-size:${Math.min(100, g.share)}%"></i></i><small>${g.share}% of ${esc(g.row.usualYear)} ships</small><small>${step ? `${step > 0 ? "▲" : "▼"} ${Math.abs(step)} in a week` : "No change in a week"}</small>`}</button></li>`; }).join("")}</ul>${all.some(g => g.share != null) ? `<p><small>Ships with signals on, week to ${day(data.flows.through)}, against that year’s average</small></p>` : ""}
-      ${oil ? `<h3>Oil through each strait, before and now</h3><ul class="gn-shift">${oil.rows.map(r => `<li ${tip(GATES.find(g => g.id === r.id).name, `${r.before} million barrels a day in ${oil.before}`, `${r.after} million in ${oil.after}`, oil.source[0])}><span>${GATES.find(g => g.id === r.id).short}</span><i aria-hidden="true"><i class="ln" style="inset-inline-start:${at(Math.min(r.before, r.after))}%;inline-size:${at(Math.abs(r.after - r.before))}%"></i><i class="was" style="inset-inline-start:${at(r.before)}%"></i><i class="now" style="inset-inline-start:${at(r.after)}%"></i></i><b><small>${r.before} to</small> ${r.after}</b></li>`).join("")}</ul><p><small>Million barrels a day, ${esc(oil.before)} to ${esc(oil.after)}. ${esc(oil.source[0])}</small></p>` : ""}`);
+    const dark = all.find(g => g.id === "hormuz")?.dark;
+    put("gnFlow", `<ul class="gn-gates">${all.map(g => { const step = g.row ? g.row.current - g.row.prior : 0; return `<li><button type="button" data-pick="${g.id}" ${tip(g.name, g.row ? `${g.row.current} ships with signals on, week to ${day(data.flows.through)}; usually ${g.row.usual} (${g.row.usualYear})` : "No recent ship count", g.dark?.current ? `About ${g.dark.current} counting ships that go dark` : "", `Attacks in seven days: ${attacks().known ? around(g) : "no current count"}`)}><b>${esc(g.short)}</b><span class="t-${g.tone}">${esc(g.word)}</span>${g.share == null ? "<small>No recent count</small>" : `<i class="gn-bar" aria-hidden="true"><i class="t-${g.tone}" style="inline-size:${Math.min(100, g.share)}%"></i></i><small>${g.share}% of ${esc(g.row.usualYear)}<span class="gn-ships"> ships</span></small><small>${step ? `${Math.abs(step)} ${step > 0 ? "more" : "fewer"} in a week` : "No change in a week"}</small>`}</button></li>`; }).join("")}</ul>${all.some(g => g.share != null) ? `<p><small>Ships with signals on, week to ${day(data.flows.through)}, against that year’s average.${dark?.current && dark.prior ? ` With small craft and ships that go dark, Hormuz had about ${dark.current} in the week to ${day(dark.through)}, from ${dark.prior} the week before (${esc(dark.source || "tracker")}).` : ""}</small></p>` : ""}
+      ${oil ? `<h3>Oil through each strait, ${[oil.before, oil.after].map(span => `<span class="gn-span">${esc(span)}</span>`).join(" to ")}</h3><ul class="gn-shift">${oil.rows.map(r => `<li ${tip(GATES.find(g => g.id === r.id).name, `${r.before} million barrels a day in ${oil.before}`, `${r.after} million in ${oil.after}`, oil.source[0])}><span>${GATES.find(g => g.id === r.id).short}</span><i aria-hidden="true"><i class="ln" style="inset-inline-start:${at(Math.min(r.before, r.after))}%;inline-size:${at(Math.abs(r.after - r.before))}%"></i><i class="was" style="inset-inline-start:${at(r.before)}%"></i><i class="now" style="inset-inline-start:${at(r.after)}%"></i></i><b><small>${r.before} to</small> ${r.after}</b></li>`).join("")}</ul><p><small>Million barrels a day. ${esc(oil.source[0])}</small></p>` : ""}`);
     put("gnReach", `<div class="gn-tabs" role="group" aria-label="Strait">${["hormuz", "babelmandeb"].map(id => `<button type="button" data-reach="${id}" aria-pressed="${id === reachOf}">${GATES.find(g => g.id === id).short}</button>`).join("")}</div>${reached(reachOf)}`);
     const ports = arr(data.flows?.ports?.rows).filter(r => r.usual > 0 && Number.isFinite(r.current)), top = 160;
     put("gnPorts", ports.length && portDate() ? `${[["Inside Hormuz", /^Inside/], ["Outside Hormuz and Red Sea", /^Outside|^Red/]].map(([group, re]) => { const rows = ports.filter(r => re.test(r.group)).sort((a, b) => a.current / a.usual - b.current / b.usual); return rows.length ? `<div><h3>${group}</h3><ul class="gn-lanes">${rows.map(r => { const pc = Math.round(r.current / r.usual * 100), s = STATES.find(s => s.id === HOMEPORT[portName(r)]); return `<li><button type="button" data-pick="${s?.id || ""}" ${tip(`${portName(r)}, ${s?.name || ""}`, `${r.current} ships in the week to ${portDate()}`, `Usually ${r.usual} (${data.flows.ports.year}); the week before, ${r.prior}`)}><span>${esc(portName(r))}</span><i aria-hidden="true"><i style="inline-size:${Math.min(100, pc / top * 100)}%;background:${left(pc)}"></i></i><b>${pc}%</b></button></li>`; }).join("")}</ul></div>` : ""; }).join("")}<p><small>Ship calls, week to ${portDate()}. The line marks a usual week of ${esc(data.flows.ports.year)}. IMF PortWatch</small></p>` : `<p class="empty">${tried.has("flows") ? "No recent port count." : "Loading…"}</p>`);
@@ -350,7 +351,7 @@
     const f = (p.t[n] - p.t[0]) / (p.t.at(-1) - p.t[0]); let cur = el.querySelector(".gn-cur"); if (!cur) { cur = document.createElement("i"); cur.className = "gn-cur"; el.append(cur); } cur.style.insetInlineStart = f * 100 + "%";
     const box = el.getBoundingClientRect(); note([day(new Date(p.t[n]).toISOString()), ...p.rows.map(r => `${r.name ? r.name + ": " : ""}${p.fmt(r.v[n])}`)].join("\n"), box.left + f * box.width, box.top + box.height / 2, spoken);
   }
-  const quiet = () => { note(""); document.querySelectorAll("#gulfNow .gn-cur").forEach(x => x.remove()); document.querySelectorAll("#gulfNow [data-n]").forEach(x => delete x.dataset.n); };
+  const quiet = () => { note(""); document.querySelectorAll(":is(#gulfNow, #gnDeck) .gn-cur").forEach(x => x.remove()); document.querySelectorAll(":is(#gulfNow, #gnDeck) [data-n]").forEach(x => delete x.dataset.n); };
   function reaches(s) {
     const o = oilOf(s.id); if (!o && s.id !== "OM") return "";
     const route = CARRIES[s.id] && arr(data.bypass?.groups).flatMap(g => arr(g.routes)).find(r => r.carries === CARRIES[s.id]), be = data.breakeven?.estimates?.[s.id], oil = brentMove(), end = t => String(t).replace(/\.$/, "") + ".";
@@ -479,7 +480,7 @@
     if (past) return `<li>${/^https?:/.test(past.url || "") ? `<a href="${esc(past.url)}" target="_blank" rel="noopener">${esc(past.title)}</a>` : esc(past.title)}<p class="gn-tags">${past.outlets > 1 ? `<span class="gn-tag">${past.outlets} outlets</span>` : ""}<time datetime="${esc(past.d)}">${day(past.d)}</time></p></li>`;
     const [word, tone, why] = trust(e), at = r.newFactAt || r.last, n = Number(e.severity), names = arr(e.sources), sev = n >= 3 ? (window.MenaStoryCard?.severityLabel?.(n) || "") + (tone === "ok" || word === "Reported by UKMTO" ? "" : " if confirmed") : "";
     const grade = Object.keys(e.grades || {}).map(g => g[0]).filter(g => GRADES[g]).sort()[0];
-    return `<li data-event-id="${esc(r.eventId || r.key)}"><a href="${esc(window.MenaEvents.coverageHref(r) || "#wires")}">${/^(state|partisan)[a-z ]* media only$/i.test(word) && names[0] ? `<span class="gn-says">${esc(names[0])} says:</span> ` : ""}${esc(r.title)}</a>
+    return `<li data-event-id="${esc(r.eventId || r.key)}"><a href="${esc(window.MenaEvents.coverageHref(r) || "#wires")}">${/^(state|partisan)[a-z ]* media only$/i.test(word) && names[0] ? `<span class="gn-says">${esc(names[0])} says:</span> ` : ""}${esc(window.MenaAnswers?.notice?.(r.title, e.summary?.text || e.summary)?.title || r.title)}</a>
       <p class="gn-tags"><span class="gn-tag" title="${esc((why || "").replace("eligible ", ""))}"><i class="t-${tone}" aria-hidden="true"></i>${esc(word)}</span><span class="gn-tag">${esc(e.tag || "Other")}</span>${sev ? `<span class="gn-tag">${esc(sev)}</span>` : ""}<small${grade ? ` title="Best source grade: ${grade}, ${GRADES[grade]}"` : ""}>${esc(names[0] || "")}${names.length > 1 ? ` +${names.length - 1}` : ""}</small><time datetime="${esc(at)}">${ago(at)}</time></p></li>`;
   }
   /** Fill the list of latest developments. Until the full wire is ready the headlines already on the page (index.html) stay,
@@ -503,6 +504,8 @@
   function whole() {
     const el = $("gnChanges"), box = el?.getBoundingClientRect(); if (!box?.height) return;
     for (const li of el.children) li.classList.toggle("is-cut", innerWidth >= 1200 && !el.scrollTop && li !== el.firstElementChild && li.getBoundingClientRect().bottom > box.bottom + 1);
+    const cut = el.querySelectorAll(".is-cut"), room = cut.length && box.bottom - cut[0].getBoundingClientRect().top;   // the space left says that the list goes on
+    if (room >= 22) el.parentNode.dataset.more = `${cut.length} more below`; else delete el.parentNode.dataset.more;
   }
   if ($("gnChanges")) { $("gnChanges").addEventListener("scroll", whole, {passive:true}); if (window.ResizeObserver) new ResizeObserver(whole).observe($("gnChanges")); }
   let set = "iran";
@@ -543,7 +546,10 @@
       ports:fresh && usual ? Math.round(ports.reduce((n, r) => n + r.current, 0) / usual * 100) : null, detail:ports.map(r => `${portName(r)} ${r.current}, usually ${r.usual}`).join("; "), through:fresh ? day(t) : ""};
   }
   window.MenaGulfNow = {render, trust, exposure, attacks, gates, verdict, level, threat, listed:() => listed, strikeAt, pick:id => pick(id)};
-  $("gulfNow")?.addEventListener("click", e => {
+  // The strip of four panels can stand below, among the panels the reader arranges (today-arrange.js). It answers there as it does here.
+  const home = $("gulfNow"), strip = $("gnDeck");
+  const both = (type, answer, options) => { home?.addEventListener(type, answer, options); strip?.addEventListener(type, e => { if (!home.contains(strip)) answer(e); }, options); };
+  both("click", e => {
     const look = e.target.closest("[data-maplens]"), date = e.target.closest("[data-day]"), tab = e.target.closest("[data-set]"), side = e.target.closest("[data-reach]"), spot = e.target.closest("[data-pick]");
     if (look) { lens = look.dataset.maplens; glance(""); for (const b of $("gnLens").children) b.setAttribute("aria-pressed", b === look); $("gnDays").hidden = lens !== "conflict"; drawMap(gates()); want(lens); }
     else if (date) oneDay(date.dataset.day);
@@ -553,12 +559,12 @@
     else if (spot) pick(spot.dataset.pick, spot);
     else { const mark = e.target.closest("#gnMap [data-hover]"); glance(mark?.dataset.hover || ""); }   // a tap on a mark shows its card; a tap elsewhere puts it away
   });
-  $("gulfNow")?.addEventListener("keydown", e => {
+  both("keydown", e => {
     if (e.key === "Escape" && $("gnTip").hidden && picked && !e.target.closest("#mapTv")) pick("", e.target);
     else if ((e.key === "Enter" || e.key === " ") && e.target.matches(".gt")) { e.preventDefault(); pick(e.target.dataset.pick, e.target); }
   });
   /* The panels' own card: every row and chart says more where the pointer or the keyboard is. */
-  const home = $("gulfNow"), lit = id => document.querySelectorAll("#gnMap .land").forEach(x => x.classList.toggle("is-over", !!id && x.dataset.hover === id));
+  const lit = id => document.querySelectorAll("#gnMap .land").forEach(x => x.classList.toggle("is-over", !!id && x.dataset.hover === id));
   function over2(e) {
     if (e.type === "pointermove" && e.pointerType === "touch" && !e.target.closest("[data-plot]")) return;
     const chart = e.target.closest("[data-plot]"), row = e.target.closest("[data-tip]");
@@ -566,12 +572,12 @@
     else if (row && e.pointerType !== "touch") { note(row.dataset.tip, e.clientX, e.clientY); if (row.closest(".gn-deck")) lit(row.dataset.pick); }
     else if (!$("gnNote").hidden) { quiet(); lit(""); }
   }
-  for (const type of ["pointermove", "pointerdown"]) home?.addEventListener(type, over2);
-  home?.addEventListener("pointerleave", e => { if (e.pointerType !== "touch") { quiet(); lit(""); } });   // a lifted finger leaves the reading up; the next tap elsewhere closes it
-  document.addEventListener("pointerdown", e => { if (!e.target.closest("#gulfNow") && $("gnNote") && !$("gnNote").hidden) quiet(); }); addEventListener("scroll", () => { if (!$("gnNote")?.hidden) quiet(); }, {passive:true, capture:true});
-  home?.addEventListener("focusin", e => { if (!e.target.matches(":focus-visible")) return; const box = e.target.getBoundingClientRect(); if (e.target.dataset.plot) readout(e.target, plots[e.target.dataset.plot].t.length - 1, true); else if (e.target.dataset.tip) note(e.target.dataset.tip, box.left, box.bottom - 12); });
-  home?.addEventListener("focusout", quiet);
-  home?.addEventListener("keydown", e => {
+  for (const type of ["pointermove", "pointerdown"]) both(type, over2);
+  both("pointerleave", e => { if (e.pointerType !== "touch") { quiet(); lit(""); } });   // a lifted finger leaves the reading up; the next tap elsewhere closes it
+  document.addEventListener("pointerdown", e => { if (!e.target.closest("#gulfNow, #gnDeck") && $("gnNote") && !$("gnNote").hidden) quiet(); }); addEventListener("scroll", () => { if (!$("gnNote")?.hidden) quiet(); }, {passive:true, capture:true});
+  both("focusin", e => { if (!e.target.matches(":focus-visible")) return; const box = e.target.getBoundingClientRect(); if (e.target.dataset.plot) readout(e.target, plots[e.target.dataset.plot].t.length - 1, true); else if (e.target.dataset.tip) note(e.target.dataset.tip, box.left, box.bottom - 12); });
+  both("focusout", quiet);
+  both("keydown", e => {
     const el = e.target.closest("[data-plot]"), step = {ArrowLeft:-1, ArrowRight:1, Home:-1e6, End:1e6}[e.key]; if (el && step) { e.preventDefault(); readout(el, Number(el.dataset.n ?? plots[el.dataset.plot].t.length - 1) + step, true); }
     if (e.key === "Escape" && !$("gnNote").hidden) { quiet(); e.stopImmediatePropagation(); e.stopPropagation(); }
   }, true);

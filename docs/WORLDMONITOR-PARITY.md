@@ -18,7 +18,7 @@ different product (worldwide versus MENA) and is covered under "Not adopted".
 | Mobile bottom tab bar | Today, Map, Search, Alerts, More (phones only) | Added |
 | Workspace tabs ("Main +") | Saved views: name and keep up to eight pages, map views or countries in the Views dialog (stored in the browser, no account) | Added |
 | Focus mode | Removed: Today itself now opens on one lead and one large map | Not needed |
-| Rearrangeable panels | Arrange panels: reorder, resize, add, remove, drag; now reachable from **Views** | Already had, surfaced |
+| Rearrangeable panels | **Arrange panels**, at the foot of Today and in **Views**: one list that orders and hides the panels under the first screen (stored in the browser). No free dragging or resizing: it let a reader break the page and helped nobody find an answer | Different, on purpose |
 | Shareable URL state | Map view, window and preset are in the URL hash | Already had |
 | AI world brief with citations | "The Gulf in 60 seconds" and the daily brief, with sources | Already had |
 | Country instability index, and a five-factor country scorecard | Six-dimension scorecards for 20 economies: heatmap, radar, comparison, rationale and source per score, history | Different: theirs covers far more countries |

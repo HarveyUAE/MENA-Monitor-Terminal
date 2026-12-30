@@ -96,7 +96,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <meta name="mena-worker" content="https://mena-desk.mena-terminal.workers.dev">
 <meta name="mena-turnstile" content="">
 <!-- styles: situation.css map.css base.css terminal.css overlays.css reading.css theatre-guides.css changes.css tv.css compact.css news-nav.css story.css markets.css workspace.css news.css today-dense.css today-hub.css edition.css edition-today.css edition-news.css edition-analysis.css navigation-refine.css pulse.css redesign-news.css redesign-reader.css today-layout.css today-glance.css design-system.css compact-pages.css today-lead.css analysis-pages.css -->
-<link rel="stylesheet" href="site.css?v=4e3a7cf1">
+<link rel="stylesheet" href="site.css?v=29efe5dd">
 <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -221,7 +221,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
       <table class="t today-idx" id="todayIdx"><caption class="watch-sr">Gulf and Egypt stock indices: last close before the war, latest close and the change between them</caption><tbody><tr><td class="empty">Loading prices…</td></tr></tbody></table>
       <div id="todayBenchmarks" hidden><table class="t today-idx" id="todayPrices"><tbody><tr><td class="empty">Loading prices…</td></tr></tbody></table></div>
       <p class="watch-sr" id="todayMktSaid" role="status"></p>
-      <p class="note mk-note">Before the war is the last close on or before 27 Feb 2026, the day before it began. Monthly prices use the January average.</p></div>
+      <p class="note mk-note">Since the war compares with the last close on or before 27 Feb 2026, the day before it began, or with the January average for a monthly price.</p></div>
     </section>
     <section class="gn-p" data-lower="changes" id="lwChanges" aria-labelledby="todayChangesTitle">
       <div class="ch lw-head"><h2 id="todayChangesTitle">What changed<small id="lwChgKey"></small></h2>
@@ -241,6 +241,45 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
     <section class="gn-p" data-lower="brief" id="todayBrief" aria-labelledby="todayBriefTitle"><h2 id="todayBriefTitle">Daily brief<small id="lwBriefKey"></small><a id="lwBriefLink" href="#brief">Read it</a></h2><div class="lw-b lw-brief" id="lwBrief"><p class="empty">Loading…</p></div></section>
     <section class="gn-p" data-lower="watch" id="todayWatchCard" aria-labelledby="todayWatchTitle"><h2 id="todayWatchTitle">Situations you follow<small id="lwWatchKey"></small><a href="#following">Manage</a></h2><div class="lw-b today-mount" id="todayWatchlist" data-mount="watchlist"><p class="empty" data-a-fallback>Loading your watchlist…</p></div></section>
   </section>
+  <script>/* The reader's own order of the panels above, and what they hid: today-arrange.js has the list that sets it. Applied here, before
+    the panels are drawn. The strip of four panels sits with the first screen until the reader moves something. */
+  window.MenaToday=(function(){
+    var KEY="menaTodayLayout.v1",IDS=["deck","prices","changes","next","elsewhere","sanctions","brief","watch"],WIDE=["deck","brief","watch"],TALL="prices";
+    var more=document.getElementById("todayMore"),deck=document.getElementById("gnDeck"),home=deck.parentNode,note=document.getElementById("gnNote"),memory=null;
+    var el=function(id){return id==="deck"?deck:more.querySelector('[data-lower="'+id+'"]')};
+    var known=function(v){return Array.isArray(v)?v.filter(function(id,i){return IDS.indexOf(id)>=0&&v.indexOf(id)===i}):[]};
+    /* A stored order that cannot be read is no order. A panel added since it was stored takes its usual place and is marked as new. */
+    function tidy(v){
+      if(!v||typeof v!=="object"||!Array.isArray(v.order)||!known(v.order).length)return null;
+      var order=known(v.order),fresh=IDS.filter(function(id){return order.indexOf(id)<0}),hidden=known(v.hidden);
+      fresh.forEach(function(id){var before=IDS.slice(0,IDS.indexOf(id)).reverse().find(function(x){return order.indexOf(x)>=0});order.splice(before?order.indexOf(before)+1:0,0,id)});
+      return hidden.length||order.join()!==IDS.join()?{order:order,hidden:hidden,fresh:fresh}:null;
+    }
+    function get(){if(memory)return tidy(memory.kept);try{return tidy(JSON.parse(localStorage.getItem(KEY)))}catch(e){return null}}   // memory: what this browser would not store
+    function visiting(){var own=get(),m=/^#overview\/([a-z]+)/.exec(location.hash);return own&&m&&own.hidden.indexOf(m[1])>=0?m[1]:""}
+    function apply(){
+      var own=get(),guest=visiting(),order=own?own.order:IDS.slice(1),half=[];
+      if(!own&&deck.parentNode!==home)home.insertBefore(deck,note);
+      if(order.some(function(id,i){return more.children[i]!==el(id)}))order.forEach(function(id){more.appendChild(el(id))});
+      IDS.forEach(function(id){el(id).toggleAttribute("data-away",!!own&&own.hidden.indexOf(id)>=0&&id!==guest);el(id).removeAttribute("data-fit")});   // hidden stays for a panel with nothing to show
+      more.toggleAttribute("data-arranged",!!own);
+      if(!own)return;
+      /* Two to a row on a wide screen. The long price table takes two rows beside two short panels, and one left alone takes the row. */
+      var close=function(){for(var i=0;i<half.length;){
+        if(i===half.length-1){el(half[i]).dataset.fit="full";break}
+        var tall=[half[i],half[i+1]].indexOf(TALL)>=0;if(tall&&half[i+2]){el(TALL).dataset.fit="tall";i+=3}else i+=2}half=[]};
+      order.forEach(function(id){if(el(id).hasAttribute("data-away"))return;if(WIDE.indexOf(id)>=0){close();el(id).dataset.fit="full"}else half.push(id)});close();
+    }
+    function set(v){
+      var next=tidy(v),kept=true;memory=null;
+      try{if(next)localStorage.setItem(KEY,JSON.stringify({v:1,order:next.order,hidden:next.hidden}));else localStorage.removeItem(KEY)}catch(e){kept=false;memory={kept:next}}
+      apply();return kept;
+    }
+    var again=function(){apply();document.dispatchEvent(new Event("mena:today-arranged"))};
+    addEventListener("hashchange",again);addEventListener("storage",function(e){if(e.key===KEY||e.key===null){memory=null;again()}});
+    apply();return {IDS:IDS,get:get,set:set,visiting:visiting};
+  })()</script>
+  <p class="gn-arrange" id="todayArrange"></p>
 
   <!-- Minimal hidden legacy mount kept for smoke-test compatibility & deferred event timeline module. -->
   <details class="card today-desk" id="todayDesk" hidden>
@@ -939,10 +978,10 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <link rel="preload" href="taxonomy.js?v=11ff3a3f" as="script">
 <link rel="preload" href="terminal-flow.js?v=9fe829bb" as="script">
 <link rel="preload" href="english-coverage.js?v=8c613f1a" as="script">
-<link rel="preload" href="changes.js?v=063c062d" as="script">
-<link rel="preload" href="events.js?v=80fe550f" as="script">
+<link rel="preload" href="changes.js?v=98f084b2" as="script">
+<link rel="preload" href="events.js?v=f127dac8" as="script">
 <link rel="preload" href="implications.js?v=041639d7" as="script">
-<link rel="preload" href="tv.js?v=54302a77" as="script">
+<link rel="preload" href="tv.js?v=45629bbe" as="script">
 <link rel="preload" href="exposure.js?v=36feefec" as="script">
 <link rel="preload" href="storylines.js?v=af1e7986" as="script">
 <link rel="preload" href="wire-context.js?v=ec3bfab5" as="script">
@@ -977,16 +1016,17 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <link rel="preload" href="situation.js?v=363ee93f" as="script">
 <link rel="preload" href="map-data.js?v=fc071ce5" as="script">
 <link rel="preload" href="map.js?v=0fe5cd99" as="script">
-<link rel="preload" href="today-hub.js?v=d1659875" as="script">
+<link rel="preload" href="today-hub.js?v=e02ac4f4" as="script">
 <link rel="preload" href="page-answers.js?v=a80816d3" as="script">
-<link rel="preload" href="today-more.js?v=41915ff3" as="script">
-<link rel="preload" href="start-view.js?v=20034652" as="script">
+<link rel="preload" href="today-more.js?v=4735a063" as="script">
+<link rel="preload" href="today-arrange.js?v=f1db9f0d" as="script">
+<link rel="preload" href="start-view.js?v=4b194a01" as="script">
 <link rel="preload" href="situation-map.js?v=ecc0688f" as="script">
-<link rel="preload" href="situation-now.js?v=6a1a6379" as="script">
+<link rel="preload" href="situation-now.js?v=ffc23f56" as="script">
 <link rel="preload" href="signals.js?v=331ef721" as="script">
 <link rel="preload" href="official.js?v=d0e1d339" as="script">
 <link rel="preload" href="mobile-nav.js?v=1f9fbcd8" as="script">
-<link rel="preload" href="phone-folds.js?v=10d4e4ca" as="script">
+<link rel="preload" href="phone-folds.js?v=9ad73467" as="script">
 <link rel="preload" href="freight.js?v=4416c09f" as="script">
 <!-- /preload -->
 <script>
@@ -1003,10 +1043,10 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <script src="taxonomy.js?v=11ff3a3f"></script>
 <script src="terminal-flow.js?v=9fe829bb"></script>
 <script src="english-coverage.js?v=8c613f1a"></script>
-<script src="changes.js?v=063c062d" defer onerror="this.remove()"></script>
-<script src="events.js?v=80fe550f" defer onerror="this.remove()"></script>
+<script src="changes.js?v=98f084b2" defer onerror="this.remove()"></script>
+<script src="events.js?v=f127dac8" defer onerror="this.remove()"></script>
 <script src="implications.js?v=041639d7" defer onerror="this.remove()"></script>
-<script src="tv.js?v=54302a77" defer onerror="this.remove()"></script>
+<script src="tv.js?v=45629bbe" defer onerror="this.remove()"></script>
 <script src="exposure.js?v=36feefec" defer onerror="this.remove()"></script>
 <script src="storylines.js?v=af1e7986"></script>
 <script src="wire-context.js?v=ec3bfab5"></script>
@@ -1041,16 +1081,17 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <script src="situation.js?v=363ee93f"></script>
 <script src="map-data.js?v=fc071ce5"></script>
 <script src="map.js?v=0fe5cd99"></script>
-<script src="today-hub.js?v=d1659875"></script>
+<script src="today-hub.js?v=e02ac4f4"></script>
 <script src="page-answers.js?v=a80816d3"></script>
-<script src="today-more.js?v=41915ff3"></script>
-<script src="start-view.js?v=20034652" defer onerror="this.remove()"></script>
+<script src="today-more.js?v=4735a063"></script>
+<script src="today-arrange.js?v=f1db9f0d" defer></script>
+<script src="start-view.js?v=4b194a01" defer onerror="this.remove()"></script>
 <script src="situation-map.js?v=ecc0688f" defer></script>
-<script src="situation-now.js?v=6a1a6379" defer></script>
+<script src="situation-now.js?v=ffc23f56" defer></script>
 <script src="signals.js?v=331ef721" defer></script>
 <script src="official.js?v=d0e1d339" defer></script>
 <script src="mobile-nav.js?v=1f9fbcd8" defer onerror="this.remove()"></script>
-<script src="phone-folds.js?v=10d4e4ca" defer onerror="this.remove()"></script>
+<script src="phone-folds.js?v=9ad73467" defer onerror="this.remove()"></script>
 
 <script>
 {
@@ -1773,196 +1814,9 @@ function renderSince(){const nN=prevVisit?news.filter(x=>isNew(x.t)):[];const nR
   $("markCaughtUp").hidden=!(nN.length||nR.length||nb);renderNav()}
 document.addEventListener("click",e=>{if(e.target.closest("#markCaughtUp")){$("nMore").open=false;prevVisit=Date.now();store.set("menaLastVisit",prevVisit);renderSince();renderNews();renderResearch();toast("Caught up — baseline updated to now")}});
 
-/* ---------- layout manager ---------- */
-const LDEF={implications:[4,1],scen:[4,1],rank:[4,1],choke:[4,1],signals:[4,1],brief:[4,1],developments:[4,1],alerts:[4,1],"live-news":[4,1],impact:[12,1],wire:[12,1]};
-const layoutKey=()=>"menaLayout_"+preset;
-let lay=null;
-function getLay(saved,ids){
-  const order=Object.keys(LDEF);
-  if(!Array.isArray(saved?.order))return {
-    order:order.filter(id=>ids.includes(id)),
-    size:{implications:[6,1],rank:[6,1]},
-    hidden:ids.filter(id=>!["implications","rank","impact"].includes(id))
-  };
-  const available=Array.isArray(saved?.order)?saved.order.filter(id=>ids.includes(id)):[];
-  if(available.length&&!available.includes("live-news")){
-    const after=available.indexOf("developments");
-    available.splice(after<0?Math.min(2,available.length):after+1,0,"live-news");
-  }
-  return {order:[...new Set([...available,...order])].filter(id=>ids.includes(id)),size:saved?.size||{},
-    hidden:arr(saved?.hidden).filter(id=>ids.includes(id))};
-}
-const panelGrid=$("ovgrid");
-const compactGrid=matchMedia("(min-width: 840px)");
-const wideGrid=matchMedia("(min-width: 1200px)");
-let packingFrame=0;
-function fitWatchPanels(){
-  if(packingFrame)return;
-  packingFrame=requestAnimationFrame(()=>{
-    packingFrame=0;
-    if(!panelGrid||!panelGrid.getClientRects().length)return;
-    const clearColumns=()=>{for(const panel of panelGrid.querySelectorAll(".desk-panel"))if(panel.style.gridColumn)panel.style.gridColumn=""};
-    const pack=compactGrid.matches&&!editing&&!Object.values(lay?.size||{}).some(([,height])=>height>1);
-    if(!pack){panelGrid.removeAttribute("data-packed");clearColumns();return}
-    const panels=[...panelGrid.querySelectorAll(".desk-panel:not([hidden])")];
-    clearColumns();
-    const gap=parseFloat(getComputedStyle(panelGrid).columnGap)||6;
-    const heights=panels.map(panel=>panel.getBoundingClientRect().height);
-    const spans=panels.map(panel=>{const m=/span (\d+)/.exec(getComputedStyle(panel).gridColumnStart);return m?+m[1]:12});
-    for(const [i,panel] of panels.entries()){
-      const rows=String(Math.max(1,Math.ceil((heights[i]+gap)/2)));
-      if(panel.style.getPropertyValue("--pack-rows")!==rows)panel.style.setProperty("--pack-rows",rows);
-    }
-    /* Masonry: when every partial-width panel has the same span, put each one in the shortest column. Mixed widths keep the dense auto-placement. */
-    const unit=spans.find(span=>span<12);
-    if(unit&&12%unit===0&&spans.every(span=>span===unit||span===12)){
-      const bottoms=Array(12/unit).fill(0);
-      /* The default layout places tallest first so the columns end together; a saved layout keeps the order the reader chose. */
-      const order=panels.map((_,i)=>i).filter(i=>spans[i]===unit);
-      if(!store.get(layoutKey(),null))order.sort((a,b)=>heights[b]-heights[a]);
-      for(const i of order){
-        const panel=panels[i];
-        const c=bottoms.indexOf(Math.min(...bottoms));
-        panel.style.gridColumn=`${c*unit+1} / span ${unit}`;
-        bottoms[c]+=heights[i]+gap;
-      }
-    }
-    panelGrid.setAttribute("data-packed","");
-  });
-}
-if(typeof ResizeObserver==="function"){
-  const packingObserver=new ResizeObserver(fitWatchPanels);
-  panelGrid?.querySelectorAll(".desk-panel").forEach(panel=>packingObserver.observe(panel));
-  document.addEventListener("mena:view",fitWatchPanels);
-  compactGrid.addEventListener("change",fitWatchPanels);
-  wideGrid.addEventListener("change",fitWatchPanels);
-}
-function applyLayout(){
-  const g=$("ovgrid");if(!g)return;const saved=store.get(layoutKey(),null);
-  const panels=new Map([...g.querySelectorAll("[data-pid]")].map(el=>[el.dataset.pid,el]));
-  lay=getLay(saved,[...panels.keys()]);
-  const focused=document.activeElement;
-  const currentOrder=[...panels.values()];
-  for(const [index,id] of lay.order.entries()){
-    const panel=panels.get(id),before=currentOrder[index];
-    if(panel===before)continue;
-    if(typeof g.moveBefore==="function")g.moveBefore(panel,before);
-    else g.insertBefore(panel,before);
-    currentOrder.splice(currentOrder.indexOf(panel),1);
-    currentOrder.splice(index,0,panel);
-  }
-  const visibleOrder=lay.order.filter(id=>!lay.hidden.includes(id));
-  lay.order.forEach((id,k)=>{
-    const el=panels.get(id);
-    if(!el)return;
-    const [w,h]=lay.size[id]||LDEF[id]||[6,1];
-    el.style.setProperty("--panel-order",k);
-    el.style.setProperty("--panel-width",w);
-    el.style.setProperty("--panel-height",h);
-    el.hidden=lay.hidden.includes(id)&&!(id==="live-news"&&location.hash==="#overview/live-tv"&&!editing);
-    if(id==="live-news"&&el.hidden)stopWatchBroadcast();
-    el.draggable=editing;
-    let controls=el.querySelector(".pctl");
-    if(!controls){
-      const header=el.querySelector(".ch .tools")||el.querySelector(".ch")||el;
-      const panelName=esc(el.dataset.ptitle||id);
-      controls=document.createElement("span");
-      controls.className="pctl";
-      controls.innerHTML=`<button type="button" data-lmove="-1" aria-label="Move ${panelName} earlier">Earlier</button><button type="button" data-lmove="1" aria-label="Move ${panelName} later">Later</button><button type="button" data-lw="-" title="Narrower">−W</button><button type="button" data-lw="+" title="Wider">+W</button><button type="button" data-lh="-" title="Shorter">−H</button><button type="button" data-lh="+" title="Taller">+H</button><button type="button" data-lx="1" aria-label="Remove ${panelName}" title="Remove panel">✕</button>`;
-      const handle=document.createElement("span");
-      handle.className="rsz";
-      handle.title="Drag to resize";
-      header.appendChild(controls);
-      el.appendChild(handle);
-    }
-    const order=visibleOrder.indexOf(id);
-    controls.querySelector('[data-lmove="-1"]').setAttribute("aria-disabled",String(order<=0));
-    controls.querySelector('[data-lmove="1"]').setAttribute("aria-disabled",String(order<0||order===visibleOrder.length-1));
-  });
-  $("panelCount").textContent=visibleOrder.length?visibleOrder.length+" of "+panels.size+" panels visible":"No panels selected. Choose Arrange panels to add one.";
-  const hidden=lay.hidden;
-  $("addPanel").disabled=!hidden.length;
-  $("addPanel").innerHTML=`<option value="">+ Add panel${hidden.length?" ("+hidden.length+")":""}…</option>`+
-    hidden.map(id=>`<option value="${id}">${esc(panels.get(id)?.dataset.ptitle||id)}</option>`).join("");
-  if(g.contains(focused)&&document.activeElement!==focused&&focused.getClientRects().length){
-    focused.focus({preventScroll:true});
-  }
-  fitWatchPanels();
-}
+/* ---------- freshness ---------- */
 
-const saveLay=()=>{store.set(layoutKey(),lay);applyLayout()};
-const SPANS=[3,4,5,6,7,8,12];
-function setSize(id,dw,dh){const [w,hh]=lay.size[id]||LDEF[id]||[6,1];let wi=SPANS.indexOf(w);if(wi<0)wi=3;const nw=SPANS[Math.max(0,Math.min(SPANS.length-1,wi+dw))];const nh=Math.max(1,Math.min(6,hh+dh));lay.size[id]=[nw,nh];saveLay()}
-let editing=false;function setEditing(on){if(!$("ovgrid"))return;editing=on;fitWatchPanels();$("ovgrid").classList.toggle("editing",on);$("layoutBar").hidden=!on;$("layoutBtn").setAttribute("aria-expanded",String(on));if(on)$("doneLayout").focus();else $("layoutBtn").focus();document.querySelectorAll("#ovgrid [data-pid]").forEach(el=>el.setAttribute("draggable",String(on)))}
-document.addEventListener("click",event=>{
-  if(event.target.closest("#layoutBtn")){setEditing(!editing);return}
-  if(event.target.closest("#doneLayout")){setEditing(false);return}
-  if(event.target.closest("#resetLayout")){store.set(layoutKey(),null);applyLayout();return}
-  const button=event.target.closest(".pctl button");
-  if(!button)return;
-  event.preventDefault();
-  event.stopPropagation();
-  const panel=button.closest("[data-pid]"),id=panel.dataset.pid;
-  if(button.dataset.lmove){
-    if(button.getAttribute("aria-disabled")==="true")return;
-    const visible=lay.order.filter(key=>!lay.hidden.includes(key));
-    const adjacent=visible[visible.indexOf(id)+Number(button.dataset.lmove)];
-    const at=lay.order.indexOf(id),next=lay.order.indexOf(adjacent);
-    [lay.order[at],lay.order[next]]=[lay.order[next],lay.order[at]];
-    saveLay();
-    toast((panel.dataset.ptitle||"Panel")+" moved "+(at>next?"earlier":"later"));
-  }else if(button.dataset.lx){
-    lay.hidden=[...new Set([...lay.hidden,id])];
-    saveLay();
-    $("addPanel").focus();
-  }else setSize(id,button.dataset.lw==="+"?1:button.dataset.lw==="-"?-1:0,button.dataset.lh==="+"?1:button.dataset.lh==="-"?-1:0)
-},true);
-$("addPanel")?.addEventListener("change",event=>{
-  const select=event.currentTarget,id=select.value;
-  if(!id)return;
-  lay.hidden=lay.hidden.filter(key=>key!==id);
-  saveLay();
-  if(select.disabled){
-    panelGrid.querySelector(`[data-pid="${CSS.escape(id)}"] [data-lmove]`)?.focus();
-  }
-});
-let dragId=null;document.addEventListener("dragstart",e=>{const el=e.target.closest?.("#ovgrid [data-pid]");if(!el||!editing)return;dragId=el.dataset.pid;e.dataTransfer.effectAllowed="move";try{e.dataTransfer.setData("text/plain",dragId)}catch(err){}});
-document.addEventListener("dragover",e=>{const el=e.target.closest?.("#ovgrid [data-pid]");if(!el||!dragId)return;e.preventDefault();document.querySelectorAll(".dragover").forEach(x=>x.classList.remove("dragover"));el.classList.add("dragover")});
-document.addEventListener("drop",e=>{const el=e.target.closest?.("#ovgrid [data-pid]");document.querySelectorAll(".dragover").forEach(x=>x.classList.remove("dragover"));if(!el||!dragId)return;e.preventDefault();const to=el.dataset.pid;if(to!==dragId){const o=lay.order.filter(x=>x!==dragId);o.splice(o.indexOf(to),0,dragId);lay.order=o;saveLay()}dragId=null});
-document.addEventListener("dragend",()=>{dragId=null;document.querySelectorAll(".dragover").forEach(x=>x.classList.remove("dragover"))});
-let rs=null;document.addEventListener("pointerdown",e=>{const h0=e.target.closest(".rsz");if(!h0||!editing)return;e.preventDefault();const el=h0.closest("[data-pid]");const r=el.getBoundingClientRect();const g=$("ovgrid").getBoundingClientRect();rs={id:el.dataset.pid,x:e.clientX,y:e.clientY,w:r.width,h:r.height,col:(g.width+10)/12};h0.setPointerCapture?.(e.pointerId)});
-document.addEventListener("pointerup",e=>{if(!rs)return;const dw=Math.round((e.clientX-rs.x)/rs.col),dh=Math.round((e.clientY-rs.y)/140);const [w,hh]=lay.size[rs.id]||LDEF[rs.id]||[6,1];lay.size[rs.id]=[Math.max(3,Math.min(12,w+dw)),Math.max(1,Math.min(6,hh+dh))];rs=null;saveLay()});
-addEventListener("resize",()=>{if(lay)applyLayout()});
-
-// The desk shows one tool at a time. Personal grid preferences remain independent.
-function selectDesk(id){
-  if(!$("deskSwitch"))return;
-  const buttons=[...$("deskSwitch").children];
-  const active=buttons.find(b=>b.getAttribute("aria-controls")===id)||buttons[0];
-  if(editing && id!=="myPanels"){setEditing(false);active.focus({preventScroll:true})}
-  for(const button of buttons){
-    const pane=$(button.getAttribute("aria-controls"));
-    pane.hidden=button!==active;
-    button.setAttribute("aria-pressed",String(button===active));
-  }
-  $("deskSummary").textContent=active.textContent;
-  if(id==="myPanels")applyLayout();
-  document.dispatchEvent(new Event("mena:desk-panel"));
-}
-$("deskSwitch")?.addEventListener("click",event=>{
-  const button=event.target.closest("button");
-  if(button)selectDesk(button.getAttribute("aria-controls"));
-});
-$("todayDesk")?.addEventListener("toggle",()=>{
-  if($("todayDesk").open)fitWatchPanels();
-  document.dispatchEvent(new Event("mena:desk-panel"));
-});
-
-/* ---------- presets, ticker, freshness ---------- */
-
-const preset="geo";
 try{localStorage.removeItem("menaPreset")}catch(e){}
-function applyPreset(){setTimeout(applyLayout,0);document.body.classList.add("geo")}
 const gulfClock=new Intl.DateTimeFormat("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",timeZone:"Asia/Dubai"});
 const gulfTime=t=>{const d=new Date(t);return t&&isFinite(d)?gulfClock.format(d)+" Dubai":"time unavailable"};
 const wireChecked=feed=>Date.parse(feed?.lastSuccessfulCheck||feed?.updated)||0;
@@ -2199,9 +2053,16 @@ const calendarDate=format=>{
 function dateShift(day,offset){
   return new Date(Date.parse(day+"T00:00:00Z")+offset*DAY_MS).toISOString().slice(0,10);
 }
+/* Dates the regional review adds to the official calendar, such as a law taking effect. One that the calendar lists already stays out. */
+function reviewDates(){
+  if(!events)return [];
+  return arr(siteDesk?.cols?.events).flatMap(([,doc])=>arr(doc?.items)).filter(e=>safeUrl(e.url)&&/^(high|medium)$/.test(e.relevance)&&calendarStatus[e.status]&&
+    !arr(events.items).some(row=>row.date===e.date&&[...toks(row.title)].filter(word=>toks(e.title).has(word)).length>=2||
+      Math.abs(Date.parse(row.date)-Date.parse(e.date))<=2*DAY&&arr(String(row.title).match(/\b[A-Z]{4,}\b/g)).some(name=>String(e.title).includes(name)))).map(e=>({...e,title:String(e.title).split("; ")[0]}));
+}
 function calendarItems(days,today=calendarDate(new Date())){
   const end=dateShift(today,days-1);
-  return arr(events?.items).filter(e=>/^\d{4}-\d{2}-\d{2}$/.test(e.date)&&
+  return [...arr(events?.items),...reviewDates()].filter(e=>/^\d{4}-\d{2}-\d{2}$/.test(e.date)&&
     e.date<=end&&(e.endDate||e.date)>=today).sort((a,b)=>a.date.localeCompare(b.date));
 }
 const calendarStatus={confirmed:"Confirmed",scheduled:"Scheduled",tentative:"Tentative"};
@@ -5017,7 +4878,7 @@ window.MenaTheatreGuides.start({esc,safeUrl,copyText,store,getJson:window.menaSi
   canUseSource:(source,guide,id)=>Boolean(safeUrl(source.url))&&
     (!siteFeed?.curatedOnly||Boolean(siteFeed.guideWithdrawals)&&!arr(siteFeed.guideWithdrawals[guide]).includes(id)),
 });
-applyPreset();renderKw();renderNav();route();
+renderKw();renderNav();route();
 // A direct News visit should not wait for initial draws of every other view.
 // The subscriptions below populate those views normally once the desk arrives.
 function drawInitialPanels(){
@@ -5237,7 +5098,7 @@ async function loadSiteSnapshots(checkRaw=true,withContext=true,essentialsOnly=f
   if(top)siteTop=top;
   if(withContext&&!essentialsOnly)aiBriefRead=aiBrief?.version===2;   // the last try counts, not one from hours ago
   const withBrief=withTopBrief(siteFeed?.newsEvidenceSchema===2?withWireBrief(withAiBrief(base,siteAiBrief)):withAiBrief(base,siteAiBrief),siteTop,aiBriefRead);
-  if(withBrief?.cols&&differs(withBrief,siteDesk))siteDesk=withBrief;
+  if(withBrief?.cols&&differs(withBrief,siteDesk)){siteDesk=withBrief;renderEvents()}   // the calendar also lists dates from this file
   renderOverviewChanges();
   return siteCollections();
 }
@@ -5453,7 +5314,7 @@ function renderScExtra(s){const ind=arr(s.indicators).map(i=>ISCALE[i.status]?{.
   $("scExtra").innerHTML=`${ind.length?`<div class="scroll" tabindex="0" role="region" aria-label="Scenario indicators"><table class="t stack"><thead><tr><th>Indicator</th><th>At assessment</th><th>Threshold</th><th>Status</th></tr></thead><tbody>${ind.map(i=>`<tr data-ind="${esc(i.name)}"><td data-l="Indicator"><b>${esc(i.name)}</b>${i.case?`<div class="mute">Points to: ${esc(i.case)}</div>`:""}</td><td data-l="At assessment">${esc(i.current)}${/brent/i.test(i.name||"")&&/front.?month|futures|settle/i.test((i.name||"")+" "+(i.current||""))?`<div class="mute">Futures settle from the cited report. The Brent figure elsewhere on this site is the latest front-month futures price${brentRef()?` (${esc(brentRef().text)} on ${esc(fmtD(brentRef().date))})`:""}.</div>`:""}</td><td data-l="Threshold">${esc(i.threshold)}</td><td data-l="Status" style="white-space:nowrap"><span class="idot" style="--c:${RC[IST[i.status]||3]}"></span>${esc(i.status||"—")}${safeUrl(i.url||i.source)?` <button class="fn" data-url="${esc(i.url||i.source)}" data-title="${esc(i.name)}">[src]</button>`:""}</td></tr>`).join("")}</tbody></table></div>`:""}
   ${kd.length?`<h3 class="sub">Key dates</h3><div class="kdates">${kd.slice().sort((a,b)=>String(a.date).localeCompare(String(b.date))).map(k=>{const dd=Math.round((new Date(k.date+"T12:00:00")-now)/864e5);return `<div><b>${esc(fmtD(k.date))}</b><span>${esc(k.label)}</span><div class="mute" style="margin-top:2px">${isFinite(dd)?(dd===1?"tomorrow":dd===-1?"yesterday":dd>0?"in "+dd+" days":dd===0?"today":Math.abs(dd)+" days ago"):""}</div></div>`}).join("")}</div>`:""}
   ${(arr(dec.policy).length||arr(dec.investors).length)?`<div class="grid" style="margin-top:12px"><section class="c6"><h3 class="sub">For policy and research</h3><ul class="tl">${arr(dec.policy).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></section><section class="c6"><h3 class="sub">For market and risk analysis</h3><ul class="tl">${arr(dec.investors).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></section></div>`:""}`}
-function soWhat(b,fns=()=>""){const im=b.implications||{};if(!arr(im.policy).length&&!arr(im.investors).length)return "";const H=t=>`<h4>${t}</h4>`;const P=`<div class="c6">${H("For policy and research")}<ul>${arr(im.policy).map((x,i)=>`<li>${esc(x)}${updMark(b,"implications.policy."+i)}${fns(b.implicationRefs?.policy?.[i])}</li>`).join("")}</ul></div>`,I=`<div class="c6">${H("For market and risk analysis")}<ul>${arr(im.investors).map((x,i)=>`<li>${esc(x)}${updMark(b,"implications.investors."+i)}${fns(b.implicationRefs?.investors?.[i])}</li>`).join("")}</ul></div>`;return `<section class="bsec"><h3><span>So what</span></h3><div class="grid">${preset==="bank"?I+P:P+I}</div></section>`}
+function soWhat(b,fns=()=>""){const im=b.implications||{};if(!arr(im.policy).length&&!arr(im.investors).length)return "";const H=t=>`<h4>${t}</h4>`;const P=`<div class="c6">${H("For policy and research")}<ul>${arr(im.policy).map((x,i)=>`<li>${esc(x)}${updMark(b,"implications.policy."+i)}${fns(b.implicationRefs?.policy?.[i])}</li>`).join("")}</ul></div>`,I=`<div class="c6">${H("For market and risk analysis")}<ul>${arr(im.investors).map((x,i)=>`<li>${esc(x)}${updMark(b,"implications.investors."+i)}${fns(b.implicationRefs?.investors?.[i])}</li>`).join("")}</ul></div>`;return `<section class="bsec"><h3><span>So what</span></h3><div class="grid">${P+I}</div></section>`}
 function briefTail(b,fns=()=>""){let o="";
   if(arr(b.questions).length)o+=`<section class="bsec"><h3><span>Open questions</span></h3><ol class="kf">${b.questions.map((x,i)=>`<li><span>${esc(x)}${fns(b.questionsRefs?.[i])}</span></li>`).join("")}</ol></section>`;
   o+=reviewNoteHtml(b);
