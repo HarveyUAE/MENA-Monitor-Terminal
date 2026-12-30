@@ -187,7 +187,7 @@ html.term #mainc#mainc .gn h2 a { display: inline-flex; align-items: center; min
 @media (pointer: coarse) { html.term #mainc#mainc .gn :is(h2 a, .gn-beyond a) { min-block-size: 44px; } html.term #mainc#mainc .gn #gnChanges li > a { display: block; min-block-size: 44px; } }
 @media (max-width: 1199px) { html.term #mainc#mainc#mainc .gn #gnFlow { justify-content: start; } }
 .gn-span { white-space: nowrap; } #gnFlow { container-type: inline-size; } @container (max-width: 239.9px) { .gn-ships { display: none; } }   /* the narrowest strip: the note under it says ships */
-.gn-news { position: relative; } .gn-news[data-more]:not(:focus-within)::after { content: attr(data-more); position: absolute; inset: auto auto 4px 12px; color: var(--mute); font-size: var(--fs-sm); line-height: 1.4; pointer-events: none; }
+.gn-news { position: relative; } .gn-news[data-more]:not(:focus-within)::after { content: attr(data-more); position: absolute; inset: auto auto 2px 12px; color: var(--mute); font-size: var(--fs-sm); line-height: 1.4; pointer-events: none; }
 #gnChanges:not(:focus-within) li.is-cut { opacity: 0; pointer-events: none; }   /* never half a story: its trust label is on its last line */
 /* Under the first screen: the same panels, two to a row. */
 html.term #mainc#mainc#mainc .gn-lower { grid-template: none; grid-template-columns: minmax(0, 1fr); align-items: stretch; margin: 0 0 16px; padding: 0; }

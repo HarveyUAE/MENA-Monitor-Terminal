@@ -505,7 +505,7 @@
     const el = $("gnChanges"), box = el?.getBoundingClientRect(); if (!box?.height) return;
     for (const li of el.children) li.classList.toggle("is-cut", innerWidth >= 1200 && !el.scrollTop && li !== el.firstElementChild && li.getBoundingClientRect().bottom > box.bottom + 1);
     const cut = el.querySelectorAll(".is-cut"), room = cut.length && box.bottom - cut[0].getBoundingClientRect().top;   // the space left says that the list goes on
-    if (room >= 22) el.parentNode.dataset.more = `${cut.length} more below`; else delete el.parentNode.dataset.more;
+    if (room >= 18) el.parentNode.dataset.more = `${cut.length} more below`; else delete el.parentNode.dataset.more;
   }
   if ($("gnChanges")) { $("gnChanges").addEventListener("scroll", whole, {passive:true}); if (window.ResizeObserver) new ResizeObserver(whole).observe($("gnChanges")); }
   let set = "iran";
