@@ -1636,7 +1636,8 @@
   }
   view.addEventListener("click", e => {
     if (e.target.closest("#mapLayerToggle")) {
-      $("mapLayerToggle").setAttribute("aria-expanded",String(view.classList.toggle("ml-open")));
+      const open=view.classList.toggle("ml-open");$("mapLayerToggle").setAttribute("aria-expanded",String(open));
+      if(open){const box=$("mapLayers");box.tabIndex=-1;box.focus({preventScroll:true});if(matchMedia("(max-width: 839px)").matches)box.scrollIntoView({block:"start"})}   // on a phone it opens under the map
       return;
     }
     if (e.target.closest("#mapLayerReset")) {

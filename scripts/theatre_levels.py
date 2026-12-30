@@ -296,6 +296,7 @@ def strait_floor(state, snapshot):
 
 
 QUIET = "No material incident on its soil in this week's reports."
+KEPT = "Kept from the last review that rated it."   # the newest review gave no answer, so nothing is said of this week's reports
 
 
 def with_strait(states, snapshot, now, before):
@@ -313,9 +314,9 @@ def with_strait(states, snapshot, now, before):
         row["own"] = own
         if floor > own:
             strait = f"The Strait of Hormuz, on its coast or on its way to sea, is {says}, which sets this minimum."
-            row.update(level=floor, refs=[], reasons=[f"chokepoint floor {floor}"], line=f"{QUIET} {strait}" if own == 1 else strait)
+            row.update(level=floor, refs=[], reasons=[f"chokepoint floor {floor}"], line=f"{KEPT if row.get('kept') else QUIET} {strait}" if own == 1 else strait)
         elif lifted:   # the strait no longer sets it, and its own reports come back with the next review
-            row.update(level=own, refs=[], reasons=[f"criterion {own} met"], line=QUIET if own == 1 else f"Level {own} on its own incidents. Hormuz no longer sets a higher minimum.")
+            row.update(level=own, refs=[], reasons=[f"criterion {own} met"], line=(KEPT if row.get("kept") else QUIET) if own == 1 else f"Level {own} on its own incidents. Hormuz no longer sets a higher minimum.")
         # A country first lifted by this rule has not become riskier since its last rating.
         if was.get("level") and was["level"] != row["level"] and not (floor > own and "own" not in was):
             row.update(prev=was["level"], changedAt=iso(now), trend="up" if row["level"] > was["level"] else "down")

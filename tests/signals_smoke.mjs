@@ -37,7 +37,7 @@ try {
     const count=async n=>{await page.waitForFunction(n=>document.querySelectorAll('#osRows li').length===n,n,{timeout:5000}).catch(()=>{});assert.equal(await page.locator('#osRows li').count(),n)};
     const fits=async()=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
     await count(2);
-    assert.match(await page.title(),/Open sources · MENA Monitor$/);
+    assert.match(await page.title(),/Sanctions and notices · MENA Monitor$/);
     assert.equal(await page.locator('#osRows a').count(),1);
     assert.equal(await page.locator('#osRows b').count(),0);
     assert.match(await page.innerText('#osHealth'),/1 of 2/);
@@ -68,7 +68,7 @@ try {
     assert.equal(await page.locator('#newsPublic').count(),0);
     await page.click('[data-view=wires] .news-modes a[href="#signals"]');
     await count(2);
-    assert.match(await page.title(),/Open sources · MENA Monitor$/);
+    assert.match(await page.title(),/Sanctions and notices · MENA Monitor$/);
     await page.goto(new URL("#markets/chokepoints",base).href);
     await page.locator("#chokepointDetails .pw-ports tbody tr").first().waitFor({state:"attached"});
     await page.locator("#chokepointDetails .pw-bypass tbody tr").first().waitFor({state:"attached"});

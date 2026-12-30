@@ -50,7 +50,6 @@ html.term .today-utility .desk-panel > .assessment-date {
 }
 
 /* A single ranked list, with the selection window above all three columns. */
-html.term .desk-caption {margin:0;padding:4px 8px;color:var(--mute);font:400 12px/1.35 var(--font-reading)}
 html.term #newsModeNote {flex:1 1 230px;padding:2px 6px;margin:0}
 @media(max-width:839px){html.term #newsModeNote {order:5;flex-basis:100%;padding-inline:0}}
 html.term #feed .related-reports {order:6}

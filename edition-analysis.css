@@ -143,7 +143,7 @@ html.term [data-view="theatres"] #thGrid > .scroll {
 }
 
 /* Links that sit inside a sentence need more than colour to be found (WCAG 1.4.1). */
-html.term .view :is(.cite-list, .desk-caption, small, p, .note, .note li, .ex-list li) > a:not(.btn, .more, .sc-chip):not([role="button"]):not([hidden]) {
+html.term .view :is(.cite-list, small, p, .note, .note li, .ex-list li) > a:not(.btn, .more, .sc-chip):not([role="button"]):not([hidden]) {
   text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em;
 }
 /* Standalone text controls: a 24px target without moving their neighbours (WCAG 2.5.8). */

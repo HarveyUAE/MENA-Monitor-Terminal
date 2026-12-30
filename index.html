@@ -96,7 +96,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <meta name="mena-worker" content="https://mena-desk.mena-terminal.workers.dev">
 <meta name="mena-turnstile" content="">
 <!-- styles: situation.css map.css base.css terminal.css overlays.css reading.css theatre-guides.css changes.css tv.css compact.css news-nav.css story.css markets.css workspace.css news.css today-dense.css today-hub.css edition.css edition-today.css edition-news.css edition-analysis.css navigation-refine.css pulse.css redesign-news.css redesign-reader.css today-layout.css today-glance.css design-system.css compact-pages.css today-lead.css analysis-pages.css -->
-<link rel="stylesheet" href="site.css?v=29efe5dd">
+<link rel="stylesheet" href="site.css?v=20289390">
 <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -251,9 +251,10 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
     /* A stored order that cannot be read is no order. A panel added since it was stored takes its usual place and is marked as new. */
     function tidy(v){
       if(!v||typeof v!=="object"||!Array.isArray(v.order)||!known(v.order).length)return null;
-      var order=known(v.order),fresh=IDS.filter(function(id){return order.indexOf(id)<0}),hidden=known(v.hidden);
+      var order=known(v.order),fresh=IDS.filter(function(id){return order.indexOf(id)<0}),hidden=known(v.hidden),wide=Array.isArray(v.wide)?known(v.wide):WIDE.slice();
+      if(wide.indexOf("deck")<0)wide.push("deck");   // four panels in one strip need the row
       fresh.forEach(function(id){var before=IDS.slice(0,IDS.indexOf(id)).reverse().find(function(x){return order.indexOf(x)>=0});order.splice(before?order.indexOf(before)+1:0,0,id)});
-      return hidden.length||order.join()!==IDS.join()?{order:order,hidden:hidden,fresh:fresh}:null;
+      return hidden.length||order.join()!==IDS.join()||wide.slice().sort().join()!==WIDE.slice().sort().join()?{order:order,hidden:hidden,wide:wide,fresh:fresh}:null;
     }
     function get(){if(memory)return tidy(memory.kept);try{return tidy(JSON.parse(localStorage.getItem(KEY)))}catch(e){return null}}   // memory: what this browser would not store
     function visiting(){var own=get(),m=/^#overview\/([a-z]+)/.exec(location.hash);return own&&m&&own.hidden.indexOf(m[1])>=0?m[1]:""}
@@ -268,16 +269,16 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
       var close=function(){for(var i=0;i<half.length;){
         if(i===half.length-1){el(half[i]).dataset.fit="full";break}
         var tall=[half[i],half[i+1]].indexOf(TALL)>=0;if(tall&&half[i+2]){el(TALL).dataset.fit="tall";i+=3}else i+=2}half=[]};
-      order.forEach(function(id){if(el(id).hasAttribute("data-away"))return;if(WIDE.indexOf(id)>=0){close();el(id).dataset.fit="full"}else half.push(id)});close();
+      order.forEach(function(id){if(el(id).hasAttribute("data-away"))return;if(own.wide.indexOf(id)>=0){close();el(id).dataset.fit="full"}else half.push(id)});close();
     }
     function set(v){
       var next=tidy(v),kept=true;memory=null;
-      try{if(next)localStorage.setItem(KEY,JSON.stringify({v:1,order:next.order,hidden:next.hidden}));else localStorage.removeItem(KEY)}catch(e){kept=false;memory={kept:next}}
+      try{if(next)localStorage.setItem(KEY,JSON.stringify({v:1,order:next.order,hidden:next.hidden,wide:next.wide}));else localStorage.removeItem(KEY)}catch(e){kept=false;memory={kept:next}}
       apply();return kept;
     }
     var again=function(){apply();document.dispatchEvent(new Event("mena:today-arranged"))};
     addEventListener("hashchange",again);addEventListener("storage",function(e){if(e.key===KEY||e.key===null){memory=null;again()}});
-    apply();return {IDS:IDS,get:get,set:set,visiting:visiting};
+    apply();return {IDS:IDS,WIDE:WIDE,get:get,set:set,visiting:visiting};
   })()</script>
   <p class="gn-arrange" id="todayArrange"></p>
 
@@ -333,7 +334,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
         <a class="btn sm" href="#wires/wire">Wire</a>
         <a class="btn sm" href="#situation" aria-current="page">Timeline</a>
         <a class="btn sm" href="#wires/saved">Saved</a>
-        <a class="btn sm" href="#signals">Official</a>
+        <a class="btn sm" href="#signals">Sanctions &amp; notices</a>
       </nav></div>
     <div class="workspace-title"><h1 tabindex="-1" id="situationTitle">Timeline</h1><p class="an-sub" id="situationSub"></p></div>
     <div class="sit-toolbar workspace-controls">
@@ -513,7 +514,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
         <a class="btn sm" href="#wires/wire" data-news-return="live">Wire</a>
         <a class="btn sm" href="#situation">Timeline</a>
         <a class="btn sm" href="#wires/saved">Saved</a>
-        <a class="btn sm" href="#signals" aria-current="page">Official</a>
+        <a class="btn sm" href="#signals" aria-current="page">Sanctions &amp; notices</a>
       </div>
       <a id="osBack" class="btn sm" hidden>Back to coverage</a></div>
     <div class="workspace-title"><h1 tabindex="-1" id="sourcesTitle">Official records</h1><p class="an-sub" id="sourcesSub"></p></div>
@@ -571,7 +572,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
         <button type="button" class="btn sm" id="newsHeadlineMode" aria-describedby="newsModeNote" aria-pressed="false" title="Every story, newest update first, with its outlets">Wire</button>
         <a class="btn sm" href="#situation">Timeline</a>
         <a class="btn sm" id="newsSaved" href="#wires/saved">Saved</a>
-        <a class="btn sm" href="#signals">Official</a>
+        <a class="btn sm" href="#signals">Sanctions &amp; notices</a>
       </div>
       <div class="wire-status" data-wire-status>
         <span data-wire-state role="status">Checking the wire…</span>
@@ -766,7 +767,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
     <div class="tabs" id="blocs" role="group" aria-label="Country groups"></div>
     <input type="search" id="countryQuery" placeholder="Country, code or currency" aria-label="Find country, code or currency">
     <select class="btn sm" id="countryMode" aria-label="Compare indicators"><option value="structure">Structure</option><option value="economy">Economy</option></select>
-    <select class="btn sm" id="countrySort" aria-label="Sort countries"><option value="region">By region</option><option value="name">Name A–Z</option><option value="risk">Highest risk</option><option value="fiscal">Highest breakeven</option></select>
+    <select class="btn sm" id="countrySort" aria-label="Sort countries"><option value="region">By region</option><option value="name">Name A–Z</option><option value="risk">Most vulnerable</option><option value="fiscal">Highest breakeven</option></select>
     <a id="allCountries" href="#countries" class="btn sm" hidden>All countries</a>
     <span id="countryCount" role="status"></span>
     <button class="btn sm" id="countryReset" hidden>Reset</button>
@@ -978,11 +979,11 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <link rel="preload" href="taxonomy.js?v=11ff3a3f" as="script">
 <link rel="preload" href="terminal-flow.js?v=9fe829bb" as="script">
 <link rel="preload" href="english-coverage.js?v=8c613f1a" as="script">
-<link rel="preload" href="changes.js?v=98f084b2" as="script">
+<link rel="preload" href="changes.js?v=ad24f6f7" as="script">
 <link rel="preload" href="events.js?v=f127dac8" as="script">
 <link rel="preload" href="implications.js?v=041639d7" as="script">
-<link rel="preload" href="tv.js?v=45629bbe" as="script">
-<link rel="preload" href="exposure.js?v=36feefec" as="script">
+<link rel="preload" href="tv.js?v=52f03e30" as="script">
+<link rel="preload" href="exposure.js?v=2e7c04e2" as="script">
 <link rel="preload" href="storylines.js?v=af1e7986" as="script">
 <link rel="preload" href="wire-context.js?v=ec3bfab5" as="script">
 <link rel="preload" href="news-evidence.js?v=02c6ad5d" as="script">
@@ -1015,16 +1016,16 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <link rel="preload" href="data-health.js?v=6a51c775" as="script">
 <link rel="preload" href="situation.js?v=363ee93f" as="script">
 <link rel="preload" href="map-data.js?v=fc071ce5" as="script">
-<link rel="preload" href="map.js?v=0fe5cd99" as="script">
+<link rel="preload" href="map.js?v=753abb6e" as="script">
 <link rel="preload" href="today-hub.js?v=e02ac4f4" as="script">
-<link rel="preload" href="page-answers.js?v=a80816d3" as="script">
-<link rel="preload" href="today-more.js?v=4735a063" as="script">
-<link rel="preload" href="today-arrange.js?v=f1db9f0d" as="script">
+<link rel="preload" href="page-answers.js?v=9e428368" as="script">
+<link rel="preload" href="today-more.js?v=adf7c8d0" as="script">
+<link rel="preload" href="today-arrange.js?v=a9eca6a7" as="script">
 <link rel="preload" href="start-view.js?v=4b194a01" as="script">
 <link rel="preload" href="situation-map.js?v=ecc0688f" as="script">
 <link rel="preload" href="situation-now.js?v=ffc23f56" as="script">
 <link rel="preload" href="signals.js?v=331ef721" as="script">
-<link rel="preload" href="official.js?v=d0e1d339" as="script">
+<link rel="preload" href="official.js?v=9dcdad3a" as="script">
 <link rel="preload" href="mobile-nav.js?v=1f9fbcd8" as="script">
 <link rel="preload" href="phone-folds.js?v=9ad73467" as="script">
 <link rel="preload" href="freight.js?v=4416c09f" as="script">
@@ -1043,11 +1044,11 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <script src="taxonomy.js?v=11ff3a3f"></script>
 <script src="terminal-flow.js?v=9fe829bb"></script>
 <script src="english-coverage.js?v=8c613f1a"></script>
-<script src="changes.js?v=98f084b2" defer onerror="this.remove()"></script>
+<script src="changes.js?v=ad24f6f7" defer onerror="this.remove()"></script>
 <script src="events.js?v=f127dac8" defer onerror="this.remove()"></script>
 <script src="implications.js?v=041639d7" defer onerror="this.remove()"></script>
-<script src="tv.js?v=45629bbe" defer onerror="this.remove()"></script>
-<script src="exposure.js?v=36feefec" defer onerror="this.remove()"></script>
+<script src="tv.js?v=52f03e30" defer onerror="this.remove()"></script>
+<script src="exposure.js?v=2e7c04e2" defer onerror="this.remove()"></script>
 <script src="storylines.js?v=af1e7986"></script>
 <script src="wire-context.js?v=ec3bfab5"></script>
 <script src="news-evidence.js?v=02c6ad5d"></script>
@@ -1080,16 +1081,16 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <script src="data-health.js?v=6a51c775"></script>
 <script src="situation.js?v=363ee93f"></script>
 <script src="map-data.js?v=fc071ce5"></script>
-<script src="map.js?v=0fe5cd99"></script>
+<script src="map.js?v=753abb6e"></script>
 <script src="today-hub.js?v=e02ac4f4"></script>
-<script src="page-answers.js?v=a80816d3"></script>
-<script src="today-more.js?v=4735a063"></script>
-<script src="today-arrange.js?v=f1db9f0d" defer></script>
+<script src="page-answers.js?v=9e428368"></script>
+<script src="today-more.js?v=adf7c8d0"></script>
+<script src="today-arrange.js?v=a9eca6a7" defer></script>
 <script src="start-view.js?v=4b194a01" defer onerror="this.remove()"></script>
 <script src="situation-map.js?v=ecc0688f" defer></script>
 <script src="situation-now.js?v=ffc23f56" defer></script>
 <script src="signals.js?v=331ef721" defer></script>
-<script src="official.js?v=d0e1d339" defer></script>
+<script src="official.js?v=9dcdad3a" defer></script>
 <script src="mobile-nav.js?v=1f9fbcd8" defer onerror="this.remove()"></script>
 <script src="phone-folds.js?v=9ad73467" defer onerror="this.remove()"></script>
 
@@ -1268,7 +1269,7 @@ addEventListener("storage",e=>{if(e.key==="menaSaved"||e.key==="menaSavedCopies"
 /* ---------- navigation ---------- */
 const WORKSPACES=[
   {home:"overview",label:"Today"},
-  {home:"wires",label:"News",sections:[["wires","News wire"],["situation","Situation timeline"],["signals","Open sources"]]},
+  {home:"wires",label:"News",sections:[["wires","News wire"],["situation","Situation timeline"],["signals","Sanctions and notices"]]},
   {home:"scenarios",label:"Analysis",sections:[
     ["scenarios","Scenarios"],["theatres","Theatres"],["exposure","Exposure"],
     ["scorecards","Country scores"],["countries","Country data"],["brief","Daily brief"],["reports","Research"]
@@ -1352,7 +1353,7 @@ function renderNav(){
 }
 function markNav(){
   const view=curView();
-  const home=view==="map"?"overview":workspaceFor(view)?.home||(view==="event"?"wires":"");
+  const home=view==="map"?innerWidth<840?"overview":"":workspaceFor(view)?.home||(view==="event"?"wires":"");
   const mine=view==="alerts"||view==="following";
   document.querySelector("#myMenu > summary")?.toggleAttribute("data-current",mine);
   document.querySelector("#deskMenu > summary")?.toggleAttribute("data-current",view==="method"||view==="review");
@@ -1943,8 +1944,8 @@ function renderDataUpdates() {
   const recent=feeds.filter(s=>s.ok&&Date.now()-Date.parse(s.checked)<3*HOUR).length;
   const checked=feeds.filter(s=>s.ok).map(s=>s.checked).filter(Boolean).sort().at(-1);
   const items=[
-    ["#wires","News wire","Last read",wireReadAt()?new Date(wireReadAt()).toISOString():"",30*60e3,"Every 15 minutes"],
-    ["#situation","News timeline","Checked",situation.following("all").checkedAt,30*60e3,"Every 15 minutes"],
+    ["#wires","News wire","Last read",wireReadAt()?new Date(wireReadAt()).toISOString():"",30*6e4,"Every 15 minutes, late after 30"],
+    ["#situation","News timeline","Checked",situation.following("all").checkedAt,30*6e4,"Every 15 minutes, late after 30"],
     ["#brief","Daily brief","Published",briefs[0],2*DAY,"Daily"],
     ["#theatres","Regional risk assessment","Assessed",regionalStamp(),MenaProv.THRESHOLDS.snapshot,"Intraday"],
     ...Object.entries(scenSets).map(([id,set])=>["#scenarios?set="+encodeURIComponent(id),SCSHORT[id]||set.title,"Assessed",set.asOf,2*DAY,"Daily assessment target"]),
@@ -1967,8 +1968,9 @@ function renderDataUpdates() {
     return `<tr><th scope="row"><a href="${href}">${esc(title)}</a></th>
       <td${status.overdue?' class="stale"':""}>${esc(status.text)}</td><td>${esc(cadence)}</td></tr>`;
   }).join("");
-  const behind=items.map(([href,title,label,stamp,limit])=>({title,...(href==="#brief"?briefStatus(stamp,limit):dateStatus(label,stamp,limit,true))})).filter(row=>row.overdue),undated=row=>row.text==="Date unavailable";
-  lateData={total:items.length,late:behind.filter(row=>!undated(row)).map(row=>row.title),undated:behind.filter(undated).map(row=>row.title)};
+  const timed=items.filter(([,,,,limit])=>Number.isFinite(limit));   // what is reviewed when needed is neither on time nor late
+  const behind=timed.map(([href,title,label,stamp,limit])=>({title,...(href==="#brief"?briefStatus(stamp,limit):dateStatus(label,stamp,limit,true))})).filter(row=>row.overdue),undated=row=>row.text==="Date unavailable";
+  lateData={total:timed.length,late:behind.filter(row=>!undated(row)).map(row=>row.title),undated:behind.filter(undated).map(row=>row.title)};
   if(curView()==="method")methodHead();
   const body=$("dataUpdateRows");
   if(body.innerHTML!==html)body.innerHTML=html;
@@ -3795,6 +3797,7 @@ function cmdIndex(){
   for(const [id,[name,section]] of destinations){
     I.push({g:"Go to",t:name,s:section,run:()=>location.hash=id});
   }
+  I.push({g:"Go to",t:"New sanctions listings",s:"OFAC, EU, UK and UN lists · listed ships · sea warnings",run:()=>location.hash="signals"});
   I.push({g:"Go to",t:"Public accounts and open intelligence",s:"Bluesky · OSINT · source checks",run:()=>location.hash="signals"});
   (window.menaMapCommands?.()||[]).forEach(x=>I.push(x));
   arr(snap?.kpis).forEach(k=>I.push({g:"Market tape",t:k.label+" · "+k.value+" "+(k.unit||""),s:k.delta+" ("+(k.source||"")+")",run:()=>openChartCard(k.id)}));
@@ -4897,7 +4900,7 @@ use("db").then(async db=>{
     db=sdb;
     snapMode=true;
     let lastAttempt=0,lastContextAttempt=0,lastFastAttempt=0,pending=null,retryTimer=0,retryCount=0;
-    const watchesWire=()=>["overview","wires","situation","method"].includes(curView());
+    const watchesWire=()=>!document.hidden;   // the foot of every page says when the headlines were read
     const pushWire=()=>{sdb._push(siteCollections());renderWireStatus();if($("dataUpdates").open)renderDataUpdates()};
     const refreshFast=async manual=>{
       if(siteFeed?.curatedOnly||!manual&&(!watchesWire()&&edgeWireAt||Date.now()-lastFastAttempt<WIRE_POLL))return;   // a page without news reads it once, for the time at its foot

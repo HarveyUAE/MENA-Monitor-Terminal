@@ -139,6 +139,19 @@ def test_calm_needs_an_answer(monkeypatch):
     assert out["BH"]["level"] == 1 and "OM" not in out
 
 
+def test_a_country_the_review_skips_keeps_its_last_rating_and_its_date(monkeypatch):
+    monkeypatch.setattr(risk, "check_lines", lambda *args: None)
+    day, old = risk.iso(NOW - timedelta(days=1)), risk.iso(NOW - timedelta(days=4))
+    prior = {"BH": {"level": 3, "own": 1, "lastMet": {}, "assessedAt": day, "line": "x", "reasons": ["chokepoint floor 3"], "refs": []},
+             "QA": {"level": 4, "own": 4, "lastMet": {}, "assessedAt": day, "line": "Strikes on Doha.", "reasons": ["criterion 4 met"], "refs": [{"url": "u"}]}}
+    out = review(prior, skip=("BH", "QA"), ladder="Restricted")
+    assert (out["BH"]["level"], out["BH"]["own"], out["BH"]["assessedAt"]) == (3, 1, day)
+    assert out["BH"]["line"].startswith("Kept from the last review") and "is restricted" in out["BH"]["line"] and "No material" not in out["BH"]["line"]
+    assert (out["QA"]["level"], out["QA"]["line"], out["QA"]["assessedAt"], out["QA"].get("changedAt")) == (4, "Strikes on Doha.", day, None)
+    assert "BH" not in review({"BH": dict(prior["BH"], assessedAt=old)}, skip=("BH",), ladder="Restricted"), "too old to show"
+    assert "kept" not in review(out, ladder="Restricted")["BH"], "the next answer replaces it"
+
+
 def test_a_failed_country_reply_leaves_the_theatres_published(monkeypatch):
     monkeypatch.setattr(risk, "check_lines", lambda *args: None)
     evidence = {key: rows(key, 1 + 10 * n) for n, key in enumerate((*levels.THEATRE_IDS, *levels.STATE_IDS))}

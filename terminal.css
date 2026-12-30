@@ -4,7 +4,7 @@
   --desk-inset: var(--panel-pad-x, 12px);
   --viz-gap: 2px;
 }
-html.term .grid, .workspace-grid { gap: var(--desk-gap); }
+html.term .grid { gap: var(--desk-gap); }
 .workspace-head {
   display: flex;
   align-items: center;
@@ -380,7 +380,7 @@ html.wide-view .inner { max-width: 2240px; }
 /* Shared reading surfaces. Sizes, weights and families come from the type layer in reading.css. */
 html.term :is(button, input, select, textarea) { font-family: var(--font-reading); }
 html.term .workspace-reading .bl { margin-block: var(--sp-2, 8px); padding-inline-start: var(--sp-2, 8px); }
-html.term .view > :is(.grid, .workspace-grid) { align-items: start; }
+html.term .view > :is(.grid) { align-items: start; }
 html.term .view .empty { padding: var(--sp-2, 8px) var(--desk-inset); }
 html.term .view .workspace-reading { min-width: 0; }
 html.term .terminal-foot {
@@ -546,9 +546,6 @@ html.term .monitor-wire .item { padding-block: var(--sp-1, 4px); }
 html.term #eventCalendar .evl { max-height: none; overflow: visible; }
 #eventCalendar .more-row { display: flex; align-items: center; gap: var(--sp-2, 8px); padding: var(--sp-2, 8px) var(--sp-3, 12px); list-style: none; }
 /* The tape and the equity table fill in when the numbers arrive: hold the room they take (measured at 1440 and 390) so nothing below jumps. */
-@media (max-width: 839px) {
-  /* The two news panels fill in once the wire loads: on a phone they close the stack, below the fold, so nothing above them moves. */
-}
 .wire-feed-note { display: none; margin: 0; padding: 4px var(--sp-3, 12px); font-size: var(--fs-sm,12px); color: var(--mute); }
 @media (max-width: 839px) {
   [data-view="wires"] .wire-status [data-wire-state] { font-size: var(--fs-sm,12px); overflow-wrap: anywhere; }

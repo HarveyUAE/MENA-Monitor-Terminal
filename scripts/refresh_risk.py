@@ -721,7 +721,7 @@ def state_levels(old, evidence, models, now, used, store, snapshot):
     text, model = models.complete(levels.build_prompt(evidence, levels.STATE_IDS), max_tokens=24000, task="analysis")
     proposals = levels.read_reply(text, levels.STATE_IDS)
     used.append(model)
-    out, cited = {}, {}
+    out, kept, cited = {}, {}, {}
     for key in levels.STATE_IDS:
         prior, rows = deepcopy(old.get(key) or {}), evidence.get(key) or []
         lookup = {row["id"]: row for row in rows}
@@ -733,8 +733,12 @@ def state_levels(old, evidence, models, now, used, store, snapshot):
         # Calm needs the model to have read the reports and found nothing, not a missing or a rejected answer.
         calm = bool(answered and rows and (claim == 1 and refs or claim is None and max(row.get("severity") or 0 for row in rows) < 3))
         level = assessed["level"] or (1 if calm else None)
-        if level is None:
-            continue   # nothing to rate it on, which is not calm
+        if level is None:   # nothing to rate it on, which is not calm: its last rating stands, under its own date, while the page still shows it
+            at = _parse_ts(prior.get("assessedAt"))
+            if prior.get("level") and at and now - at < timedelta(days=3):
+                own = prior.get("own", prior["level"])
+                kept[key] = dict(prior, level=own, own=own, kept=True, line=levels.KEPT if own == 1 else prior.get("line", ""), trend="flat")
+            continue
         if assessed["reasons"] and assessed["reasons"][0].startswith("held at"):   # today's lesser reports do not describe it
             met, refs = _parse_ts(assessed["lastMet"][str(level)]), []
             when, shown = f"{met.day} {met:%b}", prior.get("refs", [])
@@ -753,6 +757,7 @@ def state_levels(old, evidence, models, now, used, store, snapshot):
         raise DraftError("Insufficient country evidence")
     if cited:
         check_lines(out, cited, models, store)
+    out.update(kept)
     levels.with_strait(out, snapshot, now, old)
     return out
 

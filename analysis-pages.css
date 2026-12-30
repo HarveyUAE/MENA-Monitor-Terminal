@@ -277,3 +277,6 @@ html.term #mainc#mainc#mainc #marketSourceDirectory > p { margin: 0 0 8px; paddi
 html.term #mainc#mainc#mainc #sitSanctionsWarning { margin: 0; padding: 8px 12px; border-block-end: 1px solid var(--line); color: var(--amber); font: 400 var(--fs-sm)/1.45 var(--font-reading); } html.term #mainc#mainc#mainc #sitSanctionsWarning[hidden] { display: none; }
 #dataHealthCenter summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; } #dataHealthCenter summary > .note { grid-column: 1; } #dataHealthCenter summary::after { grid-area: 1 / 2 / span 2; }
 html.term #mainc#mainc#mainc .ask-examples .btn { max-inline-size: 100%; }
+@media (max-width: 839px) { html.term #mainc#mainc#mainc#mainc#mainc .tv-dir :is(th, td) { inline-size: auto; } .map-layers { scroll-margin-block: 64px; } }
+html.term #mainc#mainc#mainc .wl-label { white-space: nowrap; }
+@media (pointer: coarse) { html.term #mainc#mainc#mainc :is(.tv-wall select, .wl-manager select) { min-block-size: 44px; } }

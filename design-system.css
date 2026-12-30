@@ -189,7 +189,6 @@ html.term #mainc#mainc #feed > .saved-empty { display: grid; justify-items: star
 /* Country data: figures line up by column and stay the size of a table */
 #cty .cd-num { font: 600 var(--fs-md)/var(--lh-snug) var(--font-data); font-variant-numeric: tabular-nums; }
 @media (min-width: 840px) { html.term #countryMatrix#countryMatrix .cd-col { text-align: end; } }
-html.term #mainc#mainc [data-view="reports"] .desk-caption { padding-inline: 0; }
 html.term #mainc#mainc [data-view="reports"] .guide-library section > h2 { font: 600 var(--fs-md)/var(--lh-snug) var(--font-reading); margin-block-end: var(--sp-1); }
 html.term #mainc#mainc [data-view="reports"] .guide-library section > .note { margin: 0 0 var(--sp-2); padding: 0; font-size: var(--fs-sm); }
 html.term #mainc#mainc .risk-plot .note, html.term #mainc#mainc #riskPlot .note { font-size: var(--fs-sm); line-height: var(--lh-snug); }

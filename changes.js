@@ -772,7 +772,7 @@
         .filter(event => ts(event.updatedAt || event.firstSeenAt) >= horizon).slice(0, 1));
       const total = hits.wire.length + hits.reg.length + hits.moves.length + topicRows.length;
       const rows = topicRows.map(event => `<li class="wl-hit" data-kind="topic"><span class="chg-type">Topic</span>
-        <a href="${esc(window.MenaBriefings?.situationHref(event.id) || "#following")}">${esc(event.title)}</a>
+        <a href="${esc(window.MenaBriefings?.situationHref(event.id) || "#following")}">${esc(window.MenaAnswers?.notice(event.title, event.summary)?.title || event.title)}</a>
         ${event.evidence ? `<span class="chg-meta">${esc(event.evidence)}</span>` : ""}</li>`);
       for (const i of hits.moves) rows.push(`<li class="wl-hit" data-kind="${i.type}"><span class="chg-type">${TYPE_LABEL[i.type]}</span><a href="${esc(i.href)}">${esc(i.title)}</a>
         ${i.before !== "" || i.after !== "" ? `<span class="chg-delta" data-dir="${i.dir}">${esc(i.before)}${i.before !== "" ? "→" : ""}${esc(i.after)}</span>` : ""}<span class="chg-meta">${provHtml(i)}</span></li>`);

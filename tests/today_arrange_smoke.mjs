@@ -53,6 +53,19 @@ try {
     assert.deepEqual(await panels(page), mine);
     assert.match(await page.locator('#todayArrange').innerText(), /Hidden by you: Daily brief\./);
 
+    // Width: a choice only where there are two columns. A hidden panel with something urgent still says so.
+    await page.locator('#todayArrange [data-arrange=open]').click();
+    assert.equal(await page.locator('.arrange [data-do=width]:visible').count(), width >= 1024 ? 7 : 0);
+    if (width >= 1024) {
+      const wide = () => page.evaluate(() => document.querySelector('[data-lower=prices]').getBoundingClientRect().width / document.getElementById('todayMore').clientWidth);
+      assert.ok(await wide() < .6); await button(page, 'prices', 'width').press('Enter');
+      assert.equal(await said(page), 'Market prices takes the full width.'); assert.ok(await wide() > .9);
+      await page.locator('.arrange [data-do=undo]').press('Enter'); assert.ok(await wide() < .6);
+    }
+    await page.keyboard.press('Escape');
+    await page.evaluate(() => { const own = MenaTodayMore.notices; MenaTodayMore.notices = () => [{panel: 'brief', href: '#brief', text: 'Test notice'}, {panel: 'changes', href: '#alerts', text: 'Not hidden'}]; MenaToday.line(); MenaTodayMore.notices = own; });
+    assert.deepEqual(await page.locator('#todayArrange > a').allTextContents(), ['Test notice']);
+
     // Kept for the next visit, and in place before the panels are drawn.
     await open();
     assert.deepEqual(await panels(page), mine);
@@ -102,7 +115,7 @@ try {
     assert.match(await page.locator('.arrange [data-id=elsewhere]').innerText(), /New/);
     const box = await page.locator('dialog.arrange').boundingBox();
     assert.ok(box.x >= 0 && box.x + box.width <= width && box.y >= 0 && box.y + box.height <= (width > 600 ? 900 : 844) + 1, 'the whole list fits the screen');
-    if (width < 600) assert.ok(await page.locator('.arrange button').evaluateAll(all => all.every(b => b.getBoundingClientRect().height >= 43.5)), 'thumb-sized controls');
+    if (width < 600) assert.ok(await page.locator('.arrange button:not(.arr-w)').evaluateAll(all => all.every(b => b.getBoundingClientRect().height >= 43.5)), 'thumb-sized controls');
     await page.locator('.arrange [data-do=reset]').click();
     assert.equal(await stored(page), null);
     assert.deepEqual(errors, []);
@@ -114,7 +127,7 @@ try {
   await tablet.route(u => u.origin !== base.origin, r => r.abort());
   await tablet.goto(base.href); await tablet.locator('#gnStates li').first().waitFor();
   await tablet.evaluate(() => window.MenaToday.open());
-  assert.deepEqual(await tablet.locator('.arrange button').evaluateAll(all => all.filter(b => Math.min(b.getBoundingClientRect().height, b.getBoundingClientRect().width) < 43.5).map(b => b.textContent)), [], 'thumb-sized controls');
+  assert.deepEqual(await tablet.locator('.arrange button:not(.arr-w)').evaluateAll(all => all.filter(b => Math.min(b.getBoundingClientRect().height, b.getBoundingClientRect().width) < 43.5).map(b => b.textContent)), [], 'thumb-sized controls');
   const undoBox = await tablet.locator('.arrange [data-do=undo]').boundingBox();
   assert.ok(undoBox.y + undoBox.height <= 600, 'Undo stays in sight on a short screen');
 } finally { await browser.close(); }
