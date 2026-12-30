@@ -13,7 +13,7 @@
   /* The line under the panels says what is hidden, so that nobody takes an arranged page for the whole of it. It prints with the page. */
   function line() {
     if (!foot) return;
-    var own = T.get(), shown = T.visiting(), hidden = own ? own.hidden.filter(function (id) { return id !== shown; }) : [];
+    var own = T.get(), shown = T.visiting(), hidden = own ? own.order.filter(function (id) { return id !== shown && own.hidden.indexOf(id) >= 0; }) : [];
     foot.innerHTML = "<span></span>" + (regret && undo.length ? '<button type="button" data-arrange="undo">Undo</button>' : "") + (own && own.hidden.length ? '<button type="button" data-arrange="all">Show all</button>' : own ? '<button type="button" data-arrange="reset">Reset</button>' : "") + '<button type="button" data-arrange="open" aria-haspopup="dialog">Arrange panels</button>';
     var text = (hidden.length ? "Hidden by you: " + words(hidden.map(function (id) { return NAMES[id]; })) + "." : "") + (shown ? (hidden.length ? " Also hidden" : "Hidden by you") + ", but shown for this visit because a link led here: " + NAMES[shown] + "." : "");
     foot.firstChild.textContent = text;
@@ -65,11 +65,13 @@
     }
     from = document.activeElement; regret = false; list(); tell(""); if (!dlg.open) dlg.showModal();
   }
+  var heard = document.createElement("span"); heard.className = "sr-only"; heard.setAttribute("role", "status"); if (foot) foot.after(heard);   // the links are drawn anew on each press
   if (foot) foot.addEventListener("click", function (e) {
     var b = e.target.closest("[data-arrange]"), what = b && b.dataset.arrange, own = T.get(); if (!what) return;
     if (what === "open") { open(); return; }
     if (what === "undo") save(undo.pop(), "", true); else save(what === "all" ? {order: own.order, hidden: []} : null, "", false, true);
     foot.querySelector("[data-arrange=open]").focus();
+    heard.textContent = what === "undo" ? "Last change undone." : what === "all" ? "Every panel shows." : "Back to the usual order.";
   });
   // Another page, or another tab: what was undone here no longer fits a layout that changed there.
   document.addEventListener("mena:today-arranged", function () { var is = JSON.stringify(T.get()); if (is !== seen) undo = []; seen = is; regret = false; line(); });

@@ -396,16 +396,18 @@
   /** The main developments on Today. The map counts the shipping notices, so only the newest attack is listed, for six hours or until a
       newspaper reports it. A repeat is dropped only when it is plainly the same story: seeing one twice costs a line, and hiding a
       second attack would mislead. */
-  const SHIP_HIT = /^(?!.*\b(?:aircraft carriers?|prices?|stocks|shares|markets?|freight rates?|insur\w+)\b)(?=.*\b(?:tankers?|ships?|vessels?|carriers?|freighters?)\b)(?=.*\b(?:struck|strikes?|hits?|attack(?:s|ed)?|targeted|damage[sd]?|projectiles?|explosion|explodes?|ablaze|on fire|sinks?|sank|sunk)\b)/i;
+  const SHIP_HIT = /^(?=.*\b(?:tankers?|ships?|vessels?|carriers?|freighters?)\b)(?=.*\b(?:struck|strikes?|hits?|attack(?:s|ed)?|targeted|damage[sd]?|projectiles?|explosion|explodes?|ablaze|on fire|sinks?|sank|sunk)\b)/i;
+  /* A market report or a strike on warships is not a report of an attack on a merchant ship. "Oil tanker struck" is. */
+  const NOT_A_SHIP_HIT = /^(?:(?:asian?|european?|gulf|us|global|world) )?(?:oil|crude|brent|wti|gas|lng|gold|stocks?|shares?|futures)\b(?! (?:products? |and gas )?(?:tankers?|carriers?|ships?|vessels?|cargo)\b)|\b(?:prices?|stocks|shares|markets?|freight rates?|insur\w+|nav(?:y|al)|warships?|frigates?|destroyers?|gunboats?|aircraft carriers?)\b/i;
   function mainRows(rows, limit, now = Date.now()) {
     const kept = [], linked = (a, b) => (a.relatedEvents || []).includes(b.eventId) || (b.relatedEvents || []).includes(a.eventId);
     const apart = (a, b) => { const x = incidentMarks(a.title).places, y = incidentMarks(b.title).places; return x.size && y.size && ![...x].some(place => y.has(place)); };
     const NOTICE = /^UKMTO #/, at = row => Date.parse(row.last || row.first), newest = rows.filter(row => /^UKMTO #\d+ · Attack\b/.test(row.title || "")).sort((a, b) => at(b) - at(a))[0];
     const spot = newest && window.MenaAnswers?.notice?.(newest.title, newest.summary?.text || "")?.title || newest?.title || "";
-    const names = (spot.replace(/^Attack on a ship reported/, "").match(/\b[A-Z][a-z]{2,}\b/g) || []).filter(word => !/^(?:UKMTO|Attack|Strait|Gulf|Sea|Arabian|Northern|Southern|Central)$/.test(word));
+    const names = (spot.replace(/^Attack on a ship reported/, "").match(/\b[A-Z][a-z]{2,}\b/g) || []).filter(word => !/^(?:The|UKMTO|Attack|Strait|Gulf|Sea|Arabian|Northern|Southern|Central)$/.test(word));
     // Only a story first seen around the notice or later can be about it. An older one that is published again is another attack.
     const began = row => Date.parse(row.first || row.last);
-    const told = row => !NOTICE.test(row.title || "") && began(row) >= began(newest) - 36e5 && SHIP_HIT.test(row.title || "") && (linked(row, newest) || row.theatre === newest.theatre && (!names.length || names.some(name => row.title.includes(name))));
+    const told = row => !NOTICE.test(row.title || "") && began(row) >= began(newest) - 36e5 && SHIP_HIT.test(row.title || "") && !NOT_A_SHIP_HIT.test(row.title) && (linked(row, newest) || row.theatre === newest.theatre && names.some(name => row.title.includes(name)));
     const alone = newest && now - at(newest) < 6 * 36e5 && !rows.some(told) ? newest : null;
     for (const row of rows) {
       if (kept.length >= limit) break;

@@ -108,7 +108,12 @@ test("the main developments drop a plain repeat and never a second attack", () =
   assert.equal(beside("Tanker struck by projectile in Strait of Hormuz", 2.5), 1, "a newspaper had it just before the notice");
   assert.equal(beside("Qatari gas carrier struck in Strait of Hormuz", 20), 2, "an older attack, published again");
   assert.equal(beside("Qatari gas carrier struck in Strait of Hormuz", 20, { relatedEvents: ["n"] }), 2, "linked, but older");
-  assert.equal(beside("Oil prices dip despite Gulf tanker attacks", 1), 2, "a market report");
+  for (const market of ["Oil prices dip despite Gulf tanker attacks", "Oil Edges Lower With Hormuz Flows and Tanker Attacks in Focus", "Oil Steadies With US-Iran Deadlock and Attacks on Ships in Focus", "Brent climbs as tankers hit in Hormuz"]) assert.equal(beside(market, 1), 2, market);
+  assert.equal(beside("Oil tanker struck in Strait of Hormuz", 1), 1, "an oil tanker is a ship");
+  assert.equal(beside("US strikes sink Iranian navy vessels near Strait of Hormuz", 1), 2, "warships");
+  const open = (title, relatedEvents = []) => main(["UKMTO #301 · Attack · Southern Arabian Gulf"], [title, relatedEvents]);
+  assert.equal(open("Another vessel hits mine in Gulf, near Hormuz"), 2, "a notice that names only a sea needs a link to be told");
+  assert.equal(open("Another vessel hits mine in Gulf, near Hormuz", ["e0"]), 1);
   assert.equal(beside("US aircraft carrier hits Iranian missile sites near Hormuz", 1), 2, "not a merchant ship");
   assert.equal(beside("Oil prices dip despite Gulf tanker attacks", 1, {}, 7), 1, "after six hours the map alone counts it");
 });
