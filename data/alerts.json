@@ -1,6 +1,104 @@
 {
- "generated": "2026-12-30T11:16:13Z",
+ "generated": "2026-12-30T11:31:02Z",
  "alerts": [
+  {
+   "key": "96fdfaed00",
+   "eventId": "96fdfaed00",
+   "title": "Lebanon braces for a turbulent new year as Hezbollah stand-off collides with Israeli escalation",
+   "theatre": "lebanon",
+   "tag": "Politics",
+   "countries": [
+    "IL",
+    "LB"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "Partisan media only",
+    "contestChecked": true,
+    "label": "Unverified claim · Partisan media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-30T11:26:18Z",
+   "updated": "2026-12-30T11:26:18Z",
+   "url": "https://www.middleeasteye.net/news/lebanon-braces-turbulent-new-year-hezbollah-standoff-collides-israeli-escalation"
+  },
+  {
+   "key": "60aae0dab2",
+   "eventId": "60aae0dab2",
+   "title": "Iran's leaders turn US strikes on Cuba into a claim of victory",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "Senior Iranian officials",
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "Partisan media only",
+    "contestChecked": true,
+    "label": "Unverified claim · Partisan media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-30T11:22:51Z",
+   "updated": "2026-12-30T11:22:51Z",
+   "url": "https://www.iranintl.com/en/202612294549"
+  },
+  {
+   "key": "cdf106287f",
+   "eventId": "cdf106287f",
+   "title": "US and Iran trade accusations over passengers stranded in Thailand",
+   "theatre": "iran",
+   "tag": "Other",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "News of Bahrain"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Claim, not confirmed"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-30T11:16:15Z",
+   "updated": "2026-12-30T11:16:15Z",
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNTHNtRlVpUXdoc2ZGcmRVS09Jc3NmVDR0clJSeFFXSlIwanRGUGVGNW1FUmNudkk1UkllZ3dDdnF6WTVvQzZ5TlhQcHIta1BnVkpyUnVBQkRfS1ZuajBPWFdrYUlVdVpGSk1semVUX1Jna2llQW5WMVdtR3BFSUxHaFgxcjR1ckhfTGZJUVJXTy1aNWF5Sy1UMTJ2TjY3N1hBV3hYOXExSzFpVk0?oc=5"
+  },
   {
    "key": "fb3f7e18f8",
    "eventId": "fb3f7e18f8",
@@ -32,6 +130,42 @@
    "first": "2026-12-30T11:07:48Z",
    "updated": "2026-12-30T11:07:48Z",
    "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNbkJPaEFqTndsZk14QV81YUtkejVTODlTV0lCWllrTTJ5UzRQOGh3QzFXUnhiOU1pbXJWcFl5d1IyWEgyamFaUlVyeG42RnI1VFY5QThEOFN0a09sSmR2akRscVVDWGJLbUNPZVZUdm1zaVpFSGg0RlBtQmZGS2pHQ0Y2clM4TWxDbHJGa21ldUZ6b0dNYjlua1RHTXNIR0VSWjZZTU5udFpqckU?oc=5"
+  },
+  {
+   "key": "a3fd2541cf",
+   "eventId": "8928dca48f",
+   "title": "Tanker at Aramco refinery struck by projectile, UKMTO says",
+   "theatre": "redsea",
+   "tag": "Shipping",
+   "countries": [
+    "SA",
+    "GB",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 8,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The National",
+     "Arab News"
+    ],
+    "outlets": 9,
+    "origins": 1,
+    "speaker": "UKMTO",
+    "independentCount": 8,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to UKMTO, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-29T22:20:24Z",
+   "updated": "2026-12-30T11:05:56Z",
+   "url": "https://www.thenationalnews.com/news/mena/2026/12/30/tanker-at-aramco-refinery-struck-by-projectile-ukmto-says/"
   },
   {
    "key": "99eedbe23e",
@@ -162,42 +296,6 @@
    "first": "2026-12-30T10:52:48Z",
    "updated": "2026-12-30T10:52:48Z",
    "url": "https://shafaq.com/en/Economy/Iraq-seeks-to-boost-industry-cut-imports"
-  },
-  {
-   "key": "a3fd2541cf",
-   "eventId": "8928dca48f",
-   "title": "Tanker at Aramco refinery struck by projectile, UKMTO says",
-   "theatre": "redsea",
-   "tag": "Shipping",
-   "countries": [
-    "SA",
-    "GB",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 7,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The National",
-     "Arab News"
-    ],
-    "outlets": 8,
-    "origins": 1,
-    "speaker": "UKMTO",
-    "independentCount": 7,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to UKMTO, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-29T22:20:24Z",
-   "updated": "2026-12-30T10:52:46Z",
-   "url": "https://www.thenationalnews.com/news/mena/2026/12/30/tanker-at-aramco-refinery-struck-by-projectile-ukmto-says/"
   },
   {
    "key": "80cfd72b62",
@@ -494,6 +592,38 @@
    "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE13aEpBem05d2ZyaGZtZ0loRFZILTdZbDFvQmlhNXFqZEhTbW5YQnVZOVJkZk9pTTVXVk0xak5YWTFKVlhyZ0hnUGtVMDZ0dWlmbE5JNUl6R2l4SEVu?oc=5"
   },
   {
+   "key": "c80a1ec456",
+   "eventId": "c80a1ec456",
+   "title": "A fond farewell, scales and all: Israel's first crocodile farm closes after 45 years",
+   "theatre": "levant",
+   "tag": "Other",
+   "countries": [
+    "IL"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Haaretz"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-30T10:26:52Z",
+   "updated": "2026-12-30T10:26:52Z",
+   "url": "https://www.haaretz.com/israel-news/2026-12-30/ty-article/.premium/a-fond-farewell-scales-and-all-israels-first-crocodile-farm-closes/000001a2-c5c2-d46a-a9f7-fdde2d610000"
+  },
+  {
    "key": "265a780457",
    "eventId": "265a780457",
    "title": "Saudi-led coalition destroys two Houthi cruise missiles, vows military response",
@@ -594,6 +724,40 @@
    "url": "https://www.radiotamazuj.org/en/news/article/saf-rsf-clashes-along-sudan-ethiopia-border-displace-people-from-gallabat"
   },
   {
+   "key": "8624f339a7",
+   "eventId": "8624f339a7",
+   "title": "Israel detains Palestinian American citizen, drawing backlash from U.S. Democrats",
+   "theatre": "levant",
+   "tag": "Other",
+   "countries": [
+    "IL",
+    "PS",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Haaretz"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-30T10:13:07Z",
+   "updated": "2026-12-30T10:13:07Z",
+   "url": "https://www.haaretz.com/israel-news/2026-12-30/ty-article/.premium/israels-detention-of-u-s-citizen-draws-backlash-from-democratic-lawmakers/000001a2-c60a-da91-afeb-ee9fdc8c0000"
+  },
+  {
    "key": "d931650689",
    "eventId": "d931650689",
    "title": "A vessel is ablaze after a projectile strike off the UAE coast and other Mideast news",
@@ -656,37 +820,6 @@
    "first": "2026-12-30T10:08:52Z",
    "updated": "2026-12-30T10:08:52Z",
    "url": "https://www.iranintl.com/en/202612299226"
-  },
-  {
-   "key": "55dc07ef20",
-   "eventId": "55dc07ef20",
-   "title": "Lithuania taking ‘all possible diplomatic measures’ over detention of 2 citizens in Iran",
-   "theatre": "iran",
-   "tag": "Politics",
-   "countries": [
-    "IR"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "State media only",
-    "contestChecked": true,
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-30T09:56:01Z",
-   "updated": "2026-12-30T09:56:01Z",
-   "url": "https://www.aa.com.tr/en/europe/lithuania-taking-all-possible-diplomatic-measures-over-detention-of-2-citizens-in-iran/4175614"
   },
   {
    "key": "2ded9d4c21",
@@ -856,139 +989,6 @@
    "first": "2026-12-29T20:31:00Z",
    "updated": "2026-12-30T09:27:39Z",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/29/hezbollah-supporters-block-beirut-roads-over-push-to-disarm-group?traffic_source=rss"
-  },
-  {
-   "key": "484abc06c1",
-   "eventId": "484abc06c1",
-   "title": "Ambassador to Egypt participates in extraordinary Arab League ministerial meeting on Ethiopian attacks against Sudan",
-   "theatre": "nile",
-   "tag": "Politics",
-   "countries": [
-    "EG",
-    "ET",
-    "SD"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "State media only",
-    "contestChecked": true,
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-30T09:22:55Z",
-   "updated": "2026-12-30T09:22:55Z",
-   "url": "https://news.google.com/rss/articles/CBMikgJBVV95cUxNWXlmMEFyTV9KczN5eXlENFVuWENEN1VxT0YzMFc1WUpocWdTSTJiU1k2XzJsX3FpSmEwRXpVM1FVWWxFYkdsREhXSDY3ZWpJWG1xVnNITVRVdzBjWWZvNU1lS1dIbzFBMHpWcWZLZUN1MzFpdnRkb0hDZnN4NFlRV19nYWRXSVVia0lNY0I1ZjdRcjVkXzV3ZExnNGJiQWlVV3NoWW1OeXd4ZjVTRnIzc0s0UHg2UGZnSjFrMkhaUVFLZkl5YjdMY1ZBeUR4S0R2bTBGd2tYeHpyVHNQWGhOcXBJV01FX3FXaXBudnppREh1eUJSUEdoNnV2QUhKdkJYcmF5SHd0ZGZ2NDlYMmhMRVR3?oc=5"
-  },
-  {
-   "key": "d7c177a5ad",
-   "eventId": "d7c177a5ad",
-   "title": "Operation Magic Door: how the IDF destroyed a Hezbollah tunnel network built for invasion of Israel",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "LB"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Ynetnews"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-30T09:22:27Z",
-   "updated": "2026-12-30T09:22:27Z",
-   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE91YVJxdnFiXzY1OUJONFQwOWhkOG9pQUIwV2EtU1N1TlFGcHg0T2xETDFmdnd6SlVIZmZGSFVrSkNOYUVlcHlrUjZkQS1xOHJhYnZRSnh3?oc=5"
-  },
-  {
-   "key": "5e53351ebd",
-   "eventId": "5e53351ebd",
-   "title": "Egypt: Parliament approves Customs Law amendments, cutting late-payment tax to 1%",
-   "theatre": "nile",
-   "tag": "Politics",
-   "countries": [
-    "EG"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Zawya"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-30T09:21:00Z",
-   "updated": "2026-12-30T09:21:00Z",
-   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPRmlRWEZFcWstYzlwMTBTUzg3VkdydUYwZ0syYnd4Y0hZWk1EaEMxRVBPMGxvR1F5WE9McTdHNWc4M01LWHJRWW5ERzhBc3ZLcVN6di16cHVKZHc0Undibmc0R0FDUktodDRWTE9sWTRBMjVfdUdEV1VDZzhPdXpqY1BCWTJ2UEVlNHJMOUFrRzVHMjU0Wnh1NmY2NHBhZV9MNkdSbzlBT2xza0YwTnpBelVJUDExUXdfaE5F?oc=5"
-  },
-  {
-   "key": "7fd5ae5db8",
-   "eventId": "7fd5ae5db8",
-   "title": "Projectile hits vehicle carrier in Gulf of Oman, UKMTO says",
-   "theatre": "hormuz",
-   "tag": "Other",
-   "countries": [
-    "GB",
-    "AE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters",
-     "Al Arabiya English"
-    ],
-    "outlets": 4,
-    "origins": 1,
-    "speaker": "UKMTO",
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to UKMTO, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-29T22:27:52Z",
-   "updated": "2026-12-30T09:06:10Z",
-   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOWlppOGdCTFpuRGRIY19MYS1DY0Y5eVRkVWlqYm1RZGlkU1hhbkp6Z3k1WUVLMTQ3WjVMVFA5TGJvdHB0MnRVUnZPT2xpakpJLWdKTm5jbjkydUsxNm9raDdNWFQtRldyN1VOV09wMGhFRU1IbGl4d1JuQlJuU2loTTREWjVuMExrN2VoRkgteVNnZUxVekRzY2JtOUNPWkxhN1FrY2M1UW1jdw?oc=5"
   }
  ]
 }
