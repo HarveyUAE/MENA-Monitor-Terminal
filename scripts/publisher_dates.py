@@ -6,6 +6,7 @@ address, or from the page itself. A report that turns out to be older takes its 
 Many publishers refuse automatic readers. Their rows stay on the wire, but a serious report that nobody else carries and whose date
 nobody confirms is marked `undated` and is not evidence for the brief, the risk levels or the scenarios.
 """
+import hashlib
 import html
 import json
 import re
@@ -22,6 +23,12 @@ REFUSED = {400, 401, 403, 404, 405, 406, 410, 451}   # asking again would not he
 META = re.compile(r"""<meta[^>]+(?:property|name)=["'](?:article:published_time|parsely-pub-date)["'][^>]*>""", re.I)
 CONTENT = re.compile(r"""content=["']([^"']+)["']""", re.I)
 LD = re.compile(r"""<script[^>]+application/ld\+json[^>]*>(.*?)</script>""", re.I | re.S)
+
+
+def key(url):
+    """A short name for a Google article. Its own id has 200 characters or more, and every visitor downloads the list."""
+    gid = article_id(url)
+    return hashlib.sha256(gid.encode()).hexdigest()[:12] if gid else ""
 
 
 def stamp(value):
@@ -85,19 +92,19 @@ def moved(row):
 
 
 def look_up(rows, links, known, fetch=fetch_bytes, budget=25, seconds=40, clock=time.monotonic):
-    """(links, {id: date, or "" where the publisher does not say}). Each article is asked about once while it is on offer."""
+    """(links, {key: date, or "" where the publisher does not say}). Each article is asked about once while it is on offer."""
     known, start, asked, out = known if isinstance(known, dict) else {}, clock(), 0, {}
     rows = sorted((row for row in rows if article_id(row.get("url"))), key=lambda row: (not serious(row), not moved(row)))   # those that matter most first
-    fresh = [row for row in rows if article_id(row["url"]) not in known]
+    fresh = [row for row in rows if key(row["url"]) not in known]
     links = {**(links or {}), **resolve(fresh, links, fetch=fetch, budget=budget, seconds=seconds / 2)}
     for row in rows:
-        gid = article_id(row["url"])
-        if gid in out:
+        name = key(row["url"])
+        if name in out:
             continue
-        if gid in known:
-            out[gid] = known[gid]
+        if name in known:
+            out[name] = known[name]
             continue
-        url = links.get(gid)
+        url = links.get(article_id(row["url"]))
         when = from_url(url)
         if url and not when:
             if asked >= budget or clock() - start > seconds:
@@ -110,7 +117,7 @@ def look_up(rows, links, known, fetch=fetch_bytes, budget=25, seconds=40, clock=
                     continue   # a slow or broken answer: the next run asks again
                 when = None
         if url:
-            out[gid] = when.strftime("%Y-%m-%dT%H:%M:%SZ") if when else ""
+            out[name] = when.strftime("%Y-%m-%dT%H:%M:%SZ") if when else ""
     return links, out
 
 
@@ -118,7 +125,7 @@ def redate(rows, dates):
     """The rows, with the publisher's date on each that Google dated later."""
     out = []
     for row in rows:
-        real, shown = stamp((dates or {}).get(article_id(row.get("url")))), stamp(row.get("publishedAt") or row.get("t"))
+        real, shown = stamp((dates or {}).get(key(row.get("url")))), stamp(row.get("publishedAt") or row.get("t"))
         if real and shown and shown - real > SLACK:
             text = real.strftime("%Y-%m-%dT%H:%M:%SZ")
             row = {**row, "t": text, **({"publishedAt": text} if "publishedAt" in row else {})}
@@ -132,6 +139,6 @@ def mark_undated(clusters, dates, family):
         alone = len({family(row) for row in rows}) < 2
         for row in rows:
             row.pop("undated", None)
-            gid = article_id(row.get("url"))
-            if gid and alone and not (dates or {}).get(gid) and serious(row):
+            name = key(row.get("url"))
+            if name and alone and not (dates or {}).get(name) and serious(row):
                 row["undated"] = True
