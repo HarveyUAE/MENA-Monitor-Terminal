@@ -43,10 +43,15 @@ if(!window.claude && /^https?:$/.test(location.protocol) && window.fetch && wind
 <link rel="alternate" type="application/atom+xml" title="MENA Monitor: material events and the daily brief" href="feed.xml">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%230b1928%22/%3E%3Cpath d=%22M5 22l7-8 5 5 10-11%22 stroke=%22%234fc3cf%22 stroke-width=%223%22 fill=%22none%22/%3E%3C/svg%3E">
 <meta name="color-scheme" content="light dark">
-<script>/* Boot view: the Today section is visible in the markup. A deep link to another view hides it before first paint, so no late unhide shifts the page. route() clears the flag. */(function(){var r=location.hash.slice(1).split(/[\/?]/)[0];if(r&&r!=="overview"&&/^(map|following|signals|situation|alerts|scenarios|scorecards|markets|event|wires|brief|reports|tv|review|theatres|exposure|countries|method|ask|commodities|sources|country|lenses)$/.test(r))document.documentElement.setAttribute("data-boot-view",r)
+<script>/* Boot view: the Today section is visible in the markup. A deep link to another view hides it before first paint, so no late unhide shifts the page. route() clears the flag. */(function(){var r=location.hash.slice(1).split(/[\/?]/)[0];if(r&&r!=="overview"&&/^(map|following|signals|situation|alerts|scenarios|scorecards|markets|event|wires|brief|reports|tv|review|theatres|exposure|countries|method|ask|commodities|sources|country|lenses)$/.test(r)){document.documentElement.setAttribute("data-boot-view",r);if(/^(map|scenarios|scorecards|markets|commodities|brief|reports|theatres|exposure|alerts|signals|sources)$/.test(r))document.documentElement.setAttribute("data-settling","")}
 /* The first headlines, in a file of about 2 KB (scripts/top_stories.mjs), are asked for before anything else. */
 else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():null}).catch(function(){return null})})()</script>
-<style>html[data-boot-view] .view[data-view="overview"],html[data-boot-view] .terminal-foot{display:none!important}</style>
+<style>html[data-boot-view] .view[data-view="overview"],html[data-boot-view] .terminal-foot{display:none!important}
+/* First load of a page: it appears once, when its data is in and nothing moves (settle, below), or after four seconds whatever happens. */
+@keyframes settled{to{opacity:1;pointer-events:auto}}
+@media print{html[data-settling] .view.an-view>*{opacity:1!important}html[data-settling] .view.an-view::before{display:none}}
+html[data-settling] :is(.view.an-view:not([hidden])>*,.terminal-foot){opacity:0;pointer-events:none;animation:settled 0s 4s forwards}
+html[data-settling][data-boot-view] #mainc::before,html[data-settling] .view.an-view:not([hidden])::before{content:"Loading…";position:absolute;padding:16px 0;color:var(--mute)}</style>
 <script>(function(){try{var s=localStorage.getItem("color-scheme")||"dark";if(s==="light"||s==="dark"||s==="terminal"){document.querySelector('meta[name="color-scheme"]').content=s==="terminal"?"dark":s;if(s==="terminal")document.documentElement.dataset.skin="terminal";document.documentElement.dataset.theme=s==="terminal"?"dark":s}var dn=localStorage.getItem("menaDensity");if(dn==='"comfy"'||dn==="comfy")delete document.documentElement.dataset.density;}catch(e){}})()</script>
 <script>
 /* Shared provenance helper (package A). Every module guards for its absence and falls back to plain text. */
@@ -96,7 +101,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <meta name="mena-worker" content="https://mena-desk.mena-terminal.workers.dev">
 <meta name="mena-turnstile" content="">
 <!-- styles: situation.css map.css base.css terminal.css overlays.css reading.css theatre-guides.css changes.css tv.css compact.css news-nav.css story.css markets.css workspace.css news.css today-dense.css today-hub.css edition.css edition-today.css edition-news.css edition-analysis.css navigation-refine.css pulse.css redesign-news.css redesign-reader.css today-layout.css today-glance.css design-system.css compact-pages.css today-lead.css analysis-pages.css -->
-<link rel="stylesheet" href="site.css?v=2d5a69eb">
+<link rel="stylesheet" href="site.css?v=b9c9be1d">
 <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -979,7 +984,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <link rel="preload" href="taxonomy.js?v=11ff3a3f" as="script">
 <link rel="preload" href="terminal-flow.js?v=9fe829bb" as="script">
 <link rel="preload" href="english-coverage.js?v=8c613f1a" as="script">
-<link rel="preload" href="changes.js?v=ad24f6f7" as="script">
+<link rel="preload" href="changes.js?v=b710f7da" as="script">
 <link rel="preload" href="events.js?v=eb3173d7" as="script">
 <link rel="preload" href="implications.js?v=041639d7" as="script">
 <link rel="preload" href="tv.js?v=9ac80b85" as="script">
@@ -1023,7 +1028,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <link rel="preload" href="today-arrange.js?v=9dab9728" as="script">
 <link rel="preload" href="start-view.js?v=4b194a01" as="script">
 <link rel="preload" href="situation-map.js?v=ecc0688f" as="script">
-<link rel="preload" href="situation-now.js?v=9215d1a2" as="script">
+<link rel="preload" href="situation-now.js?v=5040e154" as="script">
 <link rel="preload" href="signals.js?v=331ef721" as="script">
 <link rel="preload" href="official.js?v=9dcdad3a" as="script">
 <link rel="preload" href="mobile-nav.js?v=1f9fbcd8" as="script">
@@ -1044,7 +1049,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <script src="taxonomy.js?v=11ff3a3f"></script>
 <script src="terminal-flow.js?v=9fe829bb"></script>
 <script src="english-coverage.js?v=8c613f1a"></script>
-<script src="changes.js?v=ad24f6f7" defer onerror="this.remove()"></script>
+<script src="changes.js?v=b710f7da" defer onerror="this.remove()"></script>
 <script src="events.js?v=eb3173d7" defer onerror="this.remove()"></script>
 <script src="implications.js?v=041639d7" defer onerror="this.remove()"></script>
 <script src="tv.js?v=9ac80b85" defer onerror="this.remove()"></script>
@@ -1088,7 +1093,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <script src="today-arrange.js?v=9dab9728" defer></script>
 <script src="start-view.js?v=4b194a01" defer onerror="this.remove()"></script>
 <script src="situation-map.js?v=ecc0688f" defer></script>
-<script src="situation-now.js?v=9215d1a2" defer></script>
+<script src="situation-now.js?v=5040e154" defer></script>
 <script src="signals.js?v=331ef721" defer></script>
 <script src="official.js?v=9dcdad3a" defer></script>
 <script src="mobile-nav.js?v=1f9fbcd8" defer onerror="this.remove()"></script>
@@ -1104,10 +1109,22 @@ const terminalFlow=window.MenaTerminalFlow;
 const getSiteJson=terminalFlow.json;
 /* Shared JSON loader: one in-flight/recent request per path (map.js and others reuse it). */
 (()=>{const cache=new Map();
+let asked=0;   // files on their way
+if(document.documentElement.hasAttribute("data-settling"))(()=>{
+  const root=document.documentElement,main=document.getElementById("mainc"),began=performance.now();let moved=began;
+  const seen=new MutationObserver(rows=>{if(rows.some(r=>!(r.target.closest?r.target:r.target.parentElement)?.closest(".view[hidden]")))moved=performance.now()});
+  if(main)seen.observe(main,{childList:true,subtree:true,characterData:true});
+  const timer=setInterval(()=>{
+    const now=performance.now();
+    if(now-began<4000&&(document.readyState!=="complete"||asked||now-moved<120))return;
+    clearInterval(timer);seen.disconnect();root.removeAttribute("data-settling");
+  },40);
+})();
 window.menaSiteJson=(path,{maxAgeMs=60000}={})=>{
   const hit=cache.get(path);
   if(hit&&(hit.pending||Date.now()-hit.t<maxAgeMs))return hit.p;
   const request=getSiteJson(path,path.startsWith("data/"));
+  asked++;const got=()=>{asked--};request.then(got,got);
   const p=path==="data/desk.json"?request.then(publicSnapshot):request;
   const entry={pending:true,p};cache.set(path,entry);
   // Count freshness from receipt so a slow response can still serve adjacent views.
@@ -2519,7 +2536,8 @@ function renderLayers(){if(!$("layers"))return;$("layers").innerHTML=[["theatres
 $("layers")?.addEventListener("click",e=>{const b=e.target.closest("[data-ly]");if(!b)return;layers[b.dataset.ly]=!layers[b.dataset.ly];store.set("menaLayers",layers);renderLayers();drawMap()});
 
 /* ---------- alerts ---------- */
-const METRICS=()=>{const m=[];arr(snap?.kpis).forEach(k=>m.push(["kpi:"+k.id,"Market · "+k.label+(k.frequency?", "+k.frequency:"")+" ("+(k.unit||"")+")"]));m.push(["kpi:brent-futures","Market · Brent futures, delayed quote (USD/bbl)"]);arr(scenSets.iran?.cases).forEach(c=>m.push(["scen:"+c.id,"Scenario · "+c.name+" (%)"]));arr(score?.countries).forEach(c=>{m.push(["score:"+c.id+":overall","Score · "+c.name+" overall"]);(score.dims||[]).forEach(d=>m.push(["score:"+c.id+":"+d,"Score · "+c.name+" "+d]))});m.push(["theatre:count5","Theatres · Theatres at level 5 (count)"]);[["hormuz","Strait of Hormuz"],["babelmandeb","Bab el-Mandeb"],["suez","Suez Canal"]].forEach(([id,n])=>m.push(["choke:"+id,"Chokepoints · "+n+" status (1 Open … 4 Closed)"]));kw.forEach(k=>m.push(["storykw:"+k,"Keywords · Distinct stories matching "+k+" in 24h"],["kw:"+k,"Keywords · Wire items matching \""+k+"\" in 24h"]));return m.map(([v,n])=>[v,n.replace(/^Score · (.+) overall$/,"Country overall · $1").replace(/^Score · /,"Country dimension · ").replace(/^Scenario · /,"Scenario · ").replace(/^Market · /,"Market · ")])};
+const GULF_LEVELS={AE:"UAE",SA:"Saudi Arabia",QA:"Qatar",KW:"Kuwait",BH:"Bahrain",OM:"Oman",YE:"Yemen",IR:"Iran",IQ:"Iraq"};
+const METRICS=()=>{const m=[];arr(snap?.kpis).forEach(k=>m.push(["kpi:"+k.id,"Market · "+k.label+(k.frequency?", "+k.frequency:"")+" ("+(k.unit||"")+")"]));m.push(["kpi:brent-futures","Market · Brent futures, delayed quote (USD/bbl)"]);arr(scenSets.iran?.cases).forEach(c=>m.push(["scen:"+c.id,"Scenario · "+c.name+" (%)"]));arr(score?.countries).forEach(c=>{m.push(["score:"+c.id+":overall","Score · "+c.name+" overall"]);(score.dims||[]).forEach(d=>m.push(["score:"+c.id+":"+d,"Score · "+c.name+" "+d]))});Object.entries(GULF_LEVELS).forEach(([id,n])=>m.push(["level:"+id,"Risk level · "+n+" risk level (1 to 5)"]));m.push(["theatre:count5","Theatres · Theatres at level 5 (count)"]);[["hormuz","Strait of Hormuz"],["babelmandeb","Bab el-Mandeb"],["suez","Suez Canal"]].forEach(([id,n])=>m.push(["choke:"+id,"Chokepoints · "+n+" status (1 Open … 4 Closed)"]));kw.forEach(k=>m.push(["storykw:"+k,"Keywords · Distinct stories matching "+k+" in 24h"],["kw:"+k,"Keywords · Wire items matching \""+k+"\" in 24h"]));return m.map(([v,n])=>[v,n.replace(/^Score · (.+) overall$/,"Country overall · $1").replace(/^Score · /,"Country dimension · ").replace(/^Scenario · /,"Scenario · ").replace(/^Market · /,"Market · ")])};
 function marketObservation(id,now=Date.now()){
   if(id==="brent-futures")return MenaObservations.evaluate(MenaObservations.futures(latestMarketQuotes.BZ),now);
   const k=arr(snap?.kpis).find(x=>x.id===id);
@@ -2575,6 +2593,7 @@ function riskLinks(c){
 }
 function scoreBasis(metric){
   const [kind,id,k]=String(metric).split(":");
+  if(kind==="level"){const at=snap?.states?.[id]?.assessedAt||lvl(HEART[id])?.assessedAt;return at?"Reviewed "+MenaProv.fmtFull(at):""}
   if(kind==="choke")return "Reviewed "+MenaProv.fmtFull(MenaCountryRisk.routeReading(snap,id).stamp);
   if(kind==="scen"){const at=scenSets.iran?.asOf;return at?"Estimate of "+(String(at).includes("T")?gulfTime(at):fmtD(at)):""}
   if(kind!=="score")return "";
@@ -2583,7 +2602,7 @@ function scoreBasis(metric){
   const basis=k==="overall"?riskLinks(c):riskBasis(c,k).basis;
   return "Reviewed "+MenaProv.fmtFull(score.asOf)+(/^Reviewed\b|· Reviewed\b/.test(basis)?" · "+basis.split(" · ").filter(p=>!/^Reviewed\b/.test(p)).join(" · "):" · "+basis);
 }
-function metricVal(id,op="",x=NaN){if(pausedAssessment(id))return null;const p=String(id).split(":");if(p[0]==="kpi"){const o=marketObservation(p[1]);return o.usable?o.value:null}if(p[0]==="scen"){const c=arr(scenSets.iran?.cases).find(c=>c.id===p[1]);return c?.prob!=null?Number(c.prob):null}if(p[0]==="score"){const c=arr(score?.countries).find(c=>c.id===p[1]);if(!c)return null;return p[2]==="overall"?+overall(c).toFixed(1):c[p[2]]==null?null:Number(c[p[2]])}if(p[0]==="theatre"&&p[1]==="count5"){if(!snap?.theatres)return null;const n=T.filter(t=>lv(t[0])>=5).length;return levelsEnded()&&!(op[0]===">"&&cmp(n,op,x))?null:n}if(p[0]==="choke"){const c=snap?.chokepoints?.[p[1]];return c?.ladder&&LAD.includes(c.ladder)?LAD.indexOf(c.ladder)+1:null}if(p[0]==="storykw")return keywordStories(p.slice(1).join(":"))?.length??null;if(p[0]==="kw")return keywordReports(p.slice(1).join(":"))?.length??null;return null}
+function metricVal(id,op="",x=NaN){if(pausedAssessment(id))return null;const p=String(id).split(":");if(p[0]==="kpi"){const o=marketObservation(p[1]);return o.usable?o.value:null}if(p[0]==="scen"){const c=arr(scenSets.iran?.cases).find(c=>c.id===p[1]);return c?.prob!=null?Number(c.prob):null}if(p[0]==="score"){const c=arr(score?.countries).find(c=>c.id===p[1]);if(!c)return null;return p[2]==="overall"?+overall(c).toFixed(1):c[p[2]]==null?null:Number(c[p[2]])}if(p[0]==="theatre"&&p[1]==="count5"){if(!snap?.theatres)return null;const n=T.filter(t=>lv(t[0])>=5).length;return levelsEnded()&&!(op[0]===">"&&cmp(n,op,x))?null:n}if(p[0]==="level")return menaCountryLevel(p[1])?.n??null;if(p[0]==="choke"){const c=snap?.chokepoints?.[p[1]];return c?.ladder&&LAD.includes(c.ladder)?LAD.indexOf(c.ladder)+1:null}if(p[0]==="storykw")return keywordStories(p.slice(1).join(":"))?.length??null;if(p[0]==="kw")return keywordReports(p.slice(1).join(":"))?.length??null;return null}
 const cmp=(v,op,x)=>op===">"?v>x:op===">="?v>=x:op==="<"?v<x:v<=x;
 function alertCtx(a,full){const p=String(a.metric).split(":");let drivers=[],go="",goL="";
   if(p[0]==="theatre"){drivers=T.filter(t=>lv(t[0])>=5).map(t=>{const until=arr(lvl(t[0]).reasons).map(r=>/^held at .*hold until (\d{4}-\d\d-\d\d)/i.exec(r)?.[1]).find(Boolean);
@@ -2591,6 +2610,7 @@ function alertCtx(a,full){const p=String(a.metric).split(":");let drivers=[],go=
   else if(p[0]==="kpi"){const k=arr(snap?.kpis).find(k=>k.id===p[1]);if(k)drivers=[`${esc(k.label)} ${esc(k.value)} ${esc(k.unit)}, ${esc(k.delta)} (${esc(k.source)})`];go="markets";goL="Market indicators"}
   else if(p[0]==="scen"){const c=arr(scenSets.iran?.cases).find(c=>c.id===p[1]);if(c)drivers=[`<b>Last change:</b> ${esc(caseTakeaway(scenSets.iran,c))}`].concat(arr(c.signposts).filter(s=>s.status==="seen").slice(0,3).map(s=>`<b>Sign already seen:</b> ${esc(s.text)}`));go="scenarios?set=iran&case="+encodeURIComponent(p[1]);goL="Scenarios"}
   else if(p[0]==="score"){const c=arr(score?.countries).find(c=>c.id===p[1]);if(c)drivers=[esc(p[2]==="overall"?c.note:(c.why?.[p[2]]||c.note))];go="scorecards/"+encodeURIComponent(p[1]);goL="Scorecard"}
+  else if(p[0]==="level"){const line=snap?.states?.[p[1]]?.line||lvl(HEART[p[1]])?.line;if(line)drivers=[esc(line)];go="overview/"+String(GULF_LEVELS[p[1]]||"").toLowerCase().replace(/ /g,"-");goL=GULF_LEVELS[p[1]]||"Today"}
   else if(p[0]==="choke"){const c=snap?.chokepoints?.[p[1]];if(c)drivers=arr(c.criteria).map(x=>esc(x.t));go="markets/chokepoints";goL="Chokepoints"}
   else if(p[0]==="kw"||p[0]==="storykw"){
     const term=p.slice(1).join(":"),stories=keywordStories(term)||[];
@@ -2700,7 +2720,7 @@ function renderAlerts(){renderPendingReports();const A=evalAlerts(),since=alertS
   $("alertTitle").textContent=known&&A.length?window.MenaAnswers.alerts(on,A.length,A.filter(a=>a.v!=null).length):"Alerts";
   $("alertSub").textContent=[known&&paused?`${paused} ${paused===1?"is":"are"} paused: the reading is old, missing or not comparable.`:"","Rules are checked every five minutes while the site is open."].filter(Boolean).join(" ");
   $("alertCount").textContent=known&&standing?`${standing} breached for two weeks or more`:"";
-  const curM=$("afMetric").value;const G={};METRICS().forEach(([v,n])=>{const g=n.split(" · ")[0];(G[g]=G[g]||[]).push([v,n.split(" · ").slice(1).join(" · ")||n])});$("afMetric").innerHTML=Object.entries(G).map(([g,L])=>`<optgroup label="${esc(g)}">${L.map(([v,n])=>`<option value="${esc(v)}">${esc(n)}</option>`).join("")}</optgroup>`).join("");if(curM&&$("afMetric").querySelector(`option[value="${CSS.escape(curM)}"]`))$("afMetric").value=curM;syncAfCur();$("afNote").textContent=(dbRef&&canEdit)?"Rules are shared with all terminal users.":"Saved in this browser only.";
+  const curM=$("afMetric").value;const G={};METRICS().forEach(([v,n])=>{const g=n.split(" · ")[0];(G[g]=G[g]||[]).push([v,n.split(" · ").slice(1).join(" · ")||n])});$("afMetric").innerHTML=Object.entries(G).map(([g,L])=>`<optgroup label="${esc(g)}">${L.map(([v,n])=>`<option value="${esc(v)}">${esc(n)}</option>`).join("")}</optgroup>`).join("");if(curM&&$("afMetric").querySelector(`option[value="${CSS.escape(curM)}"]`))$("afMetric").value=curM;syncAfCur();$("afNote").textContent=(dbRef&&canEdit)?"Rules are shared with all terminal users.":"Saved in this browser only. Checked every five minutes while the site is open; nothing is sent when it is closed.";
   $("notifyBox").innerHTML=hasNotif?(isNotifOn?'<span class="pill ok">Desktop alerts on</span>':'<button class="btn sm" id="notifyOn">Enable desktop alerts</button>'):"";
   }
   /* One desktop notification per breach episode: the key is the rule id only, never the changing value. Cleared once the rule recovers. */
@@ -2711,7 +2731,7 @@ function syncWatchlistV1(group,value,add){try{const cur=store.get("menaWatchlist
 $("kwForm").addEventListener("submit",e=>{e.preventDefault();const v=$("kwIn").value.trim();if(!v)return;if(kw.some(k=>k.toLowerCase()===v.toLowerCase()))return toast("Already watching this term");if(kw.length>=20)return toast("Remove a term before adding another");kw=[...kw,v];store.set("menaKw",kw);syncWatchlistV1("keywords",v,true);$("kwIn").value="";renderKw();renderAlerts();renderNews()});
 $("kwList").addEventListener("click",e=>{const b=e.target.closest("[data-delkw]");if(!b)return;const [removed]=kw.splice(+b.dataset.delkw,1);store.set("menaKw",kw);if(removed)syncWatchlistV1("keywords",removed,false);renderKw();renderAlerts();renderNews()});
 $("afMetric").addEventListener("change",syncAfCur);
-$("alertForm").addEventListener("submit",async e=>{e.preventDefault();const m=$("afMetric").value,op=$("afOp").value,v=Number($("afVal").value);if(!m||!$("afVal").value.trim()||!Number.isFinite(v))return;const reason=pausedAssessment(m,op,v);if(reason)return toast(reason);const lab=METRICS().find(x=>x[0]===m)?.[1]||m;const rule={id:"r"+Date.now().toString(36),label:`${lab} ${$("afOp").selectedOptions[0].text} ${v}`,metric:m,op,value:v};if(dbRef&&canEdit){const rules=[...arr(alertsCfg?.rules),rule];try{await dbRef.doc("alerts/config").set({...(alertsCfg||{}),rules});alertsCfg={...(alertsCfg||{}),rules};renderAlerts();toast("Rule added");$("afVal").value=""}catch(err){toast("Could not save the rule.")}}else{userAlerts=[...userAlerts,rule].slice(-40);store.set("menaUserAlerts",userAlerts);renderAlerts();window.MenaChanges?.refresh();toast("Rule saved in this browser");$("afVal").value=""}});
+$("alertForm").addEventListener("submit",async e=>{e.preventDefault();const m=$("afMetric").value,op=$("afOp").value,v=Number($("afVal").value);if(!m||!$("afVal").value.trim()||!Number.isFinite(v))return;const reason=pausedAssessment(m,op,v);if(reason)return toast(reason);const lab=METRICS().find(x=>x[0]===m)?.[1]||m;const rule={id:"r"+Date.now().toString(36),label:`${m.startsWith("level:")?GULF_LEVELS[m.slice(6)]+" risk level":lab} ${$("afOp").selectedOptions[0].text} ${v}`,metric:m,op,value:v};if(dbRef&&canEdit){const rules=[...arr(alertsCfg?.rules),rule];try{await dbRef.doc("alerts/config").set({...(alertsCfg||{}),rules});alertsCfg={...(alertsCfg||{}),rules};renderAlerts();toast("Rule added");$("afVal").value=""}catch(err){toast("Could not save the rule.")}}else{userAlerts=[...userAlerts,rule].slice(-40);store.set("menaUserAlerts",userAlerts);renderAlerts();window.MenaChanges?.refresh();toast("Rule saved in this browser");$("afVal").value=""}});
 $("alertList").addEventListener("click",async e=>{const b=e.target.closest("[data-delal]");if(!b)return;const id=b.dataset.delal;if(userAlerts.some(r=>r.id===id)){userAlerts=userAlerts.filter(r=>r.id!==id);store.set("menaUserAlerts",userAlerts);renderAlerts();window.MenaChanges?.refresh();toast("Rule deleted");return}if(!dbRef||!canEdit)return;try{await dbRef.doc("alerts/config").set({...(alertsCfg||{}),rules:arr(alertsCfg?.rules).filter(r=>r.id!==id)})}catch(err){toast("Could not delete the rule.")}});
 
 /* ---------- scenarios ---------- */
@@ -5338,17 +5358,19 @@ document.addEventListener("click",e=>{if(e.target.closest("#bPara")){const b=cur
     L.push("","Analysis from public sources; not investment advice.");copyText(L.join("\n"));toast("Brief copied as plain text for email")}
   if(e.target.closest("#bPdf"))briefPdf();
   if(e.target.closest("#profOpen"))openCountry(selC);
-  const rule=e.target.closest("[data-risk-alert],[data-route-alert]");
+  const rule=e.target.closest("[data-risk-alert],[data-route-alert],[data-level-alert]");
   if(rule){
-    const metric=rule.dataset.riskAlert||rule.dataset.routeAlert,current=metricVal(metric),max=rule.dataset.routeAlert?4:10;
+    const metric=rule.dataset.riskAlert||rule.dataset.routeAlert||rule.dataset.levelAlert,current=metricVal(metric),max=rule.dataset.levelAlert?5:rule.dataset.routeAlert?4:10;
     if(current==null)return toast(pausedAssessment(metric)||"Score unavailable");
-    location.hash="alerts";
-    requestAnimationFrame(()=>{
+    // After route(), which starts a page at its top with the focus on its heading.
+    addEventListener("hashchange",()=>requestAnimationFrame(()=>{
+      if(curView()!=="alerts")return;
       renderAlerts();$("afMetric").value=metric;
       $("afOp").value=current===max?"<=":">=";
       $("afVal").value=current===max?max-1:current+1;
-      syncAfCur();$("afVal").focus();$("alertForm").scrollIntoView({block:"center"});
-    });
+      syncAfCur();$("afVal").focus({preventScroll:true});$("alertForm").scrollIntoView({block:"center"});
+    }),{once:true});
+    location.hash="alerts";
   }
   const g=e.target.closest("[data-gosc]");if(g){
     closeDrawer();selC=g.dataset.gosc;location.hash="scorecards";renderScore();

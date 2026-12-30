@@ -2733,6 +2733,50 @@ GULF_TARGET = re.compile(
     r"Qatar\w*|Doha|Ras Laffan|Kuwait\w*|Bahrain\w*|Manama|Oman\w*|Muscat|Duqm|Aramco|ADNOC|GCC|Gulf (?:states|shipping|waters))\b", re.I)
 
 
+# Danger told without a strike word: the defences firing, things falling, people told to take cover or leave.
+_FIRE = (r"(?:engag(?:es?|ed|ing)|downs?|downed|downing|shoots?|shot|repels?|repelled|repelling|responds?|responded|responding|destroys?|destroyed|"
+         r"confronts?|confronted|confronting|thwarts?|thwarted|deals with|dealt with|dealing with|activated|fires?|fired|firing|in action)")
+DEFENCE_ACT = re.compile(
+    r"\bair defen[cs]es?(?: (?:systems?|forces?|units?|batter(?:y|ies)))? (?:(?:is|are|were|was|again|have|has) )?" + _FIRE + r"\b"
+    r"|\bair defen[cs]es deal with\b|\b(?:activat(?:es|ed)|fires?|fired)\b.{0,12}\bair defen[cs]es?\b"
+    r"|\b" + _FIRE + r"\b.{0,30}\b(?:uavs?|unmanned aircraft|projectiles?|hostile (?:aerial |air )?(?:targets?|objects?|aircraft))\b"
+    r"|\b(?:projectiles?|shrapnel|debris|uavs?)\b.{0,30}\b(?:lands?|landed|falls?|fell|falling|crash(?:es|ed)?|rains?|hits?|injur\w*|damag\w*)\b"
+    r"|\bairspace\b.{0,25}\b(?:closed|shut|shuts|closes|closure)\b", re.I)
+SIREN = re.compile(
+    r"\bsirens?\b.{0,25}\b(?:sounds?|sounded|sounding|heard|wail\w*|blar\w*|activated|triggered|go(?:es)? off|went off)\b|\b(?:sound|activat|trigger)\w*\b.{0,20}\bsirens?\b"
+    r"|\b(?:booms?|bangs)\b.{0,12}\b(?:heard|rocks?|shakes?)\b", re.I)
+TAKE_COVER = re.compile(
+    r"\bshelter(?:ing)? in place\b|\b(?:take|seek) (?:shelter|cover)\b|\b(?:stay|remain) (?:indoors|inside|at home)\b|\bnearest (?:safe place|shelter|bomb shelter)\b"
+    r"|\bleave (?:immediately|now)\b|\b(?:advis\w+|warns?|warned) (?:\w+ ){0,2}against (?:all |all but essential |non-essential |any )?travel\b|\bdo not travel\b|\bforce majeure\b", re.I)
+# Told to leave: only people at risk. "MPs call on US forces to leave" is politics.
+LEAVE = re.compile(
+    r"\b(?:urg|tell|told|order|advis|warn|call|ask)\w*\b.{0,30}\b(?:citizens?|nationals?|residents?|americans?|britons?|expats?|expatriates|civilians?|people|public|families|staff|workers|"
+    r"passengers|travell?ers|tourists?|visitors|villagers?|inhabitants|households)\b.{0,30}\bto (?:leave|depart|evacuate|get out)\b", re.I)
+# In the same clause, these say it is not happening: a denial, an end, an exercise, a ceremony, a plan, a visa case or a sale.
+NOT_NOW = re.compile(
+    r"\b(?:den(?:y|ies|ied)|not closed|no sirens?|no force majeure|(?:falls?|rises?|drops?|gains?) \d[\d.]*(?=%| per ?cent)|construction|(?:1[89]|20[01])\d\d|no truth|untrue|rumou?rs?|false alarm|by mistake|no longer|ended|ends|lift(?:s|ed|ing)?|eas(?:es|ed|ing)|reopen\w*|resum\w*|cancel\w*|"
+    r"drills?|exercises?|simulat\w*|rehears\w*|tests?|tested|testing|(?:to|will) sound|monthly|annual|scheduled|memorial|remembrance|commemorat\w*|anniversary|"
+    r"visas?|overstay\w*|contracts?|makers?|manufacturers?|investors?|stocks|rocket launch|space debris|asteroid|meteor\w*)\b", re.I)
+# Nature and accidents send people indoors too, wherever the headline says so.
+NATURAL = re.compile(
+    r"\b(?:weather|storms?|rain|rains|rainfall|floods?|flooding|wildfires?|quake|earthquake|tsunami|gas leak|chemical leak|fog|dust|sandstorms?|heat|heatwave|cyclone|snow|temperatures?|covid\S*|flu|virus)\b", re.I)
+CLAUSE = re.compile(r"[;:,.]\s+|\s+(?:as|while|after|(?<!all )but|when|before)\s+", re.I)
+
+
+def alarm_level(text):
+    """3 when people are told to take cover or leave, 4 when defences fire or something falls on the Gulf. Each clause speaks for
+    itself, so "flights resume elsewhere" does not silence the sirens in the clause before it."""
+    level, natural = 1, NATURAL.search(text)
+    for clause in CLAUSE.split(text):
+        if NOT_NOW.search(clause):
+            continue
+        if DEFENCE_ACT.search(clause):
+            level = max(level, 4 if GULF_TARGET.search(text) else 3)
+        elif SIREN.search(clause) or not natural and (TAKE_COVER.search(clause) or LEAVE.search(clause)):
+            level = max(level, 3)
+    return level
+
+
 AS_CLAUSE = re.compile(
     r"\s*,?\s+as\s+(?!well as\b|many as\b|much as\b|part of\b|of\b|soon as\b|long as\b|far as\b|a result\b|expected\b|planned\b)"
     r"(?=(?:\S+\s+){2,}\S).*$", re.I)
@@ -2820,6 +2864,8 @@ def severity_of(title, summary="", theatre="", label="", gr=""):
         level = min(level, 3)
     if GOODS_SMUGGLING.search(text) and not ARMS.search(text):
         level = min(level, 2)
+    if not retrospective_feature(full) and not RETROSPECTIVE.search(text):   # an embassy that "urges" its citizens to leave is no mere reaction
+        level = max(level, alarm_level(text))
     if label == "analysis" or ANALYSIS_TITLE.search(text) or (STATEMENT_ONLY.search(text) and not casualty_count(text)):
         level = min(level, 2)
     return max(1, min(5, level))

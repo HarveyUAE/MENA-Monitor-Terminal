@@ -1722,6 +1722,31 @@ def test_podcast_roundups_dropped_by_wire_noise_or_summary():
         assert kept == []
 
 
+def test_danger_told_without_a_strike_word_is_serious():
+    from fetch_feeds import severity_of
+    want = {4: ["Saudi air defences down UAVs over Jazan", "Projectile lands near Duqm port", "Debris falls on homes in Doha suburb", "Kuwait airspace closed until further notice",
+                "Houthi projectile hits Riyadh skyscraper, Saudi officials say"],
+            3: ["Sirens sound across Bahrain", "US embassy in Manama tells citizens to shelter in place", "US embassy urges Americans to leave Bahrain immediately",
+                "Britain advises against all travel to Kuwait", "Residents told to stay indoors in Dammam", "QatarEnergy declares force majeure", "Israeli army orders residents of Tyre to evacuate"],
+            1: ["Kuwait activates civil defence sirens in drill", "Bahrain tests warning sirens on Monday", "UK lifts advice against travel to Oman", "Qatar reopens airspace",
+                "Iraqi MPs call on US forces to leave", "UN rights chief appalled by US order for Somali refugees to leave", "Residents told to leave as wildfire nears Antalya",
+                "Saudi air defence drill concludes", "QatarEnergy denies force majeure", "UAE: no truth to reports of debris falling in Dubai", "UAE UAV maker lands $200m contract",
+                "US no longer advises against travel to Bahrain", "US air defence systems firm wins Kuwait contract", "Bahrain to sound sirens on Saturday in monthly check",
+                "Sirens sound across Israel to mark Memorial Day", "Kuwait orders expats with expired visas to leave", "Investors take cover in Dubai property", "Kuwait says no sirens sounded overnight",
+                "No force majeure at Ras Laffan, QatarEnergy says", "UAV firm falls 10% on Abu Dhabi bourse", "Residents urged to stay indoors as temperatures soar"]}
+    want[3] += ["Foreign Office advises against all but essential travel to Qatar", "Sirens sound in Kuwait as sandstorm grounds flights", "Heat of battle: sirens wail in Kuwait City"]
+    assert severity_of("Saudi air defence deal with Raytheon") == 2 and severity_of("Kuwait denies airspace closed") == 2 and severity_of("Kuwait air defences deal with hostile drones") == 4
+    want[3] += ["Sirens sound across Kuwait as space debris fears grow", "Sirens sound again in Manama hours after alert was lifted", "Sirens sound in Haifa, flights resume elsewhere",
+                "Citizens urged to head to nearest safe place in Bahrain", "Loud booms heard in Doha", "Iran activates air defences over Tehran",
+                "US tells citizens to leave UAE; State Department eases visa rules"]
+    want[4] += ["Air defences down UAV over Al Dhafra air base in UAE; satellite images show damage", "Gas leak at Ruwais after projectile hits plant", "Saudi air defences in action over Riyadh",
+                "Kuwait army says it is confronting hostile aerial targets"]
+    for level, titles in want.items():
+        for title in titles:
+            assert severity_of(title) == level, title
+    assert severity_of("Why embassies tell citizens to leave") <= 2
+
+
 def test_reaction_rhetoric_severity_and_synonym_clustering():
     a = "Iran's security chief promises revenge for 'hasty assassinations'"
     b = "Iran vows 'painful revenge' after deadly explosion, accuses enemies of 'hasty assassinations'"

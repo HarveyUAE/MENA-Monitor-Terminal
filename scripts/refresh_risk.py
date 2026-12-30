@@ -17,7 +17,7 @@ from ai_drafts import DraftError, Models, NoReply, extract_json, iso, now_utc, p
 from atomic_io import write_json
 from digest_quality import digest_eligible
 from fetch_feeds import (contested_urls, load_gazetteer, mentions_held, held_news_urls, moderation_url, news_url_allowed,
-                         severity_of, sports_feature, tag_geo)
+                         alarm_level, severity_of, sports_feature, tag_geo)
 from scenario_shadow import MATERIAL, MAX_STEP, evidence_for, resolution_rules, review_ref, signpost_direction
 from theatre_merge import retire
 from sync_desk import (PROFILE_WITHDRAWN, PUBLISHED_WEIGHTS, SCORE_COUNTRIES, _parse_ts,
@@ -721,7 +721,7 @@ def rewrite_headlines(result, cited_rows, models, store):
 ROUTINE = re.compile(r"(?:[\w' ]{2,30}?:? )?(?:parliament|shura council|council of representatives|national assembly|cabinet|mps|lawmakers) "
                      r"(?:approves?|backs?|pass(?:es)?|debates?|votes? on|discuss(?:es)?) [\w ,%'’-]*"
                      r"\b(?:weekends?|working week|holidays?|customs|tax(?:es)?|vat|pensions?|salar(?:y|ies)|school\w*|housing|traffic law)\b[\w ,%'’-]*"
-                     r"|(?:[\w' ]{2,30}: )?[\w' ]{0,30}\b(?:all share index|boursa(?: \w+)?|bourse|stock (?:market|exchange)) closes? (?:higher|lower|flat|up|down)", re.I)
+                     r"|(?:[\w' ]{2,30}: )?[\w' ]{0,30}\b(?:all share index|boursa(?: \w+)?|bourse|stock (?:market|exchange))(?: index)? closes? (?:marginally |slightly |sharply |broadly )?(?:higher|lower|flat|up|down)", re.I)
 TURN = re.compile(r"\b(?:after|as|amid|following|while|during|ahead of|despite|when|before|over)\b", re.I)
 GRAVE = re.compile(r"\b(?:war|wars|wartime|hostage\w*|kidnap\w*|abduct\w*|gunm[ae]n|shot|shoot\w*|curfew\w*|fires?|blockade\w*|air ?strikes?|iran\w*|irgc|israel\w*|houthi\w*|attack\w*|strikes?|struck|missiles?|drones?|projectiles?|air ?space|sirens?|debris|alert\w*|"
                    r"kill\w*|dead|dies|deaths?|injur\w*|wounded|casualt\w*|arrest\w*|detain\w*|plot\w*|troops|military|milit\w+|emergency|evacuat\w*|"
@@ -733,6 +733,11 @@ def alarming(row):
     severity, title = row.get("severity") or 0, row.get("title") or ""
     routine = ROUTINE.fullmatch(title.strip()) and not TURN.search(title) and not GRAVE.search(f"{title} {row.get('note') or ''}")
     return severity >= 4 or severity == 3 and not routine
+
+
+def harmful(row):
+    text = f"{row.get('title') or ''}"
+    return (row.get("severity") or 0) >= 4 or row.get("severity") == 3 and bool(GRAVE.search(text) or alarm_level(text) > 1)
 
 
 def state_levels(old, evidence, models, now, used, store, snapshot):
@@ -752,10 +757,13 @@ def state_levels(old, evidence, models, now, used, store, snapshot):
         # Calm needs the model to have read the reports and found nothing, not a missing or a rejected answer.
         calm = bool(answered and rows and (claim == 1 and refs or claim is None and not any(alarming(row) for row in rows)))
         level = assessed["level"] or (1 if calm else None)
+        denied = level == 1 and any(harmful(row) for row in refs)   # calm cannot rest on a report of harm, nor be kept in the face of one
+        if denied:
+            level = None
         if level is None:   # nothing to rate it on, which is not calm: its last rating stands, under its own date, while the page still shows it
             at = _parse_ts(prior.get("assessedAt"))
-            if prior.get("level") and at and now - at < timedelta(days=3):
-                own = prior.get("own", prior["level"])
+            own = prior.get("own", prior.get("level"))
+            if prior.get("level") and at and now - at < timedelta(days=3) and not (denied and own == 1):
                 kept[key] = dict(prior, level=own, own=own, kept=True, line=levels.KEPT if own == 1 else prior.get("line", ""), trend="flat")
             continue
         if assessed["reasons"] and assessed["reasons"][0].startswith("held at"):   # today's lesser reports do not describe it

@@ -213,3 +213,22 @@ def test_a_held_country_says_so_and_never_repeats_an_old_strait_line(monkeypatch
     out = review(old, quiet=("SA", "AE"), ladder="Open")
     assert out["SA"]["level"] == 5 and out["SA"]["line"].startswith("Held at 5 on incidents up to") and out["SA"]["refs"] == [{"url": "u"}]
     assert (out["AE"]["level"], out["AE"]["prev"], out["AE"]["line"]) == (1, 3, risk.levels.QUIET)
+
+
+def test_calm_cannot_rest_on_a_report_of_harm(monkeypatch):
+    monkeypatch.setattr(risk, "check_lines", lambda *args: None)
+    evidence = {key: rows(key, 1 + 10 * n, 4) for n, key in enumerate(levels.STATE_IDS)}
+    reply = {key: {"level": 5, "criterion": "Strikes on most days", "refs": [r["id"] for r in evidence[key]]} for key in levels.STATE_IDS}
+    reply["BH"] = {"level": 1, "criterion": "Nothing happened", "refs": [r["id"] for r in evidence["BH"]]}
+    model = Mock()
+    model.complete.return_value = json.dumps({"theatres": reply}), "test"
+    out = risk.state_levels({}, evidence, model, NOW, [], {}, {"chokepoints": {"hormuz": {"ladder": "Open"}}})
+    assert "BH" not in out and out["KW"]["level"] == 5
+    model.complete.return_value = json.dumps({"theatres": reply}), "test"
+    prior = {"BH": {"level": 3, "own": 1, "assessedAt": risk.iso(NOW - timedelta(days=1)), "lastMet": {}}}
+    out = risk.state_levels(prior, evidence, model, NOW, [], {}, {"chokepoints": {"hormuz": {"ladder": "Open"}}})
+    assert "BH" not in out, "nor is an older calm kept in the face of it"
+    for row in evidence["BH"]:
+        row.update(title="Bahrain Bourse index closes marginally lower", severity=3)
+    out = risk.state_levels(prior, evidence, model, NOW, [], {}, {"chokepoints": {"hormuz": {"ladder": "Open"}}})
+    assert out["BH"]["level"] == 1, "a routine story does not stand in its way"

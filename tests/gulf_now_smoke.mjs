@@ -173,6 +173,17 @@ const IDS = ["IR", "SA", "AE", "IQ", "KW", "QA", "BH", "OM", "YE"], cards = Obje
   await page.locator('[data-plot="brent"]').tap(); await page.waitForTimeout(300); ok(/a barrel/.test(await page.locator("#gnNote").innerText()), "on a phone a tap reads the line, and the reading stays");
   ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "the row of panels swipes without widening the page"); await done("panels on a phone");
 }
+/* ---------- a level the strait holds up, and an alert on it ---------- */
+{
+  const held = structuredClone(desk), states = held.cols.snapshot.find(r => r[0] === "latest")[1].states;
+  Object.assign(states.AE, {level:3, own:1, line:"No material incident on its soil in this week's reports. The Strait of Hormuz, on its coast or on its way to sea, is restricted, which sets this minimum."}); Object.assign(states.KW, {level:4, own:4});
+  const {page, done} = await open({hash:"#overview/uae", give:{"/data/desk.json":held}}); await page.waitForSelector("#gnOwn");
+  ok(/Held at 3 by the Strait of Hormuz.*would be 1\./s.test(await page.locator("#gnOwn").innerText()) && !/calm/i.test(await page.locator("#gnOwn").innerText()) && (await page.locator("#gnDetail").innerText()).split("Strait of Hormuz, on its").length === 2, "the UAE says what it would be on its own, and gives the strait's part once");
+  ok(/On their own incidents: .*UAE.* 1/.test(await page.locator("#gnLifted").textContent()) && !/Kuwait/.test(await page.locator("#gnLifted").textContent()), "the strip names only the countries the strait holds up");
+  await page.locator("[data-level-alert]").click(); await page.waitForFunction(() => document.getElementById("afMetric").value === "level:AE");
+  ok(await page.locator("#afOp").inputValue() === ">=" && await page.locator("#afVal").inputValue() === "4" && /Now 3/.test(await page.locator("#afCur").innerText()), "its alert form is filled in for one level up");
+  await page.waitForTimeout(600); ok(await page.evaluate(() => { const r = document.querySelector("#alertForm button[type=submit]").getBoundingClientRect(); return document.activeElement.id === "afVal" && r.top >= 0 && r.bottom <= innerHeight; }), "and the form is on screen with its value in focus"); await done("held level");
+}
 /* ---------- old, missing and hostile data ---------- */
 {
   // Without the pipelines file a state that has a way round must never read as having none.
