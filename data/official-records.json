@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-30T07:24:41Z",
+ "generatedAt": "2026-12-30T17:57:05Z",
  "sanctions": {
   "days": 45,
   "lists": {
@@ -9,7 +9,7 @@
     "name": "US sanctions list (SDN)",
     "url": "https://ofac.treasury.gov/recent-actions",
     "ok": true,
-    "checkedAt": "2026-12-30T07:24:41Z",
+    "checkedAt": "2026-12-30T17:57:05Z",
     "total": 19821,
     "regional": 6190,
     "publishedAt": "2026-12-18T00:00:00Z"
@@ -19,7 +19,7 @@
     "name": "US consolidated list (non-SDN)",
     "url": "https://ofac.treasury.gov/recent-actions",
     "ok": true,
-    "checkedAt": "2026-12-30T07:24:41Z",
+    "checkedAt": "2026-12-30T17:57:05Z",
     "total": 1068,
     "regional": 56,
     "publishedAt": "2026-11-04T00:00:00Z"
@@ -29,17 +29,17 @@
     "name": "UK sanctions list",
     "url": "https://www.gov.uk/government/publications/the-uk-sanctions-list",
     "ok": true,
-    "checkedAt": "2026-12-30T07:24:41Z",
+    "checkedAt": "2026-12-30T17:57:05Z",
     "total": 6478,
     "regional": 1668,
-    "publishedAt": "2026-12-23T00:00:00Z"
+    "publishedAt": "2026-12-30T00:00:00Z"
    },
    "un-sc": {
     "by": "UN",
     "name": "UN Security Council list",
     "url": "https://main.un.org/securitycouncil/en/content/un-sc-consolidated-list",
     "ok": true,
-    "checkedAt": "2026-12-30T07:24:41Z",
+    "checkedAt": "2026-12-30T17:57:05Z",
     "total": 1008,
     "regional": 442,
     "publishedAt": "2026-12-30T00:00:00Z"
@@ -50,7 +50,7 @@
     "url": "https://www.sanctionsmap.eu/",
     "additionsOnly": true,
     "ok": false,
-    "checkedAt": "2026-12-30T07:24:41Z",
+    "checkedAt": "2026-12-30T17:57:05Z",
     "laws": 21,
     "unread": [
      {
@@ -65,6 +65,26 @@
    }
   },
   "groups": [
+   {
+    "list": "uk-fcdo",
+    "date": "2026-12-30",
+    "op": "edited",
+    "subject": "ISIL and Al-Qaida",
+    "count": 1,
+    "types": {
+     "individual": 1
+    },
+    "countries": {
+     "LB": 1,
+     "SY": 1
+    },
+    "names": [
+     {
+      "name": "Jamal Hussein Hassan Zeiniye",
+      "type": "individual"
+     }
+    ]
+   },
    {
     "list": "un-sc",
     "date": "2026-12-29",
@@ -1056,10 +1076,23 @@
   "name": "US National Geospatial-Intelligence Agency",
   "url": "https://msi.nga.mil/NavWarnings",
   "ok": true,
-  "checkedAt": "2026-12-30T07:24:41Z",
-  "asOf": "2026-12-29T15:25:00Z",
-  "read": 396,
+  "checkedAt": "2026-12-30T17:57:05Z",
+  "asOf": "2026-12-30T14:20:00Z",
+  "read": 403,
   "items": [
+   {
+    "id": "HYDROPAC 3879/2026",
+    "area": "arabian",
+    "areaName": "Arabian Sea",
+    "kind": "threat",
+    "issuedAt": "2026-12-30T08:10:00Z",
+    "until": "2027-01-02T08:13:00Z",
+    "at": [
+     9.017,
+     50.583
+    ],
+    "text": "INDIAN OCEAN.\nSOMALIA.\n1. VESSEL ATTACKED IN 09-01.00N 050-35.00E\n   AT 291100Z DEC. VESSELS ARE ADVISED TO\n   KEEP CLEAR OF THIS POSITION AND TO\n   EXERCISE EXTREME CAUTION.\n2. CANCEL THIS MSG 020813Z JAN 27."
+   },
    {
     "id": "HYDROPAC 3837/2026",
     "area": "hormuz",
