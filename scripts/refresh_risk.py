@@ -716,15 +716,23 @@ def rewrite_headlines(result, cited_rows, models, store):
             print(f"::notice::{key} line rewritten in place of a headline")
 
 
-HARM = re.compile(r"\b(?:attack\w*|air ?strikes?|strikes? (?:on|in|at|hits?)|struck|missiles?|drones?|rockets?|intercept\w*|shell(?:ed|ing)|explo\w+|blast\w*|bomb\w*|kill\w*|"
-                  r"wounded|casualt\w*|clash\w*|gunm[ae]n|shoot\w*|shot|fire\w* (?:at|on)|troops|invasion|siege|blockade\w*|coup|unrest|riot\w*|evacuat\w*|"
-                  r"terror\w*|militants?|sabotage\w*|hijack\w*|seiz\w+|emergency|protest\w*|crackdown|threat\w*)\b", re.I)
+# Everyday lawmaking and share closes: the only serious-graded news that says nothing on calm. Anything not plainly one of these blocks it.
+# The whole headline has to read that way, so a second clause ("... closes lower as Hormuz blockade bites") blocks calm.
+ROUTINE = re.compile(r"(?:[\w' ]{2,30}?:? )?(?:parliament|shura council|council of representatives|national assembly|cabinet|mps|lawmakers) "
+                     r"(?:approves?|backs?|pass(?:es)?|debates?|votes? on|discuss(?:es)?) [\w ,%'’-]*"
+                     r"\b(?:weekends?|working week|holidays?|customs|tax(?:es)?|vat|pensions?|salar(?:y|ies)|school\w*|housing|traffic law)\b[\w ,%'’-]*"
+                     r"|(?:[\w' ]{2,30}: )?[\w' ]{0,30}\b(?:all share index|boursa(?: \w+)?|bourse|stock (?:market|exchange)) closes? (?:higher|lower|flat|up|down)", re.I)
+TURN = re.compile(r"\b(?:after|as|amid|following|while|during|ahead of|despite|when|before|over)\b", re.I)
+GRAVE = re.compile(r"\b(?:war|wars|wartime|hostage\w*|kidnap\w*|abduct\w*|gunm[ae]n|shot|shoot\w*|curfew\w*|fires?|blockade\w*|air ?strikes?|iran\w*|irgc|israel\w*|houthi\w*|attack\w*|strikes?|struck|missiles?|drones?|projectiles?|air ?space|sirens?|debris|alert\w*|"
+                   r"kill\w*|dead|dies|deaths?|injur\w*|wounded|casualt\w*|arrest\w*|detain\w*|plot\w*|troops|military|milit\w+|emergency|evacuat\w*|"
+                   r"unrest|protest\w*|riot\w*|clash\w*|explo\w+|blast\w*|bomb\w*|threat\w*|terror\w*|security|suspend\w*|clos(?:ed|ure)|shut\w*)\b", re.I)
 
 
 def alarming(row):
-    """A serious report that could describe harm. A parliament's vote on the working week is graded serious too, and says nothing on calm."""
-    severity = row.get("severity") or 0
-    return severity >= 4 or severity == 3 and bool(HARM.search(f"{row.get('title', '')} {row.get('note', '')}"))
+    """A serious report blocks calm unless it is plainly routine: Bahrain once lost its rating to a vote on a three-day weekend."""
+    severity, title = row.get("severity") or 0, row.get("title") or ""
+    routine = ROUTINE.fullmatch(title.strip()) and not TURN.search(title) and not GRAVE.search(f"{title} {row.get('note') or ''}")
+    return severity >= 4 or severity == 3 and not routine
 
 
 def state_levels(old, evidence, models, now, used, store, snapshot):

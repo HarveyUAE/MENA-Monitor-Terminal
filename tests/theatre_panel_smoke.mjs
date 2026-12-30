@@ -163,7 +163,7 @@ try{
   await page.locator("#theatreSheet .tp-story").first().waitFor();
   await page.setViewportSize({width:1440,height:900});
   await page.locator("#theatrePanel .tp-story").first().waitFor();
-  // The sheet closes a frame after the panel fills.
+  // The stories move over already drawn, so they can show before the width change closes the sheet.
   await page.waitForFunction(()=>!document.querySelector("dialog[open]"));
   assert.deepEqual(errors,[]);
   console.log("Theatre panel passed: docked at 1280, 1440 and 1672; sheet at 1024, 390 and 320; shared link and resize");

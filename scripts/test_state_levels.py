@@ -146,6 +146,20 @@ def test_a_harmless_serious_story_does_not_block_calm():
     assert risk.alarming(row("Embassy statement", 3, "It warned of a threat to shipping.")) and not risk.alarming(row("Drone show marks national day", 2))
 
 
+def test_a_serious_story_blocks_calm_unless_it_is_plainly_routine():
+    for title in ("Kuwait closes airspace", "Sirens sound in Manama", "Two dead in Muscat", "Bahrain arrests 12 over IRGC cell",
+                  "Debris falls on Doha suburb", "Projectile lands near Duqm", "Parliament approves emergency tax to fund war",
+                  "Boursa Kuwait closes lower after blast", "Bahrain parliament holiday cut short by sirens",
+                  "Gunmen take MPs hostage as Kuwait National Assembly debates housing", "Hostages taken at Bahrain parliament ahead of holiday",
+                  "Boursa Kuwait closes lower as Hormuz blockade bites", "Boursa Kuwait closes lower after refinery fire",
+                  "Bahrain Bourse closes lower as curfew imposed", "Two shot at Bahrain parliament over pension vote",
+                  "Kuwait lawmakers kidnapped on school visit", "Something unheard of", "", None):
+        assert risk.alarming({"title": title, "severity": 3}), title
+    for title in ("Boursa Kuwait closes higher", "Bahrain Business: All Share Index closes lower"):
+        assert not risk.alarming({"title": title, "severity": 3}), title
+        assert risk.alarming({"title": title, "severity": 4}), title
+
+
 def test_a_country_the_review_skips_keeps_its_last_rating_and_its_date(monkeypatch):
     monkeypatch.setattr(risk, "check_lines", lambda *args: None)
     day, old = risk.iso(NOW - timedelta(days=1)), risk.iso(NOW - timedelta(days=4))
