@@ -1,5 +1,6 @@
 import {chromium} from "playwright";
 import assert from "node:assert/strict";
+import {readFile} from "node:fs/promises";
 
 const base=new URL(process.argv[2]||"http://localhost:8765/");
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH});
@@ -32,6 +33,9 @@ try{
   assert.deepEqual(await shown(),["Price","Before the war","Latest","Since the war","1D","1W","1M","YTD","1Y","Latest reading"]);
   await page.setViewportSize({width:390,height:900});
   // Shipping: one row a strait holds its status and its ships; the counts are not repeated below.
+  const {through}=JSON.parse(await readFile(new URL("../data/portwatch.json",import.meta.url)));
+  await page.clock.setFixedTime(new Date(Date.parse(through)+3*864e5));   // the published count is never from the future
+  await page.reload({waitUntil:"domcontentloaded"});
   await page.goto(new URL("#markets/chokepoints",base).href,{waitUntil:"domcontentloaded"});
   await page.locator("#cpLadder .cprow").nth(2).waitFor();
   await page.locator("#marketSub").filter({hasText:/week to \d+ \S+, IMF PortWatch/}).waitFor();

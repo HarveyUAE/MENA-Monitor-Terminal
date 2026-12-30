@@ -60,9 +60,9 @@
     };
     let group="";
     const line=r=>{
-      const head=r.group&&r.group!==group?`${group?"</tbody><tbody>":""}<tr class="mkt-group"><th scope="rowgroup" colspan="4">${r.group}</th><td class="mkt-when" colspan="${spare}"></td></tr>`:"";
+      const head=r.group&&r.group!==group?`${group?"</tbody><tbody>":""}<tr class="mkt-group"><th scope="rowgroup" colspan="4">${r.group}</th><td class="mkt-rest" colspan="${spare}"></td></tr>`:"";
       group=r.group||group;
-      if(r.missing)return head+`<tr><th scope="row">${r.name}</th><td colspan="3" class="mute">Unavailable</td><td class="mkt-when" colspan="${spare}"></td></tr>`;
+      if(r.missing)return head+`<tr><th scope="row">${r.name}</th><td colspan="3" class="mute">Unavailable</td><td class="mkt-rest" colspan="${spare}"></td></tr>`;
       const on=r.date&&r.date!==date?r.date:"";   // the panel's own date is not repeated in a row
       return head+`<tr><th scope="row">${r.name}${r.sub?` <small>${r.sub}</small>`:""}</th>
         <td class="num mkt-before"${r.beforeTitle?` title="${r.beforeTitle}"`:""}>${r.before?`${full&&r.beforeDate?`<small>${r.beforeDate}</small> `:""}${r.before}`:none}</td>
@@ -158,16 +158,17 @@
     const decimals=(...values)=>{const n=Math.max(...values.map(v=>(format.format(v).split(".")[1]||"").length),Math.max(...values)<1?3:0),f=new Intl.NumberFormat("en-GB",{minimumFractionDigits:n,maximumFractionDigits:n});return v=>f.format(v)};
     const recent=(row,now)=>row.monthly||now-dateStamp(row.points.at(-1)[0])<5*864e5;
     const clockOf=at=>new Date(at*1000).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit",timeZone:"Asia/Dubai"});
-    const shortDay=row=>new Intl.DateTimeFormat("en-GB",{day:row.monthly?undefined:"numeric",month:"short",timeZone:"UTC"}).format(new Date(row.points.at(-1)[0]+"T00:00:00Z")).replace(" ","\u00a0");
+    /* A quote has a time, so its day is the day in Dubai, as in the panel's own date; a close keeps its trading day. */
+    const shortDay=row=>new Intl.DateTimeFormat("en-GB",{day:row.monthly?undefined:"numeric",month:"short",timeZone:row.live?"Asia/Dubai":"UTC"}).format(row.live?row.live.at*1000:new Date(row.points.at(-1)[0]+"T00:00:00Z")).replace(" ","\u00a0");
     /* The prices that speak for the Gulf: its own crude, what it sells, what it eats, and the dollar its pegs follow. */
     const LEAD=["brent","dubai-crude","wti","ttf","jkm","gold","aluminium","wheat","urea","fed-upper","egp","try"];
     /* The changes a row can honestly show: a rolling change needs a reading of the last few days, and a change to a new
        futures contract is not a day's move. */
     function movesOf(row,now) {
       const fresh=row.status!=="retained"&&recent(row,now);
-      const at=period=>fresh?comparison(row,period):null,day=at("1"),rolled=day&&row.namedHistory?.from>day.base[0];
+      const at=period=>fresh?comparison(row,period):null;
       return {...Object.fromEntries(["7","30","ytd","365"].map(period=>[period,at(period)?.change??null])),
-        "1":!fresh||row.monthly?null:Number.isFinite(row.live?.change)?row.live.change:rolled?null:day?.change??null};
+        "1":fresh&&!row.monthly?MenaObservations.dayMove(row,+now):null};
     }
     const sinceWar=row=>row.points.length?comparison({...row,prewar:baseline(row)},"war")?.change??null:null;
     function tableRow(row,now,full,newest="") {
@@ -195,10 +196,10 @@
         const keys=short?LEAD:groups[filter.value]||ids,titled=!short&&!groups[filter.value];
         const shown=keys.map(id=>rows.find(row=>row.id===id)||(softNames[id]&&rows.length?{name:softNames[id],points:[]}:null)).filter(Boolean);
         const at=Math.max(0,...shown.map(row=>groups.fx.includes(row.id)?0:row.live?.at||0)),newest=shown.filter(row=>row.points.length).map(row=>row.points.at(-1)[0]).sort().at(-1);
-        document.getElementById("commodityDate").textContent=at?"Futures to "+dubai(at).replace(" ·",",").replace(/ \d{4},/,","):newest?"To "+shortDate(newest):"";
-        const panelDay=newest?shortDay({points:[[newest]]}):"";
+        document.getElementById("commodityDate").textContent=at?"Latest futures price "+dubai(at).replace(" ·",",").replace(/ \d{4},/,","):newest?"To "+shortDate(newest):"";
+        const panelDay=at?shortDay({live:{at}}):newest?shortDay({points:[[newest]]}):"";
         const lines=shown.map(row=>({...tableRow(row,now,!short,panelDay),group:titled?esc(categories[Object.keys(groups).find(key=>groups[key].includes(row.id))]):""}));
-        basisNote.innerHTML=window.menaPeriodNote(lines,!short,{quoted:true,monthly:shown.some(row=>row.monthly)})+(shown.some(row=>row.rate)?" Rates move in basis points (bp).":"")+
+        basisNote.innerHTML="A price that is not from the time above shows its own. A dash means no price recent enough, or often enough, to compare. "+window.menaPeriodNote(lines,!short,{quoted:true,monthly:shown.some(row=>row.monthly)})+(shown.some(row=>row.rate)?" Rates move in basis points (bp).":"")+
           (shown.some(row=>row.labels?.[row.points.at(-1)?.[0]])?" An estimated price is not compared.":"")+
           (shown.some(row=>/USD inferred/.test(row.sourceLabel))?" Dubai crude and Asian LNG: the dollar unit is inferred from earlier closes.":"");
         const html=window.menaMarketTable("Price",lines,

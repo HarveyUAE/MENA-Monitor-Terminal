@@ -98,16 +98,16 @@
     return price > 0 && brent > 0 && lost.length ? `At Dubai crude's $${Math.round(price)}, nearer to what Gulf exporters are paid, ${words(lost)} ${lost.length === 1 ? "falls" : "fall"} short.` : "";
   }
   const says = {Open:"open", Conditional:"open with conditions", Restricted:"restricted", Closed:"closed"};
-  /** row: Hormuz as in straits(), with ships, the count with signals on; wide: {current, prior}, a count that adds hidden ships. */
+  /** row: Hormuz as in straits(), with ships and prior, the count with signals on now and the week before; wide: {current, prior}, a count that adds hidden ships. */
   function hormuz(row, wide) {
-    const seen = Number.isFinite(row?.share) && row.ships >= 0 ? `${row.ships} ${row.ships === 1 ? "ship" : "ships"} with signals on in the latest week, ${row.share}% of usual` : "";
+    const seen = Number.isFinite(row?.share) && row.ships >= 0 ? `${row.ships} ${row.ships === 1 ? "ship" : "ships"} with signals on in the latest week, ${row.prior >= 0 && row.prior !== row.ships ? `${row.ships > row.prior ? "up" : "down"} from ${row.prior} and ` : ""}${row.share}% of usual` : "";
     const all = wide?.current >= 0 ? `a wider count finds ${wide.current}${wide.prior >= 0 && wide.prior !== wide.current ? `, ${wide.current > wide.prior ? "up" : "down"} from ${wide.prior}` : ""}` : "", counts = [seen, all].filter(Boolean).join("; ");
     return says[row?.status] ? `Hormuz is ${says[row.status]}${counts ? ": " + counts : ""}.` : counts ? `Hormuz: ${counts}.` : "";
   }
   /** What the desk wrote about a strait, without what it says of counts: the table beside it has newer ones. A sentence that
       opens with a count keeps only a clause that names a danger, since the rest of it qualifies the count. */
   const count = /\b(counts?|crossings?|transits|transponders?|PortWatch|trackers?|supplied|retained)\b/i, danger = /\b(strikes?|struck|attacks?|risks?|threats?|threaten|mines?|missiles?|drones?|hostilit|seiz|sunk|piracy|closed?|blockade)/i;
-  const strait = text => String(text || "").split(/(?<=[.!?])\s+/).flatMap(sentence => { const parts = sentence.split(/;\s+/), counted = count.test(parts[0]); return parts.filter(part => part && !count.test(part) && (!counted || danger.test(part))); }).map(part => part.trim().replace(/[.;]*$/, ".").replace(/^./, c => c.toUpperCase())).join(" ");
+  const strait = text => String(text || "").split(/(?<=[.!?])\s+/).flatMap(sentence => { const parts = sentence.split(/;\s+(?![^(]*\))/), counted = count.test(parts[0]); return parts.filter(part => part && !count.test(part) && (!counted || danger.test(part))); }).map(part => part.trim().replace(/[.;]*$/, ".").replace(/^./, c => c.toUpperCase())).join(" ");
   /** A research house's shorthand in words. */
   const finance = text => String(text || "").replace(/^[a-z]/, c => c.toUpperCase()).replace(/(^|[\s(])-(?=\d)/g, "$1\u2212").replace(/\b([1-4])Q(?:20)?(\d\d)\b/g, "Q$1 20$2").replace(/\b9M(?:20)?(\d\d)\b/g, "the first nine months of 20$1").replace(/\b([1-4])Q\b/g, "Q$1")
     .replace(/\bq\/q\b/gi, "on the quarter").replace(/\by\/y\b/gi, "on the year").replace(/\bYTD\b/g, "this year").replace(/\bincl\.\s/g, "including ").replace(/\bGRE\b/g, "state-owned company").replace(/\bUST\b/g, "US Treasuries").replace(/(\d)bp\b/g, "$1 bp").replace(/>\s?(?=USD|~|\d)/g, "over ").replace(/~\s?(?=USD|\d)/g, "about ");

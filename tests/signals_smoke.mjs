@@ -92,7 +92,9 @@ try {
     assert.deepEqual((await page.locator("#chokepointDetails details li").allInnerTexts()).map(t=>t.replace(/\s+/g," ")).map(t=>t.replace(/Left \d+ \w+/,"Left D")),
       ["SESTREA Liberia flag, bound for Indonesia. Left D. 1.1m barrels","<b>LONG SAIL</b> destination not updated. Left D. 1.0m barrels"]);
     const ports=page.locator('#marketChokepoints table[aria-label="Estimated weekly ship calls at ports"]').first();
-    assert.deepEqual((await ports.locator("tr").allInnerTexts()).map(t=>t.replace(/\s+/g," ").trim().toLowerCase()),["port latest week week before usual week in 2025","inside hormuz","jebel ali 39 28 177","red sea","<b>yanbu</b> 0 0 25"]);
+    assert.deepEqual((await ports.locator("tr").allInnerTexts()).map(t=>t.replace(/\s+/g," ").trim().toLowerCase()),width<600?["port latest week share of usual","inside hormuz","jebel ali 39 22%","red sea","<b>yanbu</b> 0 0%"]:
+      ["port latest week week before usual week in 2025 share of usual","inside hormuz","jebel ali 39 28 177 22%","red sea","<b>yanbu</b> 0 0 25 0%"]);
+    assert.equal(await page.locator('.os-side table[aria-label="Estimated weekly ship calls at ports"]').count(),0);
     const ways=page.locator("#marketChokepoints .pw-bypass"); await ways.locator("tbody tr").first().waitFor({state:"attached"});
     const routes=ways.locator("tbody tr:has(td)");
     assert.equal(await routes.count(),6);

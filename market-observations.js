@@ -96,16 +96,18 @@
     return Number.isFinite(ms)&&new Date(ms).toISOString().slice(0,10)===date?ms:NaN;
   }
   const move=(from,to,rate=false)=>rate?(to[1]-from[1])*100:(to[1]/from[1]-1)*100;
-  const horizons=[["1","1D"],["7","1W"],["30","1M"],["ytd","YTD"],["365","1Y"],["war","Pre-war"]];
-  /* What a change column measures, in one sentence. word: "close" or "reading". */
-  const periodNote=(period,word)=>({
-    "1":`1D compares the latest ${word} with the one before it.`,
-    "7":`1W compares the latest ${word} with the last one at least 7 days earlier.`,
-    "30":`1M compares the latest ${word} with the last one at least 30 days earlier.`,
-    ytd:`YTD compares the latest ${word} with the last one of the previous year.`,
-    "365":`1Y compares the latest ${word} with the last one at least 365 days earlier.`,
-    war:`Pre-war compares the latest ${word} with the last one on or before 27 Feb 2026.`,
-  })[period]||"";
+  /* Futures sessions change over at 18:00 in New York, so a trade at 19:00 belongs to the next day's session. */
+  const newYorkDay=new Intl.DateTimeFormat("en-CA",{year:"numeric",month:"2-digit",day:"2-digit",timeZone:"America/New_York"});
+  const sessionDay=ms=>newYorkDay.format(new Date(ms+6*hour));
+  /* A price's change on the close before its own session. The quote's own figure is good only while that session lasts:
+     after it, the provider measures the same last trade from that day's settlement, which can turn a fall into a rise. */
+  function dayMove(row,now=Date.now()){
+    const q=row.live,own=q&&sessionDay(q.at*1000);
+    if(q&&own===sessionDay(now)&&Number.isFinite(q.change))return q.change;
+    const last=comparison(row,"1");
+    if(!last||row.namedHistory?.from>last.base[0]||q&&own!==row.points.at(-1)[0])return null;   // a new contract, or a trade after that day's close
+    return last.change;
+  }
   function comparison(row,period){
     const latest=row.points.at(-1);
     const latestDate=dateStamp(latest?.[0]);
@@ -156,8 +158,8 @@
   }
   // Preserve the desk's date precision. Only a dated level can represent a CDS quote.
   function creditEvidence(entries,now=Date.now()){
-    const rows=[],seen=new Set();
-    let withheld=0;
+    const rows=[],seen=new Set(),noSwap=[];
+    let withheld=0,other=0;
     for(const c of entries){
       const m=/^(\d{4}-\d\d-\d\d)(?:\/(\d\d)| \((?:week of|approx[^()]*)\))?$/.exec(c?.date);
       const date=m?.[1],end=m?.[2]?date.slice(0,8)+m[2]:date;
@@ -166,14 +168,17 @@
       if(!(stamp<=through&&through<=now)||!c.country||!c.metric||!value||
           cds&&(c.date!==date||Math.floor(now/day)*day-stamp>30*day||
           !/^\d+(?:\.\d+)?\s*bp(?:s)?\b/i.test(value)||/stale|not found/i.test(value))){
-        withheld++;continue;
+        withheld++;
+        if(cds&&c.country)noSwap.push(c.country);else other++;
+        continue;
       }
       const key=JSON.stringify([c.country,c.metric,c.date,value]);
       if(seen.has(key))continue;
       seen.add(key);
       rows.push({...c,value,stamp,cds});
     }
-    return {rows:rows.sort((a,b)=>b.stamp-a.stamp),withheld};
+    return {rows:rows.sort((a,b)=>b.stamp-a.stamp),withheld,other,
+      noSwap:[...new Set(noSwap)].filter(country=>!rows.some(r=>r.cds&&r.country===country))};   // countries with a default swap in the file and no current level
   }
   function issuanceEvidence(entries,now=Date.now()){
     const groups=new Map();
@@ -235,8 +240,10 @@
   /* How many trading days an exchange has finished since a close, up to now or to the end of another day. */
   function missedSessions(id,from,to=Date.now()){
     const end=typeof to==="string"?Date.parse(to+"T23:59:00Z"):to;let n=0;
-    if(!Object.hasOwn(venues,id)||!Number.isFinite(dateStamp(from)))return Infinity;
-    for(let stamp=dateStamp(from)+day;stamp<=end;stamp+=day)if(completed(id,stamp,end))n++;
+    if(!Number.isFinite(dateStamp(from)))return Infinity;
+    // An index with no trading hours on file counts Sunday to Thursday, the week most exchanges here keep.
+    const over=stamp=>Object.hasOwn(venues,id)?completed(id,stamp,end):![5,6].includes(new Date(stamp).getUTCDay())&&end-stamp>=day;
+    for(let stamp=dateStamp(from)+day;stamp<=end;stamp+=day)if(over(stamp))n++;
     return n;
   }
   function equityEvidence(row,now=Date.now()){
@@ -270,5 +277,5 @@
     return {last,prev,base,baseSource:base?known[2]:null,baseUrl:base?known[3]:null,archive:[...history.values()],validLevel};
   }
 
-  root.MenaObservations={creditEvidence,issuanceEvidence,equityEvidence,exactValue,validRule,contractLabel,missedSessions,quoteStatus,shownStatus,freshness,quote,futures,evaluate,hormuzTransit,dateStamp,horizons,periodNote,comparison,eventStudy,quoteTime,price};
+  root.MenaObservations={creditEvidence,issuanceEvidence,equityEvidence,exactValue,validRule,contractLabel,missedSessions,quoteStatus,shownStatus,freshness,quote,futures,evaluate,hormuzTransit,dateStamp,comparison,dayMove,eventStudy,quoteTime,price};
 })(globalThis);

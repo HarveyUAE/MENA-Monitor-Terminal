@@ -225,7 +225,7 @@
         for (const [v, cls] of [[r.current, "num"], [r.prior, "num mk-wide"], [r.usual, "num mk-wide"]]) { const td = tr.insertCell(); td.textContent = v; td.className = cls; }
         const share = tr.insertCell(), part = r.usual > 0 ? Math.round(r.current / r.usual * 100) : null;
         share.className = "num"; share.append(part == null ? "–" : part + "%");
-        if (part != null) { const bar = el("i", null, "ex-meter"); bar.setAttribute("aria-hidden", "true"); bar.style.setProperty("--w", Math.min(100, part) + "%"); share.append(bar); }
+        if (part != null) { const bar = el("i", null, "ex-meter"); bar.setAttribute("aria-hidden", "true"); bar.style.setProperty("--w", Math.min(100, part) + "%"); bar.style.setProperty("--c", part < 34 ? "var(--bad)" : part < 67 ? "var(--amber)" : "var(--good)"); share.append(bar); }
       }
     }
     box.append(table, el("p", "Counted by satellite and shore receivers. A ship with its signal off is missed, so 0 does not mean a port is closed. Red Sea calls may be well undercounted. Yanbu is left out: almost no calls have been counted there since August, when tankers were reported hiding theirs.", "note"));

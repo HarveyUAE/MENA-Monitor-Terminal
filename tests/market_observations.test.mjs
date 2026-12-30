@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import "../market-observations.js";
-const {quote,futures,evaluate,hormuzTransit,comparison,eventStudy,quoteTime,price,periodNote,horizons}=globalThis.MenaObservations;
+const {quote,futures,evaluate,hormuzTransit,comparison,dayMove,eventStudy,quoteTime,price}=globalThis.MenaObservations;
 const now=Date.parse("2026-12-21T20:45:00Z");
 const spot={value:83.33,observedAt:"2026-12-15",checkedAt:new Date(now).toISOString()};
 const q={at:now/1000-600,price:88.70};
@@ -17,11 +17,22 @@ test("a price stored as text is still a price, and nothing else is",()=>{
   assert.equal(price(20.93),20.93);
   for(const value of ["","  ","~21","n/a",null,undefined])assert.equal(price(value),null);
 });
-test("every comparison period has a sentence of its own",()=>{
-  const notes=horizons.map(([id])=>periodNote(id,"close"));
-  assert.ok(notes.every(note=>/latest close/.test(note)));
-  assert.equal(new Set(notes).size,horizons.length);
-  assert.match(periodNote("war","reading"),/latest reading.*27 Feb 2026/);
+test("one day's change is measured on the close before the price's own session",()=>{
+  // Dutch gas on 29 Dec: the provider's figure read -4.37% in the session and -0.10% once that day had settled.
+  const at=iso=>Date.parse(iso)/1000,row=(iso,change)=>({points:[["2026-12-28",66.75],["2026-12-29",63.99]],live:{at:at(iso),price:63.99,change}});
+  const gas=row("2026-12-29T14:54:00Z",-4.371);
+  assert.equal(dayMove(gas,Date.parse("2026-12-29T16:00:00Z")),-4.371);
+  gas.live.change=-.103;
+  assert.equal(dayMove(gas,Date.parse("2026-12-30T03:00:00Z")).toFixed(2),"-4.13");
+  assert.equal(dayMove(gas,Date.parse("2026-12-29T23:05:00Z")).toFixed(2),"-4.13","New York has closed");
+  assert.equal(dayMove(row("2026-12-29T14:54:00Z",null),Date.parse("2026-12-29T16:00:00Z")).toFixed(2),"-4.13","no figure from the provider");
+  // A trade after 18:00 in New York opens the next session: only the provider's own figure can describe it.
+  assert.equal(dayMove(row("2026-12-29T23:30:00Z",.4),Date.parse("2026-12-29T23:50:00Z")),.4);
+  assert.equal(dayMove(row("2026-12-29T23:30:00Z",.4),Date.parse("2026-12-31T01:00:00Z")),null);
+  // In summer New York is an hour closer.
+  assert.equal(dayMove({points:[["2026-07-01",100],["2026-07-02",110]],live:{at:at("2026-07-02T20:00:00Z"),change:.1}},Date.parse("2026-07-02T22:05:00Z")).toFixed(1),"10.0");
+  assert.equal(dayMove({...gas,namedHistory:{from:"2026-12-29"}},Date.parse("2026-12-30T03:00:00Z")),null,"a new contract is not a day's move");
+  assert.equal(dayMove({points:[["2026-12-28",50],["2026-12-29",55]]},Date.parse("2026-12-30T03:00:00Z")).toFixed(1),"10.0","a daily close");
 });
 test("new fetch and rule check do not refresh the observation",()=>{
   const old=evaluate(spot,now);
