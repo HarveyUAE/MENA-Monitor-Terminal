@@ -1,6 +1,107 @@
 {
- "generated": "2026-12-30T09:45:59Z",
+ "generated": "2026-12-30T10:01:08Z",
  "alerts": [
+  {
+   "key": "55dc07ef20",
+   "eventId": "55dc07ef20",
+   "title": "Lithuania taking ‘all possible diplomatic measures’ over detention of 2 citizens in Iran",
+   "theatre": "iran",
+   "tag": "Politics",
+   "countries": [
+    "IR"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "State media only",
+    "contestChecked": true,
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-30T09:56:01Z",
+   "updated": "2026-12-30T09:56:01Z",
+   "url": "https://www.aa.com.tr/en/europe/lithuania-taking-all-possible-diplomatic-measures-over-detention-of-2-citizens-in-iran/4175614"
+  },
+  {
+   "key": "2ded9d4c21",
+   "eventId": "7cba7b588a",
+   "title": "Houthis demand evacuation of Saudi Red Sea ports",
+   "theatre": "redsea",
+   "tag": "Shipping",
+   "countries": [
+    "SA",
+    "YE",
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 6,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Jerusalem Post",
+     "Al Jazeera English"
+    ],
+    "outlets": 7,
+    "origins": 0,
+    "independentCount": 6,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 6 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-29T20:39:00Z",
+   "updated": "2026-12-30T09:53:30Z",
+   "url": "https://splash247.com/houthis-demand-evacuation-of-saudi-red-sea-ports/"
+  },
+  {
+   "key": "d1527b3e56",
+   "eventId": "d1527b3e56",
+   "title": "Omani co-pilot accused of flydubai hijacking to stand trial on terrorism charges",
+   "theatre": "gulf",
+   "tag": "Markets",
+   "countries": [
+    "AE",
+    "OM"
+   ],
+   "severity": 1,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The National",
+     "Gulf Business"
+    ],
+    "outlets": 3,
+    "origins": 0,
+    "speaker": "Omani co-pilot",
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Claim, not confirmed"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-30T09:07:22Z",
+   "updated": "2026-12-30T09:52:23Z",
+   "url": "https://www.thenationalnews.com/news/uae/2026/12/30/omani-co-pilot-accused-of-flydubai-hijacking-to-stand-trial-on-terrorism-charges/"
+  },
   {
    "key": "576dfbb74d",
    "eventId": "576dfbb74d",
@@ -75,25 +176,25 @@
    "tag": "Shipping",
    "countries": [
     "SA",
-    "YE",
-    "IR"
+    "IR",
+    "YE"
    ],
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 3,
+    "newsrooms": 2,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "France 24",
-     "Lloyd's List"
+     "Shafaq News"
     ],
-    "outlets": 3,
+    "outlets": 2,
     "origins": 0,
-    "independentCount": 3,
+    "independentCount": 2,
     "provenance": true,
     "contestChecked": true,
-    "label": "Corroborated by 3 newsrooms"
+    "label": "Corroborated by 2 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
@@ -425,6 +526,39 @@
    "url": "https://www.iranintl.com/en/202612300126"
   },
   {
+   "key": "6978ce1967",
+   "eventId": "6978ce1967",
+   "title": "Israeli artillery attacks villages in Marjayoun and Bint Jbeil districts overnight",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "LB"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "L'Orient Today"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-30T08:50:46Z",
+   "updated": "2026-12-30T08:50:46Z",
+   "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxORTBmeFZqNVpSMUNMSFQwdlQ2cjB2V0pvZWs0UnhWdUZSR01fUWU3d0JoZHJuNmJWejJGWmRGV3BSYmlHNm00SEQ2WEpBVGk3SGh5dXhDVmJpb013RXFya3VYZ3c4WHRzQklJRGVGN1NzSmlsaTNVejlZUERqbkJxZEdEdGVkUDh6QVEydzRLWlZ6TUI4YzNQMlN5UTA1VFVTQkxOOGZpWWZfVFY3anJhdWNTVGJkQ3JkX29uM0RkM0hlY1lvOFhjTkJvZlZ5WGlT?oc=5"
+  },
+  {
    "key": "265a780457",
    "eventId": "265a780457",
    "title": "Saudi-led coalition destroys two Houthi cruise missiles, vows military response",
@@ -457,74 +591,6 @@
    "first": "2026-12-29T23:18:30Z",
    "updated": "2026-12-30T08:39:55Z",
    "url": "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-30-2026"
-  },
-  {
-   "key": "91371c1c64",
-   "eventId": "91371c1c64",
-   "title": "Turkiye says Russian-made S-400 missile systems have left the country",
-   "theatre": "turkey",
-   "tag": "Conflict",
-   "countries": [
-    "RU",
-    "TR",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 5,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Asharq Al-Awsat",
-     "Al Jazeera English"
-    ],
-    "outlets": 5,
-    "origins": 1,
-    "speaker": "Turkiye",
-    "independentCount": 5,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to Turkiye, not independently confirmed"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-30T08:00:46Z",
-   "updated": "2026-12-30T08:35:43Z",
-   "url": "https://www.aljazeera.com/news/2026/12/30/turkiye-says-russian-made-s-400-missile-systems-leave-the-country?traffic_source=rss"
-  },
-  {
-   "key": "e72e989562",
-   "eventId": "e72e989562",
-   "title": "Army vows immediate, decisive response to any threat against Iran",
-   "theatre": "iran",
-   "tag": "Other",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 1,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "State media only",
-    "contestChecked": true,
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-30T07:48:07Z",
-   "updated": "2026-12-30T08:31:54Z",
-   "url": "https://en.irna.ir/news/86363396/Army-vows-immediate-decisive-response-to-any-threat-against"
   },
   {
    "key": "a3fd2541cf",
@@ -732,41 +798,6 @@
    "url": "https://en.mehrnews.com/news/250471/Saudi-Arabia-launches-1-054-strikes-on-Yemen-in-one-week"
   },
   {
-   "key": "b9828e509a",
-   "eventId": "7cba7b588a",
-   "title": "Houthi-run organization calls for evacuation of all Saudi ports on Red Sea",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE",
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 4,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Jerusalem Post",
-     "Al Jazeera English"
-    ],
-    "outlets": 5,
-    "origins": 0,
-    "independentCount": 4,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 4 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-29T20:13:22Z",
-   "updated": "2026-12-30T03:43:00Z",
-   "url": "https://www.jpost.com/middle-east/article-919755"
-  },
-  {
    "key": "2552cd61ac",
    "eventId": "2552cd61ac",
    "title": "UKMTO #280 · Attack · Southern Red Sea",
@@ -962,40 +993,6 @@
    "first": "2026-12-29T20:25:48Z",
    "updated": "2026-12-29T20:25:48Z",
    "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxONkdNaURmRktGQVVBQnlJUTY5b3MySDY1WkhtZnBXTzItUUp1R19RRHV0bXNfVnN5alRXTDIyc0NYSV9pMk91VXUyQVZaRXRZalZHVmk4alVLR0J0U0FUMjN4NEE5bFl3MFM0MmNUZDFqRGNCVkdCZEpaMkR1Qm5EX2JXOG8yMWdxbnd2bTJoVmdrVFhiTUE5VnY2ckUxZw?oc=5"
-  },
-  {
-   "key": "75d6b773b7",
-   "eventId": "a4b4c48e77",
-   "title": "Indian seafarer’s death in Hormuz attack: Consulate in Dubai offers support to family",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "IN",
-    "AE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News",
-     "gCaptain"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 2 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-29T08:00:13Z",
-   "updated": "2026-12-29T20:23:25Z",
-   "url": "https://gulfnews.com/uae/indian-seafarers-death-in-hormuz-attack-consulate-in-dubai-offers-support-to-family-1.500799230"
   }
  ]
 }
