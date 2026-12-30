@@ -1,6 +1,75 @@
 {
- "generated": "2026-12-30T03:46:01Z",
+ "generated": "2026-12-30T03:55:50Z",
  "alerts": [
+  {
+   "key": "b092993894",
+   "eventId": "b092993894",
+   "title": "‘Houthis of the Caribbean’: US clashes with Cuba at UN as Putin invokes international law",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "RU",
+    "US",
+    "YE"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Ynetnews"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-30T03:43:33Z",
+   "updated": "2026-12-30T03:43:33Z",
+   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5oLU9xQ0xSX3Rnc25jMDZuSjJlZ3FqZ0Z1Qk9WeDB5ZUJYNmN5SURLQnpZN083UjZGdkdscEVmQkQ3aWtLal80ck1RYzNYdU1WX1BBbUdn?oc=5"
+  },
+  {
+   "key": "7cba7b588a",
+   "eventId": "7cba7b588a",
+   "title": "Houthi-run organization calls for evacuation of all Saudi ports on Red Sea",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE",
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 4,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Jerusalem Post",
+     "Al Jazeera English"
+    ],
+    "outlets": 5,
+    "origins": 0,
+    "independentCount": 4,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 4 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-29T20:13:22Z",
+   "updated": "2026-12-30T03:43:00Z",
+   "url": "https://www.jpost.com/middle-east/article-919755"
+  },
   {
    "key": "2552cd61ac",
    "eventId": "2552cd61ac",
@@ -167,40 +236,6 @@
    "first": "2026-12-30T02:36:53Z",
    "updated": "2026-12-30T02:36:53Z",
    "url": "https://gulfnews.com/world/mena/iran-backs-cuba-against-trump-urges-havana-to-retaliate-after-us-strikes-1.500800077"
-  },
-  {
-   "key": "7cba7b588a",
-   "eventId": "7cba7b588a",
-   "title": "Houthi-run organization calls for evacuation of all Saudi ports on Red Sea",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 3,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Jerusalem Post",
-     "Al Jazeera English"
-    ],
-    "outlets": 4,
-    "origins": 0,
-    "independentCount": 3,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 3 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-29T20:13:22Z",
-   "updated": "2026-12-30T02:30:36Z",
-   "url": "https://www.jpost.com/middle-east/article-919755"
   },
   {
    "key": "1534fb41d4",
@@ -880,19 +915,19 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 9,
+    "newsrooms": 8,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Al Jazeera English",
      "Arab News"
     ],
-    "outlets": 9,
+    "outlets": 8,
     "origins": 0,
-    "independentCount": 9,
+    "independentCount": 8,
     "provenance": true,
     "contestChecked": true,
-    "label": "Corroborated by 9 newsrooms"
+    "label": "Corroborated by 8 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
@@ -966,40 +1001,6 @@
    "first": "2026-12-29T13:47:01Z",
    "updated": "2026-12-29T13:47:01Z",
    "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBqV1I3VU9oYm80SzYxMGRRaHpNeUsxZzBNcU96SmtmT0t2MlZlc3dUZmRQaG9JOEgzdWs3cjMwck5GMG5wLWxTQlgtTHlreFZBSGpoREhHbFc?oc=5"
-  },
-  {
-   "key": "b5ba1b0adb",
-   "eventId": "b5ba1b0adb",
-   "title": "Iran Says Direct US Talks Meaningless Without Sanctions, Blockade Relief",
-   "theatre": "iran",
-   "tag": "Sanctions",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Defense Post"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "Iran",
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-29T12:54:34Z",
-   "updated": "2026-12-29T12:54:34Z",
-   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9iVnV4LV9mRkg0WXNMMWplVkVnZEdnc3F5SG1lV2p3YjdwYVFzZk9Eel81VHlEb2FTNWJ3X1pvelF2aU1CZjB5NC1ZSEFLSmdwNmY5V3loYXdScUFiTnlfRHpoZTY2TGQtQnBVdmQtRQ?oc=5"
   }
  ]
 }
