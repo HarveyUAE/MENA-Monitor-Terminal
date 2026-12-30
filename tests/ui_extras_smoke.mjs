@@ -35,7 +35,7 @@ async function open(vp, mobile, hash = '') {
   const cov = await page.locator('#footCoverage').evaluate(e => ({ hidden: e.hidden, text: e.textContent, state: e.dataset.state }));
   check(!cov.hidden && /^News coverage: (full|partial|limited) · \d+ of \d+ feeds usable/.test(cov.text), `desktop: footer coverage line (${cov.text})`);
   const upd = await page.evaluate(() => document.getElementById('footUpdated').textContent);
-  check(/^Wire last fetched \d{1,2} [A-Z][a-z]{2}, \d{2}:\d{2} Dubai$/.test(upd), 'desktop: the footnote identifies the successful wire fetch');
+  check(/^Headlines last read \d{1,2} [A-Z][a-z]{2}, \d{2}:\d{2} Dubai$/.test(upd), 'desktop: the footnote identifies the successful wire fetch');
 
   // time-range bar and projection toggle (Today mini-map shares the same controls)
   await page.evaluate(() => { location.hash = 'map'; });

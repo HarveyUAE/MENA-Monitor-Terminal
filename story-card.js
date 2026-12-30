@@ -36,8 +36,11 @@
   }
 
   /* The evidence chip is the collector's computed status in few words. Never a grade, never invented. */
-  function normalizeEvidence(ev) {
+  /* UKMTO, the UK's maritime office, takes reports from the ships themselves. What it says is no side's account and no bare claim. */
+  const UKMTO_SAYS = /\bUKMTO (?:says|said|reports?|issues?|warns?|confirms?)\b|^UKMTO: |: UKMTO$/i;
+  function normalizeEvidence(ev, title) {
     if (!ev || ev.official || ev.status === "disputed") return ev;
+    if (!ev.ukmto && !ev.partisanOnly && ev.status !== "confirmed" && (/^UKMTO\b/.test(ev.speaker || "") || UKMTO_SAYS.test(title || ""))) ev = { ...ev, ukmto:true };
     if (ev.partisanOnly) return { ...ev, status:"claimed", independentCount:0, confirmers:[] };
     if (ev.status === "confirmed" && !(Number(ev.independentCount ?? ev.newsrooms) >= 2))
       return { ...ev, status:"reported", confirmers:[], tip:"Insufficient independent reporting for confirmation." };
@@ -56,6 +59,7 @@
       const label = ev.contest?.state === "unresolved" ? "Unresolved" : "Disputed";
       return { text: label + (ev.contest?.scope ? " · " + ev.contest.scope : ""), status:"disputed" };
     }
+    if (ev.ukmto) return { text: "Reported by UKMTO", status: "attributed" };
     if (ev.amendment) return {text:"Corrected notice · " + ev.amendment.label, status:ev.status};
     switch (ev.status) {
       case "confirmed":
@@ -110,7 +114,7 @@
   function sevHtml(m) {
     const sev = Math.max(0, Math.min(5, Number(m.sev) || 0));
     const ev = normalizeEvidence(m.evidence);
-    const suffix = sev >= 3 && ev && ev.status !== "confirmed" ? " if confirmed" : "";
+    const suffix = sev >= 3 && ev && ev.status !== "confirmed" && !ev.ukmto ? " if confirmed" : "";
     const name = sev ? `Severity ${sev} of 5, ${SEV[sev]}${suffix}` : "Severity not rated";
     const text = sev >= 3 ? `<span class="sc-sevtext" aria-hidden="true">${esc(SEV[sev] + suffix)}</span>` : "";
     return `<span class="sc-sev" title="${esc(name + " · Potential consequences inferred from the headline. Evidence is assessed separately.")}"><span class="sr">${esc(name)}</span>${text}</span>`;

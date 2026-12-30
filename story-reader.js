@@ -495,7 +495,7 @@
     const reporting = rows.filter((r) => r.kind !== "official");
     const cells = [];
     if (sev) {
-      const held = evObj || ev.evidence, unconfirmed = sev >= 3 && held && held.status !== "confirmed";
+      const held = evObj || ev.evidence, unconfirmed = sev >= 3 && held && held.status !== "confirmed" && !held.ukmto;
       const word = SEV_WORD[sev] + (unconfirmed ? " if confirmed" : "");
       cells.push(`<strong class="rd-sc-v rd-sev sev${sev}" title="Severity ${sev} of 5">${esc(word)}</strong>`);
     }

@@ -96,7 +96,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <meta name="mena-worker" content="https://mena-desk.mena-terminal.workers.dev">
 <meta name="mena-turnstile" content="">
 <!-- styles: situation.css map.css base.css terminal.css overlays.css reading.css theatre-guides.css changes.css tv.css compact.css news-nav.css story.css markets.css workspace.css news.css today-dense.css today-hub.css edition.css edition-today.css edition-news.css edition-analysis.css navigation-refine.css pulse.css redesign-news.css redesign-reader.css today-layout.css today-glance.css design-system.css compact-pages.css today-lead.css analysis-pages.css -->
-<link rel="stylesheet" href="site.css?v=1064d430">
+<link rel="stylesheet" href="site.css?v=325803f9">
 <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -338,7 +338,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
     <div class="workspace-title"><h1 tabindex="-1" id="situationTitle">Timeline</h1><p class="an-sub" id="situationSub"></p></div>
     <div class="sit-toolbar workspace-controls">
     <label for="sitScope" class="watch-sr">Coverage</label>
-    <select class="btn" id="sitScope"><option value="all">All topics</option><option value="hormuz">Strait of Hormuz</option><option value="redsea">Red Sea and the Houthis</option><option value="sanctions">Gulf sanctions</option></select>
+    <select class="btn" id="sitScope"><option value="all">All topics</option><option value="hormuz">Hormuz and the Gulf</option><option value="redsea">Red Sea and the Houthis</option><option value="sanctions">Gulf sanctions</option></select>
     <label for="sitWindow" class="watch-sr">Window</label>
     <select class="btn" id="sitWindow"><option value="1h">Past hour</option><option value="6h">Past 6 hours</option><option value="24h">Past 24 hours</option><option value="48h">Past 48 hours</option><option value="72h">Past 72 hours</option><option value="7d" selected>Past 7 days</option></select>
     <button class="btn sm" id="sitCheck" type="button">Check now</button>
@@ -350,10 +350,10 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
     <summary><h2>Sources and coverage</h2></summary>
     <div class="pad" id="sitCoverage"><p class="mute">Source status is loading…</p></div>
   </details>
-  <p class="note pad stale" id="sitSanctionsWarning" role="status" hidden></p>
   <div class="sit-grid">
     <section class="card sit-developments" aria-labelledby="sitNewsTitle">
       <div class="ch"><h2 id="sitNewsTitle">Developments</h2><button class="btn sm" id="sitJump">What it means ↓</button><span id="sitCount" class="mute"></span></div>
+      <p class="note pad stale" id="sitSanctionsWarning" role="status" hidden></p>
       <div class="sit-news" id="sitList"><p class="empty">Loading developments…</p></div>
     </section>
     <section class="card sit-context" data-desk="sitassess" aria-labelledby="sitInsightTitle">
@@ -819,7 +819,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
       <tr><td><span class="conf high"><i><b></b><b></b><b></b></i>High</span></td><td>High-quality, corroborated information from several independent sources; little room for a reasonable alternative view.</td></tr>
       <tr><td><span class="conf moderate"><i><b></b><b></b><b></b></i>Moderate</span></td><td>Credibly sourced and plausible but not fully corroborated, or open to a reasonable alternative interpretation.</td></tr>
       <tr><td><span class="conf low"><i><b></b><b></b><b></b></i>Low</span></td><td>Scant, questionable or fragmented information, or logic resting on significant assumptions.</td></tr></tbody></table></details>
-    <details class="card dcard"><summary class="ch"><h2>How sources are graded</h2><small>Admiralty-style, set per publisher</small></summary><table class="an-table"><thead><tr><th>Source reliability</th><th>Usual credibility of its reports</th></tr></thead><tbody>
+    <details class="card dcard"><summary class="ch"><h2>How sources are graded</h2><small>Admiralty-style, set per publisher</small></summary><table class="an-table mt-half"><thead><tr><th>Source reliability</th><th>Usual credibility of its reports</th></tr></thead><tbody>
       <tr><td><b>A</b> Completely reliable</td><td><b>1</b> Confirmed by other sources</td></tr><tr><td><b>B</b> Usually reliable</td><td><b>2</b> Probably true</td></tr><tr><td><b>C</b> Fairly reliable</td><td><b>3</b> Possibly true</td></tr><tr><td><b>D</b> Not usually reliable</td><td><b>4</b> Doubtful</td></tr><tr><td><b>E</b> Unreliable</td><td><b>5</b> Improbable</td></tr><tr><td><b>F</b> Cannot be judged</td><td><b>6</b> Cannot be judged</td></tr></tbody></table><p class="note">Each publisher has one grade, and its reports carry it. The credibility of a single report is not assessed, so an official notice marked A1 has not necessarily been confirmed elsewhere. Rules: official data and top wires usually A–B; Tier-1 wires resolved via Google News (Reuters, AP, Bloomberg, FT, etc.) graded B3; uncorroborated aggregators and newsletters capped at C3; partisan or state media labelled and capped at C.</p></details>
     <details class="card dcard"><summary class="ch"><h2>What the country scores mean</h2><small>Each dimension, 1–10</small></summary><table class="an-table"><tbody id="anchorT"></tbody></table><p class="note" id="weightNote"></p><p class="note">The risk level on Today is not one of these scores. It is the 1 to 5 level, rated for each country in the same review. A theatre of several countries takes the highest level among them, and holds a level for five days after its rule was last met, so it can stand above its countries for a few days. “The worst case most likely to reach it” is the bad outcome with the highest probability among the scenario sets that bear on that country. Ship attacks are UKMTO notices of type Attack; one without a published position is counted but not drawn. A strike on land is placed at the town its headline names.</p></details>
     <details class="card dcard"><summary class="ch"><h2>Strait status: open, conditional, restricted, closed</h2></summary><table class="an-table"><tbody><tr><td><b data-ladder="Open">Open</b></td><td>No attacks on ships in the passage itself in 30 days, and standard insurance. Traffic can still be well below its old level when owners avoid the wider route, as at Suez.</td></tr><tr><td><b data-ladder="Conditional">Conditional</b></td><td>Traffic flows with material conditions: escorts, partial rerouting, elevated war-risk premiums or sporadic attacks.</td></tr><tr><td><b data-ladder="Restricted">Restricted</b></td><td>Repeated attacks on ships in the passage, insurers advising essential voyages only, and traffic more than half below normal on the main source. A fall in traffic alone is not enough.</td></tr><tr><td><b data-ladder="Closed">Closed</b></td><td>No regular commercial transits for 7+ days, or a formal closure or blockade enforced.</td></tr></tbody></table><p class="note">Each report behind a status links to its source. Transit counts are compared only with the same source's own baseline. Every page uses these four words, from the same daily review.</p></details>
@@ -981,7 +981,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <link rel="preload" href="changes.js?v=063c062d" as="script">
 <link rel="preload" href="events.js?v=80fe550f" as="script">
 <link rel="preload" href="implications.js?v=041639d7" as="script">
-<link rel="preload" href="tv.js?v=2fc8018f" as="script">
+<link rel="preload" href="tv.js?v=45629bbe" as="script">
 <link rel="preload" href="exposure.js?v=36feefec" as="script">
 <link rel="preload" href="storylines.js?v=af1e7986" as="script">
 <link rel="preload" href="wire-context.js?v=ec3bfab5" as="script">
@@ -989,40 +989,40 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <link rel="preload" href="news-index.js?v=57246b97" as="script">
 <link rel="preload" href="story-summary.js?v=42446927" as="script">
 <link rel="preload" href="wire-clusters.js?v=225bbda4" as="script">
-<link rel="preload" href="story-model.js?v=84de4da9" as="script">
-<link rel="preload" href="site-data.js?v=8fed1c13" as="script">
+<link rel="preload" href="story-model.js?v=1df8fe82" as="script">
+<link rel="preload" href="site-data.js?v=0cc9b4f0" as="script">
 <link rel="preload" href="story-helpers.js?v=5bd09ac2" as="script">
-<link rel="preload" href="story-card.js?v=760cbff6" as="script">
+<link rel="preload" href="story-card.js?v=f8ff9567" as="script">
 <link rel="preload" href="story-links.js?v=932f4e4d" as="script">
 <link rel="preload" href="saved-searches.js?v=cc30fe13" as="script">
 <link rel="preload" href="news-triage.js?v=c11240c2" as="script">
 <link rel="preload" href="news-state.js?v=f1cee54d" as="script">
 <link rel="preload" href="news-coverage.js?v=6000dc03" as="script">
 <link rel="preload" href="news-view.js?v=3157f870" as="script">
-<link rel="preload" href="story-reader.js?v=722b7c2e" as="script">
+<link rel="preload" href="story-reader.js?v=0b8b5022" as="script">
 <link rel="preload" href="briefings.js?v=2eb17b70" as="script">
 <link rel="preload" href="theatre-guides.js?v=28ea26ca" as="script">
 <link rel="preload" href="research-citations.js?v=0d0d427d" as="script">
 <link rel="preload" href="issue-dossiers.js?v=d40e3850" as="script">
 <link rel="preload" href="forecast-audit.js?v=a8f46f50" as="script">
-<link rel="preload" href="following.js?v=6f5bde2f" as="script">
+<link rel="preload" href="following.js?v=0fad81ba" as="script">
 <link rel="preload" href="market-chart.js?v=fa30c90e" as="script">
 <link rel="preload" href="ask-evidence.js?v=b8051a03" as="script">
 <link rel="preload" href="scenario-review.js?v=23ba4f29" as="script">
 <link rel="preload" href="weekly-pack.js?v=9b825fd7" as="script">
 <link rel="preload" href="market-observations.js?v=aaae49c6" as="script">
 <link rel="preload" href="commodities.js?v=186d6a1f" as="script">
-<link rel="preload" href="data-health.js?v=a302a87b" as="script">
-<link rel="preload" href="situation.js?v=4a0aedf2" as="script">
+<link rel="preload" href="data-health.js?v=6a51c775" as="script">
+<link rel="preload" href="situation.js?v=363ee93f" as="script">
 <link rel="preload" href="map-data.js?v=fc071ce5" as="script">
-<link rel="preload" href="map.js?v=0405563b" as="script">
+<link rel="preload" href="map.js?v=0fe5cd99" as="script">
 <link rel="preload" href="today-hub.js?v=d1659875" as="script">
-<link rel="preload" href="page-answers.js?v=ff0e8c76" as="script">
+<link rel="preload" href="page-answers.js?v=a80816d3" as="script">
 <link rel="preload" href="today-more.js?v=41915ff3" as="script">
 <link rel="preload" href="today-arrange.js?v=061a7370" as="script">
 <link rel="preload" href="start-view.js?v=4b194a01" as="script">
 <link rel="preload" href="situation-map.js?v=ecc0688f" as="script">
-<link rel="preload" href="situation-now.js?v=20c32f9e" as="script">
+<link rel="preload" href="situation-now.js?v=9c0dde1c" as="script">
 <link rel="preload" href="signals.js?v=331ef721" as="script">
 <link rel="preload" href="official.js?v=d0e1d339" as="script">
 <link rel="preload" href="mobile-nav.js?v=1f9fbcd8" as="script">
@@ -1046,7 +1046,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <script src="changes.js?v=063c062d" defer onerror="this.remove()"></script>
 <script src="events.js?v=80fe550f" defer onerror="this.remove()"></script>
 <script src="implications.js?v=041639d7" defer onerror="this.remove()"></script>
-<script src="tv.js?v=2fc8018f" defer onerror="this.remove()"></script>
+<script src="tv.js?v=45629bbe" defer onerror="this.remove()"></script>
 <script src="exposure.js?v=36feefec" defer onerror="this.remove()"></script>
 <script src="storylines.js?v=af1e7986"></script>
 <script src="wire-context.js?v=ec3bfab5"></script>
@@ -1054,40 +1054,40 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <script src="news-index.js?v=57246b97"></script>
 <script src="story-summary.js?v=42446927"></script>
 <script src="wire-clusters.js?v=225bbda4"></script>
-<script src="story-model.js?v=84de4da9"></script>
-<script src="site-data.js?v=8fed1c13"></script>
+<script src="story-model.js?v=1df8fe82"></script>
+<script src="site-data.js?v=0cc9b4f0"></script>
 <script src="story-helpers.js?v=5bd09ac2"></script>
-<script src="story-card.js?v=760cbff6"></script>
+<script src="story-card.js?v=f8ff9567"></script>
 <script src="story-links.js?v=932f4e4d"></script>
 <script src="saved-searches.js?v=cc30fe13"></script>
 <script src="news-triage.js?v=c11240c2"></script>
 <script src="news-state.js?v=f1cee54d"></script>
 <script src="news-coverage.js?v=6000dc03"></script>
 <script src="news-view.js?v=3157f870"></script>
-<script src="story-reader.js?v=722b7c2e"></script>
+<script src="story-reader.js?v=0b8b5022"></script>
 <script src="briefings.js?v=2eb17b70"></script>
 <script src="theatre-guides.js?v=28ea26ca"></script>
 <script src="research-citations.js?v=0d0d427d"></script>
 <script src="issue-dossiers.js?v=d40e3850"></script>
 <script src="forecast-audit.js?v=a8f46f50"></script>
-<script src="following.js?v=6f5bde2f"></script>
+<script src="following.js?v=0fad81ba"></script>
 <script src="market-chart.js?v=fa30c90e"></script>
 <script src="ask-evidence.js?v=b8051a03"></script>
 <script src="scenario-review.js?v=23ba4f29"></script>
 <script src="weekly-pack.js?v=9b825fd7"></script>
 <script src="market-observations.js?v=aaae49c6"></script>
 <script src="commodities.js?v=186d6a1f"></script>
-<script src="data-health.js?v=a302a87b"></script>
-<script src="situation.js?v=4a0aedf2"></script>
+<script src="data-health.js?v=6a51c775"></script>
+<script src="situation.js?v=363ee93f"></script>
 <script src="map-data.js?v=fc071ce5"></script>
-<script src="map.js?v=0405563b"></script>
+<script src="map.js?v=0fe5cd99"></script>
 <script src="today-hub.js?v=d1659875"></script>
-<script src="page-answers.js?v=ff0e8c76"></script>
+<script src="page-answers.js?v=a80816d3"></script>
 <script src="today-more.js?v=41915ff3"></script>
 <script src="today-arrange.js?v=061a7370" defer></script>
 <script src="start-view.js?v=4b194a01" defer onerror="this.remove()"></script>
 <script src="situation-map.js?v=ecc0688f" defer></script>
-<script src="situation-now.js?v=20c32f9e" defer></script>
+<script src="situation-now.js?v=9c0dde1c" defer></script>
 <script src="signals.js?v=331ef721" defer></script>
 <script src="official.js?v=d0e1d339" defer></script>
 <script src="mobile-nav.js?v=1f9fbcd8" defer onerror="this.remove()"></script>
@@ -1820,10 +1820,17 @@ try{localStorage.removeItem("menaPreset")}catch(e){}
 const gulfClock=new Intl.DateTimeFormat("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",timeZone:"Asia/Dubai"});
 const gulfTime=t=>{const d=new Date(t);return t&&isFinite(d)?gulfClock.format(d)+" Dubai":"time unavailable"};
 const wireChecked=feed=>Date.parse(feed?.lastSuccessfulCheck||feed?.updated)||0;
+/* When the headlines on the page were last read, live or in full: the one clock for News, the foot of every page and Methodology. */
+const liveWireAt=now=>!siteFeed?.curatedOnly&&edgeWireAt&&now-edgeWireAt<=7*60e3?edgeWireAt:0;
+const wireReadAt=(now=Date.now())=>Math.max(wireChecked(siteFeed),liveWireAt(now));
+function renderFootRead(){
+  const el=$("footUpdated"),at=wireReadAt(),txt=at?`Headlines last read ${gulfTime(at)}`:"Time of the last read unavailable";
+  if(el&&el.textContent!==txt)el.textContent=txt;
+}
 function renderWireStatus(){
+  renderFootRead();
   const now=Date.now(),feedAt=wireChecked(siteFeed),recent=now-feedAt<=WIRE_DELAY;
-  const supplemental=!siteFeed?.curatedOnly;
-  const edgeCurrent=supplemental&&edgeWireAt&&now-edgeWireAt<=7*60e3;
+  const edgeCurrent=liveWireAt(now)>0;
   const latest=news.reduce((most,x)=>{
     const t=Date.parse(x.publishedAt||x.t);
     return t<=now?Math.max(t,most):most;
@@ -1856,7 +1863,7 @@ function renderWireStatus(){
     /* A quiet "Updated 2m ago" while the wire is current. A message appears only when nothing newer than WIRE_STALE has arrived
        (the page has retried in the background by then), and it asks for nothing. Partial feed coverage is not actionable, so
        it stays in the tooltip. */
-    const freshest=Math.max(feedAt,edgeCurrent?edgeWireAt:0);
+    const freshest=wireReadAt(now);
     const outdated=!freshest||now-freshest>WIRE_STALE;
     const shown=!freshest&&!siteWireFailed?"":
       outdated?(freshest?`Headlines may be out of date (last updated ${elapsed(freshest)}). Retrying automatically.`:"Headlines could not be refreshed. Retrying automatically."):
@@ -1868,7 +1875,7 @@ function renderWireStatus(){
     if(label.textContent!==shown)label.textContent=shown;
   });
   const details=$("wireFeedDetails");
-  const edgeDetailsCurrent=supplemental&&edgeWireChecked&&now-edgeWireChecked<=7*60e3;
+  const edgeDetailsCurrent=!siteFeed?.curatedOnly&&edgeWireChecked&&now-edgeWireChecked<=7*60e3;
   const failures=edgeDetailsCurrent&&Array.isArray(edgeWireSources?.failures)?edgeWireSources.failures:[];
   details.hidden=true;
   if(failures.length){
@@ -1936,7 +1943,7 @@ function renderDataUpdates() {
   const recent=feeds.filter(s=>s.ok&&Date.now()-Date.parse(s.checked)<3*HOUR).length;
   const checked=feeds.filter(s=>s.ok).map(s=>s.checked).filter(Boolean).sort().at(-1);
   const items=[
-    ["#wires","News wire","Last successful fetch",siteFeed?.lastSuccessfulCheck,20*60e3,"Every 15 minutes"],
+    ["#wires","News wire","Last read",wireReadAt()?new Date(wireReadAt()).toISOString():"",HOUR,"Every 15 minutes"],
     ["#situation","Situation","Checked",situation.following("all").checkedAt,30*60e3,"Every 15 minutes"],
     ["#brief","Daily brief","Published",briefs[0],2*DAY,"Daily"],
     ["#theatres","Regional risk assessment","Assessed",regionalStamp(),MenaProv.THRESHOLDS.snapshot,"Intraday"],
@@ -3212,6 +3219,7 @@ const possessiveName=s=>{s=String(s||"").trim();if(!s)return "";if(/['’]s?$/i.
 function evidenceText(ev){ev=MenaStoryCard.normalizeEvidence(ev);
   if(ev.partisanOnly||ev.status==="disputed"||ev.amendment)return MenaStoryCard.evidenceShort(ev).text;
   const who=(Array.isArray(ev.confirmers)?ev.confirmers:[]).filter(Boolean).slice(0,2);
+  if(ev.ukmto)return "Reported by UKMTO, the UK's maritime office";
   if(ev.status==="attributed")return (ev.speaker?possessiveName(ev.speaker)+" account":"A party's account")+" · independent confirmation pending";
   if(ev.status==="confirmed"){if(ev.official)return "Confirmed · official record";const word=who.length?"corroborated":"confirmed",what=ev.claim==="result"?"Result "+word:word[0].toUpperCase()+word.slice(1);return who.length?what+" by "+joinNames(who):what}
   if(ev.unverifiedFigures?.length)return "Incident reported · figures not corroborated";
@@ -3222,6 +3230,7 @@ function evidenceTip(ev){
   const nr=ev.independentCount,out=Number(ev.outlets)||0;
   const what=ev.status==="disputed"?"The accounts differ. Newsroom counts cannot settle the disputed point."
     :ev.amendment?"The issuing authority corrected its notice."
+    :ev.ukmto?"UKMTO, which takes reports from the ships themselves, reported this. It is not a side in the war."
     :ev.status==="attributed"?"Coverage establishes what "+(ev.speaker||"one party")+" said. The incident remains unverified."
     :ev.status==="confirmed"?(ev.official?"Official record.":"Independent newsrooms confirm the reported "+(ev.claim==="result"?"result.":"event."))
     :"The incident remains unverified.";
@@ -4361,7 +4370,7 @@ function showCountrySection(parts){
 function renderC(){if(later("countries",renderC))return;
   const query=$("countryQuery").value.trim().toLowerCase(),sort=$("countrySort").value;
   const economy=$("countryMode").value==="economy";
-  if(!$("blocs").children.length)$("blocs").innerHTML=blocs.map(b=>`<button class="btn sm" data-b="${b}">${b}</button>`).join("");
+  if(!$("blocs").children.length)$("blocs").innerHTML=blocs.map(b=>`<button class="btn sm" data-b="${b}">${b==="Gulf"?"Iran, Iraq, Yemen":b}</button>`).join("");
   for(const b of $("blocs").children)b.setAttribute("aria-pressed",String(b.dataset.b===bloc));
   const rows=C.map(c=>{
     const id=CID[c[0]],sc=arr(score?.countries).find(x=>x.id===id);
@@ -4382,7 +4391,7 @@ function renderC(){if(later("countries",renderC))return;
     const bank=`<a href="${esc(c[7])}" target="_blank" rel="noopener" class="t-meta" aria-label="${esc(c[0])} central bank">Central bank ↗</a>`;
     const cells=economy
       ?imfColumns.map(([key,label,own])=>`<td class="cd-col" data-l="${label}"><div>${imfCell(id,key,own)}</div></td>`).join("")+`<td data-l="Profile date">${profile?.asOf?esc(profile.asOf):'<span class="mute">No profile</span>'}</td>`
-      :[c[2],c[3],c[5],c[6]].map((v,i)=>`<td data-l="${headers[i+3]}">${v?esc(v):'<span class="mute">Not recorded</span>'}${i===1?" "+bank:""}</td>`).join("");
+      :[c[2],c[3],c[5],c[6]].map((v,i)=>`<td data-l="${headers[i+3]}"><span>${v?esc(v):'<span class="mute">Not recorded</span>'}${i===1?" "+bank:""}</span></td>`).join("");
     /* A breakeven is the oil price that balances an exporter's budget, so an importer has none. */
     const noBreakeven=/import/i.test(c[2])?"Not applicable":"No IMF estimate";
     return `<tr><th scope="row"><button class="fn fn-link" data-prof="${id}">${esc(c[0])}</button> <small>${id}</small></th>
@@ -4390,7 +4399,7 @@ function renderC(){if(later("countries",renderC))return;
       <td class="num" data-l="Budget breakeven">${be?`<b class="cd-num">$${be.val.toFixed(1)}</b>`:`<span class="mute"${noBreakeven==="Not applicable"?' title="Not an oil exporter"':""}>${noBreakeven}</span>`}</td>${cells}</tr>`;
   }).join("")||`<tr><td colspan="${headers.length}" class="empty">No matching countries.</td></tr>`;
   $("countrySub").textContent=economy?"IMF projections, one year and one outlook for every country, beside the vulnerability score.":"What each economy lives on, how its currency is managed and what could hurt it. Select a country for its profile.";
-  if(!countrySelection.length)$("countryHeading").textContent=economy?MenaAnswers.growth(rows.map(r=>({name:r.c[0],value:imfData?.indicators?.growth?.values?.[r.id]})),imfData?.year,rows.length===C.length?"":query?"this selection":({GCC:"the GCC",Gulf:"the wider Gulf",Levant:"the Levant",Horn:"the Horn"})[bloc]||bloc)||"Country data":
+  if(!countrySelection.length)$("countryHeading").textContent=economy?MenaAnswers.growth(rows.map(r=>({name:r.c[0],value:imfData?.indicators?.growth?.values?.[r.id]})),imfData?.year,rows.length===C.length?"":query?"this selection":({GCC:"the GCC",Gulf:"these three",Levant:"the Levant",Horn:"the Horn"})[bloc]||bloc)||"Country data":
     MenaAnswers.economies(rows.map(r=>({exports:/export|producer|sanctioned/i.test(r.c[2])&&!/halted/i.test(r.c[2]),peg:/pegged to USD/.test(r.c[3])})))||"Country data";
   $("countryDates").innerHTML=[
     `<li><b>Score</b> ${esc(MenaProv.assessment("scores",score?.asOf))}. <a href="#scorecards">Scores and rationale</a></li>`,
@@ -4665,10 +4674,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"){const p=document.qu
 let todayChanges=null;
 function renderTodayStatus(){
   if($("dataUpdates").open)renderDataUpdates();
-  const el=$("footUpdated");if(!el)return;
-  const wm=Date.parse(siteFeed?.lastSuccessfulCheck);
-  const txt=Number.isFinite(wm)?`Wire last fetched ${gulfTime(wm)}`:"Wire fetch time unavailable";
-  if(el.textContent!==txt)el.textContent=txt;
+  renderFootRead();
   /* News coverage line (worldmonitor.app-style): feeds usable, stories reviewed, and a state dot. */
   const cv=$("footCoverage"),src=siteFeed?.sources;
   if(cv){

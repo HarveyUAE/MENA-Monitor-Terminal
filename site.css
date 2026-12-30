@@ -161,7 +161,6 @@ html.term .situation .sit-coverage[open]{margin:0 0 8px}
 #followingView .wl-msg:empty{display:none}
 #followingView .wl-input{flex:1 1 0;width:0}
 #followingView .wl-body{padding:8px}
-#followingView .wl-empty{margin:0;color:var(--mute)}
 #followingView .wl-form{margin:0}
 #watchMatches{margin-bottom:8px}
 #watchMatches .wl-hit{padding:8px 12px}
@@ -184,8 +183,8 @@ html.term .situation .sit-coverage[open]{margin:0 0 8px}
 #followingView .wl-chip{min-width:0;max-width:100%;overflow-wrap:anywhere}
 #followingView .wl-group-name{padding:0;font-size:11px}
 #followingView .wl-x{flex-shrink:0}
-#sitSources::after{content:" ▾";color:var(--data)}
-#sitSources[aria-expanded="true"]::after{content:" ▴"}
+#sitSources::after{content:" +";color:var(--data)}
+#sitSources[aria-expanded="true"]::after{content:" −"}
 /* map.css */
 .mapview .map-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 8px}
 .mapview .map-bar h1{margin:0 6px 0 0}
@@ -2501,7 +2500,6 @@ html.term .view summary { font-weight: var(--fw-regular); line-height: var(--lh-
 html.term :is(#watchMarket, .watch-tape) :is(button, span, small, b) { line-height: var(--lh-snug); }
 html.term :is(.ev-foot button, .actx, .actx *) { font-size: var(--fs-sm); line-height: var(--lh-snug); font-weight: var(--fw-regular); }
 html.term .actx b { font-weight: var(--fw-bold); }
-html.term .tv-own-flag { font-size: var(--fs-xs); font-weight: 600; line-height: var(--lh-snug); }
 html.term :is(.chg-prov, .chg-arrow) { font-size: var(--fs-sm); line-height: var(--lh-snug); }
 html.term .chg-prov { font-weight: var(--fw-regular); }
 html.term .chg-arrow { font-weight: inherit; }
@@ -2622,7 +2620,6 @@ html.term .case .pp.pp-w { font-size: var(--fs-lg); white-space: nowrap; }
 .wl-chips { display: grid; gap: 6px; }
 .wl-group { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 6px; align-items: start; }
 .wl-group-name { padding-top: 4px; color: var(--mute); font: 600 .6875rem/1.55 var(--font-reading, inherit); text-transform: uppercase; letter-spacing: .05em; }
-.wl-empty { margin: 0; color: var(--mute); }
 .wl-label { display: block; margin-bottom: 4px; font-weight: 600; font-size: var(--fs-sm,12px); }
 .wl-row { display: flex; flex-wrap: wrap; gap: 6px; }
 .wl-input, .wl-select { min-height: 32px; padding: 4px 8px; border: 1px solid var(--line); border-radius: var(--radius,8px); background: var(--panel); color: var(--ink); font: inherit; }
@@ -2653,7 +2650,6 @@ html.term .case .pp.pp-w { font-size: var(--fs-lg); white-space: nowrap; }
 .tv-cover .btn:not(.tv-play) { background: transparent; color: #e9ece6; border-color: #6b7268; }
 .tv-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
 .tv-own { display: inline-block; padding: 2px 8px; border: 1px solid var(--line, #d8d9d5); border-radius: var(--radius,8px); font-size: var(--fs-sm,12px); color: var(--ink, #20221f); background: var(--panel2, #f7f7f5); }
-.tv-own-flag { border-color: var(--amber, #915000); color: var(--amber, #915000); font-weight: 600; }
 .tv-checked { font-variant-numeric: tabular-nums lining-nums; color: var(--mute, #555951); }
 .tv-checked.dated { color: var(--amber, #915000); }
 .tv-title { font-size: var(--fs-sm,12px); color: var(--mute, #555951); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -4994,8 +4990,8 @@ html.term #feed .related-reports > div a:hover { color: var(--data) }
   .news-sections :is(h3,button) { display: none }
   .news-sections select {
     display: block;
-    width: 78px;
-    padding-inline: 8px;
+    width: 84px;
+    padding-inline: 8px 4px;
     min-height: 32px;
     border: 1px solid var(--line);
     border-radius: 4px;
@@ -5918,19 +5914,19 @@ html.term #mainc#mainc#mainc#mainc#mainc [data-view="markets"] :is(.fn, .fn-link
 html.term #mainc#mainc#mainc .analysis-nav > :is(.wire-status, #osBack) { margin-inline-start: auto; }
 html.term #mainc#mainc#mainc#mainc#mainc .an-view #feed .sc-lead:nth-child(2) .sc-title:not(.btn):not(.more) { font: 600 16px/1.35 var(--font-reading); letter-spacing: 0; }
 .view[data-view="wires"] #newsSub:empty::before, .view[data-view="situation"] #situationSub:empty::before { content: "\00a0"; }
-html.term #mainc#mainc#mainc .situation .workspace-head { border: 0; } html.term #mainc#mainc#mainc .situation .sit-toolbar { flex: 1 0 100%; padding: 4px 12px; border-radius: 4px; } html.term #mainc#mainc#mainc .situation .sit-toolbar .timeline-link { margin-inline-start: auto; }
+html.term #mainc#mainc#mainc .situation .sit-toolbar { flex: 1 0 100%; padding: 4px 12px; border-radius: 4px; } html.term #mainc#mainc#mainc .situation .sit-toolbar .timeline-link { margin-inline-start: auto; }
 html.term #mainc#mainc#mainc .situation :is(#sitNewsTitle, #sitInsightTitle) { flex: 1; } html.term #mainc#mainc#mainc #sitList .sit-row { padding: 6px 12px; }
 html.term #mainc#mainc#mainc #sitInsight { padding: 8px 12px 12px; } html.term #mainc#mainc#mainc #sitInsight h3 { margin: 0 0 4px; font: 600 var(--fs-md)/1.35 var(--font-reading); } html.term #mainc#mainc#mainc #sitInsight p { margin: 0 0 8px; } html.term #mainc#mainc#mainc #sitInsight .sit-label { margin: 0; color: var(--mute); font: 500 var(--fs-sm)/1.35 var(--font-reading); letter-spacing: 0; text-transform: none; }
 @media (min-width: 840px) { html.term #mainc#mainc#mainc .sit-context { position: sticky; inset-block-start: calc(var(--terminal-height, 44px) + var(--sp-2)); } }
 @media (max-width: 839px) {
   html.term #mainc#mainc#mainc .analysis-nav > .news-modes { flex: 1 0 100%; order: 1; } html.term #mainc#mainc#mainc .situation .sit-toolbar .timeline-link { margin-inline-start: 0; }
 }
-html.term #mainc#mainc#mainc #blocs { display: flex; flex-wrap: wrap; gap: 4px; margin-inline-end: var(--sp-2); }
+html.term #mainc#mainc#mainc #blocs { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 8px 0 0; }
 html.term #mainc#mainc#mainc #countryMatrix { max-block-size: none; overflow: visible; } html.term #mainc#mainc#mainc#mainc#mainc #countryHead th small { display: block; }
 html.term #mainc#mainc#mainc#mainc #countryHead th { inset-block-start: var(--terminal-height, 44px); padding: 6px 12px; background: var(--panel); color: var(--mute); font: 500 var(--fs-sm)/1.35 var(--font-reading); letter-spacing: 0; text-transform: none; vertical-align: bottom; }
 html.term #mainc#mainc#mainc#mainc #cty :is(th, td) { padding: 4px 12px; vertical-align: middle; } html.term #mainc#mainc#mainc#mainc #cty tr:nth-child(even) { background: none; } html.term #mainc#mainc#mainc#mainc #cty td .btn { min-block-size: 24px; padding: 0 8px; border-radius: 4px; }
 html.term #mainc#mainc#mainc #countryDates { margin: 0; padding: 8px 12px; border-top: 1px solid var(--line); font-size: var(--fs-sm); }
-@media (max-width: 839px) { html.term #mainc#mainc#mainc#mainc #cty :is(th, td) { inline-size: auto; min-inline-size: 0; padding: 0; } html.term #mainc#mainc#mainc#mainc #cty th { overflow-wrap: normal; } }
+@media (max-width: 839px) { html.term #mainc#mainc#mainc#mainc #cty :is(th, td) { inline-size: auto; min-inline-size: 0; padding: 0; } html.term #mainc#mainc#mainc#mainc #cty th { overflow-wrap: normal; } html.term #mainc#mainc#mainc#mainc #cty tr > :nth-child(-n+3) { border: 0; } html.term #mainc#mainc#mainc#mainc #blocs { margin: 0; } }
 html.term #mainc#mainc#mainc .an-view :is(#bBody .bsec h3, #guideLibrary h2, #researchLibrary h2) { font: 600 var(--fs-md)/1.35 var(--font-reading); letter-spacing: 0; }
 html.term #mainc#mainc#mainc .an-view .side .ch h3 { margin: 0; font: 600 var(--fs-md)/1.2 var(--font-reading); letter-spacing: 0; text-transform: none; } html.term #mainc#mainc#mainc .brief .side > .card { padding: 0; } html.term #mainc#mainc#mainc #bBody h4 { margin: 0 0 4px; color: var(--ink); font: 600 var(--fs-md)/1.35 var(--font-reading); letter-spacing: 0; text-transform: none; } html.term #mainc#mainc#mainc .brief .side :is(ul, ol).pad { margin: 0; padding: 4px 12px 8px 32px; } html.term #mainc#mainc#mainc .brief .side .rh.pad { padding-inline-start: 12px; } html.term #mainc#mainc#mainc .brief .side .arch.pad { padding: 8px 12px; }
 html.term #mainc#mainc#mainc #bBody .bt-h { color: var(--mute); font: 500 var(--fs-sm)/1.35 var(--font-reading); letter-spacing: 0; text-transform: none; } html.term #mainc#mainc#mainc #bBody .note { margin: 0 0 8px; font-size: var(--fs-sm); }
@@ -5951,7 +5947,7 @@ html.term #mainc#mainc#mainc .card.ask { padding: 0; background: var(--panel); }
 html.term #mainc#mainc#mainc [data-view="method"] .an-table :is(th, td) { padding: 6px 12px; } html.term #mainc#mainc#mainc [data-view="method"] .an-table tbody td:first-child { inline-size: 176px; } html.term #mainc#mainc#mainc [data-view="method"] .dcard > .note { margin: 0; padding: 8px 12px; }
 .mt-rules { columns: 2 32rem; column-gap: 40px; margin: 0; padding: 8px 12px 12px 32px; color: var(--mute); font: 400 var(--fs-md)/1.45 var(--font-reading); } .mt-rules li { margin-block-end: 6px; break-inside: avoid; } .mt-rules b { color: var(--ink); font-weight: 600; }
 @media (max-width: 839px) {
-  html.term #mainc#mainc#mainc #followingRefresh { order: 0; } html.term #mainc#mainc#mainc #alertList .alrt { grid-template-columns: 64px minmax(0, 1fr) auto; } html.term #mainc#mainc#mainc .wl-input { flex: 1 1 100%; } html.term #mainc#mainc#mainc [data-view="method"] .an-table tbody td:first-child { inline-size: 128px; }
+  html.term #mainc#mainc#mainc #followingRefresh { order: 0; } html.term #mainc#mainc#mainc #alertList .alrt { grid-template-columns: 64px minmax(0, 1fr) auto; } html.term #mainc#mainc#mainc .wl-input { flex: 1 1 100%; } html.term #mainc#mainc#mainc [data-view="method"] .an-table :is(th, td):first-child { inline-size: 144px; overflow-wrap: normal; white-space: normal; } html.term #mainc#mainc#mainc#mainc [data-view="method"] .mt-half :is(th, td):first-child { inline-size: 45%; }
 }
 html.term #mainc#mainc#mainc :is(#watchMatches, #followingView) .chg-type { font: 400 var(--fs-sm)/1.35 var(--font-reading); letter-spacing: 0; text-transform: none; } html.term #mainc#mainc#mainc #watchMatches .wl-hit { padding: 6px 12px; } html.term #mainc#mainc#mainc #watchMatches .wl-hit a { color: var(--ink); font: 500 var(--fs-md)/1.35 var(--font-reading); } .wl-more { margin: 0; padding: 6px 12px; border-top: 1px solid var(--line); }
 html.term #mainc#mainc#mainc #pendingReports li { padding: 6px 12px; } html.term #mainc#mainc#mainc #pendingReports li a { color: var(--ink); font: 500 var(--fs-md)/1.35 var(--font-reading); } #pendingReports li small { color: var(--mute); } html.term #mainc#mainc#mainc #alertForm .btn { justify-self: start; }
@@ -5974,6 +5970,8 @@ html.term #mainc#mainc#mainc #tvCameraPick { padding: 8px 12px 0; } html.term #m
 html.term #mainc#mainc#mainc#mainc#mainc .an-view .card > .ch:has(> :is(select, .btn, .tv-wall-bar)) { padding-block: 4px; }
 html.term #mainc#mainc#mainc [data-view="tv"] .tv-wall { padding-block: 8px 12px; }
 html.term #mainc#mainc#mainc #aboutCard { max-inline-size: none; margin: 0; }
-html.term #mainc#mainc#mainc #alertList .actx, html.term #mainc#mainc#mainc #alertList .actx :is(b, li, small, a:not(.btn)) { font-size: var(--fs-md); line-height: 1.45; } html.term #mainc#mainc#mainc #alertList .actx > * { margin-block-start: 8px; } html.term #mainc#mainc#mainc #alertList .actx small { color: var(--mute); }
+html.term #mainc#mainc#mainc #alertList .actx, html.term #mainc#mainc#mainc #alertList .actx :is(div, b, li, small, a:not(.btn)) { font-size: var(--fs-md); line-height: 1.45; } html.term #mainc#mainc#mainc #alertList .actx > * { margin-block-start: 8px; } html.term #mainc#mainc#mainc #alertList .actx small { color: var(--mute); }
+html.term #mainc#mainc#mainc #marketSourceDirectory > p { margin: 0 0 8px; padding: 0; } html.term #mainc#mainc#mainc #srcs h3 { color: var(--ink); }
+html.term #mainc#mainc#mainc #sitSanctionsWarning { margin: 0; padding: 8px 12px; border-block-end: 1px solid var(--line); color: var(--amber); font: 400 var(--fs-sm)/1.45 var(--font-reading); } html.term #mainc#mainc#mainc #sitSanctionsWarning[hidden] { display: none; }
 #dataHealthCenter summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; } #dataHealthCenter summary > .note { grid-column: 1; } #dataHealthCenter summary::after { grid-area: 1 / 2 / span 2; }
 html.term #mainc#mainc#mainc .ask-examples .btn { max-inline-size: 100%; }

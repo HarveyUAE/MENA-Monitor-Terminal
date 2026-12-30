@@ -281,7 +281,7 @@
         <ul class="wl-list">${w[g].map(v=>`<li class="wl-chip"><a class="wl-open" href="${esc(wlFeedHref(g,v))}" title="Open in News" aria-label="${esc("Open "+window.MenaWatchlist.label(g,v)+" in News")}">${esc(window.MenaWatchlist.label(g,v))}</a><button type="button" class="wl-x" data-wl-remove="${esc(g+"|"+v)}" aria-label="${esc("Remove "+window.MenaWatchlist.label(g,v)+" from watchlist")}">✕</button></li>`).join("")}</ul></div>`).join("");
       const searches=w.searches.length?`<div class="wl-group"><span class="wl-group-name">Saved search</span>
         <ul class="wl-list">${w.searches.map(x=>`<li class="wl-chip"><a class="wl-open" href="${esc(window.MenaWatchlist.searchHref(x))}" title="Open in News" aria-label="${esc("Open saved search "+x.name+" in News")}">${esc(x.name)}</a><button type="button" class="wl-alert" data-wl-search-alert="${esc(x.name)}" aria-pressed="${x.alert}" title="${x.alert?"Alert on: matching stories are watchlist hits. Select to turn off.":"Alert off. Select to flag matching stories as watchlist hits."}">${x.alert?"Alert on":"Alert off"}</button><button type="button" class="wl-x" data-wl-search-remove="${esc(x.name)}" aria-label="${esc("Remove saved search "+x.name)}">✕</button></li>`).join("")}</ul></div>`:"";
-      const html=(chips+searches) || '<p class="wl-empty">Add a country, theatre or keyword to see matching headlines here.</p>';
+      const html=chips+searches;
       const box=manager.querySelector("#wlChips");
       if (box.innerHTML!==html) box.innerHTML=html;
     }

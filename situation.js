@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  const scopeNames = Object.fromEntries(["hormuz", "redsea", "sanctions"].map(id => [id, window.MenaTaxonomy.scopeLabel(id)]));
+  const scopeNames = {...Object.fromEntries(["redsea", "sanctions"].map(id => [id, window.MenaTaxonomy.scopeLabel(id)])), hormuz:"Hormuz and the Gulf"};   // its reports reach from Iraq to the Gulf of Oman
   // Every indicator of the matching scenario set is listed (not a keyword subset); implications.js
   // does the per-event matching. Sanctions records link to the Iran set only when they name Iran.
   const scenarioCoverage = {

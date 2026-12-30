@@ -122,8 +122,8 @@ html.term #feed .related-reports > div a:hover { color: var(--data) }
   .news-sections :is(h3,button) { display: none }
   .news-sections select {
     display: block;
-    width: 78px;
-    padding-inline: 8px;
+    width: 84px;
+    padding-inline: 8px 4px;
     min-height: 32px;
     border: 1px solid var(--line);
     border-radius: 4px;
