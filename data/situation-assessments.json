@@ -1,143 +1,6 @@
 {
  "version": 1,
  "entries": {
-  "4212999aeafaee2e6dbd": {
-   "evidenceVersion": "0b2739836e073854e54e",
-   "generatedAt": "2026-12-22T17:14:56Z",
-   "model": "google/gemini-flash-latest",
-   "what": {
-    "text": "The National reported that London-based Persia International Bank is facing collapse, marking the second Iranian bank in Britain to do so in less than a month amid tougher UK sanctions.",
-    "refs": [
-     "b348438646fc91d8c920"
-    ]
-   },
-   "why": {
-    "text": "The developments could signal intensifying enforcement of UK sanctions, which may further isolate Tehran from international financial markets and heighten counterparty screening requirements for banks.",
-    "refs": [
-     "b348438646fc91d8c920"
-    ]
-   },
-   "watch": {
-    "text": "Watch for formal UK regulatory filings or liquidation proceedings concerning Persia International Bank.",
-    "refs": []
-   }
-  },
-  "9119b31229cf9c60dd4f": {
-   "evidenceVersion": "649a643fedc3c6d2c2e7",
-   "generatedAt": "2026-12-22T17:14:56Z",
-   "model": "google/gemini-flash-latest",
-   "what": {
-    "text": "UKMTO reported an attack incident involving a cargo ship 10 nautical miles east of Khor Fakkan, UAE, as reported by the vessel's master.",
-    "refs": [
-     "0bd117995cf9c88f45c4"
-    ]
-   },
-   "why": {
-    "text": "Security incidents off Khor Fakkan could disrupt merchant shipping routes near the Strait of Hormuz and may drive up maritime insurance premiums.",
-    "refs": [
-     "0bd117995cf9c88f45c4"
-    ]
-   },
-   "watch": {
-    "text": "Further UKMTO updates on the status of the vessel, crew safety, and details of the attack.",
-    "refs": []
-   },
-   "implications": {
-    "scenario": "iran",
-    "deskAsOf": "19 Dec 2026",
-    "countries": [],
-    "note": {
-     "text": "The reported maritime attack near the Strait of Hormuz could influence Brent front-month prices amid heightened regional tensions [0bd117995cf9c88f45c4].",
-     "refs": [
-      "0bd117995cf9c88f45c4"
-     ]
-    },
-    "indicator": "Brent front-month",
-    "trigger": {
-     "date": "2026-12-22",
-     "label": "Trump hosts Israeli PM Eisenkot at Mar-a-Lago, 4 p.m. ET; Iran on the agenda (The New Arab, Al-Monitor)"
-    }
-   }
-  },
-  "f03f9f491f5beae8c303": {
-   "evidenceVersion": "d109e91c4ee339ac0784",
-   "generatedAt": "2026-12-22T23:30:39Z",
-   "model": "google/gemini-flash-latest",
-   "what": {
-    "text": "According to UKMTO, a tanker was struck on its starboard side by an unknown projectile in the Northern Arabian Gulf.",
-    "refs": [
-     "d6891014460f69bc61a3"
-    ]
-   },
-   "why": {
-    "text": "Projectile strikes against commercial tankers could escalate navigational risks, increase maritime insurance premiums, and disrupt regional energy transport.",
-    "refs": [
-     "d6891014460f69bc61a3"
-    ]
-   },
-   "watch": {
-    "text": "Further maritime advisories regarding vessel damage, navigation warnings, or attribution of the projectile in the Northern Arabian Gulf.",
-    "refs": []
-   },
-   "implications": {
-    "scenario": "iran",
-    "deskAsOf": "22 Dec 2026",
-    "countries": [
-     "IQ",
-     "IR",
-     "KW"
-    ],
-    "note": {
-     "text": "UKMTO reported a projectile strike on a tanker in Gulf waters, bearing on regional tanker security tracking [d6891014460f69bc61a3].",
-     "refs": [
-      "d6891014460f69bc61a3"
-     ]
-    },
-    "indicator": "Tankers struck in Hormuz (month to date)"
-   }
-  },
-  "d288ecd1d7617c5027ce": {
-   "evidenceVersion": "26a8fb8caafdced23e1a",
-   "generatedAt": "2026-12-22T23:30:39Z",
-   "model": "google/gemini-flash-latest",
-   "what": {
-    "text": "According to gCaptain, U.S. forces struck and disabled a Panama-flagged commercial cargo vessel in the Gulf of Oman after its crew ignored repeated warnings and attempted to evade an ongoing U.S. blockade.",
-    "refs": [
-     "3ac5fb76239b1f18f1a5"
-    ]
-   },
-   "why": {
-    "text": "The incident marks an active kinetic enforcement of the blockade against commercial shipping in the Gulf of Oman, which could increase operational risks and scrutiny for vessels operating along regional transit routes.",
-    "refs": [
-     "3ac5fb76239b1f18f1a5"
-    ]
-   },
-   "watch": {
-    "text": "Watch for statements from U.S. military officials or the vessel's operator regarding the ship's condition, cargo, and subsequent blockade enforcement actions.",
-    "refs": []
-   }
-  },
-  "40199b704a6ea541865f": {
-   "evidenceVersion": "4c8cb008079563924b87",
-   "generatedAt": "2026-12-22T23:30:39Z",
-   "model": "google/gemini-flash-latest",
-   "what": {
-    "text": "UKMTO reported a maritime security incident in the Gulf of Oman involving a bulk carrier and military forces, noting that there are no reported casualties.",
-    "refs": [
-     "d551c01e0410ea4e1d82"
-    ]
-   },
-   "why": {
-    "text": "Military interactions with commercial vessels in regional sea lanes could heighten operational risks and insurance considerations for merchant shipping.",
-    "refs": [
-     "d551c01e0410ea4e1d82"
-    ]
-   },
-   "watch": {
-    "text": "Watch for further UKMTO updates detailing the nature of the military interaction and the vessel's current status.",
-    "refs": []
-   }
-  },
   "9d3a4aa5c59d30e58f3e": {
    "evidenceVersion": "3b1574361c13a3ebf530",
    "generatedAt": "2026-12-23T09:30:45Z",
@@ -169,41 +32,6 @@
      "text": "The attack on two LNG tankers near Hormuz directly impacts the monthly tally of strikes on commercial vessels in the strait [c3468e1a5ada2634faa5].",
      "refs": [
       "c3468e1a5ada2634faa5"
-     ]
-    },
-    "indicator": "Tankers struck in Hormuz (month to date)"
-   }
-  },
-  "c08ea14d93ceaa7780e4": {
-   "evidenceVersion": "b0e173b82d78f53a2287",
-   "generatedAt": "2026-12-23T09:30:45Z",
-   "model": "google/gemini-flash-latest",
-   "what": {
-    "text": "According to Al Jazeera English, the IRGC stated that two tankers caught fire after hitting mines in the Strait of Hormuz, with passage failing despite escorts by US combat aircraft.",
-    "refs": [
-     "109f65bff5a7cec9bdda"
-    ]
-   },
-   "why": {
-    "text": "Mined vessels and disrupted transits in the Strait of Hormuz could threaten commercial shipping security and may impact maritime energy routes.",
-    "refs": [
-     "109f65bff5a7cec9bdda"
-    ]
-   },
-   "watch": {
-    "text": "Watch for independent confirmation from maritime authorities or tanker operators regarding vessel damage and transit conditions through the strait.",
-    "refs": []
-   },
-   "implications": {
-    "scenario": "iran",
-    "deskAsOf": "22 Dec 2026",
-    "countries": [
-     "IR"
-    ],
-    "note": {
-     "text": "The IRGC's claim of two tankers on fire after striking mines directly relates to tallies of tankers struck in Hormuz [109f65bff5a7cec9bdda].",
-     "refs": [
-      "109f65bff5a7cec9bdda"
      ]
     },
     "indicator": "Tankers struck in Hormuz (month to date)"
@@ -1103,258 +931,552 @@
     },
     "indicator": "Tankers struck in Hormuz (month to date)"
    }
+  },
+  "a70a34f2c183433b03bc": {
+   "evidenceVersion": "46d18f0c9235c6b5b2db",
+   "generatedAt": "2026-12-29T12:31:39Z",
+   "model": "openai/gpt-6-luna",
+   "what": {
+    "text": "UKMTO reported an unknown projectile exploding near a tanker 42 nautical miles south of Al Faw, Iraq.",
+    "refs": [
+     "58a02c9c4bac9cf58924"
+    ]
+   },
+   "why": {
+    "text": "The reported explosion could add to shipping-security concerns in the northern Gulf and may prompt closer screening of tanker movements.",
+    "refs": [
+     "58a02c9c4bac9cf58924"
+    ]
+   },
+   "watch": {
+    "text": "Check for a UKMTO update on damage, casualties or further incident details.",
+    "refs": []
+   },
+   "implications": {
+    "scenario": "iran",
+    "deskAsOf": "29 Dec 2026",
+    "countries": [],
+    "note": {
+     "text": "A reported projectile explosion near a tanker could bear on monitoring of tanker incidents in the broader Gulf, though UKMTO located it south of Al Faw, not in Hormuz.",
+     "refs": [
+      "58a02c9c4bac9cf58924"
+     ]
+    },
+    "indicator": "Tankers struck in Hormuz (month to date)"
+   }
+  },
+  "ac996062f3455d444845": {
+   "evidenceVersion": "8b48f8d7e429394bbb87",
+   "generatedAt": "2026-12-29T13:30:37Z",
+   "model": "openai/gpt-6-luna",
+   "what": {
+    "text": "UKMTO said it received a time-late report of an incident in the Strait of Hormuz involving a tanker completing an outbound transit; the report excerpt gives no further details.",
+    "refs": [
+     "b81a6bed10f4be8de968"
+    ]
+   },
+   "why": {
+    "text": "The report concerns a tanker transit, but does not say the vessel was struck; further details could matter for shipping safety and tanker-risk monitoring.",
+    "refs": [
+     "b81a6bed10f4be8de968"
+    ]
+   },
+   "watch": {
+    "text": "Check for a UKMTO update identifying what happened and whether the tanker was damaged.",
+    "refs": []
+   },
+   "implications": {
+    "scenario": "iran",
+    "deskAsOf": "29 Dec 2026",
+    "countries": [],
+    "note": {
+     "text": "The incident involves a tanker in Hormuz, but the report excerpt does not confirm a strike, so its relevance to the tanker-strikes indicator remains unverified.",
+     "refs": [
+      "b81a6bed10f4be8de968"
+     ]
+    },
+    "indicator": "Tankers struck in Hormuz (month to date)"
+   }
+  },
+  "7157b4e52d495c93091e": {
+   "evidenceVersion": "f615467b05baa4621ace",
+   "generatedAt": "2026-12-29T13:58:37Z",
+   "model": "openai/gpt-6-luna",
+   "what": {
+    "text": "Al Jazeera English reports that former Israeli prime minister Naftali Bennett submitted a bill to designate Qatar an “enemy state”; he alleged Qatar was running a worldwide propaganda campaign against Israel but offered no evidence.",
+    "refs": [
+     "71776fcd0e6eb540dfa8"
+    ]
+   },
+   "why": {
+    "text": "If the bill advances, it could increase scrutiny of Qatar-related transactions in sanctions screening, though the report does not say it would impose sanctions.",
+    "refs": [
+     "71776fcd0e6eb540dfa8"
+    ]
+   },
+   "watch": {
+    "text": "Check whether the bill advances in Israel’s legislature.",
+    "refs": []
+   }
+  },
+  "a3e8bb88c14be5204168": {
+   "evidenceVersion": "6541a9a2f576bf6ceb1a",
+   "generatedAt": "2026-12-29T17:30:41Z",
+   "model": "openai/gpt-6-luna",
+   "what": {
+    "text": "gCaptain reported that Qatar’s LNG shipping fleet faced increasingly frequent attacks, including another Nakilat carrier incident, amid what it described as Iran’s campaign against commercial shipping.",
+    "refs": [
+     "8ac779cb319a7f0cc562"
+    ]
+   },
+   "why": {
+    "text": "The reported attacks could raise shipping and energy-market concerns because they involve Qatar’s LNG fleet and commercial shipping in Hormuz.",
+    "refs": [
+     "8ac779cb319a7f0cc562"
+    ]
+   },
+   "watch": {
+    "text": "Check for confirmation of the carrier’s identity and details of the reported incident.",
+    "refs": []
+   },
+   "implications": {
+    "scenario": "iran",
+    "deskAsOf": "29 Dec 2026",
+    "countries": [],
+    "note": {
+     "text": "The report describes another attack on a Nakilat carrier amid mounting attacks on commercial shipping in Hormuz, which bears on the tanker-strike indicator.",
+     "refs": [
+      "8ac779cb319a7f0cc562"
+     ]
+    },
+    "indicator": "Tankers struck in Hormuz (month to date)"
+   }
+  },
+  "6ec3962e2a3b11a2a31b": {
+   "evidenceVersion": "656de9863609b03c79a3",
+   "generatedAt": "2026-12-29T21:30:41Z",
+   "model": "openai/gpt-6-luna",
+   "what": {
+    "text": "gCaptain reported that a drone attack on an Antigua and Barbuda-flagged commercial vessel in the Strait of Hormuz killed an Indian seafarer, according to India.",
+    "refs": [
+     "224c001d641ebcadef4f"
+    ]
+   },
+   "why": {
+    "text": "The reported attack could matter for shipping risk assessments and security screening in the Strait of Hormuz.",
+    "refs": [
+     "224c001d641ebcadef4f"
+    ]
+   },
+   "watch": {
+    "text": "Check for further reporting on the vessel’s identity and the circumstances of the attack.",
+    "refs": []
+   },
+   "implications": {
+    "scenario": "iran",
+    "deskAsOf": "29 Dec 2026",
+    "countries": [],
+    "note": {
+     "text": "The reported attack on a commercial vessel in Hormuz could be relevant to monitoring tanker strikes, though gCaptain did not identify the vessel as a tanker.",
+     "refs": [
+      "224c001d641ebcadef4f"
+     ]
+    },
+    "indicator": "Tankers struck in Hormuz (month to date)"
+   }
+  },
+  "65ff714d9a366e721a67": {
+   "evidenceVersion": "f3e16650bccf79975128",
+   "generatedAt": "2026-12-29T22:31:42Z",
+   "model": "openai/gpt-6-luna",
+   "what": {
+    "text": "UKMTO said it received a report of an incident in the Strait of Hormuz; the available report excerpt gives no further details.",
+    "refs": [
+     "b859d150db066d056226"
+    ]
+   },
+   "why": {
+    "text": "An incident in the Strait could matter for shipping and energy-market monitoring, but the excerpt does not establish that a tanker was struck.",
+    "refs": [
+     "b859d150db066d056226"
+    ]
+   },
+   "watch": {
+    "text": "Check for a follow-up from UKMTO clarifying the incident’s location and any vessel damage.",
+    "refs": []
+   },
+   "implications": {
+    "scenario": "iran",
+    "deskAsOf": "29 Dec 2026",
+    "countries": [],
+    "note": {
+     "text": "UKMTO reported an incident in the Strait of Hormuz, but the excerpt does not say a tanker was struck, so check for further details before treating it as a tanker-strike indicator event.",
+     "refs": [
+      "b859d150db066d056226"
+     ]
+    },
+    "indicator": "Tankers struck in Hormuz (month to date)"
+   }
+  },
+  "f35b98d74ee1a3f73947": {
+   "evidenceVersion": "31ec2add9f646ba8ec20",
+   "generatedAt": "2026-12-30T00:30:45Z",
+   "model": "openai/gpt-6-luna",
+   "what": {
+    "text": "Al Jazeera English reported that South Korea’s parliament extended its naval unit’s mandate to waters south of Oman to aid ship transits; the report’s headline said Iran warned Seoul over expanding operations near the Strait of Hormuz.",
+    "refs": [
+     "e042299a1356ea8005c1"
+    ]
+   },
+   "why": {
+    "text": "The expanded naval mandate and Iran’s warning could matter for shipping risk assessments and transit planning near Hormuz.",
+    "refs": [
+     "e042299a1356ea8005c1"
+    ]
+   },
+   "watch": {
+    "text": "Check for further official Iranian statements or changes to South Korea’s naval mandate.",
+    "refs": []
+   },
+   "implications": {
+    "scenario": "iran",
+    "deskAsOf": "29 Dec 2026",
+    "countries": [],
+    "note": {
+     "text": "The reported expansion of naval operations near Hormuz could be relevant to monitoring tanker-strike risk in the area.",
+     "refs": [
+      "e042299a1356ea8005c1"
+     ]
+    },
+    "indicator": "Tankers struck in Hormuz (month to date)"
+   }
   }
  },
  "storySimilarity": {
   "model": "openai/text-embedding-3-small",
-  "at": 1798543839.753152,
+  "at": 1798597912.150174,
   "keys": [
-   "ae378970496792b12953dd83674aabd9c506048aa5e4f6994366f1f1ee971204",
-   "7f51c48208129c8852e65edbd97270b50802506ac5636a5999f3fddb5f29d15d",
+   "6f7ee7a3a013ae4a142649ef0f45854487689ef38935586e47f60b2bfd9c1ce5",
+   "0b58ba0d6d086f4a53b10d0b8a2bb3222b30caf87676be69d73a46484599e050",
+   "bbc9824861c6ad9a3b4020213674d5a0faa7296e0d5a964a6d619eec13d25c27",
    "df66be2bd45765607fd3cb69ad9518d4b1bb6130bbb1ec836ecb328c84cbab39",
-   "5d61e7408e63c1c287a0dbdeef5c4c8730def38cc64b30f9ca5ef961e792ef1c",
-   "c94197d147371d3066c30f252be6bdbde87403e6de0b60fde27d1de96bce30a2",
+   "857ccdf219b82fe86638feb43e74d4da748815602e46b52769100dfc07c3867a",
+   "84572e024acc2669b80f721f4bcb076295355f1978eef97ecfe9249d2b98508d",
+   "ab6aa5216cc51e4eb1c537b3791815ef7cbe88e0f1cfc03b25af082073e1f160",
+   "c44c8f3ca32d96ab0165a8cc7e655b747cbab957042daf41eaf176681e96ac4f",
+   "030eabfe3b16236b27ded1ab0eb3036b996717bbcb43088a40ed9e3472ae79ba",
+   "f45111bf1ec9dee06fa0e2f83bedb4da17de9bcf2acd31eecebc83ac3a633346",
+   "b915113fb18a3cf997be5e50c917790f55b3ed94acc34832094fa80ec033d28a",
+   "05328acce2388efdcec3e0fe912462a2a80b70698d5ac2d1e0fdaec3499cb828",
+   "f0a615fb9a6c7d6ec0e934b78aa1ee8bca9ae26737ac5bbadb6a295f51e67413",
+   "bc50931affb9aedfe16dbc99d53196cfeee099bd212a0388b53a2a18d1262387",
+   "b3e4dd1f5a1496a1319a1ad80bf2ddb6c069d41e9feb471ce1c170dcf5dc6375",
    "c512cb7d41d0ee53d554efaa008355edaf9b4f6d03e59e00ea4a85ce7b5fa508",
-   "7d8e363910b3824460a3abe6db2ce96a1cd0949c3d3f1391766cdabcd5fbe881",
+   "bc39c983c3c3bc934d8b788f15cddbf2d3e772c67aa72c2511dec3fb4e520dd3",
+   "ba25050eb5abb6077f10fd2e3f7470a34ae166900467b768afba04ea67c88c32",
+   "362c343789012ce0e0c085e3ea859163b13c862da0ba627aceb1f8cd4494b6c2",
+   "50b5cb63111eabe4eb45dcdf43f959b7f0e4e410bcb82b989baa204a756a3ff2",
+   "058a4baa56a09a43b2dc01d40f901cdbd482bcc307d990b8f503d3ff2d976861",
+   "3818fe36a707c0ac70898366365286af410217aa90fbf40ad33b51b9f232af94",
+   "706f8efe37e5149b9b9b68ca75d38dfb3b4f2e490e4e4a48a62b1fcb9466e41a",
    "99b47e222171caf7a67a0222dfc26b331ca4fb6e6fc448e9901160835abe5887",
-   "f31d0ba52b7c92fc6f2e5d5b91e245bbd533d8d65e7dcd515cd5c54b87a80929",
-   "a9c74c2b197e502e3acb9619f22b1174a8abfadd85ee0b113a5b273fd823e5fc",
-   "b20f63439706058c3b39c4ce905d180bc2935921add91584dad0c2f77686bba4",
+   "58b15825d7927f250397cc676f26f7fda670e02a3cd5f0e5cc080960e585fb5c",
+   "0101dd1e079391ee426f74a55f6e096d3548866e2093720f9b00235d4c53e44c",
+   "70bc52048277f659ec4a60615cf8286bb4f9a957ac0acbbc4f9c66d8160f106b",
+   "16442831a1c61d20c692392e1a769f8b4f1b2cbb351c9fc6df79d959193eb5a8",
+   "8a61fda692150bb483431c1d15d665e6581a710878f8325df23f613d9c599da7",
    "5f822125d5c9efec5c70c347e2ac373a80583274633e82e59093ceb8078bfbe6",
+   "7a68cfb99c3b02ee90d2e491e23cd7f64d19e6ee7b5030c1abcb168b24e455b4",
+   "4ec217d70a7480f1064e964a84b5cd6f32cf3dcb8fd5fc1cec0c4fb86de34ce3",
    "874f824d73e9ff8aa42846fffba4ea3cd0c9c0244ab3e22a168a793c1df937be",
-   "b51645ae931cfe812675280d272abdb530acc7bf9a96f1655a11662edd75f668",
+   "ec188b36ea1d42dafee6d7441db5f91a19319fd283715fe3cb03ec2047b441df",
    "2f04bdf137fe66f69bd82c529ea5136f4d92f54cef92775ffbfc67ec132a9f64",
-   "e378ea41c7ca4379135e9f1ef17f2e2b3c4095631946b67670a4961d08d45856",
-   "0df37baec34c1ac516c1f29e2bd43b37cd86e8325e833ad95920e3d1604eed0a",
-   "62261cc045d1027d117c5dc357d4f4ffb8ecc049851bf5d1aec41e2de4c577cf",
+   "1f186ecc759f325f6b65dc7631f4816f66c31aff0f0e810cec0c21777a0a1c4b",
+   "3af09d6ac15eee8cc28d8799576b22584dc6c656dcef5b885ced0648edb12cb7",
+   "38ed64fc8e3adfb0894687261a0bfcbd6fdb3d044133f7341fa9c0d04150a8fe",
+   "14c1a7be615ac004735d767a81a506866684e7d49c8b5a283e958599710b5580",
+   "33e874b55de42b182b17dd6de1dd63d9d2ba26156f34bd9310d6c1432fec5951",
+   "026e60b441ee79fe22eea5002cfb931b10b76668b60135d622145b0edbb061d6",
+   "2b795d03737647160aef6f553dbe942c4a9db8a135719f642414047614d070b8",
+   "996487588a400a8c59ef88b1b171e8b7b4fafbe26413c0d3e080fbd281f672ea",
+   "3c9c55e0ea174bcf04e790ded4105545dde42908046f1aa4122093513cfc170f",
+   "c7b7afb2efa234b7b5a0573267d2efd3ee57484031e31de15d5cd562eae45894",
+   "99645de2406750e59752d3a9218f736e8ea1824aa09a6f1c09578e57b7b0e417",
+   "0111c48fc1480a98a6d3e014523626497609494eb72001a20670b639a2e10d00",
+   "637fc2fb98f07e8483b6a61786613160cb0fff1116cc797176314ede28af6d42",
    "cf2424827cc866a5addfa54d78d6e8a56df21f8cedbbd0ae91612a273cf1c441",
-   "f366084d43f709ce8846d00c2e03532fb3974dce3123ad4c873b4a8a23f09b82",
-   "4aa0b59369abea4c9f73dc3d2af0984c353092056f066e278114711db4c4c893",
-   "962e89c4b776bae5c91e73ae1215e3a14fb7f09d94477cf5a66c174a2e42eef7",
-   "bb348bb014f7c4e025e1e12ec7bb0b217ea88086e1f8a9af993a4414f99bf7d2",
-   "b2bb35de017e8a202ecbc1b6558fa0aaf0db747347e9e5c195928beee139d04d",
-   "ba05b6b8d00be73d4e4cd070679a7eb4d86e0e15b9c0ce3d626f2a72cd365f3b",
-   "50132f5684901fbc73814b5a3fe88c8dd07d420444e7a783c9da7b6c2fe039e0",
-   "b28f9b0c2abf33448141c452352f45dc794bc20743d1868d697b80593ef4dd11",
-   "6c716ff8c2b82310ff4fdb5a0af9275bc0a3bafe7fb50786d5ea27ad6ce426cc",
-   "bf4c2248fdbce47962e7d178edc1561e6e478ecb6780aceaccd781a13d31b0f5",
-   "6a2955d69056955464d55f9633e2f2832d17ff8cbf7487032d1481d86c6ede31",
-   "e7119854638a310390e7e4b64f5ac0cea664006bebb916eb6ab9247a55eaf3f1",
-   "91ad758c3c6501a18631e820aa7c36c0d6dfb1748772e3fe60a3febc2f85bb86",
-   "942a863c5cba8908a58d8627821f04fd1375248f296e34d42d90ccc855e3111a",
-   "7510de7a388170518f7c92d6f33f696640676f2a31f3756e1d508bdaa21b0d91",
-   "36f975bb840cc38238ee12da7212da8443d00c53c3b74f04f71254659c0e388f",
-   "df77680e7d742c7140e754723cf1c41d32336fa6f6845b51b8250e8c2e3ca80e",
-   "7a9b63a575bfd3a1a6330dc477bf377576c4000ecfe38fdda28b03b701fd8eec",
-   "a48d8af20fffb151c234bd5af4682161f03786921800931c950b83f18484f198",
-   "10f851e72172c75698019fd649e7448b3b2e9ce0fc6e0f586375b4afb2ffae0d",
-   "da30374c294539fc71973a433f48a301b30cf44da4a79d4db3cdbad5d08afde1",
+   "8827f73f9f5208a5b4f553ca8a85370998bc6aa259bfcffdb0a83bdcabb2abb1",
    "cd0432bba707d8d6e280626c6b465209eb5526e6bc5560fc73f699a0bba6f4c1",
-   "3673d956e16d70b1387029435ea493db610d8fd3c34f656f43ced3a7ba40db2f",
-   "e6c49b2536e8feebb6606416550a5dfbe8529e419869a0e678f924d50d244e6a",
-   "0c0f6f67cc2c95f6fb25534e3fca5ebf0cc48f2dc97f67646fa213bbbabfd5f6",
-   "0950fb6f001247283c27db46425e14461cdc3d726261ada02a7d51471dc97393",
-   "798b06fcd63cc9e6ae53ba7e7b962811626ba8cddf6d0fd9030b7927354c52e1",
-   "5f8c26a513faba39e2f59f54b25680991f7f9a88ba8f3d0fd11df4cc22773915",
-   "ff33438a6e04709d6c2725433474ba2a25b4c15e2d6c7a0cb2507f8f807252b0",
-   "17f9e03c006bd152a5e4005bb7b0c6c112a4a51d79c5376da18ba76017c5e178",
-   "7febb1a43c9e3080cb8ab84086c2dae693e94fe04f45da3fc15a9781fa7d0217",
-   "968ed95889ca5e8b0f79dc02f38bd7df0211b877301efc41dcd50b083e8c27b3",
-   "efe21918f4471df4d83dc2ad39b008f1977c1d771b2a7ac45c0f7fdb9ad8b876",
-   "a7757bab12a9c06104a6ddce21d1df3546d3d6cde588a4f0597642e9a6c5fad3",
-   "d27d75e68b0b4e530903fbdd2c1316a8ac14a3401cf42e426cacbd99c618a9e3",
-   "8a4121f1a24ca8aebee43b52f036815a2ebbce8b8e245d4e191cc1dcf5572b53",
-   "b606dcab5a9668e51942e292786b04e1837a5ed0d4065a7fb08559b7567e4ec5",
-   "1aa6b399b8bbc9ff7313bc5eeba4d52ed649f570bf24adeea0d3d6f22f061095",
-   "9f81db5595c09db6ef36a3d7767062978fcbdbb0c49e6aa70eaccba0cbdfcff8",
-   "00f0c37283687027a257147c9888bae58237d47c6fb8179d07b9a23005cb5e6e",
-   "9b6b7c6f14adbb688add02d1e7cef0aecb0e9784550b7fbdc3ea6c4ac7a5eed6"
+   "2ea2b54633ffbb7af49b80e67170b2e9576ab854a918fd3fb9312a44928da05f",
+   "ac7b2be24a07cb1f3a5d171f068c02214ebe8b5e4e01efa8345f5f216072c06c",
+   "23758ed0b821b54535ea5eda4e4526e82614302b425297983f522f560587ab7a",
+   "4aa0b59369abea4c9f73dc3d2af0984c353092056f066e278114711db4c4c893",
+   "aba409cdebdc607eaaa1e2e396fece3d5ba52bf014cfce8b909f80a5e96ee753",
+   "a9487ec21f0507e93189c7a94240d2adc2e136fdd650bbc52192ad569bbe1b4a",
+   "0eb5d8b88d3155080a6fb84c3058eb9f55715161d83ca3b1a60c19ec5a99538e",
+   "4f5a953a94bdd129fdb33a89a10b641151b10a87d5813d88ed44f8bb961fe2b7",
+   "08c54ba1b22e8cd7ca2a9aacfa35f8ecab737714ccd1308b82f67d361d82f9d5"
   ],
   "edges": [
    [
-    18,
-    41,
-    0.9936
+    10,
+    17,
+    0.9924
    ],
    [
-    22,
-    41,
-    0.9914
+    17,
+    48,
+    0.992
    ],
    [
-    18,
-    22,
-    0.9912
+    10,
+    48,
+    0.9905
    ],
    [
-    28,
-    42,
-    0.7661
-   ],
-   [
-    35,
     37,
-    0.7653
+    54,
+    0.9353
    ],
    [
-    13,
-    19,
-    0.7294
-   ],
-   [
-    2,
-    5,
-    0.7274
-   ],
-   [
-    39,
-    40,
-    0.7125
-   ],
-   [
-    19,
-    36,
-    0.7074
-   ],
-   [
-    7,
-    15,
-    0.6826
-   ],
-   [
-    7,
-    19,
-    0.6823
-   ],
-   [
-    0,
-    6,
-    0.6685
-   ],
-   [
-    6,
-    7,
-    0.6671
-   ],
-   [
-    19,
-    59,
-    0.6665
-   ],
-   [
-    12,
-    24,
-    0.6579
-   ],
-   [
-    14,
-    33,
-    0.6541
-   ],
-   [
-    6,
-    19,
-    0.6524
-   ],
-   [
-    2,
-    15,
-    0.6358
-   ],
-   [
-    4,
-    26,
-    0.6342
-   ],
-   [
-    12,
-    26,
-    0.6289
-   ],
-   [
-    19,
-    41,
-    0.6217
-   ],
-   [
-    16,
-    35,
-    0.6215
-   ],
-   [
-    0,
-    7,
-    0.6208
-   ],
-   [
-    18,
-    19,
-    0.6177
-   ],
-   [
-    19,
     22,
-    0.6172
+    48,
+    0.8269
    ],
    [
-    16,
-    34,
-    0.617
+    17,
+    22,
+    0.823
+   ],
+   [
+    10,
+    22,
+    0.8184
    ],
    [
     31,
-    33,
-    0.6165
+    52,
+    0.7851
    ],
    [
-    13,
-    59,
-    0.6153
+    0,
+    11,
+    0.7684
    ],
    [
-    2,
-    19,
-    0.6131
+    12,
+    39,
+    0.7594
    ],
    [
-    15,
-    18,
-    0.6119
-   ],
-   [
-    30,
-    34,
-    0.6092
-   ],
-   [
-    2,
     7,
+    15,
+    0.7523
+   ],
+   [
+    11,
+    23,
+    0.7468
+   ],
+   [
+    18,
+    31,
+    0.7419
+   ],
+   [
+    0,
+    23,
+    0.7417
+   ],
+   [
+    14,
+    20,
+    0.7368
+   ],
+   [
+    3,
+    15,
+    0.7273
+   ],
+   [
+    12,
+    14,
+    0.7252
+   ],
+   [
+    3,
+    7,
+    0.7139
+   ],
+   [
+    28,
+    35,
+    0.7095
+   ],
+   [
+    11,
+    48,
+    0.6919
+   ],
+   [
+    11,
+    17,
+    0.6876
+   ],
+   [
+    14,
+    39,
+    0.6859
+   ],
+   [
+    10,
+    11,
+    0.684
+   ],
+   [
+    18,
+    52,
+    0.6772
+   ],
+   [
+    6,
+    41,
+    0.6647
+   ],
+   [
+    23,
+    31,
+    0.6597
+   ],
+   [
+    0,
+    7,
+    0.6497
+   ],
+   [
+    25,
+    53,
+    0.6426
+   ],
+   [
+    34,
+    41,
+    0.6403
+   ],
+   [
+    5,
+    23,
+    0.6391
+   ],
+   [
+    0,
+    3,
+    0.6381
+   ],
+   [
+    0,
+    31,
+    0.6289
+   ],
+   [
+    6,
+    32,
+    0.6274
+   ],
+   [
+    11,
+    22,
+    0.6239
+   ],
+   [
+    0,
+    52,
+    0.6237
+   ],
+   [
+    6,
+    44,
+    0.6234
+   ],
+   [
+    8,
+    56,
+    0.6233
+   ],
+   [
+    34,
+    44,
+    0.6192
+   ],
+   [
+    0,
+    48,
+    0.6189
+   ],
+   [
+    0,
+    17,
+    0.6166
+   ],
+   [
+    0,
+    10,
+    0.6163
+   ],
+   [
+    7,
+    23,
+    0.6126
+   ],
+   [
+    6,
+    34,
+    0.6121
+   ],
+   [
+    4,
+    6,
+    0.6115
+   ],
+   [
+    8,
+    9,
+    0.6101
+   ],
+   [
+    5,
+    11,
+    0.6074
+   ],
+   [
+    3,
+    23,
     0.6063
    ],
    [
-    7,
-    59,
+    41,
+    44,
     0.6048
    ],
    [
-    34,
-    35,
-    0.604
+    21,
+    38,
+    0.6031
    ],
    [
-    15,
-    41,
-    0.6039
+    23,
+    52,
+    0.6027
    ],
    [
-    15,
-    22,
-    0.603
-   ],
-   [
-    26,
     33,
-    0.602
+    59,
+    0.6021
+   ],
+   [
+    38,
+    54,
+    0.6004
    ]
   ]
  }

@@ -69,13 +69,15 @@
   const country = new Intl.DisplayNames(["en"], {type:"region", fallback:"none"});
   const countryOf = code => { try { return country.of(code) || ""; } catch { return ""; } };
   // Where a tanker says it is going. A port code (KRUSN, MY PGG) gets its country, for the countries this oil goes to: any
-  // five letters look like a code. Other text is shown as sent.
+  // five letters look like a code. A country in plain words is named; other text, often a message to attackers, is not a port.
   const PORTS = new Set("SG MY ID KR CN JP IN TH TW VN PH PK LK BD EG ZA KE NL IT ES FR GB US AE OM SA".split(" "));
   function boundFor(text) {
     if (!text) return "no destination given";
     if (/^AE ?FJR$|FUJ/.test(text)) return "destination not updated";   // still names the port it has left
     const code = /^([A-Z]{2}) ?[A-Z]{3}$/.exec(text)?.[1];
-    return `bound for ${PORTS.has(code) ? `${countryOf(code)} (${text})` : text}`;
+    if (PORTS.has(code)) return `bound for ${countryOf(code)}`;
+    const named = !/\b(NO|NOT|ALL)\b/i.test(text) && [...PORTS].map(countryOf).find(name => name && text.toUpperCase().includes(name.toUpperCase()));
+    return named ? `bound for ${named}` : "destination unclear";
   }
 
   function trackerTable(data, {theatres = null, ships = true, crossings = true, title = "Oil and ships, 7 days to"} = {}, nowMs = Date.now()) {
@@ -87,7 +89,7 @@
     return `<div class="ship-est"><p class="ship-est-head">${title} ${day(through)}</p><ul>${rows.map(r =>
         `<li><span>${esc(r.label)}<small>${esc(r.note)}${r.through === through ? "" : `. To ${day(r.through)}`}.</small></span><b>${esc(r.value)}${r.change ? `<small>${esc(r.change)}</small>` : ""}</b></li>`).join("")}</ul>
       ${left.length ? `<details><summary>Latest tankers loaded at Fujairah</summary><ul>${left.map(s =>
-        `<li><span>${esc(s.name)}<small>${countryOf(s.flag) ? `${esc(countryOf(s.flag))} flag, ` : ""}${esc(boundFor(s.to))}. Left ${day(s.left)}.</small></span><b>${(s.barrels / 1e6).toFixed(1)}m barrels if full</b></li>`).join("")}</ul></details>` : ""}
+        `<li><span>${esc(s.name)}<small>${countryOf(s.flag) ? `${esc(countryOf(s.flag))} flag, ` : ""}${esc(boundFor(s.to))}. Left ${day(s.left)}.</small></span><b>${(s.barrels / 1e6).toFixed(1)}m barrels</b></li>`).join("")}</ul></details>` : ""}
       <p class="ship-est-note">Estimates from ship signals. Tankers are taken as 95% full, and recent days can still change. Not comparable with PortWatch or with total exports from other sources. Source: <a href="https://hormuz.data-tracking.net/" target="_blank" rel="noopener">hormuz.data-tracking.net</a> (CC BY 4.0), added up here.</p></div>`;
   }
 

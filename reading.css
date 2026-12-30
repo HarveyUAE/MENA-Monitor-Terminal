@@ -10,6 +10,7 @@
 /* ---------- Design tokens (package A): the only place type, spacing and scheme values are defined ---------- */
 :root {
   /* family: Plex Sans for reading, Plex Mono for figures and times, Source Serif 4 for headlines */
+  font-synthesis-weight: none;   /* the figures' font stops at 500: a browser-made bold smears them */
   --font-reading: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", "Noto Sans Arabic", sans-serif;
   --font-head: "Source Serif 4", Georgia, "Times New Roman", "Noto Naskh Arabic", serif;
   --font-data: "IBM Plex Mono", ui-monospace, "SF Mono", Consolas, monospace;

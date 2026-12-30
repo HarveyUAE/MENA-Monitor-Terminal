@@ -90,7 +90,7 @@ try {
     assert.equal(await note.locator('a[href="https://hormuz.data-tracking.net/"]').count(),1);
     await page.click("#chokepointDetails summary");
     assert.deepEqual((await page.locator("#chokepointDetails details li").allInnerTexts()).map(t=>t.replace(/\s+/g," ")).map(t=>t.replace(/Left \d+ \w+/,"Left D")),
-      ["SESTREA Liberia flag, bound for Indonesia (IDBPN). Left D. 1.1m barrels if full","<b>LONG SAIL</b> destination not updated. Left D. 1.0m barrels if full"]);
+      ["SESTREA Liberia flag, bound for Indonesia. Left D. 1.1m barrels","<b>LONG SAIL</b> destination not updated. Left D. 1.0m barrels"]);
     const ports=page.locator('#marketChokepoints table[aria-label="Estimated weekly ship calls at ports"]').first();
     assert.deepEqual((await ports.locator("tr").allInnerTexts()).map(t=>t.replace(/\s+/g," ").trim().toLowerCase()),["port latest week week before usual week in 2025","inside hormuz","jebel ali 39 28 177","red sea","<b>yanbu</b> 0 0 25"]);
     const ways=page.locator("#marketChokepoints .pw-bypass"); await ways.locator("tbody tr").first().waitFor({state:"attached"});
