@@ -1,6 +1,475 @@
 {
- "generated": "2026-12-30T14:01:09Z",
+ "generated": "2026-12-30T15:01:09Z",
  "alerts": [
+  {
+   "key": "16eaaea256",
+   "eventId": "b588991e13",
+   "title": "Vessel Hit by Unknown Projectile off UAE Coast",
+   "theatre": "hormuz",
+   "tag": "Conflict",
+   "countries": [
+    "AE",
+    "GB"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Associated Press",
+     "Jordan News"
+    ],
+    "outlets": 3,
+    "origins": 1,
+    "independentCount": 3,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 3 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-30T11:39:00Z",
+   "updated": "2026-12-30T15:00:01Z",
+   "url": "https://www.jordannews.jo/Section-20/Middle%20East/Vessel-Hit-by-Unknown-Projectile-off-UAE-Coast-60656"
+  },
+  {
+   "key": "05af4d23ab",
+   "eventId": "05af4d23ab",
+   "title": "Yemeni army launches 1.3K+ operations against Houthis",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "YE"
+   ],
+   "severity": 1,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Shafaq News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-30T14:31:01Z",
+   "updated": "2026-12-30T14:57:39Z",
+   "url": "https://shafaq.com/en/Middle-East/Yemeni-army-launches-1-3K-operations-against-Houthis"
+  },
+  {
+   "key": "c356b576f0",
+   "eventId": "c356b576f0",
+   "title": "IDF strikes bus smuggling Hezbollah weapons between Syria, Lebanon near Tripoli",
+   "theatre": "lebanon",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "LB",
+    "LY",
+    "SY"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Jerusalem Post",
+     "The Times of Israel"
+    ],
+    "outlets": 3,
+    "origins": 0,
+    "independentCount": 3,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 3 newsrooms"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-30T14:48:44Z",
+   "updated": "2026-12-30T14:56:21Z",
+   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBsR0ZiQ3ZmeVJPZnVFYVFSM21Ka0lnT0lMUWhPSDZhdDRVTUt0Ym5idkFKSmJVc003VEwzbUFaQnVrQUNCMmtCNFF3WkdyTHBKbnVuQy02TDBRUC1vV256TzZpaGJ6UnlLdVpDOW1R?oc=5"
+  },
+  {
+   "key": "db9896b8c0",
+   "eventId": "db9896b8c0",
+   "title": "Israeli strike said to target bus in northern Lebanon",
+   "theatre": "lebanon",
+   "tag": "Conflict",
+   "countries": [
+    "LB",
+    "IL"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Times of Israel",
+     "Arab News"
+    ],
+    "outlets": 3,
+    "origins": 0,
+    "speaker": "Israeli strike",
+    "independentCount": 3,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to Israeli strike, not independently confirmed"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-30T14:36:53Z",
+   "updated": "2026-12-30T14:53:42Z",
+   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQamtjSUtoTnlxOHhZUlJ2c0R2RnRsVFN3Nm5pUndBbjdlZW1HLW5TNmZMOWVXX1lDZ0tkZ2xiYW5UT0pXV3BFOThlU1kwNVFvNWlMV1RzbXlaNVdmR2FXRm9DYWlpeWJLZXJSUFJSMC0yNVZVdGk5MTd6UjkySXdyZG5aRjljLU15dF85VUdvLUVpWHNLQXR1aDR0a1FLamdl?oc=5"
+  },
+  {
+   "key": "586a734eaa",
+   "eventId": "586a734eaa",
+   "title": "Houthis kill 27 civilians, injure 180 in Yemen’s Taiz in 1 week: Rights group",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "Rights group",
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "State media only",
+    "contestChecked": true,
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "developing",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-30T14:17:42Z",
+   "updated": "2026-12-30T14:52:20Z",
+   "url": "https://www.aa.com.tr/en/middle-east/houthis-kill-27-civilians-injure-180-in-yemen-s-taiz-in-1-week-rights-group/4175957"
+  },
+  {
+   "key": "8928dca48f",
+   "eventId": "8928dca48f",
+   "title": "Tanker hit at Saudi Arabian port",
+   "theatre": "redsea",
+   "tag": "Shipping",
+   "countries": [
+    "SA",
+    "GB",
+    "YE",
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 11,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "France 24",
+     "The National"
+    ],
+    "outlets": 13,
+    "origins": 1,
+    "independentCount": 11,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 11 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-30T03:57:00Z",
+   "updated": "2026-12-30T14:51:17Z",
+   "url": "https://www.france24.com/en/tanker-hit-at-saudi-arabian-port"
+  },
+  {
+   "key": "a72b7c1f63",
+   "eventId": "a72b7c1f63",
+   "title": "Israel returns bodies of 6 gunmen to Syria, weeks after border clash",
+   "theatre": "lebanon",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "SY"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Times of Israel"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-30T14:40:55Z",
+   "updated": "2026-12-30T14:40:55Z",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNejdsYUdielFJaUpSZ0toNXpZeVFmanlUYXYtM3hzMm5GMnF3UGthYkxpMEdKQjRrSzRsR09Uc0N6VWNhNFV4UzhiWk9EcGMzYWpyZ1JjWk1iWm9zcnk2TEJETk5JaFlUM3d2RC1TUE5jcHR5UTl3WUZqQklLZmhEcDFQeHNtekZ6OC1QbUhhZUsyelJFU3FrdEZFcF9XVHpMQUtHVnNMTTNJajV3N0lEVnN0RQ?oc=5"
+  },
+  {
+   "key": "2ded9d4c21",
+   "eventId": "7cba7b588a",
+   "title": "Houthis demand evacuation of Saudi Red Sea ports",
+   "theatre": "redsea",
+   "tag": "Shipping",
+   "countries": [
+    "SA",
+    "YE",
+    "IR",
+    "AE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 7,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Jerusalem Post",
+     "Al Jazeera English"
+    ],
+    "outlets": 8,
+    "origins": 0,
+    "independentCount": 7,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 7 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-29T20:39:00Z",
+   "updated": "2026-12-30T14:27:10Z",
+   "url": "https://splash247.com/houthis-demand-evacuation-of-saudi-red-sea-ports/"
+  },
+  {
+   "key": "370d96b11c",
+   "eventId": "babccfb884",
+   "title": "RSF steps up offensive with drone attacks in eastern and southern Sudan",
+   "theatre": "sudan",
+   "tag": "Conflict",
+   "countries": [
+    "SD"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The National"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-30T14:21:44Z",
+   "updated": "2026-12-30T14:21:44Z",
+   "url": "https://www.thenationalnews.com/news/mena/2026/12/30/rsf-steps-up-offensive-with-drone-attacks-in-eastern-and-southern-sudan/"
+  },
+  {
+   "key": "1c11518677",
+   "eventId": "1c11518677",
+   "title": "Outgoing UN chief urges Houthis to free detained staff as his term ends",
+   "theatre": "redsea",
+   "tag": "Politics",
+   "countries": [
+    "YE"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Arab News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-30T14:13:22Z",
+   "updated": "2026-12-30T14:13:22Z",
+   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNX3lkdHNwM1drc1ltRnBNZVFmTnFoQUJfeHpaR0I5NkQ3WmU4YlFxMG9EX2hPWXZjVkF6LWNhRFpHckdTLVQ5dlF4MEt1NEhSRmE4Qkw0bWNWdjdJTWk5SFVwblRtUjQyZkdCZm43NmxNUzllU0wydUMzZ0pQdy10Z0FmVlBEUkd4Y0F6NW9PUVZFemkxVXhMdzF3YmtubmpxaFBoeDUwZFhOUDFQbS16bXoyUDl3a2c?oc=5"
+  },
+  {
+   "key": "e1c8c4b40e",
+   "eventId": "e1c8c4b40e",
+   "title": "Israeli foreign minister recalls ambassador to UAE over ‘serious trust issue’: Report",
+   "theatre": "levant",
+   "tag": "Politics",
+   "countries": [
+    "AE",
+    "IL"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "State media only",
+    "contestChecked": true,
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-30T14:11:49Z",
+   "updated": "2026-12-30T14:11:49Z",
+   "url": "https://www.aa.com.tr/en/middle-east/israeli-foreign-minister-recalls-ambassador-to-uae-over-serious-trust-issue-report/4175952"
+  },
+  {
+   "key": "9a8d0394b9",
+   "eventId": "9a8d0394b9",
+   "title": "Lebanese President Holds Talks with Saudi Ambassador in Beirut",
+   "theatre": "lebanon",
+   "tag": "Politics",
+   "countries": [
+    "LB",
+    "SA"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Asharq Al-Awsat"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-30T14:11:17Z",
+   "updated": "2026-12-30T14:11:17Z",
+   "url": "https://english.aawsat.com/node/5358518"
+  },
+  {
+   "key": "8ab57f353e",
+   "eventId": "8ab57f353e",
+   "title": "Inside Israel's strikes on two covert military cyber sites in Tehran",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "IR"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "Partisan media only",
+    "contestChecked": true,
+    "label": "Unverified claim · Partisan media only"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-30T14:05:05Z",
+   "updated": "2026-12-30T14:05:05Z",
+   "url": "https://www.iranintl.com/en/202612300501"
+  },
+  {
+   "key": "dcb90fe97a",
+   "eventId": "dcb90fe97a",
+   "title": "Pipelines bypassing Strait of Hormuz provide critical outlets for Middle East crude oil",
+   "theatre": "hormuz",
+   "tag": "Energy",
+   "countries": [
+    "AE",
+    "IQ",
+    "SA"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 0,
+    "partisanOnly": false,
+    "official": true,
+    "confirmers": [
+     "EIA"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Official record"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-30T14:00:00Z",
+   "updated": "2026-12-30T14:00:00Z",
+   "url": "https://www.eia.gov/todayinenergy/detail.php?id=68684"
+  },
   {
    "key": "ea4a341465",
    "eventId": "ea4a341465",
@@ -34,23 +503,22 @@
    "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPSF8zMFBwRVlFMVFjR3RWb1d1MVhRYnpEbjNUYVNDeVY3eHdSaFI3WXpBc2hRSjVjMGM0eXQ2OXpMRTdILTJ6dVpDZzRkcTF2bHpVUUZiWVVfOVRwR0d2d3I3b0dTRUVWYzh6SGw4bHN0bHBnRXRQTTBfLTVXRVg0SFQ3NlAyM0NoTklLa1pUMjRiRHJsNDloeU5uQ3VIZVgzSDRtWC1QUGFaUUVPMUo2RFBCTE5LUmM?oc=5"
   },
   {
-   "key": "eb6d2b37bc",
-   "eventId": "eb6d2b37bc",
-   "title": "Afternoon recap: Hezbollah supporters briefly block roads, clash with commuters; Trump administration opens talks with Cubans after Monday strike",
-   "theatre": "lebanon",
-   "tag": "Conflict",
+   "key": "192f025f82",
+   "eventId": "192f025f82",
+   "title": "Suspected pirates seize fishing vessel off Somalia",
+   "theatre": "nile",
+   "tag": "Shipping",
    "countries": [
-    "LB",
-    "US"
+    "SO"
    ],
-   "severity": 2,
+   "severity": 4,
    "evidence": {
     "status": "reported",
     "newsrooms": 1,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "L'Orient Today"
+     "Lloyd's List"
     ],
     "outlets": 1,
     "origins": 0,
@@ -60,11 +528,43 @@
     "label": "One eligible newsroom"
    },
    "phase": "breaking",
-   "reason": "breaking",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-30T13:47:29Z",
+   "updated": "2026-12-30T13:47:29Z",
+   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQLV9hRERjYzdHbWhZUzAzR1RTTW5nS3JZdnRyWENWQ2hYZWFMQnF3TVotc1BrNEZVbjVHVDB3QkxfSFc1R2tSSjN2ZTMzQlFDRGlYdl84NW01b3I1TzBOQVI2b0pBS0pweWxPVjl1VVJsQkFTSFJkMTZhajZhMVJITkRfRXJPOFlrQnhnYnctNjY?oc=5"
+  },
+  {
+   "key": "43f76454bf",
+   "eventId": "43f76454bf",
+   "title": "Right-wing violence after Netanyahu-backed rallies echoes dark Israel episodes",
+   "theatre": "levant",
+   "tag": "Other",
+   "countries": [
+    "IL"
+   ],
+   "severity": 1,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Reuters"
+    ],
+    "outlets": 2,
+    "origins": 1,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "developing",
+   "reason": "developing",
    "label": "",
-   "first": "2026-12-30T13:48:01Z",
-   "updated": "2026-12-30T13:48:01Z",
-   "url": "https://news.google.com/rss/articles/CBMioAJBVV95cUxQcVRfc01seU5WZDNhbW5mamstVTNJNDRmOEFCeDY3SnlOWHhYZkhYVFlvRm5ySXJCcExkdjQ4eGkzUGRoSWlTMGpWaDZhb3kzcVk3a19RSjAyd1EwV3UzYm8td1Vjck5mZTlTdDQ4bVNtX3pVZlVfRFZPVHl5dC1uU0Viek5kRTJtUGVFbTdhNkRQeUNHV0xkZE5VSUpzOF9BNF9rdTFtQzBXOERXc2tlTEM1eWlmaWEwSTc4VXlvdVpMR2l3aHRNaG43bEtVd05oQmpJd3NPNUtEUDdOZHUtZmF4SGRBYlVxYmdpbjJGZzFPbUhzQml6THNuSWxZN2JOcE83V2tvS19zMVpZbC1iQkJSalJvQXo4UVVsc2NzcVI?oc=5"
+   "first": "2026-12-30T13:17:43Z",
+   "updated": "2026-12-30T13:46:27Z",
+   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPZG92aWVoWXFDZmtMdncxcUxmaWI5NjZaRDVCeUVQS0dtYWozcDRCb2ZsRmhySWdsUzNENWo1ZHA2Z2ZtX3FhX1hLTGFLbTk1Vk5lY1NKSEc0cWFBQl9feU04RlE3Uk9fZ2ZRQ3ZRZ284OXRPWEZra1V2QkF5Qksyc1FobkJyeEhmbnh5bGgyWHhfc1FnZEVySXdtMk9idkFfRE80THV2c0lqMHRCXzFhSHBXLTNIcFM2N2hTc0ktQnp1NGc2OUpEemxYT0o?oc=5"
   },
   {
    "key": "c9a266b4f0",
@@ -102,14 +602,13 @@
    "url": "https://www.jpost.com/middle-east/iran-news/article-919816"
   },
   {
-   "key": "296a040a2b",
-   "eventId": "296a040a2b",
-   "title": "Iraq: Deal to Integrate Kataib Hezbollah in Exchange for Guarantees for Its Leadership",
-   "theatre": "iraq",
-   "tag": "Politics",
+   "key": "0c6222b781",
+   "eventId": "abf7a99b74",
+   "title": "Crude oil falls more than 2% on rising US inventories",
+   "theatre": "gulf",
+   "tag": "Energy",
    "countries": [
-    "IQ",
-    "IR"
+    "US"
    ],
    "severity": 2,
    "evidence": {
@@ -118,10 +617,10 @@
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Asharq Al-Awsat"
+     "Reuters"
     ],
-    "outlets": 1,
-    "origins": 0,
+    "outlets": 3,
+    "origins": 1,
     "independentCount": 1,
     "provenance": true,
     "contestChecked": true,
@@ -130,9 +629,9 @@
    "phase": "developing",
    "reason": "developing",
    "label": "",
-   "first": "2026-12-30T12:06:15Z",
-   "updated": "2026-12-30T13:38:05Z",
-   "url": "https://english.aawsat.com/node/5358507"
+   "first": "2026-12-30T13:09:36Z",
+   "updated": "2026-12-30T13:38:38Z",
+   "url": "https://www.khaleejtimes.com/business/crude-oil-falls-more-than-2-on-rising-us-inventories"
   },
   {
    "key": "b7b17b379d",
@@ -165,40 +664,6 @@
    "first": "2026-12-30T13:33:36Z",
    "updated": "2026-12-30T13:33:36Z",
    "url": "https://www.thenationalnews.com/news/mena/2026/12/30/syria-seizes-huge-haul-of-captagon-pills-and-arrests-suspected-drug-trafficker/"
-  },
-  {
-   "key": "ba42c20760",
-   "eventId": "ba42c20760",
-   "title": "Enemy has no choice but to admit defeat, says IRGC chief",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "US",
-    "IL"
-   ],
-   "severity": 1,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 2,
-    "origins": 0,
-    "speaker": "IRGC chief",
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "Partisan or state media only",
-    "contestChecked": true,
-    "label": "Unverified claim · Partisan or state media only"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-30T12:02:38Z",
-   "updated": "2026-12-30T13:30:46Z",
-   "url": "https://en.irna.ir/news/86363788/Enemy-has-no-choice-but-to-admit-defeat-says-IRGC-chief"
   },
   {
    "key": "d83dd37930",
@@ -366,6 +831,39 @@
    "url": "https://gulfnews.com/world/mena/syrian-policeman-sentenced-to-jail-over-detainees-death-1.500800743"
   },
   {
+   "key": "0a709c0d2c",
+   "eventId": "0a709c0d2c",
+   "title": "Houthis warn 7 Saudi ports to evacuate, putting oil exports at risk",
+   "theatre": "redsea",
+   "tag": "Shipping",
+   "countries": [
+    "SA",
+    "YE"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Al-Monitor"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-30T13:12:09Z",
+   "updated": "2026-12-30T13:12:09Z",
+   "url": "https://www.al-monitor.com/originals/2026/12/houthis-warn-7-saudi-ports-evacuate-putting-oil-exports-risk"
+  },
+  {
    "key": "265a780457",
    "eventId": "265a780457",
    "title": "Coalition Destroys Houthi Workshops for Assembling Ballistic Missile and Drone Components",
@@ -378,19 +876,19 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 5,
+    "newsrooms": 7,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Khaleej Times",
-     "Asharq Al-Awsat"
+     "The National"
     ],
-    "outlets": 6,
+    "outlets": 8,
     "origins": 0,
-    "independentCount": 5,
+    "independentCount": 7,
     "provenance": true,
     "contestChecked": true,
-    "label": "Corroborated by 5 newsrooms"
+    "label": "Corroborated by 7 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
@@ -398,135 +896,6 @@
    "first": "2026-12-29T23:18:30Z",
    "updated": "2026-12-30T13:00:00Z",
    "url": "https://english.aawsat.com/node/5358346"
-  },
-  {
-   "key": "759897f9ac",
-   "eventId": "759897f9ac",
-   "title": "Israeli fire kills Palestinian, injures another in latest Gaza ceasefire violations",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "State media only",
-    "contestChecked": true,
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "breaking",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-30T12:56:38Z",
-   "updated": "2026-12-30T12:56:38Z",
-   "url": "https://www.aa.com.tr/en/middle-east/israeli-fire-kills-palestinian-injures-another-in-latest-gaza-ceasefire-violations/4175861"
-  },
-  {
-   "key": "8dc5e23c29",
-   "eventId": "8dc5e23c29",
-   "title": "Saudi Arabia stocks higher at close of trade; Tadawul All Share up 0.18%",
-   "theatre": "gulf",
-   "tag": "Markets",
-   "countries": [
-    "SA"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Investing.com"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-30T12:56:15Z",
-   "updated": "2026-12-30T12:56:15Z",
-   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOdHVOcmt3SDA4LTM3WXlmRDVPbXhaMWtnNjE0Y3J5VV9OUUNxNW1HZEZxNl9lU25paENWN1lYOGpfUFppaGt5T25TZ1V0WkZxSmFoSTlDd1NPaHZWLWFVaF93S2t3Z3B6c3RHT2JaeFh2UjBZVEZYb01SOHpTeGlQSnpIS3J3b21TcVB4c2EyR2UxWWFFSF9zejdPenFQOTZTaGtKamRjSGNzaklQa25LY3c2dnB4QzJBdGJ6NXpQdjlJcldI?oc=5"
-  },
-  {
-   "key": "50d159f5a9",
-   "eventId": "50d159f5a9",
-   "title": "Travel leads Saudi services exports that reach SR59 billion in Q3 2026",
-   "theatre": "gulf",
-   "tag": "Markets",
-   "countries": [
-    "SA"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Saudi Gazette"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-30T12:55:23Z",
-   "updated": "2026-12-30T12:55:23Z",
-   "url": "https://saudigazette.com.sa/article/667329/saudi-arabia/travel-leads-saudi-services-exports-that-reach-sr59-billion-in-q3-2026"
-  },
-  {
-   "key": "ed4a2fc307",
-   "eventId": "ed4a2fc307",
-   "title": "IRGC boasts Mossad network busted, as rights group warns arrests targeted regime protesters",
-   "theatre": "iran",
-   "tag": "Politics",
-   "countries": [
-    "IL",
-    "IR"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Jerusalem Post"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-30T12:51:13Z",
-   "updated": "2026-12-30T12:51:13Z",
-   "url": "https://www.jpost.com/middle-east/iran-news/article-919825"
   },
   {
    "key": "c90ea4df88",
@@ -546,10 +915,10 @@
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Reuters",
-     "Al Arabiya English"
+     "Al Arabiya English",
+     "Oman Observer"
     ],
-    "outlets": 3,
+    "outlets": 4,
     "origins": 1,
     "speaker": "UKMTO",
     "independentCount": 2,
@@ -562,109 +931,7 @@
    "label": "",
    "first": "2026-12-30T08:48:00Z",
    "updated": "2026-12-30T12:46:28Z",
-   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOWlppOGdCTFpuRGRIY19MYS1DY0Y5eVRkVWlqYm1RZGlkU1hhbkp6Z3k1WUVLMTQ3WjVMVFA5TGJvdHB0MnRVUnZPT2xpakpJLWdKTm5jbjkydUsxNm9raDdNWFQtRldyN1VOV09wMGhFRU1IbGl4d1JuQlJuU2loTTREWjVuMExrN2VoRkgteVNnZUxVekRzY2JtOUNPWkxhN1FrY2M1UW1jdw?oc=5"
-  },
-  {
-   "key": "606e98929a",
-   "eventId": "606e98929a",
-   "title": "Report: Hezbollah protests to escalate after holidays as party rejects proposals",
-   "theatre": "lebanon",
-   "tag": "Politics",
-   "countries": [
-    "LB"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Naharnet"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-30T12:44:22Z",
-   "updated": "2026-12-30T12:44:22Z",
-   "url": "https://www.naharnet.com/stories/en/324751-report-hezbollah-protests-to-escalate-after-holidays-as-party-rejects-proposals"
-  },
-  {
-   "key": "2b40d3e403",
-   "eventId": "2b40d3e403",
-   "title": "Iranian scientist was assassinated by Israel, Tasnim news agency reports",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "IR"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters"
-    ],
-    "outlets": 2,
-    "origins": 1,
-    "speaker": "Tasnim news agency",
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-30T11:51:31Z",
-   "updated": "2026-12-30T12:29:40Z",
-   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPaEV1RkM3YWN3bExZWHBacWJJdTdleThWaWc3dUlmYUQ2Q0dLaUd5ZVA1clhqeE1iRjF5SjRjb0NCUklZRG1Za0hvV0lrd3VwUjktRllucHFtOFl6dW9EWE12U0RkbGtEX0RoMXZFWEZzTlhpTUwzUmhoanBXTzR5SWQycGJkMzROSmdCVGlmXzF1TWh2cmE0Vi1mN2trS0t1LWVnZHJ2TUppZFlqdGt0dGtxWmpkaFpTRGUtWWtUaWg1Zms?oc=5"
-  },
-  {
-   "key": "a3fd2541cf",
-   "eventId": "8928dca48f",
-   "title": "Tanker hit at Saudi Arabian port",
-   "theatre": "redsea",
-   "tag": "Shipping",
-   "countries": [
-    "SA",
-    "GB",
-    "YE",
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 12,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "France 24",
-     "The National"
-    ],
-    "outlets": 13,
-    "origins": 1,
-    "independentCount": 12,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 12 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-29T22:20:24Z",
-   "updated": "2026-12-30T12:19:02Z",
-   "url": "https://www.france24.com/en/tanker-hit-at-saudi-arabian-port"
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNcEVYVnF4c0sxQ3FGY0dnUGtWM0lBby1RTXV2cHhnNkFld2R5Ym1mQzR3d05TN3RPMFdOSEpSYzVnYktJemhEbzFOcXIydFF2TEVKdk1CekpHdy0xUGRtMHZVNDlWeWc4RW1RZ20wLVRuMC13a21Kb0Q4UmpqM0FxOGRvWG9NUFlVU0JQdzc5Rm42d3E5M19naTRqbTRTVG5LM290cU1PQkVRYUNramdsZ21EMmJKd9IBWkFVX3lxTE92OFRrR2t0Skd4NXIzSUZVUWFKdzlwbzhjMjA2UW9WZDNQUWh6WmZsWXJWbVJhR00ySUFRWTk0RG5JQURfUmJFVkVSUm5KWFMxWFFSeTV6Zm5mZw?oc=5"
   },
   {
    "key": "fdbcda44c9",
@@ -703,302 +970,38 @@
    "url": "https://yemenonline.info/special-reports/15091"
   },
   {
-   "key": "a4914ae610",
-   "eventId": "a4914ae610",
-   "title": "Morocco’s House of Councillors Approves Draft Bill to Establish Defense Agency",
-   "theatre": "libya",
+   "key": "2b40d3e403",
+   "eventId": "2b40d3e403",
+   "title": "Iranian scientist was assassinated by Israel, Tasnim news agency reports",
+   "theatre": "iran",
    "tag": "Other",
    "countries": [
-    "MA"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Morocco World News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-30T12:16:32Z",
-   "updated": "2026-12-30T12:16:32Z",
-   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOanNCb1BQVHlVdEltalh5S1duRjJpWkJZaWVTazdNNGpSTGpUUWJ5em5QdElUZVBOajB3Wm5OdmJKRXc2ZnVYdUhKRGFYQm54WnVaTmFpYUtRM2FySEZOTjYyY2dKdjdPUkJnOWFISU9TNWNaX1NueFhfa0pCODQ1RUZPMlZ2SHhSMm91RTdWVldLMDhLdU10ZGJPd1hSUWM2Z1A0NVdrY1dvRGZjU3B0Ql90RXJrQnMyVkpSQTNnOVB1T1JJ?oc=5"
-  },
-  {
-   "key": "df84884a95",
-   "eventId": "df84884a95",
-   "title": "Hezbollah military chief attended engagement party before fatal Israeli strike, report says",
-   "theatre": "lebanon",
-   "tag": "Conflict",
-   "countries": [
     "IL",
-    "LB"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Jerusalem Post"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-30T12:07:21Z",
-   "updated": "2026-12-30T12:07:21Z",
-   "url": "https://www.jpost.com/middle-east/article-919818"
-  },
-  {
-   "key": "b588991e13",
-   "eventId": "b588991e13",
-   "title": "Vessel catches fire after strike off UAE",
-   "theatre": "gulf",
-   "tag": "Conflict",
-   "countries": [
-    "AE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Associated Press",
-     "Naharnet"
-    ],
-    "outlets": 2,
-    "origins": 1,
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 2 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-30T10:12:00Z",
-   "updated": "2026-12-30T11:39:00Z",
-   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOWnBwTVpqbHNWa2I4SVNXMGVMRXR3WVJSUmNrWkdjTmMzSjhTR2lrRGZuaVp2X1VoOFFZYUZ5dUFKcXJPMXp6QURaaTRNcDRUczRMeGhVdHlvY2VGSFZZVW1remZZMFptQkhZV2FQTUFLNHppVlZsMEM5U2p4bXpGYmg0U0pxMUpNdFZj?oc=5"
-  },
-  {
-   "key": "27edee8427",
-   "eventId": "27edee8427",
-   "title": "Iran forces’ gunfire and chases killed 28 Baluch fuel carriers in 2026, rights group says",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "rights group",
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "Partisan media only",
-    "contestChecked": true,
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-30T11:34:51Z",
-   "updated": "2026-12-30T11:34:51Z",
-   "url": "https://www.iranintl.com/en/202612302264"
-  },
-  {
-   "key": "db80a69dd0",
-   "eventId": "db80a69dd0",
-   "title": "Qatar's Cabinet Renews Condemnation Of Iran Over Al Shamal Attack, Reserves Right To Act",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IQ",
-    "IR",
-    "KW",
-    "QA"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Kurdistan24"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-30T10:38:38Z",
-   "updated": "2026-12-30T10:38:38Z",
-   "url": "https://www.kurdistan24.net/en/story/963927/qatars-cabinet-renews-condemnation-of-iran-over-al-shamal-attack-reserves-right-to-act"
-  },
-  {
-   "key": "4998e1000b",
-   "eventId": "4998e1000b",
-   "title": "Iran will keep Hormuz closed and break blockade: Leader’s adviser",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
     "IR"
    ],
    "severity": 5,
    "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "State media only",
-    "contestChecked": true,
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-30T10:33:55Z",
-   "updated": "2026-12-30T10:33:55Z",
-   "url": "https://en.irna.ir/news/86363722/Iran-will-keep-Hormuz-closed-and-break-blockade-Leader-s-adviser"
-  },
-  {
-   "key": "2ded9d4c21",
-   "eventId": "7cba7b588a",
-   "title": "Houthis demand evacuation of Saudi Red Sea ports",
-   "theatre": "redsea",
-   "tag": "Shipping",
-   "countries": [
-    "SA",
-    "YE",
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 6,
+    "status": "reported",
+    "newsrooms": 1,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "The Jerusalem Post",
-     "Al Jazeera English"
+     "Reuters"
     ],
-    "outlets": 7,
-    "origins": 0,
-    "independentCount": 6,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 6 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-29T20:39:00Z",
-   "updated": "2026-12-30T09:44:25Z",
-   "url": "https://splash247.com/houthis-demand-evacuation-of-saudi-red-sea-ports/"
-  },
-  {
-   "key": "576dfbb74d",
-   "eventId": "576dfbb74d",
-   "title": "UKMTO reports a maritime incident near UAE’s Fujairah",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "AE",
-    "GB",
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
     "outlets": 1,
-    "origins": 0,
-    "speaker": "UKMTO",
-    "independentCount": 0,
+    "origins": 1,
+    "speaker": "Tasnim news agency",
+    "independentCount": 1,
     "provenance": true,
-    "sourceScope": "State media only",
     "contestChecked": true,
-    "label": "Unverified claim · State media only"
+    "label": "One eligible newsroom"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-30T09:44:05Z",
-   "updated": "2026-12-30T09:44:05Z",
-   "url": "https://en.mehrnews.com/news/250481/UKMTO-reports-a-maritime-incident-near-UAE-s-Fujairah"
-  },
-  {
-   "key": "109f9512cc",
-   "eventId": "109f9512cc",
-   "title": "Coalition: Air defences intercept, destroy two UAVs launched by terrorist Houthi Militia toward Southern and Western Saudi Arabia",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "Coalition",
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "State media only",
-    "contestChecked": true,
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-30T09:37:07Z",
-   "updated": "2026-12-30T09:37:07Z",
-   "url": "https://news.google.com/rss/articles/CBMimgJBVV95cUxOZ01Ib1ZTNFZBR201Z19ZT183cFE2LXNfR0ZYNHVIdUJqcG5odlBwQjNkSGt1THpQQ0laek95N1IyN2NLdElzQ3cxTVN5OGRhX1VvT0VSVHp6S0Q1aTI4MFliUTBodnk5b0sxLVNjTnlUMFhsWW8tbzJ4bERPMjFkLUx2aXNwNjVnT1FzMi05S2pLQ1VXcmZGcTRjQm1jQi1fZm1vZnJKdHE0ZW80ZE8zUVVrdWNadzViS3I0MVdNLVJWVDNjdGlGVl9TWWNHb2xsemxIWk9lX0FwSlo5Q0FfUFJVdG1US25EY01WSnRvd2JlUmZyRUp4dWJtV3M1RV81WGFmWXFlSUMwaVY5X2ZPdUVTTVpPbjlwdEE?oc=5"
+   "first": "2026-12-30T11:51:31Z",
+   "updated": "2026-12-30T11:51:31Z",
+   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPaEV1RkM3YWN3bExZWHBacWJJdTdleThWaWc3dUlmYUQ2Q0dLaUd5ZVA1clhqeE1iRjF5SjRjb0NCUklZRG1Za0hvV0lrd3VwUjktRllucHFtOFl6dW9EWE12U0RkbGtEX0RoMXZFWEZzTlhpTUwzUmhoanBXTzR5SWQycGJkMzROSmdCVGlmXzF1TWh2cmE0Vi1mN2trS0t1LWVnZHJ2TUppZFlqdGt0dGtxWmpkaFpTRGUtWWtUaWg1Zms?oc=5"
   }
  ]
 }

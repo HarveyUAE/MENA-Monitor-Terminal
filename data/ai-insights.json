@@ -1,87 +1,80 @@
 {
  "version": 1,
- "generatedAt": "2026-12-30T12:31:01Z",
- "expiresAt": "2026-12-30T15:31:01Z",
+ "generatedAt": "2026-12-30T14:30:38Z",
+ "expiresAt": "2026-12-30T17:30:38Z",
  "model": "openai/gpt-6-luna",
  "cards": {
   "watch": {
-   "headline": "Lebanon roadblocks and Iraq militia integration put state control in focus",
+   "headline": "Lebanon’s road closures meet uncertainty over peacekeeping’s next phase",
    "what": {
-    "text": "Anadolu Agency reports Hezbollah supporters blocked roads in Beirut; Iran International reports Iraq is moving to absorb Kataib Hezbollah into state forces.",
+    "text": "On 30 December in Beirut, AP reported Hezbollah supporters closed several major roads. Separately, Arab News quoted a UN official saying Lebanon’s peacekeeping mission was ending without a clear vision of what follows.",
     "refs": [
-     0,
-     2
+     2,
+     0
     ]
    },
    "why": {
-    "text": "If both developments persist, authorities could face harder choices balancing public access and militia integration against escalation with armed factions.",
+    "text": "If road closures recur while the mission’s follow-on remains unclear, movement and security coordination in Lebanon could face added strain.",
     "refs": [
-     0,
-     1
+     2,
+     0
     ]
    },
    "watch": {
-    "text": "Watch for an Iraqi integration decision and any reported reopening of blocked Beirut roads; either would test whether state control is advancing.",
+    "text": "Any public decision on what follows the Lebanon peacekeeping mission would test whether the reported transition uncertainty is narrowing.",
     "refs": [
-     0,
-     2
+     0
     ]
    }
   },
   "markets": {
-   "headline": "Saudi refinery tanker incident keeps shipping-security risks in focus",
+   "headline": "Hormuz bypass pipelines could matter more if Gulf shipping risks persist",
    "what": {
-    "text": "Gulf News reports maritime agencies said drones hit a tanker at a Saudi refinery.",
+    "text": "On 30 December, EIA said pipelines bypassing the Strait of Hormuz provide critical outlets for Middle East crude. Separately, Reuters reported UKMTO relayed a third-party report of a carrier hit east of Fujairah.",
     "refs": [
+     1,
      3
     ]
    },
    "why": {
-    "text": "If incidents and Iran’s warning to South Korea over naval operations near Hormuz heighten operator caution, shipping could face delays or rerouting.",
+    "text": "If shipping-risk reports widen around the Gulf, bypass pipelines could become more important crude outlets; the reports do not establish that flows have been diverted.",
     "refs": [
-     3,
-     4
+     1,
+     3
     ]
    },
    "watch": {
-    "text": "Watch for further maritime-agency incident notices and any reported change or clarification to South Korea’s naval operating area near Hormuz.",
+    "text": "A further UKMTO notice on the carrier or other Gulf traffic would help test whether the shipping exposure is isolated or persists.",
     "refs": [
-     3,
-     4
+     3
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://www.aa.com.tr/en/middle-east/hezbollah-supporters-block-roads-in-lebanese-capital-as-protests-enter-30th-day/4175799",
-   "title": "Hezbollah supporters block roads in Lebanese capital as protests enter 30th day",
-   "publisher": "Anadolu Agency",
-   "publishedAt": "2026-12-30T12:13:51Z"
+   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPWmE5M0ZSbHE0WjRkeGxnQTIwRzI3SUNrdmJROE9QU1RUSHRHbXZMWXlwNEZoLU9CemtiQlgyYnJSNUl5bFI1dy1WaE1zdTFZZ1FQYW1OdTdMX1V4RGxlQ0VoLVpsNkdLVVBpOVl5amNVU0t3X1pwZUlTVEFfcklQaGU1U1ZmTklxNzNsWXlDalNrSzNQUjBzNWRLYTRHRnktTGQ1TUR6alcyTlNQZUE3Mi1xXzB3RXZuNVdacG1mS19oTlhQNUE?oc=5",
+   "title": "Lebanon peacekeeping mission ends ‘without clear vision’ of what follows: UN official",
+   "publisher": "Arab News (via Google News)",
+   "publishedAt": "2026-12-30T14:07:50Z"
   },
   {
-   "url": "https://www.newarab.com/news/iraqs-kataib-hezbollah-faces-leadership-crisis-amid-arrests",
-   "title": "Iraq's Kataib Hezbollah faces leadership crisis amid arrests",
-   "publisher": "The New Arab",
-   "publishedAt": "2026-12-30T12:06:15Z"
+   "url": "https://www.eia.gov/todayinenergy/detail.php?id=68684",
+   "title": "Pipelines bypassing Strait of Hormuz provide critical outlets for Middle East crude oil",
+   "publisher": "EIA",
+   "publishedAt": "2026-12-30T14:00:00Z"
   },
   {
-   "url": "https://www.iranintl.com/en/202612309543",
-   "title": "Iraq moves to absorb Iran-backed Kataib Hezbollah into state forces",
-   "publisher": "Iran International",
-   "publishedAt": "2026-12-30T12:03:17Z"
+   "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNa01scDdoek1zWlFpWm03RjJWUWpZamZQaXp5T2pZc0RpcVNocVZ6VG5tdUlEbzBMLXlUQnhTM29UOERtVHJIT19OeU55WVp0ZzY3eS1NazU5UXVibEdpQ2lqRFJSS3Jlb01HZElrZUhiX0p0NFBuVS01bTA0dE01RlA5VGVTRHNHOEUtWG8yMHlZNDJRZnlVdWliY2lBeFNvUG5Objk5X1gzUjctcU41d3RHTFZQSE1qN3ZCNWxzSGxrY2kxZ3FpME0yQmpFS29RcHhzZQ?oc=5",
+   "title": "Hezbollah supporters close several major Beirut roads in anti-government protest",
+   "publisher": "AP News (via Google News)",
+   "publishedAt": "2026-12-30T13:56:00Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPY2gtQnhoWGJZUTlQdDZ3eFdpX1ZLWnVlLWZ0MV80NVNPQ1h3a3RpOTVYNW15NllveERUcGcyZW0wUG1yQWRRS1dRSTNwc29KdGx3eFhlNmRTVUlTNVJVaFU4X0h1bm5YYTBUOVg0MEdud1lhUzdfcmtPN0l1ZVF2aXE4U1BNMFp3RXhGQVdkR1dOa1E5MWJMVmtlVlZKamJXMnVYSU5CeVphZ9IBvwFBVV95cUxPem1TYlpzR0RhcEdNYUdjTXZsbFlmTmh4eEVQdjBmR3VDeXdYQ0FGREpSZ2xWeWJacUh1X1RHSlhsajV3bW9IWU9SSTBxR1NEQVZldjhNY2tjQXpobGhTcllpV3hxWnBaYXQ1cnFEZ21iMHM4ajZFUjRYTFR6YWZNaTJGbDZGVk5wczNEckxxVVN1WDhCemlETEhSQVRCNVNOM2pqQnl6NXp6QXNFUUVpNDhaZVRCYUtEazR4OGMyWQ?oc=5",
-   "title": "Tanker at Saudi refinery hit by drones: maritime agencies",
-   "publisher": "Gulf News (via Google News)",
-   "publishedAt": "2026-12-30T11:56:12Z"
-  },
-  {
-   "url": "https://www.aljazeera.com/news/2026/12/30/why-iran-has-warned-south-korea-over-naval-operations-near-hormuz?traffic_source=rss",
-   "title": "Why Iran has warned South Korea over naval operations near Hormuz",
-   "publisher": "Al Jazeera English",
-   "publishedAt": "2026-12-30T10:49:17Z"
+   "url": "https://www.al-monitor.com/originals/2026/12/projectile-hits-vehicle-carrier-gulf-oman-ukmto-says",
+   "title": "Projectile hits vehicle carrier in Gulf of Oman, UKMTO says",
+   "publisher": "Al-Monitor",
+   "publishedAt": "2026-12-30T12:46:28Z"
   }
  ]
 }
