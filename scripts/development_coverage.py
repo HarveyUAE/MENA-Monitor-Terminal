@@ -399,7 +399,8 @@ def summary(result):
         data = result[field]
         if data["status"] != "ok":
             lines.append(f"- {field.upper()} unavailable ({data['reason']})")
-        elif field == "ukmto":
+            continue
+        if field == "ukmto":
             lag = data["lag"]["wire"]
             lines.append(f"- UKMTO {data['matched']}/{data['notices']} latest records on wire, {data['ranked']} ranked, "
                          f"{data['pending']} pending, {data['missing']} missing. Median publication to wire observation "

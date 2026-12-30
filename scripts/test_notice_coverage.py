@@ -92,8 +92,10 @@ def test_snapshot_freshness_and_degradation():
     f["coverage"]["providerDegraded"] = False
     s["curatedOnly"] = True
     assert assess(f, s, o, NOW)["ukmto"]["status"] == "unavailable"
-    for field in ("checkedAt", "asOf"):
-        for stamp in ("2026-12-27T12:10:00Z", "2026-12-27T01:00:00Z"):
+    o["warnings"]["asOf"] = "2026-12-26T15:15:00Z"   # NGA dates its list once a day
+    assert assess(f, s, o, NOW)["nga"]["status"] == "ok"
+    for field, old in (("checkedAt", "2026-12-27T01:00:00Z"), ("asOf", "2026-12-26T01:00:00Z")):
+        for stamp in ("2026-12-27T12:10:00Z", old):
             o["warnings"][field] = stamp
             assert assess(f, s, o, NOW)["nga"]["status"] == "unavailable"
             o["warnings"][field] = CHECK

@@ -12,11 +12,13 @@ from urllib.parse import urljoin
 from urllib.request import Request
 from zoneinfo import ZoneInfo
 
+from fetch_feeds import held_news_urls, news_url_allowed
 from safe_http import open_url, read_capped
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "data" / "calendar.json"
 REGIONAL = ROOT / "data" / "calendar-regional.json"
+REPORTED = ROOT / "data" / "calendar-reported.json"   # written by reported_dates.py
 FED = "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
 EIA = "https://www.eia.gov/petroleum/supply/weekly/schedule.php"
 OPEC = "https://www.opec.org/press-releases.html"
@@ -198,6 +200,20 @@ def aramco_osp(today, months=2):
     return rows
 
 
+def reported(path=REPORTED):
+    """Dates that reports on the wire name. A list that cannot be read must not cost the official schedules. A held story's date
+    is dropped here too, because the job that writes the list can fail."""
+    try:
+        holds = held_news_urls()
+        rows = json.loads(path.read_text(encoding="utf-8"))["items"]
+        return [{k: row[k] for k in ("id", "date", "title", "source", "url", "theatre", "context", "status", "relevance")} for row in rows
+                if news_url_allowed({"url": row["url"], "title": row.get("reportTitle")}, holds) and date.fromisoformat(row["date"])]
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:
+        if path.exists():
+            print(f"::warning::Reported dates left out: {type(error).__name__}")
+        return []
+
+
 def collect(now, previous, regional, loader=fetch):
     today = now.astimezone(DUBAI).date()
     checked = now.isoformat(timespec="seconds").replace("+00:00", "Z")
@@ -231,7 +247,7 @@ def collect(now, previous, regional, loader=fetch):
 def main():
     previous = json.loads(OUTPUT.read_text()) if OUTPUT.exists() else {}
     regional = json.loads(REGIONAL.read_text())
-    result = collect(datetime.now(timezone.utc), previous, regional)
+    result = collect(datetime.now(timezone.utc), previous, [*regional, *reported()])
     target = OUTPUT.with_suffix(".tmp")
     target.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     target.replace(OUTPUT)

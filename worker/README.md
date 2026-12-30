@@ -23,6 +23,10 @@ The fast path adds local reporting from Radio Dabanga, Kurdistan24, Naharnet, Sa
 
 On `/wire`, `sources.reachable` counts direct feeds that responded successfully, including empty feeds. `contributingFeeds` counts those returning at least one eligible report. `eligible` counts the combined, deduplicated reports before the display cap. When `omitted` is positive, the 250-row edition retains the most recent report per publisher, then fills the remaining slots by recency. Google News distribution of the same publisher gets no extra slot. Editorial holds are applied after selection. A new edition with only fallback reports appears as degraded in `/health`.
 
+## If the Worker stops
+
+`.github/workflows/backup-schedule.yml` stands in. It asks `/health` whether the Worker still starts the refresh jobs, on its own timer and after every run that GitHub's own schedule starts. If not, it starts what `dispatchRefresh` would have started, asks for the staleness check (which opens the alert and sends the email), and repeats each quarter hour until the Worker is back. After a day in a row it waits for GitHub's schedule to start it again. It needs neither the Worker nor its `GITHUB_TOKEN`. Live headlines from `/wire` and Ask AI do depend on the Worker and are not replaced.
+
 ## Automatic deploys
 
 Add two repository secrets on GitHub (**Settings → Secrets and variables → Actions**): `CLOUDFLARE_API_TOKEN` (Cloudflare → My Profile → API Tokens → Create Token → **Edit Cloudflare Workers** template) and `CLOUDFLARE_ACCOUNT_ID` (shown on the right of Workers & Pages). From then on, every change to `worker/` on `main` is tested and deployed by `.github/workflows/deploy-worker.yml`. The workflow checks the deployed commit revision and that the site's origin can access a recent `/wire` result and query `/wire/search`. If either deployment credential is missing, the workflow reports the missing secret. The worker's own secrets stay in Cloudflare.

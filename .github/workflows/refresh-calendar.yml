@@ -8,6 +8,7 @@ on:
     branches: [main]
     paths:
       - scripts/refresh_calendar.py
+      - scripts/reported_dates.py
       - data/calendar-regional.json
       - .github/workflows/refresh-calendar.yml
 
@@ -18,10 +19,14 @@ concurrency:
   group: refresh-calendar
   cancel-in-progress: false
 
+env:
+  AI_USAGE_DIR: data/ai-usage
+  AI_DAILY_USD: ${{ vars.AI_DAILY_USD || '3' }}  # US dollars a day for all AI work
+
 jobs:
   calendar:
     runs-on: ubuntu-latest
-    timeout-minutes: 4
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -30,13 +35,34 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: "3.12"
+      - name: Read the dates that reports on the wire name
+        # A failure keeps the last list; the official schedules below never wait for it.
+        continue-on-error: true
+        timeout-minutes: 5
+        env:
+          AI_BUDGET_SECONDS: "240"  # below the time limit: a stopped step loses unsaved work
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_ROUTINE_MODELS: ${{ vars.OPENAI_ROUTINE_MODELS }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          AI_ROUTINE_MODELS: ${{ vars.AI_ROUTINE_MODELS }}
+          GEMINI_ROUTINE_MODELS: ${{ vars.GEMINI_ROUTINE_MODELS }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          GEMINI_MODELS: ${{ vars.GEMINI_MODELS }}
+          AI_PROVIDERS: ${{ vars.AI_PROVIDERS }}
+          MENA_HELD_NEWS_URLS: ${{ secrets.MENA_HELD_NEWS_URLS }}
+        run: python scripts/reported_dates.py
       - name: Check published schedules
+        env:
+          MENA_HELD_NEWS_URLS: ${{ secrets.MENA_HELD_NEWS_URLS }}
         run: python scripts/refresh_calendar.py
       - name: Publish calendar
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/calendar.json
+          if [ -f data/calendar-reported.json ]; then git add data/calendar-reported.json; fi
+          if [ -d data/ai-usage ]; then git add data/ai-usage; fi
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Refresh geoeconomic calendar"
           bash scripts/publish_snapshot.sh

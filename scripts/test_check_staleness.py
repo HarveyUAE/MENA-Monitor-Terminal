@@ -304,6 +304,21 @@ def test_the_worker_is_checked_for_stopped_refreshes(monkeypatch):
     assert "does not answer" in cs.worker_checks("https://w.example", NOW)[0][0]
 
 
+def test_a_job_that_keeps_failing_is_reported(tmp_path):
+    path = tmp_path / "jobs.json"
+
+    def found(*results):
+        path.write_text(json.dumps([{"name": "News comparison", "url": "https://x/1", "runs": [{"conclusion": r} for r in results]}]))
+        return cs.job_checks(path)[0]
+    assert "News comparison has failed in each of its last 3 runs" in found("failure", "timed_out", "failure", "success")[0]
+    assert "failed" in found("cancelled", "failure", "skipped", "failure", "failure")[0]
+    assert found("failure", "failure", "success") == found("success", "failure", "failure", "failure") == found("failure", "failure") == []
+    first, later = found("failure", "failure", "failure")[0], "Failing job: News comparison has failed in each of its last 3 runs. See https://x/2"
+    assert cs.problem_key(first) == cs.problem_key(later)   # one email, not one for each new run
+    path.unlink()
+    assert cs.job_checks(path) == ([], ["The recent runs of the jobs could not be read, so a failing job would not show"])
+
+
 def test_feeds_that_answer_but_say_nothing_new(tmp_path):
     day = lambda n: stamp(timedelta(days=n))
     rows = {
