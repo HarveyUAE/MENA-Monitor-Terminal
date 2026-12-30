@@ -203,8 +203,8 @@ def aramco_osp(today, months=2):
 def reported(path=REPORTED):
     """Dates that reports on the wire name. A list that cannot be read must not cost the official schedules. A held story's date
     is dropped here too, because the job that writes the list can fail."""
-    holds = held_news_urls()
     try:
+        holds = held_news_urls()
         rows = json.loads(path.read_text(encoding="utf-8"))["items"]
         return [{k: row[k] for k in ("id", "date", "title", "source", "url", "theatre", "context", "status", "relevance")} for row in rows
                 if news_url_allowed({"url": row["url"], "title": row.get("reportTitle")}, holds) and date.fromisoformat(row["date"])]

@@ -25,7 +25,7 @@ On `/wire`, `sources.reachable` counts direct feeds that responded successfully,
 
 ## If the Worker stops
 
-`.github/workflows/backup-schedule.yml` stands in. It asks `/health` whether the Worker still starts the refresh jobs, on its own timer and after every run that GitHub's own schedule starts. If not, it starts what `dispatchRefresh` would have started, asks for the staleness check (which opens the alert and sends the email), and repeats each quarter hour until the Worker is back, for a day at most in a row. It needs neither the Worker nor its `GITHUB_TOKEN`. Live headlines from `/wire` and Ask AI do depend on the Worker and are not replaced.
+`.github/workflows/backup-schedule.yml` stands in. It asks `/health` whether the Worker still starts the refresh jobs, on its own timer and after every run that GitHub's own schedule starts. If not, it starts what `dispatchRefresh` would have started, asks for the staleness check (which opens the alert and sends the email), and repeats each quarter hour until the Worker is back. After a day in a row it waits for GitHub's schedule to start it again. It needs neither the Worker nor its `GITHUB_TOKEN`. Live headlines from `/wire` and Ask AI do depend on the Worker and are not replaced.
 
 ## Automatic deploys
 

@@ -23,14 +23,14 @@ permissions:
   actions: write
   contents: read
 
-concurrency:
-  group: backup-schedule
-  cancel-in-progress: false
-
 jobs:
   stand-in:
     # The runs that the Worker starts prove that it works.
     if: github.event_name != 'workflow_run' || github.event.workflow_run.event == 'schedule'
+    # On the job, so that a run the line above skips cannot take the place of the next turn.
+    concurrency:
+      group: backup-schedule
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -55,14 +55,14 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: node scripts/backup_dispatch.mjs
       - name: Wait for the next quarter hour, then check again
-        if: steps.worker.outputs.down == 'true'
+        if: ${{ !cancelled() && steps.worker.outputs.down == 'true' }}   # also when GitHub refused the jobs this time
         env:
           GH_TOKEN: ${{ github.token }}
           TURN: ${{ inputs.turn }}
         run: |
           turn=0
           case "$TURN" in ''|*[!0-9]*) ;; *) turn=$((10#$TURN)) ;; esac
-          # A day at most. After that only the schedule above starts it.
+          # A day in a row at most. After that the schedule above has to start it again.
           if [ "$turn" -ge 96 ]; then echo "::warning::Stood in for a day. Waiting for the schedule."; exit 0; fi
           sleep $((900 - $(date -u +%s) % 900 + 20))
           gh workflow run backup-schedule.yml --repo "$GITHUB_REPOSITORY" --ref main -f turn=$((turn + 1))

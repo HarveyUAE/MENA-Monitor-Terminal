@@ -500,7 +500,8 @@ def upcoming(data_dir, now):
     for name in ("calendar.json", "calendar-regional.json"):
         doc = load_json(data_dir / name, {})
         rows += [r for r in (doc if isinstance(doc, list) else doc.get("items") or []) if isinstance(r, dict)]
-    return [{"date": r["date"], "title": r["title"]} for r in sorted(rows, key=lambda r: r.get("date", ""))
+    unsure = lambda r: " (as reported, not confirmed)" if str(r.get("id")).startswith("reported-") else ""
+    return [{"date": r["date"], "title": r["title"] + unsure(r)} for r in sorted(rows, key=lambda r: r.get("date", ""))
             if first <= r.get("date", "") <= last and r.get("title")][:14]
 
 
