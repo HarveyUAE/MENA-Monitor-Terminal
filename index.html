@@ -96,7 +96,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <meta name="mena-worker" content="https://mena-desk.mena-terminal.workers.dev">
 <meta name="mena-turnstile" content="">
 <!-- styles: situation.css map.css base.css terminal.css overlays.css reading.css theatre-guides.css changes.css tv.css compact.css news-nav.css story.css markets.css workspace.css news.css today-dense.css today-hub.css edition.css edition-today.css edition-news.css edition-analysis.css navigation-refine.css pulse.css redesign-news.css redesign-reader.css today-layout.css today-glance.css design-system.css compact-pages.css today-lead.css analysis-pages.css -->
-<link rel="stylesheet" href="site.css?v=c07e8d42">
+<link rel="stylesheet" href="site.css?v=e09b1206">
 <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -271,15 +271,17 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
   </div>
   </div>
 </section>
-<section class="view" data-view="following" id="followingView" hidden>
+<section class="view an-view" data-view="following" id="followingView" hidden>
   <header class="workspace-head">
-    <div class="workspace-title"><p class="section-label">My monitor</p><h1 class="sr-only" tabindex="-1">Watchlist</h1></div>
-    <button class="btn sm" id="followingRefresh" type="button">Refresh</button>
+    <div class="analysis-nav"><p class="section-label">My monitor</p>
+      <nav class="news-modes" aria-label="My monitor sections">
+        <a class="btn sm" id="followingTopicsTab" href="#following" aria-current="page">Watchlist</a>
+        <a class="btn sm" id="followingSavedTab" href="#following/saved">Saved briefings</a>
+        <a class="btn sm" href="#alerts">Alerts<span class="nav-alert-mark" data-nav-badge="alerts" role="img" hidden></span></a>
+      </nav>
+      <button class="btn sm" id="followingRefresh" type="button">Refresh</button></div>
+    <div class="workspace-title"><h1 tabindex="-1" id="followingTitle">Watchlist</h1><p class="an-sub" id="followingSub">What you follow is kept in this browser only. The newest matches also show on Today.</p></div>
   </header>
-  <nav class="following-nav" aria-label="Watchlist sections">
-    <a class="btn sm" id="followingTopicsTab" href="#following">Topics</a>
-    <a class="btn sm" id="followingSavedTab" href="#following/saved">Saved briefings</a>
-  </nav>
   <section class="card" id="watchMatches" aria-label="Watchlist matches" hidden></section>
   <div id="followingContent"></div>
 </section>
@@ -323,16 +325,21 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 
 </section>
 
-<section class="view" data-view="alerts" hidden>
+<section class="view an-view" data-view="alerts" hidden>
   <header class="workspace-head">
-    <div class="workspace-title"><p class="section-label">My monitor</p><h1 class="sr-only" tabindex="-1">Alerts</h1></div><div class="acts workspace-actions"><button class="btn" id="alDigest">Copy digest</button><span id="notifyBox"></span></div>
+    <div class="analysis-nav"><p class="section-label">My monitor</p>
+      <nav class="news-modes" aria-label="My monitor sections">
+        <a class="btn sm" href="#following">Watchlist</a>
+        <a class="btn sm" href="#following/saved">Saved briefings</a>
+        <a class="btn sm" href="#alerts" aria-current="page">Alerts<span class="nav-alert-mark" data-nav-badge="alerts" role="img" hidden></span></a>
+      </nav></div>
+    <div class="workspace-title"><h1 tabindex="-1" id="alertTitle">Alerts</h1><p class="an-sub" id="alertSub"></p></div><div class="acts workspace-actions"><button class="btn sm" id="alDigest">Copy digest</button><span id="notifyBox"></span></div>
   </header>
   <div class="grid">
-    <div class="card c12" id="pendingReports" hidden><div class="ch"><h2>Awaiting verification</h2></div>
-    <div class="pad"><p class="mute">Serious claims from the past six hours. These do not trigger notifications or change scores here.</p><ul class="list"></ul></div></div>
-    <div class="card c7" data-desk="alerts"><div class="ch"><h2>Rules</h2><p id="alertCount" role="status"></p><select class="btn sm" id="alertFilter" aria-label="Filter rules"><option value="all">All rules</option><option value="on">Breached</option><option value="local">My rules</option><option value="missing">Paused / no data</option></select></div><ul class="list" id="alertList"></ul></div>
-    <div class="card c5"><div class="ch"><h2>Keyword watchlist</h2><span class="mute">Stories · 24h</span></div><ul class="list" id="kwList"></ul><form class="pad" id="kwForm" style="display:flex;gap:8px;border-top:1px solid var(--line)"><input id="kwIn" type="text" placeholder="Add a term, e.g. OFAC" aria-label="Keyword" style="flex:1"><button class="btn" type="submit">Add</button></form></div>
-    <div class="card c7"><div class="ch"><h2>Add a rule</h2></div><form class="pad" id="alertForm" style="display:grid;gap:8px"><label>Metric<br><select id="afMetric" style="width:100%"></select></label><div id="afCur" class="mute"></div><div class="af-row"><label>When<br><select id="afOp"><option value=">">above</option><option value=">=">at or above</option><option value="<">below</option><option value="<=">at or below</option></select></label><label>Value<br><input id="afVal" type="number" step="any" required style="width:100%"></label></div><button class="btn pri" type="submit">Add rule</button><p class="note" id="afNote">Only editors can change shared rules.</p></form></div>
+    <div class="card c7" data-desk="alerts"><div class="ch"><h2>Rules</h2><small id="alertCount" role="status"></small><select class="btn sm" id="alertFilter" aria-label="Filter rules"><option value="all">All rules</option><option value="on">Breached</option><option value="local">My rules</option><option value="missing">Paused or no data</option></select></div><ul class="list" id="alertList"></ul></div>
+    <div class="card c5"><div class="ch"><h2>Words you watch</h2><small>Stories in 24 hours</small></div><ul class="list" id="kwList"></ul><form class="pad" id="kwForm" style="display:flex;gap:8px;border-top:1px solid var(--line)"><input id="kwIn" type="text" placeholder="Add a term, e.g. OFAC" aria-label="Keyword" style="flex:1"><button class="btn" type="submit">Add</button></form></div>
+    <div class="card c7"><div class="ch"><h2>Add a rule</h2></div><form class="pad" id="alertForm" style="display:grid;gap:8px"><label>Metric<br><select id="afMetric" style="width:100%"></select></label><div id="afCur" class="mute"></div><div class="af-row"><label>When<br><select id="afOp"><option value=">">above</option><option value=">=">at or above</option><option value="<">below</option><option value="<=">at or below</option></select></label><label>Value<br><input id="afVal" type="number" step="any" required style="width:100%"></label></div><button class="btn" type="submit">Add rule</button><p class="note" id="afNote">Only editors can change shared rules.</p></form></div>
+    <div class="card c12" id="pendingReports" hidden><div class="ch"><h2>Serious claims not yet confirmed</h2><small>Past six hours. They set off no alert and change no score here.</small></div><ul class="list"></ul></div>
   </div>
 </section>
 
@@ -729,23 +736,23 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
   <ul class="note source-notes" id="countryDates" aria-label="Sources and dates"></ul></div>
 </section>
 
-<section class="view" data-view="method" hidden>
+<section class="view an-view" data-view="method" hidden>
   <header class="workspace-head">
-    <div class="workspace-title"><p class="section-label">Methodology</p><h1 class="sr-only" id="methodHeading" tabindex="-1">Methodology</h1></div>
-    <nav class="workspace-subnav" aria-label="Methodology views"><a class="btn sm" href="#method" aria-current="page">Standards</a><a class="btn sm" href="#method/freshness">Data freshness</a><a class="btn sm" href="#method/sources">Sources</a><a class="btn sm" href="#method/about">About</a><a class="btn sm" href="trust/">Publisher coverage ↗</a><a class="btn sm" href="#review" id="privateReviewLink" hidden>Feedback notes</a></nav>
+    <div class="analysis-nav"><p class="section-label">Methodology</p><nav class="workspace-subnav news-modes" aria-label="Methodology views"><a class="btn sm" href="#method" aria-current="page">Rules</a><a class="btn sm" href="#method/freshness">Data freshness</a><a class="btn sm" href="#method/sources">Sources</a><a class="btn sm" href="#method/about">About</a><a class="btn sm" href="trust/">Publishers ↗</a><a class="btn sm" href="#review" id="privateReviewLink" hidden>Feedback notes</a></nav></div>
+    <div class="workspace-title"><h1 id="methodHeading" tabindex="-1">Every level, score and forecast here follows a written rule.</h1><p class="an-sub" id="methodSub"></p></div>
   </header>
   <section class="card about-card" id="aboutCard" aria-labelledby="aboutTitle">
-    <div class="ch"><h2 id="aboutTitle">About MENA Monitor</h2></div>
+    <div class="ch"><h2 id="aboutTitle">What this is and who runs it</h2></div>
     <div class="about-body">
-      <p><b>MENA Monitor</b> is a free, independent monitor of Gulf and wider Middle East risk. It keeps a dated position on 11 theatres and 20 economies, with scenarios, signposts and the market moves that follow, built only from public sources. It is not investment advice or a credit rating.</p>
+      <p><b>What it holds.</b> It keeps a dated position on 11 theatres and 20 economies, with scenarios, signposts and the market moves that follow, built only from public sources. It is not investment advice or a credit rating.</p>
       <p><b>Who runs it.</b> It is maintained by the owner of the <a href="https://github.com/HarveyUAE/MENA-Monitor-Terminal" rel="noopener">public GitHub repository</a>, where every change to the code and the rules is recorded. Analysis, scores and briefs are written by an automated pipeline from cited sources and are not reviewed by a person before they publish.</p>
       <p><b>How often it updates.</b> Headlines about every 15 minutes, regional levels every four hours, scenarios about daily, country scores every five days, and market data several times a day. Each figure shows its own date, and the Data freshness table flags anything late.</p>
-      <p><b>How levels are set.</b> Each theatre takes the highest level whose written criterion is met, on dated reporting from a well-graded source or two independent ones. Only events inside the theatre count, and a level comes down after 5 days without its criterion. <a href="#method">Theatre levels</a> lists every criterion.</p>
+      <p><b>How levels are set.</b> Each theatre takes the highest level whose written criterion is met, on dated reporting from a well-graded source or two independent ones. Only events inside the theatre count, and a level comes down after 5 days without its criterion. <a href="#method">Rules</a> lists every criterion.</p>
       <p><b>Follow it.</b> <a href="feed.xml">Atom feed</a> of material events and the daily brief, for any feed reader.</p>
     </div>
   </section>
   <details class="card dcard" id="dataUpdates">
-    <summary class="ch"><h2>Data freshness</h2></summary>
+    <summary class="ch"><h2>Every data set</h2></summary>
     <section class="pad" aria-labelledby="dataHealthHeading">
       <h3 id="dataHealthHeading">Data health center</h3>
       <p>Review coverage, successful checks and the evidence behind current assessments.</p>
@@ -756,8 +763,9 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
         <tbody id="dataUpdateRows"></tbody></table>
     </div>
   </details>
-  <div class="mgrid workspace-grid" id="methodStandards">
-    <div class="card" id="lvdefs"><div class="ch"><h2>Theatre levels</h2><p>What each 1–5 level means</p></div><table class="mtable"><thead><tr><th>Level</th><th>Criterion</th></tr></thead><tbody id="lvDefT"></tbody></table><ul class="note" style="padding:6px 16px 12px 32px;margin:0;display:grid;gap:4px">
+  <div id="methodStandards">
+    <div class="card" id="lvdefs"><div class="ch"><h2>Risk level, 1 to 5</h2><small>The highest criterion met</small></div><table class="an-table mt-levels"><thead><tr><th scope="col">Level</th><th scope="col">What has to be true</th></tr></thead><tbody id="lvDefT"></tbody></table></div>
+    <details class="card dcard"><summary class="ch"><h2>How the risk level is set, raised and lowered</h2></summary><ul class="mt-rules">
 <li><b>Highest criterion met.</b> One criterion is enough; a theatre takes the highest level whose criterion is met.</li>
 <li><b>Evidence.</b> The criterion must rest on dated reporting with at least one source graded B3 or better, or two independent sources. Partisan or state media alone cannot raise a level.</li>
 <li><b>Event severity.</b> Routine, Notable, Significant, Serious and Critical describe one event. Theatre levels describe the broader situation. The last change can predate an unchanged review.</li>
@@ -769,17 +777,17 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <li><b>Ship counts.</b> Theatre levels, chokepoint reviews and projections also weigh trackers’ estimates of ships, oil, gas and Fujairah loadings. These see only part of the traffic, so none of these moves on them alone.</li>
 <li><b>Coming down.</b> A level is lowered only after its criterion has not been met for 5 days, so one quiet day does not reset it.</li>
 <li><b>Markers.</b> ▲/▼ direction of the last level change on Today or latest review in Theatres · Risk alert: credible risk of moving up within about 30 days · Resolution opportunity: credible chance of moving down · ◎ Convergence: three or more distinct, sourced event types (for example military, maritime, energy, diplomatic) in the last 24 hours · ◇ Structural: previous assessment retained until sufficient evidence is available · Change badge: the level moved.</li>
-</ul><div id="lvShadow" style="padding:0 16px 12px" hidden></div><div id="scShadow" style="padding:0 16px 12px" hidden></div></div>
-    <div class="card"><div class="ch"><h2>Words of estimative probability</h2><p>ICD 203; lower bound inclusive</p></div><table class="mtable"><thead><tr><th>Term</th><th>Range</th></tr></thead><tbody id="wepT"></tbody></table></div>
-    <div class="card"><div class="ch"><h2>Analytic confidence</h2></div><table class="mtable"><tbody>
+</ul><div id="lvShadow" class="pad" hidden></div></details>
+    <details class="card dcard"><summary class="ch"><h2>What the probability words mean</h2><small>ICD 203; the lower bound is included</small></summary><table class="an-table"><thead><tr><th>Term</th><th>Range</th></tr></thead><tbody id="wepT"></tbody></table></details>
+    <details class="card dcard"><summary class="ch"><h2>What high, moderate and low confidence mean</h2></summary><table class="an-table"><tbody>
       <tr><td><span class="conf high"><i><b></b><b></b><b></b></i>High</span></td><td>High-quality, corroborated information from several independent sources; little room for a reasonable alternative view.</td></tr>
       <tr><td><span class="conf moderate"><i><b></b><b></b><b></b></i>Moderate</span></td><td>Credibly sourced and plausible but not fully corroborated, or open to a reasonable alternative interpretation.</td></tr>
-      <tr><td><span class="conf low"><i><b></b><b></b><b></b></i>Low</span></td><td>Scant, questionable or fragmented information, or logic resting on significant assumptions.</td></tr></tbody></table></div>
-    <div class="card"><div class="ch"><h2>Evidence grading</h2><p>Admiralty-style, set per publisher</p></div><table class="mtable"><thead><tr><th>Source reliability</th><th>Usual credibility of its reports</th></tr></thead><tbody>
-      <tr><td><b>A</b> Completely reliable</td><td><b>1</b> Confirmed by other sources</td></tr><tr><td><b>B</b> Usually reliable</td><td><b>2</b> Probably true</td></tr><tr><td><b>C</b> Fairly reliable</td><td><b>3</b> Possibly true</td></tr><tr><td><b>D</b> Not usually reliable</td><td><b>4</b> Doubtful</td></tr><tr><td><b>E</b> Unreliable</td><td><b>5</b> Improbable</td></tr><tr><td><b>F</b> Cannot be judged</td><td><b>6</b> Cannot be judged</td></tr></tbody></table><p class="note" style="padding:0 16px 12px">Each publisher has one grade, and its reports carry it. The credibility of a single report is not assessed, so an official notice marked A1 has not necessarily been confirmed elsewhere. Rules: official data and top wires usually A–B; Tier-1 wires resolved via Google News (Reuters, AP, Bloomberg, FT, etc.) graded B3; uncorroborated aggregators and newsletters capped at C3; partisan or state media labelled and capped at C.</p></div>
-    <div class="card"><div class="ch"><h2>Score anchors</h2><p>Each dimension, 1–10</p></div><table class="mtable"><tbody id="anchorT"></tbody></table><p class="note" style="padding:0 16px 12px" id="weightNote"></p><p class="note" style="padding:0 16px 12px">The risk level on Today is not one of these scores. It is the 1 to 5 theatre level, rated for each country in the same review. A theatre of several countries takes the highest level among them. “The worst case most likely to reach it” is the bad outcome with the highest probability among the scenario sets that bear on that country. Ship attacks are UKMTO notices of type Attack; one without a published position is counted but not drawn. A strike on land is placed at the town its headline names.</p></div>
-    <div class="card"><div class="ch"><h2>Chokepoint status ladder</h2></div><table class="mtable"><tbody><tr><td><b>Open</b></td><td>Commercial traffic near normal; no attacks on transiting ships in 30 days; standard insurance.</td></tr><tr><td><b>Conditional</b></td><td>Traffic flows with material conditions: escorts, partial rerouting, elevated war-risk premiums or sporadic attacks.</td></tr><tr><td><b>Restricted</b></td><td>Traffic well below normal on the main source (over 50% down), repeated attacks on transiting ships, insurers advising essential voyages only.</td></tr><tr><td><b>Closed</b></td><td>No regular commercial transits for 7+ days, or a formal closure or blockade enforced.</td></tr></tbody></table><p class="note" style="padding:0 16px 12px">Each "criteria met" item links to its source. Transit counts are compared only with the same source's own baseline. Every page uses these four words, from the same daily review.</p></div>
-    <div class="card"><div class="ch"><h2>Updates and sources</h2></div><table class="mtable"><tbody>
+      <tr><td><span class="conf low"><i><b></b><b></b><b></b></i>Low</span></td><td>Scant, questionable or fragmented information, or logic resting on significant assumptions.</td></tr></tbody></table></details>
+    <details class="card dcard"><summary class="ch"><h2>How sources are graded</h2><small>Admiralty-style, set per publisher</small></summary><table class="an-table"><thead><tr><th>Source reliability</th><th>Usual credibility of its reports</th></tr></thead><tbody>
+      <tr><td><b>A</b> Completely reliable</td><td><b>1</b> Confirmed by other sources</td></tr><tr><td><b>B</b> Usually reliable</td><td><b>2</b> Probably true</td></tr><tr><td><b>C</b> Fairly reliable</td><td><b>3</b> Possibly true</td></tr><tr><td><b>D</b> Not usually reliable</td><td><b>4</b> Doubtful</td></tr><tr><td><b>E</b> Unreliable</td><td><b>5</b> Improbable</td></tr><tr><td><b>F</b> Cannot be judged</td><td><b>6</b> Cannot be judged</td></tr></tbody></table><p class="note">Each publisher has one grade, and its reports carry it. The credibility of a single report is not assessed, so an official notice marked A1 has not necessarily been confirmed elsewhere. Rules: official data and top wires usually A–B; Tier-1 wires resolved via Google News (Reuters, AP, Bloomberg, FT, etc.) graded B3; uncorroborated aggregators and newsletters capped at C3; partisan or state media labelled and capped at C.</p></details>
+    <details class="card dcard"><summary class="ch"><h2>What the country scores mean</h2><small>Each dimension, 1–10</small></summary><table class="an-table"><tbody id="anchorT"></tbody></table><p class="note" id="weightNote"></p><p class="note">The risk level on Today is not one of these scores. It is the 1 to 5 level, rated for each country in the same review. A theatre of several countries takes the highest level among them. “The worst case most likely to reach it” is the bad outcome with the highest probability among the scenario sets that bear on that country. Ship attacks are UKMTO notices of type Attack; one without a published position is counted but not drawn. A strike on land is placed at the town its headline names.</p></details>
+    <details class="card dcard"><summary class="ch"><h2>Strait status: open, conditional, restricted, closed</h2></summary><table class="an-table"><tbody><tr><td><b data-ladder="Open">Open</b></td><td>No attacks on ships in the passage itself in 30 days, and standard insurance. Traffic can still be well below its old level when owners avoid the wider route, as at Suez.</td></tr><tr><td><b data-ladder="Conditional">Conditional</b></td><td>Traffic flows with material conditions: escorts, partial rerouting, elevated war-risk premiums or sporadic attacks.</td></tr><tr><td><b data-ladder="Restricted">Restricted</b></td><td>Repeated attacks on ships in the passage, insurers advising essential voyages only, and traffic more than half below normal on the main source. A fall in traffic alone is not enough.</td></tr><tr><td><b data-ladder="Closed">Closed</b></td><td>No regular commercial transits for 7+ days, or a formal closure or blockade enforced.</td></tr></tbody></table><p class="note">Each "criteria met" item links to its source. Transit counts are compared only with the same source's own baseline. Every page uses these four words, from the same daily review.</p></details>
+    <details class="card dcard"><summary class="ch"><h2>Updates, sources and limits</h2></summary><table class="an-table"><tbody>
       <tr><td><b>News and events</b></td><td>Automated collection runs throughout the day. The News and Situation views show when their feeds were last checked. Market indicators show the date of the underlying observation.</td></tr>
       <tr><td><b>Developments</b></td><td>Reports are grouped by event. Government transitions, elections, ceasefire diplomacy and policy-rate decisions also use the jurisdiction, event type and stage. Ranking weighs severity, distinct reporting sources and freshness, counted from both the newest report and the last thing that happened. Sourced consequence paths show indicators to watch and conditional effects.</td></tr>
       <tr><td><b>Assessments</b></td><td>Briefs, scenario probabilities and country scores carry their own assessment dates. AI-assisted analysis links to its supporting reports.</td></tr>
@@ -792,10 +800,10 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
       <tr><td><b>Scenarios</b></td><td>Probability words follow ICD 203. Probabilities are judgments, updated as signposts change. Trend lines show the last 10 assessments.</td></tr>
       <tr><td><b>Exposure</b></td><td>Events are matched on country tags, otherwise on country names and profile keywords. Fiscal breakevens are annual projections; outcomes also depend on volumes, realised prices, non-oil revenue and spending.</td></tr>
       <tr><td><b>Live TV</b></td><td>Today starts muted, using the broadcaster’s direct stream where available or YouTube’s privacy-enhanced player. The TV wall loads players on request and offers optional direct streams. Broadcaster lead stories are captured at each refresh; Arabic headlines are translated automatically.</td></tr>
-      <tr><td><b>Your data</b></td><td>Watchlist, alerts, keywords, saved briefings and notes are stored only in this browser.</td></tr></tbody></table></div>
+      <tr><td><b>Your data</b></td><td>Watchlist, alerts, keywords, saved briefings and notes are stored only in this browser.</td></tr></tbody></table></details>
   </div>
-  <details class="card dcard" id="feedCard" style="margin-top:16px"><summary class="ch"><h2>Feed audit</h2><p id="feedSum"></p></summary><div class="scroll" tabindex="0" role="region" aria-label="Feed audit" style="max-height:340px"><table class="t" id="feedTable"></table></div><p class="note" style="padding:0 16px 12px" id="feedX"></p></details>
-  <details class="card market-detail" id="marketSourceDirectory"><summary>Source directory</summary>
+  <details class="card dcard" id="feedCard"><summary class="ch"><h2>Feed audit</h2><p id="feedSum"></p></summary><div class="scroll" tabindex="0" role="region" aria-label="Feed audit" style="max-height:340px"><table class="t" id="feedTable"></table></div><p class="note" style="padding:0 16px 12px" id="feedX"></p></details>
+  <details class="card dcard" id="marketSourceDirectory"><summary class="ch"><h2>Every source</h2></summary>
     <p class="pad"><a href="#signals">Open sources</a> lists public accounts, investigations, humanitarian reporting and the last successful check for each feed.</p>
     <p class="pad">Sanctions list changes and navigation warnings are read from the official files with code from <a href="https://github.com/HarveyUAE/MENA-Monitor-Terminal/tree/main/third_party/worldmonitor" target="_blank" rel="noopener">World Monitor</a>, used under AGPL-3.0. Listed ships near Hormuz are matched by IMO or radio number against the US and UK lists, never by name alone. Some crossing matches come from <a href="https://www.opensanctions.org/" target="_blank" rel="noopener">OpenSanctions</a> (CC BY-NC 4.0, non-commercial) through hormuz.data-tracking.net and are shown only when they can be tied to one official entry.</p>
   <div class="source-tools">
@@ -807,30 +815,30 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
   </details>
 </section>
 
-<section class="view" data-view="ask" hidden>
+<section class="view an-view" data-view="ask" hidden>
   <header class="workspace-head">
-    <div class="workspace-title"><h1 tabindex="-1">Ask AI about the region</h1><p>AI answers from public sources. Do not enter confidential information.</p></div>
+    <div class="analysis-nav"><p class="section-label">Ask AI</p></div>
+    <div class="workspace-title"><h1 tabindex="-1">Ask about the region and get an answer with its sources.</h1><p class="an-sub">Written by AI from the public sources on this site, with no human review. Do not enter confidential information.</p></div>
   </header>
   <div class="grid">
     <div class="card ask c8">
+      <div class="ch"><h2 id="aqLabel">Your question</h2><small id="aCount"></small><button class="btn sm" id="aNew">Clear</button></div>
+      <div class="ask-body">
+      <textarea id="aq" maxlength="1000" aria-labelledby="aqLabel" aria-describedby="aCount" placeholder="Ask about an economy, a market or a development"></textarea>
       <div class="ask-tools">
-        <select class="btn sm" id="presets" aria-label="Example questions"><option value="">Example questions</option></select>
-        <button class="btn sm" id="aNew">New question</button>
-        <span class="mute" id="aCount"></span>
-      </div>
-      <textarea id="aq" maxlength="1000" aria-label="Question about the region" aria-describedby="aCount" placeholder="Ask about an economy, market or development">How would a further month of Hormuz restrictions transmit to GCC fiscal balances, Asian importers and Egypt?</textarea>
-      <div class="ask-tools">
-        <button class="btn pri" id="ago" aria-keyshortcuts="Control+Enter Meta+Enter">Ask a question</button>
+        <button class="btn" id="ago" aria-keyshortcuts="Control+Enter Meta+Enter">Ask a question</button>
         <button class="btn" id="aStop" hidden>Stop</button>
         <button class="btn" id="aCopy" hidden>Copy</button>
         <button class="btn" id="aSave" hidden>Save as note</button>
       </div>
+      <div class="ask-examples" id="presets" role="group" aria-label="Example questions"></div>
       <p class="note" id="astate" role="status"></p>
       <div class="out" id="aout" hidden></div><details id="aBands" hidden><summary>How to read forecast probabilities</summary>
       <p class="note">These ranges describe scenario judgments. Confidence describes the evidence. Historical calibration has not been established.</p>
       <p class="note" id="aBandTerms"></p><a href="#method">Methodology</a></details><div id="aRefs"></div>
+      </div>
     </div>
-    <div class="card c4"><div class="ch"><h2>My notes</h2><span class="mute" id="noteCount"></span></div>
+    <div class="card c4"><div class="ch"><h2>My notes</h2><small id="noteCount"></small></div>
       <input type="search" id="noteQuery" aria-label="Search saved notes" placeholder="Search saved answers" hidden>
       <ul class="list" id="notes"></ul></div>
   </div>
@@ -934,7 +942,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <link rel="preload" href="taxonomy.js?v=11ff3a3f" as="script">
 <link rel="preload" href="terminal-flow.js?v=9fe829bb" as="script">
 <link rel="preload" href="english-coverage.js?v=8c613f1a" as="script">
-<link rel="preload" href="changes.js?v=17baed07" as="script">
+<link rel="preload" href="changes.js?v=3c7c57b7" as="script">
 <link rel="preload" href="events.js?v=80fe550f" as="script">
 <link rel="preload" href="implications.js?v=041639d7" as="script">
 <link rel="preload" href="tv.js?v=019f5a64" as="script">
@@ -961,7 +969,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <link rel="preload" href="research-citations.js?v=0d0d427d" as="script">
 <link rel="preload" href="issue-dossiers.js?v=d40e3850" as="script">
 <link rel="preload" href="forecast-audit.js?v=a8f46f50" as="script">
-<link rel="preload" href="following.js?v=9790a232" as="script">
+<link rel="preload" href="following.js?v=4c87b1fe" as="script">
 <link rel="preload" href="market-chart.js?v=fa30c90e" as="script">
 <link rel="preload" href="ask-evidence.js?v=b8051a03" as="script">
 <link rel="preload" href="scenario-review.js?v=23ba4f29" as="script">
@@ -973,7 +981,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <link rel="preload" href="map-data.js?v=fc071ce5" as="script">
 <link rel="preload" href="map.js?v=52afd7b1" as="script">
 <link rel="preload" href="today-hub.js?v=d1659875" as="script">
-<link rel="preload" href="page-answers.js?v=5073fc0c" as="script">
+<link rel="preload" href="page-answers.js?v=e8acfe9a" as="script">
 <link rel="preload" href="today-more.js?v=41915ff3" as="script">
 <link rel="preload" href="start-view.js?v=20034652" as="script">
 <link rel="preload" href="situation-map.js?v=ecc0688f" as="script">
@@ -998,7 +1006,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <script src="taxonomy.js?v=11ff3a3f"></script>
 <script src="terminal-flow.js?v=9fe829bb"></script>
 <script src="english-coverage.js?v=8c613f1a"></script>
-<script src="changes.js?v=17baed07" defer onerror="this.remove()"></script>
+<script src="changes.js?v=3c7c57b7" defer onerror="this.remove()"></script>
 <script src="events.js?v=80fe550f" defer onerror="this.remove()"></script>
 <script src="implications.js?v=041639d7" defer onerror="this.remove()"></script>
 <script src="tv.js?v=019f5a64" defer onerror="this.remove()"></script>
@@ -1025,7 +1033,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <script src="research-citations.js?v=0d0d427d"></script>
 <script src="issue-dossiers.js?v=d40e3850"></script>
 <script src="forecast-audit.js?v=a8f46f50"></script>
-<script src="following.js?v=9790a232"></script>
+<script src="following.js?v=4c87b1fe"></script>
 <script src="market-chart.js?v=fa30c90e"></script>
 <script src="ask-evidence.js?v=b8051a03"></script>
 <script src="scenario-review.js?v=23ba4f29"></script>
@@ -1037,7 +1045,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <script src="map-data.js?v=fc071ce5"></script>
 <script src="map.js?v=52afd7b1"></script>
 <script src="today-hub.js?v=d1659875"></script>
-<script src="page-answers.js?v=5073fc0c"></script>
+<script src="page-answers.js?v=e8acfe9a"></script>
 <script src="today-more.js?v=41915ff3"></script>
 <script src="start-view.js?v=20034652" defer onerror="this.remove()"></script>
 <script src="situation-map.js?v=ecc0688f" defer></script>
@@ -1259,7 +1267,7 @@ function renderNav(){
       if(!group.sections||group.home==="wires")continue;
       for(const [id] of group.sections){
         const header=document.querySelector(`.view[data-view="${id}"] > .workspace-head`);
-        if(!header)continue;
+        if(!header||header.querySelector(":scope > .analysis-nav"))continue;   // Markets, News and My monitor carry their own bar
         if(group.home==="scenarios"){
           const row=document.createElement("div");
           row.className="analysis-nav";
@@ -1380,7 +1388,18 @@ function drawOpened(view){
   });
   failed.forEach(draw=>undrawn.get(view).add(draw));
 }
-let routedView;
+let routedView,methodSection="",lateData=null;
+/* The title of each part of the methodology says what the part shows. */
+function methodHead(){
+  const total=typeof S==="undefined"?0:S.reduce((n,[,list])=>n+list.length,0);
+  const [title,sub]={
+    about:["MENA Monitor is a free, independent monitor of Gulf and wider Middle East risk.","Public sources only. Not investment advice or a credit rating."],
+    freshness:[!lateData?"Data freshness":lateData.late.length?`${lateData.total-lateData.late.length} of ${lateData.total} data sets are on time; ${lateData.late.length===1?lateData.late[0]+" is late":lateData.late.length+" are late"}.`:`All ${lateData.total} data sets are on time.`,"Each data set, when it was last published or checked, and how often it should be."],
+    sources:[total?`${total} sources, by the part of the monitor they feed.`:"Source directory","Every publisher, data set and official record the monitor reads."],
+    "":["Every level, score and forecast here follows a written rule.","Levels rest on dated reports, forecasts use fixed probability words, and an automated pipeline applies the rules without a person checking each result."]
+  }[methodSection];
+  $("methodHeading").textContent=title;$("methodSub").textContent=sub;
+}
 function route(){
   letGo?.();   // no earlier link may move the page once the reader has gone elsewhere, Back included
   const dialog=activeModal();
@@ -1401,9 +1420,8 @@ function route(){
   if(v==="brief"){selDate=parts[1]||null;loadBriefArchive();renderBrief()}if(v==="reports"){selRep=parts[1]||null;renderReports()}
   if(v==="scorecards"&&parts[1]){const cid=parts[1].toUpperCase();if(Object.values(CID).includes(cid)){selC=cid;if(scoreLoaded){renderScore();setTimeout(()=>openCountry(cid),0)}else pendingCountry=cid}}
   if(v==="method"){
-    const labels={sources:"Source directory",freshness:"Data freshness",about:"About MENA Monitor"};
-    const section=parts[0]==="sources"?"sources":Object.hasOwn(labels,parts[1])?parts[1]:"";
-    $("methodHeading").textContent=labels[section]||"Methodology";
+    const section=parts[0]==="sources"?"sources":["sources","freshness","about"].includes(parts[1])?parts[1]:"";
+    methodSection=section;methodHead();
     $("methodStandards").hidden=!!section;
     $("aboutCard").hidden=section!=="about";
     $("dataUpdates").hidden=section!=="freshness";
@@ -1666,9 +1684,6 @@ function renderLevelLog(){
 }
 function renderShadow(){const box=$("lvShadow");if(!box)return;window.menaSiteJson("data/theatre-levels.json",{maxAgeMs:3e5}).then(d=>{const fresh=d?.version===1&&d.method===2&&Date.now()-Date.parse(d.generatedAt)<864e5;box.hidden=!fresh;if(!fresh)return;const diff=Object.entries(d.theatres||{}).filter(([id,r])=>TM[id]&&r.published!=null&&r.level!=null&&r.level!==r.published),s=d.summary||{};
   box.innerHTML=`<h3 style="margin:0 0 4px">Automated level check (comparison only, not published)</h3><p class="note" style="margin:0 0 6px">${esc(agoT(d.generatedAt))} · ${esc(s.agree||0)} agree, ${esc(s.higher||0)} higher, ${esc(s.lower||0)} lower, ${esc(s.unassessed||0)} not rated</p>${diff.length?`<ul class="note" style="padding:0 0 0 16px;margin:0;display:grid;gap:8px;overflow-wrap:anywhere">${diff.map(([id,r])=>`<li><b>${esc(thName(id))}</b>: published ${esc(r.published)}, automated ${esc(r.level)}<br>${esc(arr(r.reasons)[0]||"")}${arr(r.refs).slice(0,3).map(x=>" · "+link(x.url,x.publisher)).join("")}</li>`).join("")}</ul>`:""}`})}
-/* Scenario review on the open model: shown beside the level check, comparison only. Lists the sets where a case would move 5 points or more. */
-function renderScenarioShadow(){const box=$("scShadow");if(!box)return;window.menaSiteJson("data/scenario-shadow.json",{maxAgeMs:3e5}).then(d=>{const fresh=d?.version===1&&d.method===1&&Date.now()-Date.parse(d.generatedAt)<864e5;box.hidden=!fresh;if(!fresh)return;const s=d.summary||{},moved=Object.values(d.sets||{}).filter(r=>r.proposed&&Object.entries(r.proposed).some(([c,p])=>Number.isInteger(r.published?.[c])&&Math.abs(p-r.published[c])>=5));
-  box.innerHTML=`<h3 style="margin:0 0 4px">Automated scenario review (comparison only, not published)</h3><p class="note" style="margin:0 0 6px">${esc(agoT(d.generatedAt))} · ${esc(s.agree||0)} agree, ${esc(s.differ||0)} differ, ${esc(s.unreviewed||0)} not reviewed</p>${moved.length?`<ul class="note" style="padding:0 0 0 16px;margin:0;display:grid;gap:8px;overflow-wrap:anywhere">${moved.map(r=>`<li><b>${esc(r.title)}</b>: ${Object.entries(r.proposed).map(([c,p])=>`${esc(r.names?.[c]||c)} ${esc(r.published?.[c])}% to ${esc(p)}%`).join(", ")}${Object.values(r.cases||{}).flatMap(c=>arr(c.refs)).slice(0,3).map(x=>" · "+link(x.url,x.publisher)).join("")}</li>`).join("")}</ul>`:""}`}).catch(()=>{box.hidden=true})}
 const agoT=iso=>{const h=(Date.now()-Date.parse(iso))/36e5;if(!isFinite(h)||h<0)return "";return h<1?"under 1h ago":h<48?Math.round(h)+"h ago":Math.round(h/24)+"d ago"};
 /* ---------- Today visuals: risk-level strip, market tiles ---------- */
 /* Lazy render: run fn once, when el first comes within 300px of the viewport. */
@@ -1676,7 +1691,7 @@ const agoT=iso=>{const h=(Date.now()-Date.parse(iso))/36e5;if(!isFinite(h)||h<0)
 const MK_LAB=KSHORT;
 const ptDate=d=>{d=String(d||"");if(/^\d{4}-\d{2}-\d{2}$/.test(d))return new Date(d+"T12:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"UTC"});if(/^\d{4}-\d{2}$/.test(d))return new Date(d+"-15T12:00:00Z").toLocaleDateString("en-GB",{month:"short",timeZone:"UTC"});return ""};
 document.addEventListener("mena:view",()=>{
-  if(curView()==="method"){renderShadow();renderScenarioShadow()}
+  if(curView()==="method"){renderShadow();}
   if(curView()==="theatres")renderLevelLog();
 });
 (()=>{const b=$("lvDefT");if(b)b.innerHTML=[5,4,3,2,1].map(n=>`<tr><td style="white-space:nowrap"><span class="badge" style="background:${RC[n]};color:${RI[n]}">${n} · ${RN[n]}</span></td><td>${esc(LVDEF[n])}</td></tr>`).join("")})();
@@ -2093,6 +2108,8 @@ function renderDataUpdates() {
     return `<tr><th scope="row"><a href="${href}">${esc(title)}</a></th>
       <td${status.overdue?' class="stale"':""}>${esc(status.text)}</td><td>${esc(cadence)}</td></tr>`;
   }).join("");
+  lateData={total:items.length,late:items.filter(([href,title,label,stamp,limit])=>(href==="#brief"?briefStatus(stamp,limit):dateStatus(label,stamp,limit,true)).overdue).map(([,title])=>title)};
+  if(curView()==="method")methodHead();
   const body=$("dataUpdateRows");
   if(body.innerHTML!==html)body.innerHTML=html;
 }
@@ -2754,6 +2771,12 @@ function syncAfCur(){
 const STANDING_MS=14*864e5;
 function alertSince(A){if(alertsCfg==null)return store.get("menaAlertSince",{});const was=store.get("menaAlertSince",{}),now=new Date().toISOString(),next={};for(const a of A)if(a.on)next[a.id]=was[a.id]||now;else if(a.v==null&&was[a.id])next[a.id]=was[a.id];
   if(JSON.stringify(next)!==JSON.stringify(was))store.set("menaAlertSince",next);return next}
+/* One line under a rule: why it is paused, then where the reading comes from and its day. The rest is under "About this reading". */
+const PAUSED_WHY={Stale:"its last reading is too old",Retained:"the last check failed",Undated:"the reading has no date","Incompatible period or unit":"the reading covers a different period from the rule","Estimate or bound":"only an estimate is published","No data":"there is no reading"};
+function readingLine(a){
+  const o=a.observation,at=String(o.observedAt||""),when=!at||o.status==="Undated"?"":at.includes("T")?gulfTime(at):at.length===7?fmtP(at):fmtD(at);
+  return [a.v==null?"Paused: "+(PAUSED_WHY[o.status]||String(o.status||"no reading").toLowerCase()):"",[o.source,when].filter(Boolean).join(", ")].filter(Boolean).join(". ");
+}
 const alertState=a=>a.v==null?(a.observation?.status||(a.basis?"Paused":"No data")):a.on?(a.standing?"Standing":"Breached"):"OK";
 function alertValText(a){
   if(a.observation){
@@ -2770,7 +2793,7 @@ function renderPendingReports(){
   const rows=MenaSiteData.pendingReports(siteFeed?.events).filter(({event})=>MenaStoryLinks.storyHref(event.eventId));
   panel.hidden=!rows.length;
   panel.querySelector("ul").innerHTML=rows.map(({event,expires})=>
-    '<li><a href="'+MenaStoryLinks.storyHref(event.eventId)+'">'+esc(event.title)+'</a> <span class="mute">Unverified · expires '+esc(MenaProv.fmtFull(expires))+'</span></li>').join("");
+    '<li><a href="'+MenaStoryLinks.storyHref(event.eventId)+'">'+esc(event.title)+'</a> <small>Unconfirmed, leaves this list at '+esc(gulfTime(expires))+'</small></li>').join("");
 }
 document.addEventListener("mena:feed-updated",renderPendingReports);
 setInterval(()=>{if(!document.hidden&&curView()==="alerts")renderPendingReports()},60000);
@@ -2780,10 +2803,10 @@ function renderAlerts(){renderPendingReports();const A=evalAlerts(),since=alertS
   const on=A.filter(a=>a.on),fresh=on.filter(a=>!a.standing);latestBreachedAlerts=fresh.filter(a=>a.local||!firstVisit);badges.alerts=latestBreachedAlerts.length;renderNav();
   const expanded=new Set([...$("alertList").querySelectorAll("details[open]")].map(el=>el.dataset.rule));
   const row=(a,mgr)=>`<li data-alert-id="${esc(a.id)}" class="alrt ${a.on?"on":""}${a.standing?" standing":""}">
-    <span class="pill ${a.v==null?(a.observation?.value!=null?"warn":""):a.on?(a.standing?"warn":"on"):"ok"}">${alertState(a)}</span>
-    <span>${esc(a.label)}${a.metric==="kpi:brent"?" · Daily close":a.metric==="kpi:brent-futures"?" · Delayed quote":""}${a.local?' <span class="label">local</span>':""}</span>
+    <span class="pill ${a.v==null?(a.observation?.value!=null?"warn":""):a.on?(a.standing?"warn":"on"):"ok"}">${a.v!=null?alertState(a):a.observation?.value!=null||!a.observation&&a.basis?"Paused":"No data"}</span>
+    <span>${esc(a.label)}${a.metric==="kpi:brent"?" · Daily close":a.metric==="kpi:brent-futures"?" · Delayed quote":""}${a.local?' <span class="label">mine</span>':""}</span>
     <span class="rule-value"><span class="v">${alertValText(a)}</span>${mgr&&(canEdit||a.local)?`<button class="ib" data-delal="${esc(a.id)}" aria-label="Delete rule ${esc(a.label)}">✕</button>`:""}</span>
-    ${a.basis?`<small class="rule-basis">${esc(a.basis)}</small>`:""}
+    ${a.observation?`<small class="rule-basis">${esc(readingLine(a))}</small><details class="rule-reading"><summary>About this reading</summary><p>${esc([a.v==null?a.observation.status:"",a.basis].filter(Boolean).join(" · "))}</p></details>`:a.basis?`<small class="rule-basis">${esc(a.basis)}</small>`:""}
     ${!a.on?"":mgr?`<details data-rule="${esc(a.id)}" ${expanded.has(a.id)?"open":""}><summary>Details · since ${esc(gulfTime(a.since))}</summary>${alertCtx(a,true)}</details>`:alertCtx(a,false)}
   </li>`;
   if($("alertMini"))$("alertMini").innerHTML=fresh.length?fresh.slice(0,4).map(a=>row(a)).join(""):`<li class="empty">${!A.length?menaDeskNone("No alert rules configured."):on.length?`No new breaches. ${on.length} standing ${on.length===1?"alert":"alerts"} on the Alerts page.`:"No thresholds breached."}</li>`;
@@ -2793,9 +2816,12 @@ function renderAlerts(){renderPendingReports();const A=evalAlerts(),since=alertS
   const priority=a=>a.on?(a.standing?1:0):a.v==null?2:3;
   const visible=A.filter(a=>filter==="all"||(filter==="missing"?a.v==null:a[filter])).sort((a,b)=>priority(a)-priority(b));
   $("alertList").innerHTML=visible.length?visible.map(a=>row(a,true)).join(""):`<li class="empty">${menaDeskNone("No matching rules.")}</li>`;
-  $("alertCount").textContent=deskUnread!==false?"":`${on.length} of ${A.length} breached${paused?` · ${paused} paused`:""}${on.length-fresh.length?` · ${on.length-fresh.length} standing`:""}`;
-  const curM=$("afMetric").value;const G={};METRICS().forEach(([v,n])=>{const g=n.split(" · ")[0];(G[g]=G[g]||[]).push([v,n.split(" · ").slice(1).join(" · ")||n])});$("afMetric").innerHTML=Object.entries(G).map(([g,L])=>`<optgroup label="${esc(g)}">${L.map(([v,n])=>`<option value="${esc(v)}">${esc(n)}</option>`).join("")}</optgroup>`).join("");if(curM&&$("afMetric").querySelector(`option[value="${CSS.escape(curM)}"]`))$("afMetric").value=curM;syncAfCur();$("afNote").textContent=(dbRef&&canEdit)?"Rules are shared with all terminal users.":"Saved in this browser. Rules refresh every five minutes. Retained, overdue or insufficiently dated readings pause market alerts.";
-  $("notifyBox").innerHTML=hasNotif?(isNotifOn?'<span class="pill ok">Desktop alerts on</span>':'<button class="btn sm pri" id="notifyOn">Enable desktop alerts</button>'):"";
+  const known=deskUnread===false,standing=on.length-fresh.length;
+  $("alertTitle").textContent=known&&A.length?window.MenaAnswers.alerts([...fresh,...on.filter(a=>a.standing)].map(a=>a.label),A.length):"Alerts";
+  $("alertSub").textContent=[known&&paused?`${paused} ${paused===1?"is":"are"} paused: the reading is old, missing or not comparable.`:"","Rules are checked every five minutes while the site is open."].filter(Boolean).join(" ");
+  $("alertCount").textContent=known&&standing?`${standing} breached for two weeks or more`:"";
+  const curM=$("afMetric").value;const G={};METRICS().forEach(([v,n])=>{const g=n.split(" · ")[0];(G[g]=G[g]||[]).push([v,n.split(" · ").slice(1).join(" · ")||n])});$("afMetric").innerHTML=Object.entries(G).map(([g,L])=>`<optgroup label="${esc(g)}">${L.map(([v,n])=>`<option value="${esc(v)}">${esc(n)}</option>`).join("")}</optgroup>`).join("");if(curM&&$("afMetric").querySelector(`option[value="${CSS.escape(curM)}"]`))$("afMetric").value=curM;syncAfCur();$("afNote").textContent=(dbRef&&canEdit)?"Rules are shared with all terminal users.":"Saved in this browser only.";
+  $("notifyBox").innerHTML=hasNotif?(isNotifOn?'<span class="pill ok">Desktop alerts on</span>':'<button class="btn sm" id="notifyOn">Enable desktop alerts</button>'):"";
   }
   /* One desktop notification per breach episode: the key is the rule id only, never the changing value. Cleared once the rule recovers. */
   if(isNotifOn&&alertsCfg!=null){const was=store.get("menaAlerted",[]),seen=was.filter(id=>{const a=A.find(x=>x.id===id);return a&&(a.v==null||a.on)});const fresh=on.filter(a=>!seen.includes(a.id));fresh.forEach(a=>{const msg=`MENA Monitor alert: ${a.label} (${a.v})${a.basis?" · "+a.basis:""}`;if(desktop?.notification?.show)desktop.notification.show({body:msg}).catch(()=>{});else if(webNotifyOk())try{new Notification("MENA Monitor",{body:msg})}catch(e){}});const next=[...seen,...fresh.map(a=>a.id)].slice(-200);if(next.length!==was.length||next.some((id,i)=>id!==was[i]))store.set("menaAlerted",next)}}
@@ -5691,7 +5717,7 @@ document.addEventListener("mena:watchlist",syncProfileFollow);
 
 /* ---------- ask ---------- */
 const P=[["Hormuz: one more month","How would a further month of Hormuz restrictions transmit to GCC fiscal balances, Asian importers and Egypt?"],["Client briefing: GCC risk","Write a client briefing for an investment bank's deal team on GCC country risk over the next 12 months: base, upside and downside cases, using the scorecards, ranges and scenarios, with what would change the view."],["Red-team the scenarios","Challenge the published Iran war scenario probabilities: what are we over- or under-weighting, and which signposts matter most?"],["Gulf hedging","How are Saudi Arabia, the UAE and Qatar balancing the US, China and Russia during the Iran war, and what does it mean for regional order?"],["Egypt under pressure","Assess Egypt's external position: weaker pound, Suez recovery, Israeli gas, Gulf support and IMF options."],["Washington's constraint","What does the Democratic Congress from 3 January change for the Iran war, and what would a war-powers fight look like?"]];
-P.forEach(([label],i)=>$("presets").add(new Option(label,i)));
+$("presets").innerHTML="<span>Or start from an example</span>"+P.map(([label],i)=>`<button class="btn sm" type="button" data-example="${i}">${esc(label)}</button>`).join("");
 let sample=null,ctl=null,lastAns=null;
 function updateQuestion(){
   const value=$("aq").value;
@@ -5714,10 +5740,9 @@ function clearAnswer(){
 function changeQuestion(q){
   $("aq").value=q;
   clearAnswer();
-  $("presets").value="";
   $("aq").focus();
 }
-$("presets").addEventListener("change",e=>{if(e.target.value)changeQuestion(P[e.target.value][1])});
+$("presets").addEventListener("click",e=>{const b=e.target.closest("[data-example]");if(b)changeQuestion(P[b.dataset.example][1])});
 $("aNew").addEventListener("click",()=>changeQuestion(""));
 $("aq").addEventListener("input",()=>{if(ctl||lastAns)clearAnswer();else updateQuestion()});
 $("aq").addEventListener("keydown",e=>{

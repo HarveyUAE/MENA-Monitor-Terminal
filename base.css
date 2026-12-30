@@ -303,8 +303,6 @@ input[type=search],input[type=text],input[type=number],textarea,select{font:16px
 .cal li{display:grid;grid-template-columns:128px minmax(0,1fr);gap:12px;padding:8px 16px;border-bottom:1px solid var(--line);font-size:var(--fs-md,14px)}
 .cal li:last-child{border-bottom:0}
 .cal b{font-family:var(--font-reading)}
-.ask{padding:16px}
-.presets{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
 .ask textarea{width:100%;min-height:96px;line-height:1.55;resize:vertical}
 .out{white-space:pre-wrap;margin-top:12px;font-size:var(--fs-md,14px);border-top:1px solid var(--line);padding-top:12px;max-width:90ch}
 .note{font-size:var(--fs-sm,12px);color:var(--mute);margin-top:8px}

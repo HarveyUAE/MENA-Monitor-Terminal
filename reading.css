@@ -187,7 +187,7 @@ html.term .event-brief .workspace-title h1 {
   clip-path: inset(50%);
   white-space: nowrap;
 }
-.following-nav, .following-filter, .following-topic-actions, .event-follow-actions {
+.following-filter, .following-topic-actions, .event-follow-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -195,9 +195,8 @@ html.term .event-brief .workspace-title h1 {
 }
 .event-brief .workspace-controls { flex-wrap: wrap; }
 .event-follow-actions:empty { display: none; }
-.following-nav { margin-block: 8px 12px; }
 .following-filter { margin-bottom: 12px; }
-.following-nav .btn[aria-current="page"], .following-filter .btn[aria-pressed="true"] {
+.following-filter .btn[aria-pressed="true"] {
   color: var(--onData);
   background: var(--data);
   border-color: var(--data);

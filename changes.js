@@ -772,12 +772,18 @@
       if (panel) panel.hidden = !chips || location.hash.split("/")[0] !== "#following" || location.hash.split("/")[1] === "saved";
       if (panel && !panel.hidden) {
         const results = [...hits.wire.map(wireRow), ...rows.slice(topicRows.length)];
-        const content = `<div class="ch"><h2>Matching updates${results.length ? " ("+results.length+")" : ""}</h2><a href="#wires">News wire</a></div>
+        const content = `<div class="ch"><h2>Matching updates</h2><small>${results.length ? results.length + " in 72 hours" : ""}</small><a class="more" href="#wires">All news</a></div>
           ${!S.loaded ? '<p class="empty">Loading matches…</p>' : results.length ? `<ul class="wl-hits">${results.join("")}</ul>` : '<p class="empty">No recent matches.</p>'}`;
         if (painted.get(panel) !== content) {
           panel.innerHTML = content;
           painted.set(panel, content);
         }
+      }
+      const title = document.getElementById("followingTitle");
+      if (title && location.hash.split("/")[0] === "#following" && location.hash.split("/")[1] !== "saved") {
+        const seen = new Set([...hits.wire.map(({ x }) => x.title), ...hits.reg.map(({ r }) => r.title), ...hits.moves.map(i => i.title),
+          ...selectedTopics.flatMap(id => following.topicEvents(id).filter(event => ts(event.updatedAt || event.firstSeenAt) >= horizon).map(event => event.title))]);
+        title.textContent = initial ? window.MenaAnswers.watching(0, false) : S.loaded ? window.MenaAnswers.watching(seen.size, true) : "Watchlist";
       }
       // Today shows five at most, each notice or story once; the rest is under Manage.
       const told = new Set(), short = title => (/^UKMTO #\d+/.exec(title) || [title])[0], fresh = [], WATCH_ROWS = 5;

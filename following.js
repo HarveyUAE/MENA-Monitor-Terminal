@@ -256,14 +256,13 @@
     manager.innerHTML=`<h2 class="watch-sr" id="wlTitle">My watchlist</h2>
       <div class="wl-body"><div id="wlChips" class="wl-chips"></div>
         <form class="wl-form" id="wlForm" autocomplete="off">
-          <label class="wl-label" for="wlInput">Add to watchlist</label>
-          <div class="wl-row">
-            <input id="wlInput" class="wl-input" type="text" list="wlOptions" maxlength="60" placeholder="Kuwait, Hormuz…" enterkeyhint="done">
+          <div class="wl-row"><label class="wl-label" for="wlInput">Follow</label>
+            <input id="wlInput" class="wl-input" type="text" list="wlOptions" maxlength="60" placeholder="A country, strait or word, e.g. Kuwait" enterkeyhint="done">
             <select id="wlGroup" class="wl-select" aria-label="Type">
-              <option value="">Auto-detect</option><option value="countries">Country</option><option value="theatres">Theatre</option>
+              <option value="">Any type</option><option value="countries">Country</option><option value="theatres">Theatre</option>
               <option value="chokepoints">Chokepoint</option><option value="keywords">Keyword</option><option value="sectors">Sector</option>
             </select>
-            <button class="btn sm pri" type="submit">Add</button>
+            <button class="btn sm" type="submit">Add</button>
           </div>
           <datalist id="wlOptions"></datalist>
         </form>
@@ -399,7 +398,7 @@
         <footer class="following-topic-actions">
           ${visible.length>5?`<button class="btn sm" type="button" data-follow-expand="${id}" aria-expanded="${showAll}">${showAll?"Show fewer":"Show all "+visible.length}</button>`:""}
           <a class="btn sm" href="${id==="sanctions"?"#wires?topic=Sanctions":"#wires?theatre="+id}">Open in News</a>
-          <a class="btn sm" href="#situation/${id}/7d">Open Situation</a>
+          <a class="btn sm" href="#situation/${id}/7d">Open the timeline</a>
           <button class="btn sm" type="button" data-follow-reviewed="${id}" ${!data.checkedAt || stamp(data.checkedAt)<=reviewed || !rows.length?"disabled":""}>Mark all reviewed</button>
         </footer>
       </section>`;
@@ -421,6 +420,9 @@
         const tab=document.getElementById(id);
         if (selected) tab.setAttribute("aria-current","page"); else tab.removeAttribute("aria-current");
       }
+      const title=document.getElementById("followingTitle"),sub=document.getElementById("followingSub"),n=state.saved.length;
+      if (savedTab()) title.textContent=n?`${n} ${n===1?"briefing is":"briefings are"} saved in this browser.`:"No briefing is saved yet.";
+      sub.textContent=savedTab()?"To keep a story here, open its full coverage and choose Save briefing.":"What you follow is kept in this browser only. The newest matches also show on Today.";
       const selected=Object.keys(topics).filter(id=>own(state.topics,id));
       const available=Object.keys(topics).filter(id=>!own(state.topics,id));
       const focused=main.contains(document.activeElement)?document.activeElement:null;
@@ -428,15 +430,13 @@
         focused?.getAttribute("data-follow-expand") || focused?.getAttribute("data-follow-remove");
       let html;
       if (savedTab()) {
-        html=`<section class="card following-saved"><div class="pad">
-          <h2>Saved briefings</h2>
+        html=`<section class="card following-saved"><div class="ch"><h2>Saved briefings</h2><a class="more" href="#wires/saved">Saved headlines</a></div><div class="pad">
           ${state.saved.length?`<ul class="following-events">${state.saved.map(row=>`<li class="following-saved-row">
             <div><a href="${esc(row.href)}" dir="auto"${row.language==="ar"?' lang="ar"':''}>${esc(row.title)}</a>
               <div class="following-meta"><span>${esc(row.scope)}</span><span>Saved ${esc(clockText(row.savedAt))}</span></div></div>
             <button class="btn sm" type="button" data-follow-remove="${esc(row.href)}" aria-label="${esc("Remove "+row.title+" from saved briefings")}">Remove</button>
           </li>`).join("")}</ul>`:
-          '<p class="empty">Open a Full coverage page and choose Save briefing to keep it here.</p>'}
-          <a href="#wires/saved">Saved News headlines</a>
+          '<p class="empty">Nothing saved yet.</p>'}
         </div></section>`;
       } else {
         html=`<div class="following-layout">
@@ -445,7 +445,7 @@
               <button type="button" class="btn sm" data-follow-filter="all" aria-pressed="${!unreadOnly}">Latest</button>
               <button type="button" class="btn sm" data-follow-filter="new" aria-pressed="${unreadOnly}">Since last review</button>
             </div>${selected.map(id=>topicCard(id,state.topics[id])).join("")}</div>`:""}
-          ${available.length?`<section class="card following-discover"><div class="pad"><h2>${selected.length?"More topics":"Topics to follow"}</h2>
+          ${available.length?`<section class="card following-discover"><div class="ch"><h2>${selected.length?"More topics":"Topics to follow"}</h2></div><div class="pad">
             <ul class="following-events">${available.map(id=>`<li class="following-saved-row"><div><strong>${esc(topics[id].name)}</strong>
               <div class="following-meta">${esc(topics[id].detail)}</div></div>${followButton(id)}</li>`).join("")}</ul></div></section>`:""}
           </div>`;

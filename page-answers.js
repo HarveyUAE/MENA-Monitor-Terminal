@@ -192,5 +192,14 @@
     if (!week.length) return `${pieces(all.length)}, the newest from ${day(Math.max(...all.map(r => Date.parse(r.date))))}.`;
     return `${pieces(week.length)} came out in the past 7 days${top[0]?.[1] > 1 ? `, most on ${words(top.filter(([, n]) => n === top[0][1]).slice(0, 2).map(([name]) => name))}` : ""}.`;
   }
-  root.MenaAnswers = {map, economies, growth, research, calm, news, wire, saved, timeline, sources, notice, exposure, scores, weakest, scenarios, since, theatres, levels, markets, price, indices, leaders, commodities, above, calendar, fiscal, dubai, hormuz, strait, finance, straits, words, day};
+  /** labels: the breached rules, newest first; total: all rules. */
+  function alerts(labels, total) {
+    const n = labels.length, low = s => s.replace(/^(Escalation|More|Fewer|Ships|Theatres|Distinct|Wire|Market|Scenario|Score|Chokepoints)\b/, w => w.toLowerCase());
+    if (!(total > 0)) return "";
+    if (!n) return total === 1 ? "The one rule is not breached." : `None of the ${total} rules is breached.`;
+    return `${n} of ${total} ${total === 1 ? "rule is" : n === 1 ? "rules is" : "rules are"} breached${n > 2 ? ", the newest" : ""}: ${labels.slice(0, n > 2 ? 1 : 2).map(low).join("; ")}.`;
+  }
+  /** count: updates that match; following: whether anything is followed at all. */
+  const watching = (count, following) => !following ? "Follow a country, a strait or a word to collect its news here." : count ? `${count} ${count === 1 ? "update" : "updates"} in the past 72 hours ${count === 1 ? "matches" : "match"} what you follow.` : "Nothing in the past 72 hours matches what you follow.";
+  root.MenaAnswers = {alerts, watching, map, economies, growth, research, calm, news, wire, saved, timeline, sources, notice, exposure, scores, weakest, scenarios, since, theatres, levels, markets, price, indices, leaders, commodities, above, calendar, fiscal, dubai, hormuz, strait, finance, straits, words, day};
 })(typeof window === "undefined" ? globalThis : window);

@@ -64,7 +64,7 @@ html.term #mainc#mainc#mainc#mainc .workspace-head:has(> .analysis-nav) h1 { fon
 html.term #mainc#mainc#mainc .workspace-head .workspace-title:has(> .section-label) h1 { position: absolute; }
 @media (min-width: 840px) {
   html.term #mainc#mainc#mainc .workspace-head { gap: var(--sp-1) var(--sp-4); padding-block: 6px; justify-content: flex-start; }
-  html.term #mainc#mainc#mainc :is([data-view="method"], [data-view="review"], [data-view="following"], [data-view="alerts"]) .workspace-title {
+  html.term #mainc#mainc#mainc [data-view="review"] .workspace-title {
     flex: 0 0 auto;
     min-inline-size: 96px;
   }

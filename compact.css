@@ -193,7 +193,6 @@ html.term [data-view="method"] [hidden]{display:none!important}
 #aboutCard{max-width:88ch;margin:auto}
 @media(max-width:839px){
  #sq{flex-basis:100%}
- html.term [data-view="method"] .workspace-subnav{flex-wrap:wrap;gap:4px}
 }
 #dataUpdates th:first-child{width:29%;overflow-wrap:normal}
 #dataUpdates :is(th,td){word-break:normal}
@@ -202,7 +201,6 @@ html.term [data-view="method"] [hidden]{display:none!important}
  #dataUpdates .t :is(th,td){font-size:12px;letter-spacing:normal;padding:6px 4px;text-transform:none}
 }
 
-html.term .card.ask{padding:12px}
 .ask-tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 #aCount{margin-left:auto;font-variant-numeric:tabular-nums;font-size:var(--fs-sm)}
 #aq,#noteQuery{font:inherit;line-height:1.35;padding:8px 8px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:4px;margin:8px 0}
@@ -218,7 +216,6 @@ html.term .card.ask{padding:12px}
 #notes .meta{justify-content:space-between}
 #notes .ib{width:auto;padding-inline:8px}
 @media(max-width:839px){
- html.term .card.ask{padding:8px}
  #aq,#noteQuery{font-size:16px}
  #aq{min-height:136px}
 }
