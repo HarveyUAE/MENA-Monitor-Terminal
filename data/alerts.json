@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-30T01:01:09Z",
+ "generated": "2026-12-30T01:16:12Z",
  "alerts": [
   {
    "key": "529f580dda",
    "eventId": "529f580dda",
-   "title": "Two Killed in Vehicle Rollover in Gaza Envelope",
+   "title": "Two killed in vehicle rollover in Gaza border area",
    "theatre": "levant",
    "tag": "Conflict",
    "countries": [
@@ -29,9 +29,45 @@
    "phase": "breaking",
    "reason": "breaking",
    "label": "",
-   "first": "2026-12-30T00:58:26Z",
-   "updated": "2026-12-30T00:58:26Z",
+   "first": "2026-12-30T01:03:48Z",
+   "updated": "2026-12-30T01:03:48Z",
    "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBNVmMyLV9OYnlKaGdaVFJpSW1OQ1I4V3praHFUSV9zcXkyemJqUm1rNlI2UVlvMFVoQnpscExrckZZODQwQXFWcTFRNDlXNVRUM2phbw?oc=5"
+  },
+  {
+   "key": "8c2eb9f915",
+   "eventId": "8c2eb9f915",
+   "title": "Democratic lawmakers say Israel should release Palestinian US citizen Hatem Mohtaseb",
+   "theatre": "levant",
+   "tag": "Politics",
+   "countries": [
+    "IL",
+    "PS",
+    "US"
+   ],
+   "severity": 1,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Reuters",
+     "The New Arab"
+    ],
+    "outlets": 2,
+    "origins": 1,
+    "speaker": "Democratic lawmakers",
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to Democratic lawmakers, not independently confirmed"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-30T00:46:31Z",
+   "updated": "2026-12-30T00:52:47Z",
+   "url": "https://www.al-monitor.com/originals/2026/12/democratic-lawmakers-say-israel-should-release-palestinian-us-citizen-hatem"
   },
   {
    "key": "4a3728e580",
@@ -167,39 +203,6 @@
    "first": "2026-12-29T20:05:54Z",
    "updated": "2026-12-29T23:18:30Z",
    "url": "https://www.aa.com.tr/en/middle-east/saudi-led-coalition-says-it-destroyed-houthi-missile-drone-component-workshops/4175070"
-  },
-  {
-   "key": "6f971ea6bc",
-   "eventId": "6f971ea6bc",
-   "title": "Syria Restarts Russian Oil Imports",
-   "theatre": "lebanon",
-   "tag": "Energy",
-   "countries": [
-    "RU",
-    "SY"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Energy Intelligence"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-29T23:15:00Z",
-   "updated": "2026-12-29T23:15:00Z",
-   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9CYmhNM0xTYVVZSnljMUg2aGFlLWwtQUY1VEo1WmQ0YnhUd2QzVTZnZ3NxbmtRUm1fR1UxZDEwVEZMZlNMVDAzYl96RHFadmljYWZnRjNEX29WN1lSVlhUdnI2WnlDMU9JWGlGdGYtaDFNdw?oc=5"
   },
   {
    "key": "9dfc355472",
@@ -405,40 +408,6 @@
    "url": "https://english.pnn.ps/news/48435"
   },
   {
-   "key": "c19bf9d472",
-   "eventId": "e4f6b76af7",
-   "title": "Hezbollah Bars Lebanese Authorities From Inspecting Beirut Blast Site",
-   "theatre": "lebanon",
-   "tag": "Politics",
-   "countries": [
-    "LB",
-    "IL"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 5,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Asharq Al-Awsat",
-     "The Times of Israel"
-    ],
-    "outlets": 5,
-    "origins": 0,
-    "independentCount": 5,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 5 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-29T08:43:00Z",
-   "updated": "2026-12-29T20:28:00Z",
-   "url": "https://english.aawsat.com/node/5358131"
-  },
-  {
    "key": "287c93eb2a",
    "eventId": "287c93eb2a",
    "title": "Oil Steadies With US-Iran Deadlock and Attacks on Ships in Focus",
@@ -472,7 +441,7 @@
    "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxONkdNaURmRktGQVVBQnlJUTY5b3MySDY1WkhtZnBXTzItUUp1R19RRHV0bXNfVnN5alRXTDIyc0NYSV9pMk91VXUyQVZaRXRZalZHVmk4alVLR0J0U0FUMjN4NEE5bFl3MFM0MmNUZDFqRGNCVkdCZEpaMkR1Qm5EX2JXOG8yMWdxbnd2bTJoVmdrVFhiTUE5VnY2ckUxZw?oc=5"
   },
   {
-   "key": "9e08e454af",
+   "key": "75d6b773b7",
    "eventId": "a4b4c48e77",
    "title": "Indian seafarer’s death in Hormuz attack: Consulate in Dubai offers support to family",
    "theatre": "hormuz",
@@ -484,25 +453,25 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 6,
+    "newsrooms": 5,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Gulf News",
      "The National"
     ],
-    "outlets": 6,
+    "outlets": 5,
     "origins": 0,
-    "independentCount": 6,
+    "independentCount": 5,
     "provenance": true,
     "reactions": 1,
     "contestChecked": true,
-    "label": "Corroborated by 6 newsrooms"
+    "label": "Corroborated by 5 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "Shipping and energy",
-   "first": "2026-12-29T07:48:47Z",
+   "first": "2026-12-29T08:00:13Z",
    "updated": "2026-12-29T20:23:25Z",
    "url": "https://gulfnews.com/uae/indian-seafarers-death-in-hormuz-attack-consulate-in-dubai-offers-support-to-family-1.500799230"
   },
@@ -770,6 +739,40 @@
    "first": "2026-12-29T17:31:00Z",
    "updated": "2026-12-29T17:31:00Z",
    "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOamdfNlAwZXFhXzEyRHdHMm5iakg4TEMxWTB3M2JEbHFXN0xLczV6bnQ4dzhTeEpHX21hR3NOeVhoSU82RzNyODhOYlR6ZURlN0lRXy0xVldyZW41Q3JsOVI3eHF5UnZKS0h2c3R6SW9sdDRjakxYNDdzV3NSS251dDczVVI?oc=5"
+  },
+  {
+   "key": "77052879c6",
+   "eventId": "e4f6b76af7",
+   "title": "Hezbollah Bars Lebanese Authorities From Inspecting Beirut Blast Site",
+   "theatre": "lebanon",
+   "tag": "Politics",
+   "countries": [
+    "LB",
+    "IL"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Asharq Al-Awsat",
+     "Ynetnews"
+    ],
+    "outlets": 3,
+    "origins": 0,
+    "independentCount": 3,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 3 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-29T12:53:57Z",
+   "updated": "2026-12-29T17:22:00Z",
+   "url": "https://english.aawsat.com/node/5358131"
   },
   {
    "key": "2f98719b95",
