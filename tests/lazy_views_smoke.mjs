@@ -70,7 +70,10 @@ const open = async (setup = async () => {}) => {
   await p.goto(base.href);
   return p;
 };
-const palette = await open();
+// The rule is breached by its own limit here, not by how the region happens to stand on the day of the test.
+const breached = await (await fetch(new URL('data/desk.json', base))).json();
+breached.cols.alerts[0][1].rules.find(r => r.id === 'lvl5').value = -1;
+const palette = await open(p => p.route(/\/data\/desk\.json/, r => r.fulfill({json: breached})));
 await palette.waitForSelector('#gnChanges li > a');
 await palette.keyboard.press('Control+k');
 await palette.keyboard.type('three theatres at level');

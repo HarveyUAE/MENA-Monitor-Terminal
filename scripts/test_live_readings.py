@@ -67,6 +67,10 @@ def test_ranges_come_back_with_the_price():
     row = scen["ranges"]["rows"][0]
     assert (row["base"], row["esc"], row["settle"]) == ([24, 32], [38, 55], [14, 20]) and "rebasedAt" not in row
     assert l.set_ranges(scen, prices("jkm", [40.0] * 12), NOW) == []
+    jump = scenario()
+    l.set_ranges(jump, prices("jkm", [20.45] * 12), NOW)
+    l.set_ranges(jump, prices("jkm", [45.0] * 12), NOW)
+    assert jump["ranges"]["rows"][0]["esc"] == [38, 55], "a jump past the first range brings it back too"
 
 
 def test_ranges_stay_while_the_price_is_new_or_another_case_leads():

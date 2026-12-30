@@ -256,7 +256,7 @@ class RunTests(unittest.TestCase):
         out = json.loads((self.dir / "theatre-levels.json").read_text())
         self.assertEqual(set(out["theatres"]), set(tl.THEATRE_IDS))
         self.assertEqual(out["theatres"]["iraq"]["level"], 3)
-        self.assertEqual(out["summary"], {"agree": 1, "higher": 1, "lower": 0, "unassessed": 9})  # iraq claim capped at 3, hormuz floor
+        self.assertEqual(out["summary"], {"agree": 1, "higher": 2, "lower": 0, "unassessed": 8})  # iraq claim capped at 3, hormuz floor there and in Iran
         self.assertEqual(out["history"], [])  # a first rating is not a change
         self.assertEqual((self.dir / "desk.json").read_bytes(), desk)
 

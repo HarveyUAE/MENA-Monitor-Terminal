@@ -84,7 +84,7 @@ HISTORY_LIMIT = 300
 BATCH = 8  # theatres per model call, to keep each reply within the time limit
 MODEL_TIMEOUT = 200
 # Bump when the way levels are derived changes, so earlier state is not carried into the new comparison.
-METHOD = 4
+METHOD = 5
 HISTORY_WINDOW = timedelta(days=120)
 # A tracker's count of ships ("estimate", from refresh_portwatch.estimates) tells a review how large the disruption is. It
 # is not a report of an event, so it never meets the evidence rule, adds a day or renews a level.

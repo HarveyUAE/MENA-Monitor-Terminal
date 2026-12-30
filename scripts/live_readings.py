@@ -24,7 +24,7 @@ RULE = {"id": "strikes20", "label": "UKMTO attack reports near Hormuz above 20 i
                    "expect insurers to tighten cover and transits to fall.",
         "watch": "UKMTO notices, war-risk premiums, weekly transit counts"}
 SERIES = ((re.compile(r"^Brent\b"), "brent"), (re.compile(r"^Egyptian pound\b"), "egp"), (re.compile(r"\(JKM\)"), "jkm"))
-# The ranges as first set, on 27 November. A price that comes back into them brings them back.
+# The ranges as first set, on 27 November. A price that comes back up to them brings them back.
 FIRST = {("iran", "brent"): {"base": [85, 105], "esc": [120, 150], "settle": [70, 85], "now": 90.4},
          ("iran", "egp"): {"base": [56, 61], "esc": [62, 72], "settle": [50, 55], "now": 56},
          ("iran", "jkm"): {"base": [24, 32], "esc": [38, 55], "settle": [14, 20], "now": 28.4},
@@ -129,7 +129,7 @@ def set_ranges(scenario, commodities, now):
         # A price that moves toward the escalation case is a warning, not a new normal: the ranges must go on saying so.
         if "esc" in ids and (price > high) == (row["esc"][0] >= high):
             first = FIRST.get((scenario.get("id"), series))
-            if first and row.get("rebasedAt") and all(first["base"][0] <= p <= first["base"][1] for p in recent):
+            if first and row.get("rebasedAt") and all(p >= first["base"][0] for p in recent):
                 row.update(json.loads(json.dumps(first)), nowNote="as first set")
                 row.pop("rebasedAt")
                 moved.append(row["asset"])

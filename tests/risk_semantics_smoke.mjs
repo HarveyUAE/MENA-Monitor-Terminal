@@ -18,7 +18,7 @@ for(const [id,[values]] of Object.entries(fixtures)){
 }
 scores.asOf="2026-12-20T17:32:27Z";
 scores.history=[{d:"2026-11-27",o:{SA:4.2,OM:3.6}},{d:"2026-12-20",o:{SA:4.35,OM:3.55}}];
-for(const id of ["redsea","hormuz"])snapshot.theatres[id].level=5;
+for(const id of ["redsea","hormuz","sudan"])snapshot.theatres[id].level=5;
 snapshot.states={...snapshot.states,SA:{...snapshot.states?.SA,level:4,assessedAt:new Date(Date.now()-3600000).toISOString()}};
 Object.assign(snapshot.theatres.gulf,{level:5,prev:4,trend:"flat",changedAt:new Date(Date.now()-3600000).toISOString()});
 
@@ -59,7 +59,7 @@ try{
     });
     for(const id of ["redsea","hormuz"])
       assert.match(await page.locator(`#gnChanges [data-event-id="x-${id}"] .gn-tags`).innerText(),/Serious/);
-    assert.match(await page.locator("#lwElse").textContent(),/Active conflict/);
+    assert.match(await page.locator("#lwElse").textContent(),/Active conflict/);   // Sudan, set above
     await page.goto(new URL("#theatres",base).href);
     const row=page.locator("#thGrid [data-th=gulf]");
     assert.match(await row.innerText(),/(Since|Up from \d on) /);
