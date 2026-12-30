@@ -181,7 +181,7 @@ try {
   await page.goto(new URL('#markets/commodities',base).href);
   await page.selectOption('#commodityFilter','softs');
   await page.locator('#mkCom [data-commodity-chart=coffee]').waitFor();
-  assert.match(await page.locator('#mkCom .age-badge').textContent(),/last check failed.*months old/);
+  assert.match(await page.locator('#mkCom .mkt-now .age-badge').textContent(),/last check failed.*months old/);
   assert.equal(await page.locator('#mkCom td[colspan]').filter({hasText:"Unavailable"}).count(),2);
   await page.click('#mkCom [data-commodity-chart=coffee]');
   await page.selectOption("#marketChartRange","30");
