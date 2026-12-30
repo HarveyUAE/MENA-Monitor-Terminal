@@ -1,6 +1,41 @@
 {
- "generated": "2026-12-30T11:43:30Z",
+ "generated": "2026-12-30T11:46:01Z",
  "alerts": [
+  {
+   "key": "7fd5ae5db8",
+   "eventId": "7fd5ae5db8",
+   "title": "Projectile hits vehicle carrier in Gulf of Oman, UKMTO says",
+   "theatre": "hormuz",
+   "tag": "Other",
+   "countries": [
+    "GB",
+    "AE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Reuters",
+     "Al Arabiya English"
+    ],
+    "outlets": 5,
+    "origins": 1,
+    "speaker": "UKMTO",
+    "independentCount": 3,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to UKMTO, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-29T22:27:52Z",
+   "updated": "2026-12-30T11:39:00Z",
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOWlppOGdCTFpuRGRIY19MYS1DY0Y5eVRkVWlqYm1RZGlkU1hhbkp6Z3k1WUVLMTQ3WjVMVFA5TGJvdHB0MnRVUnZPT2xpakpJLWdKTm5jbjkydUsxNm9raDdNWFQtRldyN1VOV09wMGhFRU1IbGl4d1JuQlJuU2loTTREWjVuMExrN2VoRkgteVNnZUxVekRzY2JtOUNPWkxhN1FrY2M1UW1jdw?oc=5"
+  },
   {
    "key": "27edee8427",
    "eventId": "27edee8427",
@@ -950,47 +985,12 @@
     "contestChecked": true,
     "label": "Unverified claim · State media only"
    },
-   "phase": "breaking",
+   "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2026-12-30T09:44:05Z",
    "updated": "2026-12-30T09:44:05Z",
    "url": "https://en.mehrnews.com/news/250481/UKMTO-reports-a-maritime-incident-near-UAE-s-Fujairah"
-  },
-  {
-   "key": "33af997ef2",
-   "eventId": "c35abad55b",
-   "title": "Tanker hit at Saudi Arabian port",
-   "theatre": "gulf",
-   "tag": "Shipping",
-   "countries": [
-    "SA",
-    "IR",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "France 24",
-     "Shafaq News"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 2 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-30T07:25:27Z",
-   "updated": "2026-12-30T09:34:05Z",
-   "url": "https://www.france24.com/en/tanker-hit-at-saudi-arabian-port"
   }
  ]
 }
