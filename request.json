@@ -1,13 +1,62 @@
 {
- "shots": [],
- "smokes": [
-  "today_arrange_smoke",
-  "today_smoke",
-  "today_layout_smoke",
-  "gulf_now_smoke",
-  "phone_folds_smoke",
-  "changes_smoke"
+ "shots": [
+  {
+   "hash": "method",
+   "w": 390,
+   "name": "method-open-390",
+   "js": "document.querySelectorAll('[data-view=method] details').forEach(d=>d.open=true)"
+  },
+  {
+   "hash": "method/freshness",
+   "w": 1440,
+   "name": "method-freshness-1440"
+  },
+  {
+   "hash": "method/freshness",
+   "w": 390,
+   "name": "method-freshness-390"
+  },
+  {
+   "hash": "method/sources",
+   "w": 1440,
+   "name": "method-sources-1440"
+  },
+  {
+   "hash": "method/sources",
+   "w": 390,
+   "name": "method-sources-390"
+  },
+  {
+   "hash": "alerts",
+   "w": 1440,
+   "name": "alerts-open-1440",
+   "js": "document.querySelectorAll('#alertList details').forEach(d=>d.open=true)"
+  },
+  {
+   "hash": "alerts",
+   "w": 390,
+   "name": "alerts-open-390",
+   "js": "document.querySelectorAll('#alertList details').forEach(d=>d.open=true)"
+  },
+  {
+   "hash": "following",
+   "w": 1440,
+   "name": "watchlist-empty-1440"
+  },
+  {
+   "hash": "following",
+   "w": 390,
+   "name": "watchlist-empty-390"
+  }
  ],
- "ref": "claude/arrange-today",
- "id": "1798604899b"
+ "smokes": [
+  "ui_extras_smoke",
+  "today_smoke",
+  "monitor_smoke",
+  "alerts_search_tv_smoke",
+  "map_smoke",
+  "news_layout_smoke"
+ ],
+ "ref": "claude/last-tabs",
+ "id": "1798605742b"
 }
