@@ -164,7 +164,8 @@ try {
     await page.goto(new URL('#markets',base).href);
     await page.locator('#mkCom [data-commodity-chart]').first().waitFor();
     assert.equal(await page.locator('#marketTitle').innerText(),'Markets');
-    for(const [target,name] of [['indices','Indices'],['commodities','Commodities'],['chokepoints','Shipping']]){
+    assert.doesNotMatch(await page.locator('#marketAlsoList').innerText(),/Brent/,'an old Brent price is not compared with the budgets');
+    for(const [target,name] of [['indices','Indices'],['commodities','Commodities'],['breakevens','Fiscal'],['chokepoints','Shipping']]){
       await page.goto(new URL('#markets/'+target,base).href);
       await page.locator('#marketTitle').filter({hasText:name}).waitFor();
     }

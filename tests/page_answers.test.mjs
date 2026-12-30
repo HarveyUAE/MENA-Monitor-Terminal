@@ -51,6 +51,9 @@ test("Markets leads with gas, Brent and how many stock markets are above their p
   const prices = [{id: "ttf", name: "Dutch gas", move: 106.4, month: -20.7}, {id: "brent", name: "Brent", move: 25.81, month: -4.5}];
   const stocks = [{name: "DFM", move: 6.4}, {name: "TASI", move: -9}, {name: "Bahrain", move: -12.4}];
   assert.equal(markets(prices, stocks), "Brent costs 25.8% more than before the war and Dutch gas about double; 1 of 3 regional stock markets is above its last close before the war.");
+  assert.match(markets(prices, stocks, 2), /; 1 of the 3 regional stock markets with a recent close is above its last close before the war\.$/, "markets left out are not counted in silence");
+  assert.match(indices(stocks, 2), /^Of the 3 markets with a recent close, /);
+  assert.match(markets([{id: "brent", name: "Brent", move: 0}], []), /^Brent costs the same as before the war\.$/);
   assert.equal(markets([prices[1]], []), "Brent costs 25.8% more than before the war.");
   assert.equal(markets([], []), "");
   assert.equal(price([{id: "brent", name: "Brent", price: 90.41, day: .29, week: -3.7}], "brent"), "Brent is at $90.41, up 0.3% on the day and down 3.7% in a week.");
@@ -77,7 +80,10 @@ test("budgets, straits and dates read as one sentence and drop what is not known
   assert.equal(strait("A tracker estimates 328 crossings in the week to 27 Dec; vessel strikes sustain risk."), "Vessel strikes sustain risk.");
   assert.equal(strait("Vessels and some energy cargoes continue to transit, but fresh tanker strikes sustain high risk; tracker counts are incomplete."), "Vessels and some energy cargoes continue to transit, but fresh tanker strikes sustain high risk.");
   assert.equal(strait("The prior canal status is retained; no new canal traffic count is supplied."), "");
-  assert.equal(finance("USD 42.5bn in 3Q26, -17.5% q/q; 9M26 >USD 160bn"), "USD 42.5bn in Q3 2026, -17.5% on the quarter; the first nine months of 2026 over USD 160bn");
+  assert.equal(strait("A tracker estimates 207 crossings in the week to 28 Dec, including small vessels and lost signals; recent days may rise. Tanker strikes sustain risk."), "Tanker strikes sustain risk.", "what qualifies a count goes with it");
+  assert.equal(strait("PortWatch estimates 191 transits in the week to 27 Dec; ships with transponders off are missed. Nearby strikes sustain risk."), "Nearby strikes sustain risk.");
+  assert.equal(strait("PortWatch estimates 313 canal transits in the week to 27 Dec; ships with transponders off are missed. Hostilities sustain risk on the wider route."), "Hostilities sustain risk on the wider route.");
+  assert.equal(finance("USD 42.5bn in 3Q26, -17.5% q/q; 9M26 >USD 160bn"), "USD 42.5bn in Q3 2026, \u221217.5% on the quarter; the first nine months of 2026 over USD 160bn");
   assert.equal(straits([{name: "Hormuz", status: "Restricted", share: 4}, {name: "Bab el-Mandeb", status: "", share: 39}, {name: "Suez", status: "Open", share: null}]), "Hormuz is restricted, at 4% of a usual week's ships; Bab el-Mandeb is at 39%; Suez is open.", "a strait whose status is out of date still gives its ships");
   assert.equal(calendar([{title: "OPEC+ meeting", when: "3 Jan"}]), "Next on the calendar: OPEC+ meeting, 3 Jan.");
   assert.equal(calendar([]), "");

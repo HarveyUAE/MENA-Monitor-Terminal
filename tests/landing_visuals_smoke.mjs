@@ -109,9 +109,9 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
     check(ST.changeTitleW > 160, `${name}: What changed titles have room to read (${Math.round(ST.changeTitleW)}px)`);
     check(ST.lights.length === 6 && ST.lights.every(l => l.text.startsWith(String(published[l.id])) && /[A-Za-z]{4,}/.test(l.text)), `${name}: each shows its published level and word (${ST.lights.map(l => l.text.slice(0, 40)).join(' | ')})`);
     // Container rates moved to Markets, Shipping.
-    await page.goto(BASE + '#markets/chokepoints'); await page.locator('#freightRates tbody tr').first().waitFor();
+    await page.goto(BASE + '#markets/chokepoints'); await page.locator('#freightRates .mkt-move').nth(1).waitFor();
     const rates = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/shipping.json'), 'utf8')).rates;
-    const moves = await page.locator('#freightRates tbody td:last-child').allTextContents();
+    const moves = await page.locator('#freightRates tbody .mkt-move').allTextContents();
     check(moves.length === rates.length && moves.every((v, i) => parseFloat(v) === rates[i].changePct), name + ': freight moves match the published baseline');
     await page.goto(BASE + '#scenarios', { waitUntil: 'domcontentloaded' });
     if (mobile) await page.locator('.card:has(> #ranges) .pf-btn').click();

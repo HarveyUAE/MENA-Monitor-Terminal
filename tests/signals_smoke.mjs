@@ -46,7 +46,7 @@ try {
     assert.equal(await note.locator('a[href="https://hormuz.data-tracking.net/"]').count(),1);
     await page.click(".os-side .portwatch summary");
     assert.deepEqual((await page.locator(".os-side .portwatch details li").allInnerTexts()).map(t=>t.replace(/\s+/g," ")).map(t=>t.replace(/Left \d+ \w+/,"Left D")),
-      ["SESTREA Liberia flag, bound for Indonesia (IDBPN). Left D. 1.1m barrels if full","<b>LONG SAIL</b> destination not updated. Left D. 1.0m barrels if full"]);
+      ["SESTREA Liberia flag, bound for Indonesia. Left D. 1.1m barrels","<b>LONG SAIL</b> destination not updated. Left D. 1.0m barrels"]);
     // Nothing is shown for a missing, malformed, future or old figure, and each page gets only its own waters.
     assert.deepEqual(await page.evaluate(()=>{const f=(d,o)=>(MenaTodayHub.pure.trackerTable(d,o).match(/<li>/g)||[]).length,at=n=>new Date(Date.now()+n*864e5).toISOString().slice(0,10);
       const bab=(current,n)=>({babCrossings:{current,through:at(n)}});

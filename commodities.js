@@ -10,7 +10,7 @@
     rates:["fed-upper","iorb","sofr"],
     fx:["egp","try","ils"],
   };
-  const categories={all:"All",energy:"Energy",food:"Food",softs:"Coffee, cocoa & sugar",metals:"Metals",fertiliser:"Fertiliser",rates:"Dollar rates",fx:"Currencies"};
+  const categories={all:"All prices",energy:"Energy",food:"Food",softs:"Coffee, cocoa & sugar",metals:"Metals",fertiliser:"Fertiliser",rates:"Dollar rates",fx:"Currencies"};
   // Gulf pegs: the UAE central bank anchors its base rate to IORB; other pegged banks follow Fed decisions.
   const notes={"japan-lng":"Landed imports; latest two monthly figures are estimates.",
     "brent-spot":"Published by the EIA about a week late.","wti-spot":"Published by the EIA about a week late.",
@@ -41,10 +41,11 @@
   const shownPeriods=(rows,full)=>PERIODS.slice(0,full?5:3).filter(([p])=>rows.some(r=>r.moves?.[p]!=null));
   /* What each column is measured from. A sentence about a column carries that column's class, so it goes when the column does. */
   window.menaPeriodNote=(rows,full,{monthly=false,quoted=false}={})=>{
-    const names=shownPeriods(rows,full).filter(([p])=>["7","30","365"].includes(p)).map(([,name])=>name),has=p=>shownPeriods(rows,full).some(([q])=>q===p);
+    const names=shownPeriods(rows,full).filter(([p])=>["7","30"].includes(p)).map(([,name])=>name),has=p=>shownPeriods(rows,full).some(([q])=>q===p);
     return `Since the war compares with the last ${quoted?"price":"close"} on or before 27 Feb 2026${monthly?", or with the January average for a monthly price":""}.`+
       (has("1")?` <span class="n-p1">1D is the change on the previous close.</span>`:"")+
-      (names.length?` <span class="n-wide">${window.MenaAnswers.words(names)} compare with the last ${quoted?"price":"close"} at least that long ago.</span><span class="n-phone">1${has("30")?"M":"W"} compares with the last ${quoted?"price":"close"} at least that long ago.</span>`:"")+
+      (names.length?` <span class="n-wide">${window.MenaAnswers.words(names)} ${names.length===1?"compares":"compare"} with the last ${quoted?"price":"close"} at least that long ago.</span><span class="n-phone">1${has("30")?"M":"W"} compares with the last ${quoted?"price":"close"} at least that long ago.</span>`:"")+
+      (has("365")?` <span class="n-p365">1Y compares with the last ${quoted?"price":"close"} at least a year ago.</span>`:"")+
       (has("ytd")?` <span class="n-pytd">YTD compares with the last ${quoted?"price":"close"} of the year before.</span>`:"");
   };
   window.menaMarketTable=(first,rows,{full=false,empty="",caption="",date=""}={})=>{
@@ -142,7 +143,8 @@
     const dubai=at=>new Date(at*1000).toLocaleString("en-GB",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",timeZone:"Asia/Dubai"}).replace(","," ·")+" Dubai";
     // Monthly observations are dated on the first of the period they cover.
     function ageLabel(row,last,now) {
-      if(row.live)return MenaObservations.shownStatus(MenaObservations.quoteStatus(row.live,+now));
+      // A quote that has stopped moving is a closed market: the row gives its time instead of a warning.
+      if(row.live){const status=MenaObservations.quoteStatus(row.live,+now);return status==="Stale"?"":status}
       const asOf=new Date(last[0]);
       const months=(now.getUTCFullYear()-asOf.getUTCFullYear())*12+now.getUTCMonth()-asOf.getUTCMonth();
       const days=Math.floor((now-asOf)/864e5);
@@ -153,8 +155,9 @@
     const basisOf=row=>row.live?"Futures, delayed":row.type==="Futures"?"Futures daily close":row.type||(row.monthly?"Monthly average":"Daily reading");
     const liveBasis=row=>row.live&&row.type!=="Futures"?row.type+", delayed":basisOf(row);
     /* A price before and after is written to the same number of decimals, so the two can be read down the column. */
-    const decimals=(...values)=>{const n=Math.max(...values.map(v=>(format.format(v).split(".")[1]||"").length)),f=new Intl.NumberFormat("en-GB",{minimumFractionDigits:n,maximumFractionDigits:n});return v=>f.format(v)};
+    const decimals=(...values)=>{const n=Math.max(...values.map(v=>(format.format(v).split(".")[1]||"").length),Math.max(...values)<1?3:0),f=new Intl.NumberFormat("en-GB",{minimumFractionDigits:n,maximumFractionDigits:n});return v=>f.format(v)};
     const recent=(row,now)=>row.monthly||now-dateStamp(row.points.at(-1)[0])<5*864e5;
+    const clockOf=at=>new Date(at*1000).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit",timeZone:"Asia/Dubai"});
     const shortDay=row=>new Intl.DateTimeFormat("en-GB",{day:row.monthly?undefined:"numeric",month:"short",timeZone:"UTC"}).format(new Date(row.points.at(-1)[0]+"T00:00:00Z")).replace(" ","\u00a0");
     /* The prices that speak for the Gulf: its own crude, what it sells, what it eats, and the dollar its pegs follow. */
     const LEAD=["brent","dubai-crude","wti","ttf","jkm","gold","aluminium","wheat","urea","fed-upper","egp","try"];
@@ -167,7 +170,7 @@
         "1":!fresh||row.monthly?null:Number.isFinite(row.live?.change)?row.live.change:rolled?null:day?.change??null};
     }
     const sinceWar=row=>row.points.length?comparison({...row,prewar:baseline(row)},"war")?.change??null:null;
-    function tableRow(row,now,full) {
+    function tableRow(row,now,full,newest="") {
       if(!row.points.length)return {name:esc(row.name),missing:true};
       const last=row.points.at(-1),was=baseline(row),estimate=row.labels?.[last[0]],write=decimals(...(was?[was[1],last[1]]:[last[1]]));
       const age=ageLabel(row,last,now).replace(/^Retained/,"last check failed");
@@ -177,7 +180,7 @@
       return {name:`<button type="button" class="market-name" data-commodity-chart="${row.id}">${esc(row.name)}</button>`,
         sub:esc(row.unit)+(full?(contract?", "+esc(contract):"")+`<span class="mkt-src"> · ${link(url,source)}</span>`:""),
         before:was?write(was[1]):"",beforeDate:was&&was[0]!=="2026-02-27"?esc(shortDay({points:[was],monthly:row.monthly})):"",beforeTitle:was?esc(date(was[0],row)):"No reading before the war",
-        now:estimate?esc(estimate):write(last[1]),date:shortDay(row)+(estimate?" est.":""),age,
+        now:estimate?esc(estimate):write(last[1]),date:(row.live&&shortDay(row)===newest&&MenaObservations.quoteStatus(row.live,+now)==="Stale"?"at "+clockOf(row.live.at):shortDay(row))+(estimate?" est.":""),age,
         when:`<span class="basis">${esc(liveBasis(row))}</span> <small>${row.live?dubai(row.live.at).replace(/ \d{4}(?= )/,""):shortDay(row)}${estimate?", estimate":""}${age?`, <span class="age-badge">${age}</span>`:""}</small>`,
         move:sinceWar(row),moves:movesOf(row,now),rate:row.rate,neutral:row.rate||groups.fx.includes(row.id)};
     }
@@ -191,13 +194,15 @@
       if(!window.menaLater?.("markets",render)){
         const keys=short?LEAD:groups[filter.value]||ids,titled=!short&&!groups[filter.value];
         const shown=keys.map(id=>rows.find(row=>row.id===id)||(softNames[id]&&rows.length?{name:softNames[id],points:[]}:null)).filter(Boolean);
-        const at=Math.max(0,...shown.map(row=>row.live?.at||0)),newest=shown.filter(row=>row.points.length).map(row=>row.points.at(-1)[0]).sort().at(-1);
+        const at=Math.max(0,...shown.map(row=>groups.fx.includes(row.id)?0:row.live?.at||0)),newest=shown.filter(row=>row.points.length).map(row=>row.points.at(-1)[0]).sort().at(-1);
         document.getElementById("commodityDate").textContent=at?"Futures to "+dubai(at).replace(" ·",",").replace(/ \d{4},/,","):newest?"To "+shortDate(newest):"";
-        const lines=shown.map(row=>({...tableRow(row,now,!short),group:titled?esc(categories[Object.keys(groups).find(key=>groups[key].includes(row.id))]):""}));
+        const panelDay=newest?shortDay({points:[[newest]]}):"";
+        const lines=shown.map(row=>({...tableRow(row,now,!short,panelDay),group:titled?esc(categories[Object.keys(groups).find(key=>groups[key].includes(row.id))]):""}));
         basisNote.innerHTML=window.menaPeriodNote(lines,!short,{quoted:true,monthly:shown.some(row=>row.monthly)})+(shown.some(row=>row.rate)?" Rates move in basis points (bp).":"")+
+          (shown.some(row=>row.labels?.[row.points.at(-1)?.[0]])?" An estimated price is not compared.":"")+
           (shown.some(row=>/USD inferred/.test(row.sourceLabel))?" Dubai crude and Asian LNG: the dollar unit is inferred from earlier closes.":"");
         const html=window.menaMarketTable("Price",lines,
-          {full:!short,caption:"Prices before the war and now, with the change over each period",date:newest?shortDay({points:[[newest]]}):"",
+          {full:!short,caption:"Prices before the war and now, with the change over each period",date:panelDay,
             empty:'Commodity data unavailable. <button type="button" class="btn sm" data-commodity-retry>Retry</button>'});
         if(table.dataset.html!==html){
           const held=table.contains(document.activeElement)?document.activeElement.dataset.commodityChart:null;
@@ -228,7 +233,7 @@
           return reading?`<td data-label="${label}">${reading.change>0?"+":""}${reading.change.toFixed(2)}${row.rate?" bp":"%"}<small>${format.format(reading.point[1])} ${esc(row.unit||"pts")} · ${dated(row,reading.point)}</small></td>`:`<td data-label="${label}">No reading</td>`;
         }).join("")}</tr>`;
       }).join("");
-      const missing=quiet.length?`<p class="note" data-study-missing>No comparable reading: ${quiet.map(({row,result})=>esc(row.name)+(result.base?" (no endpoint)":" (no baseline)")).join(", ")}.</p>`:"";
+      const missing=quiet.length?`<p class="note" data-study-missing>No comparable reading: ${quiet.map(({row,result})=>esc(row.name)).join(", ")}. There is no close near that date, or none before it.</p>`:"";
       return (body?`<div class="scroll market-study" tabindex="0" role="region" aria-label="Market observations around selected date"><table class="t">
         <thead><tr><th scope="col">Instrument</th><th scope="col">Before the event</th>${horizonsShown.map(({label})=>`<th scope="col">${label}</th>`).join("")}</tr></thead>
         <tbody>${body}</tbody></table></div>`:"")+missing||'<p class="mute">No daily observations available.</p>';
