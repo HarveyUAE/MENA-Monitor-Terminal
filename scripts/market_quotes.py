@@ -9,7 +9,7 @@ import math
 import re
 import time
 from concurrent.futures import ThreadPoolExecutor
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from http.client import HTTPException
 from pathlib import Path
 from urllib.parse import quote as escape
@@ -48,6 +48,11 @@ def finite(value):
 
 def positive(value):
     return finite(value) and value > 0
+
+
+def session(stamp):
+    """The trading day of a futures price: the next one opens at 18:00 in New York."""
+    return (datetime.fromtimestamp(stamp, ZoneInfo("America/New_York")) + timedelta(hours=6)).date()
 
 
 def tidy(value):
@@ -251,21 +256,34 @@ def daily_history(symbol, currency, factor, today, verify_usd=None):
 
 def splice(continuous, current, days=10):
     """Yahoo's continuous history can hold the expired month for its last bars. When the two disagree on
-    the last shared day, the current contract supplies the recent bars."""
+    a recent shared day, the current contract supplies the recent bars."""
     if not current:
         return continuous
     if continuous and current[-1][0] < continuous[-1][0]:
         return continuous
     if len(continuous) < 200:
         return current
-    last = dict(current).get(continuous[-1][0])
-    if last is None or abs(continuous[-1][1] / last - 1) <= 0.003:
+    # The newest bar moves to the next contract a day before the bars behind it do, so every recent day has to agree.
+    shared = dict(current)
+    if continuous[-1][0] not in shared or all(abs(price / shared[day] - 1) <= 0.003
+                                              for day, price in continuous[-days:] if day in shared):
         return continuous
     recent = current[-days:]
     recent_days = dict(recent)
     if any(day >= recent[0][0] and day not in recent_days for day, _ in continuous):
         return continuous
     return [row for row in continuous if row[0] < recent[0][0]] + recent
+
+
+def previous_close(last, quote, now):
+    """The close this price is measured from. Yahoo's change says it only while the session runs: afterwards it measures
+    the same last trade from that day's own settlement. So the close is worked out in the session and kept with it."""
+    change = quote.get("change")
+    if session(quote["at"]) == session(now):
+        return round(quote["price"] / (1 + change / 100), 6) if finite(change) and change > -100 else None
+    same = last and session(last["at"]) == session(quote["at"]) and all(
+        last.get(key) == quote.get(key) for key in ("symbol", "contract"))
+    return last.get("previousClose") if same else None
 
 
 def merge_quotes(previous, updates):
@@ -276,7 +294,8 @@ def merge_quotes(previous, updates):
         if not valid_quote(symbol, last, now, legacy=True):
             last = None
         if valid_quote(symbol, quote, now, legacy=True) and (not last or quote["at"] >= last["at"]):
-            result[symbol] = quote
+            close = previous_close(last, quote, now)
+            result[symbol] = {**quote, "previousClose": close} if close else quote
         elif last:
             result[symbol] = {**last, "retained": True}
             print(f"::warning::Keeping last known {symbol} observation")
