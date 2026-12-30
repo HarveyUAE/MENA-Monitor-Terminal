@@ -1730,7 +1730,15 @@ def test_danger_told_without_a_strike_word_is_serious():
                 "Britain advises against all travel to Kuwait", "Residents told to stay indoors in Dammam", "QatarEnergy declares force majeure", "Israeli army orders residents of Tyre to evacuate"],
             1: ["Kuwait activates civil defence sirens in drill", "Bahrain tests warning sirens on Monday", "UK lifts advice against travel to Oman", "Qatar reopens airspace",
                 "Iraqi MPs call on US forces to leave", "UN rights chief appalled by US order for Somali refugees to leave", "Residents told to leave as wildfire nears Antalya",
-                "Saudi air defence drill concludes"]}
+                "Saudi air defence drill concludes", "QatarEnergy denies force majeure", "UAE: no truth to reports of debris falling in Dubai", "UAE UAV maker lands $200m contract",
+                "US no longer advises against travel to Bahrain", "US air defence systems firm wins Kuwait contract", "Bahrain to sound sirens on Saturday in monthly check",
+                "Sirens sound across Israel to mark Memorial Day", "Kuwait orders expats with expired visas to leave", "Investors take cover in Dubai property"]}
+    assert severity_of("Saudi air defence deal with Raytheon") == 2 and severity_of("Kuwait denies airspace closed") == 2 and severity_of("Kuwait air defences deal with hostile drones") == 4
+    want[3] += ["Sirens sound across Kuwait as space debris fears grow", "Sirens sound again in Manama hours after alert was lifted", "Sirens sound in Haifa, flights resume elsewhere",
+                "Citizens urged to head to nearest safe place in Bahrain", "Loud booms heard in Doha", "Iran activates air defences over Tehran",
+                "US tells citizens to leave UAE; State Department eases visa rules"]
+    want[4] += ["Air defences down UAV over Al Dhafra air base in UAE; satellite images show damage", "Gas leak at Ruwais after projectile hits plant", "Saudi air defences in action over Riyadh",
+                "Kuwait army says it is confronting hostile aerial targets"]
     for level, titles in want.items():
         for title in titles:
             assert severity_of(title) == level, title

@@ -2734,37 +2734,47 @@ GULF_TARGET = re.compile(
 
 
 # Danger told without a strike word: the defences firing, things falling, people told to take cover or leave.
+_FIRE = (r"(?:engag(?:es?|ed|ing)|downs?|downed|downing|shoots?|shot|repels?|repelled|repelling|responds?|responded|responding|destroys?|destroyed|"
+         r"confronts?|confronted|confronting|thwarts?|thwarted|deals with|dealt with|dealing with|activated|fires?|fired|firing|in action)")
 DEFENCE_ACT = re.compile(
-    r"\bair defen[cs]es?(?: (?:systems?|forces?|units?|batter(?:y|ies)))? (?:\w+ )?(?:engag|down|shoot|shot|repel|respon|destroy|confront|thwart|deal|activat|fir)\w*"
-    r"|\b(?:downs?|downed|shoots? down|shot down|destroy(?:s|ed)?|engag(?:es|ed)|repel(?:s|led)?|thwart(?:s|ed)?)\b.{0,30}\b(?:uavs?|unmanned aircraft|projectiles?|hostile (?:targets?|objects?|aircraft))\b"
+    r"\bair defen[cs]es?(?: (?:systems?|forces?|units?|batter(?:y|ies)))? (?:(?:is|are|were|was|again|have|has) )?" + _FIRE + r"\b"
+    r"|\bair defen[cs]es deal with\b|\b(?:activat(?:es|ed)|fires?|fired)\b.{0,12}\bair defen[cs]es?\b"
+    r"|\b" + _FIRE + r"\b.{0,30}\b(?:uavs?|unmanned aircraft|projectiles?|hostile (?:aerial |air )?(?:targets?|objects?|aircraft))\b"
     r"|\b(?:projectiles?|shrapnel|debris|uavs?)\b.{0,30}\b(?:lands?|landed|falls?|fell|falling|crash(?:es|ed)?|rains?|hits?|injur\w*|damag\w*)\b"
     r"|\bairspace\b.{0,25}\b(?:closed|shut|shuts|closes|closure)\b", re.I)
-TAKE_COVER = re.compile(
+SIREN = re.compile(
     r"\bsirens?\b.{0,25}\b(?:sounds?|sounded|sounding|heard|wail\w*|blar\w*|activated|triggered|go(?:es)? off|went off)\b|\b(?:sound|activat|trigger)\w*\b.{0,20}\bsirens?\b"
-    r"|\bshelter(?:ing)? in place\b|\b(?:take|seek) (?:shelter|cover)\b|\b(?:stay|remain) (?:indoors|inside|at home)\b"
-    r"|\b(?:urg|t[eo]l[ld]|order|advis|warn|call|ask)\w*\b.{0,45}\bto (?:leave|depart|evacuate|get out)\b"
-    r"|\bleave (?:immediately|now)\b"
-    r"|\b(?:advis\w+|warns?|warned) (?:\w+ ){0,2}against (?:all |all but essential |non-essential |any )?travel\b|\bdo not travel\b|\bforce majeure\b", re.I)
-# Not danger now: exercises, planned tests, weather and illness, or a warning taken back.
-NO_ALARM = re.compile(
-    r"\b(?:drills?|exercises?|simulat\w*|rehears\w*|tests?|tested|testing|false alarm|by mistake|lift(?:s|ed|ing)?|eas(?:es|ed|ing)|reopen\w*|resum\w*|cancel\w*|"
-    r"weather|storms?|rain|rains|rainfall|floods?|flooding|wildfires?|quake|earthquake|gas leak|fog|dust|sandstorms?|heat|heatwave|cyclone|covid\S*|flu|virus|space|rocket launch|satellite|asteroid|meteor\w*)\b", re.I)
-
-
-LEAVE = re.compile(r"\bto (?:leave|depart|evacuate|get out)\b", re.I)
-AT_RISK = re.compile(r"\b(?:citizens?|nationals?|residents?|americans?|britons?|expats?|expatriates|civilians?|people|public|families|staff|workers|passengers|travell?ers|tourists?|visitors|villagers?|inhabitants|households)\b", re.I)
+    r"|\b(?:booms?|bangs)\b.{0,12}\b(?:heard|rocks?|shakes?)\b", re.I)
+TAKE_COVER = re.compile(
+    r"\bshelter(?:ing)? in place\b|\b(?:take|seek) (?:shelter|cover)\b|\b(?:stay|remain) (?:indoors|inside|at home)\b|\bnearest (?:safe place|shelter|bomb shelter)\b"
+    r"|\bleave (?:immediately|now)\b|\b(?:advis\w+|warns?|warned) (?:\w+ ){0,2}against (?:all |all but essential |non-essential |any )?travel\b|\bdo not travel\b|\bforce majeure\b", re.I)
+# Told to leave: only people at risk. "MPs call on US forces to leave" is politics.
+LEAVE = re.compile(
+    r"\b(?:urg|tell|told|order|advis|warn|call|ask)\w*\b.{0,30}\b(?:citizens?|nationals?|residents?|americans?|britons?|expats?|expatriates|civilians?|people|public|families|staff|workers|"
+    r"passengers|travell?ers|tourists?|visitors|villagers?|inhabitants|households)\b.{0,30}\bto (?:leave|depart|evacuate|get out)\b", re.I)
+# In the same clause, these say it is not happening: a denial, an end, an exercise, a ceremony, a plan, a visa case or a sale.
+NOT_NOW = re.compile(
+    r"\b(?:den(?:y|ies|ied)|no truth|untrue|rumou?rs?|false alarm|by mistake|no longer|ended|ends|lift(?:s|ed|ing)?|eas(?:es|ed|ing)|reopen\w*|resum\w*|cancel\w*|"
+    r"drills?|exercises?|simulat\w*|rehears\w*|tests?|tested|testing|(?:to|will) sound|monthly|annual|scheduled|memorial|remembrance|commemorat\w*|anniversary|"
+    r"visas?|overstay\w*|contracts?|makers?|manufacturers?|investors?|stocks|rocket launch|space debris|asteroid|meteor\w*)\b", re.I)
+# Nature and accidents send people indoors too, wherever the headline says so.
+NATURAL = re.compile(
+    r"\b(?:weather|storms?|rain|rains|rainfall|floods?|flooding|wildfires?|quake|earthquake|tsunami|gas leak|chemical leak|fog|dust|sandstorms?|heat|heatwave|cyclone|snow|covid\S*|flu|virus)\b", re.I)
+CLAUSE = re.compile(r"[;:,.]\s+|\s+(?:as|while|after|but|when|before)\s+", re.I)
 
 
 def alarm_level(text):
-    """3 when people are told to take cover or leave, 4 when defences fire or something falls on the Gulf."""
-    if NO_ALARM.search(text):
-        return 1
-    if DEFENCE_ACT.search(text):
-        return 4 if GULF_TARGET.search(text) else 3
-    cover, leave = TAKE_COVER.search(text), LEAVE.search(text)
-    if cover and leave and leave.end() == cover.end() and not AT_RISK.search(text[:leave.start()]):   # "calls on US troops to leave" is politics
-        return 1
-    return 3 if cover else 1
+    """3 when people are told to take cover or leave, 4 when defences fire or something falls on the Gulf. Each clause speaks for
+    itself, so "flights resume elsewhere" does not silence the sirens in the clause before it."""
+    level, natural = 1, NATURAL.search(text)
+    for clause in CLAUSE.split(text):
+        if NOT_NOW.search(clause):
+            continue
+        if DEFENCE_ACT.search(clause):
+            level = max(level, 4 if GULF_TARGET.search(text) else 3)
+        elif not natural and (SIREN.search(clause) or TAKE_COVER.search(clause) or LEAVE.search(clause)):
+            level = max(level, 3)
+    return level
 
 
 AS_CLAUSE = re.compile(

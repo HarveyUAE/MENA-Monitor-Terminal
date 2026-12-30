@@ -224,3 +224,11 @@ def test_calm_cannot_rest_on_a_report_of_harm(monkeypatch):
     model.complete.return_value = json.dumps({"theatres": reply}), "test"
     out = risk.state_levels({}, evidence, model, NOW, [], {}, {"chokepoints": {"hormuz": {"ladder": "Open"}}})
     assert "BH" not in out and out["KW"]["level"] == 5
+    model.complete.return_value = json.dumps({"theatres": reply}), "test"
+    prior = {"BH": {"level": 3, "own": 1, "assessedAt": risk.iso(NOW - timedelta(days=1)), "lastMet": {}}}
+    out = risk.state_levels(prior, evidence, model, NOW, [], {}, {"chokepoints": {"hormuz": {"ladder": "Open"}}})
+    assert "BH" not in out, "nor is an older calm kept in the face of it"
+    for row in evidence["BH"]:
+        row.update(title="Bahrain Bourse index closes marginally lower", severity=3)
+    out = risk.state_levels(prior, evidence, model, NOW, [], {}, {"chokepoints": {"hormuz": {"ladder": "Open"}}})
+    assert out["BH"]["level"] == 1, "a routine story does not stand in its way"

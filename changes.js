@@ -402,7 +402,7 @@
     /* country levels */
     for (const [id, s] of Object.entries(cur.states)) {
       const moved = s.prev != null && s.prev !== s.level;
-      const before = seen?.states ? num(seen.states[id]) : moved && ts(s.changedAt) > (seen ? ts(seen.at) : cutoff) ? s.prev : null;
+      const before = num(seen?.states?.[id]) ?? (moved && ts(s.changedAt) > (seen ? ts(seen.at) : cutoff) ? s.prev : null);
       if (before == null || before === s.level) continue;
       const name = STATE_NAMES[id] || id;
       add({

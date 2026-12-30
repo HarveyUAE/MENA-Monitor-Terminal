@@ -395,9 +395,9 @@
     const eco = k => data.economy?.indicators?.[k]?.values?.[s.id], adv = data.travel?.countries?.[s.id]?.us?.level, net = data.net?.countries?.[s.id];
     const glanceAt = [["Position", s.id === "YE" ? s.fixed : ""], [`GDP growth ${data.economy?.year || ""}`, eco("growth") != null ? `${eco("growth") > 0 ? "+" : "−"}${Math.abs(eco("growth"))}% (IMF forecast)` : ""], ["US travel advice", adv ? `Level ${adv} of 4` : ""], ["Internet", net?.share != null ? net.state === "normal" ? "Normal" : `${net.share}% of usual` : ""]].filter(r => r[1]);
     return `<div class="gn-big"><b class="gn-level" style="background:var(--lv${v?.n || 1});color:var(--lv${v?.n || 1}-ink)"${v ? "" : " hidden"}>${v?.n || ""}</b><span>${v ? v.word : "Risk level not assessed"}<small>${v ? `${v.say ? v.say + ". " : ""}Level ${v.n} of 5, assessed ${day(v.at)} ${clock(v.at)} Dubai` : ""}</small></span></div>
-      ${v?.own ? `<p id="gnOwn"><b>On its own incidents alone it would be ${v.own}, ${LEVELS[v.own].toLowerCase()}.</b> The Strait of Hormuz, on its coast or its way to sea, sets a minimum of ${v.n}.</p>` : ""}
+      ${v?.own ? `<p id="gnOwn"><b>Held at ${v.n} by the Strait of Hormuz,</b> on its coast or its way to sea. Counting only incidents on its own land and in its ports and airspace, it would be ${v.own}.</p>` : ""}
       ${told(v) ? `<p>${esc(told(v))}${v.refs.length ? ` <small>${v.refs.slice(0, 3).filter(r => /^https?:/.test(r.url || "")).map(r => `<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(String(r.publisher || "Source").replace(/ \(via .*\)/, ""))}</a>`).join(", ")}</small>` : ""}</p>` : ""}
-      ${v ? `<p class="gn-go"><button type="button" class="gn-alert" data-level-alert="level:${s.id}">${v.n < 5 ? "Set an alert if it rises" : "Set an alert if it falls"}</button></p>` : ""}
+      ${v ? `<p class="gn-go"><button type="button" class="btn sm" data-level-alert="level:${s.id}">${v.n < 5 ? "Set an alert if it rises" : "Set an alert if it falls"}</button></p>` : ""}
       ${weekStrip(s.id)}
       ${t ? `<section class="gn-threat"><h3>The worst case most likely to reach it</h3><p><b>${esc(t.worst.name)}</b><strong>${t.worst.prob}%</strong></p><i class="gn-bar" aria-hidden="true"><i style="inline-size:${t.worst.prob}%;background:var(--bad)"></i></i><p>The chance of this scenario by ${esc(String(col("scenarios", t.set)?.horizon || "").split(/ – | - /).at(-1))}${t.move ? `, ${t.move > 0 ? "up" : "down"} ${Math.abs(t.move)} points since ${day(t.since)}` : ""}. ${esc(reach(s.id, t.set))}</p>${t.trigger ? `<p>Likelier if: ${esc(t.trigger)}.</p>` : ""}${t.likely.id !== t.worst.id ? `<p><small>Likeliest outcome now: ${esc(t.likely.name)}, ${t.likely.prob}%.</small></p>` : ""}</section>` : ""}
       ${reaches(s)}${babReaches(s)}
@@ -416,14 +416,15 @@
   let from = null, fromList = false, fromPanel = "", refocus = "";
   /** After closing, the keyboard goes back to the country or strait it came from, once that is drawn again. */
   function returnFocus() { const el = refocus && (fromPanel && document.querySelector(`#${fromPanel} [data-pick="${refocus}"]`) || document.querySelector(`#gulfNow button[data-pick="${refocus}"], #gulfNow .gt[data-pick="${refocus}"]`)); if (el && !flying) { refocus = ""; el.focus({preventScroll:!fromPanel && (innerWidth >= 1200 || !fromList)}); } }
+  const slug = s => s.name.toLowerCase().replace(/ /g, "-");
   function pick(id, opener) {
     quiet(); glance(""); still = true; if (id) { from = id; fromList = !!opener?.closest?.("#gnStates"); fromPanel = opener?.closest?.(".gn-deck .gn-in")?.id || (opener?.closest?.("#gnDetail") ? fromPanel : ""); want("detail"); } picked = id === picked ? "" : id;
     if (GATES.some(g => g.id === picked)) reachOf = picked === "hormuz" ? "babelmandeb" : "hormuz";   // the detail lists who this strait reaches; the panel shows the other
     render();
     if (picked && opener?.closest?.(".gn-deck") && innerWidth >= 1200) $("gulfNow").scrollIntoView({block:"start"});
-    if (picked) { $("gnPick")?.focus({preventScroll:true}); if (innerWidth < 1200) document.querySelector(".gn-stage").scrollIntoView({block:"start"}); }
+    if (picked) { $("gnPick")?.focus({preventScroll:true}); if (innerWidth < 1200) document.querySelector(".gn-stage").scrollIntoView({block:"start"}); else if (!opener?.closest?.(".gn-deck") && $("gnPick")?.getBoundingClientRect().top < (document.querySelector("header")?.getBoundingClientRect().bottom || 0)) $("gulfNow").scrollIntoView({block:"start"}); }
     else if (opener) { refocus = from; returnFocus(); }
-    const strait = /^#overview\/(?:hormuz|redsea|suez)/.test(location.hash); if (strait && !GATES.some(g => g.id === picked)) history.replaceState(history.state, "", "#overview");
+    const part = /^#overview\/([a-z-]+)/.exec(location.hash)?.[1], strait = /^(?:hormuz|redsea|suez)$/.test(part), land = STATES.find(s => slug(s) === part)?.id; if (strait && !GATES.some(g => g.id === picked) || land && land !== picked) history.replaceState(history.state, "", "#overview");
   }
   /** What the war costs: two daily prices as lines from the week it began, two rates as before and now. */
   function costs(all) {
@@ -444,7 +445,7 @@
   }
   function states() {
     return STATES.map(s => ({...s, v:level(s.id)})).sort((a, b) => (b.v?.n || 0) - (a.v?.n || 0) || (score(b.id)?.now || 0) - (score(a.id)?.now || 0)).map(({id, name, v}) =>
-      `<li><button type="button" data-pick="${id}" aria-pressed="${picked === id}" aria-label="${name}, ${v ? `level ${v.n} of 5, ${v.word}${v.say ? `. ${v.say}` : ""}${v.own ? `. ${v.own} without the Hormuz minimum` : ""}` : "not assessed"}"><span>${name}</span><b>${v ? v.n : "–"}${v?.was ? `<span> ${v.n > v.was ? "▲" : "▼"} from ${v.was}</span>` : ""}</b><i class="gn-steps" aria-hidden="true">${[1, 2, 3, 4, 5].map(k => `<i${k <= (v?.n || 0) ? ` style="background:var(--lv${v.n})"` : ""}></i>`).join("")}</i><small>${v ? v.word : "Not assessed"}</small></button></li>`).join("");
+      `<li><button type="button" data-pick="${id}" aria-pressed="${picked === id}" aria-label="${name}, ${v ? `level ${v.n} of 5, ${v.word}${v.say ? `. ${v.say}` : ""}${v.own ? `. Held there by Hormuz, ${v.own} on its own incidents` : ""}` : "not assessed"}"><span>${name}</span><b>${v ? v.n : "–"}${v?.was ? `<span> ${v.n > v.was ? "▲" : "▼"} from ${v.was}</span>` : ""}</b><i class="gn-steps" aria-hidden="true">${[1, 2, 3, 4, 5].map(k => `<i${k <= (v?.n || 0) ? ` style="background:var(--lv${v.n})"` : ""}></i>`).join("")}</i><small>${v ? v.word : "Not assessed"}</small></button></li>`).join("");
   }
   /** What the score means and when it was set. */
   function scale() {
@@ -462,7 +463,8 @@
   function lifted() {
     const up = STATES.map(s => ({name:s.name, v:level(s.id)})).filter(r => r.v?.own); if (!up.length) return "";
     const by = [...new Set(up.map(r => r.v.own))].sort().map(n => `${and(up.filter(r => r.v.own === n).map(r => r.name))} ${n}`);
-    return `<span id="gnLifted">Without the Hormuz minimum: ${by.join(", ")}</span>`;
+    const at = [...new Set(up.map(r => r.v.n))];
+    return `<span id="gnLifted">Hormuz keeps ${at.length === 1 ? `${["", "one", "two", "three", "four", "five", "six"][up.length] || up.length} at ${at[0]}` : "some levels up"}. On their own incidents: ${by.join(", ")}</span>`;
   }
   /** How far a report can be trusted, in a few words: [words, tone, explanation]. */
   function trust(e) {
@@ -610,7 +612,7 @@
   for (const type of ["mena:changes", "mena:events-updated", "mena:feed-updated"]) document.addEventListener(type, () => { sorted = {}; soon(); });
   // #overview/hormuz, /redsea and /suez open that strait, #overview/uae or /saudi-arabia that country; plain #overview shows the region again. Leaving Today closes the detail.
   const linked = () => {
-    const [view, part] = location.hash.slice(1).split("?")[0].split("/"), id = {hormuz:"hormuz", redsea:"babelmandeb", suez:"suez"}[part] || STATES.find(s => s.name.toLowerCase().replace(/ /g, "-") === part)?.id;
+    const [view, part] = location.hash.slice(1).split("?")[0].split("/"), id = {hormuz:"hormuz", redsea:"babelmandeb", suez:"suez"}[part] || STATES.find(s => slug(s) === part)?.id;
     if (view === "overview" && part === "map") { location.replace("#map"); return; }
     if (id && view === "overview") { if (id !== picked) pick(id); } else if (picked && (view !== "overview" || !part)) pick("");
   };
