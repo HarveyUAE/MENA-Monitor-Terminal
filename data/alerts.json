@@ -1,42 +1,102 @@
 {
- "generated": "2026-12-30T17:16:08Z",
+ "generated": "2026-12-30T17:31:07Z",
  "alerts": [
   {
-   "key": "b01d9c4514",
-   "eventId": "8928dca48f",
-   "title": "Tanker hit at Saudi Arabian port",
-   "theatre": "redsea",
-   "tag": "Shipping",
+   "key": "3c73bc1523",
+   "eventId": "3c73bc1523",
+   "title": "Baqaei blasts remarks by a British official: Iranians will not leave the malice of interventionists unanswered",
+   "theatre": "iran",
+   "tag": "Other",
    "countries": [
-    "SA",
-    "YE",
     "GB",
-    "IR",
-    "AE"
+    "IR"
    ],
-   "severity": 4,
+   "severity": 3,
    "evidence": {
-    "status": "confirmed",
-    "newsrooms": 15,
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "State media only",
+    "contestChecked": true,
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-30T17:16:47Z",
+   "updated": "2026-12-30T17:16:47Z",
+   "url": "https://en.irna.ir/news/86364074/Baqaei-blasts-remarks-by-a-British-official-Iranians-will-not"
+  },
+  {
+   "key": "1d74abf7d6",
+   "eventId": "1d74abf7d6",
+   "title": "Saudi billionaire sells $2bn in stocks as kingdom seeks cash",
+   "theatre": "gulf",
+   "tag": "Markets",
+   "countries": [
+    "SA"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "France 24",
-     "Al Jazeera English"
+     "The New Arab"
     ],
-    "outlets": 17,
-    "origins": 1,
-    "independentCount": 15,
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
     "provenance": true,
     "contestChecked": true,
-    "label": "Corroborated by 15 newsrooms"
+    "label": "One eligible newsroom"
    },
-   "phase": "sustained",
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-30T17:07:15Z",
+   "updated": "2026-12-30T17:07:15Z",
+   "url": "https://www.newarab.com/news/saudi-billionaire-sells-2bn-stocks-kingdom-seeks-cash"
+  },
+  {
+   "key": "934d00b317",
+   "eventId": "934d00b317",
+   "title": "Houthis say they attacked four sites across Saudi Arabia",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "Houthis",
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "Partisan media only",
+    "contestChecked": true,
+    "label": "Unverified claim · Partisan media only"
+   },
+   "phase": "breaking",
    "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-29T23:40:15Z",
+   "label": "",
+   "first": "2026-12-30T17:07:03Z",
    "updated": "2026-12-30T17:07:03Z",
-   "url": "https://www.france24.com/en/tanker-hit-at-saudi-arabian-port"
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/houthis-say-they-attacked-four-sites-across-saudi-arabia"
   },
   {
    "key": "820cdea12b",
@@ -102,6 +162,43 @@
    "first": "2026-12-30T16:59:52Z",
    "updated": "2026-12-30T16:59:52Z",
    "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNWlBlWnVCd0RvamJmOVRKQlVmOFZ0dU1LSVZ4V0FESnlWQUVWM0pRU2dwRmM0eDFnTEhOLVFxWHhMc19XZ004MUNiQXU0U1pKOVFSZElsY2pxUW14TG91WldOQy14YzJwSW9wd0p3OGh5d0hGNDc5UUlMNGVMMXYxVFU1TkI0NFQyR0l3Z3hYU05xeVY2M1FkcjRnREt2X2VpcUxycldR?oc=5"
+  },
+  {
+   "key": "478d159f6d",
+   "eventId": "8928dca48f",
+   "title": "Tanker hit at Saudi Arabian port",
+   "theatre": "redsea",
+   "tag": "Shipping",
+   "countries": [
+    "SA",
+    "YE",
+    "GB",
+    "IR",
+    "AE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 14,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "France 24",
+     "Al Jazeera English"
+    ],
+    "outlets": 16,
+    "origins": 1,
+    "independentCount": 14,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 14 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-30T02:30:36Z",
+   "updated": "2026-12-30T16:47:31Z",
+   "url": "https://www.france24.com/en/tanker-hit-at-saudi-arabian-port"
   },
   {
    "key": "70756c33c6",
@@ -536,39 +633,6 @@
    "url": "https://english.aawsat.com/node/5358396"
   },
   {
-   "key": "88c86de069",
-   "eventId": "88c86de069",
-   "title": "UN receives bodies of six killed in Israeli clash in Syria",
-   "theatre": "lebanon",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "SY"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Shafaq News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-30T15:17:11Z",
-   "updated": "2026-12-30T15:17:11Z",
-   "url": "https://shafaq.com/en/Syria/UN-receives-bodies-of-six-killed-in-Israeli-clash-in-Syria"
-  },
-  {
    "key": "2882808ebd",
    "eventId": "2882808ebd",
    "title": "US-Iran war: What UAE residents need to know today (Dec. 30, 2026) as tanker attacks spread",
@@ -807,38 +871,6 @@
    "url": "https://www.kurdistan24.net/en/story/963927/qatars-cabinet-renews-condemnation-of-iran-over-al-shamal-attack-reserves-right-to-act"
   },
   {
-   "key": "a4b8d4b335",
-   "eventId": "4998e1000b",
-   "title": "Iran will keep Hormuz closed and break blockade: Leader’s adviser",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "Partisan or state media only",
-    "contestChecked": true,
-    "label": "Unverified claim · Partisan or state media only"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-30T09:23:48Z",
-   "updated": "2026-12-30T10:33:55Z",
-   "url": "https://en.irna.ir/news/86363722/Iran-will-keep-Hormuz-closed-and-break-blockade-Leader-s-adviser"
-  },
-  {
    "key": "576dfbb74d",
    "eventId": "576dfbb74d",
    "title": "UKMTO reports a maritime incident near UAE’s Fujairah",
@@ -939,70 +971,37 @@
    "url": "https://oilprice.com/Latest-Energy-News/World-News/Iran-Says-Two-More-Oil-Tankers-Explode-Near-the-Strait-of-Hormuz.html"
   },
   {
-   "key": "d7c177a5ad",
-   "eventId": "d7c177a5ad",
-   "title": "Operation Magic Door: how the IDF destroyed a Hezbollah tunnel network built for invasion of Israel",
-   "theatre": "levant",
-   "tag": "Conflict",
+   "key": "a4b8d4b335",
+   "eventId": "4998e1000b",
+   "title": "Iran will keep Strait of Hormuz closed and break US blockade, Khamenei aide says",
+   "theatre": "iran",
+   "tag": "Shipping",
    "countries": [
-    "IL",
-    "LB"
+    "IR",
+    "US"
    ],
    "severity": 5,
    "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
     "official": false,
-    "confirmers": [
-     "Ynetnews"
-    ],
+    "confirmers": [],
     "outlets": 1,
     "origins": 0,
-    "independentCount": 1,
+    "speaker": "Khamenei aide",
+    "independentCount": 0,
     "provenance": true,
+    "sourceScope": "Partisan media only",
     "contestChecked": true,
-    "label": "One eligible newsroom"
+    "label": "Unverified claim · Partisan media only"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-30T09:22:27Z",
-   "updated": "2026-12-30T09:22:27Z",
-   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE91YVJxdnFiXzY1OUJONFQwOWhkOG9pQUIwV2EtU1N1TlFGcHg0T2xETDFmdnd6SlVIZmZGSFVrSkNOYUVlcHlrUjZkQS1xOHJhYnZRSnh3?oc=5"
-  },
-  {
-   "key": "6f3bcc0c81",
-   "eventId": "6f3bcc0c81",
-   "title": "UKMTO #281 · Attack · Gulf of Oman",
-   "theatre": "hormuz",
-   "tag": "Conflict",
-   "countries": [
-    "AE",
-    "GB"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 0,
-    "partisanOnly": false,
-    "official": true,
-    "confirmers": [
-     "UKMTO"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Official record"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-30T09:00:18Z",
-   "updated": "2026-12-30T09:00:18Z",
-   "url": "https://www.ukmto.org/recent-incidents?incident=925fe33c-41ff-46c9-b8c1-16503faf7006"
+   "first": "2026-12-30T09:23:48Z",
+   "updated": "2026-12-30T09:23:48Z",
+   "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBteWczQUp4U2wwZzdZeld2dXpYSzFKSTEtQXBJUGJXSnN6NjgwM1Y1LTk2UTFETmJrSWp0Y0Rpdzc5RFVyXzdJZ2pfdnZ5RVhCWlE?oc=5"
   }
  ]
 }
