@@ -3,58 +3,7 @@
   {
    "hash": "overview",
    "w": 1440,
-   "name": "def-1440",
-   "js": "(async()=>{for(let y=0;y<document.body.scrollHeight;y+=500){scrollTo(0,y);await new Promise(r=>setTimeout(r,120))}scrollTo(0,0);await new Promise(r=>setTimeout(r,300));const g=document.querySelector('.gn').getBoundingClientRect(),l=document.querySelector('.gn-lower').getBoundingClientRect();return [g.bottom,l.top,getComputedStyle(document.getElementById('todayArrange')).fontSize,document.getElementById('todayArrange').innerText]})()"
-  },
-  {
-   "hash": "overview",
-   "w": 1024,
-   "name": "def-1024",
-   "js": "(async()=>{for(let y=0;y<document.body.scrollHeight;y+=500){scrollTo(0,y);await new Promise(r=>setTimeout(r,120))}scrollTo(0,0);await new Promise(r=>setTimeout(r,300));const g=document.querySelector('.gn').getBoundingClientRect(),l=document.querySelector('.gn-lower').getBoundingClientRect();return [g.bottom,l.top,getComputedStyle(document.getElementById('todayArrange')).fontSize,document.getElementById('todayArrange').innerText]})()"
-  },
-  {
-   "hash": "overview",
-   "w": 820,
-   "name": "def-820",
-   "js": "(async()=>{for(let y=0;y<document.body.scrollHeight;y+=500){scrollTo(0,y);await new Promise(r=>setTimeout(r,120))}scrollTo(0,0);await new Promise(r=>setTimeout(r,300));const g=document.querySelector('.gn').getBoundingClientRect(),l=document.querySelector('.gn-lower').getBoundingClientRect();return [g.bottom,l.top,getComputedStyle(document.getElementById('todayArrange')).fontSize,document.getElementById('todayArrange').innerText]})()"
-  },
-  {
-   "hash": "overview",
-   "w": 390,
-   "name": "def-390",
-   "js": "(async()=>{for(let y=0;y<document.body.scrollHeight;y+=500){scrollTo(0,y);await new Promise(r=>setTimeout(r,120))}scrollTo(0,0);await new Promise(r=>setTimeout(r,300));const g=document.querySelector('.gn').getBoundingClientRect(),l=document.querySelector('.gn-lower').getBoundingClientRect();return [g.bottom,l.top,getComputedStyle(document.getElementById('todayArrange')).fontSize,document.getElementById('todayArrange').innerText]})()"
-  },
-  {
-   "hash": "overview",
-   "w": 1440,
    "name": "arr-1440",
-   "store": {
-    "menaTodayLayout.v1": "{\"v\": 1, \"order\": [\"next\", \"prices\", \"changes\", \"deck\", \"elsewhere\", \"sanctions\", \"watch\", \"brief\"], \"hidden\": [\"brief\"]}"
-   },
-   "js": "(async()=>{for(let y=0;y<document.body.scrollHeight;y+=500){scrollTo(0,y);await new Promise(r=>setTimeout(r,120))}scrollTo(0,0);await new Promise(r=>setTimeout(r,300));const g=document.querySelector('.gn').getBoundingClientRect(),l=document.querySelector('.gn-lower').getBoundingClientRect();return [g.bottom,l.top,getComputedStyle(document.getElementById('todayArrange')).fontSize,document.getElementById('todayArrange').innerText]})()"
-  },
-  {
-   "hash": "overview",
-   "w": 1024,
-   "name": "arr-1024",
-   "store": {
-    "menaTodayLayout.v1": "{\"v\": 1, \"order\": [\"next\", \"prices\", \"changes\", \"deck\", \"elsewhere\", \"sanctions\", \"watch\", \"brief\"], \"hidden\": [\"brief\"]}"
-   },
-   "js": "(async()=>{for(let y=0;y<document.body.scrollHeight;y+=500){scrollTo(0,y);await new Promise(r=>setTimeout(r,120))}scrollTo(0,0);await new Promise(r=>setTimeout(r,300));const g=document.querySelector('.gn').getBoundingClientRect(),l=document.querySelector('.gn-lower').getBoundingClientRect();return [g.bottom,l.top,getComputedStyle(document.getElementById('todayArrange')).fontSize,document.getElementById('todayArrange').innerText]})()"
-  },
-  {
-   "hash": "overview",
-   "w": 820,
-   "name": "arr-820",
-   "store": {
-    "menaTodayLayout.v1": "{\"v\": 1, \"order\": [\"next\", \"prices\", \"changes\", \"deck\", \"elsewhere\", \"sanctions\", \"watch\", \"brief\"], \"hidden\": [\"brief\"]}"
-   },
-   "js": "(async()=>{for(let y=0;y<document.body.scrollHeight;y+=500){scrollTo(0,y);await new Promise(r=>setTimeout(r,120))}scrollTo(0,0);await new Promise(r=>setTimeout(r,300));const g=document.querySelector('.gn').getBoundingClientRect(),l=document.querySelector('.gn-lower').getBoundingClientRect();return [g.bottom,l.top,getComputedStyle(document.getElementById('todayArrange')).fontSize,document.getElementById('todayArrange').innerText]})()"
-  },
-  {
-   "hash": "overview",
-   "w": 390,
-   "name": "arr-390",
    "store": {
     "menaTodayLayout.v1": "{\"v\": 1, \"order\": [\"next\", \"prices\", \"changes\", \"deck\", \"elsewhere\", \"sanctions\", \"watch\", \"brief\"], \"hidden\": [\"brief\"]}"
    },
@@ -84,37 +33,17 @@
    "js": "(async()=>{for(let y=0;y<document.body.scrollHeight;y+=500){scrollTo(0,y);await new Promise(r=>setTimeout(r,120))}scrollTo(0,0);await new Promise(r=>setTimeout(r,300));const g=document.querySelector('.gn').getBoundingClientRect(),l=document.querySelector('.gn-lower').getBoundingClientRect();return [g.bottom,l.top,getComputedStyle(document.getElementById('todayArrange')).fontSize,document.getElementById('todayArrange').innerText]})()"
   },
   {
-   "hash": "overview/brief",
-   "w": 1440,
-   "name": "link-to-hidden-1440",
-   "store": {
-    "menaTodayLayout.v1": "{\"v\": 1, \"order\": [\"next\", \"prices\", \"changes\", \"deck\", \"elsewhere\", \"sanctions\", \"watch\", \"brief\"], \"hidden\": [\"brief\"]}"
-   },
-   "js": "(async()=>{for(let y=0;y<document.body.scrollHeight;y+=500){scrollTo(0,y);await new Promise(r=>setTimeout(r,120))}scrollTo(0,0);await new Promise(r=>setTimeout(r,300));const g=document.querySelector('.gn').getBoundingClientRect(),l=document.querySelector('.gn-lower').getBoundingClientRect();return [g.bottom,l.top,getComputedStyle(document.getElementById('todayArrange')).fontSize,document.getElementById('todayArrange').innerText]})()"
-  },
-  {
    "hash": "overview",
-   "w": 1100,
-   "name": "arr-1100",
-   "store": {
-    "menaTodayLayout.v1": "{\"v\": 1, \"order\": [\"next\", \"prices\", \"changes\", \"deck\", \"elsewhere\", \"sanctions\", \"watch\", \"brief\"], \"hidden\": [\"brief\"]}"
-   },
-   "js": "(async()=>{for(let y=0;y<document.body.scrollHeight;y+=500){scrollTo(0,y);await new Promise(r=>setTimeout(r,120))}scrollTo(0,0);await new Promise(r=>setTimeout(r,300));const g=document.querySelector('.gn').getBoundingClientRect(),l=document.querySelector('.gn-lower').getBoundingClientRect();return [g.bottom,l.top,getComputedStyle(document.getElementById('todayArrange')).fontSize,document.getElementById('todayArrange').innerText]})()"
-  },
-  {
-   "hash": "overview",
-   "w": 1200,
-   "name": "def-1200",
-   "js": "(async()=>{for(let y=0;y<document.body.scrollHeight;y+=500){scrollTo(0,y);await new Promise(r=>setTimeout(r,120))}scrollTo(0,0);await new Promise(r=>setTimeout(r,300));const g=document.querySelector('.gn').getBoundingClientRect(),l=document.querySelector('.gn-lower').getBoundingClientRect();return [g.bottom,l.top,getComputedStyle(document.getElementById('todayArrange')).fontSize,document.getElementById('todayArrange').innerText]})()"
+   "w": 844,
+   "h": 390,
+   "name": "dlg-landscape",
+   "full": false,
+   "js": "MenaToday.open()"
   }
  ],
  "smokes": [
-  "today_arrange_smoke",
-  "today_smoke",
-  "changes_smoke",
-  "landing_visuals_smoke",
-  "today_layout_smoke"
+  "today_arrange_smoke"
  ],
  "ref": "claude/arrange-today",
- "id": "1798607793b"
+ "id": "1798607939b"
 }
