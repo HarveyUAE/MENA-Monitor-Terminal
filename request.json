@@ -7,6 +7,16 @@
   },
   {
    "hash": "overview",
+   "w": 1024,
+   "name": "def-1024"
+  },
+  {
+   "hash": "overview",
+   "w": 820,
+   "name": "def-820"
+  },
+  {
+   "hash": "overview",
    "w": 390,
    "name": "def-390"
   },
@@ -15,7 +25,23 @@
    "w": 1440,
    "name": "arr-1440",
    "store": {
-    "menaTodayLayout.v1": "{\"v\":1,\"order\":[\"next\",\"prices\",\"changes\",\"deck\",\"elsewhere\",\"sanctions\",\"watch\",\"brief\"],\"hidden\":[\"brief\"]}"
+    "menaTodayLayout.v1": "{\"v\": 1, \"order\": [\"next\", \"prices\", \"changes\", \"deck\", \"elsewhere\", \"sanctions\", \"watch\", \"brief\"], \"hidden\": [\"brief\"]}"
+   }
+  },
+  {
+   "hash": "overview",
+   "w": 1024,
+   "name": "arr-1024",
+   "store": {
+    "menaTodayLayout.v1": "{\"v\": 1, \"order\": [\"next\", \"prices\", \"changes\", \"deck\", \"elsewhere\", \"sanctions\", \"watch\", \"brief\"], \"hidden\": [\"brief\"]}"
+   }
+  },
+  {
+   "hash": "overview",
+   "w": 820,
+   "name": "arr-820",
+   "store": {
+    "menaTodayLayout.v1": "{\"v\": 1, \"order\": [\"next\", \"prices\", \"changes\", \"deck\", \"elsewhere\", \"sanctions\", \"watch\", \"brief\"], \"hidden\": [\"brief\"]}"
    }
   },
   {
@@ -23,7 +49,7 @@
    "w": 390,
    "name": "arr-390",
    "store": {
-    "menaTodayLayout.v1": "{\"v\":1,\"order\":[\"next\",\"prices\",\"changes\",\"deck\",\"elsewhere\",\"sanctions\",\"watch\",\"brief\"],\"hidden\":[\"brief\"]}"
+    "menaTodayLayout.v1": "{\"v\": 1, \"order\": [\"next\", \"prices\", \"changes\", \"deck\", \"elsewhere\", \"sanctions\", \"watch\", \"brief\"], \"hidden\": [\"brief\"]}"
    }
   },
   {
@@ -38,23 +64,31 @@
    "w": 390,
    "name": "dlg-390",
    "full": false,
-   "js": "MenaToday.open();document.querySelector('.arrange [data-id=next] [data-do=up]').click();document.querySelector('.arrange [data-id=brief] [data-do=show]').click()"
+   "js": "MenaToday.open();document.querySelector('.arrange [data-id=brief] [data-do=show]').click()"
   },
   {
-   "hash": "markets/calendar",
+   "hash": "overview",
    "w": 1440,
-   "name": "cal-1440"
+   "name": "only-two-1440",
+   "store": {
+    "menaTodayLayout.v1": "{\"v\": 1, \"order\": [\"prices\", \"elsewhere\", \"deck\", \"changes\", \"next\", \"sanctions\", \"brief\", \"watch\"], \"hidden\": [\"changes\", \"next\", \"sanctions\", \"brief\", \"watch\", \"deck\"]}"
+   }
+  },
+  {
+   "hash": "overview/brief",
+   "w": 1440,
+   "name": "link-to-hidden-1440",
+   "store": {
+    "menaTodayLayout.v1": "{\"v\": 1, \"order\": [\"next\", \"prices\", \"changes\", \"deck\", \"elsewhere\", \"sanctions\", \"watch\", \"brief\"], \"hidden\": [\"brief\"]}"
+   }
   }
  ],
  "smokes": [
   "today_arrange_smoke",
-  "today_smoke",
-  "landing_visuals_smoke",
-  "desk_smoke",
-  "theatre_timeline_smoke",
-  "today_layout_smoke",
-  "market_smoke"
+  "start_view_smoke",
+  "ui_extras_smoke",
+  "robustness_smoke"
  ],
  "ref": "claude/arrange-today",
- "id": "1798606682b"
+ "id": "1798606879b"
 }
