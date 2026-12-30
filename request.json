@@ -2,33 +2,40 @@
  "shots": [
   {
    "hash": "overview",
-   "w": 1024,
-   "name": "arr-1024",
+   "w": 1084,
+   "name": "a1084",
    "store": {
-    "menaTodayLayout.v1": "{\"v\": 1, \"order\": [\"next\", \"prices\", \"changes\", \"deck\", \"elsewhere\", \"sanctions\", \"watch\", \"brief\"], \"hidden\": [\"brief\"]}"
-   }
-  },
-  {
-   "hash": "overview",
-   "w": 1100,
-   "name": "arr-1100",
-   "store": {
-    "menaTodayLayout.v1": "{\"v\": 1, \"order\": [\"next\", \"prices\", \"changes\", \"deck\", \"elsewhere\", \"sanctions\", \"watch\", \"brief\"], \"hidden\": [\"brief\"]}"
-   }
-  },
-  {
-   "hash": "overview",
-   "w": 1024,
-   "name": "arr-1024-energy",
-   "store": {
-    "menaTodayLayout.v1": "{\"v\": 1, \"order\": [\"next\", \"prices\", \"changes\", \"deck\", \"elsewhere\", \"sanctions\", \"watch\", \"brief\"], \"hidden\": [\"brief\"]}"
+    "menaTodayLayout.v1": "{\"v\":1,\"order\":[\"next\",\"prices\",\"changes\",\"deck\",\"elsewhere\",\"sanctions\",\"brief\",\"watch\"],\"hidden\":[\"brief\"]}"
    },
-   "js": "[...document.querySelectorAll('#todayMkt .mk-groups button')][1].click()"
+   "js": "(()=>{const t=document.querySelector('#todayMkt table'),r=t.getBoundingClientRect(),p=t.closest('.gn-p').getBoundingClientRect();return JSON.stringify({panel:p.width,table:r.width,over:t.scrollWidth-t.clientWidth})})()"
+  },
+  {
+   "hash": "overview",
+   "w": 1440,
+   "name": "a1440",
+   "store": {
+    "menaTodayLayout.v1": "{\"v\":1,\"order\":[\"next\",\"prices\",\"changes\",\"deck\",\"elsewhere\",\"sanctions\",\"brief\",\"watch\"],\"hidden\":[]}"
+   },
+   "wait": 4000,
+   "js": "(async()=>{document.getElementById('gnDeck').scrollIntoView();await new Promise(r=>setTimeout(r,3000));scrollTo(0,0);return document.getElementById('todayArrange').innerText})()"
+  },
+  {
+   "hash": "overview",
+   "w": 820,
+   "h": 1180,
+   "full": false,
+   "name": "d820",
+   "js": "(()=>{document.querySelector('[data-arrange=open]').click();return JSON.stringify([...document.querySelectorAll('.arrange button')].slice(0,5).concat([...document.querySelectorAll('.arrange-foot button')]).map(b=>{const r=b.getBoundingClientRect();return [b.textContent,Math.round(r.width),Math.round(r.height)]}))})()"
+  },
+  {
+   "hash": "overview",
+   "w": 844,
+   "h": 390,
+   "full": false,
+   "name": "dland",
+   "js": "(()=>{document.querySelector('[data-arrange=open]').click();return document.querySelector('.arrange').getBoundingClientRect().height})()"
   }
  ],
- "smokes": [
-  "today_arrange_smoke"
- ],
- "ref": "claude/arrange-today",
- "id": "1798607204b"
+ "ref": "52fca8fb5d1894f4d3c21746ee2cc09c0f2ca408",
+ "id": "1798607430b"
 }
