@@ -1,6 +1,78 @@
 {
- "generated": "2026-12-30T16:46:00Z",
+ "generated": "2026-12-30T17:01:10Z",
  "alerts": [
+  {
+   "key": "f0bd3163a9",
+   "eventId": "8928dca48f",
+   "title": "Tanker hit at Saudi Arabian port",
+   "theatre": "redsea",
+   "tag": "Shipping",
+   "countries": [
+    "SA",
+    "YE",
+    "GB",
+    "IR",
+    "AE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 15,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "France 24",
+     "Al Jazeera English"
+    ],
+    "outlets": 16,
+    "origins": 1,
+    "independentCount": 15,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 15 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-29T22:51:38Z",
+   "updated": "2026-12-30T16:47:31Z",
+   "url": "https://www.france24.com/en/tanker-hit-at-saudi-arabian-port"
+  },
+  {
+   "key": "c9a266b4f0",
+   "eventId": "5f64d515b2",
+   "title": "Iran accuses Israel of assassinating scientist killed in truck explosion near Tehran",
+   "theatre": "iran",
+   "tag": "Other",
+   "countries": [
+    "IL",
+    "IR"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 5,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Jerusalem Post",
+     "Asharq Al-Awsat"
+    ],
+    "outlets": 7,
+    "origins": 0,
+    "speaker": "Iran",
+    "independentCount": 5,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Claim, not confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-30T11:55:43Z",
+   "updated": "2026-12-30T16:46:06Z",
+   "url": "https://www.jpost.com/middle-east/iran-news/article-919816"
+  },
   {
    "key": "4d8e877b91",
    "eventId": "4d8e877b91",
@@ -365,6 +437,41 @@
    "url": "https://www.aa.com.tr/en/middle-east/israel-s-genocidal-war-on-gaza-kills-over-12-500-women-displaces-1-million-women-and-girls/4176069"
   },
   {
+   "key": "16eaaea256",
+   "eventId": "b588991e13",
+   "title": "Vehicle Carrier Ablaze After Attack Off UAE Coast",
+   "theatre": "hormuz",
+   "tag": "Conflict",
+   "countries": [
+    "AE",
+    "GB",
+    "OM"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "gCaptain",
+     "Jordan News"
+    ],
+    "outlets": 3,
+    "origins": 0,
+    "independentCount": 3,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 3 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-30T11:39:00Z",
+   "updated": "2026-12-30T15:41:39Z",
+   "url": "https://gcaptain.com/vehicle-carrier-ablaze-after-attack-off-uae-coast/"
+  },
+  {
    "key": "1c86d498ee",
    "eventId": "265a780457",
    "title": "Coalition Destroys Houthi Drones, Missiles Fired at Saudi Arabia, Vows Retaliation",
@@ -496,108 +603,6 @@
    "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5BQkx4Y25JNjZNdHlwcnB0bVBLaFBoUDhaTi1ka3RqMmMybG9ORGlDdFlNSEVKMmtXdWhDUURKRXNLa01qbzFFTThDeDdZemV1MGI2clhlZXhlMlVmTEtJbVJkOA?oc=5"
   },
   {
-   "key": "f1233dfb61",
-   "eventId": "586a734eaa",
-   "title": "Houthi missile strike kills and wounds civilians in Yemen's Taiz",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "YE"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The New Arab"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-30T14:52:20Z",
-   "updated": "2026-12-30T15:10:06Z",
-   "url": "https://www.newarab.com/news/houthi-missile-strike-kills-and-wounds-civilians-yemens-taiz"
-  },
-  {
-   "key": "16eaaea256",
-   "eventId": "b588991e13",
-   "title": "Vessel Hit by Unknown Projectile off UAE Coast",
-   "theatre": "gulf",
-   "tag": "Conflict",
-   "countries": [
-    "AE",
-    "GB"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Jordan News",
-     "Naharnet"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Reported by 2 newsrooms · unconfirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-30T11:39:00Z",
-   "updated": "2026-12-30T15:00:01Z",
-   "url": "https://www.jordannews.jo/Section-20/Middle%20East/Vessel-Hit-by-Unknown-Projectile-off-UAE-Coast-60656"
-  },
-  {
-   "key": "8928dca48f",
-   "eventId": "8928dca48f",
-   "title": "Tanker hit at Saudi Arabian port",
-   "theatre": "redsea",
-   "tag": "Shipping",
-   "countries": [
-    "SA",
-    "GB",
-    "YE",
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 11,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "France 24",
-     "The National"
-    ],
-    "outlets": 13,
-    "origins": 1,
-    "independentCount": 11,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 11 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-30T03:57:00Z",
-   "updated": "2026-12-30T14:51:17Z",
-   "url": "https://www.france24.com/en/tanker-hit-at-saudi-arabian-port"
-  },
-  {
    "key": "2882808ebd",
    "eventId": "2882808ebd",
    "title": "US-Iran war: What UAE residents need to know today (Dec. 30, 2026) as tanker attacks spread",
@@ -633,42 +638,6 @@
    "first": "2026-12-30T06:40:44Z",
    "updated": "2026-12-30T14:44:45Z",
    "url": "https://gulfnews.com/world/mena/us-iran-war-what-uae-residents-need-to-know-today-dec-30-2026-as-tanker-attacks-spread-1.500800225"
-  },
-  {
-   "key": "3eb1fa0808",
-   "eventId": "7cba7b588a",
-   "title": "Houthis demand evacuation of Saudi Red Sea ports",
-   "theatre": "redsea",
-   "tag": "Shipping",
-   "countries": [
-    "SA",
-    "YE",
-    "IR",
-    "AE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 6,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Jerusalem Post",
-     "Al Jazeera English"
-    ],
-    "outlets": 7,
-    "origins": 0,
-    "independentCount": 6,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 6 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-29T22:42:46Z",
-   "updated": "2026-12-30T14:27:10Z",
-   "url": "https://splash247.com/houthis-demand-evacuation-of-saudi-red-sea-ports/"
   },
   {
    "key": "8ab57f353e",
@@ -733,41 +702,6 @@
    "first": "2026-12-30T13:47:29Z",
    "updated": "2026-12-30T13:47:29Z",
    "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQLV9hRERjYzdHbWhZUzAzR1RTTW5nS3JZdnRyWENWQ2hYZWFMQnF3TVotc1BrNEZVbjVHVDB3QkxfSFc1R2tSSjN2ZTMzQlFDRGlYdl84NW01b3I1TzBOQVI2b0pBS0pweWxPVjl1VVJsQkFTSFJkMTZhajZhMVJITkRfRXJPOFlrQnhnYnctNjY?oc=5"
-  },
-  {
-   "key": "c9a266b4f0",
-   "eventId": "5f64d515b2",
-   "title": "Iran accuses Israel of assassinating scientist killed in truck explosion near Tehran",
-   "theatre": "iran",
-   "tag": "Other",
-   "countries": [
-    "IL",
-    "IR"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 4,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Jerusalem Post",
-     "The New Arab"
-    ],
-    "outlets": 6,
-    "origins": 0,
-    "speaker": "Iran",
-    "independentCount": 4,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Claim, not confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-30T11:55:43Z",
-   "updated": "2026-12-30T13:40:39Z",
-   "url": "https://www.jpost.com/middle-east/iran-news/article-919816"
   },
   {
    "key": "c90ea4df88",
@@ -1004,6 +938,72 @@
    "first": "2026-12-30T09:37:07Z",
    "updated": "2026-12-30T09:37:07Z",
    "url": "https://news.google.com/rss/articles/CBMimgJBVV95cUxOZ01Ib1ZTNFZBR201Z19ZT183cFE2LXNfR0ZYNHVIdUJqcG5odlBwQjNkSGt1THpQQ0laek95N1IyN2NLdElzQ3cxTVN5OGRhX1VvT0VSVHp6S0Q1aTI4MFliUTBodnk5b0sxLVNjTnlUMFhsWW8tbzJ4bERPMjFkLUx2aXNwNjVnT1FzMi05S2pLQ1VXcmZGcTRjQm1jQi1fZm1vZnJKdHE0ZW80ZE8zUVVrdWNadzViS3I0MVdNLVJWVDNjdGlGVl9TWWNHb2xsemxIWk9lX0FwSlo5Q0FfUFJVdG1US25EY01WSnRvd2JlUmZyRUp4dWJtV3M1RV81WGFmWXFlSUMwaVY5X2ZPdUVTTVpPbjlwdEE?oc=5"
+  },
+  {
+   "key": "8c6950990b",
+   "eventId": "8c6950990b",
+   "title": "Iran Says Two More Oil Tankers Explode Near the Strait of Hormuz",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "OilPrice"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "Iran",
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-30T09:30:00Z",
+   "updated": "2026-12-30T09:30:00Z",
+   "url": "https://oilprice.com/Latest-Energy-News/World-News/Iran-Says-Two-More-Oil-Tankers-Explode-Near-the-Strait-of-Hormuz.html"
+  },
+  {
+   "key": "d7c177a5ad",
+   "eventId": "d7c177a5ad",
+   "title": "Operation Magic Door: how the IDF destroyed a Hezbollah tunnel network built for invasion of Israel",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "LB"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Ynetnews"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-30T09:22:27Z",
+   "updated": "2026-12-30T09:22:27Z",
+   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE91YVJxdnFiXzY1OUJONFQwOWhkOG9pQUIwV2EtU1N1TlFGcHg0T2xETDFmdnd6SlVIZmZGSFVrSkNOYUVlcHlrUjZkQS1xOHJhYnZRSnh3?oc=5"
   }
  ]
 }
