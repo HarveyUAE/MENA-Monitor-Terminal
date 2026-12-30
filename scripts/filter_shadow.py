@@ -268,7 +268,8 @@ def run(data, now, key, holds, send=post_json, collect=gather):
             if int(hashlib.sha1(("sample" + name).encode()).hexdigest(), 16) % 40 == 0:   # an unbiased sample, to measure what both miss
                 state["samples"].append(entry)
     # Keep the most telling rows: serious stories the rules dropped, then the surest noise.
-    lost = sorted((r for r in state["flags"] if r["rule"] != "kept"), key=lambda r: ("wire" in r, -r["serious"], -r["p"]))[:FLAGS]
+    dropped = sorted((r for r in state["flags"] if r["rule"] != "kept"), key=lambda r: (-r["serious"], -r["p"]))
+    lost = [r for r in dropped if "wire" not in r][:FLAGS] + [r for r in dropped if "wire" in r][:FLAGS // 3]
     noisy = sorted((r for r in state["flags"] if r["rule"] == "kept"), key=lambda r: r["p"])[:FLAGS]
     state.update(flags=lost + noisy, samples=state["samples"][-SAMPLES:])
     old = (now - timedelta(days=DAYS + 5)).strftime("%Y-%m-%d")
