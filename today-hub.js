@@ -34,7 +34,8 @@
       deduped.push(item);
     }
     const rank = r => r === "high" ? 0 : r === "medium" ? 1 : 2;
-    return deduped.sort((a, b) => rank(a.relevance) - rank(b.relevance) || String(a.date || "").localeCompare(String(b.date || "")));
+    const near = e => /^(?:gulf|hormuz|iran|iraq|redsea)$/.test(e.theatre) ? 0 : 1;   // of two equal dates, the one on the Gulf
+    return deduped.sort((a, b) => rank(a.relevance) - rank(b.relevance) || near(a) - near(b) || String(a.date || "").localeCompare(String(b.date || "")));
   }
 
   const shortDay = new Intl.DateTimeFormat("en-GB", {day:"numeric", month:"short", timeZone:"UTC"});

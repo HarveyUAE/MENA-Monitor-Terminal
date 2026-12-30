@@ -2717,7 +2717,7 @@ RECORD_HIT = re.compile(
     r"|(?:[$€£]|(?:AED|SAR|QAR|USD|Dh|Rs) ?)?\d[\d.,]*(?: ?(?:%|percent\b|per cent\b|bpd\b|barrels\b|(?:bn|billion|mn|million|m|tn|trillion)\b))+"
     r"(?! (?:\w+ )?(?:terminal|refinery|plant|facility|port|project|tanker|ship|base|site))"
     r"|[$€£]\d[\d.,]*(?= (?:a|per|as|on|in|amid|after|for|by)\b|[,;:]|$))", re.I)
-RETROSPECTIVE = re.compile(r"\b(?:grill\w*|hearing|inquiry|probe into|review into|anniversary|lawsuit|sues|sued|trial|sentenced|jailed|years? (?:in prison|for))\b", re.I)
+RETROSPECTIVE = re.compile(r"\b(?:grill\w*|hearing|inquiry|probe into|review into|anniversary|lawsuit|sues|sued|trial|sentenced|jailed|years? (?:in prison|for)|in 20\d\d as)\b", re.I)   # "... took the traffic in 2026 as Hormuz closed" looks back on the year
 # Investigations of past events, revenue and cost tallies, corporate deals and opinion quotes are context, not events.
 INVESTIGATION = re.compile(r"\b(?:finds traces|investigation (?:finds|reveals)|traces of|evidence of)\b", re.I)
 TALLY = re.compile(r"\b(?:cost|deprived|cut off|halted|lost)\b.{0,40}\b(?:revenue|sales|income|exports?)\b", re.I)

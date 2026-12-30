@@ -1016,7 +1016,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <link rel="preload" href="situation.js?v=363ee93f" as="script">
 <link rel="preload" href="map-data.js?v=fc071ce5" as="script">
 <link rel="preload" href="map.js?v=0fe5cd99" as="script">
-<link rel="preload" href="today-hub.js?v=d1659875" as="script">
+<link rel="preload" href="today-hub.js?v=e02ac4f4" as="script">
 <link rel="preload" href="page-answers.js?v=a80816d3" as="script">
 <link rel="preload" href="today-more.js?v=41915ff3" as="script">
 <link rel="preload" href="today-arrange.js?v=061a7370" as="script">
@@ -1081,7 +1081,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <script src="situation.js?v=363ee93f"></script>
 <script src="map-data.js?v=fc071ce5"></script>
 <script src="map.js?v=0fe5cd99"></script>
-<script src="today-hub.js?v=d1659875"></script>
+<script src="today-hub.js?v=e02ac4f4"></script>
 <script src="page-answers.js?v=a80816d3"></script>
 <script src="today-more.js?v=41915ff3"></script>
 <script src="today-arrange.js?v=061a7370" defer></script>
@@ -2057,7 +2057,8 @@ function dateShift(day,offset){
 function reviewDates(){
   if(!events)return [];
   return arr(siteDesk?.cols?.events).flatMap(([,doc])=>arr(doc?.items)).filter(e=>safeUrl(e.url)&&/^(high|medium)$/.test(e.relevance)&&calendarStatus[e.status]&&
-    !arr(events.items).some(row=>row.date===e.date&&[...toks(row.title)].filter(word=>toks(e.title).has(word)).length>=2)).map(e=>({...e,title:String(e.title).split("; ")[0]}));
+    !arr(events.items).some(row=>row.date===e.date&&[...toks(row.title)].filter(word=>toks(e.title).has(word)).length>=2||
+      Math.abs(Date.parse(row.date)-Date.parse(e.date))<=2*DAY&&arr(String(row.title).match(/\b[A-Z]{4,}\b/g)).some(name=>String(e.title).includes(name)))).map(e=>({...e,title:String(e.title).split("; ")[0]}));
 }
 function calendarItems(days,today=calendarDate(new Date())){
   const end=dateShift(today,days-1);
