@@ -422,7 +422,7 @@
     if (GATES.some(g => g.id === picked)) reachOf = picked === "hormuz" ? "babelmandeb" : "hormuz";   // the detail lists who this strait reaches; the panel shows the other
     render();
     if (picked && opener?.closest?.(".gn-deck") && innerWidth >= 1200) $("gulfNow").scrollIntoView({block:"start"});
-    if (picked) { $("gnPick")?.focus({preventScroll:true}); if (innerWidth < 1200) document.querySelector(".gn-stage").scrollIntoView({block:"start"}); else if (!opener?.closest?.(".gn-deck") && $("gnPick")?.getBoundingClientRect().top < (document.querySelector("header")?.getBoundingClientRect().bottom || 0)) $("gulfNow").scrollIntoView({block:"start"}); }
+    if (picked) { $("gnPick")?.focus({preventScroll:true}); if (innerWidth < 1200) (innerWidth >= 768 ? $("gnPick") || document.querySelector(".gn-stage") : document.querySelector(".gn-stage")).scrollIntoView({block:innerWidth >= 768 ? "center" : "start"}); else if (!opener?.closest?.(".gn-deck") && $("gnPick")?.getBoundingClientRect().top < (document.querySelector("header")?.getBoundingClientRect().bottom || 0)) $("gulfNow").scrollIntoView({block:"start"}); }
     else if (opener) { refocus = from; returnFocus(); }
     const part = /^#overview\/([a-z-]+)/.exec(location.hash)?.[1], strait = /^(?:hormuz|redsea|suez)$/.test(part), land = STATES.find(s => slug(s) === part)?.id; if (strait && !GATES.some(g => g.id === picked) || land && land !== picked) history.replaceState(history.state, "", "#overview");
   }

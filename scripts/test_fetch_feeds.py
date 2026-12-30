@@ -1732,7 +1732,9 @@ def test_danger_told_without_a_strike_word_is_serious():
                 "Iraqi MPs call on US forces to leave", "UN rights chief appalled by US order for Somali refugees to leave", "Residents told to leave as wildfire nears Antalya",
                 "Saudi air defence drill concludes", "QatarEnergy denies force majeure", "UAE: no truth to reports of debris falling in Dubai", "UAE UAV maker lands $200m contract",
                 "US no longer advises against travel to Bahrain", "US air defence systems firm wins Kuwait contract", "Bahrain to sound sirens on Saturday in monthly check",
-                "Sirens sound across Israel to mark Memorial Day", "Kuwait orders expats with expired visas to leave", "Investors take cover in Dubai property"]}
+                "Sirens sound across Israel to mark Memorial Day", "Kuwait orders expats with expired visas to leave", "Investors take cover in Dubai property", "Kuwait says no sirens sounded overnight",
+                "No force majeure at Ras Laffan, QatarEnergy says", "UAV firm falls 10% on Abu Dhabi bourse", "Residents urged to stay indoors as temperatures soar"]}
+    want[3] += ["Foreign Office advises against all but essential travel to Qatar", "Sirens sound in Kuwait as sandstorm grounds flights", "Heat of battle: sirens wail in Kuwait City"]
     assert severity_of("Saudi air defence deal with Raytheon") == 2 and severity_of("Kuwait denies airspace closed") == 2 and severity_of("Kuwait air defences deal with hostile drones") == 4
     want[3] += ["Sirens sound across Kuwait as space debris fears grow", "Sirens sound again in Manama hours after alert was lifted", "Sirens sound in Haifa, flights resume elsewhere",
                 "Citizens urged to head to nearest safe place in Bahrain", "Loud booms heard in Doha", "Iran activates air defences over Tehran",

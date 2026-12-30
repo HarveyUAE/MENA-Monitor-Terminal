@@ -2754,13 +2754,13 @@ LEAVE = re.compile(
     r"passengers|travell?ers|tourists?|visitors|villagers?|inhabitants|households)\b.{0,30}\bto (?:leave|depart|evacuate|get out)\b", re.I)
 # In the same clause, these say it is not happening: a denial, an end, an exercise, a ceremony, a plan, a visa case or a sale.
 NOT_NOW = re.compile(
-    r"\b(?:den(?:y|ies|ied)|no truth|untrue|rumou?rs?|false alarm|by mistake|no longer|ended|ends|lift(?:s|ed|ing)?|eas(?:es|ed|ing)|reopen\w*|resum\w*|cancel\w*|"
+    r"\b(?:den(?:y|ies|ied)|not closed|no sirens?|no force majeure|(?:falls?|rises?|drops?|gains?) \d[\d.]*(?=%| per ?cent)|construction|(?:1[89]|20[01])\d\d|no truth|untrue|rumou?rs?|false alarm|by mistake|no longer|ended|ends|lift(?:s|ed|ing)?|eas(?:es|ed|ing)|reopen\w*|resum\w*|cancel\w*|"
     r"drills?|exercises?|simulat\w*|rehears\w*|tests?|tested|testing|(?:to|will) sound|monthly|annual|scheduled|memorial|remembrance|commemorat\w*|anniversary|"
     r"visas?|overstay\w*|contracts?|makers?|manufacturers?|investors?|stocks|rocket launch|space debris|asteroid|meteor\w*)\b", re.I)
 # Nature and accidents send people indoors too, wherever the headline says so.
 NATURAL = re.compile(
-    r"\b(?:weather|storms?|rain|rains|rainfall|floods?|flooding|wildfires?|quake|earthquake|tsunami|gas leak|chemical leak|fog|dust|sandstorms?|heat|heatwave|cyclone|snow|covid\S*|flu|virus)\b", re.I)
-CLAUSE = re.compile(r"[;:,.]\s+|\s+(?:as|while|after|but|when|before)\s+", re.I)
+    r"\b(?:weather|storms?|rain|rains|rainfall|floods?|flooding|wildfires?|quake|earthquake|tsunami|gas leak|chemical leak|fog|dust|sandstorms?|heat|heatwave|cyclone|snow|temperatures?|covid\S*|flu|virus)\b", re.I)
+CLAUSE = re.compile(r"[;:,.]\s+|\s+(?:as|while|after|(?<!all )but|when|before)\s+", re.I)
 
 
 def alarm_level(text):
@@ -2772,7 +2772,7 @@ def alarm_level(text):
             continue
         if DEFENCE_ACT.search(clause):
             level = max(level, 4 if GULF_TARGET.search(text) else 3)
-        elif not natural and (SIREN.search(clause) or TAKE_COVER.search(clause) or LEAVE.search(clause)):
+        elif SIREN.search(clause) or not natural and (TAKE_COVER.search(clause) or LEAVE.search(clause)):
             level = max(level, 3)
     return level
 
