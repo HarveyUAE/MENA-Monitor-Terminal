@@ -35,7 +35,7 @@
       const rows=[];
       if(move){
         rows.push(item("Latest review · "+move.label,move.note));
-        move.src.forEach((url,i)=>rows.push(item(c.name+" · Review source "+(i+1)+" · "+new URL(url).hostname,"",url)));
+        move.src.forEach((url,i)=>rows.push(item(c.name+" · Review source "+(i+1)+" · "+(root.menaLinkHost?.(url)||new URL(url).hostname),"",url)));
       }
       rows.push(item(background,c.narrative),item("Markets · "+background,c.markets));
       for(const [key,text] of Object.entries(c.impact||{}))rows.push(item(join(key,background),text));

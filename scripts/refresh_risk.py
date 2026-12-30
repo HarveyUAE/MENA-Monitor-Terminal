@@ -26,7 +26,8 @@ from sync_desk import (PROFILE_WITHDRAWN, PUBLISHED_WEIGHTS, SCORE_COUNTRIES, _p
 DATA = Path(__file__).resolve().parents[1] / "data"
 COUNTRIES = SCORE_COUNTRIES
 DIMS = ("political", "security", "macro", "fx", "energy", "credit")
-PROFILE_INTERVAL = timedelta(days=7)
+PROFILE_INTERVAL = timedelta(days=4)
+REPORT_WINDOW = timedelta(days=7)   # the reports a country review reads
 PROFILE_RETRY = timedelta(hours=6)
 ANALYSIS_METHOD = 2  # the same for every other review: raise it and each is done again once, whatever its age
 PROFILE_METHOD = 2   # raise it when the rules change enough that every profile should be reviewed again
@@ -37,7 +38,7 @@ FAILED_RETRY = timedelta(hours=1)
 MODEL_REVIEWS = ("regional", "countries", "profiles", "context", "chokepoints", "scenario_text")
 EXPOSURE_WORDS = {"hormuz": ("high", "medium", "low", "none"), "redsea": ("high", "medium", "low", "none"),
                   "oilPrice": ("benefits", "mixed", "hurt")}
-CONTEXT_INTERVAL = timedelta(days=7)
+CONTEXT_INTERVAL = timedelta(days=4)
 CONTEXT_RETRY = timedelta(days=1)
 CONTEXT_BATCH = 4
 STANCES = ("hawkish", "dovish", "neutral", "market")
@@ -47,11 +48,13 @@ CHOKE_THEATRES = {"hormuz": ("hormuz", "gulf"), "babelmandeb": ("redsea",), "sue
 LADDER = ("Open", "Conditional", "Restricted", "Closed")
 CHOKE_STATUS = ("open", "recovering", "disrupted", "restricted", "closed")
 SCENARIO_INTERVAL = timedelta(hours=20)
-SCENARIO_TEXT_INTERVAL = timedelta(days=7)
+SCENARIO_TEXT_INTERVAL = timedelta(days=2)
 SCENARIO_TEXT_RETRY = timedelta(hours=1)
 SIGN_STATUS = ("seen", "watch", "absent")
 # Scenario indicators use the site's red, amber, green scale; the rewrite prompt asks in the signpost words.
 INDICATOR_STATUS = {"seen": "red", "watch": "amber", "absent": "green", "red": "red", "amber": "amber", "green": "green"}
+# "No Brent quote appears in the 24 December reports" says something about the reports and nothing about the oil price.
+NO_READING = re.compile(r"\b(?:no|not|lacks?|without)\b.*\b(?:in|by) (?:the |these )?(?:[\w–-]+ ){0,3}(?:reports|batch|sources|reporting)\b.*|\bnot (?:reported|given|updated)\b.*\bbatch\b", re.I)
 ASSUMPTION_STATUS = ("holding", "strained", "broken")
 SCENARIO_REVIEW_AGE = timedelta(hours=8)
 SCENARIO_METHOD = ("Automated daily review by an AI model of the past week's reports, with the rules applied in code: "
@@ -245,7 +248,7 @@ def country_reports(feed, archive, now, holds, selection=None, *, assessed_at=No
         stamp = parse_time(row.get("publishedAt") or row.get("t"))
         first_seen = parse_time(row.get("firstSeenAt"))
         canonical = moderation_url(url).split("#")[0]
-        if (not title or not canonical or not row.get("source") or not stamp or not now - PROFILE_INTERVAL <= stamp <= now
+        if (not title or not canonical or not row.get("source") or not stamp or not now - REPORT_WINDOW <= stamp <= now
                 or (first_seen and first_seen > now) or row.get("digestEligible") is False
                 or row.get("eventKey") in blocked or row.get("eventId") in blocked
                 or not levels.strong(row) or not digest_eligible(row) or not news_url_allowed(row, holds)
@@ -846,7 +849,7 @@ def regional(snapshot, evidence, models, now, store=None):
     return dict(snapshot, theatres=result, **({"states": states} if asked else {}), levelsAssessedAt=iso(now), levelsModel=", ".join(dict.fromkeys(used)))
 
 
-LASTING = """This text stays on the site for a week, so describe the situation, not the day: no daily price, no count that
+LASTING = """This text stays on the site for several days, so describe the situation, not the day: no daily price, no count that
 changes from day to day, and no "today" or "this week". Give the date of an event you mention.
 """
 
@@ -966,7 +969,7 @@ def direct_exposure(country, key, title):
 
 def channel_source(row, country, key, now):
     stamp = parse_time(row.get("publishedAt"))
-    return (stamp and now - PROFILE_INTERVAL <= stamp <= now and moderation_url(row.get("url"))
+    return (stamp and now - REPORT_WINDOW <= stamp <= now and moderation_url(row.get("url"))
             and levels.strong(row) and direct_exposure(country, key, row.get("title") or ""))
 
 
@@ -1349,7 +1352,7 @@ Return:
   to watch, each {"text": at most 180 characters, "status": seen, watch or absent, "direction": supports, weakens or unclear for this case, "ref": one report id});
 - assumptions: for each assumption id: status (holding, strained or broken) and note (at most 200 characters) with ref;
 - indicators: for each indicator by position (0 first): current (at most 160 characters) and status (seen, watch or
-  absent) with ref;
+  absent) with ref. Leave out an indicator the reports hold no reading for: never write that they lack one;
 - decisions: investors and policy, two or three items each of at most 220 characters;
 - keyDates: up to five upcoming dated events from the reports, each {"date": "YYYY-MM-DD", "label": at most 140
   characters, "ref": id};
@@ -1457,7 +1460,8 @@ def update_scenario_text(scen, reply, rows, now, model):
         new = given.get(str(index)) if isinstance(given.get(str(index)), dict) else {}
         row = lookup.get(ref_id(new.get("ref")))
         current = tidy(new.get("current"), 180) if row else ""
-        if current and levels.grounded(current, [row]) and new.get("status") in INDICATOR_STATUS:
+        ind.pop("asOf", None)
+        if current and not NO_READING.search(current) and levels.grounded(current, [row]) and new.get("status") in INDICATOR_STATUS:
             ind.update(current=current, status=INDICATOR_STATUS[new["status"]], source=row["url"])
         else:
             ind.update(current="Not updated in this review.", status="amber")
@@ -1476,7 +1480,7 @@ def update_scenario_text(scen, reply, rows, now, model):
     confidence = tidy(reply.get("confidence"), 200)
     scen["confidenceWhy"] = confidence if confidence and levels.grounded(confidence, refs) else \
         "Automated review of the past week's reports; see the cited sources."
-    if isinstance(scen.get("ranges"), dict):
+    if isinstance(scen.get("ranges"), dict) and not any(r.get("rebasedAt") for r in scen["ranges"].get("rows") or []):   # live_readings writes it then
         scen["ranges"]["note"] = "Ranges for the end of the horizon under each case, fixed with the scenario framework."
     scen.update(textAssessedAt=iso(now), textModel=model, textMethod=ANALYSIS_METHOD)
     return True
@@ -1762,7 +1766,7 @@ def refresh(data, models, now, holds):
     direct = finance.reports(finance.read(data / finance.PATH.name), now, holds)
     country_feed = dict(feed, items=[*direct, *feed.get("items", [])])
     # Trackers' figures for the reviews that judge the present: levels, chokepoints and (in scenario_shadow) the odds. The texts
-    # that stay up for a week do without them.
+    # that stay up for days do without them.
     shipping = read("portwatch") if (data / "portwatch.json").exists() else {}
     snap = levels.snapshot_of(doc)
     store = facts.load(data, now)
@@ -1783,7 +1787,7 @@ def refresh(data, models, now, holds):
     shadow = json.loads(shadow_path.read_text()) if shadow_path.exists() else {}
     if mentions_held(shadow, holds):   # held since the review was written
         shadow = {}
-    # Due when any set's analysis is a week old, except a set that failed within the last six hours.
+    # Due when any set's analysis is two days old, except a set that failed within the last six hours.
     text_due = [b for _, b in scen_rows if isinstance(b, dict)
                 and not (b.get("textMethod") == ANALYSIS_METHOD and _parse_ts(b.get("textAssessedAt")) and now - _parse_ts(b["textAssessedAt"]) < SCENARIO_TEXT_INTERVAL)
                 and not (_parse_ts(b.get("textTriedAt")) and now - _parse_ts(b["textTriedAt"]) < SCENARIO_TEXT_RETRY)]

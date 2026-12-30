@@ -102,8 +102,8 @@ def test_which_countries_a_headline_puts_on_the_map():
 
 
 def rows(key, start, severity=4):
-    return [{"id": start + n, "title": f"{('Missile strike', 'Drones intercepted', 'Power station burns')[n]} in {key}", "url": f"https://example.org/{key}{n}", "publisher": "Reuters", "origin": o, "note": "",
-             "publishedAt": risk.iso(NOW - timedelta(days=n)), "grade": "B2", "label": "global", "severity": severity} for n, o in enumerate(("Reuters", "AP", "BBC"))]
+    return [{"id": start + n, "title": f"{('Missile strike', 'Drones intercepted', 'Power station burns', 'Port shelled')[n]} in {key}", "url": f"https://example.org/{key}{n}", "publisher": "Reuters", "origin": o, "note": "",
+             "publishedAt": risk.iso(NOW - timedelta(days=n)), "grade": "B2", "label": "global", "severity": severity} for n, o in enumerate(("Reuters", "AP", "BBC", "AFP"))]
 
 
 def review(old=None, skip=(), quiet=(), silent=(), ladder="Open"):

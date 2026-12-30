@@ -332,7 +332,7 @@ html.term .situation .sit-coverage[open]{margin:0 0 8px}
 }
 .map-highlights[hidden] { display: none; }
 .map-highlights > span { flex-basis: 100%; }
-.map-highlights a { font-weight: 600; }
+.map-highlights a { font-weight: 600; min-block-size: 24px; display: inline-flex; align-items: center; gap: .3em; }
 .map-highlights a span { font-variant-numeric: tabular-nums; }
 .map-outline-legend { border-inline-start: 2px solid #38bdf8; padding-inline-start: .5rem; }
 #mapFallback .fallback-land.country-new { stroke: #38bdf8; stroke-width: 2; }
@@ -1565,6 +1565,7 @@ html.term #eventCalendar .evl { max-height: none; overflow: visible; }
 .bt-h .mute { text-transform: none; letter-spacing: 0; font-weight: 400; }
 .bt-h a { text-transform: none; letter-spacing: 0; font-weight: 500; margin-inline-start: 6px; }
 .b-upd { margin: 0 0 12px; padding: 8px 12px; max-width: 76ch; border-inline-start: 3px solid var(--amber); background: color-mix(in srgb, var(--amber) 9%, transparent); }
+.b-upd a { text-decoration: underline; text-underline-offset: 2px; }
 .b-upd ul { margin: 0; padding: 0; list-style: none; }
 .b-upd li + li { margin-top: 8px; }
 .b-upd .b-why { margin: 2px 0 0; color: var(--mute); }

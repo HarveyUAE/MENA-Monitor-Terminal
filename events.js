@@ -399,7 +399,26 @@
   const SHIP_HIT = /^(?=.*\b(?:tankers?|ships?|vessels?|carriers?|freighters?)\b)(?=.*\b(?:struck|strikes?|hits?|attack(?:s|ed)?|targeted|damage[sd]?|projectiles?|explosion|explodes?|ablaze|on fire|sinks?|sank|sunk)\b)/i;
   /* A market report, a strike on warships or a piece on "tanker attacks" at large is not a report of an attack on a merchant ship. "Oil tanker struck" is. */
   const NOT_A_SHIP_HIT = /^(?:(?:asian?|european?|gulf|us|global|world) )?(?:oil|crude|brent|wti|gas|lng|gold|stocks?|shares?|futures)\b(?! (?:products? |and gas )?(?:tankers?|carriers?|ships?|vessels?|cargo)\b)|\b(?:prices?|stocks|shares|markets?|freight rates?|insur\w+|irgc|nav(?:y|al)|warships?|frigates?|destroyers?|gunboats?|aircraft carriers?)\b|^(?!.*\b(?:struck|strikes?|hits?|attacked|targeted|damage[sd]?|explosion|explodes?|ablaze|on fire|sinks?|sank|sunk)\b).*\b(?:tanker|ship|shipping|vessel) attacks\b|\battacks on (?:\w+ )?(?:tankers|ships|shipping|vessels)\b|\b(?:us|american|israeli|saudi) (?:air ?)?strikes\b/i;
+  /* The same event in other words. Each rule needs a detail that two events of one day do not share by chance. */
+  const COUNT = {two:2, three:3, four:4, five:5, six:6, seven:7, eight:8, nine:9, ten:10};
+  const VICTIM = /\b(scientist|physicist|chemist|general|commander|minister|cleric|journalist|judge|diplomat|ambassador)\b/i;
+  function retold(a, b) {
+    if (!a.theatre || a.theatre !== b.theatre || Math.abs(rowTime(a) - rowTime(b)) > 24 * 3600e3) return false;
+    const x = a.title || "", y = b.title || "";
+    if (/assassinat/i.test(x) && /assassinat/i.test(y)) {
+      const victim = title => { const word = VICTIM.exec(title)?.[1].toLowerCase(); return /physicist|chemist/.test(word) ? "scientist" : word; };
+      if (victim(x) && victim(x) === victim(y) && !/\b(?:another|second|two|three)\b/i.test(x + " " + y)) return true;
+    }
+    const claim = title => /\bhouthis?\b/i.test(title) && /\b(?:claims?|claimed|say|says|said)\b/i.test(title) &&
+      (m => m && (COUNT[m[1].toLowerCase()] || Number(m[1])))(/\b(two|three|four|five|six|seven|eight|nine|ten|\d{1,2})\s+(?:\w+\s+)?(?:attacks?|sites?|targets?|strikes?|facilities|operations?)\b/i.exec(title));
+    if (claim(x) && claim(x) === claim(y)) return true;
+    // Car carriers are few, so two hit within hours are one ship. Tankers are many: two of those stay two.
+    const car = title => /\b(?:vehicle|car)[ -]carrier\b/i.test(title) && SHIP_HIT.test(title);
+    return car(x) && car(y) && Math.abs(rowTime(a) - rowTime(b)) <= 12 * 3600e3;
+  }
+  const GUIDE = /\b(?:what|everything) (?:\w+ ){0,4}(?:needs?|have|has) to know\b|\bresidents[\u2019'] update\b/i;   // a list of the day's news, not a development
   function mainRows(rows, limit, now = Date.now()) {
+    rows = rows.filter(row => !GUIDE.test(row.title || ""));
     const linked = (a, b) => (a.relatedEvents || []).includes(b.eventId) || (b.relatedEvents || []).includes(a.eventId);
     const apart = (a, b) => { const x = incidentMarks(a.title).places, y = incidentMarks(b.title).places; return x.size && y.size && ![...x].some(place => y.has(place)); };
     const NOTICE = /^UKMTO #/, at = row => Date.parse(row.last || row.first), newest = rows.filter(row => /^UKMTO #\d+ · Attack\b/.test(row.title || "")).sort((a, b) => at(b) - at(a))[0];
@@ -412,7 +431,7 @@
       const kept = [];
       for (const row of rows) {
         if (kept.length >= limit) break;
-        if (NOTICE.test(row.title || "") && row !== alone || kept.some(old => !apart(old, row) && !conflictingLeads(old, row) && (alike(old.title, row.title, linked(old, row)) || sameIncident(old, row)))) continue;
+        if (NOTICE.test(row.title || "") && row !== alone || kept.some(old => !apart(old, row) && !conflictingLeads(old, row) && (alike(old.title, row.title, linked(old, row)) || sameIncident(old, row) || retold(old, row)))) continue;
         kept.push(row);
       }
       return kept;
