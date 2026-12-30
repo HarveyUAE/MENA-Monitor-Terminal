@@ -1,18 +1,18 @@
 {
-  "checked": "2026-12-30T09:45:41+00:00",
-  "ok": true,
+  "checked": "2026-12-30T10:45:48+00:00",
+  "ok": false,
   "crossings": {
     "source": "hormuz.data-tracking.net",
     "url": "https://hormuz.data-tracking.net/",
     "through": "2026-12-29",
     "prior": 158,
     "current": 201,
-    "checked": "2026-12-30T09:45:41+00:00",
+    "checked": "2026-12-30T10:45:48+00:00",
     "day": {
-      "total": 18,
+      "total": 17,
       "inbound": 7,
-      "outbound": 11,
-      "to": "2026-12-30T09:31:25+00:00"
+      "outbound": 10,
+      "to": "2026-12-30T10:31:25+00:00"
     }
   },
   "oilOut": {
@@ -38,6 +38,13 @@
     "prior": 2335831,
     "priorLoadings": 9,
     "ships": [
+      {
+        "name": "PLATA CARRIER",
+        "flag": "LR",
+        "barrels": 2139772,
+        "left": "2026-12-30",
+        "to": "AEFJR"
+      },
       {
         "name": "UNIVERSAL CREATOR",
         "flag": "KR",
@@ -86,13 +93,6 @@
         "barrels": 1096118,
         "left": "2026-12-23",
         "to": "AEFJR"
-      },
-      {
-        "name": "C.ETERNITY",
-        "flag": "PA",
-        "barrels": 2203439,
-        "left": "2026-12-22",
-        "to": "KRUSN"
       }
     ],
     "usual": 1200000,
