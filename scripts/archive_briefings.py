@@ -5,18 +5,24 @@ from datetime import datetime, timedelta, timezone
 
 from event_monitor import ROOT, load_json, write_json
 from fetch_feeds import canonical_url, held_news_urls, mentions_held, moderation_revision, news_url_allowed, to_utc
+from publisher_dates import key, redate
 
 DATA = ROOT / "data"
 WIRE_FIELDS = ("title", "t", "source", "url", "reportingOrigin", "theatre", "tag", "label",
-               "grade", "story", "eventKey", "eventId", "weight", "firstSeenAt", "sourceId", "sourceVersion", "approvedUpdate", "correction", "contested")
+               "grade", "story", "eventKey", "eventId", "weight", "firstSeenAt", "sourceId", "sourceVersion", "approvedUpdate", "correction", "contested", "undated")
 
 
 def wire_archive(feed, previous, now, holds, approved_reviews=None):
     cutoff = now - timedelta(days=7)
     rows = {}
-    for raw in [*previous.get("items", []), *feed.get("items", [])]:
-        published = to_utc(raw.get("t"))
+    for raw in redate([*previous.get("items", []), *feed.get("items", [])], feed.get("publisherDates")):
+        published, first = to_utc(raw.get("t")), to_utc(raw.get("firstSeenAt"))
         url = canonical_url(raw.get("url"))
+        if url and published and first and first < published and key(url):   # Google dated it after the wire first carried it
+            doubt = published - first > timedelta(days=1) and not (feed.get("publisherDates") or {}).get(key(url))
+            published, raw = first, {**raw, "t": raw["firstSeenAt"], **({"undated": True} if doubt else {})}
+        if raw.get("undated") and (feed.get("publisherDates") or {}).get(key(url)):   # confirmed since
+            raw = {k: v for k, v in raw.items() if k != "undated"}
         if not url or not published or not cutoff <= published <= now + timedelta(hours=1):
             continue
         if raw.get("title") and news_url_allowed(raw, holds):

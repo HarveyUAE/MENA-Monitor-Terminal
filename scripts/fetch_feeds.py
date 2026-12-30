@@ -14,7 +14,7 @@ from email.utils import parsedate_to_datetime
 from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from digest_quality import conflict as headline_conflict, digest_eligible, independent_reports, independent_sources, secondary_report, mine_claim, signatures, retrospective_feature
+from digest_quality import conflict as headline_conflict, digest_eligible, family, independent_reports, independent_sources, secondary_report, mine_claim, signatures, retrospective_feature
 from maritime_incidents import is_incident, leader_conflict, leader_group, location_conflict, summary_matches
 from incident_sites import incident_site, site_conflict
 from atomic_io import write_json  # noqa: E402
@@ -2086,6 +2086,12 @@ def merge(new, old, now, reviews=None, blocked=(), *, arrivals=None, filtered_su
         # require the same publisher and headline as well, since URLs get reused.
         if not previous and arrivals and (seen := arrivals.get((url, src, title))):
             x["firstSeenAt"] = min(x["firstSeenAt"], seen)
+        # Nor can Google News date an article later than the day the wire first carried it.
+        if is_gn and (first := to_utc(x["firstSeenAt"])) and first < d:
+            d = first
+            if d < cut:
+                continue
+            x.update({"publishedAt": iso(d)} if "publishedAt" in x else {})
         if (previous or {}).get("storyFirstSeenAt"):
             x["storyFirstSeenAt"] = previous["storyFirstSeenAt"]
         x.pop("regulator", None)
@@ -3625,7 +3631,7 @@ def build_events(clusters, now, limit=MAX_EVENTS, candidates=(), previous_items=
     return events
 
 
-def enrich(items, now, gaz=None, previous_items=()):
+def enrich(items, now, gaz=None, previous_items=(), dates=None):
     """Add countries, entities, severity, sourceType and eventKey to every item, and return the top events[].
     Every field is optional for readers, and nothing already on an item is removed."""
     gaz = gaz or load_gazetteer()
@@ -3648,6 +3654,9 @@ def enrich(items, now, gaz=None, previous_items=()):
         else:
             x.pop("development", None)
     clusters = cluster_events(items)
+    if dates is not None:
+        from publisher_dates import mark_undated
+        mark_undated([cluster["members"] for cluster in clusters], dates, family)
     events = build_events(clusters, now, candidates=items, previous_items=previous_items)
     for x in items:
         x.pop("_toks", None)
@@ -3805,6 +3814,21 @@ def refresh_headlines():
     invalidate_missing_publishers(health, old)
     fresh_background = []
     new, reachable, attempted = collect(now, health, fresh_background)
+    try:
+        archive = json.loads(Path(FEED_OUT).with_name("wire-archive.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError) as error:
+        print(f"Wire archive unavailable: {type(error).__name__}", file=sys.stderr)
+        archive = {}
+    # Google News dates an old article anew when it indexes it again. Take the publisher's own date before anything is ranked.
+    google_links, publisher_dates = previous.get("googleLinks") or {}, previous.get("publisherDates") or {}
+    try:
+        from publisher_dates import look_up, redate
+        google_links, publisher_dates = look_up(
+            [*({**row, "tag": report_tag(row.get("title", ""), "")} for row in new), *old,
+             *(row for row in archive.get("items") or [] if row.get("tag") == "Conflict")], google_links, publisher_dates, budget=40, seconds=60)
+        new, old = redate(new, publisher_dates), redate(old, publisher_dates)
+    except Exception as error:  # A date lookup never stops the wire.
+        print(f"Publisher dates unavailable: {type(error).__name__}", file=sys.stderr)
     background = [row for row in merge_background(fresh_background, previous.get("background") or [], now)
                   if news_url_allowed(row, holds)]
     allowed_old = [item for item in old if news_url_allowed(item, holds)]
@@ -3823,18 +3847,13 @@ def refresh_headlines():
     except Exception as error:
         print(f"review registry unavailable: {type(error).__name__}", file=sys.stderr)
         reviews, blocked = None, set()
-    try:
-        archive = json.loads(Path(FEED_OUT).with_name("wire-archive.json").read_text(encoding="utf-8"))
-    except (OSError, ValueError) as error:
-        print(f"Wire archive unavailable: {type(error).__name__}", file=sys.stderr)
-        archive = {}
     arrivals = archive_arrivals(archive, now, holds) if reachable and not previous.get("curatedOnly") else {}
     filtered_summaries = set()
     candidate = tidy(collapse_report_sections(merge(allowed_new, allowed_old, now, reviews, blocked,
                                                    arrivals=arrivals, filtered_summaries=filtered_summaries))) if reachable else []
     items, guard, coverage_status = protect_digest(previous, candidate, healthy, checked, holds, health)
     try:
-        events = enrich(items, now, previous_items=previous.get("items", []))
+        events = enrich(items, now, previous_items=previous.get("items", []), dates=publisher_dates)
     except Exception as e:
         print("enrich failed:", repr(e)[:120], file=sys.stderr)
         items, guard, coverage_status = protect_digest(previous, candidate, healthy, checked, holds, health, failed=True)
@@ -3896,6 +3915,7 @@ def refresh_headlines():
         "events": events,
         "items": items,
         "background": background,
+        "publisherDates": publisher_dates,
     }
     if not holds and not feed.get("curatedOnly"):
         try:
@@ -3942,7 +3962,7 @@ def refresh_headlines():
             except (OSError, ValueError):
                 pass
         rows = items + rows_in(feed.get("background"), feed.get("storyHistory"), *others)
-        feed["googleLinks"] = resolve(rows, previous.get("googleLinks") if isinstance(previous, dict) else None)
+        feed["googleLinks"] = resolve(rows, google_links)
     except Exception as error:  # A link lookup never stops the wire.
         print(f"Publisher links unavailable: {type(error).__name__}", file=sys.stderr)
     try:

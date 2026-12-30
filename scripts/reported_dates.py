@@ -22,6 +22,7 @@ from urllib.request import Request
 import ai_drafts as drafts
 import atomic_io
 from fetch_feeds import classify_theatre, held_news_urls, news_url_allowed
+from refresh_risk import DIRECT
 from safe_http import open_url, read_capped
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -199,7 +200,7 @@ def prompt(found, held):
         "notices, sport, culture, weather, routine data releases, central bank meetings, OPEC+ meetings, past events and anniversaries, and any "
         "date that is not the date of the event itself. If several reports name one event, use the clearest.\n"
         'Reply with a JSON object {"dates": [...]}, an empty list if nothing fits. Each entry: {"report": id, "date": one of that report\'s dates, '
-        '"title": "what happens, at most 90 characters: the words of that sentence in the same order, with the needless ones left out", '
+        '"title": "what happens, at most 90 characters: the words of that sentence in the same order, with the needless ones and the date left out, but keep the country", '
         '"quote": "the one sentence of the report, word for word, that names the event and its date", '
         '"relevance": "high" or "medium" or "low", "listed": null}.\n'
         'If the event is already listed on the same date, leave it out. If the report moves a listed event to another date, set "listed" to '
@@ -210,6 +211,31 @@ def abridges(title, sentence):
     """Whether the title only leaves words out of the sentence. Its order stays, so that nobody changes place in an event."""
     words = iter(content(sentence))
     return len(content(title)) >= 2 and all(word in words for word in content(title))
+
+
+NAMES = {"AE": "UAE", "SA": "Saudi Arabia", "QA": "Qatar", "KW": "Kuwait", "OM": "Oman", "BH": "Bahrain", "EG": "Egypt", "IQ": "Iraq", "JO": "Jordan",
+         "IR": "Iran", "IL": "Israel", "TR": "Turkey", "LB": "Lebanon", "SD": "Sudan", "YE": "Yemen", "SY": "Syria", "LY": "Libya", "TN": "Tunisia",
+         "DZ": "Algeria", "MA": "Morocco", "PS": "Palestinian territories"}
+MISSIONS = {"UNIFIL": "LB", "UNDOF": "SY", "UNMHA": "YE", "UNSMIL": "LY", "UNAMI": "IQ", "UNITAMS": "SD", "MINURSO": "MA"}   # a mission is as good as its country
+PLACES = {**DIRECT, "PS": re.compile(r"\b(?:Palestin\w*|Gaza|West Bank|Ramallah)\b", re.I)}
+ELSEWHERE = re.compile(r"\b(?:US|U\.S\.?|United States|EU|European|Russian?|China|Chinese|UK|British|France|French|Germany?|Ukrain\w*|Pakistan\w*|India|Indian|Somali\w*|Ethiopia\w*|Eritrea\w*|Djibouti|Cypr\w+|Greece|Greek|Azerbaijan\w*|Armenia\w*|Afghan\w*|Venezuela\w*|Cuba\w*)\b")
+
+
+def places(text):
+    return [code for code, words in PLACES.items() if words.search(str(text or ""))]
+
+
+def named(row):
+    """The row with its country in the title: "Parliamentary vote" alone does not say whose. The country comes from the title, or else
+    from the report's headline when that names only one. Without either the row is of no use to a reader, so there is none."""
+    title = row["title"]
+    if places(title) or ELSEWHERE.search(title):
+        return row
+    found = [code for name, code in MISSIONS.items() if name in title] or (
+        [] if ELSEWHERE.search(str(row.get("reportTitle") or "")) else places(row.get("reportTitle")))   # with two countries it is not certain whose
+    if len(found) == 1:
+        return {**row, "title": f"{NAMES[found[0]]}: {title}"}
+    return None
 
 
 def accept(raw, found, held, now, dropped=()):
@@ -264,6 +290,9 @@ def accept(raw, found, held, now, dropped=()):
                "context": f"Date as reported by {source} on {published.day} {published:%B %Y}.",
                "status": "tentative", "relevance": entry.get("relevance") if entry.get("relevance") in ("high", "medium", "low") else "medium",
                "reportTitle": c["row"].get("title") or "", "reportedAt": stamp}
+        row = named(row)
+        if not row:
+            continue
         if any(same_event(row, r) for r in held if r is not listed) or any(same_event(row, r) or about(r["title"], sentence) for r in rows):
             continue
         if any(same_event(row, old) and stamp <= old["at"] for old in dropped):   # what a later report took off stays off
@@ -281,6 +310,7 @@ def run(feed, previous, others, models, now, holds):
     today = now.astimezone(drafts.DUBAI).date().isoformat()
     held = [r for r in previous.get("items") or [] if r["date"] >= today
             and news_url_allowed({"url": r["url"], "title": r.get("reportTitle")}, holds)]
+    held = [r for r in map(named, held) if r]
     dropped = [r for r in previous.get("dropped") or [] if r["date"] >= today]
     seen = {k: at for k, at in (previous.get("seen") or {}).items() if (drafts.parse_time(at) or now) > now - KEEP_SEEN}
     review = [r for r in previous.get("review") or [] if r["date"] >= today]

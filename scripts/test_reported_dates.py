@@ -158,7 +158,19 @@ def test_ordinary_announcements_are_taken():
                         ("The Council will vote on renewing the Sudan sanctions regime, which expires on 12 January", "Sudan sanctions regime expires"),
                         ("EU tariffs on Turkish steel take effect on January 12", "EU tariffs on Turkish steel take effect")):
         row, = go({"report": 1, "date": "2027-01-12", "title": title, "quote": text}, rows=[report(text)])["items"]
-        assert row["title"] == title
+        assert row["title"] in (title, "Lebanon: " + title)
+
+
+def test_a_title_names_its_country():
+    row = {"title": "Parliamentary vote scheduled for 11 January 2027", "reportTitle": VOTE["title"]}
+    assert rd.named(row)["title"] == "Libya: Parliamentary vote scheduled for 11 January 2027"
+    assert rd.named(rd.named(row))["title"].count("Libya") == 1
+    assert rd.named({"title": "EU tariffs on steel take effect", "reportTitle": "x"})["title"] == "EU tariffs on steel take effect"
+    assert rd.named({"title": "Council to vote on mandate", "reportTitle": "Iran and Iraq await the Council"}) is None
+    assert rd.named({"title": "Presidential election in Cyprus", "reportTitle": "Turkey watches"})["title"] == "Presidential election in Cyprus"
+    assert rd.named({"title": "Presidential election runoff", "reportTitle": "Turkey backs Somalia before the vote"}) is None
+    held = {**go(GOOD)["items"][0], **row}
+    assert rd.run({"items": []}, {"items": [held]}, [], None, NOW, frozenset())["items"][0]["title"].startswith("Libya: ")   # rows listed before
 
 
 def test_abbreviations_do_not_split_a_sentence():

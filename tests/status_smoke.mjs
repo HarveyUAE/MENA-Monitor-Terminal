@@ -46,7 +46,7 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
       await page.clock.setFixedTime(new Date(+snapshot + offset));
       await page.goto(BASE, { waitUntil: 'domcontentloaded' });
       // After 72 hours a level gives way to a dash (old_levels_smoke.mjs).
-      await page.waitForFunction(ended => ended ? /^–/.test(document.querySelector('#lwElse .lw-lv')?.textContent || '–') && /Out of date/.test(document.querySelector('#gnNext')?.textContent || '') : /^\d/.test(document.querySelector('#lwElse .lw-lv')?.textContent || ''), label === 'stale');
+      await page.waitForFunction(ended => ended ? /No current levels/.test(document.querySelector('#lwElse')?.textContent || '') && /Out of date/.test(document.querySelector('#gnNext')?.textContent || '') : /^\d/.test(document.querySelector('#lwElse .lw-lv')?.textContent || ''), label === 'stale');
       await page.waitForFunction(() => document.querySelector('#gnNext .gn-out'));
       const T = await page.evaluate(() => ({
         stripStale: /No current levels/.test(document.querySelector('#lwElse').textContent) && !document.querySelector('#lwElse .lw-lv'),
