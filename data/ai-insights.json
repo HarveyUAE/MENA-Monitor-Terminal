@@ -1,80 +1,88 @@
 {
  "version": 1,
- "generatedAt": "2026-12-30T14:30:38Z",
- "expiresAt": "2026-12-30T17:30:38Z",
+ "generatedAt": "2026-12-30T16:30:56Z",
+ "expiresAt": "2026-12-30T19:30:56Z",
  "model": "openai/gpt-6-luna",
  "cards": {
   "watch": {
-   "headline": "Lebanon’s road closures meet uncertainty over peacekeeping’s next phase",
+   "headline": "Security claims put regional diplomacy and infrastructure defense in focus",
    "what": {
-    "text": "On 30 December in Beirut, AP reported Hezbollah supporters closed several major roads. Separately, Arab News quoted a UN official saying Lebanon’s peacekeeping mission was ending without a clear vision of what follows.",
+    "text": "On Dec. 30, Anadolu said the Houthis claimed four attacks targeting Saudi infrastructure; Sudan’s FM told Al Jazeera Ethiopia allowed rebel groups to use its territory.",
     "refs": [
-     2,
-     0
+     0,
+     2
     ]
    },
    "why": {
-    "text": "If road closures recur while the mission’s follow-on remains unclear, movement and security coordination in Lebanon could face added strain.",
+    "text": "If the Houthi claims prompt stronger Saudi defenses and the Sudan-Ethiopia dispute deepens, security deployments and diplomatic pressure could increase.",
     "refs": [
-     2,
-     0
+     0,
+     2
     ]
    },
    "watch": {
-    "text": "Any public decision on what follows the Lebanon peacekeeping mission would test whether the reported transition uncertainty is narrowing.",
+    "text": "Further Ethiopian response or Arab League follow-up, alongside corroboration of the Houthi claims, would test whether either tension is widening.",
     "refs": [
+     3,
      0
     ]
    }
   },
   "markets": {
-   "headline": "Hormuz bypass pipelines could matter more if Gulf shipping risks persist",
+   "headline": "UAE vessel strike puts nearby shipping exposure in focus",
    "what": {
-    "text": "On 30 December, EIA said pipelines bypassing the Strait of Hormuz provide critical outlets for Middle East crude. Separately, Reuters reported UKMTO relayed a third-party report of a carrier hit east of Fujairah.",
+    "text": "On Dec. 30, AP reported a vessel ablaze after a strike off the UAE coast; Jordan News reported an unknown-projectile hit off the UAE.",
     "refs": [
      1,
-     3
+     4
     ]
    },
    "why": {
-    "text": "If shipping-risk reports widen around the Gulf, bypass pipelines could become more important crude outlets; the reports do not establish that flows have been diverted.",
+    "text": "If operators avoid affected waters, transit delays or higher freight costs could follow; the reports do not establish any disruption so far.",
     "refs": [
      1,
-     3
+     4
     ]
    },
    "watch": {
-    "text": "A further UKMTO notice on the carrier or other Gulf traffic would help test whether the shipping exposure is isolated or persists.",
+    "text": "A follow-up vessel-status report or maritime notice on the UAE incident would test whether shipping disruption persists.",
     "refs": [
-     3
+     1,
+     4
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPWmE5M0ZSbHE0WjRkeGxnQTIwRzI3SUNrdmJROE9QU1RUSHRHbXZMWXlwNEZoLU9CemtiQlgyYnJSNUl5bFI1dy1WaE1zdTFZZ1FQYW1OdTdMX1V4RGxlQ0VoLVpsNkdLVVBpOVl5amNVU0t3X1pwZUlTVEFfcklQaGU1U1ZmTklxNzNsWXlDalNrSzNQUjBzNWRLYTRHRnktTGQ1TUR6alcyTlNQZUE3Mi1xXzB3RXZuNVdacG1mS19oTlhQNUE?oc=5",
-   "title": "Lebanon peacekeeping mission ends ‘without clear vision’ of what follows: UN official",
-   "publisher": "Arab News (via Google News)",
-   "publishedAt": "2026-12-30T14:07:50Z"
+   "url": "https://www.aa.com.tr/en/middle-east/houthis-claim-4-attacks-targeting-infrastructure-in-saudi-arabia/4176092",
+   "title": "Houthis claim 4 attacks targeting infrastructure in Saudi Arabia",
+   "publisher": "Anadolu Agency",
+   "publishedAt": "2026-12-30T16:12:47Z"
   },
   {
-   "url": "https://www.eia.gov/todayinenergy/detail.php?id=68684",
-   "title": "Pipelines bypassing Strait of Hormuz provide critical outlets for Middle East crude oil",
-   "publisher": "EIA",
-   "publishedAt": "2026-12-30T14:00:00Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNa01scDdoek1zWlFpWm03RjJWUWpZamZQaXp5T2pZc0RpcVNocVZ6VG5tdUlEbzBMLXlUQnhTM29UOERtVHJIT19OeU55WVp0ZzY3eS1NazU5UXVibEdpQ2lqRFJSS3Jlb01HZElrZUhiX0p0NFBuVS01bTA0dE01RlA5VGVTRHNHOEUtWG8yMHlZNDJRZnlVdWliY2lBeFNvUG5Objk5X1gzUjctcU41d3RHTFZQSE1qN3ZCNWxzSGxrY2kxZ3FpME0yQmpFS29RcHhzZQ?oc=5",
-   "title": "Hezbollah supporters close several major Beirut roads in anti-government protest",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQMnFucWNnTVZzVENWQWd1VUhuOHg5SHJXSVczRmhpMEdZRDRUanpMekpDcVIxVWFkZWY4QXVCQ29JWjBqclYxWTdvbDY5cmZZdFZ6d3IwWlYwN25IcWFMbVdMYmdZUnlXSGprTms5bEhVYnZ1Skdzb2d4cl9iRFF5NmgyYnZyUHJCdTdkaTlPMmpmaURrQ2w5M2lBRHhNZzY1VVl0aUFDcw?oc=5",
+   "title": "Vessel ablaze after being struck off the United Arab Emirates’ coast, and other Mideast news",
    "publisher": "AP News (via Google News)",
-   "publishedAt": "2026-12-30T13:56:00Z"
+   "publishedAt": "2026-12-30T16:12:00Z"
   },
   {
-   "url": "https://www.al-monitor.com/originals/2026/12/projectile-hits-vehicle-carrier-gulf-oman-ukmto-says",
-   "title": "Projectile hits vehicle carrier in Gulf of Oman, UKMTO says",
-   "publisher": "Al-Monitor",
-   "publishedAt": "2026-12-30T12:46:28Z"
+   "url": "https://www.aljazeera.com/news/2026/12/30/sudans-fm-ethiopia-has-allowed-its-territory-to-be-used-by-rebel-groups?traffic_source=rss",
+   "title": "Sudan’s FM: Ethiopia has allowed its territory to be used by rebel groups",
+   "publisher": "Al Jazeera English",
+   "publishedAt": "2026-12-30T15:25:56Z"
+  },
+  {
+   "url": "https://www.dabangasudan.org/en/all-news/article/arab-league-condemns-ethiopian-attacks-on-sudan-as-addis-ababa-rejects-resolution",
+   "title": "Arab League condemns ‘Ethiopian attacks on Sudan’ as Addis Ababa rejects resolution",
+   "publisher": "Radio Dabanga",
+   "publishedAt": "2026-12-30T15:20:49Z"
+  },
+  {
+   "url": "https://www.jordannews.jo/Section-20/Middle%20East/Vessel-Hit-by-Unknown-Projectile-off-UAE-Coast-60656",
+   "title": "Vessel Hit by Unknown Projectile off UAE Coast",
+   "publisher": "Jordan News",
+   "publishedAt": "2026-12-30T15:00:01Z"
   }
  ]
 }
