@@ -146,6 +146,21 @@ def test_sentences_that_do_not_name_one_coming_day(text):
     assert rd.dates_in(text, date(2026, 12, 30)) == []
 
 
+def test_a_stated_year_is_kept():
+    seen = date(2026, 12, 30)
+    assert rd.dates_in("The licence will expire on 31 March 2028", seen) == rd.dates_in("The court will rule on 3 January 2020", seen) == []
+    assert rd.dates_in("The licence expires on 31 March 2027", seen) == ["2027-03-31"]
+
+
+def test_ordinary_announcements_are_taken():
+    for text, title in (("UNIFIL’s mandate expires on 12 January", "UNIFIL’s mandate expires"),
+                        ("Saudi Arabia and Iran will hold talks in Muscat on Tuesday, 12 January", "Saudi Arabia and Iran will hold talks in Muscat"),
+                        ("The Council will vote on renewing the Sudan sanctions regime, which expires on 12 January", "Sudan sanctions regime expires"),
+                        ("EU tariffs on Turkish steel take effect on January 12", "EU tariffs on Turkish steel take effect")):
+        row, = go({"report": 1, "date": "2027-01-12", "title": title, "quote": text}, rows=[report(text)])["items"]
+        assert row["title"] == title
+
+
 def test_abbreviations_do_not_split_a_sentence():
     assert rd.sentences("The U.S. Congress will meet on Jan. 12 in Washington. Iran waits.") == ["The U.S. Congress will meet on Jan. 12 in Washington.", "Iran waits."]
     assert rd.sentences("Vote is due on 12 January 2027. Talks go on") == ["Vote is due on 12 January 2027.", "Talks go on"]
@@ -158,7 +173,15 @@ def test_abbreviations_do_not_split_a_sentence():
     ("It is not true that Iran will hold talks with Israel on 12 January", "Iran will hold talks with Israel"),
     ("Iran will quit the treaty if no deal is made by 12 January", "Iran will quit the treaty"),
     ("Iran will hold talks with Oman on 12 January", "Iran election"), ("Sanctions on Iraq oil expire on 12 January", "Iraq oil sanctions takes effect"),
-    ("Iran will host Oman on 12 January", "Oman will host Iran")])
+    ("Iran will host Oman on 12 January", "Oman will host Iran"),
+    ("Israel and Lebanon agreed to extend a ceasefire that was set to expire on 12 January", "Israel and Lebanon ceasefire expire"),
+    ("A vote in Iraq’s parliament due on 12 January has been delayed", "vote in Iraq’s parliament"),
+    ("The Cairo summit due on 12 January is put off", "Cairo summit"), ("Iran and the US will hold talks before 12 January", "Iran and US will hold talks"),
+    ("Libya will hold elections by 12 January", "Libya will hold elections"),
+    ("Israel will investigate the killing of medics in Rafah on 12 January", "Israel will investigate killing of medics in Rafah"),
+    ("The Council will vote on extending the mandate, which expires on 12 January", "Council will vote on extending mandate"),
+    ("Iraq vote is due on 5 and the Oman summit on 12 January", "Iraq vote is due"),
+    ("Iran will mark the anniversary of the general’s death on 12 January", "Iran will mark anniversary of general’s death")])
 def test_what_is_off_unsure_or_named_wrongly_is_left_out(text, title):
     quote = rd.sentences(text)[0]
     assert go({"report": 1, "date": "2027-01-12", "title": title, "quote": quote}, rows=[report(text)])["items"] == []
