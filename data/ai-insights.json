@@ -1,87 +1,82 @@
 {
  "version": 1,
- "generatedAt": "2026-12-30T06:31:38Z",
- "expiresAt": "2026-12-30T09:31:38Z",
+ "generatedAt": "2026-12-30T08:30:40Z",
+ "expiresAt": "2026-12-30T11:30:40Z",
  "model": "openai/gpt-6-luna",
  "cards": {
   "watch": {
-   "headline": "Iraq’s arms-control pledge faces a test of implementation",
+   "headline": "Iranian warnings add uncertainty around Hormuz security",
    "what": {
-    "text": "Asharq Al-Awsat reports Kataib Hezbollah reaffirmed support for an arms-control pact; IraqiNews reports Iran is boosting the group despite Iraq’s disarmament demands.",
+    "text": "Mehr reported Iran’s army vowed a decisive response to aggression; The Defense Post reported Tehran warned South Korea over its expanded naval mission near Hormuz.",
     "refs": [
-     0,
+     1,
      3
     ]
    },
    "why": {
-    "text": "If backing for the pact does not translate into disarmament steps, Baghdad’s effort to control armed groups could face a credibility test.",
+    "text": "If the warnings lead to a more confrontational naval posture, deconfliction around Hormuz could become harder.",
     "refs": [
-     0,
+     1,
      3
     ]
    },
    "watch": {
-    "text": "Watch for an Iraqi government disarmament decision or a further statement from Kataib Hezbollah; either would test whether stated support leads to action.",
+    "text": "Watch for further Iranian statements or a South Korean clarification of its naval mission; neither report says a next step is scheduled.",
     "refs": [
-     0,
+     1,
      3
     ]
    }
   },
   "markets": {
-   "headline": "Oil-price reaction weighs inventory news against regional risk",
+   "headline": "Saudi tanker strike puts energy logistics in focus",
    "what": {
-    "text": "OilPrice reported oil prices slipped as a large US crude build overshadowed Houthi attacks.",
+    "text": "The National reported UKMTO’s account of a projectile striking a tanker at an Aramco refinery; Reuters reported oil fell more than 1% as investors shrugged off recent attacks.",
     "refs": [
+     0,
      2
     ]
    },
    "why": {
-    "text": "If inventory concerns continue to outweigh Mehr’s report of tanker fires east of Hormuz, regional shipping risk may have less influence on oil pricing; further incidents could change that balance.",
+    "text": "If tanker operations or port access are disrupted, energy flows and shipping costs could be affected; the reports do not say operations were interrupted.",
     "refs": [
-     1,
+     0,
      2
     ]
    },
    "watch": {
-    "text": "Watch for the next US stockpile update and any further Hormuz incident notices; these would test whether inventory news or shipping risk is weighing more heavily.",
+    "text": "Watch for a further UKMTO notice on the tanker and subsequent oil-market reporting; neither report gives a scheduled update.",
     "refs": [
-     1,
-     4
+     0,
+     2
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://english.aawsat.com/node/5358348",
-   "title": "Iraq’s Kataib Hezbollah Reaffirms Backing for Arms Control Pact",
-   "publisher": "Asharq Al-Awsat",
-   "publishedAt": "2026-12-30T06:15:30Z"
+   "url": "https://www.thenationalnews.com/news/mena/2026/12/30/tanker-at-aramco-refinery-struck-by-projectile-ukmto-says/",
+   "title": "Tanker at Aramco refinery struck by projectile, UKMTO says",
+   "publisher": "The National",
+   "publishedAt": "2026-12-30T08:09:45Z"
   },
   {
-   "url": "https://en.mehrnews.com/news/250473/3-more-violating-oil-tankers-catch-fire-in-east-Hormuz",
-   "title": "3 more violating oil tankers catch fire in east Hormuz",
+   "url": "https://en.mehrnews.com/news/250478/Iran-army-vows-decisive-response-to-any-aggression",
+   "title": "Iran army vows decisive response to any aggression",
    "publisher": "Mehr News",
-   "publishedAt": "2026-12-30T06:06:29Z"
-  },
-  {
-   "url": "https://oilprice.com/Latest-Energy-News/World-News/Oil-Prices-Slip-as-Massive-US-Crude-Build-Overshadows-Houthi-Attacks.html",
-   "title": "Oil Prices Slip as Massive U.S. Crude Build Overshadows Houthi Attacks",
-   "publisher": "OilPrice",
-   "publishedAt": "2026-12-30T06:00:00Z"
-  },
-  {
-   "url": "https://www.iraqinews.com/iraq/iran-boosts-kataib-hezbollah-despite-iraqs-disarmament-demands/",
-   "title": "Iran boosts Kataib Hezbollah despite Iraq’s disarmament demands",
-   "publisher": "IraqiNews",
-   "publishedAt": "2026-12-30T05:55:11Z"
+   "publishedAt": "2026-12-30T07:49:20Z"
   },
   {
    "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPYWVYdEthQ2VLSmltTnZKdWpyTDRqUVlqTkt0V0tGU25EZ2tWdHI2NHJCQUs4Z2JuQUg0Q3IzTjdSdmJMRURESTZ5c1VyMjFzMFMxSnctZGtLa3hhczdnV0VrWERJdi0xSnFJZ0liRzVZcHpUb2N4cEw2NDhPdTA5dUtJVVZPNTBEVUViRndaSXd6akZxTEp4M3FGWXA2aEFjb0tnUVNhM0d3NnhDU2lZTGpyYTM5eWVDVWNN?oc=5",
-   "title": "Oil falls more than 1% as US stockpiles rise",
+   "title": "Oil falls more than 1% as investors shrug off recent attacks",
    "publisher": "Reuters (via Google News)",
-   "publishedAt": "2026-12-30T04:41:48Z"
+   "publishedAt": "2026-12-30T07:23:16Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQTC1wZ2xteTNkYXpuaDZnZ1o0MWhTVEZYS0NzRzV4NExXUjQ2ZkY0M3lCV2NrTUdZMDJycXQta2dKNDdQUW9jcm9QYUthTHJzNHhBbzJKdjhRVTBQTFYzYk1ZWmZQLXNNRmRBNHNtbnRkdDF6YmNzQVRjdW56Y0FxajhuRTNGQU1PM2NyaFFsc3hmNTc3eG1MeXpFLWl5QnVRNTZtdGxEZEdpV05DQXNxZw?oc=5",
+   "title": "Iran Warns South Korea Over Expanded Naval Mission Near Strait of Hormuz",
+   "publisher": "The Defense Post (via Google News)",
+   "publishedAt": "2026-12-30T06:46:02Z"
   }
  ]
 }
