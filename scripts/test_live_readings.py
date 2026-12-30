@@ -59,6 +59,16 @@ def test_ranges_follow_a_price_that_stayed_outside_and_then_rest():
     assert l.set_ranges(scen, prices("jkm", [21.0] * 12), NOW) == []
 
 
+def test_ranges_come_back_with_the_price():
+    scen = scenario()
+    l.set_ranges(scen, prices("jkm", [20.45] * 12), NOW)
+    assert l.set_ranges(scen, prices("jkm", [23.9] * 12), NOW) == []
+    assert l.set_ranges(scen, prices("jkm", [27.0] * 12), NOW) == ["Asian LNG (JKM)"]
+    row = scen["ranges"]["rows"][0]
+    assert (row["base"], row["esc"], row["settle"]) == ([24, 32], [38, 55], [14, 20]) and "rebasedAt" not in row
+    assert l.set_ranges(scen, prices("jkm", [40.0] * 12), NOW) == []
+
+
 def test_ranges_stay_while_the_price_is_new_or_another_case_leads():
     assert l.set_ranges(scenario(), prices("jkm", [26.0] * 8 + [20.0] * 4), NOW) == []
     assert l.set_ranges(scenario(lead=30), prices("jkm", [60.0] * 12), NOW) == []
