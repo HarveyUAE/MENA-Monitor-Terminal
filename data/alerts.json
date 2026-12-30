@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-30T01:16:12Z",
+ "generated": "2026-12-30T01:31:17Z",
  "alerts": [
   {
    "key": "529f580dda",
@@ -205,37 +205,35 @@
    "url": "https://www.aa.com.tr/en/middle-east/saudi-led-coalition-says-it-destroyed-houthi-missile-drone-component-workshops/4175070"
   },
   {
-   "key": "9dfc355472",
+   "key": "1c6714b00a",
    "eventId": "9dfc355472",
    "title": "Gaza death toll passes 75,000, Health Ministry says",
    "theatre": "levant",
-   "tag": "Conflict",
+   "tag": "Other",
    "countries": [
-    "PS",
-    "IL"
+    "PS"
    ],
    "severity": 5,
    "evidence": {
-    "status": "attributed",
-    "newsrooms": 3,
+    "status": "reported",
+    "newsrooms": 1,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "The Washington Post",
-     "Hurriyet Daily News"
+     "The Washington Post"
     ],
-    "outlets": 3,
+    "outlets": 1,
     "origins": 0,
     "speaker": "Health Ministry",
-    "independentCount": 3,
+    "independentCount": 1,
     "provenance": true,
     "contestChecked": true,
-    "label": "Attributed to Health Ministry, not independently confirmed"
+    "label": "One eligible newsroom"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-29T11:25:11Z",
+   "first": "2026-12-29T23:00:00Z",
    "updated": "2026-12-29T23:00:00Z",
    "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNdC1kdU5qcXFYMlluQWV1a29NTXhiaGZaTmRuZ214bDRnRENUQnhuTWdrUnFTX2dCcEhFTGplcVJiRXFpeXpVVnF0ckRyanFHaUUtc0hhV043cWZKRGh2Y3Z3MUhwSlluVGVETm1jdC14SGVaZW1TY1dqVjlQMHNMRzQteTYxc2hNNnRaM1VOd0xFck93b092c1k4N3N2OVk?oc=5"
   },
@@ -406,6 +404,40 @@
    "first": "2026-12-29T21:05:00Z",
    "updated": "2026-12-29T21:05:00Z",
    "url": "https://english.pnn.ps/news/48435"
+  },
+  {
+   "key": "054d67cdd6",
+   "eventId": "e4f6b76af7",
+   "title": "Hezbollah Bars Lebanese Authorities From Inspecting Beirut Blast Site",
+   "theatre": "lebanon",
+   "tag": "Politics",
+   "countries": [
+    "LB",
+    "IL"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 5,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Asharq Al-Awsat",
+     "The Times of Israel"
+    ],
+    "outlets": 5,
+    "origins": 0,
+    "independentCount": 5,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 5 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-29T08:43:00Z",
+   "updated": "2026-12-29T20:28:00Z",
+   "url": "https://english.aawsat.com/node/5358131"
   },
   {
    "key": "287c93eb2a",
@@ -741,40 +773,6 @@
    "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOamdfNlAwZXFhXzEyRHdHMm5iakg4TEMxWTB3M2JEbHFXN0xLczV6bnQ4dzhTeEpHX21hR3NOeVhoSU82RzNyODhOYlR6ZURlN0lRXy0xVldyZW41Q3JsOVI3eHF5UnZKS0h2c3R6SW9sdDRjakxYNDdzV3NSS251dDczVVI?oc=5"
   },
   {
-   "key": "77052879c6",
-   "eventId": "e4f6b76af7",
-   "title": "Hezbollah Bars Lebanese Authorities From Inspecting Beirut Blast Site",
-   "theatre": "lebanon",
-   "tag": "Politics",
-   "countries": [
-    "LB",
-    "IL"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 3,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Asharq Al-Awsat",
-     "Ynetnews"
-    ],
-    "outlets": 3,
-    "origins": 0,
-    "independentCount": 3,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 3 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-29T12:53:57Z",
-   "updated": "2026-12-29T17:22:00Z",
-   "url": "https://english.aawsat.com/node/5358131"
-  },
-  {
    "key": "2f98719b95",
    "eventId": "b4e3854c2b",
    "title": "10-year-old Palestinian girl killed by Israeli gunfire in Gaza",
@@ -976,37 +974,37 @@
    "url": "https://dohanews.co/qatari-lng-carrier-hit-in-hormuz-days-after-qatars-un-letters-over-al-shamal/"
   },
   {
-   "key": "d8d1631146",
-   "eventId": "d8d1631146",
-   "title": "Saudi attack on Yemeni market martyrs at least 30, injures 12",
-   "theatre": "redsea",
+   "key": "e63307f654",
+   "eventId": "e63307f654",
+   "title": "Gaza death toll hits 75,000 as Palesitnians face another year of uncertainty",
+   "theatre": "levant",
    "tag": "Conflict",
    "countries": [
-    "IR",
-    "SA",
-    "YE"
+    "IL",
+    "PS"
    ],
-   "severity": 4,
+   "severity": 5,
    "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
     "official": false,
-    "confirmers": [],
+    "confirmers": [
+     "Hurriyet Daily News"
+    ],
     "outlets": 1,
     "origins": 0,
-    "independentCount": 0,
+    "independentCount": 1,
     "provenance": true,
-    "sourceScope": "State media only",
     "contestChecked": true,
-    "label": "Unverified claim · State media only"
+    "label": "One eligible newsroom"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-29T11:10:50Z",
-   "updated": "2026-12-29T11:10:50Z",
-   "url": "https://en.mehrnews.com/news/250453/Saudi-attack-on-Yemeni-market-martyrs-at-least-30-injures-12"
+   "first": "2026-12-29T11:25:11Z",
+   "updated": "2026-12-29T11:25:11Z",
+   "url": "https://www.hurriyetdailynews.com/gaza-death-toll-hits-75-000-as-palesitnians-face-another-year-of-uncertainty-231150"
   }
  ]
 }
