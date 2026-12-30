@@ -1,6 +1,39 @@
 {
- "generated": "2026-12-30T12:09:47Z",
+ "generated": "2026-12-30T12:16:02Z",
  "alerts": [
+  {
+   "key": "f3dcc4acc7",
+   "eventId": "f5ab653bad",
+   "title": "Hezbollah riots block roads in Beirut ahead of New Year celebrations",
+   "theatre": "lebanon",
+   "tag": "Politics",
+   "countries": [
+    "LB"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 6,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Al Jazeera English",
+     "The National"
+    ],
+    "outlets": 7,
+    "origins": 1,
+    "independentCount": 6,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 6 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-29T20:31:00Z",
+   "updated": "2026-12-30T12:13:51Z",
+   "url": "https://www.thenationalnews.com/news/mena/2026/12/30/hezbollah-riots-block-roads-in-beirut-ahead-of-new-year-celebrations/"
+  },
   {
    "key": "df84884a95",
    "eventId": "df84884a95",
@@ -139,39 +172,6 @@
    "url": "https://oilprice.com/Latest-Energy-News/World-News/Iran-Says-Two-More-Oil-Tankers-Explode-Near-the-Strait-of-Hormuz.html"
   },
   {
-   "key": "f3dcc4acc7",
-   "eventId": "f5ab653bad",
-   "title": "Hezbollah riots block roads in Beirut ahead of New Year celebrations",
-   "theatre": "lebanon",
-   "tag": "Politics",
-   "countries": [
-    "LB"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 6,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al Jazeera English",
-     "The National"
-    ],
-    "outlets": 6,
-    "origins": 1,
-    "independentCount": 6,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 6 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-29T20:31:00Z",
-   "updated": "2026-12-30T11:53:06Z",
-   "url": "https://www.thenationalnews.com/news/mena/2026/12/30/hezbollah-riots-block-roads-in-beirut-ahead-of-new-year-celebrations/"
-  },
-  {
    "key": "a4cd9704b7",
    "eventId": "a4cd9704b7",
    "title": "UAE pledges Dh20 million to boost Gaza aid efforts",
@@ -262,7 +262,7 @@
     "contestChecked": true,
     "label": "Corroborated by 2 newsrooms"
    },
-   "phase": "developing",
+   "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
    "first": "2026-12-30T10:12:00Z",
