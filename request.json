@@ -1,9 +1,107 @@
 {
- "shots": [],
- "smokes": [
-  "map_activity_smoke",
-  "intelligence_outcomes_smoke"
+ "shots": [
+  {
+   "hash": "wires/stories",
+   "w": 1440,
+   "name": "news-stories-1440"
+  },
+  {
+   "hash": "wires/stories",
+   "w": 390,
+   "name": "news-stories-390"
+  },
+  {
+   "hash": "wires/wire",
+   "w": 1440,
+   "name": "news-wire-1440"
+  },
+  {
+   "hash": "wires/wire",
+   "w": 390,
+   "name": "news-wire-390"
+  },
+  {
+   "hash": "wires/saved",
+   "w": 1440,
+   "name": "news-saved-1440"
+  },
+  {
+   "hash": "wires/saved",
+   "w": 390,
+   "name": "news-saved-390"
+  },
+  {
+   "hash": "situation",
+   "w": 1440,
+   "name": "news-timeline-1440"
+  },
+  {
+   "hash": "situation",
+   "w": 390,
+   "name": "news-timeline-390"
+  },
+  {
+   "hash": "signals",
+   "w": 1440,
+   "name": "news-sources-1440"
+  },
+  {
+   "hash": "signals",
+   "w": 390,
+   "name": "news-sources-390"
+  },
+  {
+   "hash": "countries",
+   "w": 1440,
+   "name": "country-data-1440"
+  },
+  {
+   "hash": "countries",
+   "w": 390,
+   "name": "country-data-390"
+  },
+  {
+   "hash": "brief",
+   "w": 1440,
+   "name": "daily-brief-1440"
+  },
+  {
+   "hash": "brief",
+   "w": 390,
+   "name": "daily-brief-390"
+  },
+  {
+   "hash": "reports",
+   "w": 1440,
+   "name": "research-1440"
+  },
+  {
+   "hash": "reports",
+   "w": 390,
+   "name": "research-390"
+  },
+  {
+   "hash": "map",
+   "w": 1440,
+   "name": "map-1440"
+  },
+  {
+   "hash": "map",
+   "w": 390,
+   "name": "map-390"
+  },
+  {
+   "hash": "overview",
+   "w": 1440,
+   "name": "today-1440"
+  },
+  {
+   "hash": "overview",
+   "w": 390,
+   "name": "today-390"
+  }
  ],
+ "smokes": [],
  "ref": "claude/last-tabs",
- "id": "1798604735"
+ "id": "1798604822"
 }
