@@ -1,6 +1,75 @@
 {
- "generated": "2026-12-30T08:15:58Z",
+ "generated": "2026-12-30T08:31:03Z",
  "alerts": [
+  {
+   "key": "aad3a97840",
+   "eventId": "aad3a97840",
+   "title": "Israel claimed Iran sent Cuba drones to threaten US",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "IR",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The New Arab"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "Israel",
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Claim, not confirmed"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-30T08:20:36Z",
+   "updated": "2026-12-30T08:20:36Z",
+   "url": "https://www.newarab.com/news/israel-claimed-iran-sent-cuba-drones-threaten-us"
+  },
+  {
+   "key": "8fa2a46cb6",
+   "eventId": "8fa2a46cb6",
+   "title": "Saudi Arabia Reports Intercepting Two Houthi Drones",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Ynetnews"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "Saudi Arabia",
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-30T08:14:03Z",
+   "updated": "2026-12-30T08:14:03Z",
+   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5qTm9HVGZ4aVBBUjIyMHlaTEVuQVpJeVV1aGQwQkEwdm5rX3Q1aFhMY3lCek93XzNwTlJLbzdPSEtjNlhlaGRrWGpZT0FKcXA5bllocA?oc=5"
+  },
   {
    "key": "f94a4feab6",
    "eventId": "8928dca48f",
@@ -16,17 +85,17 @@
    "severity": 4,
    "evidence": {
     "status": "attributed",
-    "newsrooms": 5,
+    "newsrooms": 6,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "The National",
      "Reuters"
     ],
-    "outlets": 7,
+    "outlets": 8,
     "origins": 1,
     "speaker": "UKMTO",
-    "independentCount": 5,
+    "independentCount": 6,
     "provenance": true,
     "contestChecked": true,
     "label": "Attributed to UKMTO, not independently confirmed"
@@ -37,6 +106,42 @@
    "first": "2026-12-30T03:54:28Z",
    "updated": "2026-12-30T08:09:45Z",
    "url": "https://www.thenationalnews.com/news/mena/2026/12/30/tanker-at-aramco-refinery-struck-by-projectile-ukmto-says/"
+  },
+  {
+   "key": "91371c1c64",
+   "eventId": "91371c1c64",
+   "title": "Turkiye says Russian-made S-400 missile systems leave the country",
+   "theatre": "turkey",
+   "tag": "Conflict",
+   "countries": [
+    "RU",
+    "TR",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Asharq Al-Awsat",
+     "Al Jazeera English"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "speaker": "Turkiye",
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to Turkiye, not independently confirmed"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-30T08:00:46Z",
+   "updated": "2026-12-30T08:06:36Z",
+   "url": "https://www.aljazeera.com/news/2026/12/30/turkiye-says-russian-made-s-400-missile-systems-leave-the-country?traffic_source=rss"
   },
   {
    "key": "2ded9d4c21",
@@ -71,7 +176,7 @@
    "reason": "severity",
    "label": "GCC security",
    "first": "2026-12-29T20:39:00Z",
-   "updated": "2026-12-30T08:04:22Z",
+   "updated": "2026-12-30T08:04:06Z",
    "url": "https://www.aljazeera.com/news/2026/12/30/yemens-houthis-claim-attacks-on-saudi-energy-sites-warn-red-sea-ports?traffic_source=rss"
   },
   {
@@ -169,6 +274,38 @@
    "first": "2026-12-30T07:44:23Z",
    "updated": "2026-12-30T07:44:23Z",
    "url": "https://www.thenationalnews.com/business/energy/2026/12/30/oil-prices-drop-more-than-1-as-us-inventories-increase/"
+  },
+  {
+   "key": "ab07fc0c54",
+   "eventId": "ab07fc0c54",
+   "title": "Sudanese army air defences engage RSF drones over Gedaref: Source - War in Sudan - World",
+   "theatre": "sudan",
+   "tag": "Conflict",
+   "countries": [
+    "SD"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Ahram Online"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-30T07:40:31Z",
+   "updated": "2026-12-30T07:40:31Z",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQam5NejBnV0d4bzVOSHpwVFVtYlJsc2psdzZXem9nNnBaaFFzYlRzZVJRYXpqM3g3enNLRkstd1Y5dnB5Rk9ZMTdoX2dEeFpsMERKSzVpUHZBYS1VSlhzTmRjUEpkWlU3SVF6QnpoSUlVUWlxQnJVZXc3eTNtV1lVTm56UXRLUHZ0NDE3YlRwS1pBcUQyVzBWQ3BUQ1JJRmp3QW50Q2lpNjJLRzVqVXMtT2t3?oc=5"
   },
   {
    "key": "164334f694",
@@ -433,38 +570,6 @@
    "first": "2026-12-30T06:40:44Z",
    "updated": "2026-12-30T06:40:44Z",
    "url": "https://gulfnews.com/world/mena/us-iran-war-what-uae-residents-need-to-know-today-dec-30-2026-as-tanker-attacks-spread-1.500800225"
-  },
-  {
-   "key": "a6829560c1",
-   "eventId": "a6829560c1",
-   "title": "Bahrain parliament approves proposal for three-day weekend",
-   "theatre": "gulf",
-   "tag": "Politics",
-   "countries": [
-    "BH"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf Business"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-30T06:26:43Z",
-   "updated": "2026-12-30T06:26:43Z",
-   "url": "https://gulfbusiness.com/en/2026/bahrain/bahrain-parliament-approves-proposal-for-three-day-weekend/"
   },
   {
    "key": "51936dc63e",
@@ -797,7 +902,7 @@
    "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxONkdNaURmRktGQVVBQnlJUTY5b3MySDY1WkhtZnBXTzItUUp1R19RRHV0bXNfVnN5alRXTDIyc0NYSV9pMk91VXUyQVZaRXRZalZHVmk4alVLR0J0U0FUMjN4NEE5bFl3MFM0MmNUZDFqRGNCVkdCZEpaMkR1Qm5EX2JXOG8yMWdxbnd2bTJoVmdrVFhiTUE5VnY2ckUxZw?oc=5"
   },
   {
-   "key": "9e08e454af",
+   "key": "75d6b773b7",
    "eventId": "a4b4c48e77",
    "title": "Indian seafarer’s death in Hormuz attack: Consulate in Dubai offers support to family",
    "theatre": "hormuz",
@@ -809,25 +914,24 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 3,
+    "newsrooms": 2,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Gulf News",
      "gCaptain"
     ],
-    "outlets": 3,
+    "outlets": 2,
     "origins": 0,
-    "independentCount": 3,
+    "independentCount": 2,
     "provenance": true,
-    "reactions": 1,
     "contestChecked": true,
-    "label": "Corroborated by 3 newsrooms"
+    "label": "Corroborated by 2 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "Shipping and energy",
-   "first": "2026-12-29T07:48:47Z",
+   "first": "2026-12-29T08:00:13Z",
    "updated": "2026-12-29T20:23:25Z",
    "url": "https://gulfnews.com/uae/indian-seafarers-death-in-hormuz-attack-consulate-in-dubai-offers-support-to-family-1.500799230"
   },
@@ -896,106 +1000,6 @@
    "first": "2026-12-29T20:10:30Z",
    "updated": "2026-12-29T20:10:30Z",
    "url": "https://www.middleeasteye.net/live-blog/live-blog-update/air-strikes-target-ras-isa-port-yemens-hodeidah"
-  },
-  {
-   "key": "5965bf5b27",
-   "eventId": "5965bf5b27",
-   "title": "Kuwait Police Seize KD 90,000 Worth of Fireworks in Jahra Home Raid",
-   "theatre": "gulf",
-   "tag": "Conflict",
-   "countries": [
-    "KW"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Arab Times"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-29T19:26:00Z",
-   "updated": "2026-12-29T19:26:00Z",
-   "url": "https://www.arabtimesonline.com/news/kuwait-police-seize-kd-90000-worth-of-fireworks-in-jahra-home-raid/"
-  },
-  {
-   "key": "da5fe65f2f",
-   "eventId": "da5fe65f2f",
-   "title": "Iran says tanker catches fire after hitting mine in Strait of Hormuz | Daily Sabah",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Daily Sabah"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "Iran",
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-29T18:49:00Z",
-   "updated": "2026-12-29T18:49:00Z",
-   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNZUo2dTJEZE9hVEpnZmlYY25NaW5FQmFVUTdsbThWcTNjczh4LXdTdzVXRmhGOXotMlRSQWg3bzdZWUpySzNQcDZkUG0ta04wRGZLcU5EeExDakNDQWNDbXZRSmFZVm8wenExNXN0NzhrbUV2emwxZ2x0aWcyZlU4ZDgzOUJiS1ctUE9pUGtybDlTN3Mxb0V4WEZWajd1VGk1eG9BNE4yRU11YlpFZDEw0gG0AUFVX3lxTE9MNW45d1JiZ19LdU5sOUktUkdHenFGZ3M2UWt0RnZ1NmpyMFBNcnZqazJJOTRLdTZnaS1XVUl0NDdtNV84MHZRdXBvOVg1WUFLVnB6YnJTTlI0NW5ISEFDdnVYcy00WkVTN3gtTlZjaGs5STlTWlQyUE5jd3pVdEpPU0dFcURPTW8xeUJ0NHhCVVZ2dG5XdjVWcWYwUFJxVEZFbDlpeGlydDFvbHZUbzlQYjVaNA?oc=5"
-  },
-  {
-   "key": "49e1158acd",
-   "eventId": "1b8f4b3604",
-   "title": "Explosion reported near oil tanker off Iraq’s Al-Faw peninsula",
-   "theatre": "iraq",
-   "tag": "Shipping",
-   "countries": [
-    "GB",
-    "IQ"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "IraqiNews",
-     "Yemen Online"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "speaker": "Explosion",
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to Explosion, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-29T13:18:21Z",
-   "updated": "2026-12-29T18:47:27Z",
-   "url": "https://www.iraqinews.com/iraq-war/explosion-reported-near-oil-tanker-off-iraqs-al-faw-peninsula/"
   }
  ]
 }
