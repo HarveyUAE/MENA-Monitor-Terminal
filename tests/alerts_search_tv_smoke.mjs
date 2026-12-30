@@ -26,7 +26,7 @@ try{
     await page.fill('#kwIn','Hormuz');
     await page.press('#kwIn','Enter');
     await page.selectOption('#afMetric','kw:Hormuz');
-    const reports=Number((await page.innerText('#afCur')).split(' · ').at(-1).replaceAll(',',''));
+    const reports=Number((await page.innerText('#afCur')).match(/[\d,]+$/)[0].replaceAll(',',''));
     await page.selectOption('#afMetric','storykw:Hormuz');
     const stories=Number(await page.innerText('#kwList .pill'));
     assert.ok((await page.innerText('#afCur')).endsWith(String(stories)));
