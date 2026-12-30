@@ -1,11 +1,247 @@
 {
- "generated": "2026-12-30T15:01:09Z",
+ "generated": "2026-12-30T15:30:58Z",
  "alerts": [
+  {
+   "key": "2c79bb5749",
+   "eventId": "c356b576f0",
+   "title": "Israel strikes 'Hezbollah weapons shipment' in rare attack on north Lebanon",
+   "theatre": "lebanon",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "LB",
+    "LY",
+    "SY"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 7,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The National",
+     "The Jerusalem Post"
+    ],
+    "outlets": 7,
+    "origins": 0,
+    "speaker": "Israeli military",
+    "independentCount": 7,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to Israeli military, not independently confirmed"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-30T14:49:14Z",
+   "updated": "2026-12-30T15:28:26Z",
+   "url": "https://www.thenationalnews.com/news/mena/2026/12/30/israel-strikes-hezbollah-weapons-shipment-in-rare-attack-on-north-lebanon/"
+  },
+  {
+   "key": "265a780457",
+   "eventId": "265a780457",
+   "title": "Coalition Destroys Houthi Drones, Missiles Fired at Saudi Arabia, Vows Retaliation",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "YE",
+    "SA"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 9,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Khaleej Times",
+     "The National"
+    ],
+    "outlets": 10,
+    "origins": 0,
+    "independentCount": 9,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 9 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-29T23:18:30Z",
+   "updated": "2026-12-30T15:27:10Z",
+   "url": "https://english.aawsat.com/node/5358396"
+  },
+  {
+   "key": "db9896b8c0",
+   "eventId": "db9896b8c0",
+   "title": "Israeli strike said to target bus in northern Lebanon",
+   "theatre": "lebanon",
+   "tag": "Conflict",
+   "countries": [
+    "LB",
+    "IL",
+    "LY"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Times of Israel",
+     "Arab News"
+    ],
+    "outlets": 4,
+    "origins": 0,
+    "speaker": "Israeli strike",
+    "independentCount": 3,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to Israeli strike, not independently confirmed"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-30T14:37:27Z",
+   "updated": "2026-12-30T15:24:37Z",
+   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQamtjSUtoTnlxOHhZUlJ2c0R2RnRsVFN3Nm5pUndBbjdlZW1HLW5TNmZMOWVXX1lDZ0tkZ2xiYW5UT0pXV3BFOThlU1kwNVFvNWlMV1RzbXlaNVdmR2FXRm9DYWlpeWJLZXJSUFJSMC0yNVZVdGk5MTd6UjkySXdyZG5aRjljLU15dF85VUdvLUVpWHNLQXR1aDR0a1FLamdl?oc=5"
+  },
+  {
+   "key": "88c86de069",
+   "eventId": "88c86de069",
+   "title": "UN receives bodies of six killed in Israeli clash in Syria",
+   "theatre": "lebanon",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "SY"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Shafaq News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-30T15:17:11Z",
+   "updated": "2026-12-30T15:17:11Z",
+   "url": "https://shafaq.com/en/Syria/UN-receives-bodies-of-six-killed-in-Israeli-clash-in-Syria"
+  },
+  {
+   "key": "09877bd29f",
+   "eventId": "09877bd29f",
+   "title": "Lebanon braces for a turbulent new year as Hezbollah stand-off collides with Israeli escalation",
+   "theatre": "lebanon",
+   "tag": "Politics",
+   "countries": [
+    "IL",
+    "LB"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "Partisan media only",
+    "contestChecked": true,
+    "label": "Unverified claim · Partisan media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-30T15:12:25Z",
+   "updated": "2026-12-30T15:12:25Z",
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/lebanon-braces-turbulent-new-year-hezbollah-stand-collides-israeli"
+  },
+  {
+   "key": "aeac462451",
+   "eventId": "aeac462451",
+   "title": "Iraq turns to naval buildup as tanker attacks threaten oil export recovery",
+   "theatre": "iraq",
+   "tag": "Conflict",
+   "countries": [
+    "IQ"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Rudaw"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-30T15:11:03Z",
+   "updated": "2026-12-30T15:11:03Z",
+   "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5BQkx4Y25JNjZNdHlwcnB0bVBLaFBoUDhaTi1ka3RqMmMybG9ORGlDdFlNSEVKMmtXdWhDUURKRXNLa01qbzFFTThDeDdZemV1MGI2clhlZXhlMlVmTEtJbVJkOA?oc=5"
+  },
+  {
+   "key": "586a734eaa",
+   "eventId": "586a734eaa",
+   "title": "Houthi missile strike kills and wounds civilians in Yemen's Taiz",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "YE"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The New Arab"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-30T14:17:42Z",
+   "updated": "2026-12-30T15:10:06Z",
+   "url": "https://www.newarab.com/news/houthi-missile-strike-kills-and-wounds-civilians-yemens-taiz"
+  },
   {
    "key": "16eaaea256",
    "eventId": "b588991e13",
    "title": "Vessel Hit by Unknown Projectile off UAE Coast",
-   "theatre": "hormuz",
+   "theatre": "gulf",
    "tag": "Conflict",
    "countries": [
     "AE",
@@ -13,20 +249,20 @@
    ],
    "severity": 4,
    "evidence": {
-    "status": "confirmed",
-    "newsrooms": 3,
+    "status": "reported",
+    "newsrooms": 2,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Associated Press",
-     "Jordan News"
+     "Jordan News",
+     "Naharnet"
     ],
-    "outlets": 3,
-    "origins": 1,
-    "independentCount": 3,
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 2,
     "provenance": true,
     "contestChecked": true,
-    "label": "Corroborated by 3 newsrooms"
+    "label": "Reported by 2 newsrooms · unconfirmed"
    },
    "phase": "sustained",
    "reason": "severity",
@@ -68,109 +304,6 @@
    "url": "https://shafaq.com/en/Middle-East/Yemeni-army-launches-1-3K-operations-against-Houthis"
   },
   {
-   "key": "c356b576f0",
-   "eventId": "c356b576f0",
-   "title": "IDF strikes bus smuggling Hezbollah weapons between Syria, Lebanon near Tripoli",
-   "theatre": "lebanon",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "LB",
-    "LY",
-    "SY"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 3,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Jerusalem Post",
-     "The Times of Israel"
-    ],
-    "outlets": 3,
-    "origins": 0,
-    "independentCount": 3,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 3 newsrooms"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-30T14:48:44Z",
-   "updated": "2026-12-30T14:56:21Z",
-   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBsR0ZiQ3ZmeVJPZnVFYVFSM21Ka0lnT0lMUWhPSDZhdDRVTUt0Ym5idkFKSmJVc003VEwzbUFaQnVrQUNCMmtCNFF3WkdyTHBKbnVuQy02TDBRUC1vV256TzZpaGJ6UnlLdVpDOW1R?oc=5"
-  },
-  {
-   "key": "db9896b8c0",
-   "eventId": "db9896b8c0",
-   "title": "Israeli strike said to target bus in northern Lebanon",
-   "theatre": "lebanon",
-   "tag": "Conflict",
-   "countries": [
-    "LB",
-    "IL"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 3,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Times of Israel",
-     "Arab News"
-    ],
-    "outlets": 3,
-    "origins": 0,
-    "speaker": "Israeli strike",
-    "independentCount": 3,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to Israeli strike, not independently confirmed"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-30T14:36:53Z",
-   "updated": "2026-12-30T14:53:42Z",
-   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQamtjSUtoTnlxOHhZUlJ2c0R2RnRsVFN3Nm5pUndBbjdlZW1HLW5TNmZMOWVXX1lDZ0tkZ2xiYW5UT0pXV3BFOThlU1kwNVFvNWlMV1RzbXlaNVdmR2FXRm9DYWlpeWJLZXJSUFJSMC0yNVZVdGk5MTd6UjkySXdyZG5aRjljLU15dF85VUdvLUVpWHNLQXR1aDR0a1FLamdl?oc=5"
-  },
-  {
-   "key": "586a734eaa",
-   "eventId": "586a734eaa",
-   "title": "Houthis kill 27 civilians, injure 180 in Yemen’s Taiz in 1 week: Rights group",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "Rights group",
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "State media only",
-    "contestChecked": true,
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "developing",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-30T14:17:42Z",
-   "updated": "2026-12-30T14:52:20Z",
-   "url": "https://www.aa.com.tr/en/middle-east/houthis-kill-27-civilians-injure-180-in-yemen-s-taiz-in-1-week-rights-group/4175957"
-  },
-  {
    "key": "8928dca48f",
    "eventId": "8928dca48f",
    "title": "Tanker hit at Saudi Arabian port",
@@ -207,6 +340,43 @@
    "url": "https://www.france24.com/en/tanker-hit-at-saudi-arabian-port"
   },
   {
+   "key": "2882808ebd",
+   "eventId": "2882808ebd",
+   "title": "US-Iran war: What UAE residents need to know today (Dec. 30, 2026) as tanker attacks spread",
+   "theatre": "gulf",
+   "tag": "Conflict",
+   "countries": [
+    "AE",
+    "IR",
+    "SA",
+    "IL",
+    "US",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-30T06:40:44Z",
+   "updated": "2026-12-30T14:44:45Z",
+   "url": "https://gulfnews.com/world/mena/us-iran-war-what-uae-residents-need-to-know-today-dec-30-2026-as-tanker-attacks-spread-1.500800225"
+  },
+  {
    "key": "a72b7c1f63",
    "eventId": "a72b7c1f63",
    "title": "Israel returns bodies of 6 gunmen to Syria, weeks after border clash",
@@ -240,7 +410,74 @@
    "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNejdsYUdielFJaUpSZ0toNXpZeVFmanlUYXYtM3hzMm5GMnF3UGthYkxpMEdKQjRrSzRsR09Uc0N6VWNhNFV4UzhiWk9EcGMzYWpyZ1JjWk1iWm9zcnk2TEJETk5JaFlUM3d2RC1TUE5jcHR5UTl3WUZqQklLZmhEcDFQeHNtekZ6OC1QbUhhZUsyelJFU3FrdEZFcF9XVHpMQUtHVnNMTTNJajV3N0lEVnN0RQ?oc=5"
   },
   {
-   "key": "2ded9d4c21",
+   "key": "d6663c652e",
+   "eventId": "d6663c652e",
+   "title": "UAE-US mediation: 700 prisoners exchanged between Russia, Ukraine",
+   "theatre": "gulf",
+   "tag": "Negotiations",
+   "countries": [
+    "AE",
+    "RU",
+    "UA",
+    "US"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Khaleej Times"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-30T14:40:52Z",
+   "updated": "2026-12-30T14:40:52Z",
+   "url": "https://www.khaleejtimes.com/uae/uae-us-mediation-prisoner-exchange-russia-ukraine"
+  },
+  {
+   "key": "b00c1b1b5a",
+   "eventId": "b00c1b1b5a",
+   "title": "Vessel ablaze after being struck off the United Arab Emirates’ coast, and other Mideast news",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "AE"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Associated Press"
+    ],
+    "outlets": 1,
+    "origins": 1,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-30T14:32:00Z",
+   "updated": "2026-12-30T14:32:00Z",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQMnFucWNnTVZzVENWQWd1VUhuOHg5SHJXSVczRmhpMEdZRDRUanpMekpDcVIxVWFkZWY4QXVCQ29JWjBqclYxWTdvbDY5cmZZdFZ6d3IwWlYwN25IcWFMbVdMYmdZUnlXSGprTms5bEhVYnZ1Skdzb2d4cl9iRFF5NmgyYnZyUHJCdTdkaTlPMmpmaURrQ2w5M2lBRHhNZzY1VVl0aUFDcw?oc=5"
+  },
+  {
+   "key": "1534fb41d4",
    "eventId": "7cba7b588a",
    "title": "Houthis demand evacuation of Saudi Red Sea ports",
    "theatre": "redsea",
@@ -254,58 +491,26 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 7,
+    "newsrooms": 6,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "The Jerusalem Post",
      "Al Jazeera English"
     ],
-    "outlets": 8,
+    "outlets": 7,
     "origins": 0,
-    "independentCount": 7,
+    "independentCount": 6,
     "provenance": true,
     "contestChecked": true,
-    "label": "Corroborated by 7 newsrooms"
+    "label": "Corroborated by 6 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-29T20:39:00Z",
+   "first": "2026-12-29T21:19:15Z",
    "updated": "2026-12-30T14:27:10Z",
    "url": "https://splash247.com/houthis-demand-evacuation-of-saudi-red-sea-ports/"
-  },
-  {
-   "key": "370d96b11c",
-   "eventId": "babccfb884",
-   "title": "RSF steps up offensive with drone attacks in eastern and southern Sudan",
-   "theatre": "sudan",
-   "tag": "Conflict",
-   "countries": [
-    "SD"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The National"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-30T14:21:44Z",
-   "updated": "2026-12-30T14:21:44Z",
-   "url": "https://www.thenationalnews.com/news/mena/2026/12/30/rsf-steps-up-offensive-with-drone-attacks-in-eastern-and-southern-sudan/"
   },
   {
    "key": "1c11518677",
@@ -535,38 +740,6 @@
    "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQLV9hRERjYzdHbWhZUzAzR1RTTW5nS3JZdnRyWENWQ2hYZWFMQnF3TVotc1BrNEZVbjVHVDB3QkxfSFc1R2tSSjN2ZTMzQlFDRGlYdl84NW01b3I1TzBOQVI2b0pBS0pweWxPVjl1VVJsQkFTSFJkMTZhajZhMVJITkRfRXJPOFlrQnhnYnctNjY?oc=5"
   },
   {
-   "key": "43f76454bf",
-   "eventId": "43f76454bf",
-   "title": "Right-wing violence after Netanyahu-backed rallies echoes dark Israel episodes",
-   "theatre": "levant",
-   "tag": "Other",
-   "countries": [
-    "IL"
-   ],
-   "severity": 1,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters"
-    ],
-    "outlets": 2,
-    "origins": 1,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-30T13:17:43Z",
-   "updated": "2026-12-30T13:46:27Z",
-   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPZG92aWVoWXFDZmtMdncxcUxmaWI5NjZaRDVCeUVQS0dtYWozcDRCb2ZsRmhySWdsUzNENWo1ZHA2Z2ZtX3FhX1hLTGFLbTk1Vk5lY1NKSEc0cWFBQl9feU04RlE3Uk9fZ2ZRQ3ZRZ284OXRPWEZra1V2QkF5Qksyc1FobkJyeEhmbnh5bGgyWHhfc1FnZEVySXdtMk9idkFfRE80THV2c0lqMHRCXzFhSHBXLTNIcFM2N2hTc0ktQnp1NGc2OUpEemxYT0o?oc=5"
-  },
-  {
    "key": "c9a266b4f0",
    "eventId": "5f64d515b2",
    "title": "Iran accuses Israel of assassinating scientist killed in truck explosion near Tehran",
@@ -602,38 +775,6 @@
    "url": "https://www.jpost.com/middle-east/iran-news/article-919816"
   },
   {
-   "key": "0c6222b781",
-   "eventId": "abf7a99b74",
-   "title": "Crude oil falls more than 2% on rising US inventories",
-   "theatre": "gulf",
-   "tag": "Energy",
-   "countries": [
-    "US"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters"
-    ],
-    "outlets": 3,
-    "origins": 1,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-30T13:09:36Z",
-   "updated": "2026-12-30T13:38:38Z",
-   "url": "https://www.khaleejtimes.com/business/crude-oil-falls-more-than-2-on-rising-us-inventories"
-  },
-  {
    "key": "b7b17b379d",
    "eventId": "b7b17b379d",
    "title": "Syria seizes huge haul of Captagon pills and arrests suspected drug trafficker",
@@ -664,238 +805,6 @@
    "first": "2026-12-30T13:33:36Z",
    "updated": "2026-12-30T13:33:36Z",
    "url": "https://www.thenationalnews.com/news/mena/2026/12/30/syria-seizes-huge-haul-of-captagon-pills-and-arrests-suspected-drug-trafficker/"
-  },
-  {
-   "key": "d83dd37930",
-   "eventId": "d83dd37930",
-   "title": "Greece bans ministers from testifying in Israeli-made spyware trial",
-   "theatre": "levant",
-   "tag": "Politics",
-   "countries": [
-    "GR",
-    "IL"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al-Monitor"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-30T13:30:26Z",
-   "updated": "2026-12-30T13:30:26Z",
-   "url": "https://www.al-monitor.com/originals/2026/12/greece-bans-ministers-testifying-israeli-made-spyware-trial"
-  },
-  {
-   "key": "f705684bc1",
-   "eventId": "f705684bc1",
-   "title": "Report: Israel purposely killed Sharaf outside Beirut and Dahieh",
-   "theatre": "lebanon",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "LB"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Naharnet"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-30T13:27:27Z",
-   "updated": "2026-12-30T13:27:27Z",
-   "url": "https://www.naharnet.com/stories/en/324752-report-israel-purposely-killed-sharaf-outside-beirut-and-dahieh"
-  },
-  {
-   "key": "2509b85990",
-   "eventId": "2509b85990",
-   "title": "Death of Syrian prisoner in Lebanon sparks protests in Homs",
-   "theatre": "lebanon",
-   "tag": "Politics",
-   "countries": [
-    "LB",
-    "SY"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The New Arab"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-30T13:24:34Z",
-   "updated": "2026-12-30T13:24:34Z",
-   "url": "https://www.newarab.com/news/death-syrian-prisoner-lebanon-sparks-protests-homs"
-  },
-  {
-   "key": "02ddc3f975",
-   "eventId": "02ddc3f975",
-   "title": "Iranian official accuses Israel of killing chemical engineer",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "IR"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Shafaq News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "Iranian official",
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Claim, not confirmed"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-30T13:20:14Z",
-   "updated": "2026-12-30T13:20:14Z",
-   "url": "https://shafaq.com/en/Middle-East/Iranian-official-accuses-Israel-of-killing-chemical-engineer-4"
-  },
-  {
-   "key": "0bcf608218",
-   "eventId": "0bcf608218",
-   "title": "Syrian policeman sentenced to jail over detainee's death",
-   "theatre": "lebanon",
-   "tag": "Other",
-   "countries": [
-    "SY"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-30T13:17:42Z",
-   "updated": "2026-12-30T13:17:42Z",
-   "url": "https://gulfnews.com/world/mena/syrian-policeman-sentenced-to-jail-over-detainees-death-1.500800743"
-  },
-  {
-   "key": "0a709c0d2c",
-   "eventId": "0a709c0d2c",
-   "title": "Houthis warn 7 Saudi ports to evacuate, putting oil exports at risk",
-   "theatre": "redsea",
-   "tag": "Shipping",
-   "countries": [
-    "SA",
-    "YE"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al-Monitor"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-30T13:12:09Z",
-   "updated": "2026-12-30T13:12:09Z",
-   "url": "https://www.al-monitor.com/originals/2026/12/houthis-warn-7-saudi-ports-evacuate-putting-oil-exports-risk"
-  },
-  {
-   "key": "265a780457",
-   "eventId": "265a780457",
-   "title": "Coalition Destroys Houthi Workshops for Assembling Ballistic Missile and Drone Components",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "YE",
-    "SA"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 7,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Khaleej Times",
-     "The National"
-    ],
-    "outlets": 8,
-    "origins": 0,
-    "independentCount": 7,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 7 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-29T23:18:30Z",
-   "updated": "2026-12-30T13:00:00Z",
-   "url": "https://english.aawsat.com/node/5358346"
   },
   {
    "key": "c90ea4df88",
@@ -1002,6 +911,105 @@
    "first": "2026-12-30T11:51:31Z",
    "updated": "2026-12-30T11:51:31Z",
    "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPaEV1RkM3YWN3bExZWHBacWJJdTdleThWaWc3dUlmYUQ2Q0dLaUd5ZVA1clhqeE1iRjF5SjRjb0NCUklZRG1Za0hvV0lrd3VwUjktRllucHFtOFl6dW9EWE12U0RkbGtEX0RoMXZFWEZzTlhpTUwzUmhoanBXTzR5SWQycGJkMzROSmdCVGlmXzF1TWh2cmE0Vi1mN2trS0t1LWVnZHJ2TUppZFlqdGt0dGtxWmpkaFpTRGUtWWtUaWg1Zms?oc=5"
+  },
+  {
+   "key": "27edee8427",
+   "eventId": "27edee8427",
+   "title": "Iran forces’ gunfire and chases killed 28 Baluch fuel carriers in 2026, rights group says",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "rights group",
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "Partisan media only",
+    "contestChecked": true,
+    "label": "Unverified claim · Partisan media only"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-30T11:34:51Z",
+   "updated": "2026-12-30T11:34:51Z",
+   "url": "https://www.iranintl.com/en/202612302264"
+  },
+  {
+   "key": "db80a69dd0",
+   "eventId": "db80a69dd0",
+   "title": "Qatar's Cabinet Renews Condemnation Of Iran Over Al Shamal Attack, Reserves Right To Act",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IQ",
+    "IR",
+    "KW",
+    "QA"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Kurdistan24"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-30T10:38:38Z",
+   "updated": "2026-12-30T10:38:38Z",
+   "url": "https://www.kurdistan24.net/en/story/963927/qatars-cabinet-renews-condemnation-of-iran-over-al-shamal-attack-reserves-right-to-act"
+  },
+  {
+   "key": "a4b8d4b335",
+   "eventId": "4998e1000b",
+   "title": "Iran will keep Hormuz closed and break blockade: Leader’s adviser",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "Partisan or state media only",
+    "contestChecked": true,
+    "label": "Unverified claim · Partisan or state media only"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-30T09:23:48Z",
+   "updated": "2026-12-30T10:33:55Z",
+   "url": "https://en.irna.ir/news/86363722/Iran-will-keep-Hormuz-closed-and-break-blockade-Leader-s-adviser"
   }
  ]
 }
