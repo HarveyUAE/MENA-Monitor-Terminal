@@ -1,56 +1,12 @@
 {
- "shots": [
-  {
-   "hash": "method/freshness",
-   "w": 390,
-   "name": "method-freshness-390"
-  },
-  {
-   "hash": "method/freshness",
-   "w": 1440,
-   "name": "method-freshness-1440"
-  },
-  {
-   "hash": "ask",
-   "w": 390,
-   "name": "ask-390"
-  },
-  {
-   "hash": "signals",
-   "w": 390,
-   "name": "news-sources-390"
-  },
-  {
-   "hash": "signals",
-   "w": 1440,
-   "name": "news-sources-1440"
-  },
-  {
-   "hash": "following",
-   "w": 390,
-   "name": "following-topic-390",
-   "store": {
-    "menaFollowingV1": "x"
-   }
-  },
-  {
-   "hash": "map/24h/military",
-   "w": 1440,
-   "name": "map-military-1440"
-  },
-  {
-   "hash": "countries",
-   "w": 1440,
-   "name": "country-gulf-1440",
-   "js": "document.querySelector('[data-b=Gulf]').click();document.getElementById('countryMode').selectedIndex=1;document.getElementById('countryMode').dispatchEvent(new Event('change'));document.getElementById('countryHeading').textContent"
-  }
- ],
+ "shots": [],
  "smokes": [
   "changes_smoke",
-  "incident_positions_smoke",
-  "map_smoke",
-  "evidence_scope_smoke"
+  "evidence_scope_smoke",
+  "map_activity_smoke",
+  "landing_visuals_smoke",
+  "intelligence_outcomes_smoke"
  ],
  "ref": "claude/last-tabs",
- "id": "1798604472"
+ "id": "1798604627"
 }
