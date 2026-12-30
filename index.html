@@ -96,7 +96,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <meta name="mena-worker" content="https://mena-desk.mena-terminal.workers.dev">
 <meta name="mena-turnstile" content="">
 <!-- styles: situation.css map.css base.css terminal.css overlays.css reading.css theatre-guides.css changes.css tv.css compact.css news-nav.css story.css markets.css workspace.css news.css today-dense.css today-hub.css edition.css edition-today.css edition-news.css edition-analysis.css navigation-refine.css pulse.css redesign-news.css redesign-reader.css today-layout.css today-glance.css design-system.css compact-pages.css today-lead.css analysis-pages.css -->
-<link rel="stylesheet" href="site.css?v=4f669039">
+<link rel="stylesheet" href="site.css?v=f3507c3c">
 <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -965,8 +965,8 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <link rel="preload" href="ask-evidence.js?v=b8051a03" as="script">
 <link rel="preload" href="scenario-review.js?v=23ba4f29" as="script">
 <link rel="preload" href="weekly-pack.js?v=9b825fd7" as="script">
-<link rel="preload" href="market-observations.js?v=6e2bf29f" as="script">
-<link rel="preload" href="commodities.js?v=aadd6e1a" as="script">
+<link rel="preload" href="market-observations.js?v=2b8a04a7" as="script">
+<link rel="preload" href="commodities.js?v=509685e8" as="script">
 <link rel="preload" href="data-health.js?v=e7413124" as="script">
 <link rel="preload" href="situation.js?v=626f0d01" as="script">
 <link rel="preload" href="map-data.js?v=fc071ce5" as="script">
@@ -1029,8 +1029,8 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <script src="ask-evidence.js?v=b8051a03"></script>
 <script src="scenario-review.js?v=23ba4f29"></script>
 <script src="weekly-pack.js?v=9b825fd7"></script>
-<script src="market-observations.js?v=6e2bf29f"></script>
-<script src="commodities.js?v=aadd6e1a"></script>
+<script src="market-observations.js?v=2b8a04a7"></script>
+<script src="commodities.js?v=509685e8"></script>
 <script src="data-health.js?v=e7413124"></script>
 <script src="situation.js?v=626f0d01"></script>
 <script src="map-data.js?v=fc071ce5"></script>
@@ -1549,7 +1549,7 @@ const brentRef=()=>{
 function brentBasis(o=fiscalBrent){
   if(!o?.point)return "";
   const status=o.live?MenaObservations.quoteStatus(o.live):MenaObservations.freshness({observedAt:o.point[0],value:o.point[1],retained:o.retained});
-  const kept=status?" · "+MenaObservations.shownStatus(status).toLowerCase():"";
+  const kept=status&&!(o.live&&status==="Stale")?" · "+MenaObservations.shownStatus(status).toLowerCase():"";
   return o.live?`${MenaObservations.contractLabel(o.live)||"front-month"} futures, delayed quote ${MenaObservations.quoteTime(o.live.at*1000)}${kept}`
     :`futures, daily close ${fmtD(o.point[0])}${kept}`;
 }
@@ -2462,7 +2462,7 @@ function marketAnswers(){
     commodities:[A.commodities(goods),A.above(goods,`prices from the last five days are above their level before the war`)],
     calendar:[A.calendar(dates),[dates.length?`${dates.length} ${dates.length===1?"event":"events"} in the next 30 days.`:"",beyond?`Further ahead: ${beyond.title}, ${calendarShort(beyond.date+"T08:00:00Z")}.`:""].filter(Boolean).join(" ")],
     breakevens:[A.fiscal(brent,exporters),[A.dubai(dubai,brent,exporters),fiscalData&&brent?`IMF projections for ${fiscalData.year}, made in ${fmtP(fiscalData.vintage)}${String(fiscalData.vintage)<"2026-03"?", before the war":""}.`:""].filter(Boolean).join(" ")],
-    chokepoints:[A.hormuz(straits[0],wide),[A.straits(straits.slice(1)),stamp?`Status assessed ${MenaProv.fmtFull(stamp)}.`:"",through?`Ships with signals on: week to ${calendarShort(through+"T08:00:00Z")}, IMF PortWatch.${wide?` Wider count: week to ${calendarShort(wide.through+"T08:00:00Z")}.`:""}`:""].filter(Boolean).join(" ")]};
+    chokepoints:[A.hormuz(straits[0],wide),[A.straits(straits.slice(1)),stamp?`Status assessed ${gulfTime(stamp)}.`:"",through?`Ships with signals on: week to ${calendarShort(through+"T08:00:00Z")}, IMF PortWatch.${wide?` Wider count: week to ${calendarShort(wide.through+"T08:00:00Z")}.`:""}`:""].filter(Boolean).join(" ")]};
 }
 function renderMarketHead(){
   if(later("markets",renderMarketHead))return;

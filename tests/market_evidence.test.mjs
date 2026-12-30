@@ -48,5 +48,5 @@ test("only finished sessions count against a close",()=>{
   assert.equal(missedSessions("dfm","2026-12-24",Date.parse("2026-12-28T02:00:00Z")),1,"a UAE weekend is not missed: only Friday counts");
   assert.equal(missedSessions("dfm","2026-12-01",Date.parse("2026-12-03T02:00:00Z")),0,"nor is a holiday");
   assert.equal(missedSessions("tasi","2026-12-28","2026-12-29"),1,"up to the end of a named day");
-  assert.equal(missedSessions("none","2026-12-28",late),Infinity);
+  assert.equal(missedSessions("none","2026-12-24",late),3,"an unknown exchange keeps a Sunday to Thursday week");
 });

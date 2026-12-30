@@ -60,9 +60,9 @@
     };
     let group="";
     const line=r=>{
-      const head=r.group&&r.group!==group?`${group?"</tbody><tbody>":""}<tr class="mkt-group"><th scope="rowgroup" colspan="4">${r.group}</th><td class="mkt-when" colspan="${spare}"></td></tr>`:"";
+      const head=r.group&&r.group!==group?`${group?"</tbody><tbody>":""}<tr class="mkt-group"><th scope="rowgroup" colspan="4">${r.group}</th><td class="mkt-rest" colspan="${spare}"></td></tr>`:"";
       group=r.group||group;
-      if(r.missing)return head+`<tr><th scope="row">${r.name}</th><td colspan="3" class="mute">Unavailable</td><td class="mkt-when" colspan="${spare}"></td></tr>`;
+      if(r.missing)return head+`<tr><th scope="row">${r.name}</th><td colspan="3" class="mute">Unavailable</td><td class="mkt-rest" colspan="${spare}"></td></tr>`;
       const on=r.date&&r.date!==date?r.date:"";   // the panel's own date is not repeated in a row
       return head+`<tr><th scope="row">${r.name}${r.sub?` <small>${r.sub}</small>`:""}</th>
         <td class="num mkt-before"${r.beforeTitle?` title="${r.beforeTitle}"`:""}>${r.before?`${full&&r.beforeDate?`<small>${r.beforeDate}</small> `:""}${r.before}`:none}</td>

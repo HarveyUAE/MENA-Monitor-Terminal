@@ -235,8 +235,10 @@
   /* How many trading days an exchange has finished since a close, up to now or to the end of another day. */
   function missedSessions(id,from,to=Date.now()){
     const end=typeof to==="string"?Date.parse(to+"T23:59:00Z"):to;let n=0;
-    if(!Object.hasOwn(venues,id)||!Number.isFinite(dateStamp(from)))return Infinity;
-    for(let stamp=dateStamp(from)+day;stamp<=end;stamp+=day)if(completed(id,stamp,end))n++;
+    if(!Number.isFinite(dateStamp(from)))return Infinity;
+    // An index with no trading hours on file counts Sunday to Thursday, the week most exchanges here keep.
+    const over=stamp=>Object.hasOwn(venues,id)?completed(id,stamp,end):![5,6].includes(new Date(stamp).getUTCDay())&&end-stamp>=day;
+    for(let stamp=dateStamp(from)+day;stamp<=end;stamp+=day)if(over(stamp))n++;
     return n;
   }
   function equityEvidence(row,now=Date.now()){
