@@ -1,6 +1,72 @@
 {
- "generated": "2026-12-30T16:31:04Z",
+ "generated": "2026-12-30T16:46:00Z",
  "alerts": [
+  {
+   "key": "4d8e877b91",
+   "eventId": "4d8e877b91",
+   "title": "US Treasury sanctions over 319 Iran-linked targets",
+   "theatre": "iran",
+   "tag": "Sanctions",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Shafaq News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-30T16:41:18Z",
+   "updated": "2026-12-30T16:41:18Z",
+   "url": "https://shafaq.com/en/World/US-Treasury-sanctions-over-319-Iran-linked-targets"
+  },
+  {
+   "key": "900d38fdb9",
+   "eventId": "900d38fdb9",
+   "title": "Netanyahu: We'll oppose government on all fronts, but if it executes Iran strike plan",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Ynetnews"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-30T16:39:32Z",
+   "updated": "2026-12-30T16:39:32Z",
+   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBFdHE4LWNfZUhxV3hCbzQwWExUdUJoaWJTaGxmQXNvclZTNVJWMVpBdC00MmZQcExfc0R4c1BzR0VIWU8yMTFDOUxlVEtUbThxUzZzQw?oc=5"
+  },
   {
    "key": "9557e262b2",
    "eventId": "9557e262b2",
@@ -32,6 +98,74 @@
    "first": "2026-12-30T16:34:48Z",
    "updated": "2026-12-30T16:34:48Z",
    "url": "https://yemenonline.info/middle-east/15101"
+  },
+  {
+   "key": "afce001219",
+   "eventId": "afce001219",
+   "title": "Israel arrests Palestinian-American over suspected security activity, drawing US criticism",
+   "theatre": "levant",
+   "tag": "Other",
+   "countries": [
+    "IL",
+    "PS",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Ynetnews"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-30T16:33:28Z",
+   "updated": "2026-12-30T16:33:28Z",
+   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE4yZ2tVYWdsZmVGUGw5TG55WUJmbGVfZ2VYbldmVkxMNDJzbHJrZ1I1OVIwMWk4eGJIR1lZdV9VTXJkRFRlemZZOG5SQVRvU1dsN1djYlpB?oc=5"
+  },
+  {
+   "key": "c0cb1e34ac",
+   "eventId": "c0cb1e34ac",
+   "title": "Saudi-led coalition says projectile launched by Houthis fell in Jazan",
+   "theatre": "redsea",
+   "tag": "Politics",
+   "countries": [
+    "SA",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Khaleej Times"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "speaker": "Saudi-led coalition",
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-30T03:27:35Z",
+   "updated": "2026-12-30T16:30:10Z",
+   "url": "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-30-2026"
   },
   {
    "key": "f1f080e4e0",
@@ -66,30 +200,30 @@
    "url": "https://yemenonline.info/special-reports/15098"
   },
   {
-   "key": "fdbcda44c9",
+   "key": "042ec84b30",
    "eventId": "fdbcda44c9",
    "title": "Yemen's Houthis Claim 4 Attacks on Saudi Energy Facilities ,Abha International Airport",
    "theatre": "redsea",
    "tag": "Conflict",
    "countries": [
-    "SA",
     "YE",
+    "SA",
     "IR"
    ],
    "severity": 4,
    "evidence": {
     "status": "claimed",
-    "newsrooms": 6,
+    "newsrooms": 5,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Shafaq News",
      "OilPrice"
     ],
-    "outlets": 7,
+    "outlets": 6,
     "origins": 0,
     "speaker": "Yemen's Houthis",
-    "independentCount": 6,
+    "independentCount": 5,
     "provenance": true,
     "contestChecked": true,
     "label": "Claim, not confirmed"
@@ -97,7 +231,7 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-29T22:00:00Z",
+   "first": "2026-12-29T23:22:23Z",
    "updated": "2026-12-30T16:12:47Z",
    "url": "https://yemenonline.info/special-reports/15091"
   },
@@ -132,43 +266,6 @@
    "first": "2026-12-30T16:12:00Z",
    "updated": "2026-12-30T16:12:00Z",
    "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQMnFucWNnTVZzVENWQWd1VUhuOHg5SHJXSVczRmhpMEdZRDRUanpMekpDcVIxVWFkZWY4QXVCQ29JWjBqclYxWTdvbDY5cmZZdFZ6d3IwWlYwN25IcWFMbVdMYmdZUnlXSGprTms5bEhVYnZ1Skdzb2d4cl9iRFF5NmgyYnZyUHJCdTdkaTlPMmpmaURrQ2w5M2lBRHhNZzY1VVl0aUFDcw?oc=5"
-  },
-  {
-   "key": "58828bf6de",
-   "eventId": "c356b576f0",
-   "title": "Israel strikes 'Hezbollah weapons shipment' in rare attack on north Lebanon",
-   "theatre": "lebanon",
-   "tag": "Conflict",
-   "countries": [
-    "LB",
-    "IL",
-    "LY",
-    "SY"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 9,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The National",
-     "Asharq Al-Awsat"
-    ],
-    "outlets": 9,
-    "origins": 1,
-    "speaker": "Israeli military",
-    "independentCount": 9,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to Israeli military, not independently confirmed"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-30T14:37:27Z",
-   "updated": "2026-12-30T16:06:33Z",
-   "url": "https://www.thenationalnews.com/news/mena/2026/12/30/israel-strikes-hezbollah-weapons-shipment-in-rare-attack-on-north-lebanon/"
   },
   {
    "key": "1ee9f057a6",
@@ -268,7 +365,7 @@
    "url": "https://www.aa.com.tr/en/middle-east/israel-s-genocidal-war-on-gaza-kills-over-12-500-women-displaces-1-million-women-and-girls/4176069"
   },
   {
-   "key": "6eb654aad7",
+   "key": "1c86d498ee",
    "eventId": "265a780457",
    "title": "Coalition Destroys Houthi Drones, Missiles Fired at Saudi Arabia, Vows Retaliation",
    "theatre": "redsea",
@@ -280,24 +377,24 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 7,
+    "newsrooms": 6,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "The National",
-     "Asharq Al-Awsat"
+     "Asharq Al-Awsat",
+     "Saudi Gazette"
     ],
-    "outlets": 7,
+    "outlets": 6,
     "origins": 0,
-    "independentCount": 7,
+    "independentCount": 6,
     "provenance": true,
     "contestChecked": true,
-    "label": "Corroborated by 7 newsrooms"
+    "label": "Corroborated by 6 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-30T03:54:28Z",
+   "first": "2026-12-30T08:24:11Z",
    "updated": "2026-12-30T15:27:10Z",
    "url": "https://english.aawsat.com/node/5358396"
   },
@@ -465,38 +562,6 @@
    "url": "https://www.jordannews.jo/Section-20/Middle%20East/Vessel-Hit-by-Unknown-Projectile-off-UAE-Coast-60656"
   },
   {
-   "key": "05af4d23ab",
-   "eventId": "05af4d23ab",
-   "title": "Yemeni army launches 1.3K+ operations against Houthis",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "YE"
-   ],
-   "severity": 1,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Shafaq News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-30T14:31:01Z",
-   "updated": "2026-12-30T14:57:39Z",
-   "url": "https://shafaq.com/en/Middle-East/Yemeni-army-launches-1-3K-operations-against-Houthis"
-  },
-  {
    "key": "8928dca48f",
    "eventId": "8928dca48f",
    "title": "Tanker hit at Saudi Arabian port",
@@ -568,74 +633,6 @@
    "first": "2026-12-30T06:40:44Z",
    "updated": "2026-12-30T14:44:45Z",
    "url": "https://gulfnews.com/world/mena/us-iran-war-what-uae-residents-need-to-know-today-dec-30-2026-as-tanker-attacks-spread-1.500800225"
-  },
-  {
-   "key": "a72b7c1f63",
-   "eventId": "a72b7c1f63",
-   "title": "Israel returns bodies of 6 gunmen to Syria, weeks after border clash",
-   "theatre": "lebanon",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "SY"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Times of Israel"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-30T14:40:55Z",
-   "updated": "2026-12-30T14:40:55Z",
-   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNejdsYUdielFJaUpSZ0toNXpZeVFmanlUYXYtM3hzMm5GMnF3UGthYkxpMEdKQjRrSzRsR09Uc0N6VWNhNFV4UzhiWk9EcGMzYWpyZ1JjWk1iWm9zcnk2TEJETk5JaFlUM3d2RC1TUE5jcHR5UTl3WUZqQklLZmhEcDFQeHNtekZ6OC1QbUhhZUsyelJFU3FrdEZFcF9XVHpMQUtHVnNMTTNJajV3N0lEVnN0RQ?oc=5"
-  },
-  {
-   "key": "d6663c652e",
-   "eventId": "d6663c652e",
-   "title": "UAE-US mediation: 700 prisoners exchanged between Russia, Ukraine",
-   "theatre": "gulf",
-   "tag": "Negotiations",
-   "countries": [
-    "AE",
-    "RU",
-    "UA",
-    "US"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Khaleej Times"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-30T14:40:52Z",
-   "updated": "2026-12-30T14:40:52Z",
-   "url": "https://www.khaleejtimes.com/uae/uae-us-mediation-prisoner-exchange-russia-ukraine"
   },
   {
    "key": "3eb1fa0808",
