@@ -101,10 +101,10 @@
   function titleHtml(m, o) { return linkedTitle(m, o) + disputeHtml(m); }
   function linkedTitle(m, o) {
     const cls = `sc-title${o.titleClass ? " " + esc(o.titleClass) : ""}`;
-    const href = link(m.href);
-    if (href) return `<a class="${cls}" href="${esc(href)}" data-wire-url="${esc(m.localKey || m.url || "")}" dir="auto">${esc(m.title)}</a>`;
-    if (m.idx >= 0 && m.idx != null) return `<button class="${cls}" type="button" data-rd="n:${Number(m.idx)}" data-wire-url="${esc(m.localKey || m.url || "")}" dir="auto">${esc(m.title)}</button>`;
-    return `<span class="${cls}" dir="auto">${esc(m.title)}</span>`;
+    const href = link(m.href), title = globalThis.MenaAnswers?.notice(m.title)?.title || m.title;   // a sea notice in plain words
+    if (href) return `<a class="${cls}" href="${esc(href)}" data-wire-url="${esc(m.localKey || m.url || "")}" dir="auto">${esc(title)}</a>`;
+    if (m.idx >= 0 && m.idx != null) return `<button class="${cls}" type="button" data-rd="n:${Number(m.idx)}" data-wire-url="${esc(m.localKey || m.url || "")}" dir="auto">${esc(title)}</button>`;
+    return `<span class="${cls}" dir="auto">${esc(title)}</span>`;
   }
 
   function sevHtml(m) {

@@ -178,7 +178,6 @@ html.term #mainc#mainc .risk-scale li { padding: 2px 0; font-size: var(--fs-xs);
 .news-desk[data-saved-empty] :is(.news-bar, .nfil-body, .news-active, .news-rail) { display: none; }
 .news-desk[data-saved-empty] .wire-layout { display: block; }
 html.term #mainc#mainc #feed > .saved-empty { display: grid; justify-items: start; gap: var(--sp-2); max-inline-size: 64ch; padding: var(--sp-6) var(--sp-4); color: var(--mute); }
-.saved-empty h2 { margin: 0; color: var(--ink); font: 600 var(--fs-lg)/var(--lh-snug) var(--font-reading); }
 .saved-empty p { margin: 0; }
 .saved-actions { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-block-start: var(--sp-1); }
 

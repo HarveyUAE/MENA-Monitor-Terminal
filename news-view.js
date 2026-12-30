@@ -420,10 +420,11 @@
       const lostNote = lost ? `${lost === 1 ? "One story" : lost + " stories"} you saved earlier left the wire before the terminal kept copies, so ${lost === 1 ? "it" : "they"} can't be shown.` : "";
       const forgetBtn = lost ? `<button type="button" class="btn sm" data-empty-act="saved-forget">Remove ${lost === 1 ? "it" : "them"} from Saved</button>` : "";
       const lostRow = lost ? `<li class="sc-hidden-note"><span>${lostNote}</span> ${forgetBtn}</li>` : "";
-      const savedRow = `<li class="empty saved-empty"><h2>No saved stories${lost ? " to show" : " yet"}</h2>
-        <p>Select the star on any story, or press <kbd>s</kbd>, to keep it here, even after it leaves the wire. Saved stories stay in this browser and are not sent anywhere.</p>
+      const savedRow = `<li class="empty saved-empty">
+        <p>Select the star on any story, or press <kbd>s</kbd>, to keep it here, even after it leaves the wire. They are not sent anywhere.</p>
         ${lost ? `<p>${lostNote} ${forgetBtn}</p>` : ""}
-        <p class="saved-actions"><a class="btn sm pri" href="#wires">Browse stories</a><a class="btn sm" href="#following/saved">Saved briefings</a></p></li>`;
+        <p class="saved-actions"><a class="btn sm" href="#wires">Browse stories</a><a class="btn sm" href="#following/saved">Saved briefings</a></p></li>`;
+      if (bareSaved) $("newsTitle").textContent = `No saved stories ${lost ? "to show" : "yet"}.`;
       terminalFlow.updateList(feed, cl.length ? body + hiddenNote + lostRow : bareSaved ? savedRow : emptyRow, { reset, scrollReset: reset });
       if (publicRow) document.dispatchEvent(new Event("mena:news-public"));
       for (const d of feed.querySelectorAll("details")) d.open = opened.has(expansion(d));
@@ -439,7 +440,7 @@
         at: Math.max(...(c.matchItems || c.items).map(x => Date.parse(x.t) || 0)) }));
       const place = state.theatre === "all" ? "" : env.theatreName(state.theatre), narrowed = !!(facetCount(state) || state.q.trim() || state.triage === "unread");
       const title = saved ? A.saved(rows) : live ? A.wire(rows, { now: Date.now(), clock: at => clock.format(at) + " Dubai", place, narrowed }) : A.news(rows, { place, narrowed });
-      const sub = !title ? "" : saved ? "Kept in this browser only, even after a story leaves the wire." : live ? "Every story, newest update first. Stories ranks them instead." :
+      const sub = !title ? "" : saved ? "Kept in this browser only." : live ? "Every story, newest update first. Stories ranks them instead." :
         model.signalOn ? "Serious stories, and lesser ones that two newsrooms report independently, grouped by theme. All shows the rest." : state.triage === "unread" ? "Stories you have not opened yet." : "Every story that matches, most serious first.";
       if ($("newsTitle").textContent !== (title || "News")) $("newsTitle").textContent = title || "News";
       if ($("newsSub").textContent !== sub) $("newsSub").textContent = sub;

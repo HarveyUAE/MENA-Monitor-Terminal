@@ -41,7 +41,7 @@ try{
   assert.match(await future.textContent(),/88\.70[\s\S]+Yahoo Finance[\s\S]+00:35 Dubai/);
   assert.equal(await page.locator('#afMetric option[value="kpi:brent-futures"]').count(),1);
   await page.selectOption("#afMetric","kpi:brent");
-  assert.match(await page.textContent("#afCur"),/Retained.*83\.33/);
+  assert.match(await page.textContent("#afCur"),/83\.33.*last check failed/);
   const notes=()=>page.evaluate(()=>window.notes);
   assert.equal((await notes()).length,1);
   assert.match((await notes())[0],/Futures above 88.*Yahoo Finance/);

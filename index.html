@@ -96,7 +96,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <meta name="mena-worker" content="https://mena-desk.mena-terminal.workers.dev">
 <meta name="mena-turnstile" content="">
 <!-- styles: situation.css map.css base.css terminal.css overlays.css reading.css theatre-guides.css changes.css tv.css compact.css news-nav.css story.css markets.css workspace.css news.css today-dense.css today-hub.css edition.css edition-today.css edition-news.css edition-analysis.css navigation-refine.css pulse.css redesign-news.css redesign-reader.css today-layout.css today-glance.css design-system.css compact-pages.css today-lead.css analysis-pages.css -->
-<link rel="stylesheet" href="site.css?v=7368d085">
+<link rel="stylesheet" href="site.css?v=4d1456d0">
 <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -953,13 +953,13 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <link rel="preload" href="story-model.js?v=9ab28419" as="script">
 <link rel="preload" href="site-data.js?v=8fed1c13" as="script">
 <link rel="preload" href="story-helpers.js?v=5bd09ac2" as="script">
-<link rel="preload" href="story-card.js?v=32b9ad1a" as="script">
+<link rel="preload" href="story-card.js?v=cb985405" as="script">
 <link rel="preload" href="story-links.js?v=932f4e4d" as="script">
 <link rel="preload" href="saved-searches.js?v=cc30fe13" as="script">
 <link rel="preload" href="news-triage.js?v=c11240c2" as="script">
 <link rel="preload" href="news-state.js?v=f1cee54d" as="script">
 <link rel="preload" href="news-coverage.js?v=6000dc03" as="script">
-<link rel="preload" href="news-view.js?v=fcf042fe" as="script">
+<link rel="preload" href="news-view.js?v=9ccfaff4" as="script">
 <link rel="preload" href="story-reader.js?v=722b7c2e" as="script">
 <link rel="preload" href="briefings.js?v=2eb17b70" as="script">
 <link rel="preload" href="theatre-guides.js?v=28ea26ca" as="script">
@@ -1017,13 +1017,13 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <script src="story-model.js?v=9ab28419"></script>
 <script src="site-data.js?v=8fed1c13"></script>
 <script src="story-helpers.js?v=5bd09ac2"></script>
-<script src="story-card.js?v=32b9ad1a"></script>
+<script src="story-card.js?v=cb985405"></script>
 <script src="story-links.js?v=932f4e4d"></script>
 <script src="saved-searches.js?v=cc30fe13"></script>
 <script src="news-triage.js?v=c11240c2"></script>
 <script src="news-state.js?v=f1cee54d"></script>
 <script src="news-coverage.js?v=6000dc03"></script>
-<script src="news-view.js?v=fcf042fe"></script>
+<script src="news-view.js?v=9ccfaff4"></script>
 <script src="story-reader.js?v=722b7c2e"></script>
 <script src="briefings.js?v=2eb17b70"></script>
 <script src="theatre-guides.js?v=28ea26ca"></script>
@@ -2708,7 +2708,7 @@ function scoreBasis(metric){
   const c=arr(score?.countries).find(c=>c.id===id);
   if(!c)return "";
   const basis=k==="overall"?riskLinks(c):riskBasis(c,k).basis;
-  return "Reviewed "+MenaProv.fmtFull(score.asOf)+" · "+basis;
+  return "Reviewed "+MenaProv.fmtFull(score.asOf)+(/^Reviewed\b|· Reviewed\b/.test(basis)?" · "+basis.split(" · ").filter(p=>!/^Reviewed\b/.test(p)).join(" · "):" · "+basis);
 }
 function metricVal(id,op="",x=NaN){if(pausedAssessment(id))return null;const p=String(id).split(":");if(p[0]==="kpi"){const o=marketObservation(p[1]);return o.usable?o.value:null}if(p[0]==="scen"){const c=arr(scenSets.iran?.cases).find(c=>c.id===p[1]);return c?.prob!=null?Number(c.prob):null}if(p[0]==="score"){const c=arr(score?.countries).find(c=>c.id===p[1]);if(!c)return null;return p[2]==="overall"?+overall(c).toFixed(1):c[p[2]]==null?null:Number(c[p[2]])}if(p[0]==="theatre"&&p[1]==="count5"){if(!snap?.theatres)return null;const n=T.filter(t=>lv(t[0])>=5).length;return levelsEnded()&&!(op[0]===">"&&cmp(n,op,x))?null:n}if(p[0]==="choke"){const c=snap?.chokepoints?.[p[1]];return c?.ladder&&LAD.includes(c.ladder)?LAD.indexOf(c.ladder)+1:null}if(p[0]==="storykw")return keywordStories(p.slice(1).join(":"))?.length??null;if(p[0]==="kw")return keywordReports(p.slice(1).join(":"))?.length??null;return null}
 const cmp=(v,op,x)=>op===">"?v>x:op===">="?v>=x:op==="<"?v<x:v<=x;
