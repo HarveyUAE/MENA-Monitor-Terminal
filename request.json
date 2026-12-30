@@ -1,121 +1,103 @@
 {
  "shots": [
   {
-   "hash": "map",
+   "hash": "markets",
+   "w": 820,
+   "name": "mk-820"
+  },
+  {
+   "hash": "markets/indices",
+   "w": 820,
+   "name": "ind-820"
+  },
+  {
+   "hash": "markets/commodities",
+   "w": 820,
+   "name": "com-820"
+  },
+  {
+   "hash": "markets/breakevens",
+   "w": 820,
+   "name": "fis-820"
+  },
+  {
+   "hash": "markets/chokepoints",
+   "w": 820,
+   "name": "shi-820"
+  },
+  {
+   "hash": "markets/calendar",
+   "w": 820,
+   "name": "cal-820"
+  },
+  {
+   "hash": "markets",
+   "w": 1024,
+   "name": "mk-1024"
+  },
+  {
+   "hash": "markets/indices",
+   "w": 1024,
+   "name": "ind-1024"
+  },
+  {
+   "hash": "markets/commodities",
+   "w": 1024,
+   "name": "com-1024"
+  },
+  {
+   "hash": "markets/breakevens",
+   "w": 1024,
+   "name": "fis-1024"
+  },
+  {
+   "hash": "markets/chokepoints",
+   "w": 1024,
+   "name": "shi-1024"
+  },
+  {
+   "hash": "overview",
    "w": 1440,
-   "name": "map-1440"
+   "name": "today-1440"
   },
   {
-   "hash": "map",
+   "hash": "overview",
    "w": 390,
-   "name": "map-390"
+   "name": "today-390"
   },
   {
-   "hash": "tv?scope=redsea",
-   "w": 1440,
-   "name": "tv-1440"
-  },
-  {
-   "hash": "tv?scope=redsea",
+   "hash": "markets",
    "w": 390,
-   "name": "tv-390"
+   "name": "mk-390-open",
+   "js": "(()=>{const v=document.querySelector('.view.active')||document.body;v.querySelectorAll('details').forEach(d=>d.open=true);v.querySelectorAll('button[aria-expanded=false]').forEach(b=>{if(b.offsetParent&&v.contains(b))b.click()});return document.documentElement.scrollWidth})()"
   },
   {
-   "hash": "following",
-   "w": 1440,
-   "name": "following-1440"
-  },
-  {
-   "hash": "following",
+   "hash": "markets/breakevens",
    "w": 390,
-   "name": "following-390"
+   "name": "fis-390-open",
+   "js": "(()=>{const v=document.querySelector('.view.active')||document.body;v.querySelectorAll('details').forEach(d=>d.open=true);v.querySelectorAll('button[aria-expanded=false]').forEach(b=>{if(b.offsetParent)b.click()});return document.documentElement.scrollWidth})()"
   },
   {
-   "hash": "alerts",
-   "w": 1440,
-   "name": "alerts-1440"
-  },
-  {
-   "hash": "alerts",
+   "hash": "markets/chokepoints",
    "w": 390,
-   "name": "alerts-390"
+   "name": "shi-390-open",
+   "js": "(()=>{const v=document.querySelector('.view.active')||document.body;v.querySelectorAll('details').forEach(d=>d.open=true);v.querySelectorAll('button[aria-expanded=false]').forEach(b=>{if(b.offsetParent)b.click()});return document.documentElement.scrollWidth})()"
   },
   {
-   "hash": "ask",
-   "w": 1440,
-   "name": "ask-1440"
-  },
-  {
-   "hash": "ask",
+   "hash": "markets/commodities",
    "w": 390,
-   "name": "ask-390"
+   "name": "com-390-audit",
+   "noshot": true,
+   "js": "(()=>{const out=[];document.querySelectorAll('a,button,summary,select,input').forEach(e=>{const r=e.getBoundingClientRect();if(r.width&&r.height&&e.offsetParent&&r.height<44)out.push(e.tagName+':'+(e.textContent||e.getAttribute('aria-label')||'').trim().replace(/\\s+/g,' ').slice(0,28)+' '+Math.round(r.width)+'x'+Math.round(r.height))});return JSON.stringify(out.slice(0,60))})()"
   },
   {
-   "hash": "method",
-   "w": 1440,
-   "name": "method-1440"
-  },
-  {
-   "hash": "method",
+   "hash": "markets",
    "w": 390,
-   "name": "method-390"
-  },
-  {
-   "hash": "following",
-   "w": 1440,
-   "name": "followed-1440",
-   "store": {
-    "menaWatchlist.v1": {
-     "countries": [
-      "KW",
-      "AE"
-     ],
-     "theatres": [
-      "hormuz"
-     ],
-     "chokepoints": [
-      "hormuz"
-     ],
-     "keywords": [
-      "OFAC"
-     ],
-     "sectors": [],
-     "searches": []
-    }
-   }
-  },
-  {
-   "hash": "following",
-   "w": 390,
-   "name": "followed-390",
-   "store": {
-    "menaWatchlist.v1": {
-     "countries": [
-      "KW",
-      "AE"
-     ],
-     "theatres": [
-      "hormuz"
-     ],
-     "chokepoints": [
-      "hormuz"
-     ],
-     "keywords": [
-      "OFAC"
-     ],
-     "sectors": [],
-     "searches": []
-    }
-   }
+   "name": "mk-390-audit",
+   "noshot": true,
+   "js": "(()=>{const out=[];document.querySelectorAll('a,button,summary,select,input').forEach(e=>{const r=e.getBoundingClientRect();if(r.width&&r.height&&e.offsetParent&&r.height<44)out.push(e.tagName+':'+(e.textContent||e.getAttribute('aria-label')||'').trim().replace(/\\s+/g,' ').slice(0,28)+' '+Math.round(r.width)+'x'+Math.round(r.height))});return JSON.stringify(out.slice(0,60))})()"
   }
  ],
- "smokes": [
-  "tv_smoke",
-  "alerts_search_tv_smoke",
-  "connectivity_smoke",
-  "map_smoke",
-  "lazy_views_smoke"
- ],
- "ref": "claude/last-tabs",
- "id": "1798546764b"
+ "ref": "cdd672f0",
+ "id": "1798599746b"
 }
