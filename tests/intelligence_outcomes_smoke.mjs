@@ -102,8 +102,8 @@ try{
     await row("levels").locator("summary").click();
     const regions=await row("levels").locator(".actx > ul > li").allInnerTexts();
     assert.equal(regions.length,6);
-    assert.equal(regions.filter(s=>/^Held/i.test(s)).length,1);
-    assert.equal(regions.filter(s=>/^Current/i.test(s)).length,5);
+    assert.equal(regions.filter(s=>/so it holds until 29 Dec/i.test(s)).length,1);
+    assert.equal(regions.filter(s=>!/holds until/i.test(s)).length,5);
     await fits();
     await row("war").locator("summary").click();
     await row("war").locator('a[href="#scenarios?set=iran&case=esc"]').click();

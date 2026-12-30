@@ -85,7 +85,7 @@ try {
       url:"https://example.com/secondary",eventKey:"replacement",eventId:"durable-3",
       t:new Date(Date.parse(now)+1000).toISOString()});
     await page.reload({waitUntil:"domcontentloaded"});
-    await page.locator("#mapActivity").getByText("2 news stories · 7 reports").waitFor();
+    await page.locator("#mapActivity").getByText("2 developments from 7 reports").waitFor();
     assert.equal(await page.locator("#mapList > li").count(),2);
     assert.equal(await page.locator("#mapList .mi-title").filter({hasText:/shipping resumes/i}).count(),1);
     assert.equal(await page.locator("#mapList .mi-title").filter({hasText:/shipping suspended/i}).count(),1);
@@ -103,7 +103,7 @@ try {
     ];
     await page.goto(mapRoute+"durable-1");
     await page.reload({waitUntil:"domcontentloaded"});
-    await page.locator("#mapActivity").getByText("2 news stories · 3 reports").waitFor({timeout:12000});
+    await page.locator("#mapActivity").getByText("2 developments from 3 reports").waitFor({timeout:12000});
     const linked = fallback ? panel.locator("li").filter({has:page.locator(".mp-match")}) : panel;
     await linked.locator(".mp-match").waitFor();
     assert.match(await linked.locator(".mp-match").innerText(), /Same vessel and incident time/);
@@ -131,10 +131,10 @@ try {
     // An overlapping match cannot silently turn a pair into a chain.
     feed.incidentLinks[1].kind = "matched";
     await page.reload({waitUntil:"domcontentloaded"});
-    await page.locator("#mapActivity").getByText("2 news stories · 3 reports").waitFor({timeout:12000});
+    await page.locator("#mapActivity").getByText("2 developments from 3 reports").waitFor({timeout:12000});
     feed.coverage = {servedStale:true};
     await page.reload({waitUntil:"domcontentloaded"});
-    await page.locator("#mapActivity").getByText("3 news stories · 3 reports").waitFor({timeout:12000});
+    await page.locator("#mapActivity").getByText("3 developments from 3 reports").waitFor({timeout:12000});
     assert.equal(await page.locator(".mp-link").count(),0);
     assert.deepEqual(errors,[]);
     await page.close();
