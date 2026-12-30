@@ -14,7 +14,7 @@
     { sel: '#exposureMount .ex-sec:not([data-desk="scores"], .ex-path)' },
     { sel: "#marketFinance > .grid > .card:not(#mkBreakevenCard)" },
     { sel: "#chokepointDetails > .card, #freightCard", open: [0] },
-    { sel: "#methodStandards > .card", open: [0] },
+    { sel: "#methodStandards > .card:not(.dcard)", open: [0] },
   ];
   // Lists that start short: how many rows show.
   const LISTS = { osRows: 12, mapList: 8, sitList: 14 };

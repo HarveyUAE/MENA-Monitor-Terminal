@@ -123,3 +123,15 @@ test("Country data and Research open on what they hold", () => {
   assert.equal(research([{place: "Iraq", date: "2026-12-20"}], "2026-12-29"), "1 piece of outside research, the newest from 20 Dec.");
   assert.equal(research([]), "");
 });
+test("the map, the rules and the watchlist each say what they hold", () => {
+  const {map, alerts, watching} = globalThis.MenaAnswers;
+  assert.equal(map(["Shipping", "Shipping", "Conflict", "Other"], "the past 7 days"), "4 developments mapped in the past 7 days, 2 of them on shipping and 1 on conflict.");
+  assert.equal(map([], "the past day"), "");
+  assert.equal(alerts([], 11), "None of the 11 rules is breached.");
+  assert.equal(alerts(["Brent above 90"], 11), "1 of 11 rules is breached: Brent above 90.");
+  assert.equal(alerts(["Fewer than 30 ships", "Brent above 90"], 11), "2 of 11 rules are breached: fewer than 30 ships; Brent above 90.");
+  assert.equal(alerts(["A", "B", "C"], 11), "3 of 11 rules are breached, the newest: A.");
+  assert.equal(watching(0, false), "Follow a country, a strait or a word to collect its news here.");
+  assert.equal(watching(1, true), "1 update in the past 72 hours matches what you follow.");
+  assert.equal(watching(0, true), "Nothing in the past 72 hours matches what you follow.");
+});

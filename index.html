@@ -96,7 +96,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <meta name="mena-worker" content="https://mena-desk.mena-terminal.workers.dev">
 <meta name="mena-turnstile" content="">
 <!-- styles: situation.css map.css base.css terminal.css overlays.css reading.css theatre-guides.css changes.css tv.css compact.css news-nav.css story.css markets.css workspace.css news.css today-dense.css today-hub.css edition.css edition-today.css edition-news.css edition-analysis.css navigation-refine.css pulse.css redesign-news.css redesign-reader.css today-layout.css today-glance.css design-system.css compact-pages.css today-lead.css analysis-pages.css -->
-<link rel="stylesheet" href="site.css?v=d1ce4601">
+<link rel="stylesheet" href="site.css?v=7368d085">
 <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -738,7 +738,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 
 <section class="view an-view" data-view="method" hidden>
   <header class="workspace-head">
-    <div class="analysis-nav"><p class="section-label">Methodology</p><nav class="workspace-subnav news-modes" aria-label="Methodology views"><a class="btn sm" href="#method" aria-current="page">Rules</a><a class="btn sm" href="#method/freshness">Data freshness</a><a class="btn sm" href="#method/sources">Sources</a><a class="btn sm" href="#method/about">About</a><a class="btn sm" href="trust/">Publishers ↗</a><a class="btn sm" href="#review" id="privateReviewLink" hidden>Feedback notes</a></nav></div>
+    <div class="analysis-nav"><p class="section-label">Methodology</p><nav class="news-modes" aria-label="Methodology views"><a class="btn sm" href="#method" aria-current="page">Rules</a><a class="btn sm" href="#method/freshness">Data freshness</a><a class="btn sm" href="#method/sources">Sources</a><a class="btn sm" href="#method/about">About</a><a class="btn sm" href="trust/">Publishers ↗</a><a class="btn sm" href="#review" id="privateReviewLink" hidden>Feedback notes</a></nav></div>
     <div class="workspace-title"><h1 id="methodHeading" tabindex="-1">Every level, score and forecast here follows a written rule.</h1><p class="an-sub" id="methodSub"></p></div>
   </header>
   <section class="card about-card" id="aboutCard" aria-labelledby="aboutTitle">
@@ -754,14 +754,11 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
   <details class="card dcard" id="dataUpdates">
     <summary class="ch"><h2>Every data set</h2></summary>
     <section class="pad" aria-labelledby="dataHealthHeading">
-      <h3 id="dataHealthHeading">Data health center</h3>
-      <p>Review coverage, successful checks and the evidence behind current assessments.</p>
+      <h3 id="dataHealthHeading">Coverage and checks</h3>
       <div id="dataHealthCenter"></div>
     </section>
-    <div class="scroll" tabindex="0" role="region" aria-label="Data freshness">
-      <table class="t"><thead><tr><th scope="col">Data</th><th scope="col">Latest published</th><th scope="col">Cadence</th></tr></thead>
+    <table class="an-table" aria-label="Data freshness"><thead><tr><th scope="col">Data</th><th scope="col">Latest</th><th scope="col">How often</th></tr></thead>
         <tbody id="dataUpdateRows"></tbody></table>
-    </div>
   </details>
   <div id="methodStandards">
     <div class="card" id="lvdefs"><div class="ch"><h2>Risk level, 1 to 5</h2><small>The highest criterion met</small></div><table class="an-table mt-levels"><thead><tr><th scope="col">Level</th><th scope="col">What has to be true</th></tr></thead><tbody id="lvDefT"></tbody></table></div>
@@ -786,7 +783,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
     <details class="card dcard"><summary class="ch"><h2>How sources are graded</h2><small>Admiralty-style, set per publisher</small></summary><table class="an-table"><thead><tr><th>Source reliability</th><th>Usual credibility of its reports</th></tr></thead><tbody>
       <tr><td><b>A</b> Completely reliable</td><td><b>1</b> Confirmed by other sources</td></tr><tr><td><b>B</b> Usually reliable</td><td><b>2</b> Probably true</td></tr><tr><td><b>C</b> Fairly reliable</td><td><b>3</b> Possibly true</td></tr><tr><td><b>D</b> Not usually reliable</td><td><b>4</b> Doubtful</td></tr><tr><td><b>E</b> Unreliable</td><td><b>5</b> Improbable</td></tr><tr><td><b>F</b> Cannot be judged</td><td><b>6</b> Cannot be judged</td></tr></tbody></table><p class="note">Each publisher has one grade, and its reports carry it. The credibility of a single report is not assessed, so an official notice marked A1 has not necessarily been confirmed elsewhere. Rules: official data and top wires usually A–B; Tier-1 wires resolved via Google News (Reuters, AP, Bloomberg, FT, etc.) graded B3; uncorroborated aggregators and newsletters capped at C3; partisan or state media labelled and capped at C.</p></details>
     <details class="card dcard"><summary class="ch"><h2>What the country scores mean</h2><small>Each dimension, 1–10</small></summary><table class="an-table"><tbody id="anchorT"></tbody></table><p class="note" id="weightNote"></p><p class="note">The risk level on Today is not one of these scores. It is the 1 to 5 level, rated for each country in the same review. A theatre of several countries takes the highest level among them. “The worst case most likely to reach it” is the bad outcome with the highest probability among the scenario sets that bear on that country. Ship attacks are UKMTO notices of type Attack; one without a published position is counted but not drawn. A strike on land is placed at the town its headline names.</p></details>
-    <details class="card dcard"><summary class="ch"><h2>Strait status: open, conditional, restricted, closed</h2></summary><table class="an-table"><tbody><tr><td><b data-ladder="Open">Open</b></td><td>No attacks on ships in the passage itself in 30 days, and standard insurance. Traffic can still be well below its old level when owners avoid the wider route, as at Suez.</td></tr><tr><td><b data-ladder="Conditional">Conditional</b></td><td>Traffic flows with material conditions: escorts, partial rerouting, elevated war-risk premiums or sporadic attacks.</td></tr><tr><td><b data-ladder="Restricted">Restricted</b></td><td>Repeated attacks on ships in the passage, insurers advising essential voyages only, and traffic more than half below normal on the main source. A fall in traffic alone is not enough.</td></tr><tr><td><b data-ladder="Closed">Closed</b></td><td>No regular commercial transits for 7+ days, or a formal closure or blockade enforced.</td></tr></tbody></table><p class="note">Each "criteria met" item links to its source. Transit counts are compared only with the same source's own baseline. Every page uses these four words, from the same daily review.</p></details>
+    <details class="card dcard"><summary class="ch"><h2>Strait status: open, conditional, restricted, closed</h2></summary><table class="an-table"><tbody><tr><td><b data-ladder="Open">Open</b></td><td>No attacks on ships in the passage itself in 30 days, and standard insurance. Traffic can still be well below its old level when owners avoid the wider route, as at Suez.</td></tr><tr><td><b data-ladder="Conditional">Conditional</b></td><td>Traffic flows with material conditions: escorts, partial rerouting, elevated war-risk premiums or sporadic attacks.</td></tr><tr><td><b data-ladder="Restricted">Restricted</b></td><td>Repeated attacks on ships in the passage, insurers advising essential voyages only, and traffic more than half below normal on the main source. A fall in traffic alone is not enough.</td></tr><tr><td><b data-ladder="Closed">Closed</b></td><td>No regular commercial transits for 7+ days, or a formal closure or blockade enforced.</td></tr></tbody></table><p class="note">Each report behind a status links to its source. Transit counts are compared only with the same source's own baseline. Every page uses these four words, from the same daily review.</p></details>
     <details class="card dcard"><summary class="ch"><h2>Updates, sources and limits</h2></summary><table class="an-table"><tbody>
       <tr><td><b>News and events</b></td><td>Automated collection runs throughout the day. The News and Situation views show when their feeds were last checked. Market indicators show the date of the underlying observation.</td></tr>
       <tr><td><b>Developments</b></td><td>Reports are grouped by event. Government transitions, elections, ceasefire diplomacy and policy-rate decisions also use the jurisdiction, event type and stage. Ranking weighs severity, distinct reporting sources and freshness, counted from both the newest report and the last thing that happened. Sourced consequence paths show indicators to watch and conditional effects.</td></tr>
@@ -795,7 +792,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
       <tr><td><b>Calibration</b></td><td>Probability history is kept so outcomes can be scored later (Brier score) once scenarios resolve.</td></tr>
       <tr><td><b>Limits</b></td><td>Public sources only; not ratings or investment advice.</td></tr>
       <tr><td><b>Provenance</b></td><td>Analysis, scores, scenarios and briefs are produced by an automated pipeline from cited public sources and are not reviewed by a person.</td></tr>
-      <tr><td><b>Freshness</b></td><td>The footnote shows when the wire was last updated. The Data freshness table above lists each dataset and flags any that are past their target cadence.</td></tr>
+      <tr><td><b>Freshness</b></td><td>The footnote shows when the wire was last updated. Data freshness lists each data set and flags any that is late.</td></tr>
       <tr><td><b>Market tiles</b></td><td>Each tile is one series with its own source and date (hover a tile to see it). The tape uses the latest quote; tables use benchmark series. Change is shown against the previous reading, not as good or bad. Pre-war change compares with 27 Feb 2026 (daily) or Jan 2026 (monthly).</td></tr>
       <tr><td><b>Scenarios</b></td><td>Probability words follow ICD 203. Probabilities are judgments, updated as signposts change. Trend lines show the last 10 assessments.</td></tr>
       <tr><td><b>Exposure</b></td><td>Events are matched on country tags, otherwise on country names and profile keywords. Fiscal breakevens are annual projections; outcomes also depend on volumes, realised prices, non-oil revenue and spending.</td></tr>
@@ -942,7 +939,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <link rel="preload" href="taxonomy.js?v=11ff3a3f" as="script">
 <link rel="preload" href="terminal-flow.js?v=9fe829bb" as="script">
 <link rel="preload" href="english-coverage.js?v=8c613f1a" as="script">
-<link rel="preload" href="changes.js?v=3c7c57b7" as="script">
+<link rel="preload" href="changes.js?v=e95d5975" as="script">
 <link rel="preload" href="events.js?v=80fe550f" as="script">
 <link rel="preload" href="implications.js?v=041639d7" as="script">
 <link rel="preload" href="tv.js?v=019f5a64" as="script">
@@ -989,7 +986,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <link rel="preload" href="signals.js?v=331ef721" as="script">
 <link rel="preload" href="official.js?v=e9978c60" as="script">
 <link rel="preload" href="mobile-nav.js?v=1f9fbcd8" as="script">
-<link rel="preload" href="phone-folds.js?v=656cd435" as="script">
+<link rel="preload" href="phone-folds.js?v=06ba1d79" as="script">
 <link rel="preload" href="freight.js?v=4416c09f" as="script">
 <!-- /preload -->
 <script>
@@ -1006,7 +1003,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <script src="taxonomy.js?v=11ff3a3f"></script>
 <script src="terminal-flow.js?v=9fe829bb"></script>
 <script src="english-coverage.js?v=8c613f1a"></script>
-<script src="changes.js?v=3c7c57b7" defer onerror="this.remove()"></script>
+<script src="changes.js?v=e95d5975" defer onerror="this.remove()"></script>
 <script src="events.js?v=80fe550f" defer onerror="this.remove()"></script>
 <script src="implications.js?v=041639d7" defer onerror="this.remove()"></script>
 <script src="tv.js?v=019f5a64" defer onerror="this.remove()"></script>
@@ -1053,7 +1050,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <script src="signals.js?v=331ef721" defer></script>
 <script src="official.js?v=e9978c60" defer></script>
 <script src="mobile-nav.js?v=1f9fbcd8" defer onerror="this.remove()"></script>
-<script src="phone-folds.js?v=656cd435" defer onerror="this.remove()"></script>
+<script src="phone-folds.js?v=06ba1d79" defer onerror="this.remove()"></script>
 
 <script>
 {
@@ -1394,7 +1391,7 @@ function methodHead(){
   const total=typeof S==="undefined"?0:S.reduce((n,[,list])=>n+list.length,0);
   const [title,sub]={
     about:["MENA Monitor is a free, independent monitor of Gulf and wider Middle East risk.","Public sources only. Not investment advice or a credit rating."],
-    freshness:[!lateData?"Data freshness":lateData.late.length?`${lateData.total-lateData.late.length} of ${lateData.total} data sets are on time; ${lateData.late.length===1?lateData.late[0]+" is late":lateData.late.length+" are late"}.`:`All ${lateData.total} data sets are on time.`,"Each data set, when it was last published or checked, and how often it should be."],
+    freshness:[!lateData?"Data freshness":lateData.late.length?`${lateData.total-lateData.late.length} of ${lateData.total} data sets are on time; ${lateData.late.length<4?window.MenaAnswers.words(lateData.late.map((n,i)=>i&&!/^IMF|^TV/.test(n)?n[0].toLowerCase()+n.slice(1):n))+(lateData.late.length===1?" is late":" are late"):lateData.late.length+" are late"}.`:`All ${lateData.total} data sets are on time.`,"Each data set, when it was last published or checked, and how often it should be."],
     sources:[total?`${total} sources, by the part of the monitor they feed.`:"Source directory","Every publisher, data set and official record the monitor reads."],
     "":["Every level, score and forecast here follows a written rule.","Levels rest on dated reports, forecasts use fixed probability words, and an automated pipeline applies the rules without a person checking each result."]
   }[methodSection];
@@ -1429,7 +1426,7 @@ function route(){
     $("feedCard").hidden=section!=="freshness"||!reg;
     $("marketSourceDirectory").hidden=section!=="sources";
     $("marketSourceDirectory").open=section==="sources";
-    document.querySelectorAll('[data-view="method"] .workspace-subnav a').forEach(a=>{
+    document.querySelectorAll('[data-view="method"] .news-modes a').forEach(a=>{
       if(a.hash===(section?"#method/"+section:"#method"))a.setAttribute("aria-current","page");
       else a.removeAttribute("aria-current");
     });
@@ -2759,7 +2756,7 @@ function syncAfCur(){
   const m=$("afMetric")?.value;if(!m){el.textContent="";return}
   if(m.startsWith("kpi:")){
     const o=marketObservation(m.slice(4));
-    el.textContent=[o.status||"Observed value",o.display??o.value??"—",observationText(o)].join(" · ");
+    el.textContent=`Latest reading: ${o.display??o.value??"none"}. ${readingLine({observation:o,v:o.usable?o.value:null})}.`;
     return;
   }
   const v=metricVal(m);
@@ -2767,7 +2764,7 @@ function syncAfCur(){
     el.textContent=pausedAssessment(m)||("Current · "+v+" "+LAD[v-1]+" · "+scoreBasis(m)+" · 1 Open / 2 Conditional / 3 Restricted / 4 Closed");
     return;
   }
-  el.textContent=!Number.isFinite(v)?"Current value unavailable":"Current value · "+v.toLocaleString("en-GB",{maximumFractionDigits:2})
+  el.textContent=!Number.isFinite(v)?"No current value.":"Now "+v.toLocaleString("en-GB",{maximumFractionDigits:2})
 }
 /* An alert that has stayed breached for two weeks is standing, not news: it keeps its row but leaves the badge and
    the Today list, so a rule that never turns off stops crowding out the ones that just did. */
@@ -2810,7 +2807,7 @@ function renderAlerts(){renderPendingReports();const A=evalAlerts(),since=alertS
     <span>${esc(a.label)}${a.metric==="kpi:brent"?" · Daily close":a.metric==="kpi:brent-futures"?" · Delayed quote":""}${a.local?' <span class="label">mine</span>':""}</span>
     <span class="rule-value"><span class="v">${alertValText(a)}</span>${mgr&&(canEdit||a.local)?`<button class="ib" data-delal="${esc(a.id)}" aria-label="Delete rule ${esc(a.label)}">✕</button>`:""}</span>
     ${a.observation?`<small class="rule-basis">${esc(readingLine(a))}</small><details class="rule-reading"><summary>About this reading</summary><p>${esc([a.v==null?a.observation.status:"",a.basis].filter(Boolean).join(" · "))}</p></details>`:a.basis?`<small class="rule-basis">${esc(a.basis)}</small>`:""}
-    ${!a.on?"":mgr?`<details data-rule="${esc(a.id)}" ${expanded.has(a.id)?"open":""}><summary>Details · since ${esc(gulfTime(a.since))}</summary>${alertCtx(a,true)}</details>`:alertCtx(a,false)}
+    ${!a.on?"":mgr?`<details data-rule="${esc(a.id)}" ${expanded.has(a.id)?"open":""}><summary>Details · breached since at least ${esc(gulfTime(a.since))}</summary>${alertCtx(a,true)}</details>`:alertCtx(a,false)}
   </li>`;
   if($("alertMini"))$("alertMini").innerHTML=fresh.length?fresh.slice(0,4).map(a=>row(a)).join(""):`<li class="empty">${!A.length?menaDeskNone("No alert rules configured."):on.length?`No new breaches. ${on.length} standing ${on.length===1?"alert":"alerts"} on the Alerts page.`:"No thresholds breached."}</li>`;
   const hasNotif=!!(desktop?.notification?.show||typeof Notification!=="undefined");const isNotifOn=notifyOk||webNotifyOk();

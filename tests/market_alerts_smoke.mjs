@@ -59,7 +59,7 @@ try{
     await future.filter({hasText:price?price.toFixed(2):"Retained"}).waitFor();
   }
   await poll(2,null);
-  assert.match(await future.textContent(),/Retained[\s\S]*88\.70/);
+  assert.match(await future.textContent(),/Paused[\s\S]*88\.70[\s\S]*last check failed[\s\S]*Retained/);
   await poll(4,89);
   assert.equal((await notes()).length,1,"a gap is not a recovery");
   await poll(6,85);
