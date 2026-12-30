@@ -2,76 +2,66 @@
  "shots": [
   {
    "hash": "markets/commodities",
-   "w": 1440,
-   "js": "(()=>{document.querySelectorAll('details').forEach(d=>d.open=true);return document.querySelector('main').innerText})()",
-   "name": "com-open",
-   "wait": 4000
+   "w": 1024,
+   "name": "com1024",
+   "wait": 4000,
+   "full": false,
+   "js": "(()=>JSON.stringify({w:document.querySelector('#marketCommodities').clientWidth,heads:[...document.querySelectorAll('#mkCom thead th')].filter(e=>e.offsetWidth).map(e=>e.innerText),note:document.querySelector('#commodityBasis').innerText,title:document.querySelector('#marketTitle').innerText,sub:document.querySelector('#marketSub').innerText}))()"
   },
   {
-   "hash": "markets/chokepoints",
-   "w": 1440,
-   "js": "(()=>{document.querySelectorAll('details').forEach(d=>d.open=true);return document.querySelector('main').innerText})()",
-   "name": "ship-open",
-   "wait": 4000
+   "hash": "markets/commodities",
+   "w": 1280,
+   "name": "com1280",
+   "wait": 4000,
+   "noshot": true,
+   "js": "(()=>JSON.stringify({w:document.querySelector('#marketCommodities').clientWidth,heads:[...document.querySelectorAll('#mkCom thead th')].filter(e=>e.offsetWidth).map(e=>e.innerText),note:document.querySelector('#commodityBasis').innerText}))()"
+  },
+  {
+   "hash": "markets/indices",
+   "w": 768,
+   "name": "idx768",
+   "wait": 4000,
+   "noshot": true,
+   "js": "(()=>JSON.stringify({w:document.querySelector('#marketIndices').clientWidth,heads:[...document.querySelectorAll('#mkIdx thead th')].filter(e=>e.offsetWidth).map(e=>e.innerText),note:document.querySelector('#indexBasis').innerText,rows:[...document.querySelectorAll('#mkIdx tbody tr')].map(e=>e.innerText.replace(/\\s+/g,' ')),title:document.querySelector('#marketTitle').innerText,sub:document.querySelector('#marketSub').innerText,date:document.querySelector('#indexDate').innerText}))()"
   },
   {
    "hash": "markets",
    "w": 1440,
-   "js": "(()=>document.querySelector('main').innerText)()",
-   "name": "ov",
-   "wait": 4000
-  },
-  {
-   "hash": "markets/indices",
-   "w": 1440,
-   "js": "(()=>document.querySelector('main').innerText)()",
-   "name": "ind",
-   "wait": 4000
+   "name": "ov1440",
+   "wait": 5000,
+   "js": "(()=>JSON.stringify({title:document.querySelector('#marketTitle').innerText,sub:document.querySelector('#marketSub').innerText,date:document.querySelector('#commodityDate').innerText,idate:document.querySelector('#indexDate').innerText,rows:[...document.querySelectorAll('#mkCom tbody tr')].map(e=>e.innerText.replace(/\\s+/g,' ')),also:document.querySelector('#marketAlsoList').innerText,note:document.querySelector('#commodityBasis').innerText}))()"
   },
   {
    "hash": "markets/breakevens",
    "w": 1440,
-   "js": "(()=>document.querySelector('main').innerText.slice(0,1800))()",
-   "name": "fis",
-   "wait": 4000
+   "name": "be1440",
+   "wait": 5000,
+   "js": "(async()=>{const now=Date.now();const real=Date.now;const before={t:document.querySelector('#marketTitle').innerText,s:document.querySelector('#marketSub').innerText,h:document.querySelector('#mkBeSub').innerText};Date.now=()=>now+42*864e5;const RD=Date;window.Date=class extends RD{constructor(...a){if(a.length)super(...a);else super(now+42*864e5)}static now(){return now+42*864e5}};renderMarketHead();drawBreakevens();const after={t:document.querySelector('#marketTitle').innerText,s:document.querySelector('#marketSub').innerText,h:document.querySelector('#mkBeSub').innerText};window.Date=RD;Date.now=real;const oil=marketFiles.oil;marketFiles.oil=null;drawBreakevens();const noOil=[...document.querySelectorAll('#mkBreakeven tbody tr')].map(e=>e.innerText.replace(/\\s+/g,' '));marketFiles.oil=oil;drawBreakevens();return JSON.stringify({before,after,noOil,withOil:[...document.querySelectorAll('#mkBreakeven tbody tr')].map(e=>e.innerText.replace(/\\s+/g,' '))})})()"
   },
   {
-   "hash": "markets",
-   "w": 390,
-   "name": "ov-390",
-   "wait": 4000
+   "hash": "theatres/hormuz",
+   "w": 1440,
+   "name": "thenship",
+   "wait": 4000,
+   "noshot": true,
+   "js": "(async()=>{const a=document.querySelector('#chokepointDetails').children.length;location.hash='#markets';await new Promise(r=>setTimeout(r,1500));const b=document.querySelector('#chokepointDetails').children.length;location.hash='#markets/chokepoints';await new Promise(r=>setTimeout(r,3000));return JSON.stringify({a,b,after:document.querySelector('#chokepointDetails').children.length,trans:document.querySelector('#trSum').textContent,tr:[...document.querySelectorAll('#trTable tbody tr')].map(e=>e.textContent.slice(0,90))})})()"
   },
   {
    "hash": "markets/chokepoints",
+   "w": 1440,
+   "name": "ship1440",
+   "wait": 5000,
+   "js": "(()=>JSON.stringify({title:document.querySelector('#marketTitle').innerText,sub:document.querySelector('#marketSub').innerText,lad:document.querySelector('#cpLadder').innerText}))()"
+  },
+  {
+   "hash": "markets/commodities",
    "w": 390,
-   "js": "document.querySelectorAll('details').forEach(d=>d.open=true)",
-   "name": "ship-390-open",
-   "wait": 4000
-  },
-  {
-   "hash": "overview",
-   "w": 1440,
-   "js": "(()=>document.querySelector('main').innerText)()",
-   "name": "today",
-   "wait": 4000
-  },
-  {
-   "hash": "exposure",
-   "w": 1440,
-   "js": "(()=>document.querySelector('main').innerText)()",
-   "name": "expo",
+   "name": "com390",
    "wait": 4000,
-   "noshot": true
-  },
-  {
-   "hash": "situation",
-   "w": 1440,
-   "js": "(()=>document.querySelector('main').innerText)()",
-   "name": "sit",
-   "wait": 4000,
-   "noshot": true
+   "full": false,
+   "js": "(()=>JSON.stringify({heads:[...document.querySelectorAll('#mkCom thead th')].filter(e=>e.offsetWidth).map(e=>e.innerText),note:document.querySelector('#commodityBasis').innerText,over:document.documentElement.scrollWidth}))()"
   }
  ],
  "ref": "claude/markets-overview",
- "id": "1798600295b"
+ "id": "1798600363b"
 }
