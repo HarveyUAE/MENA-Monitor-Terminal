@@ -24,7 +24,7 @@ try{
     await nav.locator('[href="#method/freshness"]').click();
     await page.waitForSelector('#dataUpdateRows a[href="#signals"]');
     await page.waitForSelector('#dataUpdateRows tr:has-text("Week ending")');
-    await page.waitForSelector('#feedSum:text("Dubai")');
+    await page.waitForSelector('#feedCard',{state:'hidden'});   // the audit was last made on 19 December, and an old one is not shown
     await fits();
     await nav.locator('[href="#method/about"]').click();
     await page.waitForSelector('#aboutCard');
