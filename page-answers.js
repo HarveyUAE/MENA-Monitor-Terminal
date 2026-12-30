@@ -167,10 +167,10 @@
     const m = /^UKMTO #(\d+) · ([^·]+) · (.+)$/.exec(title || ""); if (!m) return null;
     const what = {Attack:"Attack on a ship reported", Advisory:"Advisory to ships"}[m[2]] || m[2][0] + m[2].slice(1).toLowerCase() + " reported";
     const sea = `in the ${m[3].replace(/^(Central|Northern|Southern)/, w => w.toLowerCase())}`;
-    const at = /\breports? (?:of an incident )?(?:(within|in|near|at) (?:the )?)?((?:[\d.]+ ?NM )?[A-Za-z][A-Za-z' -]*?(?:, [A-Z][A-Za-z. ]*?)?)(?=\.(?:\s|$)| (?:A|The|within|An)\b|$)/.exec(String(text).replace(/\s+/g, " ")), place = at?.[2] || "";
+    const at = /\breports? (?:of an incident )?(?:(within|in|near|at) (?:the )?)?(?:(vicinity) of (?:the )?)?((?:[\d.]+ ?NM )?[A-Za-z][A-Za-z' -]*?(?:, [A-Z][A-Za-z. ]*?)?)(?=\.(?:\s|$)| (?:A|The|within|An)\b|$)/.exec(String(text).replace(/\s+/g, " ")), place = at?.[3] || "";
     if (!place || place.length > 60 || m[2] === "Advisory" || !/, |refinery|port|anchorage|terminal/i.test(place) || /\b(?:has|have|been|was|that|incident)\b/.test(place)) return {title:`${what} ${sea}`, number:m[1]};
     const far = /^([\d.]+) ?NM (\w+)/.exec(place), dir = /^(?:north|south|east|west)/i.test(place);
-    return {title:`${what} ${far ? place.replace(/^([\d.]+) ?NM (\w+)/, (_, n, way) => `${n} nautical ${n === "1" ? "mile" : "miles"} ${way.toLowerCase()}`) : dir ? place : `${at[1] === "near" ? "near" : "at"} ${/refinery|port|anchorage|terminal/i.test(place) ? "the " : ""}${place}`}`, number:m[1]};
+    return {title:`${what} ${far ? (at[1] === "within" ? "within " : "") + place.replace(/^([\d.]+) ?NM (\w+)/, (_, n, way) => `${n} nautical ${n === "1" ? "mile" : "miles"} ${way.toLowerCase()}`) : dir ? place : `${at[1] === "near" || at[2] ? "near" : "at"} ${/refinery|port|anchorage|terminal/i.test(place) ? "the " : ""}${place}`}`, number:m[1]};
   }
   /** A navigation warning in one line and, where it gives a single point, that point. Corners of an area stay in the full text. */
   function warning(text) {
@@ -201,7 +201,9 @@
   function growth(rows, year, group = "") {
     const known = list(rows).filter(r => Number.isFinite(r.value)).sort((a, b) => b.value - a.value); if (known.length < 2 || !year) return "";
     const pct = v => (v < 0 ? "\u2212" : "") + Math.abs(v).toFixed(1) + "%", low = known.at(-1), top = known[0];
-    const where = group ? `In ${group}, ` : "";
+    const few = group && known.length <= 3 && known.length === list(rows).length && words(known.map(r => r.name).sort());   // two or three countries are not a region: they are named
+    if (few && top.value < 0) return `${few} ${known.length === 2 ? "both" : "all"} shrink in ${year}: ${top.name} least, at ${pct(top.value)}, and ${low.name} most, at ${pct(low.value)}, in IMF projections.`;
+    const where = few ? `Of ${few}, ` : group ? `In ${group}, ` : "";
     if (top.value <= 0) return `${group ? `No economy in ${group}` : "None of these economies"} grows in ${year}: ${top.name} shrinks least, at ${pct(top.value)}, and ${low.name} most, at ${pct(low.value)}, in IMF projections.`;
     return `${where}${top.name} grows fastest in ${year}, at ${pct(top.value)}, and ${low.name} ${low.value < 0 ? "shrinks most" : "slowest"}, at ${pct(low.value)}, in IMF projections.`;
   }

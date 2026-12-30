@@ -212,7 +212,7 @@
     for(const e of Array.isArray(events)?events:[]){
       const at=Date.parse(e?.newFactAt||e?.first), proof=e?.evidence;
       if(!Number.isFinite(at)||at>now||now-at>=6*3600000||!e.title||!e.eventId||
-         e.digestEligible!==true||!(e.severity>=4)||!proof||proof.official||proof.partisanOnly||
+         e.digestEligible!==true||!(e.severity>=4)||!proof||proof.official||proof.partisanOnly||globalThis.MenaStoryCard?.normalizeEvidence?.(proof,e.title)?.ukmto||
          !["claimed","attributed","reported","single","unconfirmed"].includes(proof.status))continue;
       const key=e.incidentKey||e.eventId;
       if(seen.has(key))continue;

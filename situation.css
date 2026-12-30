@@ -167,7 +167,6 @@ html.term .situation .sit-coverage[open]{margin:0 0 8px}
 #followingView .wl-msg:empty{display:none}
 #followingView .wl-input{flex:1 1 0;width:0}
 #followingView .wl-body{padding:8px}
-#followingView .wl-empty{margin:0;color:var(--mute)}
 #followingView .wl-form{margin:0}
 #watchMatches{margin-bottom:8px}
 #watchMatches .wl-hit{padding:8px 12px}
@@ -190,5 +189,5 @@ html.term .situation .sit-coverage[open]{margin:0 0 8px}
 #followingView .wl-chip{min-width:0;max-width:100%;overflow-wrap:anywhere}
 #followingView .wl-group-name{padding:0;font-size:11px}
 #followingView .wl-x{flex-shrink:0}
-#sitSources::after{content:" ▾";color:var(--data)}
-#sitSources[aria-expanded="true"]::after{content:" ▴"}
+#sitSources::after{content:" +";color:var(--data)}
+#sitSources[aria-expanded="true"]::after{content:" −"}

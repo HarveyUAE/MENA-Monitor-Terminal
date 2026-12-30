@@ -493,7 +493,6 @@ html.term .view summary { font-weight: var(--fw-regular); line-height: var(--lh-
 html.term :is(#watchMarket, .watch-tape) :is(button, span, small, b) { line-height: var(--lh-snug); }
 html.term :is(.ev-foot button, .actx, .actx *) { font-size: var(--fs-sm); line-height: var(--lh-snug); font-weight: var(--fw-regular); }
 html.term .actx b { font-weight: var(--fw-bold); }
-html.term .tv-own-flag { font-size: var(--fs-xs); font-weight: 600; line-height: var(--lh-snug); }
 html.term :is(.chg-prov, .chg-arrow) { font-size: var(--fs-sm); line-height: var(--lh-snug); }
 html.term .chg-prov { font-weight: var(--fw-regular); }
 html.term .chg-arrow { font-weight: inherit; }

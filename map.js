@@ -1267,7 +1267,7 @@
       const until = arrivals.get(item.id);
       const ring = until ? `<circle aria-hidden="true" class="arrival-ring" style="animation-delay:${until-Date.now()-6000}ms" cx="${x}" cy="${y}" r="7"/>` : "";
       const marker = `${ring}<circle cx="${x}" cy="${y}" r="${item.event?5:2.8}" fill="${color}"><title>${esc(plainTitle(item))}${noticeNumber(item.title) ? ` · UKMTO notice ${esc(noticeNumber(item.title).replace("#", ""))}` : ""} · ${esc(item.where || "approximate location")}</title></circle>`;
-      return url ? `<a href="${esc(url)}"${coverage?"":' target="_blank" rel="noopener"'} aria-label="${esc(item.title)}">${marker}</a>` : marker;
+      return url ? `<a href="${esc(url)}"${coverage?"":' target="_blank" rel="noopener"'} aria-label="${esc(plainTitle(item))}">${marker}</a>` : marker;
     }).join("");
     // A refresh redraws the map: a keyboard reader on one of its links stays there.
     const focused = fallback.contains(document.activeElement) && document.activeElement.getAttribute("href");
@@ -1759,7 +1759,7 @@
     out.sort((a, b) => a.rank - b.rank || (a.kind === "Country" ? -1 : 1));
     const res = out.slice(0, 5);
     for (const a of data.aircraft.filter(a => state.layers.has(a.layer) && fold(`${a.title} ${a.reg} ${a.hex}`).includes(q)).slice(0, 2)) res.push({kind:"Aircraft", name:a.title, item:a, pt:a.pt});
-    for (const i of timed().filter(i => !i.live && fold(i.title).includes(q)).sort((a, b) => b.time - a.time).slice(0, 4)) res.push({kind:i.layer === "maritime" ? "Incident" : "Headline", name:i.title, item:i, pt:i.pt});
+    for (const i of timed().filter(i => !i.live && fold(`${i.title} ${plainTitle(i)}`).includes(q)).sort((a, b) => b.time - a.time).slice(0, 4)) res.push({kind:i.layer === "maritime" ? "Incident" : "Headline", name:plainTitle(i), item:i, pt:i.pt});
     return res;
   }
   function initSearch() {

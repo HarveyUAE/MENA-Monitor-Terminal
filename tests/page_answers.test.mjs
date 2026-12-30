@@ -121,8 +121,9 @@ test("Country data and Research open on what they hold", () => {
   assert.equal(growth([{name: "Libya", value: 7}, {name: "Oman", value: 1.2}], 2026), "Libya grows fastest in 2026, at 7.0%, and Oman slowest, at 1.2%, in IMF projections.");
   assert.equal(research([{place: "Iran", date: "2026-12-29"}, {place: "Iran", date: "2026-12-28"}, {place: "Iraq", date: "2026-12-27"}, {place: "Iraq", date: "2026-12-20"}], "2026-12-29"), "3 pieces of outside research came out in the past 7 days, led by Iran with 2.");
   assert.equal(research([{place: "Iraq", date: "2026-12-20"}], "2026-12-29"), "1 piece of outside research, the newest from 20 Dec.");
-  assert.equal(growth([{name: "Yemen", value: -1.5}, {name: "Iraq", value: -16}], 2026, "the wider Gulf"), "No economy in the wider Gulf grows in 2026: Yemen shrinks least, at \u22121.5%, and Iraq most, at \u221216.0%, in IMF projections.");
-  assert.equal(growth([{name: "Oman", value: 4.1}, {name: "Qatar", value: -8}], 2026, "the GCC"), "In the GCC, Oman grows fastest in 2026, at 4.1%, and Qatar shrinks most, at \u22128.0%, in IMF projections.");
+  assert.equal(growth([{name: "Yemen", value: -1.5}, {name: "Iraq", value: -16}], 2026, "these"), "Iraq and Yemen both shrink in 2026: Yemen least, at \u22121.5%, and Iraq most, at \u221216.0%, in IMF projections.", "two or three countries are named, for they are not a region");
+  assert.equal(growth(["Oman", "Qatar", "Kuwait", "Bahrain"].map((name, i) => ({name, value: -1 - i})), 2026, "the GCC"), "No economy in the GCC grows in 2026: Oman shrinks least, at \u22121.0%, and Bahrain most, at \u22124.0%, in IMF projections.");
+  assert.equal(growth([{name: "Oman", value: 4.1}, {name: "Qatar", value: -8}, {name: "UAE", value: 1}, {name: "Kuwait", value: 0}], 2026, "the GCC"), "In the GCC, Oman grows fastest in 2026, at 4.1%, and Qatar shrinks most, at \u22128.0%, in IMF projections.");
   assert.equal(research([{place: "Iran", date: "2026-12-29"}, {place: "Iran", date: "2026-12-28"}, {place: "Red Sea", date: "2026-12-27"}, {place: "Red Sea", date: "2026-12-27"}], "2026-12-29"), "4 pieces of outside research came out in the past 7 days, led by Iran and by the Red Sea, 2 each.");
   assert.equal(research([]), "");
 });
@@ -147,6 +148,8 @@ test("the map, the rules and the watchlist each say what they hold", () => {
 test("a sea notice says where it happened, in the words of the notice", () => {
   const {notice} = globalThis.MenaAnswers, at = (text, sea = "Strait of Hormuz") => notice(`UKMTO #276 \u00b7 Attack \u00b7 ${sea}`, text).title;
   assert.equal(at("UKMTO has received a report of an incident in the Jizan refinery, Saudi Arabia. A verified source reports", "Southern Red Sea"), "Attack on a ship reported at the Jizan refinery, Saudi Arabia");
+  assert.equal(at("UKMTO has received a report of an incident in the vicinity of Shinas, Oman. A verified source"), "Attack on a ship reported near Shinas, Oman");
+  assert.equal(at("UKMTO has received a report of an incident within 5NM of Fujairah, UAE. A verified source"), "Attack on a ship reported within 5 nautical miles of Fujairah, UAE");
   assert.equal(at("UKMTO WARNING 276-26 - ATTACK UKMTO has received a report of an incident 7NM north of Khasab, Oman. A verified source"), "Attack on a ship reported 7 nautical miles north of Khasab, Oman");
   assert.equal(at("UKMTO has received a report of an incident south of Basra, Iraq. The CSO", "Northern Arabian Gulf"), "Attack on a ship reported south of Basra, Iraq");
   assert.equal(at("UKMTO has received a report of an incident 11NM west of Khasab, Oman within the Strait of Hormuz. The"), "Attack on a ship reported 11 nautical miles west of Khasab, Oman");

@@ -53,6 +53,12 @@ test("evidence wording never invents verification", () => {
   assert.equal(SC.evidenceShort({ status: "reported", newsrooms: 1 }, 1).text, "Single source");
   assert.equal(SC.evidenceShort({ status: "reported", newsrooms: 1 }, 3).text, "One original report");
   assert.equal(SC.evidenceShort(null, 1).text, "Single source");
+  // UKMTO takes its reports from the ships: neither a side's account nor a bare claim, whoever repeats it.
+  assert.equal(SC.evidenceShort({ status: "attributed", speaker: "UKMTO", newsrooms: 5 }, 9).text, "Reported by UKMTO");
+  const cited = title => SC.normalizeEvidence({ status: "reported", newsrooms: 1 }, title).ukmto === true;
+  assert.ok(cited("Another tanker hit in Hormuz: UKMTO issues fresh warning") && cited("Tanker struck in Strait of Hormuz: UKMTO"));
+  assert.ok(!cited("Iran rejects UKMTO account of tanker attack"));
+  assert.equal(SC.normalizeEvidence({ status: "claimed", partisanOnly: true, speaker: "UKMTO" }).ukmto, undefined, "state media alone stays state media alone");
   assert.equal(SC.evidenceShort(null, 5).text, "5 reports");
   assert.equal(SC.severityLabel(5), "Critical");
   assert.equal(SC.severityLabel(9), "Critical");

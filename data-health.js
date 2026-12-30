@@ -1,5 +1,5 @@
 (() => {
-  const SITUATION_INTERVAL = 20 * 60e3;
+  const SITUATION_INTERVAL = 60 * 60e3;   // read every 15 minutes; one slow round is no gap
   const validTime = value => Number.isFinite(Date.parse(value));
   const sourceState = {ok:"Checked", retained:"Previous data retained", unavailable:"Unavailable"};
   const timestamp = value => validTime(value) ? new Date(value).toISOString() : null;

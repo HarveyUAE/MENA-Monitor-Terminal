@@ -259,8 +259,7 @@
   function ownership(name) {
     const c = info(name) || {};
     const f = c.funding || "Ownership not recorded";
-    const warn = /qatar|state|partisan|aligned/i.test(f) ? " tv-own-flag" : "";
-    return `<span class="tv-own${warn}" data-tv-funding title="${esc(c.perspective || "")}">${esc(f)}</span>`;
+    return `<span class="tv-own" data-tv-funding title="${esc(c.perspective || "")}">${esc(f)}</span>`;
   }
   function checkedChip(name) {
     const c = info(name);

@@ -58,7 +58,7 @@ try {
     assert.equal(await page.evaluate(()=>MenaEnglish.sportsFeature("Iran girl hailed over Tehran pitch invasion to hug player")),true);
     await page.goto(new URL("#method/freshness",base).href);
     await page.locator("#dataUpdateRows").waitFor();
-    assert.match(await page.locator("#dataUpdateRows").innerText(),/Last successful fetch/i);
+    assert.match(await page.locator("#dataUpdateRows").innerText(),/News wire\s+Last read/i);
     await page.goto(new URL("#scenarios?set=iran",base).href);
     await page.locator("#scCases .case").first().waitFor();
     assert.match(await page.locator("#scMethod").textContent(),bad?/unavailable/i:/automated judgments/i);

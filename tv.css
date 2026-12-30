@@ -12,7 +12,6 @@
 .tv-cover .btn:not(.tv-play) { background: transparent; color: #e9ece6; border-color: #6b7268; }
 .tv-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
 .tv-own { display: inline-block; padding: 2px 8px; border: 1px solid var(--line, #d8d9d5); border-radius: var(--radius,8px); font-size: var(--fs-sm,12px); color: var(--ink, #20221f); background: var(--panel2, #f7f7f5); }
-.tv-own-flag { border-color: var(--amber, #915000); color: var(--amber, #915000); font-weight: 600; }
 .tv-checked { font-variant-numeric: tabular-nums lining-nums; color: var(--mute, #555951); }
 .tv-checked.dated { color: var(--amber, #915000); }
 .tv-title { font-size: var(--fs-sm,12px); color: var(--mute, #555951); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
