@@ -26,6 +26,12 @@ test("keeps severe, recent stories, each incident once, with a link into the sit
   assert.ok(rows.every(row => row.href.startsWith("#event/")));
 });
 
+test("a ship attack that only UKMTO has reported is listed in plain words", () => {
+  const rows = pick([event("n", "UKMTO #300 · Attack · Southern Red Sea", 1, { theatre: "redsea", evidence: { status: "confirmed", official: true },
+    summary: { text: "UKMTO has received a report of an incident in the Jizan refinery, Saudi Arabia. A verified source reports a tanker has been struck." } })]);
+  assert.equal(rows[0].title, "Attack on a ship reported at the Jizan refinery, Saudi Arabia");
+});
+
 test("a material Gulf event leads, as on the page", () => {
   const rows = pick([event("a", "Clashes in Basra", 1, { theatre: "iraq" }),
     event("b", "Drones hit Ruwais refinery", 2, { theatre: "gulf", material: { gulf: true, kind: "gcc-security" } })]);
@@ -93,4 +99,6 @@ test("the main developments drop a plain repeat and never a second attack", () =
   assert.equal(main(["UKMTO #300 · Attack · Gulf of Oman"], ["Tanker struck off Fujairah", ["e0"]]), 1, "the map counts the notices once a newspaper reports the attack");
   assert.equal(main(["UKMTO #300 · Attack · Southern Red Sea"], ["Houthi drone downed near Riyadh as fighting intensifies"]), 2, "an attack nobody has reported yet is listed");
   assert.equal(main(["UKMTO #300 · Attack · Southern Red Sea"], ["UKMTO #299 · Attack · Strait of Hormuz"], ["UKMTO #301 · Advisory · Red Sea"]), 1, "only the newest");
+  assert.equal(main(["UKMTO #300 · Attack · Southern Red Sea"], ["Tanker struck by projectile in Red Sea near Jizan refinery"]), 1, "a newspaper has it");
+  assert.equal(main(["UKMTO #300 · Attack · Southern Red Sea"], ["Two crew die as tanker hit off Djibouti sinks"]), 2, "another ship, somewhere else");
 });
