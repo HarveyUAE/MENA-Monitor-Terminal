@@ -352,7 +352,6 @@ html.wide-view .inner { max-width: 2240px; }
 .corridor-status:is([data-status="Restricted"], [data-status="Closed"]) { color: var(--bad); }
 #countryNews { max-height: none; overflow: visible; }
 @media (max-width: 839px) { #countryNews { max-height: 24rem; overflow: auto; } }
-#layoutBtn[aria-expanded="true"] { color: var(--data); border-color: var(--data); }
 @media (max-width: 1199px) {
   .terminal-bar { gap: 0 8px; }
   .terminal-nav a { padding-inline: 8px; }

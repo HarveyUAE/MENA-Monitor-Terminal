@@ -66,7 +66,7 @@ try {
     // A link that leads to a hidden panel shows it for that visit and changes nothing.
     await open('#overview/brief');
     assert.ok((await panels(page)).includes('brief'));
-    assert.match(await page.locator('#todayArrange').innerText(), /Daily brief shows for this visit/);
+    assert.match(await page.locator('#todayArrange').innerText(), /^Hidden by you, but shown for this visit because a link led here: Daily brief\./);
     await page.evaluate(() => { location.hash = '#overview'; });
     await page.waitForFunction(() => getComputedStyle(document.getElementById('todayBrief')).display === 'none');
     // Show all keeps the order; Reset goes back to the usual page and leaves nothing behind.
@@ -75,6 +75,19 @@ try {
     await page.locator('#todayArrange [data-arrange=reset]').click();
     assert.deepEqual(await panels(page), USUAL);
     assert.equal(await stored(page), null);
+    // A slip on either link is taken back right there.
+    await page.locator('#todayArrange [data-arrange=undo]').click();
+    assert.deepEqual(await panels(page), ['deck', 'next', 'prices', 'changes', 'elsewhere', 'sanctions', 'brief', 'watch']);
+    await page.locator('#todayArrange [data-arrange=reset]').click();
+    assert.equal(await stored(page), null);
+    // Opened from Views, the list gives the focus back at the top of the page and not at its foot.
+    if (width > 600) {
+      await page.evaluate(() => scrollTo(0, 0));
+      await page.locator('#openViews').click(); await page.locator('#svArrange').click();
+      await page.locator('dialog.arrange').waitFor(); await page.keyboard.press('Escape');
+      await page.locator('dialog.arrange').waitFor({state: 'hidden'});
+      assert.ok(await page.evaluate(() => scrollY < 200), 'the page stays where the reader was');
+    }
 
     // What cannot be read is no order; what is not known is left out; what is new takes its usual place and says so.
     for (const bad of ['{', '[]', '"x"', '{"order":"prices"}', '{"order":["nothing"]}', 'null']) {
@@ -96,4 +109,12 @@ try {
     console.log('Arrange panels passed at', width);
     await page.close();
   }
+  // A tablet is wide and still worked by thumb.
+  const tablet = await (await browser.newContext({viewport: {width: 820, height: 600}, hasTouch: true, isMobile: true})).newPage();
+  await tablet.route(u => u.origin !== base.origin, r => r.abort());
+  await tablet.goto(base.href); await tablet.locator('#gnStates li').first().waitFor();
+  await tablet.evaluate(() => window.MenaToday.open());
+  assert.deepEqual(await tablet.locator('.arrange button').evaluateAll(all => all.filter(b => Math.min(b.getBoundingClientRect().height, b.getBoundingClientRect().width) < 43.5).map(b => b.textContent)), [], 'thumb-sized controls');
+  const undoBox = await tablet.locator('.arrange [data-do=undo]').boundingBox();
+  assert.ok(undoBox.y + undoBox.height <= 600, 'Undo stays in sight on a short screen');
 } finally { await browser.close(); }

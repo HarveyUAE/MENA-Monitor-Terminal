@@ -101,4 +101,14 @@ test("the main developments drop a plain repeat and never a second attack", () =
   assert.equal(main(["UKMTO #300 · Attack · Southern Red Sea"], ["UKMTO #299 · Attack · Strait of Hormuz"], ["UKMTO #301 · Advisory · Red Sea"]), 1, "only the newest");
   assert.equal(main(["UKMTO #300 · Attack · Southern Red Sea"], ["Tanker struck by projectile in Red Sea near Jizan refinery"]), 1, "a newspaper has it");
   assert.equal(main(["UKMTO #300 · Attack · Southern Red Sea"], ["Two crew die as tanker hit off Djibouti sinks"]), 2, "another ship, somewhere else");
+  // What is listed beside a notice from two hours ago in the Strait of Hormuz.
+  const beside = (title, first, extra = {}, notice = 2) => events.main([{ title, theatre: "hormuz", eventId: "p", key: "p", first: new Date(Date.now() - first * hour).toISOString(), last: new Date().toISOString(), severity: 4, ...extra },
+    { title: "UKMTO #300 · Attack · Strait of Hormuz", theatre: "hormuz", eventId: "n", key: "n", first: new Date(Date.now() - notice * hour).toISOString(), last: new Date(Date.now() - notice * hour).toISOString(), severity: 4 }], 10).length;
+  assert.equal(beside("Tanker struck by projectile in Strait of Hormuz", 1), 1, "a newspaper has it");
+  assert.equal(beside("Tanker struck by projectile in Strait of Hormuz", 2.5), 1, "a newspaper had it just before the notice");
+  assert.equal(beside("Qatari gas carrier struck in Strait of Hormuz", 20), 2, "an older attack, published again");
+  assert.equal(beside("Qatari gas carrier struck in Strait of Hormuz", 20, { relatedEvents: ["n"] }), 2, "linked, but older");
+  assert.equal(beside("Oil prices dip despite Gulf tanker attacks", 1), 2, "a market report");
+  assert.equal(beside("US aircraft carrier hits Iranian missile sites near Hormuz", 1), 2, "not a merchant ship");
+  assert.equal(beside("Oil prices dip despite Gulf tanker attacks", 1, {}, 7), 1, "after six hours the map alone counts it");
 });

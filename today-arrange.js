@@ -3,22 +3,25 @@
 (function () {
   "use strict";
   var T = window.MenaToday; if (!T) return;
-  var NAMES = {deck: "Getting through, who it reaches, ports and cost", prices: "Market prices", changes: "What changed", next: "Coming up",
+  var NAMES = {deck: "Strait panels", prices: "Market prices", changes: "What changed", next: "Coming up",
     elsewhere: "Elsewhere in the region", sanctions: "New sanctions listings", brief: "Daily brief", watch: "Situations you follow"};
-  var foot = document.getElementById("todayArrange"), dlg, undo = [];
+  var foot = document.getElementById("todayArrange"), dlg, undo = [], regret = false, from, seen;
+  var HOLDS = {deck: "getting through, who it reaches, ports, costs"};   // a name that no heading on the page carries says what it holds
   var words = function (names) { return names.length < 2 ? names.join("") : names.slice(0, -1).join(", ") + " and " + names[names.length - 1]; };
   var now = function () { return T.get() || {order: T.IDS.slice(), hidden: [], fresh: []}; };
 
   /* The line under the panels says what is hidden, so that nobody takes an arranged page for the whole of it. It prints with the page. */
   function line() {
     if (!foot) return;
-    var own = T.get(), hidden = own ? own.hidden : [], shown = T.visiting(), text = hidden.length ? "Hidden by you: " + words(hidden.map(function (id) { return NAMES[id]; })) + "." + (shown ? " " + NAMES[shown] + " shows for this visit, because a link led to it." : "") : own ? "The panels are in your own order." : "";
-    foot.innerHTML = "<span></span>" + (hidden.length ? '<button type="button" data-arrange="all">Show all</button>' : own ? '<button type="button" data-arrange="reset">Reset</button>' : "") + '<button type="button" data-arrange="open" aria-haspopup="dialog">Arrange panels</button>';
+    var own = T.get(), shown = T.visiting(), hidden = own ? own.hidden.filter(function (id) { return id !== shown; }) : [];
+    foot.innerHTML = "<span></span>" + (regret && undo.length ? '<button type="button" data-arrange="undo">Undo</button>' : "") + (own && own.hidden.length ? '<button type="button" data-arrange="all">Show all</button>' : own ? '<button type="button" data-arrange="reset">Reset</button>' : "") + '<button type="button" data-arrange="open" aria-haspopup="dialog">Arrange panels</button>';
+    var text = (hidden.length ? "Hidden by you: " + words(hidden.map(function (id) { return NAMES[id]; })) + "." : "") + (shown ? (hidden.length ? " Also hidden" : "Hidden by you") + ", but shown for this visit because a link led here: " + NAMES[shown] + "." : "");
     foot.firstChild.textContent = text;
   }
-  function save(next, said, keep) {
+  function save(next, said, keep, atFoot) {
+    regret = !!atFoot;   // a slip on one of the links under the panels is taken back right there
     if (!keep) { undo.push(T.get()); if (undo.length > 30) undo.shift(); }
-    var kept = T.set(next); line();
+    var kept = T.set(next); seen = JSON.stringify(T.get()); line();
     if (dlg) { list(); tell(said + (kept ? "" : " This browser does not keep it for your next visit.")); }
   }
   function tell(text) { dlg.querySelector("[role=status]").textContent = text; }
@@ -27,7 +30,7 @@
     var state = now(), at = document.activeElement, row = at && at.closest && at.closest("[data-id]"), key = row && dlg.contains(row) && [row.dataset.id, at.dataset.do];
     dlg.querySelector("ol").innerHTML = state.order.map(function (id, i) {
       var name = NAMES[id], off = state.hidden.indexOf(id) >= 0, fresh = state.fresh.indexOf(id) >= 0;
-      return '<li data-id="' + id + '"' + (off ? ' class="is-off"' : "") + '><span>' + name + (off ? "<small>Hidden</small>" : id === "watch" && document.getElementById("todayWatchCard").hidden ? "<small>Shows once you follow one</small>" : fresh ? "<small>New</small>" : "") + "</span>" +
+      return '<li data-id="' + id + '"' + (off ? ' class="is-off"' : "") + '><span>' + name + (HOLDS[id] ? "<small>" + HOLDS[id] + "</small>" : "") + (off ? "<small>Hidden</small>" : id === "watch" && document.getElementById("todayWatchCard").hidden ? "<small>Shows once you follow one</small>" : fresh ? "<small>New</small>" : "") + "</span>" +
         '<button type="button" data-do="up" aria-label="Move ' + name + ' up"' + (i ? "" : ' aria-disabled="true"') + '>\u2191</button><button type="button" data-do="down" aria-label="Move ' + name + ' down"' + (i < state.order.length - 1 ? "" : ' aria-disabled="true"') + '>\u2193</button>' +
         '<button type="button" data-do="show" aria-label="' + (off ? "Show " : "Hide ") + name + '">' + (off ? "Show" : "Hide") + "</button></li>";
     }).join("");
@@ -57,15 +60,18 @@
         '<div class="overlay-body"><p>The headline, the map, the risk levels, the main developments and What could happen next stay first. Everything under them is yours to order or hide. Kept in this browser only.</p><ol></ol>' +
         '<div class="arrange-foot"><p role="status"></p><button type="button" class="btn sm" data-do="undo">Undo</button><button type="button" class="btn sm" data-do="reset">Reset</button></div></div>';
       document.body.appendChild(dlg); dlg.addEventListener("click", act);
-      dlg.addEventListener("close", function () { var b = foot && foot.querySelector("[data-arrange=open]"); if (b && b.getClientRects().length) b.focus(); });
+      // Back to where the reader opened it: the link under the panels, which is drawn anew after a change, or the button at the top.
+      dlg.addEventListener("close", function () { var b = from && from.isConnected ? from : foot && foot.querySelector("[data-arrange=open]"); if (b && b.getClientRects().length) b.focus(); });
     }
-    undo = []; list(); tell(""); if (!dlg.open) dlg.showModal();
+    from = document.activeElement; regret = false; list(); tell(""); if (!dlg.open) dlg.showModal();
   }
   if (foot) foot.addEventListener("click", function (e) {
     var b = e.target.closest("[data-arrange]"), what = b && b.dataset.arrange, own = T.get(); if (!what) return;
     if (what === "open") { open(); return; }
-    save(what === "all" ? {order: own.order, hidden: []} : null, ""); foot.querySelector("[data-arrange=open]").focus();
+    if (what === "undo") save(undo.pop(), "", true); else save(what === "all" ? {order: own.order, hidden: []} : null, "", false, true);
+    foot.querySelector("[data-arrange=open]").focus();
   });
-  document.addEventListener("mena:today-arranged", line);
-  T.open = open; line();
+  // Another page, or another tab: what was undone here no longer fits a layout that changed there.
+  document.addEventListener("mena:today-arranged", function () { var is = JSON.stringify(T.get()); if (is !== seen) undo = []; seen = is; regret = false; line(); });
+  T.open = open; seen = JSON.stringify(T.get()); line();
 })();

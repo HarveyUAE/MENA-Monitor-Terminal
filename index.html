@@ -96,7 +96,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <meta name="mena-worker" content="https://mena-desk.mena-terminal.workers.dev">
 <meta name="mena-turnstile" content="">
 <!-- styles: situation.css map.css base.css terminal.css overlays.css reading.css theatre-guides.css changes.css tv.css compact.css news-nav.css story.css markets.css workspace.css news.css today-dense.css today-hub.css edition.css edition-today.css edition-news.css edition-analysis.css navigation-refine.css pulse.css redesign-news.css redesign-reader.css today-layout.css today-glance.css design-system.css compact-pages.css today-lead.css analysis-pages.css -->
-<link rel="stylesheet" href="site.css?v=b3114963">
+<link rel="stylesheet" href="site.css?v=e9df0519">
 <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -255,7 +255,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
       fresh.forEach(function(id){var before=IDS.slice(0,IDS.indexOf(id)).reverse().find(function(x){return order.indexOf(x)>=0});order.splice(before?order.indexOf(before)+1:0,0,id)});
       return hidden.length||order.join()!==IDS.join()?{order:order,hidden:hidden,fresh:fresh}:null;
     }
-    function get(){try{var s=localStorage.getItem(KEY);return s===null?tidy(memory):tidy(JSON.parse(s))}catch(e){return tidy(memory)}}
+    function get(){if(memory)return tidy(memory.kept);try{return tidy(JSON.parse(localStorage.getItem(KEY)))}catch(e){return null}}   // memory: what this browser would not store
     function visiting(){var own=get(),m=/^#overview\/([a-z]+)/.exec(location.hash);return own&&m&&own.hidden.indexOf(m[1])>=0?m[1]:""}
     function apply(){
       var own=get(),guest=visiting(),order=own?own.order:IDS.slice(1),half=[];
@@ -271,12 +271,12 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
       order.forEach(function(id){if(el(id).hasAttribute("data-away"))return;if(WIDE.indexOf(id)>=0){close();el(id).dataset.fit="full"}else half.push(id)});close();
     }
     function set(v){
-      var next=tidy(v),kept=true;memory=next;
-      try{if(next)localStorage.setItem(KEY,JSON.stringify({v:1,order:next.order,hidden:next.hidden}));else localStorage.removeItem(KEY)}catch(e){kept=false}
+      var next=tidy(v),kept=true;memory=null;
+      try{if(next)localStorage.setItem(KEY,JSON.stringify({v:1,order:next.order,hidden:next.hidden}));else localStorage.removeItem(KEY)}catch(e){kept=false;memory={kept:next}}
       apply();return kept;
     }
     var again=function(){apply();document.dispatchEvent(new Event("mena:today-arranged"))};
-    addEventListener("hashchange",again);addEventListener("storage",function(e){if(e.key===KEY||e.key===null)again()});
+    addEventListener("hashchange",again);addEventListener("storage",function(e){if(e.key===KEY||e.key===null){memory=null;again()}});
     apply();return {IDS:IDS,get:get,set:set,visiting:visiting};
   })()</script>
   <p class="gn-arrange" id="todayArrange"></p>
@@ -978,8 +978,8 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <link rel="preload" href="taxonomy.js?v=11ff3a3f" as="script">
 <link rel="preload" href="terminal-flow.js?v=9fe829bb" as="script">
 <link rel="preload" href="english-coverage.js?v=8c613f1a" as="script">
-<link rel="preload" href="changes.js?v=063c062d" as="script">
-<link rel="preload" href="events.js?v=4fc618af" as="script">
+<link rel="preload" href="changes.js?v=70518aee" as="script">
+<link rel="preload" href="events.js?v=06518a6a" as="script">
 <link rel="preload" href="implications.js?v=041639d7" as="script">
 <link rel="preload" href="tv.js?v=45629bbe" as="script">
 <link rel="preload" href="exposure.js?v=36feefec" as="script">
@@ -1018,11 +1018,11 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <link rel="preload" href="map.js?v=0fe5cd99" as="script">
 <link rel="preload" href="today-hub.js?v=e02ac4f4" as="script">
 <link rel="preload" href="page-answers.js?v=a80816d3" as="script">
-<link rel="preload" href="today-more.js?v=41915ff3" as="script">
-<link rel="preload" href="today-arrange.js?v=061a7370" as="script">
+<link rel="preload" href="today-more.js?v=4735a063" as="script">
+<link rel="preload" href="today-arrange.js?v=2f1b42e6" as="script">
 <link rel="preload" href="start-view.js?v=4b194a01" as="script">
 <link rel="preload" href="situation-map.js?v=ecc0688f" as="script">
-<link rel="preload" href="situation-now.js?v=b8d9ab0f" as="script">
+<link rel="preload" href="situation-now.js?v=e6d18450" as="script">
 <link rel="preload" href="signals.js?v=331ef721" as="script">
 <link rel="preload" href="official.js?v=d0e1d339" as="script">
 <link rel="preload" href="mobile-nav.js?v=1f9fbcd8" as="script">
@@ -1043,8 +1043,8 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <script src="taxonomy.js?v=11ff3a3f"></script>
 <script src="terminal-flow.js?v=9fe829bb"></script>
 <script src="english-coverage.js?v=8c613f1a"></script>
-<script src="changes.js?v=063c062d" defer onerror="this.remove()"></script>
-<script src="events.js?v=4fc618af" defer onerror="this.remove()"></script>
+<script src="changes.js?v=70518aee" defer onerror="this.remove()"></script>
+<script src="events.js?v=06518a6a" defer onerror="this.remove()"></script>
 <script src="implications.js?v=041639d7" defer onerror="this.remove()"></script>
 <script src="tv.js?v=45629bbe" defer onerror="this.remove()"></script>
 <script src="exposure.js?v=36feefec" defer onerror="this.remove()"></script>
@@ -1083,11 +1083,11 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <script src="map.js?v=0fe5cd99"></script>
 <script src="today-hub.js?v=e02ac4f4"></script>
 <script src="page-answers.js?v=a80816d3"></script>
-<script src="today-more.js?v=41915ff3"></script>
-<script src="today-arrange.js?v=061a7370" defer></script>
+<script src="today-more.js?v=4735a063"></script>
+<script src="today-arrange.js?v=2f1b42e6" defer></script>
 <script src="start-view.js?v=4b194a01" defer onerror="this.remove()"></script>
 <script src="situation-map.js?v=ecc0688f" defer></script>
-<script src="situation-now.js?v=b8d9ab0f" defer></script>
+<script src="situation-now.js?v=e6d18450" defer></script>
 <script src="signals.js?v=331ef721" defer></script>
 <script src="official.js?v=d0e1d339" defer></script>
 <script src="mobile-nav.js?v=1f9fbcd8" defer onerror="this.remove()"></script>
@@ -5098,7 +5098,7 @@ async function loadSiteSnapshots(checkRaw=true,withContext=true,essentialsOnly=f
   if(top)siteTop=top;
   if(withContext&&!essentialsOnly)aiBriefRead=aiBrief?.version===2;   // the last try counts, not one from hours ago
   const withBrief=withTopBrief(siteFeed?.newsEvidenceSchema===2?withWireBrief(withAiBrief(base,siteAiBrief)):withAiBrief(base,siteAiBrief),siteTop,aiBriefRead);
-  if(withBrief?.cols&&differs(withBrief,siteDesk))siteDesk=withBrief;
+  if(withBrief?.cols&&differs(withBrief,siteDesk)){siteDesk=withBrief;renderEvents()}   // the calendar also lists dates from this file
   renderOverviewChanges();
   return siteCollections();
 }

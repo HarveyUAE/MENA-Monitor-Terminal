@@ -658,8 +658,13 @@ def countries(old, reports, models, now, kept=None, selection=None):
     return out
 
 
+SOUTH_SUDAN_ONLY = re.compile(r"^(?!.*(?<!South )(?<!South-)\bSudan).*\bSouth[ -]Sudan", re.I)
+
+
 def newest(rows):
-    """The latest report that can stand alone, as a line that names its publisher."""
+    """The latest report that can stand alone, as a line that names its publisher. The Sudan file also holds South Sudan, and a
+    headline about South Sudan alone would explain Sudan's level with the wrong country."""
+    rows = [r for r in rows if not SOUTH_SUDAN_ONLY.search(r["title"])] or rows
     row = max([r for r in rows if not levels.is_estimate(r)] or rows, key=lambda r: (levels.strong(r), r["publishedAt"]))
     return f"{row['publisher']}: {row['title']}"
 
