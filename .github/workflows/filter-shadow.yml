@@ -1,0 +1,47 @@
+name: News filter trial
+# One week, then it stops by itself. Read-only for the site: see docs/FILTER-TRIAL.md.
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/filter-shadow.yml', 'scripts/filter_shadow.py']
+  schedule:
+    - cron: '52 */4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+concurrency:
+  group: news-filter-trial
+  cancel-in-progress: false
+
+jobs:
+  compare:
+    if: github.ref == 'refs/heads/main' && vars.FILTER_SHADOW_DISABLED != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      AI_DAILY_USD: ${{ vars.AI_DAILY_USD || '3' }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: main
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+      - name: Ask Gemini Decision 2 about kept and dropped reports
+        env:
+          AI_BUDGET_SECONDS: "600"  # for reading the feeds and asking the model
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          MENA_HELD_NEWS_URLS: ${{ secrets.MENA_HELD_NEWS_URLS }}
+        run: python scripts/filter_shadow.py
+      - name: Save the comparison
+        if: always()
+        run: |
+          for file in data/ai-usage/filter_shadow.json data/filter-shadow.json; do
+            if test -f "$file"; then git add "$file"; fi
+          done
+          if git diff --cached --quiet; then echo "Nothing to save."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Record news filter trial"
+          bash scripts/publish_snapshot.sh
