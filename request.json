@@ -1,69 +1,39 @@
 {
  "shots": [
   {
-   "hash": "situation",
+   "hash": "method/freshness",
    "w": 1440,
-   "name": "news-timeline-1440"
+   "name": "method-freshness-1440",
+   "wait": 6000
   },
   {
-   "hash": "situation",
+   "hash": "method/freshness",
    "w": 390,
-   "name": "news-timeline-390"
+   "name": "method-freshness-390",
+   "wait": 6000
   },
   {
-   "hash": "countries",
+   "hash": "wires/wire",
    "w": 1440,
-   "name": "country-data-1440"
+   "name": "news-wire-1440"
   },
   {
-   "hash": "countries",
+   "hash": "wires/wire",
    "w": 390,
-   "name": "country-data-390"
+   "name": "news-wire-390"
   },
   {
-   "hash": "countries",
+   "hash": "map",
    "w": 1440,
-   "name": "country-gulf-1440",
-   "js": "(()=>{const m=document.getElementById('countryMode');m.value='economy';m.dispatchEvent(new Event('change',{bubbles:true}));document.querySelector('#blocs [data-b=Gulf]').click();return document.getElementById('countryHeading').textContent})()"
-  },
-  {
-   "hash": "wires/stories",
-   "w": 1440,
-   "name": "news-stories-1440"
-  },
-  {
-   "hash": "wires/stories",
-   "w": 390,
-   "name": "news-stories-390"
-  },
-  {
-   "hash": "tv",
-   "w": 1440,
-   "name": "live-tv-1440"
-  },
-  {
-   "hash": "tv",
-   "w": 390,
-   "name": "live-tv-390"
-  },
-  {
-   "hash": "overview",
-   "w": 1440,
-   "name": "today-1440"
-  },
-  {
-   "hash": "overview",
-   "w": 390,
-   "name": "today-390"
+   "name": "map-1440"
   }
  ],
  "smokes": [
-  "data_health_smoke",
-  "today_explorer_smoke",
   "assessment_smoke",
-  "countries_smoke",
-  "incident_positions_smoke"
+  "evidence_scope_smoke",
+  "wire_controls_smoke",
+  "explanations_smoke"
  ],
  "ref": "claude/last-tabs",
- "id": "1798605742"
+ "id": "1798605887"
 }
