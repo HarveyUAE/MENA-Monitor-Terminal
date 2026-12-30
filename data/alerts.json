@@ -1,6 +1,211 @@
 {
- "generated": "2026-12-30T14:46:01Z",
+ "generated": "2026-12-30T15:01:09Z",
  "alerts": [
+  {
+   "key": "16eaaea256",
+   "eventId": "b588991e13",
+   "title": "Vessel Hit by Unknown Projectile off UAE Coast",
+   "theatre": "hormuz",
+   "tag": "Conflict",
+   "countries": [
+    "AE",
+    "GB"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Associated Press",
+     "Jordan News"
+    ],
+    "outlets": 3,
+    "origins": 1,
+    "independentCount": 3,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 3 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-30T11:39:00Z",
+   "updated": "2026-12-30T15:00:01Z",
+   "url": "https://www.jordannews.jo/Section-20/Middle%20East/Vessel-Hit-by-Unknown-Projectile-off-UAE-Coast-60656"
+  },
+  {
+   "key": "05af4d23ab",
+   "eventId": "05af4d23ab",
+   "title": "Yemeni army launches 1.3K+ operations against Houthis",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "YE"
+   ],
+   "severity": 1,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Shafaq News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-30T14:31:01Z",
+   "updated": "2026-12-30T14:57:39Z",
+   "url": "https://shafaq.com/en/Middle-East/Yemeni-army-launches-1-3K-operations-against-Houthis"
+  },
+  {
+   "key": "c356b576f0",
+   "eventId": "c356b576f0",
+   "title": "IDF strikes bus smuggling Hezbollah weapons between Syria, Lebanon near Tripoli",
+   "theatre": "lebanon",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "LB",
+    "LY",
+    "SY"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Jerusalem Post",
+     "The Times of Israel"
+    ],
+    "outlets": 3,
+    "origins": 0,
+    "independentCount": 3,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 3 newsrooms"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-30T14:48:44Z",
+   "updated": "2026-12-30T14:56:21Z",
+   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBsR0ZiQ3ZmeVJPZnVFYVFSM21Ka0lnT0lMUWhPSDZhdDRVTUt0Ym5idkFKSmJVc003VEwzbUFaQnVrQUNCMmtCNFF3WkdyTHBKbnVuQy02TDBRUC1vV256TzZpaGJ6UnlLdVpDOW1R?oc=5"
+  },
+  {
+   "key": "db9896b8c0",
+   "eventId": "db9896b8c0",
+   "title": "Israeli strike said to target bus in northern Lebanon",
+   "theatre": "lebanon",
+   "tag": "Conflict",
+   "countries": [
+    "LB",
+    "IL"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Times of Israel",
+     "Arab News"
+    ],
+    "outlets": 3,
+    "origins": 0,
+    "speaker": "Israeli strike",
+    "independentCount": 3,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to Israeli strike, not independently confirmed"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-30T14:36:53Z",
+   "updated": "2026-12-30T14:53:42Z",
+   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQamtjSUtoTnlxOHhZUlJ2c0R2RnRsVFN3Nm5pUndBbjdlZW1HLW5TNmZMOWVXX1lDZ0tkZ2xiYW5UT0pXV3BFOThlU1kwNVFvNWlMV1RzbXlaNVdmR2FXRm9DYWlpeWJLZXJSUFJSMC0yNVZVdGk5MTd6UjkySXdyZG5aRjljLU15dF85VUdvLUVpWHNLQXR1aDR0a1FLamdl?oc=5"
+  },
+  {
+   "key": "586a734eaa",
+   "eventId": "586a734eaa",
+   "title": "Houthis kill 27 civilians, injure 180 in Yemen’s Taiz in 1 week: Rights group",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "Rights group",
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "State media only",
+    "contestChecked": true,
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "developing",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-30T14:17:42Z",
+   "updated": "2026-12-30T14:52:20Z",
+   "url": "https://www.aa.com.tr/en/middle-east/houthis-kill-27-civilians-injure-180-in-yemen-s-taiz-in-1-week-rights-group/4175957"
+  },
+  {
+   "key": "8928dca48f",
+   "eventId": "8928dca48f",
+   "title": "Tanker hit at Saudi Arabian port",
+   "theatre": "redsea",
+   "tag": "Shipping",
+   "countries": [
+    "SA",
+    "GB",
+    "YE",
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 11,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "France 24",
+     "The National"
+    ],
+    "outlets": 13,
+    "origins": 1,
+    "independentCount": 11,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 11 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-30T03:57:00Z",
+   "updated": "2026-12-30T14:51:17Z",
+   "url": "https://www.france24.com/en/tanker-hit-at-saudi-arabian-port"
+  },
   {
    "key": "a72b7c1f63",
    "eventId": "a72b7c1f63",
@@ -33,41 +238,6 @@
    "first": "2026-12-30T14:40:55Z",
    "updated": "2026-12-30T14:40:55Z",
    "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNejdsYUdielFJaUpSZ0toNXpZeVFmanlUYXYtM3hzMm5GMnF3UGthYkxpMEdKQjRrSzRsR09Uc0N6VWNhNFV4UzhiWk9EcGMzYWpyZ1JjWk1iWm9zcnk2TEJETk5JaFlUM3d2RC1TUE5jcHR5UTl3WUZqQklLZmhEcDFQeHNtekZ6OC1QbUhhZUsyelJFU3FrdEZFcF9XVHpMQUtHVnNMTTNJajV3N0lEVnN0RQ?oc=5"
-  },
-  {
-   "key": "db9896b8c0",
-   "eventId": "db9896b8c0",
-   "title": "Israeli strike said to target bus in northern Lebanon",
-   "theatre": "lebanon",
-   "tag": "Conflict",
-   "countries": [
-    "LB",
-    "IL"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Times of Israel",
-     "Ynetnews"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "speaker": "Israeli strike",
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to Israeli strike, not independently confirmed"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-30T14:36:53Z",
-   "updated": "2026-12-30T14:40:55Z",
-   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQamtjSUtoTnlxOHhZUlJ2c0R2RnRsVFN3Nm5pUndBbjdlZW1HLW5TNmZMOWVXX1lDZ0tkZ2xiYW5UT0pXV3BFOThlU1kwNVFvNWlMV1RzbXlaNVdmR2FXRm9DYWlpeWJLZXJSUFJSMC0yNVZVdGk5MTd6UjkySXdyZG5aRjljLU15dF85VUdvLUVpWHNLQXR1aDR0a1FLamdl?oc=5"
   },
   {
    "key": "2ded9d4c21",
@@ -106,36 +276,36 @@
    "url": "https://splash247.com/houthis-demand-evacuation-of-saudi-red-sea-ports/"
   },
   {
-   "key": "586a734eaa",
-   "eventId": "586a734eaa",
-   "title": "Houthis kill 27 civilians, injure 180 in Yemen’s Taiz in 1 week: Rights group",
-   "theatre": "redsea",
+   "key": "370d96b11c",
+   "eventId": "babccfb884",
+   "title": "RSF steps up offensive with drone attacks in eastern and southern Sudan",
+   "theatre": "sudan",
    "tag": "Conflict",
    "countries": [
-    "YE"
+    "SD"
    ],
-   "severity": 4,
+   "severity": 3,
    "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
     "official": false,
-    "confirmers": [],
+    "confirmers": [
+     "The National"
+    ],
     "outlets": 1,
     "origins": 0,
-    "speaker": "Rights group",
-    "independentCount": 0,
+    "independentCount": 1,
     "provenance": true,
-    "sourceScope": "State media only",
     "contestChecked": true,
-    "label": "Unverified claim · State media only"
+    "label": "One eligible newsroom"
    },
    "phase": "breaking",
-   "reason": "severity",
+   "reason": "breaking",
    "label": "",
-   "first": "2026-12-30T14:17:42Z",
-   "updated": "2026-12-30T14:17:42Z",
-   "url": "https://www.aa.com.tr/en/middle-east/houthis-kill-27-civilians-injure-180-in-yemen-s-taiz-in-1-week-rights-group/4175957"
+   "first": "2026-12-30T14:21:44Z",
+   "updated": "2026-12-30T14:21:44Z",
+   "url": "https://www.thenationalnews.com/news/mena/2026/12/30/rsf-steps-up-offensive-with-drone-attacks-in-eastern-and-southern-sudan/"
   },
   {
    "key": "1c11518677",
@@ -331,6 +501,38 @@
    "first": "2026-12-30T13:58:07Z",
    "updated": "2026-12-30T13:58:07Z",
    "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPSF8zMFBwRVlFMVFjR3RWb1d1MVhRYnpEbjNUYVNDeVY3eHdSaFI3WXpBc2hRSjVjMGM0eXQ2OXpMRTdILTJ6dVpDZzRkcTF2bHpVUUZiWVVfOVRwR0d2d3I3b0dTRUVWYzh6SGw4bHN0bHBnRXRQTTBfLTVXRVg0SFQ3NlAyM0NoTklLa1pUMjRiRHJsNDloeU5uQ3VIZVgzSDRtWC1QUGFaUUVPMUo2RFBCTE5LUmM?oc=5"
+  },
+  {
+   "key": "192f025f82",
+   "eventId": "192f025f82",
+   "title": "Suspected pirates seize fishing vessel off Somalia",
+   "theatre": "nile",
+   "tag": "Shipping",
+   "countries": [
+    "SO"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Lloyd's List"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-30T13:47:29Z",
+   "updated": "2026-12-30T13:47:29Z",
+   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQLV9hRERjYzdHbWhZUzAzR1RTTW5nS3JZdnRyWENWQ2hYZWFMQnF3TVotc1BrNEZVbjVHVDB3QkxfSFc1R2tSSjN2ZTMzQlFDRGlYdl84NW01b3I1TzBOQVI2b0pBS0pweWxPVjl1VVJsQkFTSFJkMTZhajZhMVJITkRfRXJPOFlrQnhnYnctNjY?oc=5"
   },
   {
    "key": "43f76454bf",
@@ -674,19 +876,19 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 5,
+    "newsrooms": 7,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Khaleej Times",
-     "Asharq Al-Awsat"
+     "The National"
     ],
-    "outlets": 6,
+    "outlets": 8,
     "origins": 0,
-    "independentCount": 5,
+    "independentCount": 7,
     "provenance": true,
     "contestChecked": true,
-    "label": "Corroborated by 5 newsrooms"
+    "label": "Corroborated by 7 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
@@ -694,135 +896,6 @@
    "first": "2026-12-29T23:18:30Z",
    "updated": "2026-12-30T13:00:00Z",
    "url": "https://english.aawsat.com/node/5358346"
-  },
-  {
-   "key": "759897f9ac",
-   "eventId": "759897f9ac",
-   "title": "Israeli fire kills Palestinian, injures another in latest Gaza ceasefire violations",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "State media only",
-    "contestChecked": true,
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "breaking",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-30T12:56:38Z",
-   "updated": "2026-12-30T12:56:38Z",
-   "url": "https://www.aa.com.tr/en/middle-east/israeli-fire-kills-palestinian-injures-another-in-latest-gaza-ceasefire-violations/4175861"
-  },
-  {
-   "key": "8dc5e23c29",
-   "eventId": "8dc5e23c29",
-   "title": "Saudi Arabia stocks higher at close of trade; Tadawul All Share up 0.18%",
-   "theatre": "gulf",
-   "tag": "Markets",
-   "countries": [
-    "SA"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Investing.com"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-30T12:56:15Z",
-   "updated": "2026-12-30T12:56:15Z",
-   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOdHVOcmt3SDA4LTM3WXlmRDVPbXhaMWtnNjE0Y3J5VV9OUUNxNW1HZEZxNl9lU25paENWN1lYOGpfUFppaGt5T25TZ1V0WkZxSmFoSTlDd1NPaHZWLWFVaF93S2t3Z3B6c3RHT2JaeFh2UjBZVEZYb01SOHpTeGlQSnpIS3J3b21TcVB4c2EyR2UxWWFFSF9zejdPenFQOTZTaGtKamRjSGNzaklQa25LY3c2dnB4QzJBdGJ6NXpQdjlJcldI?oc=5"
-  },
-  {
-   "key": "50d159f5a9",
-   "eventId": "50d159f5a9",
-   "title": "Travel leads Saudi services exports that reach SR59 billion in Q3 2026",
-   "theatre": "gulf",
-   "tag": "Markets",
-   "countries": [
-    "SA"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Saudi Gazette"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-30T12:55:23Z",
-   "updated": "2026-12-30T12:55:23Z",
-   "url": "https://saudigazette.com.sa/article/667329/saudi-arabia/travel-leads-saudi-services-exports-that-reach-sr59-billion-in-q3-2026"
-  },
-  {
-   "key": "ed4a2fc307",
-   "eventId": "ed4a2fc307",
-   "title": "IRGC boasts Mossad network busted, as rights group warns arrests targeted regime protesters",
-   "theatre": "iran",
-   "tag": "Politics",
-   "countries": [
-    "IL",
-    "IR"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Jerusalem Post"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-30T12:51:13Z",
-   "updated": "2026-12-30T12:51:13Z",
-   "url": "https://www.jpost.com/middle-east/iran-news/article-919825"
   },
   {
    "key": "c90ea4df88",
@@ -859,75 +932,6 @@
    "first": "2026-12-30T08:48:00Z",
    "updated": "2026-12-30T12:46:28Z",
    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNcEVYVnF4c0sxQ3FGY0dnUGtWM0lBby1RTXV2cHhnNkFld2R5Ym1mQzR3d05TN3RPMFdOSEpSYzVnYktJemhEbzFOcXIydFF2TEVKdk1CekpHdy0xUGRtMHZVNDlWeWc4RW1RZ20wLVRuMC13a21Kb0Q4UmpqM0FxOGRvWG9NUFlVU0JQdzc5Rm42d3E5M19naTRqbTRTVG5LM290cU1PQkVRYUNramdsZ21EMmJKd9IBWkFVX3lxTE92OFRrR2t0Skd4NXIzSUZVUWFKdzlwbzhjMjA2UW9WZDNQUWh6WmZsWXJWbVJhR00ySUFRWTk0RG5JQURfUmJFVkVSUm5KWFMxWFFSeTV6Zm5mZw?oc=5"
-  },
-  {
-   "key": "16eaaea256",
-   "eventId": "b588991e13",
-   "title": "Vessel catches fire after strike off UAE",
-   "theatre": "gulf",
-   "tag": "Conflict",
-   "countries": [
-    "AE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Associated Press",
-     "Naharnet"
-    ],
-    "outlets": 2,
-    "origins": 1,
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 2 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-30T11:39:00Z",
-   "updated": "2026-12-30T12:24:00Z",
-   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOWnBwTVpqbHNWa2I4SVNXMGVMRXR3WVJSUmNrWkdjTmMzSjhTR2lrRGZuaVp2X1VoOFFZYUZ5dUFKcXJPMXp6QURaaTRNcDRUczRMeGhVdHlvY2VGSFZZVW1remZZMFptQkhZV2FQTUFLNHppVlZsMEM5U2p4bXpGYmg0U0pxMUpNdFZj?oc=5"
-  },
-  {
-   "key": "a3fd2541cf",
-   "eventId": "8928dca48f",
-   "title": "Tanker hit at Saudi Arabian port",
-   "theatre": "redsea",
-   "tag": "Shipping",
-   "countries": [
-    "SA",
-    "GB",
-    "YE",
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 12,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "France 24",
-     "The National"
-    ],
-    "outlets": 13,
-    "origins": 1,
-    "independentCount": 12,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 12 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-29T22:20:24Z",
-   "updated": "2026-12-30T12:19:02Z",
-   "url": "https://www.france24.com/en/tanker-hit-at-saudi-arabian-port"
   },
   {
    "key": "fdbcda44c9",
