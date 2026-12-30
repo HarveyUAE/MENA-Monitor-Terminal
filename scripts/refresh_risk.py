@@ -716,6 +716,17 @@ def rewrite_headlines(result, cited_rows, models, store):
             print(f"::notice::{key} line rewritten in place of a headline")
 
 
+HARM = re.compile(r"\b(?:attack\w*|air ?strikes?|strikes? (?:on|in|at|hits?)|struck|missiles?|drones?|rockets?|intercept\w*|shell(?:ed|ing)|explo\w+|blast\w*|bomb\w*|kill\w*|"
+                  r"wounded|casualt\w*|clash\w*|gunm[ae]n|shoot\w*|shot|fire\w* (?:at|on)|troops|invasion|siege|blockade\w*|coup|unrest|riot\w*|evacuat\w*|"
+                  r"terror\w*|militants?|sabotage\w*|hijack\w*|seiz\w+|emergency|protest\w*|crackdown|threat\w*)\b", re.I)
+
+
+def alarming(row):
+    """A serious report that could describe harm. A parliament's vote on the working week is graded serious too, and says nothing on calm."""
+    severity = row.get("severity") or 0
+    return severity >= 4 or severity == 3 and bool(HARM.search(f"{row.get('title', '')} {row.get('note', '')}"))
+
+
 def state_levels(old, evidence, models, now, used, store, snapshot):
     """The countries on the map, rated on the theatre criteria in the same review, so the two can never disagree."""
     text, model = models.complete(levels.build_prompt(evidence, levels.STATE_IDS), max_tokens=24000, task="analysis")
@@ -731,7 +742,7 @@ def state_levels(old, evidence, models, now, used, store, snapshot):
         assessed = levels.decide(prior, proposal, lookup, 0, now)
         refs, claim = assessed["refs"], proposal.get("level")
         # Calm needs the model to have read the reports and found nothing, not a missing or a rejected answer.
-        calm = bool(answered and rows and (claim == 1 and refs or claim is None and max(row.get("severity") or 0 for row in rows) < 3))
+        calm = bool(answered and rows and (claim == 1 and refs or claim is None and not any(alarming(row) for row in rows)))
         level = assessed["level"] or (1 if calm else None)
         if level is None:   # nothing to rate it on, which is not calm: its last rating stands, under its own date, while the page still shows it
             at = _parse_ts(prior.get("assessedAt"))

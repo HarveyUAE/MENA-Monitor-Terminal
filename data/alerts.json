@@ -1,41 +1,467 @@
 {
- "generated": "2026-12-30T05:41:11Z",
+ "generated": "2026-12-30T08:01:06Z",
  "alerts": [
   {
-   "key": "1534fb41d4",
-   "eventId": "1534fb41d4",
-   "title": "Yemen's Houthis say they attacked energy facilities across Saudi Arabia",
+   "key": "e72e989562",
+   "eventId": "e72e989562",
+   "title": "Army vows immediate, decisive response to any threat against Iran",
+   "theatre": "iran",
+   "tag": "Other",
+   "countries": [
+    "IR"
+   ],
+   "severity": 1,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "State media only",
+    "contestChecked": true,
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-30T07:48:07Z",
+   "updated": "2026-12-30T07:49:20Z",
+   "url": "https://en.irna.ir/news/86363396/Army-vows-immediate-decisive-response-to-any-threat-against"
+  },
+  {
+   "key": "5f874c17f3",
+   "eventId": "5f874c17f3",
+   "title": "Oil prices drop more than 1% as US inventories increase",
+   "theatre": "gulf",
+   "tag": "Energy",
+   "countries": [
+    "AE",
+    "US"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The National"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-30T07:44:23Z",
+   "updated": "2026-12-30T07:44:23Z",
+   "url": "https://www.thenationalnews.com/business/energy/2026/12/30/oil-prices-drop-more-than-1-as-us-inventories-increase/"
+  },
+  {
+   "key": "164334f694",
+   "eventId": "f5ab653bad",
+   "title": "Hezbollah supporters block Beirut roads over push to disarm group",
+   "theatre": "lebanon",
+   "tag": "Politics",
+   "countries": [
+    "LB"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Al Jazeera English",
+     "Arab News"
+    ],
+    "outlets": 3,
+    "origins": 0,
+    "independentCount": 3,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 3 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-29T21:17:16Z",
+   "updated": "2026-12-30T07:40:24Z",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/29/hezbollah-supporters-block-beirut-roads-over-push-to-disarm-group?traffic_source=rss"
+  },
+  {
+   "key": "f94a4feab6",
+   "eventId": "8928dca48f",
+   "title": "Tanker Struck by Unknown Projectile Near Saudi Arabia’s Jizan Refinery",
    "theatre": "redsea",
-   "tag": "Conflict",
+   "tag": "Shipping",
    "countries": [
     "SA",
-    "YE",
+    "GB",
+    "IR",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 5,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The National",
+     "Reuters"
+    ],
+    "outlets": 7,
+    "origins": 1,
+    "independentCount": 5,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 5 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-30T03:54:28Z",
+   "updated": "2026-12-30T07:25:27Z",
+   "url": "https://www.arabtimesonline.com/news/tanker-struck-by-unknown-projectile-near-saudi-arabias-jizan-refinery/"
+  },
+  {
+   "key": "5423ff9ecd",
+   "eventId": "5423ff9ecd",
+   "title": "Between blueberries and a ‘ceasefire’: A year of fighting for life in Gaza",
+   "theatre": "levant",
+   "tag": "Negotiations",
+   "countries": [
+    "PS"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Al Jazeera English"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-30T07:24:08Z",
+   "updated": "2026-12-30T07:24:08Z",
+   "url": "https://www.aljazeera.com/features/2026/12/30/between-blueberries-and-a-ceasefire-in-gaza-a-year-of-fighting-for-life?traffic_source=rss"
+  },
+  {
+   "key": "6880396ed6",
+   "eventId": "6880396ed6",
+   "title": "Iran airs ‘forced confessions’ of three detainees accused of Mossad ties: Rights group",
+   "theatre": "iran",
+   "tag": "Politics",
+   "countries": [
+    "IL",
+    "IR"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Rudaw"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "Rights group",
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Claim, not confirmed"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-30T07:16:00Z",
+   "updated": "2026-12-30T07:16:00Z",
+   "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOalJteDhSbmNsMFhHcmowTzVGR25FVUwtYWs5SzFEN3RLZXpuM3pZcmVFalF2Sml5Nk1EZ0xGWHd1RVExSHIzNC1GejY0UnNKajF2Zl9iN3RpR3lndzh2aE0tWDYzQ2ZLb3p6WHdzdmZiSXM0aThLNXB3a1JyWmJldEJqYVM4SkpxMFRRS3ZBQ0ZvV0RZbTdMTzRPdnNLWFZpWHhhYXpGbHliUEhsM2Z5NThHUEw0OUVVTi13T1p6Qkl1UmdaOEtDZzNfZm9kSnFpZGEw?oc=5"
+  },
+  {
+   "key": "a40b9b5e08",
+   "eventId": "a40b9b5e08",
+   "title": "US, Thai authorities ground flights carrying Iranians vacationing in Phuket, Bessent says",
+   "theatre": "iran",
+   "tag": "Other",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 1,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Jerusalem Post"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "Bessent",
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-30T07:06:35Z",
+   "updated": "2026-12-30T07:06:35Z",
+   "url": "https://www.jpost.com/middle-east/iran-news/article-919766"
+  },
+  {
+   "key": "871d1ebd91",
+   "eventId": "871d1ebd91",
+   "title": "Iran Vows to Accelerate Missile and Drone Production",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Asharq Al-Awsat"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-30T07:00:07Z",
+   "updated": "2026-12-30T07:00:07Z",
+   "url": "https://english.aawsat.com/node/5358357"
+  },
+  {
+   "key": "c9e9e999fe",
+   "eventId": "c9e9e999fe",
+   "title": "Iran Mazandaran exports 162k tons of kiwi, citrus fruit in Q1",
+   "theatre": "iran",
+   "tag": "Other",
+   "countries": [
+    "IR"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "State media only",
+    "contestChecked": true,
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-30T06:53:34Z",
+   "updated": "2026-12-30T06:53:34Z",
+   "url": "https://en.mehrnews.com/news/250476/Iran-Mazandaran-exports-162k-tons-of-kiwi-citrus-fruit-in-Q1"
+  },
+  {
+   "key": "7fe580230f",
+   "eventId": "7fe580230f",
+   "title": "Bangladesh Signs Deal for Six Turkish T129 ATAK Attack Helicopters",
+   "theatre": "turkey",
+   "tag": "Conflict",
+   "countries": [
+    "TR"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Defense Post"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-30T06:46:02Z",
+   "updated": "2026-12-30T06:46:02Z",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQWWhVS3QyZjNxVlVkSkRaY1JTYTh5TDA1WjczV0R4Tk8ydlMyYnBhUkhUVkZjeGh1QWRNVU9mVmJNdFppUkxKbm5GTFZTbE16UFZ6SDF5c0N3NWhwVlpjNk45Q0ItRi1tMlpEcWNtVDZDLU1lbEhOUldtTTNGVFhtTXRwWlg2YkFyMVZlc0NPcWxXcnJNd2tsSVRBYTdQZ2dTRldaRGhLUmo?oc=5"
+  },
+  {
+   "key": "2882808ebd",
+   "eventId": "2882808ebd",
+   "title": "US-Iran war: What UAE residents need to know today (Dec. 30, 2026) as tanker attacks spread",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "AE",
+    "IL",
+    "IR",
+    "SA",
     "US"
    ],
    "severity": 4,
    "evidence": {
-    "status": "attributed",
-    "newsrooms": 2,
+    "status": "reported",
+    "newsrooms": 1,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Reuters",
-     "Shafaq News"
+     "Gulf News"
     ],
-    "outlets": 4,
-    "origins": 1,
-    "speaker": "Yemen's Houthis",
-    "independentCount": 2,
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
     "provenance": true,
     "contestChecked": true,
-    "label": "Attributed to Yemen's Houthis, not independently confirmed"
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-30T06:40:44Z",
+   "updated": "2026-12-30T06:40:44Z",
+   "url": "https://gulfnews.com/world/mena/us-iran-war-what-uae-residents-need-to-know-today-dec-30-2026-as-tanker-attacks-spread-1.500800225"
+  },
+  {
+   "key": "a6829560c1",
+   "eventId": "a6829560c1",
+   "title": "Bahrain parliament approves proposal for three-day weekend",
+   "theatre": "gulf",
+   "tag": "Politics",
+   "countries": [
+    "BH"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf Business"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-30T06:26:43Z",
+   "updated": "2026-12-30T06:26:43Z",
+   "url": "https://gulfbusiness.com/en/2026/bahrain/bahrain-parliament-approves-proposal-for-three-day-weekend/"
+  },
+  {
+   "key": "1a23f367f4",
+   "eventId": "1a23f367f4",
+   "title": "IDF, Shin Bet eliminate three terrorists - including one who held hostages in Gaza",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Ynetnews"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-30T06:11:10Z",
+   "updated": "2026-12-30T06:11:10Z",
+   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5hd250eG9McGViTXNyQTFUUDA2NWNOM1NzUXdNc1dtbWVid2hIMk9DZk5DWWkwX2RFdkMxUzBwZUZWOHJSckFteEluR0JVNW1NREcxQg?oc=5"
+  },
+  {
+   "key": "51936dc63e",
+   "eventId": "51936dc63e",
+   "title": "Iran: Mine sets \"violating\" tanker ablaze in Hormuz",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Shafaq News"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
    },
    "phase": "sustained",
    "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-29T21:19:15Z",
-   "updated": "2026-12-30T05:40:16Z",
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/yemens-houthis-say-they-attacked-energy-facilities-across-saudi-arabia"
+   "label": "",
+   "first": "2026-12-29T19:25:14Z",
+   "updated": "2026-12-30T06:06:29Z",
+   "url": "https://shafaq.com/en/World/Iran-Mine-sets-violating-tanker-ablaze-in-Hormuz"
   },
   {
    "key": "d69d76a69e",
@@ -63,7 +489,7 @@
     "contestChecked": true,
     "label": "Unverified claim · State media only"
    },
-   "phase": "breaking",
+   "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2026-12-30T05:36:31Z",
@@ -71,9 +497,9 @@
    "url": "https://en.mehrnews.com/news/250471/Saudi-Arabia-launches-1-054-strikes-on-Yemen-in-one-week"
   },
   {
-   "key": "34b048b29b",
-   "eventId": "34b048b29b",
-   "title": "2 non-compliant oil tankers catch fire near Hormuz: IRGC Navy",
+   "key": "5201ca956e",
+   "eventId": "5201ca956e",
+   "title": "IRGC reports explosions aboard two oil tankers in Strait of Hormuz",
    "theatre": "hormuz",
    "tag": "Shipping",
    "countries": [
@@ -86,187 +512,21 @@
     "partisanOnly": true,
     "official": false,
     "confirmers": [],
-    "outlets": 2,
+    "outlets": 1,
     "origins": 0,
-    "speaker": "IRGC Navy",
+    "speaker": "IRGC",
     "independentCount": 0,
     "provenance": true,
     "sourceScope": "State media only",
     "contestChecked": true,
     "label": "Unverified claim · State media only"
    },
-   "phase": "developing",
+   "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-30T05:07:56Z",
+   "first": "2026-12-30T05:35:34Z",
    "updated": "2026-12-30T05:35:34Z",
-   "url": "https://en.mehrnews.com/news/250469/2-violating-oil-tankers-catch-fire-near-Hormuz-IRGC-Navy"
-  },
-  {
-   "key": "8928dca48f",
-   "eventId": "8928dca48f",
-   "title": "Tanker Struck by Unknown Projectile Near Saudi Arabia’s Jizan Refinery",
-   "theatre": "redsea",
-   "tag": "Shipping",
-   "countries": [
-    "GB",
-    "SA"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters",
-     "Arab Times"
-    ],
-    "outlets": 3,
-    "origins": 1,
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 2 newsrooms"
-   },
-   "phase": "developing",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-30T03:57:00Z",
-   "updated": "2026-12-30T05:02:22Z",
-   "url": "https://www.arabtimesonline.com/news/tanker-struck-by-unknown-projectile-near-saudi-arabias-jizan-refinery/"
-  },
-  {
-   "key": "35f47c8f52",
-   "eventId": "35f47c8f52",
-   "title": "US envoy says there's no date yet for next Syria-Israel talks as he pushes for constructive dialogue",
-   "theatre": "lebanon",
-   "tag": "Negotiations",
-   "countries": [
-    "IL",
-    "SY",
-    "US"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Associated Press"
-    ],
-    "outlets": 1,
-    "origins": 1,
-    "speaker": "US envoy",
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-30T05:00:00Z",
-   "updated": "2026-12-30T05:00:00Z",
-   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQN1NFcUJMSGJiZ0htLWJiVlNfejZtTGd3al9tNUp1Y0gxSnIyQURxeWRaN0drbkE5anp0NFNYUzdSUG8zZkxUcFVZbzNWNFMxN2FydkgyYVBfUWJWcXF0SkV0UFBEUUxkbDVoNUpRUU5hS291YTFKVnlGUTQ1Z1Z2MnBHMlNpeXNkcms0TU9RR2plSlZkUGx2aUZzV0xSaGZxem5hRGgxY1FmQzBSR2lmZnNTdlJCZW04Rlo4?oc=5"
-  },
-  {
-   "key": "4aaf5b8e1a",
-   "eventId": "4aaf5b8e1a",
-   "title": "Iran’s Qalibaf: US Attack on Cuba Seeks to Mask Failures Against Iran",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Jordan News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-30T04:55:25Z",
-   "updated": "2026-12-30T04:55:25Z",
-   "url": "https://www.jordannews.jo/Section-111/All/Iran-s-Qalibaf-US-Attack-on-Cuba-Seeks-to-Mask-Failures-Against-Iran-60619"
-  },
-  {
-   "key": "cc80094f8b",
-   "eventId": "cc80094f8b",
-   "title": "Beirut explosion that Hezbollah blamed on shoe factory was actually drone factory blast — reports",
-   "theatre": "lebanon",
-   "tag": "Politics",
-   "countries": [
-    "LB"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 0,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "No independent reporting"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-30T04:40:34Z",
-   "updated": "2026-12-30T04:40:34Z",
-   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQbmw2dC11YTk5VkZRWlBDczQxbHBrYlAtd25sVmo1VWJQT2pZM0s0SkFVZUFyeS1DVEc2VTJzc0dsbFdDTnpVTDlTQXZySkVvM293Q0RXU1dlWl9Vc3dNQldVMDBHaVpDY1dnNzAzbTVjMEs0MUNnZXdZZ3pHQjg3NlVWYkkyQjhFd1k5bjhCcVZyX1lTX3BWeTVnMV9WbmdYTlR5ZzVxV0VlR3oxNzR4WXBiOUh4cGJaZ3lpNFNod0N2OW9B0gHKAUFVX3lxTE9zeUZ2eDA0R2xOa1M3bGgzY0Z0SWp6cVBtemMwdjJ3Y2JMQnhQWEpCRnJTLS1tcEJFZTItNmtQcm5pYThTaHF4WExlZE5qcGtwQkpETVMwUmhOblgwa2d2QXViTzVIUU15OGlEYXdlbmlxaUdSZU95VDRwdXFtd2VBVnp2cWRWYlRyM1BFaUJEVDlKVlowdG4xXzJtNzBFU1pSUGJ4akQ3Wk8tb2ROYjM5OU16QjBtYmt0SVpRbzRGZlRDU0MyRnY3NUE?oc=5"
-  },
-  {
-   "key": "b092993894",
-   "eventId": "b092993894",
-   "title": "‘Houthis of the Caribbean’: US clashes with Cuba at UN as Putin invokes international law",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "RU",
-    "US",
-    "YE"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Ynetnews"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-30T03:43:33Z",
-   "updated": "2026-12-30T03:43:33Z",
-   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5oLU9xQ0xSX3Rnc25jMDZuSjJlZ3FqZ0Z1Qk9WeDB5ZUJYNmN5SURLQnpZN083UjZGdkdscEVmQkQ3aWtLal80ck1RYzNYdU1WX1BBbUdn?oc=5"
+   "url": "https://en.irna.ir/news/86363221/IRGC-reports-explosions-aboard-two-oil-tankers-in-Strait-of-Hormuz"
   },
   {
    "key": "7cba7b588a",
@@ -344,8 +604,7 @@
    "tag": "Shipping",
    "countries": [
     "GB",
-    "OM",
-    "IR"
+    "OM"
    ],
    "severity": 4,
    "evidence": {
@@ -357,7 +616,7 @@
      "Khaleej Times",
      "Reuters"
     ],
-    "outlets": 8,
+    "outlets": 7,
     "origins": 1,
     "speaker": "UKMTO",
     "independentCount": 5,
@@ -405,39 +664,6 @@
    "url": "https://gulfnews.com/business/energy/another-tanker-hit-in-hormuz-ukmto-issues-fresh-warning-as-gulf-shipping-risks-mount-1.500800033"
   },
   {
-   "key": "b57ec6cebf",
-   "eventId": "b57ec6cebf",
-   "title": "Saudi-led coalition says it destroyed Houthi missile, drone component workshops",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "YE",
-    "SA"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 2,
-    "origins": 0,
-    "speaker": "Saudi-led coalition",
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "State media only",
-    "contestChecked": true,
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-29T20:05:54Z",
-   "updated": "2026-12-29T23:18:30Z",
-   "url": "https://www.aa.com.tr/en/middle-east/saudi-led-coalition-says-it-destroyed-houthi-missile-drone-component-workshops/4175070"
-  },
-  {
    "key": "1c6714b00a",
    "eventId": "fc0519cf7d",
    "title": "Gaza death toll passes 75,000, Health Ministry says",
@@ -469,39 +695,6 @@
    "first": "2026-12-29T23:00:00Z",
    "updated": "2026-12-29T23:00:00Z",
    "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNdC1kdU5qcXFYMlluQWV1a29NTXhiaGZaTmRuZ214bDRnRENUQnhuTWdrUnFTX2dCcEhFTGplcVJiRXFpeXpVVnF0ckRyanFHaUUtc0hhV043cWZKRGh2Y3Z3MUhwSlluVGVETm1jdC14SGVaZW1TY1dqVjlQMHNMRzQteTYxc2hNNnRaM1VOd0xFck93b092c1k4N3N2OVk?oc=5"
-  },
-  {
-   "key": "164334f694",
-   "eventId": "f5ab653bad",
-   "title": "Hezbollah supporters block Beirut roads over push to disarm group",
-   "theatre": "lebanon",
-   "tag": "Politics",
-   "countries": [
-    "LB"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al Jazeera English",
-     "Arab News"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 2 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-29T21:17:16Z",
-   "updated": "2026-12-29T21:39:58Z",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/29/hezbollah-supporters-block-beirut-roads-over-push-to-disarm-group?traffic_source=rss"
   },
   {
    "key": "ecbcb05fb2",
@@ -615,20 +808,20 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 3,
+    "newsrooms": 2,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Gulf News",
-     "Gulf Business"
+     "gCaptain"
     ],
-    "outlets": 3,
+    "outlets": 2,
     "origins": 0,
-    "independentCount": 3,
+    "independentCount": 2,
     "provenance": true,
     "reactions": 1,
     "contestChecked": true,
-    "label": "Corroborated by 3 newsrooms"
+    "label": "Corroborated by 2 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
@@ -701,40 +894,7 @@
    "url": "https://www.arabtimesonline.com/news/kuwait-police-seize-kd-90000-worth-of-fireworks-in-jahra-home-raid/"
   },
   {
-   "key": "254e7195f4",
-   "eventId": "15a119f4da",
-   "title": "Iran: Mine sets \"violating\" tanker ablaze in Hormuz",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Shafaq News"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-29T18:22:50Z",
-   "updated": "2026-12-29T19:25:14Z",
-   "url": "https://shafaq.com/en/World/Iran-Mine-sets-violating-tanker-ablaze-in-Hormuz"
-  },
-  {
-   "key": "b59414f61d",
+   "key": "f21ffa77dc",
    "eventId": "7e8950c8c0",
    "title": "Yemen's Houthis say Saudi airstrike kills 37 in Mocha",
    "theatre": "redsea",
@@ -764,7 +924,7 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-29T10:24:20Z",
+   "first": "2026-12-29T11:46:28Z",
    "updated": "2026-12-29T19:10:08Z",
    "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOV21raHNRM2VLTFpoX2h1MWhSc2FsdGRzc2lCMG5ra0JBM1lpMTk1Y3djNXBoVjNxeDVEVHVfeGg5bDR4elkyM29kamJMbHF5cVJIMUFOeVFYNC11aHE1S1gxcld6LXhJNjJ5cXd2UWwxY2U3ejJLb0xzNTdQelhjSlZreWpJS25WQ0M4Z1JaMjBoZXpsNUZZbURhUmdVeUd3MGV1dTd6WV9ZckpyWjZ1aThMQ1dNbGZqWWtibE9na3dXQmxheGtGcg?oc=5"
   },
@@ -835,173 +995,6 @@
    "first": "2026-12-29T13:18:21Z",
    "updated": "2026-12-29T18:47:27Z",
    "url": "https://www.iraqinews.com/iraq-war/explosion-reported-near-oil-tanker-off-iraqs-al-faw-peninsula/"
-  },
-  {
-   "key": "8bdaec8994",
-   "eventId": "8bdaec8994",
-   "title": "At least 69 die in Sudan’s RSF-run prison in a week, doctors group says",
-   "theatre": "sudan",
-   "tag": "Other",
-   "countries": [
-    "SD"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al Jazeera English"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "doctors group",
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-29T18:43:30Z",
-   "updated": "2026-12-29T18:43:30Z",
-   "url": "https://www.aljazeera.com/news/2026/12/29/at-least-69-die-in-sudans-rsf-run-prison-in-a-week-doctors-group-says?traffic_source=rss"
-  },
-  {
-   "key": "233743915a",
-   "eventId": "233743915a",
-   "title": "Years of U.S. Sanctions Didn’t Stop This Man From Helping Iran",
-   "theatre": "iran",
-   "tag": "Sanctions",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Wall Street Journal"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "material",
-   "label": "Sanctions",
-   "first": "2026-12-29T17:31:00Z",
-   "updated": "2026-12-29T17:31:00Z",
-   "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOamdfNlAwZXFhXzEyRHdHMm5iakg4TEMxWTB3M2JEbHFXN0xLczV6bnQ4dzhTeEpHX21hR3NOeVhoSU82RzNyODhOYlR6ZURlN0lRXy0xVldyZW41Q3JsOVI3eHF5UnZKS0h2c3R6SW9sdDRjakxYNDdzV3NSS251dDczVVI?oc=5"
-  },
-  {
-   "key": "77052879c6",
-   "eventId": "e4f6b76af7",
-   "title": "Hezbollah Bars Lebanese Authorities From Inspecting Beirut Blast Site",
-   "theatre": "lebanon",
-   "tag": "Politics",
-   "countries": [
-    "LB",
-    "IL"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 3,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Asharq Al-Awsat",
-     "Ynetnews"
-    ],
-    "outlets": 3,
-    "origins": 0,
-    "independentCount": 3,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 3 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-29T12:53:57Z",
-   "updated": "2026-12-29T17:22:00Z",
-   "url": "https://english.aawsat.com/node/5358131"
-  },
-  {
-   "key": "873b712964",
-   "eventId": "b4e3854c2b",
-   "title": "10-year-old Palestinian girl killed by Israeli gunfire in Gaza",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 3,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al Jazeera English",
-     "Arab News"
-    ],
-    "outlets": 3,
-    "origins": 0,
-    "independentCount": 3,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 3 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-29T12:31:00Z",
-   "updated": "2026-12-29T16:39:01Z",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/29/10-year-old-palestinian-girl-killed-by-israeli-gunfire-in-gaza?traffic_source=rss"
-  },
-  {
-   "key": "5d32fff254",
-   "eventId": "5d32fff254",
-   "title": "Qatar’s LNG Fleet Comes Under Mounting Attack as Hormuz Shipping Crisis Deepens",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "IR",
-    "QA"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "gCaptain"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-29T16:08:35Z",
-   "updated": "2026-12-29T16:08:35Z",
-   "url": "https://gcaptain.com/qatars-lng-fleet-comes-under-mounting-attack-as-hormuz-shipping-crisis-deepens/"
   }
  ]
 }

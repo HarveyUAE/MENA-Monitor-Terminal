@@ -1,88 +1,87 @@
 {
  "version": 1,
- "generatedAt": "2026-12-30T04:30:42Z",
- "expiresAt": "2026-12-30T07:30:42Z",
+ "generatedAt": "2026-12-30T06:31:38Z",
+ "expiresAt": "2026-12-30T09:31:38Z",
  "model": "openai/gpt-6-luna",
  "cards": {
   "watch": {
-   "headline": "Baghdad’s push on armed groups faces an implementation test",
+   "headline": "Iraq’s arms-control pledge faces a test of implementation",
    "what": {
-    "text": "Amwaj.media reported Baghdad was moving against another Iran-aligned group as Prime Minister Zaidi met Kata'ib Hezbollah's chief; Reuters said the group reaffirmed its backing for the arms-control pact.",
+    "text": "Asharq Al-Awsat reports Kataib Hezbollah reaffirmed support for an arms-control pact; IraqiNews reports Iran is boosting the group despite Iraq’s disarmament demands.",
     "refs": [
-     1,
-     4
+     0,
+     3
     ]
    },
    "why": {
-    "text": "If the pledge leads to concrete government steps, it could strengthen state control over armed groups; a lack of follow-through could leave the effort contested.",
+    "text": "If backing for the pact does not translate into disarmament steps, Baghdad’s effort to control armed groups could face a credibility test.",
     "refs": [
-     1,
-     4
+     0,
+     3
     ]
    },
    "watch": {
-    "text": "Further government action on regulating armed groups, or another Kata'ib Hezbollah statement, would test whether the pledge is translating into implementation.",
+    "text": "Watch for an Iraqi government disarmament decision or a further statement from Kataib Hezbollah; either would test whether stated support leads to action.",
     "refs": [
-     1,
-     4
+     0,
+     3
     ]
    }
   },
   "markets": {
-   "headline": "Houthi claims and port warnings keep Red Sea energy risks in view",
+   "headline": "Oil-price reaction weighs inventory news against regional risk",
    "what": {
-    "text": "Al Jazeera reported that the Houthis claimed attacks on Saudi energy sites and warned Red Sea ports; Reuters reported oil prices dipped despite fresh Houthi strikes on Saudi energy facilities.",
+    "text": "OilPrice reported oil prices slipped as a large US crude build overshadowed Houthi attacks.",
     "refs": [
-     2,
-     3
+     2
     ]
    },
    "why": {
-    "text": "If the claims or port warnings are followed by verified disruption, energy export continuity and shipping routes could face added risk.",
+    "text": "If inventory concerns continue to outweigh Mehr’s report of tanker fires east of Hormuz, regional shipping risk may have less influence on oil pricing; further incidents could change that balance.",
     "refs": [
-     2,
-     3
+     1,
+     2
     ]
    },
    "watch": {
-    "text": "Further UKMTO notices for the southern Red Sea and any reported change in Saudi energy-site operations would test whether the threat is causing disruption.",
+    "text": "Watch for the next US stockpile update and any further Hormuz incident notices; these would test whether inventory news or shipping risk is weighing more heavily.",
     "refs": [
-     0,
-     2
+     1,
+     4
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://www.ukmto.org/recent-incidents?incident=da30f879-b416-421c-9d91-7b6b1043a2f4",
-   "title": "UKMTO #280 · Attack · Southern Red Sea",
-   "publisher": "UKMTO",
-   "publishedAt": "2026-12-30T03:32:29Z"
+   "url": "https://english.aawsat.com/node/5358348",
+   "title": "Iraq’s Kataib Hezbollah Reaffirms Backing for Arms Control Pact",
+   "publisher": "Asharq Al-Awsat",
+   "publishedAt": "2026-12-30T06:15:30Z"
   },
   {
-   "url": "https://amwaj.media/en/media-monitor/baghdad-moves-against-another-ally-of-iran-as-zaidi-meets-kataib-hezbollah-chief",
-   "title": "Baghdad moves against another ally of Iran as Zaidi meets Kata'ib Hezbollah chief",
-   "publisher": "Amwaj.media",
-   "publishedAt": "2026-12-30T03:07:07Z"
+   "url": "https://en.mehrnews.com/news/250473/3-more-violating-oil-tankers-catch-fire-in-east-Hormuz",
+   "title": "3 more violating oil tankers catch fire in east Hormuz",
+   "publisher": "Mehr News",
+   "publishedAt": "2026-12-30T06:06:29Z"
   },
   {
-   "url": "https://www.aljazeera.com/news/2026/12/30/yemens-houthis-claim-attacks-on-saudi-energy-sites-warn-red-sea-ports?traffic_source=rss",
-   "title": "Yemen’s Houthis claim attacks on Saudi energy sites, warn Red Sea ports",
-   "publisher": "Al Jazeera English",
-   "publishedAt": "2026-12-30T02:30:36Z"
+   "url": "https://oilprice.com/Latest-Energy-News/World-News/Oil-Prices-Slip-as-Massive-US-Crude-Build-Overshadows-Houthi-Attacks.html",
+   "title": "Oil Prices Slip as Massive U.S. Crude Build Overshadows Houthi Attacks",
+   "publisher": "OilPrice",
+   "publishedAt": "2026-12-30T06:00:00Z"
+  },
+  {
+   "url": "https://www.iraqinews.com/iraq/iran-boosts-kataib-hezbollah-despite-iraqs-disarmament-demands/",
+   "title": "Iran boosts Kataib Hezbollah despite Iraq’s disarmament demands",
+   "publisher": "IraqiNews",
+   "publishedAt": "2026-12-30T05:55:11Z"
   },
   {
    "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPYWVYdEthQ2VLSmltTnZKdWpyTDRqUVlqTkt0V0tGU25EZ2tWdHI2NHJCQUs4Z2JuQUg0Q3IzTjdSdmJMRURESTZ5c1VyMjFzMFMxSnctZGtLa3hhczdnV0VrWERJdi0xSnFJZ0liRzVZcHpUb2N4cEw2NDhPdTA5dUtJVVZPNTBEVUViRndaSXd6akZxTEp4M3FGWXA2aEFjb0tnUVNhM0d3NnhDU2lZTGpyYTM5eWVDVWNN?oc=5",
-   "title": "Oil prices dip despite fresh Houthi strikes on Saudi energy facilities",
+   "title": "Oil falls more than 1% as US stockpiles rise",
    "publisher": "Reuters (via Google News)",
-   "publishedAt": "2026-12-30T02:03:43Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQTTRQMkQ5ZTlfLWNEbDctMENxRXNZbFlaR0tydFVOTE1qNVNiMUxqVmxJYzdsZGp3OWw4UzN5c3Fxd0djOUhKdzI0dmlhOGVhTDhuaFhzZHdlOEdKNEJnbDJnejIxV3N2QnVRbEZuYXFSRFZzcGM3Q21tVEtqVzhwNkxqTlhXbEZ5YS1rME90dWhkU25WWk9OUTlBQVlkbFdOaHBQckZFYWQxeDVwNEsteGg0VlFtb1B1ZU8wSzl3THRjeHZ3RHp1N0R6OA?oc=5",
-   "title": "Iraq's Kataib Hezbollah reaffirms backing for arms control pact",
-   "publisher": "Reuters (via Google News)",
-   "publishedAt": "2026-12-30T01:43:18Z"
+   "publishedAt": "2026-12-30T04:41:48Z"
   }
  ]
 }

@@ -139,6 +139,13 @@ def test_calm_needs_an_answer(monkeypatch):
     assert out["BH"]["level"] == 1 and "OM" not in out
 
 
+def test_a_harmless_serious_story_does_not_block_calm():
+    row = lambda title, severity, note="": {"title": title, "severity": severity, "note": note}
+    assert not risk.alarming(row("Bahrain parliament approves proposal for three-day weekend", 3))
+    assert risk.alarming(row("Air defences intercept drones over Manama", 3)) and risk.alarming(row("Minister resigns", 4))
+    assert risk.alarming(row("Embassy statement", 3, "It warned of a threat to shipping.")) and not risk.alarming(row("Drone show marks national day", 2))
+
+
 def test_a_country_the_review_skips_keeps_its_last_rating_and_its_date(monkeypatch):
     monkeypatch.setattr(risk, "check_lines", lambda *args: None)
     day, old = risk.iso(NOW - timedelta(days=1)), risk.iso(NOW - timedelta(days=4))

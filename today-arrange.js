@@ -68,7 +68,7 @@
     if (!dlg) {
       dlg = document.createElement("dialog"); dlg.className = "desk-dialog arrange"; dlg.setAttribute("aria-labelledby", "arrangeTitle");
       dlg.innerHTML = '<div class="overlay-head"><h2 id="arrangeTitle">Arrange panels</h2><button type="button" class="btn sm" data-do="done">Done</button></div>' +
-        '<div class="overlay-body"><p>The headline, the map, the risk levels, the main developments and What could happen next stay first. Everything under them is yours to order, size or hide. Kept in this browser only.</p><ol></ol>' +
+        '<div class="overlay-body"><p>The headline, the map, the risk levels, the main developments and What could happen next stay first. Everything under them is yours to order<span class="arr-w">, size</span> or hide. Kept in this browser only.</p><ol></ol>' +
         '<div class="arrange-foot"><p role="status"></p><button type="button" class="btn sm" data-do="undo">Undo</button><button type="button" class="btn sm" data-do="reset">Reset</button></div></div>';
       document.body.appendChild(dlg); dlg.addEventListener("click", act);
       // Back to where the reader opened it: the link under the panels, which is drawn anew after a change, or the button at the top.

@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-30T02:30:39Z",
+ "generatedAt": "2026-12-30T06:30:38Z",
  "model": "openai/gpt-6.1-terra",
  "facts": [
   {
@@ -44,7 +44,7 @@
    "status": "confirmed",
    "firm": true,
    "since": "2026-12-29T16:30:41Z",
-   "now": "On 29 December, Gaza’s Health Ministry said the war death toll had passed 75,000, The Washington Post reported.",
+   "now": "On 29 December, Gaza’s Health Ministry said more than 75,000 people had been killed in the war since 2023, The Washington Post and The Guardian reported.",
    "before": "",
    "changedAt": "2026-12-29T23:00:00Z",
    "refs": [
@@ -53,6 +53,13 @@
      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNdC1kdU5qcXFYMlluQWV1a29NTXhiaGZaTmRuZ214bDRnRENUQnhuTWdrUnFTX2dCcEhFTGplcVJiRXFpeXpVVnF0ckRyanFHaUUtc0hhV043cWZKRGh2Y3Z3MUhwSlluVGVETm1jdC14SGVaZW1TY1dqVjlQMHNMRzQteTYxc2hNNnRaM1VOd0xFck93b092c1k4N3N2OVk?oc=5",
      "publisher": "The Washington Post (via Google News)",
      "publishedAt": "2026-12-29T23:00:00Z",
+     "grade": "B3"
+    },
+    {
+     "title": "Number of Palestinians killed in Gaza passes 75,000 as girl, 10, is latest victim",
+     "url": "https://www.theguardian.com/world/2026/dec/29/death-toll-rising-gaza-despite-change-israel-change-of-government",
+     "publisher": "The Guardian",
+     "publishedAt": "2026-12-29T21:16:47Z",
      "grade": "B3"
     }
    ]
@@ -64,7 +71,7 @@
    "status": "confirmed",
    "firm": true,
    "since": "2026-12-24T12:20:51Z",
-   "now": "On 23 December, Al Jazeera reported that Iraq had halted oil exports after drones targeted three tankers near Basra.",
+   "now": "On 23 December, Iraq halted oil exports after drones targeted three tankers near Basra, Al Jazeera reported.",
    "before": "",
    "changedAt": "2026-12-23T19:50:40Z",
    "refs": [
@@ -78,21 +85,21 @@
    ]
   },
   {
-   "id": "d90adf85",
-   "theatre": "iran",
-   "topic": "Conditions for US talks",
+   "id": "5e6ff230",
+   "theatre": "gulf",
+   "topic": "Jazan alert lifted",
    "status": "confirmed",
    "firm": true,
-   "since": "2026-12-29T16:30:41Z",
-   "now": "On 28 December, Iran said it would not hold talks with the US unless sanctions were lifted and a naval blockade ended, Arab News reported.",
-   "before": "",
-   "changedAt": "2026-12-28T10:31:28Z",
+   "since": "2026-12-30T06:30:38Z",
+   "now": "By 30 December, Saudi Arabia had lifted its Jazan alert, Reuters reported.",
+   "before": "Jazan had been on alert.",
+   "changedAt": "2026-12-30T05:24:53Z",
    "refs": [
     {
-     "title": "Iran says no talks with US unless sanctions lifted, naval blockade ended",
-     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPcWhkcHBrSlFUeGFPcmRMSElGX3RfcndlVjdEV3M2dkhGeTFhaXdqbXdaQ2J0bjhhTEswMjlTRERjZWl4ZXVkMERhcGhqUGtITU1ud3AwWmp5R3RYdnR4aGl0aUo1UzJDZDYwTmR0bDEzWmFYay1nNVNfcmQ2UmxacldPem5OZ2N2N1RXWUh2MExXdGJBZklVZy1jaDVsN0UtODJuTG9qOTIzaDRydnVRYkF2bFgyZ2s?oc=5",
-     "publisher": "Arab News (via Google News)",
-     "publishedAt": "2026-12-28T10:31:28Z",
+     "title": "Saudi Arabia lifts Jazan alert; UKMTO says tanker hit at refinery",
+     "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQOVF1VjB6Skp6NGtCUVhWZ0NkQ3NqZmxVYkNpYUVXb1dGNGUxM1MwcnllcXc1cHRFSkpIbkcyWGtpMkRjc2x2NDh0bEE3NVFYQ1BhYmZ1cVl1LU00cjFjQ1hqS1FRbUxZZTc5NTdvQTlxalRYOEpBdlVLZHdMXzVTUmtCQ2hoaXQtMVlQVGo4Y1lpdEpMR08yeWNfYkNZVnBsa1pWTXpkVHNhWHFzYVQwYmhWZ2JoTFBNcFUyZjln?oc=5",
+     "publisher": "Reuters (via Google News)",
+     "publishedAt": "2026-12-30T05:24:53Z",
      "grade": "B3"
     }
    ]
@@ -138,61 +145,41 @@
    ]
   },
   {
-   "id": "58287a5e",
-   "theatre": "hormuz",
-   "topic": "Gulf of Oman tug",
-   "status": "corrected",
+   "id": "4f7702fe",
+   "theatre": "gulf",
+   "topic": "Saudi energy facilities",
+   "status": "claimed",
    "firm": true,
-   "since": "2026-12-24T12:20:51Z",
-   "now": "By 24 December, a tug attached to a tanker had been struck in the Gulf of Oman. UKMTO confirmed that the tanker itself was not hit.",
-   "before": "An earlier account indicated that the tanker had been struck.",
-   "changedAt": "2026-12-24T09:56:38Z",
+   "since": "2026-12-30T02:30:39Z",
+   "now": "On 29 December, Yemen’s Houthis said they had attacked energy facilities across Saudi Arabia, Reuters reported.",
+   "before": "",
+   "changedAt": "2026-12-29T23:40:15Z",
    "refs": [
     {
-     "title": "UKMTO #267 · Attack · Gulf of Oman",
-     "url": "https://www.ukmto.org/recent-incidents?incident=9ab667fe-666c-46f7-9c98-b8874197cabd",
-     "publisher": "UKMTO",
-     "publishedAt": "2026-12-24T09:56:38Z",
-     "grade": "A1"
+     "title": "Yemen's Houthis say they attacked energy facilities across Saudi Arabia",
+     "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQVUdSSkk2elVkYTRmY29uYjdSQ3ZON0FWdWJ0RFhWRmNpZ0RhODRyVmpla1U0TWNNLWt0R1FpNVBEdml5aWwwcmczTzVySm9oT0V4bXNOQi1qOFR2bXJrR21udnBEY3hMNTJ2YlpIbGY4SGV4LWNwcUZOUmkwVTNiUXVxME5JbTRydjhQQ1prWDNaRmNhNFc3RHMybUlwaVV3Skk5dngwM1RCcHIzZU40dnUzSVhQUlhyNkZ0bWw5N2Y5UQ?oc=5",
+     "publisher": "Reuters (via Google News)",
+     "publishedAt": "2026-12-29T23:40:15Z",
+     "grade": "B3"
     }
    ]
   },
   {
-   "id": "6a40b27d",
-   "theatre": "hormuz",
-   "topic": "Tanker north of Sohar",
+   "id": "d90adf85",
+   "theatre": "iran",
+   "topic": "Conditions for US talks",
    "status": "confirmed",
    "firm": true,
    "since": "2026-12-29T16:30:41Z",
-   "now": "By 24 December, local authorities had told UKMTO that a tanker anchored 22 nautical miles north of Sohar, Oman, was struck by an unknown projectile, causing multiple casualties.",
+   "now": "On 28 December, Iran said it would not hold talks with the US unless sanctions were lifted and a naval blockade ended, Arab News reported.",
    "before": "",
-   "changedAt": "2026-12-24T08:57:20Z",
+   "changedAt": "2026-12-28T10:31:28Z",
    "refs": [
     {
-     "title": "UKMTO #268 · Attack · Gulf of Oman",
-     "url": "https://www.ukmto.org/recent-incidents?incident=6817a270-40e9-4d0e-b3a0-6fc66ebac3e8",
-     "publisher": "UKMTO",
-     "publishedAt": "2026-12-24T08:57:20Z",
-     "grade": "A1"
-    }
-   ]
-  },
-  {
-   "id": "b3bfd706",
-   "theatre": "hormuz",
-   "topic": "Bu Samra gas carrier",
-   "status": "confirmed",
-   "firm": true,
-   "since": "2026-12-29T09:30:39Z",
-   "now": "Nakilat said its gas carrier Bu Samra was hit by unidentified objects in the Strait of Hormuz on 28 December, with no crew injuries, Doha News reported.",
-   "before": "",
-   "changedAt": "2026-12-29T08:45:55Z",
-   "refs": [
-    {
-     "title": "Qatari LNG carrier hit in Hormuz days after Qatar’s UN letters over Al Shamal",
-     "url": "https://dohanews.co/qatari-lng-carrier-hit-in-hormuz-days-after-qatars-un-letters-over-al-shamal/",
-     "publisher": "Doha News",
-     "publishedAt": "2026-12-29T08:45:55Z",
+     "title": "Iran says no talks with US unless sanctions lifted, naval blockade ended",
+     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPcWhkcHBrSlFUeGFPcmRMSElGX3RfcndlVjdEV3M2dkhGeTFhaXdqbXdaQ2J0bjhhTEswMjlTRERjZWl4ZXVkMERhcGhqUGtITU1ud3AwWmp5R3RYdnR4aGl0aUo1UzJDZDYwTmR0bDEzWmFYay1nNVNfcmQ2UmxacldPem5OZ2N2N1RXWUh2MExXdGJBZklVZy1jaDVsN0UtODJuTG9qOTIzaDRydnVRYkF2bFgyZ2s?oc=5",
+     "publisher": "Arab News (via Google News)",
+     "publishedAt": "2026-12-28T10:31:28Z",
      "grade": "B3"
     }
    ]
@@ -218,22 +205,62 @@
    ]
   },
   {
-   "id": "fe0381b8",
-   "theatre": "redsea",
-   "topic": "Ras Isa tanker strikes",
+   "id": "b3bfd706",
+   "theatre": "hormuz",
+   "topic": "Bu Samra gas carrier",
    "status": "confirmed",
    "firm": true,
-   "since": "2026-12-27T23:16:52Z",
-   "now": "By 27 December, Saudi forces had hit four more tankers at Yemen’s Ras Isa port, Maritime Executive reported.",
+   "since": "2026-12-29T09:30:39Z",
+   "now": "Nakilat said its gas carrier Bu Samra was hit by unidentified objects in the Strait of Hormuz on 28 December, with no crew injuries, Doha News reported.",
    "before": "",
-   "changedAt": "2026-12-27T20:35:00Z",
+   "changedAt": "2026-12-29T08:45:55Z",
    "refs": [
     {
-     "title": "Saudi Forces Hit Four More Tankers at Ras Isa",
-     "url": "https://maritime-executive.com/article/saudi-forces-hit-four-more-tankers-at-ras-isa",
-     "publisher": "Maritime Executive",
-     "publishedAt": "2026-12-27T20:35:00Z",
+     "title": "Qatari LNG carrier hit in Hormuz days after Qatar’s UN letters over Al Shamal",
+     "url": "https://dohanews.co/qatari-lng-carrier-hit-in-hormuz-days-after-qatars-un-letters-over-al-shamal/",
+     "publisher": "Doha News",
+     "publishedAt": "2026-12-29T08:45:55Z",
      "grade": "B3"
+    }
+   ]
+  },
+  {
+   "id": "6a40b27d",
+   "theatre": "hormuz",
+   "topic": "Tanker north of Sohar",
+   "status": "confirmed",
+   "firm": true,
+   "since": "2026-12-29T16:30:41Z",
+   "now": "By 24 December, local authorities had told UKMTO that a tanker anchored 22 nautical miles north of Sohar, Oman, was struck by an unknown projectile, causing multiple casualties.",
+   "before": "",
+   "changedAt": "2026-12-24T08:57:20Z",
+   "refs": [
+    {
+     "title": "UKMTO #268 · Attack · Gulf of Oman",
+     "url": "https://www.ukmto.org/recent-incidents?incident=6817a270-40e9-4d0e-b3a0-6fc66ebac3e8",
+     "publisher": "UKMTO",
+     "publishedAt": "2026-12-24T08:57:20Z",
+     "grade": "A1"
+    }
+   ]
+  },
+  {
+   "id": "58287a5e",
+   "theatre": "hormuz",
+   "topic": "Gulf of Oman tug",
+   "status": "corrected",
+   "firm": true,
+   "since": "2026-12-24T12:20:51Z",
+   "now": "By 24 December, a tug attached to a tanker had been struck in the Gulf of Oman. UKMTO confirmed that the tanker itself was not hit.",
+   "before": "An earlier report said the tanker was struck.",
+   "changedAt": "2026-12-24T09:56:38Z",
+   "refs": [
+    {
+     "title": "UKMTO #267 · Attack · Gulf of Oman",
+     "url": "https://www.ukmto.org/recent-incidents?incident=9ab667fe-666c-46f7-9c98-b8874197cabd",
+     "publisher": "UKMTO",
+     "publishedAt": "2026-12-24T09:56:38Z",
+     "grade": "A1"
     }
    ]
   },
@@ -272,13 +299,60 @@
    ]
   },
   {
+   "id": "11eafe18",
+   "theatre": "libya",
+   "topic": "Eastern Libyan army command",
+   "status": "confirmed",
+   "firm": true,
+   "since": "2026-12-28T19:30:40Z",
+   "now": "By 28 December, Saddam Haftar had been sworn in as commander-in-chief of the eastern Libyan National Army, Asharq Al-Awsat reported.",
+   "before": "",
+   "changedAt": "2026-12-29T01:57:06Z",
+   "refs": [
+    {
+     "title": "Eastern Libya’s new military commander Saddam Haftar takes oath",
+     "url": "https://www.aljazeera.com/video/newsfeed/2026/12/29/eastern-libyas-new-military-commander-saddam-haftar-takes-oath?traffic_source=rss",
+     "publisher": "Al Jazeera English",
+     "publishedAt": "2026-12-29T01:57:06Z",
+     "grade": "B3"
+    },
+    {
+     "title": "Saddam Haftar Sworn in as Commander-in-Chief of Eastern Libyan National Army",
+     "url": "https://english.aawsat.com/node/5357830",
+     "publisher": "Asharq Al-Awsat",
+     "publishedAt": "2026-12-28T16:58:01Z",
+     "grade": "B3"
+    }
+   ]
+  },
+  {
+   "id": "b8999eaa",
+   "theatre": "libya",
+   "topic": "Tripoli airport reopening",
+   "status": "confirmed",
+   "firm": true,
+   "since": "2026-12-29T16:30:41Z",
+   "now": "By 24 December, Tripoli International Airport had reopened after 12 years of closure, Reuters reported.",
+   "before": "The airport had been closed.",
+   "changedAt": "2026-12-24T23:03:13Z",
+   "refs": [
+    {
+     "title": "Libyan authorities reopen Tripoli International Airport after 12 years of closure",
+     "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNS0dISUpoUk1PN2liSGdFZjgwY3FvQzE3bVlCcHYzX2xwcnZ6RVVBYktrRWdwbllSbVBBWTVoeGtUUFA2ZVlEV2tOVW1qd21vTzFPNEd5bFRXYmJ1ZnBPMHBXZ0wxR0ROMnVERHhFZlFXRUJJTUlDT0c2WTNLYXZQNVh2a3FDeHlQZk9mTG1yN3hmN2ROUmNKcU9DVjhocDVySXZMSWM1a2RBOEhnN1p0SDF2UEVOZWxTejdUNHdyNTB2ckgxQlE?oc=5",
+     "publisher": "Reuters (via Google News)",
+     "publishedAt": "2026-12-24T23:03:13Z",
+     "grade": "B3"
+    }
+   ]
+  },
+  {
    "id": "9661247b",
    "theatre": "turkey",
    "topic": "S-400 transfer plans",
    "status": "confirmed",
    "firm": true,
    "since": "2026-12-26T10:30:40Z",
-   "now": "Turkey began a transfer process for Russian S-400 systems by 24 December, Al Jazeera reported. Indonesia denied on 26 December that it planned to buy them from Turkey, Reuters reported.",
+   "now": "Turkey began transferring Russian S-400 systems by 24 December, Al Jazeera reported. Indonesia denied on 26 December that it planned to buy them from Turkey, Reuters reported.",
    "before": "",
    "changedAt": "2026-12-26T09:26:14Z",
    "refs": [
@@ -305,7 +379,7 @@
    "status": "disputed",
    "firm": true,
    "since": "2026-12-29T20:30:41Z",
-   "now": "A Palestinian official told the BBC Turkey had put Hamas leader al-Hayya under protection by 26 December. Sources cited by a Turkish journalist later denied he was moved to a secure Istanbul site, The Jerusalem Post reported on 29 December.",
+   "now": "By 26 December, a Palestinian official told the BBC Turkey had put Hamas leader al-Hayya under protection. On 29 December, The Jerusalem Post cited a Turkish journalist’s sources denying he was moved to a secure Istanbul site.",
    "before": "",
    "changedAt": "2026-12-29T17:46:55Z",
    "refs": [
@@ -326,61 +400,101 @@
    ]
   },
   {
-   "id": "11eafe18",
-   "theatre": "libya",
-   "topic": "Eastern Libyan army command",
+   "id": "b2ed8b03",
+   "theatre": "sudan",
+   "topic": "Darfur prison deaths",
    "status": "confirmed",
    "firm": true,
-   "since": "2026-12-28T19:30:40Z",
-   "now": "By 28 December, Saddam Haftar had been sworn in as commander-in-chief of the eastern Libyan National Army, Asharq Al-Awsat reported.",
+   "since": "2026-12-30T06:30:38Z",
+   "now": "By 29 December, at least 69 people had died in a week in an RSF-run prison in Darfur, Sudan, the Sudan Doctors Network said, according to Al Jazeera.",
    "before": "",
-   "changedAt": "2026-12-28T16:58:01Z",
+   "changedAt": "2026-12-29T18:43:30Z",
    "refs": [
     {
-     "title": "Saddam Haftar Sworn in as Commander-in-Chief of Eastern Libyan National Army",
-     "url": "https://english.aawsat.com/node/5357830",
-     "publisher": "Asharq Al-Awsat",
-     "publishedAt": "2026-12-28T16:58:01Z",
+     "title": "At least 69 die in Sudan’s RSF-run prison in a week, doctors group says",
+     "url": "https://www.aljazeera.com/news/2026/12/29/at-least-69-die-in-sudans-rsf-run-prison-in-a-week-doctors-group-says?traffic_source=rss",
+     "publisher": "Al Jazeera English",
+     "publishedAt": "2026-12-29T18:43:30Z",
      "grade": "B3"
     }
    ]
   },
   {
-   "id": "b8999eaa",
-   "theatre": "libya",
-   "topic": "Tripoli airport reopening",
+   "id": "a9f2f73c",
+   "theatre": "sudan",
+   "topic": "Sudan displacement escalation",
    "status": "confirmed",
    "firm": true,
-   "since": "2026-12-29T16:30:41Z",
-   "now": "By 24 December, Tripoli International Airport had reopened after 12 years of closure, Reuters reported.",
+   "since": "2026-12-24T12:20:51Z",
+   "now": "On 23 December, UN agencies said the escalation in Sudan had displaced 380,000 people, UN News reported.",
    "before": "",
-   "changedAt": "2026-12-24T23:03:13Z",
+   "changedAt": "2026-12-23T12:00:00Z",
    "refs": [
     {
-     "title": "Libyan authorities reopen Tripoli International Airport after 12 years of closure",
-     "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNS0dISUpoUk1PN2liSGdFZjgwY3FvQzE3bVlCcHYzX2xwcnZ6RVVBYktrRWdwbllSbVBBWTVoeGtUUFA2ZVlEV2tOVW1qd21vTzFPNEd5bFRXYmJ1ZnBPMHBXZ0wxR0ROMnVERHhFZlFXRUJJTUlDT0c2WTNLYXZQNVh2a3FDeHlQZk9mTG1yN3hmN2ROUmNKcU9DVjhocDVySXZMSWM1a2RBOEhnN1p0SDF2UEVOZWxTejdUNHdyNTB2ckgxQlE?oc=5",
+     "title": "Sudan: 380,000 people now displaced by the escalation amid ‘colossal’ needs",
+     "url": "https://news.un.org/feed/view/en/story/2026/12/1169061",
+     "publisher": "UN News",
+     "publishedAt": "2026-12-23T12:00:00Z",
+     "grade": "A2"
+    }
+   ]
+  },
+  {
+   "id": "0dc1908e",
+   "theatre": "sudan",
+   "topic": "South Sudan clinic suspension",
+   "status": "confirmed",
+   "firm": true,
+   "since": "2026-12-29T20:30:41Z",
+   "now": "By 29 December, MSF had suspended operations at two clinics in South Sudan after staff faced armed threats and harassment, Al Jazeera reported.",
+   "before": "",
+   "changedAt": "2026-12-29T20:01:23Z",
+   "refs": [
+    {
+     "title": "MSF suspends South Sudan clinics after staff attacks",
+     "url": "https://www.aljazeera.com/news/2026/12/29/msf-suspends-south-sudan-clinics-after-staff-attacks?traffic_source=rss",
+     "publisher": "Al Jazeera English",
+     "publishedAt": "2026-12-29T20:01:23Z",
+     "grade": "B3"
+    }
+   ]
+  },
+  {
+   "id": "9a43580a",
+   "theatre": "nile",
+   "topic": "Ethiopian border explosions",
+   "status": "confirmed",
+   "firm": true,
+   "since": "2026-12-29T22:30:40Z",
+   "now": "By 29 December, witnesses had reported explosions near an Ethiopian military camp close to the Sudanese border, Reuters reported.",
+   "before": "",
+   "changedAt": "2026-12-29T13:32:12Z",
+   "refs": [
+    {
+     "title": "Explosions heard near Ethiopian military camp close to Sudanese border, witnesses say",
+     "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQMkIwWkZRUXBRN0VDdzB4TjBSMUs3NUQ4NEQ2M3dacmhDWV9iSDF3TGQyd0RQaXlZWUxZX01UbXd3OWNycXlqRmV0d1BlV1ZVRmc5NVNRU2dyNXFXSXo1ZDF5UFhLWVNuWkNhSXEyd2JIZzlLZ0NhZUd1RHhSTXNkWWluX2lVQkJjTUJhYU82VUlkeF8tdGpVdTlkdmtvbU5aRDdPUmpma1hsYXd4SzB2X2lDUHA5cURPcy1nUGQ2WHJhTEdB?oc=5",
      "publisher": "Reuters (via Google News)",
-     "publishedAt": "2026-12-24T23:03:13Z",
+     "publishedAt": "2026-12-29T13:32:12Z",
      "grade": "B3"
     }
    ]
   },
   {
-   "id": "529bf9dd",
-   "theatre": "gulf",
-   "topic": "Jeddah power station attack",
+   "id": "fe0381b8",
+   "theatre": "redsea",
+   "topic": "Ras Isa tanker strikes",
    "status": "confirmed",
    "firm": true,
-   "since": "2026-12-29T07:30:49Z",
-   "now": "By 27 December, a transformer at an electricity transmission station in Jeddah had been attacked. The coalition blamed the Houthis, Asharq Al-Awsat reported.",
+   "since": "2026-12-27T23:16:52Z",
+   "now": "By 27 December, Saudi forces had hit four more tankers at Yemen’s Ras Isa port, Maritime Executive reported.",
    "before": "",
-   "changedAt": "2026-12-27T14:41:03Z",
+   "changedAt": "2026-12-27T20:35:00Z",
    "refs": [
     {
-     "title": "Coalition: Houthi Militia Attacks Power Transformer at Electricity Transmission Station in Jeddah",
-     "url": "https://english.aawsat.com/node/5357415",
-     "publisher": "Asharq Al-Awsat",
-     "publishedAt": "2026-12-27T14:41:03Z",
+     "title": "Saudi Forces Hit Four More Tankers at Ras Isa",
+     "url": "https://maritime-executive.com/article/saudi-forces-hit-four-more-tankers-at-ras-isa",
+     "publisher": "Maritime Executive",
+     "publishedAt": "2026-12-27T20:35:00Z",
      "grade": "B3"
     }
    ]
@@ -413,121 +527,21 @@
    ]
   },
   {
-   "id": "68060b55",
-   "theatre": "gulf",
-   "topic": "Kuwait drone launches",
-   "status": "claimed",
-   "firm": true,
-   "since": "2026-12-29T09:30:39Z",
-   "now": "On 25 December, Kuwait’s Foreign Ministry said drones attacking Kuwait had been launched from Iraqi territory, Asharq Al-Awsat reported.",
-   "before": "",
-   "changedAt": "2026-12-25T17:29:21Z",
-   "refs": [
-    {
-     "title": "Drone Attacks on Kuwait Were Launched from Iraqi Territory, Kuwait Foreign Ministry Says",
-     "url": "https://english.aawsat.com/node/5356912",
-     "publisher": "Asharq Al-Awsat",
-     "publishedAt": "2026-12-25T17:29:21Z",
-     "grade": "B3"
-    }
-   ]
-  },
-  {
-   "id": "0dc1908e",
-   "theatre": "sudan",
-   "topic": "South Sudan clinic suspension",
+   "id": "c0f265ab",
+   "theatre": "levant",
+   "topic": "Syria Israel talks",
    "status": "confirmed",
    "firm": true,
-   "since": "2026-12-29T20:30:41Z",
-   "now": "By 29 December, MSF had suspended operations at two clinics in South Sudan after staff faced armed threats and harassment, Al Jazeera reported.",
+   "since": "2026-12-30T06:30:38Z",
+   "now": "On 30 December, a US envoy said there was no date yet for the next Syria-Israel talks, AP reported.",
    "before": "",
-   "changedAt": "2026-12-29T20:01:23Z",
+   "changedAt": "2026-12-30T05:00:00Z",
    "refs": [
     {
-     "title": "MSF suspends South Sudan clinics after staff attacks",
-     "url": "https://www.aljazeera.com/news/2026/12/29/msf-suspends-south-sudan-clinics-after-staff-attacks?traffic_source=rss",
-     "publisher": "Al Jazeera English",
-     "publishedAt": "2026-12-29T20:01:23Z",
-     "grade": "B3"
-    }
-   ]
-  },
-  {
-   "id": "a9f2f73c",
-   "theatre": "sudan",
-   "topic": "Sudan displacement escalation",
-   "status": "confirmed",
-   "firm": true,
-   "since": "2026-12-24T12:20:51Z",
-   "now": "On 23 December, UN agencies said the escalation in Sudan had displaced 380,000 people, UN News reported.",
-   "before": "",
-   "changedAt": "2026-12-23T12:00:00Z",
-   "refs": [
-    {
-     "title": "Sudan: 380,000 people now displaced by the escalation amid ‘colossal’ needs",
-     "url": "https://news.un.org/feed/view/en/story/2026/12/1169061",
-     "publisher": "UN News",
-     "publishedAt": "2026-12-23T12:00:00Z",
-     "grade": "A2"
-    }
-   ]
-  },
-  {
-   "id": "9a43580a",
-   "theatre": "nile",
-   "topic": "Ethiopian border explosions",
-   "status": "claimed",
-   "firm": true,
-   "since": "2026-12-29T22:30:40Z",
-   "now": "By 29 December, witnesses had reported explosions near an Ethiopian military camp close to the Sudanese border, Reuters reported.",
-   "before": "",
-   "changedAt": "2026-12-29T13:32:12Z",
-   "refs": [
-    {
-     "title": "Explosions heard near Ethiopian military camp close to Sudanese border, witnesses say",
-     "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQMkIwWkZRUXBRN0VDdzB4TjBSMUs3NUQ4NEQ2M3dacmhDWV9iSDF3TGQyd0RQaXlZWUxZX01UbXd3OWNycXlqRmV0d1BlV1ZVRmc5NVNRU2dyNXFXSXo1ZDF5UFhLWVNuWkNhSXEyd2JIZzlLZ0NhZUd1RHhSTXNkWWluX2lVQkJjTUJhYU82VUlkeF8tdGpVdTlkdmtvbU5aRDdPUmpma1hsYXd4SzB2X2lDUHA5cURPcy1nUGQ2WHJhTEdB?oc=5",
-     "publisher": "Reuters (via Google News)",
-     "publishedAt": "2026-12-29T13:32:12Z",
-     "grade": "B3"
-    }
-   ]
-  },
-  {
-   "id": "4f7702fe",
-   "theatre": "gulf",
-   "topic": "Saudi energy facilities",
-   "status": "claimed",
-   "firm": true,
-   "since": "2026-12-30T02:30:39Z",
-   "now": "On 29 December, Yemen’s Houthis said they had attacked energy facilities across Saudi Arabia, Reuters reported.",
-   "before": "",
-   "changedAt": "2026-12-29T23:40:15Z",
-   "refs": [
-    {
-     "title": "Yemen's Houthis say they attacked energy facilities across Saudi Arabia",
-     "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQVUdSSkk2elVkYTRmY29uYjdSQ3ZON0FWdWJ0RFhWRmNpZ0RhODRyVmpla1U0TWNNLWt0R1FpNVBEdml5aWwwcmczTzVySm9oT0V4bXNOQi1qOFR2bXJrR21udnBEY3hMNTJ2YlpIbGY4SGV4LWNwcUZOUmkwVTNiUXVxME5JbTRydjhQQ1prWDNaRmNhNFc3RHMybUlwaVV3Skk5dngwM1RCcHIzZU40dnUzSVhQUlhyNkZ0bWw5N2Y5UQ?oc=5",
-     "publisher": "Reuters (via Google News)",
-     "publishedAt": "2026-12-29T23:40:15Z",
-     "grade": "B3"
-    }
-   ]
-  },
-  {
-   "id": "1f8b22e7",
-   "theatre": "iraq",
-   "topic": "Kataib Hezbollah weapons agreement",
-   "status": "confirmed",
-   "firm": true,
-   "since": "2026-12-30T02:30:39Z",
-   "now": "On 30 December, Iraq’s Kataib Hezbollah said it remained committed to a September agreement with the government on regulating armed factions’ weapons, Reuters reported via Al-Monitor.",
-   "before": "",
-   "changedAt": "2026-12-30T00:46:31Z",
-   "refs": [
-    {
-     "title": "Iraq's Kataib Hezbollah reaffirms commitment to weapons agreement with government amid tensions",
-     "url": "https://www.al-monitor.com/originals/2026/12/iraqs-kataib-hezbollah-reaffirms-commitment-weapons-agreement-government-amid",
-     "publisher": "Al-Monitor",
-     "publishedAt": "2026-12-30T00:46:31Z",
+     "title": "US envoy says there's no date yet for next Syria-Israel talks as he pushes for constructive dialogue",
+     "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQN1NFcUJMSGJiZ0htLWJiVlNfejZtTGd3al9tNUp1Y0gxSnIyQURxeWRaN0drbkE5anp0NFNYUzdSUG8zZkxUcFVZbzNWNFMxN2FydkgyYVBfUWJWcXF0SkV0UFBEUUxkbDVoNUpRUU5hS291YTFKVnlGUTQ1Z1Z2MnBHMlNpeXNkcms0TU9RR2plSlZkUGx2aUZzV0xSaGZxem5hRGgxY1FmQzBSR2lmZnNTdlJCZW04Rlo4?oc=5",
+     "publisher": "AP News (via Google News)",
+     "publishedAt": "2026-12-30T05:00:00Z",
      "grade": "B3"
     }
    ]

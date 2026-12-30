@@ -122,6 +122,11 @@ try {
     console.log('Arrange panels passed at', width);
     await page.close();
   }
+  // A half panel beside one with nothing to show takes the row.
+  { const page = await browser.newPage({viewport: {width: 1440, height: 900}}); await page.route(u => u.origin !== base.origin, r => r.abort()); await page.goto(base.href);
+    await page.evaluate(([k, order]) => localStorage.setItem(k, JSON.stringify({v: 1, order, hidden: [], wide: ['deck']})), [KEY, USUAL]); await page.reload(); await page.locator('#gnStates li').first().waitFor(); await page.waitForTimeout(500);
+    assert.equal(await page.locator('#todayWatchCard').isVisible(), false); const grid = await page.locator('#todayMore').boundingBox(), brief = await page.locator('#todayBrief').boundingBox(), sanc = await page.locator('[data-lower=sanctions]').boundingBox();
+    assert.ok(brief.width > grid.width * .9 || Math.abs(brief.y - sanc.y) < 2, 'the brief has a neighbor or the row'); await page.close(); }
   // A tablet is wide and still worked by thumb.
   const tablet = await (await browser.newContext({viewport: {width: 820, height: 600}, hasTouch: true, isMobile: true})).newPage();
   await tablet.route(u => u.origin !== base.origin, r => r.abort());

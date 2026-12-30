@@ -73,7 +73,7 @@
     put("lwChgKey", n ? `<b>${n === "0" ? "No material" : n} ${n === "1" ? "move" : "moves"}</b><span> ${period}</span>` : "");
     const lead = $("todayAsset")?.querySelector("[data-group] :is(small, span):last-child")?.textContent.trim(); if (lead) text("todayMktKey", `${lead} since the war`);
     const next = $("todayNext")?.querySelector("li"), when = next?.querySelector("time")?.textContent || ""; text("lwNextKey", when ? `Next: ${when === day(Date.now()) ? "today" : when}` : "");
-    const card = $("todayWatchCard"); if (card) card.hidden = !(window.MenaWatchlist && !window.MenaWatchlist.isEmpty()) && !window.MenaFollowing?.selectedTopics?.().length;
+    const card = $("todayWatchCard"); if (card) { const off = !(window.MenaWatchlist && !window.MenaWatchlist.isEmpty()) && !window.MenaFollowing?.selectedTopics?.().length; if (card.hidden !== off) { card.hidden = off; window.MenaToday?.fit?.(); } }   // the row it shares closes up or opens
   }
   /** What a reader who hid a panel still has to hear: a breached rule, or a theatre off the map whose level rose in the last day. */
   function notices() {
