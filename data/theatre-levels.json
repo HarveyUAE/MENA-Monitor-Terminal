@@ -2,12 +2,12 @@
  "version": 1,
  "method": 5,
  "mode": "shadow",
- "generatedAt": "2026-12-30T21:15:40Z",
+ "generatedAt": "2026-12-31T15:15:35Z",
  "model": "openai/gpt-6.1-terra",
  "summary": {
-  "agree": 6,
-  "higher": 4,
-  "lower": 1,
+  "agree": 8,
+  "higher": 1,
+  "lower": 2,
   "unassessed": 0
  },
  "theatres": {
@@ -15,36 +15,22 @@
    "level": 5,
    "since": "2026-12-30T21:15:40Z",
    "lastMet": {
-    "1": "2026-12-30T11:56:12Z",
-    "2": "2026-12-30T11:56:12Z",
-    "3": "2026-12-30T11:56:12Z",
-    "4": "2026-12-30T11:56:12Z",
+    "1": "2026-12-31T05:25:45Z",
+    "2": "2026-12-31T05:25:45Z",
+    "3": "2026-12-31T05:25:45Z",
+    "4": "2026-12-31T05:25:45Z",
     "5": "2026-12-30T11:56:12Z"
    },
    "reasons": [
-    "criterion 5 met"
+    "held at 5: criterion last met 2026-12-30, hold until 2027-01-04"
    ],
-   "criterion": "Reports dated 24, 26, 27 and 30 December describe drone interceptions in Kuwait and attacks in Riyadh, Jeddah and Jazan, with deaths in Riyadh.",
+   "criterion": "Saudi Arabia has faced repeated strikes, including deadly missile debris in Riyadh reported by 26 December and a tanker hit at a refinery reported by 30 December.",
    "refs": [
     {
-     "title": "Kuwait army says intercepting hostile drones",
-     "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPOXBzYTExS09XbFNCTEdFU2k2Z3VRS283R0d3UG1pR0xHU05aUFFEUEJFSElVZ1pPTml3SjB1V3haRmhWNlEyeTRRV3BhbXZNSG5odTA5Yjh5NElfYVZodUc1NEU5WFRBVkNIQ3pQeTNRa3NWVDRUZlBJS1lZcjBQcklSbkl5V2g4RVB6bUdsMXNPT0k?oc=5",
-     "publisher": "Arab News (via Google News)",
-     "publishedAt": "2026-12-24T17:20:55Z",
-     "grade": "B3"
-    },
-    {
-     "title": "2 women killed, 24 injured after debris from Houthi missile falls in Saudi Arabia's Riyadh",
-     "url": "https://www.khaleejtimes.com/world/gulf/saudi-arabia-riyadh-houthi-missile-debris-dead-injured",
-     "publisher": "Khaleej Times",
-     "publishedAt": "2026-12-26T14:39:44Z",
-     "grade": "B3"
-    },
-    {
-     "title": "Saudi Arabia vows firm response after Houthi attack on Jeddah power station",
-     "url": "https://gulfnews.com/world/gulf/saudi/saudi-arabia-vows-firm-response-after-houthi-attack-on-jeddah-power-station-1.500797487",
-     "publisher": "Gulf News",
-     "publishedAt": "2026-12-27T13:50:29Z",
+     "title": "Saudi Defenses Down Houthi Ballistic Missile Fired at Riyadh",
+     "url": "https://english.aawsat.com/node/5358705",
+     "publisher": "Asharq Al-Awsat",
+     "publishedAt": "2026-12-31T05:25:45Z",
      "grade": "B3"
     },
     {
@@ -53,14 +39,35 @@
      "publisher": "Gulf News",
      "publishedAt": "2026-12-30T11:56:12Z",
      "grade": "B3"
+    },
+    {
+     "title": "Coalition Destroys Houthi Drones Launched toward Western Saudi Arabia, Riyadh Region",
+     "url": "https://english.aawsat.com/node/5357592",
+     "publisher": "Asharq Al-Awsat",
+     "publishedAt": "2026-12-28T05:52:38Z",
+     "grade": "B3"
+    },
+    {
+     "title": "Saudi Arabia intercepts Houthi drones after Jeddah power station attack",
+     "url": "https://gulfnews.com/world/gulf/saudi/saudi-arabia-intercepts-houthi-drones-after-jeddah-power-station-attack-1.500797764",
+     "publisher": "Gulf News",
+     "publishedAt": "2026-12-28T01:59:57Z",
+     "grade": "B3"
+    },
+    {
+     "title": "Saudi Arabia vows firm response after Houthi attack on Jeddah power station",
+     "url": "https://gulfnews.com/world/gulf/saudi/saudi-arabia-vows-firm-response-after-houthi-attack-on-jeddah-power-station-1.500797487",
+     "publisher": "Gulf News",
+     "publishedAt": "2026-12-27T13:50:29Z",
+     "grade": "B3"
     }
    ],
    "trend": "flat",
    "flag": "alert",
-   "line": "Gulf News reports that drones hit a tanker at Saudi Arabia’s Jazan refinery on 30 December; Khaleej Times reported deaths from missile debris in Riyadh by 26 December.",
+   "line": "By 31 December, Asharq Al-Awsat reported that Saudi defences had intercepted a Houthi missile aimed at Riyadh; Gulf News reported a tanker hit at a Saudi refinery by 30 December.",
    "gulf": {
     "channel": "energy",
-    "text": "Further attacks on Saudi energy facilities could disrupt Gulf energy operations."
+    "text": "Further attacks on energy sites could disrupt Gulf supply and exports."
    },
    "published": 4,
    "floor": 0
@@ -69,36 +76,36 @@
    "level": 5,
    "since": "2026-12-30T21:15:40Z",
    "lastMet": {
-    "1": "2026-12-30T09:00:18Z",
-    "2": "2026-12-30T09:00:18Z",
-    "3": "2026-12-30T09:00:18Z",
-    "4": "2026-12-30T09:00:18Z",
+    "1": "2026-12-31T07:22:21Z",
+    "2": "2026-12-31T07:22:21Z",
+    "3": "2026-12-31T07:22:21Z",
+    "4": "2026-12-31T07:22:21Z",
     "5": "2026-12-30T09:00:18Z"
    },
    "reasons": [
-    "criterion 5 met"
+    "held at 5: criterion last met 2026-12-30, hold until 2027-01-04"
    ],
-   "criterion": "Reports dated 24, 27, 28, 29 and 30 December describe attacks on vessels, while a reported blockade and low estimated traffic indicate large-scale disruption.",
+   "criterion": "Repeated vessel strikes were reported on 28 and 30 December, while PortWatch estimates 17 transits in the week to 27 December, or 3% of its 2025 average, though it may miss ships with transponders off.",
    "refs": [
     {
-     "title": "UKMTO #267 · Attack · Gulf of Oman",
-     "url": "https://www.ukmto.org/recent-incidents?incident=9ab667fe-666c-46f7-9c98-b8874197cabd",
+     "title": "Strait of Hormuz: 17 vessel transits in the week to 27 Dec, against 26 the week before and an average of 599 a week in 2025. That is 3% of 2025 average for ships broadcasting their position; PortWatch misses ships with transponders off, so real traffic may be higher",
+     "url": "https://portwatch.imf.org/",
+     "publisher": "IMF PortWatch",
+     "publishedAt": "2026-12-27T23:59:59+00:00",
+     "grade": ""
+    },
+    {
+     "title": "UKMTO #281 · Attack · Gulf of Oman",
+     "url": "https://www.ukmto.org/recent-incidents?incident=925fe33c-41ff-46c9-b8c1-16503faf7006",
      "publisher": "UKMTO",
-     "publishedAt": "2026-12-24T09:56:38Z",
+     "publishedAt": "2026-12-30T09:00:18Z",
      "grade": "A1"
     },
     {
-     "title": "UKMTO #268 · Attack · Gulf of Oman",
-     "url": "https://www.ukmto.org/recent-incidents?incident=6817a270-40e9-4d0e-b3a0-6fc66ebac3e8",
-     "publisher": "UKMTO",
-     "publishedAt": "2026-12-24T08:57:20Z",
-     "grade": "A1"
-    },
-    {
-     "title": "Tanker struck by unknown projectile off Oman’s Khasab, UKMTO says",
-     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPTXMwOGdrM0s4UkF2dFJlQk52M0hXTGxzRzhuaWd2ZVF0TWVvYVBkMGI0bUktUEg0MXZxRk5KSzJDQWlTdFdzd2c3eE9JUE5XMnJtOFo5cU1jdVNBSXpTY2RQZTIzTDdWWUYyZTBPTk1PNTFSejZHRDZuMmtPRWY1NlBDa1pKTFVQb3dNdmQ5SHd2LTJKbnNoVFZxRDR6QVpPaXRfTg?oc=5",
-     "publisher": "Arab News (via Google News)",
-     "publishedAt": "2026-12-27T21:56:00Z",
+     "title": "Another tanker hit in Hormuz: UKMTO issues fresh warning as Gulf shipping risks mount",
+     "url": "https://gulfnews.com/business/energy/another-tanker-hit-in-hormuz-ukmto-issues-fresh-warning-as-gulf-shipping-risks-mount-1.500800033",
+     "publisher": "Gulf News",
+     "publishedAt": "2026-12-29T23:31:22Z",
      "grade": "B3"
     },
     {
@@ -109,21 +116,21 @@
      "grade": "B3"
     },
     {
-     "title": "UKMTO #279 · Attack · Strait of Hormuz",
-     "url": "https://www.ukmto.org/recent-incidents?incident=da37d29a-5102-4d2f-90c9-6d8bee2d2ba5",
-     "publisher": "UKMTO",
-     "publishedAt": "2026-12-29T22:05:45Z",
-     "grade": "A1"
+     "title": "Tanker struck by unknown projectile off Oman’s Khasab, UKMTO says",
+     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPTXMwOGdrM0s4UkF2dFJlQk52M0hXTGxzRzhuaWd2ZVF0TWVvYVBkMGI0bUktUEg0MXZxRk5KSzJDQWlTdFdzd2c3eE9JUE5XMnJtOFo5cU1jdVNBSXpTY2RQZTIzTDdWWUYyZTBPTk1PNTFSejZHRDZuMmtPRWY1NlBDa1pKTFVQb3dNdmQ5SHd2LTJKbnNoVFZxRDR6QVpPaXRfTg?oc=5",
+     "publisher": "Arab News (via Google News)",
+     "publishedAt": "2026-12-27T21:56:00Z",
+     "grade": "B3"
     }
    ],
    "trend": "flat",
    "flag": "alert",
-   "line": "UKMTO says a third party reported a vehicle carrier hit and on fire off Fujairah on 30 December. PortWatch estimated 17 transits in the week to 27 December, excluding ships not broadcasting their position.",
+   "line": "On 31 December, Reuters reported Iran's army said seven tankers had caught fire after hitting mines since late 30 December; UKMTO reported a vehicle carrier hit east of Fujairah on 30 December.",
    "gulf": {
     "channel": "shipping",
-    "text": "Further attacks and restrictions could delay Gulf shipping and energy exports."
+    "text": "Further attacks could discourage Gulf shipping and constrain energy exports."
    },
-   "published": 4,
+   "published": 5,
    "floor": 4
   },
   "iran": {
@@ -136,17 +143,12 @@
     "4": "2026-12-30T16:46:06Z"
    },
    "reasons": [
-    "criterion 4 met"
+    "chokepoint floor 4",
+    "held at 4: criterion last met 2026-12-30, hold until 2027-01-04",
+    "lowered from 4: too few days or independent sources for that level"
    ],
-   "criterion": "Reuters reports that Iran demands an end to sanctions and a naval blockade before talks, indicating that restrictions on its trade remain in force.",
+   "criterion": "Iran's naval blockade and sanctions remain in force, restricting its external trade and payments.",
    "refs": [
-    {
-     "title": "Iran says no talks with US unless sanctions lifted, naval blockade ended",
-     "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQV2NoR0FWcDU3VlM0RDZZTllLRmNYWHJpTnhzWTdOMXF0VlVhWS1IU2JXYXlFUm1kNU0zSnd5aTZ6VlFfTk9WUHBBZkdIeU05OE9GNFdncnY0ME1XTFVaVlRsWlFrYnlQYnZsbkVjMGZmdXFnUnhnWnlybmcwZmFKNjBJUmlXQWRoWE5uSVQ2WTIwOWpZV0h5T0tBTnd4QnBPUFQ5LVhKUmdRN1FXRmUzLTNobUJrc3FmcUROY1VDVkpjODQ?oc=5",
-     "publisher": "Reuters (via Google News)",
-     "publishedAt": "2026-12-28T10:45:55Z",
-     "grade": "B3"
-    },
     {
      "title": "Iran Says No Talks With Washington Until Naval Blockade Ends",
      "url": "https://gcaptain.com/iran-says-no-talks-with-washington-until-naval-blockade-ends/",
@@ -155,19 +157,19 @@
      "grade": "B3"
     },
     {
-     "title": "Israel Behind Assassination of Scientist Near Tehran, Says Iran State Media",
-     "url": "https://english.aawsat.com/node/5358576",
-     "publisher": "Asharq Al-Awsat",
-     "publishedAt": "2026-12-30T16:46:06Z",
+     "title": "Iran says no talks with US unless sanctions lifted, naval blockade ended",
+     "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQV2NoR0FWcDU3VlM0RDZZTllLRmNYWHJpTnhzWTdOMXF0VlVhWS1IU2JXYXlFUm1kNU0zSnd5aTZ6VlFfTk9WUHBBZkdIeU05OE9GNFdncnY0ME1XTFVaVlRsWlFrYnlQYnZsbkVjMGZmdXFnUnhnWnlybmcwZmFKNjBJUmlXQWRoWE5uSVQ2WTIwOWpZV0h5T0tBTnd4QnBPUFQ5LVhKUmdRN1FXRmUzLTNobUJrc3FmcUROY1VDVkpjODQ?oc=5",
+     "publisher": "Reuters (via Google News)",
+     "publishedAt": "2026-12-28T10:45:55Z",
      "grade": "B3"
     }
    ],
    "trend": "flat",
    "flag": "alert",
-   "line": "On 30 December, Asharq Al-Awsat reported that Iranian state media accused Israel of assassinating a scientist near Tehran. Reuters reported Iran’s conditions for talks on 28 December.",
+   "line": "On 28 December, Reuters reported that Iran would not hold talks with the US unless sanctions were lifted and the naval blockade ended.",
    "gulf": {
-    "channel": "trade",
-    "text": "A prolonged blockade could disrupt Gulf trade with Iran and regional shipping."
+    "channel": "shipping",
+    "text": "A prolonged blockade could keep regional shipping routes and commercial flows under pressure."
    },
    "published": 4,
    "floor": 4
@@ -182,22 +184,29 @@
     "4": "2026-12-30T11:28:25Z"
    },
    "reasons": [
-    "criterion 4 met"
+    "held at 4: criterion last met 2026-12-30, hold until 2027-01-04"
    ],
-   "criterion": "Reuters reported a drone hitting a camp in Iraq by 27 December and a tanker attacked off Iraq by 29 December, showing repeated attacks in the theatre.",
+   "criterion": "A security crisis prompted Baghdad's talks with Kataib Hezbollah after reports of a camp strike and a tanker attack, but the reports do not establish two distinct strike dates.",
    "refs": [
-    {
-     "title": "Explosive-laden drone hits Iranian Kurdish opposition group camp in Iraq, sources say",
-     "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOeDVhZlFMeWwzZ3MxOC1pUE9mcnQzV1lkWWsxVUJXVGI5X2xuVjRaQ2EyWWtxaXFWYU5oTktmMUN0VGJVNjlNTDlORFdtd2tYZzJNUklrcVc5OVZzRHpFUWJsNjVRTnNVUlhIR28xSXVTb19kWVBrQVQwX3VtdVBzaE9Yd1hYWnBlbmtGWnJ2NmtGYlBCbHFZVTlqSm5wZFFTNXpmSkkzbzVMZ21veF9maWhzWXlLZG5WRHZ6cFZJdzM3SE04cjhveS1RSEVPWVVuOXc?oc=5",
-     "publisher": "Reuters (via Google News)",
-     "publishedAt": "2026-12-27T17:23:43Z",
-     "grade": "B3"
-    },
     {
      "title": "Tanker attacked off Iraq, another in Hormuz, UKMTO says",
      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPOElRUjVVUnhMYUE4MG43dXpBRnNsYkwxelJ2dkVlZXlnM1B6Rk9zOG5SWUhRaG1QVUhsd2hnOEZJYjlxNEEtWXNpWktKRmtZVEc4eXJtSmhoX3V5Y2x6cXA0LXlPU3RQQko3Y05YV2NyNnk1M1ExSUp6NGU0RXZIOHdhTV9VM25ELS05TUc3TTBrV2xiQkhFYzVGUEV4elJlTVN2ZzVuRQ?oc=5",
      "publisher": "Reuters (via Google News)",
      "publishedAt": "2026-12-29T13:22:50Z",
+     "grade": "B3"
+    },
+    {
+     "title": "Baghdad Arrests Kataib Hezbollah Shura Council Members as Confessions Shed Light on Tanker Attacks",
+     "url": "https://english.aawsat.com/node/5357791",
+     "publisher": "Asharq Al-Awsat",
+     "publishedAt": "2026-12-28T15:45:39Z",
+     "grade": "B3"
+    },
+    {
+     "title": "Explosive-laden drone hits Iranian Kurdish opposition group camp in Iraq, sources say",
+     "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOeDVhZlFMeWwzZ3MxOC1pUE9mcnQzV1lkWWsxVUJXVGI5X2xuVjRaQ2EyWWtxaXFWYU5oTktmMUN0VGJVNjlNTDlORFdtd2tYZzJNUklrcVc5OVZzRHpFUWJsNjVRTnNVUlhIR28xSXVTb19kWVBrQVQwX3VtdVBzaE9Yd1hYWnBlbmtGWnJ2NmtGYlBCbHFZVTlqSm5wZFFTNXpmSkkzbzVMZ21veF9maWhzWXlLZG5WRHZ6cFZJdzM3SE04cjhveS1RSEVPWVVuOXc?oc=5",
+     "publisher": "Reuters (via Google News)",
+     "publishedAt": "2026-12-27T17:23:43Z",
      "grade": "B3"
     },
     {
@@ -210,27 +219,27 @@
    ],
    "trend": "flat",
    "flag": "alert",
-   "line": "Reuters reported a tanker attack off Iraq by 29 December. On 30 December, Al Jazeera reported progress in government talks with Kataib Hezbollah, which had not agreed to disarm.",
+   "line": "By 30 December, Al Jazeera reported Iraq had made progress in talks with Kataib Hezbollah; Reuters had reported a drone strike on an opposition camp by 27 December and a tanker attack off Iraq by 29 December.",
    "gulf": {
     "channel": "shipping",
-    "text": "Further attacks off Iraq could disrupt Gulf shipping and Iraqi oil flows."
+    "text": "Further attacks off Iraq could increase risks for shipping serving Gulf ports."
    },
-   "published": 3,
+   "published": 4,
    "floor": 0
   },
   "lebanon": {
    "level": 4,
    "since": "2026-12-30T21:15:40Z",
    "lastMet": {
-    "1": "2026-12-30T17:26:15Z",
-    "2": "2026-12-30T17:26:15Z",
-    "3": "2026-12-30T17:26:15Z",
-    "4": "2026-12-30T17:26:15Z"
+    "1": "2026-12-31T10:40:00Z",
+    "2": "2026-12-31T10:40:00Z",
+    "3": "2026-12-31T10:40:00Z",
+    "4": "2026-12-31T10:40:00Z"
    },
    "reasons": [
     "criterion 4 met"
    ],
-   "criterion": "Reports dated 27 and 30 December describe separate Israeli strikes in Lebanon, meeting the threshold for repeated strikes.",
+   "criterion": "Israeli strikes were reported deep inside Lebanon by 27 December and on a bus in Tripoli on 30 December.",
    "refs": [
     {
      "title": "IDF strikes deep inside Lebanon following assassination of Hezbollah military chief",
@@ -240,40 +249,33 @@
      "grade": "B3"
     },
     {
-     "title": "Israel strikes bus in northern Lebanon that it says contained Hezbollah arms shipment",
-     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPbEpNMElFTl9PdkRYdEFIZkV2bjltWGtPOUhDYnh4dUR4ZjZDOU1TbG5mQzVVRVJCVjkzeVNFNTVMX284NWVNcldoX25Ma2RqNm9MQVd5WU10aU16bV96QmVBRTItVXJsX1A4YkV3RVg2MVR2djB1VUFLZ01YeG0zaEN1Y0RPMlA0SWp3bF84bjRIMGYxSmVLNTdHQ1ZzREFnaUFRUEFpQ0FmbHpSdTVjNE55cjBib2s?oc=5",
-     "publisher": "The Times of Israel (via Google News)",
-     "publishedAt": "2026-12-30T17:26:15Z",
+     "title": "Israeli strikes hit Aley and Bekaa districts, kill Hezbollah military chief; road blockades disrupt Beirut airport: Everything you need to know this Monday",
+     "url": "https://news.google.com/rss/articles/CBMiqwJBVV95cUxOSHY3RHQwQUxMTk4xdjV4ejFubFEycXk0YjlyMC1lWlBiYWg2bk44VG1qLVl6aVRLeDhrcXNQWjBHNjNHclhpbEU2ZXVYeDFxcjRoSUhpN0hUdGp5TGlqbGQ2NEhWNUxTNnJvNWlnWXlnZktqN29OcWJvWFVOWGk2cjdYeEpWQXpnaThtdm1udkx0aGVJc1E1UFBUQzg1b0o0QW1FbjJIWEJKS3MwUlhtT29CdG01RUhkZU9TOVZuS2RfWU53VFVTcWl1Z2F3YTFQUFdoa0w4Z2t3WmtSMm5XQ0czX1RqY1lCcXN0Qy1oWllPWi1DMDN6RnI0c0JjVmswSXNGYlp1YmVBbS0xQ0VyY052RlpkZWxUUDVra0x4ZTF2a3lyQlhkWTI1QQ?oc=5",
+     "publisher": "L'Orient Today (via Google News)",
+     "publishedAt": "2026-12-28T07:14:36Z",
      "grade": "B3"
     },
     {
-     "title": "IDF strikes bus smuggling Hezbollah weapons between Syria, Lebanon near Tripoli",
-     "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBsR0ZiQ3ZmeVJPZnVFYVFSM21Ka0lnT0lMUWhPSDZhdDRVTUt0Ym5idkFKSmJVc003VEwzbUFaQnVrQUNCMmtCNFF3WkdyTHBKbnVuQy02TDBRUC1vV256TzZpaGJ6UnlLdVpDOW1R?oc=5",
-     "publisher": "The Jerusalem Post (via Google News)",
-     "publishedAt": "2026-12-30T14:49:14Z",
-     "grade": "B3"
-    },
-    {
-     "title": "Hezbollah supporters block Beirut roads in renewed protest over seized explosives shipment",
-     "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNeVhqZ21aako4MjVCTk1Lc25RWGE0THVHVXhydjFrNnJmSlgyTW4wZXQ3cUxpelR0elpUQTNENC0tejU0NkFUU3ozUVZtUGRtYTB6bkJSZVVuUk4zb25Sc1hIQlJzdG9xazNGcGIzNnZpdUJfa2lfQ0hrUTVFS1RmQ3V2VmZWQXZGZXE5VzV6Q3BieHdHZkNzT19EOE9MblVudXcxMnkwOUFBeU5BZF9sSGs0Rk5aSmVxOWVIUXFIRnNXcFdQTWhSVnBlX1M2Z3ct?oc=5",
-     "publisher": "Arab News (via Google News)",
-     "publishedAt": "2026-12-29T21:17:16Z",
-     "grade": "B3"
-    },
-    {
-     "title": "Hezbollah supporters close several major Beirut roads in anti-government protest",
-     "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNa01scDdoek1zWlFpWm03RjJWUWpZamZQaXp5T2pZc0RpcVNocVZ6VG5tdUlEbzBMLXlUQnhTM29UOERtVHJIT19OeU55WVp0ZzY3eS1NazU5UXVibEdpQ2lqRFJSS3Jlb01HZElrZUhiX0p0NFBuVS01bTA0dE01RlA5VGVTRHNHOEUtWG8yMHlZNDJRZnlVdWliY2lBeFNvUG5Objk5X1gzUjctcU41d3RHTFZQSE1qN3ZCNWxzSGxrY2kxZ3FpME0yQmpFS29RcHhzZQ?oc=5",
+     "title": "‘The weapons will remain’ Hezbollah supporters continue protests in Beirut’s banking district",
+     "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQWmRUQkF3V3gzOWx3UnQ1LVNXTzNEZTR1MC10NWVPYmhSYmhWaC1FaVhJcmhDWVBYOXl4eWRnTjFLQVRPOXhvRV9rZGhXNHRTeC1tMUN4c2V5ZDUwOHc5R2kyei1ZU0c3ci1ERjlKLWlzN1A0QXlfU3BzUGduVS1Pa0RQMlpuMEhqRHFFajAyaUlEZDVYZ3dQWjkwX1ZmMTNGQ2h5aWlhSVJlUkQ5YnNfQnNBZWRTNm4xeGhGbGVWUWlkbGFuaWJhUUx3b2Rndkt5UENoR3FMRjNiVE1mM0JwMjF3?oc=5",
      "publisher": "AP News (via Google News)",
-     "publishedAt": "2026-12-30T13:56:00Z",
+     "publishedAt": "2026-12-31T10:40:00Z",
+     "grade": "B3"
+    },
+    {
+     "title": "Israeli drone strike hits bus in Tripoli, northern Lebanon",
+     "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQM1Ayc0NiMDFMT2QySVA3TWd3ZDJ6M1RkN29meW1KdEpmbjFnN1JrWHlWOEc1eUttLVdzbl9fV25WSk5yVFkwcm5naGh1V0ZzTmRYMldJT3ZESjhzb2E5b1laNE5QTXFZeUdvRXkxa1J6cXVSbVlJc3FNdFBKUzZJSHhiQm1yNWxid2NIZzVSdWhHQQ?oc=5",
+     "publisher": "Al-Monitor (via Google News)",
+     "publishedAt": "2026-12-30T21:15:19Z",
      "grade": "B3"
     }
    ],
-   "trend": "up",
+   "trend": "flat",
    "flag": "alert",
-   "line": "The Times of Israel reports an Israeli strike on a bus in northern Lebanon on 30 December; Israel said it carried Hezbollah weapons. AP reported Hezbollah supporters blocking Beirut roads.",
+   "line": "Al-Monitor reported an Israeli strike on a bus in Tripoli on 30 December; by 31 December, AP reported Hezbollah supporters were blocking roads in Beirut's banking district.",
    "gulf": {
     "channel": "security",
-    "text": "Further strikes and road protests could disrupt Gulf travel to Lebanon."
+    "text": "Further strikes or protests could increase security risks for Gulf nationals and businesses in Lebanon."
    },
    "published": 4,
    "floor": 0
@@ -289,22 +291,15 @@
     "5": "2026-12-30T18:28:49Z"
    },
    "reasons": [
-    "criterion 5 met"
+    "held at 5: criterion last met 2026-12-30, hold until 2027-01-04"
    ],
-   "criterion": "Reports dated 24, 26, 29 and 30 December describe attacks or Israeli fire in Gaza, including deaths.",
+   "criterion": "Fatal Israeli fire and Gaza's cumulative war death toll show a live security crisis, but the cited reports do not establish strikes on two distinct days.",
    "refs": [
     {
-     "title": "Attacks hit Gaza and Saudi Arabia as Christmas celebrations start, and other Mideast news",
-     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQUEJIalBXdkdSVjNiZXY5US1rUUpKSVVmdFl6RGZqTHN1QVFUZC1CV196UW5FX2dyOUJfYnBQaF9hYjhQVE9ZS1lxcjFGZGxrS3dpeWZoODRnSG9NNUxSSGxqY1hkdU9hM0pPTkVfVzJxNmxIT1BWVVJ0dFpwbHpyZFIxR2tmZ01raVJ6d1FuYTl4aHhrd2pCaVQ5SGpwUC1YQVVkakpJQnJwOUZCdDRzSWd3?oc=5",
-     "publisher": "AP News (via Google News)",
-     "publishedAt": "2026-12-24T09:55:00Z",
-     "grade": "B3"
-    },
-    {
-     "title": "Israeli fire kills at least 10 people in Gaza, and other Mideast news",
-     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPanhYNmVoWjRDUFJFQ0dtNElFZFRjM3ZzenNiN1RwN2NwWXpFb3B5UXpYY19WLS1iYlNpVGRzOGVTWG1Hbm5mbDhzTk9ZeHIxdzFvY2VrNlpYWDdBTzBERU05NlVnMFVLVmhITC1vTU55UEpGV1NnbnVmUE95eG40R2s1aXBBWTlpajlsbk8zM2RLWmdWaFJlbVlWd0lyNFlwQkZaN2JULU9XQmh2bDZJTEhSVQ?oc=5",
-     "publisher": "AP News (via Google News)",
-     "publishedAt": "2026-12-26T21:19:00Z",
+     "title": "Gaza death toll passes 75,000, Health Ministry says",
+     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNdC1kdU5qcXFYMlluQWV1a29NTXhiaGZaTmRuZ214bDRnRENUQnhuTWdrUnFTX2dCcEhFTGplcVJiRXFpeXpVVnF0ckRyanFHaUUtc0hhV043cWZKRGh2Y3Z3MUhwSlluVGVETm1jdC14SGVaZW1TY1dqVjlQMHNMRzQteTYxc2hNNnRaM1VOd0xFck93b092c1k4N3N2OVk?oc=5",
+     "publisher": "The Washington Post (via Google News)",
+     "publishedAt": "2026-12-29T15:15:56Z",
      "grade": "B3"
     },
     {
@@ -315,28 +310,28 @@
      "grade": "B3"
     },
     {
-     "title": "2 Palestinians killed, 9 wounded in Israeli strike on Gaza refugee camp",
-     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPRklMa2VJTEFxSXg3VllIbzJWY3Rtd2t5WkswMktNQVZGenBBWkFGTjQyTUhVYVlVRl9BOW03cXUySDRNQllJV0dyU2dxeDM1bzRlVUhMdHV0cWNzVXdYWVJfNE42aVBmdWQ1M0pSTHVJZC04NjlkMlNibGJoc1hFVWRsX2hyU3hpemx2cm9yR2FnUUNtelNiV2RFWjN2dlBuWE9yaXNkT3ZtbC1OcDFtbzdtRGhQdw?oc=5",
-     "publisher": "Arab News (via Google News)",
-     "publishedAt": "2026-12-30T18:28:49Z",
+     "title": "Israeli fire kills at least 10 people in Gaza, and other Mideast news",
+     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPanhYNmVoWjRDUFJFQ0dtNElFZFRjM3ZzenNiN1RwN2NwWXpFb3B5UXpYY19WLS1iYlNpVGRzOGVTWG1Hbm5mbDhzTk9ZeHIxdzFvY2VrNlpYWDdBTzBERU05NlVnMFVLVmhITC1vTU55UEpGV1NnbnVmUE95eG40R2s1aXBBWTlpajlsbk8zM2RLWmdWaFJlbVlWd0lyNFlwQkZaN2JULU9XQmh2bDZJTEhSVQ?oc=5",
+     "publisher": "AP News (via Google News)",
+     "publishedAt": "2026-12-26T21:19:00Z",
      "grade": "B3"
     },
     {
-     "title": "Gaza death toll passes 75,000, Health Ministry says",
-     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNdC1kdU5qcXFYMlluQWV1a29NTXhiaGZaTmRuZ214bDRnRENUQnhuTWdrUnFTX2dCcEhFTGplcVJiRXFpeXpVVnF0ckRyanFHaUUtc0hhV043cWZKRGh2Y3Z3MUhwSlluVGVETm1jdC14SGVaZW1TY1dqVjlQMHNMRzQteTYxc2hNNnRaM1VOd0xFck93b092c1k4N3N2OVk?oc=5",
-     "publisher": "The Washington Post (via Google News)",
-     "publishedAt": "2026-12-29T15:15:56Z",
+     "title": "Israeli forces kill 11, including child, in Gaza: civil defence",
+     "url": "https://www.al-monitor.com/originals/2026/12/israeli-forces-kill-11-including-child-gaza-civil-defence",
+     "publisher": "Al-Monitor",
+     "publishedAt": "2026-12-26T18:30:20Z",
      "grade": "B3"
     }
    ],
    "trend": "flat",
    "flag": "alert",
-   "line": "Arab News reports that an Israeli strike on a Gaza refugee camp killed two Palestinians and wounded nine. By 29 December, Gaza’s Health Ministry said the war’s death toll had passed 75,000, The Washington Post reported.",
+   "line": "By 29 December, Gaza's Health Ministry said the war death toll had passed 75,000, The Washington Post reported; Asharq Al-Awsat also reported a child killed by Israeli fire.",
    "gulf": {
     "channel": "security",
-    "text": "Continued fighting in Gaza could complicate Gulf diplomatic efforts."
+    "text": "A prolonged Gaza crisis could sustain pressure on Gulf governments to respond diplomatically."
    },
-   "published": 4,
+   "published": 5,
    "floor": 0
   },
   "libya": {
@@ -350,8 +345,15 @@
    "reasons": [
     "criterion 3 met"
    ],
-   "criterion": "Al Jazeera reports faltering unity talks and rival manoeuvring, while Asharq Al-Awsat reports deepening political division.",
+   "criterion": "Libya faces a live political crisis as unity talks falter and a proposed presidency deepens divisions.",
    "refs": [
+    {
+     "title": "Libyan authorities reopen Tripoli International Airport after 12 years of closure",
+     "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNS0dISUpoUk1PN2liSGdFZjgwY3FvQzE3bVlCcHYzX2xwcnZ6RVVBYktrRWdwbllSbVBBWTVoeGtUUFA2ZVlEV2tOVW1qd21vTzFPNEd5bFRXYmJ1ZnBPMHBXZ0wxR0ROMnVERHhFZlFXRUJJTUlDT0c2WTNLYXZQNVh2a3FDeHlQZk9mTG1yN3hmN2ROUmNKcU9DVjhocDVySXZMSWM1a2RBOEhnN1p0SDF2UEVOZWxTejdUNHdyNTB2ckgxQlE?oc=5",
+     "publisher": "Reuters (via Google News)",
+     "publishedAt": "2026-12-24T22:54:16Z",
+     "grade": "B3"
+    },
     {
      "title": "Rival leaders manoeuvre for power as Libya unity talks falter",
      "url": "https://www.aljazeera.com/news-analysis/2026/12/29/rival-leaders-manoeuvre-for-power-as-libya-unity-talks-falter?traffic_source=rss",
@@ -365,28 +367,14 @@
      "publisher": "Asharq Al-Awsat",
      "publishedAt": "2026-12-30T17:05:21Z",
      "grade": "B3"
-    },
-    {
-     "title": "Eastern Libya’s new military commander Saddam Haftar takes oath",
-     "url": "https://www.aljazeera.com/video/newsfeed/2026/12/29/eastern-libyas-new-military-commander-saddam-haftar-takes-oath?traffic_source=rss",
-     "publisher": "Al Jazeera English",
-     "publishedAt": "2026-12-29T01:57:06Z",
-     "grade": "B3"
-    },
-    {
-     "title": "Libyan authorities reopen Tripoli International Airport after 12 years of closure",
-     "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNS0dISUpoUk1PN2liSGdFZjgwY3FvQzE3bVlCcHYzX2xwcnZ6RVVBYktrRWdwbllSbVBBWTVoeGtUUFA2ZVlEV2tOVW1qd21vTzFPNEd5bFRXYmJ1ZnBPMHBXZ0wxR0ROMnVERHhFZlFXRUJJTUlDT0c2WTNLYXZQNVh2a3FDeHlQZk9mTG1yN3hmN2ROUmNKcU9DVjhocDVySXZMSWM1a2RBOEhnN1p0SDF2UEVOZWxTejdUNHdyNTB2ckgxQlE?oc=5",
-     "publisher": "Reuters (via Google News)",
-     "publishedAt": "2026-12-24T22:54:16Z",
-     "grade": "B3"
     }
    ],
    "trend": "up",
-   "flag": "alert",
-   "line": "Al Jazeera reports that Libya’s unity talks have faltered; Asharq Al-Awsat says a call to install Saddam Haftar as president has deepened division. Reuters reported Tripoli airport had reopened by 24 December.",
+   "flag": "opp",
+   "line": "On 29 December, Al Jazeera reported that rival leaders were manoeuvring as Libya unity talks faltered; Reuters reported that Tripoli International Airport had reopened by 24 December.",
    "gulf": {
-    "channel": "capital",
-    "text": "Persistent political divisions could deter Gulf investment in Libya."
+    "channel": "trade",
+    "text": "The reopened airport could improve Gulf links with Libya if services expand."
    },
    "published": 3,
    "floor": 0
@@ -395,22 +383,15 @@
    "level": 3,
    "since": "2026-12-30T21:15:40Z",
    "lastMet": {
-    "1": "2026-12-30T15:20:49Z",
-    "2": "2026-12-30T15:20:49Z",
-    "3": "2026-12-30T15:20:49Z"
+    "1": "2026-12-31T09:14:11Z",
+    "2": "2026-12-31T09:14:11Z",
+    "3": "2026-12-31T09:14:11Z"
    },
    "reasons": [
     "criterion 3 met"
    ],
-   "criterion": "Reported strikes on sites in Ethiopia and the closure of the Galabat crossing show a live security and political crisis.",
+   "criterion": "A border security crisis is under way after Ethiopia alleged deadly Sudanese shelling and Sudan closed the Galabat crossing.",
    "refs": [
-    {
-     "title": "Sudan war: Drone attacks target El Gedaref, El Showak, and Khashm El Girba as sites in Ethiopia also struck",
-     "url": "https://www.dabangasudan.org/en/all-news/article/drone-attacks-target-gedaref-el-showak-and-khashm-el-girba-as-sites-in-ethiopia-also-struck",
-     "publisher": "Radio Dabanga",
-     "publishedAt": "2026-12-30T09:19:00Z",
-     "grade": "B3"
-    },
     {
      "title": "Sudan recalls ambassador from Ethiopia, closes Galabat border crossing",
      "url": "https://www.dabangasudan.org/en/all-news/article/sudan-recalls-ambassador-from-ethiopia-closes-galabat-border-crossing",
@@ -419,79 +400,93 @@
      "grade": "B3"
     },
     {
-     "title": "Arab League condemns ‘Ethiopian attacks on Sudan’ as Addis Ababa rejects resolution",
-     "url": "https://www.dabangasudan.org/en/all-news/article/arab-league-condemns-ethiopian-attacks-on-sudan-as-addis-ababa-rejects-resolution",
-     "publisher": "Radio Dabanga",
-     "publishedAt": "2026-12-30T15:20:49Z",
+     "title": "Trump bans money transfers from US to Somalia, threatening vital lifeline",
+     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOMjRoWGhuX1JyZ3ZpLTBPY2ttZGFMTUIwRmxCTko2OGYtMXU3cjc3MDVRUS12dlI3czNCWmsxRHZ3T2k2WERKZU1qYmRVZmFIQ0RZdE1iRGdVVlNBUzNiU2tzcHNEVjdHdTUwN0FDbFpnSEJWeVoyX2lKSVVxVGJGbjBzM2Q0bWlyM2JKM3BnTTZsUXRQbTEyb2VuNjUtOEZ6WjlveTIwU3FEMEJOS1dZ?oc=5",
+     "publisher": "Reuters (via Google News)",
+     "publishedAt": "2026-12-31T04:30:44Z",
+     "grade": "B3"
+    },
+    {
+     "title": "Explosions heard near Ethiopian military camp close to Sudanese border, witnesses say",
+     "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQMkIwWkZRUXBRN0VDdzB4TjBSMUs3NUQ4NEQ2M3dacmhDWV9iSDF3TGQyd0RQaXlZWUxZX01UbXd3OWNycXlqRmV0d1BlV1ZVRmc5NVNRU2dyNXFXSXo1ZDF5UFhLWVNuWkNhSXEyd2JIZzlLZ0NhZUd1RHhSTXNkWWluX2lVQkJjTUJhYU82VUlkeF8tdGpVdTlkdmtvbU5aRDdPUmpma1hsYXd4SzB2X2lDUHA5cURPcy1nUGQ2WHJhTEdB?oc=5",
+     "publisher": "Reuters (via Google News)",
+     "publishedAt": "2026-12-29T17:30:50Z",
+     "grade": "B3"
+    },
+    {
+     "title": "Ethiopia says Sudan shelling killed scores of civilians in border town",
+     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPdlpvSmE1ZWJFRW1faXV2Rm9kZWF5d2tBS1FVX181OXNVbmt5OXY2RnZ1dlZ6VmQtRndvSzgxRzJUcm9xN3ZqSmx6Z1YxeGtqNkRyUjIyMXVhbG1iUEFRYU80dGRHaGMzLVRXaFVuVDAyWGNoVURWamExMG9YMTZpeUtjZ2MwS1luT2RmbHZXdmE4WjhfcUdSNjZnVTg1NVBULVdVQ1dNdmwyX25BR01PS3NEcw?oc=5",
+     "publisher": "Reuters (via Google News)",
+     "publishedAt": "2026-12-31T09:14:11Z",
      "grade": "B3"
     }
    ],
    "trend": "up",
    "flag": "alert",
-   "line": "Radio Dabanga reports that sites in Ethiopia were struck and that Sudan closed the Galabat crossing. It also reports that Ethiopia rejected an Arab League resolution condemning alleged Ethiopian attacks on Sudan.",
+   "line": "On 31 December, Reuters reported Ethiopia's claim that Sudanese shelling killed scores of civilians in a border town; Radio Dabanga reported Sudan had closed the Galabat crossing by 28 December.",
    "gulf": {
-    "channel": "trade",
-    "text": "A prolonged border crisis could disrupt trade routes relevant to Gulf businesses."
+    "channel": "security",
+    "text": "An escalation at the border could increase regional security risks for Gulf interests."
    },
-   "published": 3,
+   "published": 4,
    "floor": 0
   },
   "redsea": {
    "level": 4,
    "since": "2026-12-30T21:15:40Z",
    "lastMet": {
-    "1": "2026-12-30T08:04:22Z",
-    "2": "2026-12-30T08:04:22Z",
-    "3": "2026-12-30T08:04:22Z",
-    "4": "2026-12-30T08:04:22Z"
+    "1": "2026-12-31T14:13:18Z",
+    "2": "2026-12-31T14:13:18Z",
+    "3": "2026-12-31T14:13:18Z",
+    "4": "2026-12-31T14:13:18Z"
    },
    "reasons": [
     "criterion 4 met"
    ],
-   "criterion": "Repeated strikes include an attack on a Yemen fuel port reported by 25 December and a tanker hit at Saudi Arabia’s Jazan refinery on 30 December.",
+   "criterion": "Al-Monitor reported deadly missile debris in Riyadh by 26 December, and Maritime Executive reported a tanker hit at Jazan on 30 December, amid a siege of Taiz.",
    "refs": [
     {
-     "title": "Tanker hit at Jizan as Houthis renew threat to Saudi Red Sea ports",
-     "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxORllpY2t6YTBGeklkYk01cTlqcWNudk9BY01jUVZTNS1sSkVZb211UlFQQW94N2dLZWEwV1A1QklCbF9SaS1UR1RUUHpzZWFneHh0eWt6MGdCbGJ0X282S1F2N0tNVlhBYWN5NlBaTFFrYW5pcXhWZWI5ZWJCVDk3dUJmMGlUY0I4S3BHM2ZoWTZzZnp4bkUwa0RLRVJJQWRoeTVTTmJB?oc=5",
-     "publisher": "Lloyd's List (via Google News)",
-     "publishedAt": "2026-12-30T08:04:22Z",
+     "title": "Houthi missile debris kills 2 in Saudi capital",
+     "url": "https://www.al-monitor.com/originals/2026/12/houthi-missile-debris-kills-2-saudi-capital",
+     "publisher": "Al-Monitor",
+     "publishedAt": "2026-12-26T20:30:23Z",
      "grade": "B3"
     },
     {
-     "title": "Houthi-run health ministry claims 37 killed in Saudi strike on Yemen's Mocha",
-     "url": "https://www.jpost.com/middle-east/article-919634",
-     "publisher": "The Jerusalem Post",
-     "publishedAt": "2026-12-28T22:59:48Z",
+     "title": "Second Tanker Hit at Port of Jazan, Saudi Arabia",
+     "url": "https://maritime-executive.com/article/second-tanker-hit-at-port-of-jazan-saudi-arabia",
+     "publisher": "Maritime Executive",
+     "publishedAt": "2026-12-30T22:28:00Z",
      "grade": "B3"
     },
     {
-     "title": "Yemeni government says Houthi missile killed 18 people in Taiz market",
-     "url": "https://www.thenationalnews.com/news/gulf/2026/12/28/houthis-and-yemen-government-forces-trade-blame-over-deadly-market-strike/",
-     "publisher": "The National",
-     "publishedAt": "2026-12-28T09:09:20Z",
-     "grade": "B3"
-    },
-    {
-     "title": "Coalition: Houthi Militia Attacks Power Transformer at Electricity Transmission Station in Jeddah",
-     "url": "https://english.aawsat.com/node/5357415",
-     "publisher": "Asharq Al-Awsat",
-     "publishedAt": "2026-12-27T14:41:03Z",
-     "grade": "B3"
-    },
-    {
-     "title": "Missile debris kills two women in Riyadh as Yemen fighting intensifies",
-     "url": "https://www.aljazeera.com/news/2026/12/26/missile-debris-kills-two-women-in-riyadh-as-yemen-fighting-intensifies?traffic_source=rss",
+     "title": "Yemeni parties demand UN action after Houthi attack kills two in Taiz",
+     "url": "https://www.aljazeera.com/news/2026/12/31/yemeni-parties-demand-un-action-after-houthi-attack-kills-two-in-taiz?traffic_source=rss",
      "publisher": "Al Jazeera English",
-     "publishedAt": "2026-12-26T17:54:47Z",
+     "publishedAt": "2026-12-31T12:59:41Z",
+     "grade": "B3"
+    },
+    {
+     "title": "Saudi-led coalition says Yemen's Houthis have begun laying naval mines in southern Red Sea",
+     "url": "https://www.jpost.com/middle-east/article-919967",
+     "publisher": "The Jerusalem Post",
+     "publishedAt": "2026-12-31T14:13:18Z",
+     "grade": "B3"
+    },
+    {
+     "title": "Saudi Defenses Down Houthi Ballistic Missile Fired at Riyadh",
+     "url": "https://english.aawsat.com/node/5358705",
+     "publisher": "Asharq Al-Awsat",
+     "publishedAt": "2026-12-31T05:25:45Z",
      "grade": "B3"
     }
    ],
-   "trend": "flat",
+   "trend": "up",
    "flag": "alert",
-   "line": "Reuters reported a tanker hit at Saudi Arabia’s Jazan refinery on 30 December. By 28 December, Yemen’s Houthi-run health ministry said a Saudi strike had killed 37 people in Mocha, The Jerusalem Post reported.",
+   "line": "By 31 December, Al Jazeera reported that Yemeni parties blamed a Houthi attack in Taiz for two deaths; Maritime Executive reported a tanker hit at Jazan on 30 December.",
    "gulf": {
     "channel": "shipping",
-    "text": "Further strikes could disrupt Gulf shipping. PortWatch estimates Bab el-Mandeb traffic at 37% of its 2023 average for transmitting ships; it misses vessels with transponders off."
+    "text": "Further attacks or mines could raise risks for Gulf-bound ships using the Red Sea."
    },
    "published": 5,
    "floor": 3
@@ -500,21 +495,21 @@
    "level": 4,
    "since": "2026-12-30T21:15:40Z",
    "lastMet": {
-    "1": "2026-12-30T14:21:44Z",
-    "2": "2026-12-30T14:21:44Z",
-    "3": "2026-12-30T14:21:44Z",
-    "4": "2026-12-30T14:21:44Z"
+    "1": "2026-12-31T11:37:28Z",
+    "2": "2026-12-31T11:37:28Z",
+    "3": "2026-12-31T11:37:28Z",
+    "4": "2026-12-31T11:37:28Z"
    },
    "reasons": [
     "criterion 4 met"
    ],
-   "criterion": "Repeated strikes include drone attacks in Blue Nile state on 25 December and attacks in eastern and southern Sudan on 30 December.",
+   "criterion": "Reports show sustained armed violence, including drone strikes in Blue Nile on 25 December and a later attack on a hotel in Gedaref.",
    "refs": [
     {
-     "title": "Sudan recalls ambassador from Ethiopia, closes Galabat border crossing",
-     "url": "https://www.dabangasudan.org/en/all-news/article/sudan-recalls-ambassador-from-ethiopia-closes-galabat-border-crossing",
-     "publisher": "Radio Dabanga",
-     "publishedAt": "2026-12-28T11:36:00Z",
+     "title": "MSF Sudan: Teams responds to Christmas Day drone strikes in Blue Nile State",
+     "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNdXZtMm5rME1RVXlBRGtRaXVraEtDb25vMEdVZWktd3NsTW44N003Tkl3OFNLTDFOb29PTE5EUVZhUklYcjcxZDEyUG9HWllLa3FCZUlLZVlkd1RwSUR4RTY4MXJsNWtIRkR4cXR0cHpRVC1RMkRmOFUyWmgxLVBTOGJUYlNpQ1Rpd1NtTUFuVF9rM1BnRVJ1SWNpYlJ5SnA0Y3JxdFhmR2JtRWhXQzA2NGctUkNQMjhNNXdPbklDWW85ZnVwUG9kODVOa1BuRHFoZ1hMQkhPa3BLY3c?oc=5",
+     "publisher": "Zawya (via Google News)",
+     "publishedAt": "2026-12-28T15:31:00Z",
      "grade": "B3"
     },
     {
@@ -532,52 +527,91 @@
      "grade": "B3"
     },
     {
-     "title": "MSF Sudan: Teams responds to Christmas Day drone strikes in Blue Nile State",
-     "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNdXZtMm5rME1RVXlBRGtRaXVraEtDb25vMEdVZWktd3NsTW44N003Tkl3OFNLTDFOb29PTE5EUVZhUklYcjcxZDEyUG9HWllLa3FCZUlLZVlkd1RwSUR4RTY4MXJsNWtIRkR4cXR0cHpRVC1RMkRmOFUyWmgxLVBTOGJUYlNpQ1Rpd1NtTUFuVF9rM1BnRVJ1SWNpYlJ5SnA0Y3JxdFhmR2JtRWhXQzA2NGctUkNQMjhNNXdPbklDWW85ZnVwUG9kODVOa1BuRHFoZ1hMQkhPa3BLY3c?oc=5",
-     "publisher": "Zawya (via Google News)",
-     "publishedAt": "2026-12-28T15:31:00Z",
+     "title": "Sudan declares Ethiopia an aggressor state over alleged attacks",
+     "url": "https://www.aljazeera.com/video/newsfeed/2026/12/27/sudan-declares-ethiopia-an-aggressor-state-over-alleged-attacks?traffic_source=rss",
+     "publisher": "Al Jazeera English",
+     "publishedAt": "2026-12-27T19:27:35Z",
+     "grade": "B3"
+    },
+    {
+     "title": "Drones hit hotel in eastern Sudan near Ethiopian border: security source",
+     "url": "https://www.arabnews.com/world/drones-hit-hotel-in-eastern-sudan-near-ethiopian-border-security-source-3018361",
+     "publisher": "Arab News",
+     "publishedAt": "2026-12-31T01:37:49Z",
      "grade": "B3"
     }
    ],
    "trend": "up",
    "flag": "alert",
-   "line": "The National reported suspected RSF drone attacks in eastern and southern Sudan on 30 December. Radio Dabanga reported that Sudan had closed the Galabat crossing by 28 December.",
+   "line": "By 31 December, a drone attack on a Gedaref hotel had killed an Al Jazeera cameraman, Arab News reported. Reuters said Sudan blamed Ethiopia for launching the drone.",
    "gulf": {
-    "channel": "trade",
-    "text": "Further disruption in Sudan could complicate Gulf trade with the country."
+    "channel": "security",
+    "text": "If Sudan's fighting persists, Gulf aid operations could face greater security risks."
    },
    "published": 4,
    "floor": 0
   },
   "turkey": {
-   "level": 1,
-   "since": "2026-12-30T21:15:40Z",
+   "level": 2,
+   "since": "2026-12-31T15:15:35Z",
    "lastMet": {
-    "1": "2026-12-30T09:45:50Z"
+    "1": "2026-12-31T11:29:04Z",
+    "2": "2026-12-31T11:29:04Z"
    },
    "reasons": [
-    "criterion 1 met"
+    "criterion 2 met"
    ],
-   "criterion": "No material domestic incident is reported; the S-400 departure is a defence policy change rather than a response to a reported domestic shock.",
+   "criterion": "A BBC report of a protective move in Turkey points to security tension, though a Turkish daily disputes it; the cited reports do not show trade, energy or market disruption.",
    "refs": [
     {
-     "title": "Turkey says its Russian S-400s have left the country, clearing a key hurdle for F-35 jets",
-     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQaGN3RGdldU1CZnV6NG92eWdUZ29kNkpIa2lBeEhIbXlvVk1Ra05VZ2xtejdWR3pDV1ZtZDA4QkZseUliUG92MGJQUG5CbURxenZPZTc3RWNDNloyc3p3SHNRSjlKRFI1bWZpb2d5S2t6Q05lX05TbFlpTHJwcTkwcG44T0xEdDhZRy1oUXZGNVhzWWVXMWNzU1Zrcjk1NGxybTNaelJ4WGs?oc=5",
-     "publisher": "AP News (via Google News)",
-     "publishedAt": "2026-12-30T09:45:50Z",
+     "title": "Turkey put Hamas chief under protection over Israel assassination fears, Palestinian official tells BBC",
+     "url": "https://www.bbc.co.uk/news/articles/crz99gl7dpdzo",
+     "publisher": "BBC News",
+     "publishedAt": "2026-12-26T19:03:59Z",
+     "grade": "B2"
+    },
+    {
+     "title": "Turkish daily denies BBC report claiming Ankara moved Hamas leader al-Hayya to secure Istanbul site",
+     "url": "https://www.jpost.com/middle-east/article-919728",
+     "publisher": "The Jerusalem Post",
+     "publishedAt": "2026-12-29T17:46:55Z",
+     "grade": "B3"
+    },
+    {
+     "title": "Turkiye says Russian-made S-400 missile systems have left the country",
+     "url": "https://www.aljazeera.com/news/2026/12/30/turkiye-says-russian-made-s-400-missile-systems-leave-the-country?traffic_source=rss",
+     "publisher": "Al Jazeera English",
+     "publishedAt": "2026-12-30T08:06:36Z",
+     "grade": "B3"
+    },
+    {
+     "title": "Turkiye expects return to F-35 programme after removal of S-400s",
+     "url": "https://www.aljazeera.com/news/2026/12/31/turkiye-expects-return-to-f-35-programme-after-removal-of-s-400s?traffic_source=rss",
+     "publisher": "Al Jazeera English",
+     "publishedAt": "2026-12-31T11:29:04Z",
      "grade": "B3"
     }
    ],
    "trend": "flat",
-   "flag": null,
-   "line": "Turkey said on 30 December that its Russian-made S-400 air-defence systems had left the country, AP reported.",
+   "flag": "opp",
+   "line": "On 31 December, Ankara said it expected US sanctions to be lifted after its S-400s left, Al Jazeera reported. Separately, a Turkish daily denied a BBC report that a Hamas leader was moved to safety in Istanbul.",
    "gulf": {
     "channel": "security",
-    "text": "Turkey’s changed air-defence posture could affect its security cooperation with Gulf states."
+    "text": "If the S-400 dispute eases and US restrictions are lifted, defence cooperation between Turkey and Gulf partners could become easier."
    },
-   "published": 1,
+   "published": 2,
    "floor": 0
   }
  },
- "history": []
+ "history": [
+  {
+   "theatre": "turkey",
+   "from": 1,
+   "to": 2,
+   "at": "2026-12-31T15:15:35Z",
+   "reasons": [
+    "criterion 2 met"
+   ]
+  }
+ ]
 }
