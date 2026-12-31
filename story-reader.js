@@ -332,7 +332,7 @@
      clause after a semicolon goes, and only when nearly all its words are already on the page. */
   const words = (text) => new Set(String(text || "").toLowerCase().normalize("NFKD").match(/[a-z]{4,}|\d+/g)?.map((w) => w.slice(0, 5)) || []);
   // A denial or a doubt is never a repeat, however many words it shares with the claim it qualifies.
-  const QUALIFIES = /\b(?:not|no|never|none|without|neither|nor|un(?:confirmed|verified|clear)|may|might|could|would|den(?:y|ies|ied)|disput\w*|but|however|although|though|if)\b|n['\u2019]t\b/i;
+  const QUALIFIES = /\b(?:not|no|never|none|without|neither|nor|un(?:confirmed|verified|clear)|may|might|could|would|den(?:y|ies|ied)|disput\w*|alleg\w*|reportedly|claim\w*|suspected|according|but|however|although|though|if)\b|n['\u2019]t\b/i;
   function addsOnly(why, said) {
     const seen = words(said), parts = String(why || "").split(/(?<=[.!?;])\s+/);
     if (parts.length < 2 || !seen.size) return why;

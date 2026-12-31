@@ -2832,12 +2832,12 @@ PAST_HARM = re.compile(
     r"\b(?:" + _MONTH + r"(?:,? (?:19|20)\d\d)?|(?:19|20)\d\d|last (?:year|month)(?:'s|’s)?) (?:massacre|assassination) (?:victims?|survivors?|families|memorials?|anniversary)\b", re.I)
 HISTORY_OF = re.compile(r"(?:'s|’s) (?:long )?history of (?:\w+ ){0,2}(?:massacres|assassinations|killings|bombings|attacks|strikes)\b", re.I)
 FEARED_HARM = re.compile(
-    r"\b(?:strike|attack|war) risk\b|\b(?:strikes?|attacks?|war) (?:fears|jitters|worries)\b"
+    r"\b(?:strike|attack|war) risk\b|\b(?:strikes?|attacks?|war) (?:fears|jitters)\b"
     r"|\b(?:fears?|risks?) of (?:(?!(?:after|as|following|nuclear)\b)[\w’'-]+ ){0,3}(?:strikes?|attacks?|war)\b", re.I)
 MARKET_MOVE = re.compile(r"\b(?:oil|crude|brent|stocks?|shares|markets?|prices?|yields?|bonds?|gold|copper)\b", re.I)
 # "We have not identified preparations to attack": that attack is not the news. The phrase never crosses into another clause.
 NOT_COMING = re.compile(
-    r"\b(?:no|not|without)\b (?:[\w’'-]+ ){0,3}(?:preparations?|plans?|signs?|intentions?|indications?) (?:to|of|for) (?:[\w’'-]+ ){0,2}(?:attacks?|strikes?|invade|war)\b", re.I)
+    r"\b(?:no|not|without)\b (?:[\w’'-]+ ){0,3}(?:preparations?|plans?|signs?|intentions?|indications?) (?:to|of|for) (?:(?!(?:after|as|following|since|from)\b)[\w’'-]+ ){0,2}(?:attacks?|strikes?|invade|war)\b", re.I)
 # A year's count of murders is crime, however high it runs.
 CRIME_TOLL = re.compile(r"\b(?:homicide|murder) (?:toll|tally|count|rate)\b.{0,30}\bthis year\b", re.I)
 
@@ -2855,7 +2855,7 @@ def severity_of(title, summary="", theatre="", label="", gr=""):
     # A pitch invasion is not a military invasion. Keep other harm in the same headline.
     full = PITCH_INCIDENT.sub("sports incident", full)
     full = RECORD_HIT.sub("reach a record", full)
-    if CRIME_TOLL.search(full) and not re.search(r"\bmassacre\b|\b" + KINETIC + r"\b", full, re.I):
+    if CRIME_TOLL.search(full) and not re.search(r"\bmassacre\b|\bgunmen\b|\bkill(?:s|ed)? \d|\b" + KINETIC + r"\b", full, re.I):
         return 2
     past = HISTORY_OF.search(full)
     full = PAST_HARM.sub("past event", full)
