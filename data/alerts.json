@@ -1,6 +1,141 @@
 {
- "generated": "2026-12-31T15:16:21Z",
+ "generated": "2026-12-31T15:31:22Z",
  "alerts": [
+  {
+   "key": "21081cc3cc",
+   "eventId": "21081cc3cc",
+   "title": "UN: Gaza attacks may amount to war crimes",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "PS",
+    "IL"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Shafaq News"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "speaker": "UN",
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-31T14:37:15Z",
+   "updated": "2026-12-31T15:29:09Z",
+   "url": "https://shafaq.com/en/Middle-East/UN-Gaza-attacks-may-amount-to-war-crimes"
+  },
+  {
+   "key": "2aa352ebd3",
+   "eventId": "2aa352ebd3",
+   "title": "Iran’s foreign minister warns of 'decisive' response as US reportedly weighs fresh strikes",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "Abbas Araghchi",
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "State media only",
+    "contestChecked": true,
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-31T15:25:45Z",
+   "updated": "2026-12-31T15:25:45Z",
+   "url": "https://www.aa.com.tr/en/middle-east/iran-s-foreign-minister-warns-of-decisive-response-as-us-reportedly-weighs-fresh-strikes/4177255"
+  },
+  {
+   "key": "3a91fd6de6",
+   "eventId": "4b0035776c",
+   "title": "Saudi-led coalition says Yemen's Houthis have begun laying naval mines in southern Red Sea",
+   "theatre": "redsea",
+   "tag": "Politics",
+   "countries": [
+    "YE",
+    "SA"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 8,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Khaleej Times",
+     "The National"
+    ],
+    "outlets": 10,
+    "origins": 1,
+    "speaker": "Saudi-led coalition",
+    "independentCount": 8,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to Saudi-led coalition, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-31T03:46:53Z",
+   "updated": "2026-12-31T15:21:28Z",
+   "url": "https://www.jpost.com/middle-east/article-919967"
+  },
+  {
+   "key": "eec0b3fbce",
+   "eventId": "eec0b3fbce",
+   "title": "Gaza enters 2027 with little hope of an end to Israeli attacks",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The New Arab"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-31T15:17:27Z",
+   "updated": "2026-12-31T15:17:27Z",
+   "url": "https://www.newarab.com/news/gaza-enters-2027-little-hope-end-israeli-attacks"
+  },
   {
    "key": "89ff7f8683",
    "eventId": "89ff7f8683",
@@ -36,6 +171,72 @@
    "url": "https://shafaq.com/en/Iraq/Iraqi-factions-agreed-only-to-negotiations-source-says"
   },
   {
+   "key": "79faeb7da7",
+   "eventId": "79faeb7da7",
+   "title": "Syria says arrested three drug traffickers, seized over 400k Captagon pills",
+   "theatre": "lebanon",
+   "tag": "Other",
+   "countries": [
+    "SY"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Rudaw"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "Syria",
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-31T15:10:02Z",
+   "updated": "2026-12-31T15:10:02Z",
+   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOaVl3cVM0MEtJdVoyWVpSVFJuSF9LSnk5RHo2T212VHJBSnc2azBUOEV1S1RraG5tMGhtUjFBVEpKSHJtbWtoLVdVVWFTcERnY3lXUzlkLUxuZU1jY2xxTWppWFRscUtmejRzRjVtbVQ0OUpEVUJjQUJmMWtReU5UWm5Nc3p2T1RtdklGc0tOVjRjZmZiYU9YamRweUdaUDhuUHo4UzZlMmlaUHlsaXBIWXBGZmVJa0l1ODVadVdjdzRZMUhUOUxHUA?oc=5"
+  },
+  {
+   "key": "421788d216",
+   "eventId": "421788d216",
+   "title": "Ethiopia, Sudan Trade Barbs Amid Concerns of Wider Instability",
+   "theatre": "sudan",
+   "tag": "Conflict",
+   "countries": [
+    "ET",
+    "SD"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Bloomberg"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-31T15:08:49Z",
+   "updated": "2026-12-31T15:08:49Z",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-31/ethiopia-sudan-trade-barbs-amid-concerns-of-wider-instability"
+  },
+  {
    "key": "c58cce0aa8",
    "eventId": "c58cce0aa8",
    "title": "22 vessels struck in Strait of Hormuz in December: JMIC",
@@ -67,82 +268,13 @@
    "url": "https://en.mehrnews.com/news/250508/22-vessels-struck-in-Strait-of-Hormuz-in-December-JMIC"
   },
   {
-   "key": "ce5d3a4c8f",
-   "eventId": "4b0035776c",
-   "title": "Saudi-led coalition says Yemen's Houthis have begun laying naval mines in southern Red Sea",
-   "theatre": "redsea",
-   "tag": "Politics",
-   "countries": [
-    "YE",
-    "SA"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 7,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The National",
-     "The Jerusalem Post"
-    ],
-    "outlets": 8,
-    "origins": 0,
-    "speaker": "Saudi-led coalition",
-    "independentCount": 7,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to Saudi-led coalition, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-31T03:47:00Z",
-   "updated": "2026-12-31T15:04:30Z",
-   "url": "https://www.jpost.com/middle-east/article-919967"
-  },
-  {
-   "key": "9ce414cde2",
-   "eventId": "9ce414cde2",
-   "title": "Eisenkot holds first call with Dutch Prime Minister",
+   "key": "fbf23f6427",
+   "eventId": "fbf23f6427",
+   "title": "Israel Says It Deployed 1 Million Square Meters of Anti-Drone Netting in 2026",
    "theatre": "levant",
-   "tag": "Politics",
+   "tag": "Markets",
    "countries": [
-    "IL",
-    "NL"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Ynetnews"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-31T14:53:51Z",
-   "updated": "2026-12-31T14:53:51Z",
-   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9IR0UxaHVJMzNXeXNUM2JwNlhrV3VMWXczak1ieFo2eER3eldNbEhITUF1RVJNYk1CVy1jUjBKZkhRMDMtVWEzOHg3bXVxN0ZlaGRLaA?oc=5"
-  },
-  {
-   "key": "715acafa58",
-   "eventId": "715acafa58",
-   "title": "Oil rises as Trump considers new strikes on Iran",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "US"
+    "IL"
    ],
    "severity": 3,
    "evidence": {
@@ -151,10 +283,11 @@
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Financial Times"
+     "The Defense Post"
     ],
     "outlets": 1,
     "origins": 0,
+    "speaker": "Israel",
     "independentCount": 1,
     "provenance": true,
     "contestChecked": true,
@@ -163,73 +296,9 @@
    "phase": "breaking",
    "reason": "breaking",
    "label": "",
-   "first": "2026-12-31T14:44:10Z",
-   "updated": "2026-12-31T14:44:10Z",
-   "url": "https://www.ft.com/content/8926a9f4-670c-436a-afd2-c8eab8d94893?syn-25a6b1a6=1"
-  },
-  {
-   "key": "21081cc3cc",
-   "eventId": "21081cc3cc",
-   "title": "UN: Gaza attacks may amount to war crimes",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "PS"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Shafaq News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "UN",
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-31T14:37:15Z",
-   "updated": "2026-12-31T14:37:15Z",
-   "url": "https://shafaq.com/en/Middle-East/UN-Gaza-attacks-may-amount-to-war-crimes"
-  },
-  {
-   "key": "85046390ee",
-   "eventId": "85046390ee",
-   "title": "UN rights chief warns of regional spillover as Sudan conflict intensifies",
-   "theatre": "sudan",
-   "tag": "Politics",
-   "countries": [
-    "SD"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "State media only",
-    "contestChecked": true,
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-31T14:13:39Z",
-   "updated": "2026-12-31T14:13:39Z",
-   "url": "https://www.aa.com.tr/en/middle-east/un-rights-chief-warns-of-regional-spillover-as-sudan-conflict-intensifies/4177168"
+   "first": "2026-12-31T15:01:41Z",
+   "updated": "2026-12-31T15:01:41Z",
+   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFA2UkRvN3E3WkdxNXJqT1A0d3BPa0M5d2w2ZUx5LXQ3WXVlY0pnWjZDQzhFTlA3WGs4VTJDU3ZsN3czbEF2SDhfUm5CekJFMWN4SU9xSFItanZROERSbHpOT1J2SXVMNmdPSl9nRVdfMjQ2Zw?oc=5"
   },
   {
    "key": "34c585cc7c",
@@ -332,40 +401,6 @@
    "url": "https://www.newarab.com/news/israeli-forces-injure-civilian-abduct-two-others-syria"
   },
   {
-   "key": "421e057399",
-   "eventId": "421e057399",
-   "title": "Palestinian-American goes on hunger strike in Israeli detention",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Guardian"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-31T13:24:24Z",
-   "updated": "2026-12-31T13:24:24Z",
-   "url": "https://www.theguardian.com/world/2026/dec/31/palestinian-american-goes-on-hunger-strike-in-israeli-detention"
-  },
-  {
    "key": "c5304776c5",
    "eventId": "c7a2b00d12",
    "title": "Saudi Defenses Down Houthi Ballistic Missile Fired at Riyadh",
@@ -417,10 +452,10 @@
     "official": false,
     "confirmers": [
      "Al Jazeera English",
-     "Reuters"
+     "Asharq Al-Awsat"
     ],
-    "outlets": 7,
-    "origins": 1,
+    "outlets": 6,
+    "origins": 0,
     "independentCount": 5,
     "provenance": true,
     "contestChecked": true,
@@ -963,39 +998,6 @@
    "first": "2026-12-30T09:00:18Z",
    "updated": "2026-12-30T09:00:18Z",
    "url": "https://www.ukmto.org/recent-incidents?incident=925fe33c-41ff-46c9-b8c1-16503faf7006"
-  },
-  {
-   "key": "2552cd61ac",
-   "eventId": "2552cd61ac",
-   "title": "UKMTO #280 · Attack · Southern Red Sea",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "GB",
-    "SA"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 0,
-    "partisanOnly": false,
-    "official": true,
-    "confirmers": [
-     "UKMTO"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Official record"
-   },
-   "phase": "sustained",
-   "reason": "material",
-   "label": "GCC security",
-   "first": "2026-12-30T03:32:29Z",
-   "updated": "2026-12-30T03:32:29Z",
-   "url": "https://www.ukmto.org/recent-incidents?incident=da30f879-b416-421c-9d91-7b6b1043a2f4"
   }
  ]
 }
