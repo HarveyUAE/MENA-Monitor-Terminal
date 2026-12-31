@@ -1,51 +1,53 @@
 {
  "version": 1,
- "generatedAt": "2026-12-31T02:30:38Z",
- "expiresAt": "2026-12-31T05:30:38Z",
+ "generatedAt": "2026-12-31T04:30:57Z",
+ "expiresAt": "2026-12-31T07:30:57Z",
  "model": "openai/gpt-6-luna",
  "cards": {
   "watch": {
-   "headline": "Iran deliberations and Hormuz fires raise regional escalation risk",
+   "headline": "Iran strike deliberations overlap with UNIFIL’s mandate ending",
    "what": {
-    "text": "Gulf News, citing Axios and The New York Times, reported Trump is weighing new attacks on Iran; Al Jazeera reported tankers caught fire after hitting mines in the Strait of Hormuz.",
+    "text": "The National reports UNIFIL’s mandate has ended; Khaleej Times says US and Israeli officials report Trump is weighing new strikes against Iran.",
     "refs": [
      0,
-     1
+     2
     ]
    },
    "why": {
-    "text": "If Washington moves toward strikes while shipping incidents continue, regional security risks could widen and add pressure to energy transit.",
+    "text": "If strike deliberations advance as UNIFIL prepares to draw down, regional deconfliction and security arrangements in Lebanon could face added pressure.",
     "refs": [
-     0,
-     1
+     2,
+     5
     ]
    },
    "watch": {
-    "text": "Watch for an announced decision from Trump’s Iran discussions and further vessel reports in Hormuz; Arab News reported aides met on next steps.",
+    "text": "Any US decision on strikes and UN updates on the mission’s drawdown would test whether these pressures are converging; neither step is reported as scheduled.",
     "refs": [
-     3,
-     1
+     2,
+     5
     ]
    }
   },
   "markets": {
-   "headline": "Saudi refinery incident could test oil supply assumptions",
+   "headline": "Houthi threat puts Saudi security back in focus for oil markets",
    "what": {
-    "text": "Reuters reported that the Houthis claimed attacks on four Saudi sites after a tanker was struck at an Aramco refinery.",
+    "text": "The National reports oil rose more than 3% after the Houthi threat to a Riyadh commercial tower; Khaleej Times reports a coalition missile interception.",
     "refs": [
-     4
+     1,
+     3
     ]
    },
    "why": {
-    "text": "If damage or follow-on attacks affect refinery operations, that could complicate supply assumptions in a market Bloomberg says is bracing for a 2027 surplus.",
+    "text": "If threats and interceptions persist, energy-risk concerns could remain sensitive to security headlines; the reports do not establish damage to energy infrastructure.",
     "refs": [
-     4,
-     2
+     1,
+     3
     ]
    },
    "watch": {
-    "text": "Look for a Saudi or Aramco statement on damage or operating status, and any further Houthi claim; the reported attacks remain a Houthi claim.",
+    "text": "Further Saudi aerial-threat alerts, coalition interception updates or confirmation of asset damage would test whether risk extends beyond threats; Gulf News reported a blast after an alert.",
     "refs": [
+     3,
      4
     ]
    }
@@ -53,34 +55,40 @@
  },
  "sources": [
   {
-   "url": "https://gulfnews.com/world/mena/trump-mulling-new-attacks-on-iran-axios-and-nyt-1.500801139",
-   "title": "Trump mulling new attacks on Iran: Axios and NYT",
+   "url": "https://www.thenationalnews.com/news/mena/2026/12/31/guterres-pays-tribute-to-unifil-peacekeepers-as-missions-mandate-ends/",
+   "title": "Guterres pays tribute to Unifil peacekeepers as mission’s mandate ends",
+   "publisher": "The National",
+   "publishedAt": "2026-12-31T04:12:56Z"
+  },
+  {
+   "url": "https://www.thenationalnews.com/business/energy/2026/12/31/oil-rises-2-after-houthi-threat-to-riyadh-tower-on-final-trading-day-of-2026/",
+   "title": "Oil rises more than 3% after Houthi threat to Riyadh tower on final trading day of 2026",
+   "publisher": "The National",
+   "publishedAt": "2026-12-31T04:08:26Z"
+  },
+  {
+   "url": "https://www.khaleejtimes.com/world/mena/trump-weighs-new-round-strikes-iran-israel",
+   "title": "Trump weighing new round of major strikes against Iran: Officials in US, Israel",
+   "publisher": "Khaleej Times",
+   "publishedAt": "2026-12-31T04:04:58Z"
+  },
+  {
+   "url": "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-31-2026",
+   "title": "Houthis threaten Riyadh commercial tower as Saudi-led coalition intercepts missile",
+   "publisher": "Khaleej Times",
+   "publishedAt": "2026-12-31T03:46:53Z"
+  },
+  {
+   "url": "https://gulfnews.com/world/mena/middle-east-war-trump-weighs-new-iran-strikes-blast-heard-in-riyadh-after-aerial-threat-alert-1.500801180",
+   "title": "Middle East war: Trump weighs new Iran strikes; blast heard in Riyadh after aerial threat alert",
    "publisher": "Gulf News",
-   "publishedAt": "2026-12-31T01:45:08Z"
+   "publishedAt": "2026-12-31T02:55:59Z"
   },
   {
-   "url": "https://www.aljazeera.com/news/liveblog/2026/12/31/iran-war-live-more-tankers-catch-fire-after-hitting-strait-of-hormuz-mines?traffic_source=rss",
-   "title": "Iran war live: More tankers catch fire after hitting Strait of Hormuz mines",
-   "publisher": "Al Jazeera English",
-   "publishedAt": "2026-12-31T00:00:00Z"
-  },
-  {
-   "url": "https://www.bloomberg.com/news/articles/2026-12-30/oil-market-braces-for-2027-surplus-after-a-year-beset-by-crises",
-   "title": "Oil Market Braces for 2027 Surplus After a Year Beset by Crises",
-   "publisher": "Bloomberg",
-   "publishedAt": "2026-12-30T23:01:59Z"
-  },
-  {
-   "url": "https://www.arabnews.com/world/trump-aides-meet-on-iran-next-steps-possibly-cuba-sources-say-3018352",
-   "title": "Trump aides meet on Iran next steps, possibly Cuba, sources say",
-   "publisher": "Arab News",
-   "publishedAt": "2026-12-30T22:59:21Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQOVF1VjB6Skp6NGtCUVhWZ0NkQ3NqZmxVYkNpYUVXb1dGNGUxM1MwcnllcXc1cHRFSkpIbkcyWGtpMkRjc2x2NDh0bEE3NVFYQ1BhYmZ1cVl1LU00cjFjQ1hqS1FRbUxZZTc5NTdvQTlxalRYOEpBdlVLZHdMXzVTUmtCQ2hoaXQtMVlQVGo4Y1lpdEpMR08yeWNfYkNZVnBsa1pWTXpkVHNhWHFzYVQwYmhWZ2JoTFBNcFUyZjln?oc=5",
-   "title": "Houthis say they attacked four Saudi sites after tanker struck at Aramco refinery",
-   "publisher": "Reuters (via Google News)",
-   "publishedAt": "2026-12-30T22:30:53Z"
+   "url": "https://press.un.org/en/2026/sgsm23428.doc.htm",
+   "title": "UN Interim Force in Lebanon Has Saved Countless Lives, Secretary-General Says, as Mission Concludes Mandate, Prepares for Orderly, Safe Drawdown",
+   "publisher": "UN Press",
+   "publishedAt": "2026-12-31T00:31:56Z"
   }
  ]
 }
