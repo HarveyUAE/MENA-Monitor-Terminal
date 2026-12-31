@@ -39,6 +39,9 @@ class Review(unittest.TestCase):
 
     def test_context(self):
         for key,title,sign in [("sudan.regional","Cross-border fighting ends in Sudan",-1),
+                              ("iran.pressure","Iran imposes sanctions on five US companies",0),
+                              ("iran.pressure","EU imposes sanctions on Iranian companies",1),
+                              ("iraq.oil","Iraqi oil exports fall after OPEC cuts",0),
                               ("gulf.activity","UAE tourism declines due to record heat",0),
                               ("gulf.diplomacy","Hostages released in Gaza as Qatar condemns violence",0)]:
             self.assertEqual(h.direction(h.registry()[key],dict(theatre=key.split(".")[0],title=title)),sign)
