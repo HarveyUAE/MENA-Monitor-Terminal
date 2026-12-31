@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-31T20:45:37+00:00",
+  "checked": "2026-12-31T21:45:40+00:00",
   "ok": true,
   "capacityComparison": {
     "through": "2026-12-30",
@@ -7,8 +7,8 @@
     "rows": [
       {
         "before": 162,
-        "after": 197,
-        "change": 21.6
+        "after": 198,
+        "change": 22.2
       },
       {
         "before": 8,
@@ -26,7 +26,7 @@
         "change": -54.2
       }
     ],
-    "gap": 12.8,
+    "gap": 13.5,
     "oilDays": 12
   },
   "crossings": {
@@ -34,13 +34,13 @@
     "url": "https://hormuz.data-tracking.net/",
     "through": "2026-12-30",
     "prior": 162,
-    "current": 197,
-    "checked": "2026-12-31T20:45:37+00:00",
+    "current": 198,
+    "checked": "2026-12-31T21:45:40+00:00",
     "day": {
-      "total": 41,
-      "inbound": 33,
-      "outbound": 8,
-      "to": "2026-12-31T20:31:21+00:00"
+      "total": 49,
+      "inbound": 38,
+      "outbound": 11,
+      "to": "2026-12-31T21:31:20+00:00"
     }
   },
   "oilOut": {
@@ -242,8 +242,8 @@
   ],
   "strategy": {
     "version": 1,
-    "updated": "2026-12-31T20:43:04Z",
-    "built": "2026-12-31T20:45:38.489245+00:00",
+    "updated": "2026-12-31T21:31:23Z",
+    "built": "2026-12-31T21:45:51.472449+00:00",
     "fresh": true,
     "partial": true,
     "profiles": {
@@ -273,7 +273,7 @@
             "name": "Fleet disruption",
             "idea": "Persistent repair delays could restrict lift even as traffic recovers.",
             "test": "Check downtime and loaded volumes. A rapid return to service weakens this case.",
-            "leads": 5
+            "leads": 4
           },
           {
             "name": "Different vessel mix",
@@ -349,7 +349,7 @@
             "question": "Could a breakdown in talks affect transit?",
             "watch": "Compare dated policy changes with departures.",
             "incoming": false,
-            "leads": 18
+            "leads": 17
           }
         ],
         "posts": [
@@ -421,7 +421,7 @@
             "name": "Domestic dynamics",
             "idea": "Local alliances and resources could explain changes in fighting.",
             "test": "Compare changes in territorial control with local deals and external support.",
-            "leads": 3
+            "leads": 2
           }
         ],
         "links": [
