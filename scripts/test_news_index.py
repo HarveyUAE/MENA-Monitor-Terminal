@@ -115,8 +115,13 @@ class Impact(unittest.TestCase):
 class PrimaryRecords(unittest.TestCase):
     def test_curated_records_and_official_reports_come_from_data(self):
         curated = N.curated_records()
-        self.assertEqual(len(curated), 3)
-        report = next(iter(curated))
+        raw = N.load_json("primary-records.json", {})["records"]
+        self.assertEqual(len(curated), len(raw))
+        self.assertGreaterEqual(len(curated), 5)
+        jmic = [url for url, rec in curated.items() if rec["label"].startswith("JMIC advisory 127")]
+        self.assertEqual(len(jmic), 2)
+        self.assertEqual(N.primary_records([{"url": url} for url in jmic]), [curated[jmic[0]]])
+        report = next(url for url in curated if "stripes.com" in url)
         rows = [row("Senate vote", "Stripes", 0, url=report + "?utm_source=x"), row("OFAC notice", "OFAC", 5, label="official",
                                                                                       url="https://ofac.treasury.gov/notice")]
         records = N.primary_records(rows)
