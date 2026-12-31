@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-31T00:16:21Z",
+ "generated": "2026-12-31T00:31:17Z",
  "alerts": [
   {
    "key": "c5304776c5",
@@ -137,41 +137,6 @@
    "url": "https://gulfnews.com/world/mena/israel-national-security-adviser-to-meet-us-vp-vance-on-iran-report-1.500799966"
   },
   {
-   "key": "6508de0a96",
-   "eventId": "46ea4cc025",
-   "title": "Trump aides meet on Iran next steps, possibly Cuba, sources say",
-   "theatre": "iran",
-   "tag": "Markets",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters",
-     "Arab News"
-    ],
-    "outlets": 3,
-    "origins": 1,
-    "speaker": "Unnamed sources",
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to Unnamed sources, not independently confirmed"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-30T22:23:13Z",
-   "updated": "2026-12-30T22:59:21Z",
-   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQODVLRnVrelk0YmV5SlM3b2ZVLUEyWUI4VDc2NGpDekduazdnbC1xV1J3UHdYLTRSdk5zd192TjlqVEgzN3ZPSTVjc25WRDFpQnZhTExyOFhCTGQ0ZjhvOFZaSWE3T19hV1RwR3RScmNVUXRSVTZfZTZfSHU3VHAzM3J0SXlYLUpJXzN4d3h2VW9iYktrWDBKa0pLYW5vVXpUOGszTWV3?oc=5"
-  },
-  {
    "key": "c222407f24",
    "eventId": "c222407f24",
    "title": "IRGC maintains limited presence in Cuba, role in drone program unclear – CNN",
@@ -274,7 +239,7 @@
    "url": "https://www.theguardian.com/world/2026/dec/30/yemens-houthis-attack-saudi-ports-airport-and-power-station"
   },
   {
-   "key": "cedef7aac5",
+   "key": "2f003023f0",
    "eventId": "4a11e26b42",
    "title": "Houthis say they attacked four Saudi sites after tanker struck at Aramco refinery",
    "theatre": "redsea",
@@ -289,17 +254,17 @@
    "severity": 4,
    "evidence": {
     "status": "attributed",
-    "newsrooms": 11,
+    "newsrooms": 10,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "France 24",
      "The National"
     ],
-    "outlets": 13,
+    "outlets": 12,
     "origins": 1,
     "speaker": "Houthis",
-    "independentCount": 11,
+    "independentCount": 10,
     "provenance": true,
     "contestChecked": true,
     "label": "Attributed to Houthis, not independently confirmed"
@@ -307,7 +272,7 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "Shipping and energy",
-   "first": "2026-12-30T08:04:22Z",
+   "first": "2026-12-30T08:09:45Z",
    "updated": "2026-12-30T22:28:00Z",
    "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQOVF1VjB6Skp6NGtCUVhWZ0NkQ3NqZmxVYkNpYUVXb1dGNGUxM1MwcnllcXc1cHRFSkpIbkcyWGtpMkRjc2x2NDh0bEE3NVFYQ1BhYmZ1cVl1LU00cjFjQ1hqS1FRbUxZZTc5NTdvQTlxalRYOEpBdlVLZHdMXzVTUmtCQ2hoaXQtMVlQVGo4Y1lpdEpMR08yeWNfYkNZVnBsa1pWTXpkVHNhWHFzYVQwYmhWZ2JoTFBNcFUyZjln?oc=5"
   },
@@ -1021,6 +986,39 @@
    "first": "2026-12-29T16:08:35Z",
    "updated": "2026-12-29T16:08:35Z",
    "url": "https://gcaptain.com/qatars-lng-fleet-comes-under-mounting-attack-as-hormuz-shipping-crisis-deepens/"
+  },
+  {
+   "key": "703d2d83c9",
+   "eventId": "4799921770",
+   "title": "Qatari gas carrier struck by unidentified objects in Strait of Hormuz",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "QA"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 5,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Al Jazeera English",
+     "Doha News"
+    ],
+    "outlets": 5,
+    "origins": 0,
+    "independentCount": 5,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 5 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-29T06:37:58Z",
+   "updated": "2026-12-29T12:16:50Z",
+   "url": "https://www.aljazeera.com/news/2026/12/29/qatari-gas-carrier-struck-by-unidentified-objects-in-strait-of-hormuz?traffic_source=rss"
   }
  ]
 }
