@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-30T20:45:39Z",
+ "generatedAt": "2026-12-31T02:45:39Z",
  "sanctions": {
   "days": 45,
   "lists": {
@@ -9,7 +9,7 @@
     "name": "US sanctions list (SDN)",
     "url": "https://ofac.treasury.gov/recent-actions",
     "ok": true,
-    "checkedAt": "2026-12-30T20:45:39Z",
+    "checkedAt": "2026-12-31T02:45:39Z",
     "total": 19821,
     "regional": 6190,
     "publishedAt": "2026-12-18T00:00:00Z"
@@ -19,7 +19,7 @@
     "name": "US consolidated list (non-SDN)",
     "url": "https://ofac.treasury.gov/recent-actions",
     "ok": true,
-    "checkedAt": "2026-12-30T20:45:39Z",
+    "checkedAt": "2026-12-31T02:45:39Z",
     "total": 1068,
     "regional": 56,
     "publishedAt": "2026-11-04T00:00:00Z"
@@ -29,7 +29,7 @@
     "name": "UK sanctions list",
     "url": "https://www.gov.uk/government/publications/the-uk-sanctions-list",
     "ok": true,
-    "checkedAt": "2026-12-30T20:45:39Z",
+    "checkedAt": "2026-12-31T02:45:39Z",
     "total": 6478,
     "regional": 1668,
     "publishedAt": "2026-12-30T00:00:00Z"
@@ -39,10 +39,10 @@
     "name": "UN Security Council list",
     "url": "https://main.un.org/securitycouncil/en/content/un-sc-consolidated-list",
     "ok": true,
-    "checkedAt": "2026-12-30T20:45:39Z",
+    "checkedAt": "2026-12-31T02:45:39Z",
     "total": 1008,
     "regional": 442,
-    "publishedAt": "2026-12-30T00:00:00Z"
+    "publishedAt": "2026-12-31T00:00:03Z"
    },
    "eu-oj": {
     "by": "EU",
@@ -50,8 +50,8 @@
     "url": "https://www.sanctionsmap.eu/",
     "additionsOnly": true,
     "ok": false,
-    "checkedAt": "2026-12-30T20:45:39Z",
-    "laws": 21,
+    "checkedAt": "2026-12-31T02:45:39Z",
+    "laws": 20,
     "unread": [
      {
       "celex": "32026R2836",
@@ -946,129 +946,6 @@
       "type": "entity"
      }
     ]
-   },
-   {
-    "list": "eu-oj",
-    "date": "2026-11-16",
-    "op": "listed",
-    "subject": "Russia",
-    "law": "32026R2574",
-    "count": 20,
-    "types": {
-     "individual": 1,
-     "entity": 19
-    },
-    "countries": {
-     "RU": 3,
-     "AE": 16,
-     "SC": 2,
-     "HK": 1
-    },
-    "names": [
-     {
-      "name": "Artur Robertovich PARANYANTS",
-      "type": "individual"
-     },
-     {
-      "name": "AP International Petroleum Trading DMCC",
-      "type": "entity"
-     },
-     {
-      "name": "Lidoil DMCC",
-      "type": "entity"
-     },
-     {
-      "name": "Spikoil DMCC",
-      "type": "entity"
-     },
-     {
-      "name": "Tongoil DMCC",
-      "type": "entity"
-     },
-     {
-      "name": "“Lead Capital” LLC",
-      "type": "entity"
-     },
-     {
-      "name": "Lynx Ship Management FZCO",
-      "type": "entity"
-     },
-     {
-      "name": "Serpentine Marine SPC",
-      "type": "entity"
-     },
-     {
-      "name": "Stalwart Shipmanagement FZCO",
-      "type": "entity"
-     },
-     {
-      "name": "Grace Shipmanagement FZCO",
-      "type": "entity"
-     },
-     {
-      "name": "Greenlight Shipmanagement FZCO",
-      "type": "entity"
-     },
-     {
-      "name": "Cariba Carriers Ltd",
-      "type": "entity"
-     },
-     {
-      "name": "Nitara Carriers Ltd",
-      "type": "entity"
-     },
-     {
-      "name": "Limited Liability Company “Legacy Marine”",
-      "type": "entity"
-     },
-     {
-      "name": "Amur Investments Limited",
-      "type": "entity"
-     },
-     {
-      "name": "BARRELION TRADING FZCO",
-      "type": "entity"
-     },
-     {
-      "name": "Imperium Trading FZE",
-      "type": "entity"
-     },
-     {
-      "name": "LINGLONG TRADING GROUP FZE",
-      "type": "entity"
-     },
-     {
-      "name": "TRADE X MIDDLE EAST FZCO",
-      "type": "entity"
-     },
-     {
-      "name": "Prospect International Shipping Limited",
-      "type": "entity"
-     }
-    ]
-   },
-   {
-    "list": "eu-oj",
-    "date": "2026-11-16",
-    "op": "listed",
-    "subject": "Counter-terrorism",
-    "law": "32026R2568",
-    "count": 2,
-    "types": {
-     "individual": 1,
-     "entity": 1
-    },
-    "countries": {},
-    "names": [
-     {
-      "name": "Mustafa Moin AYASH",
-      "type": "individual"
-     },
-     {
-      "name": "Gaza Now",
-      "type": "entity"
-     }
-    ]
    }
   ]
  },
@@ -1076,7 +953,7 @@
   "name": "US National Geospatial-Intelligence Agency",
   "url": "https://msi.nga.mil/NavWarnings",
   "ok": true,
-  "checkedAt": "2026-12-30T20:45:39Z",
+  "checkedAt": "2026-12-31T02:45:39Z",
   "asOf": "2026-12-30T14:20:00Z",
   "read": 403,
   "items": [
@@ -1164,19 +1041,6 @@
      56.334
     ],
     "text": "ARABIAN SEA.\nGULF OF OMAN.\nSTRAIT OF HORMUZ.\nU.A.E.\nDNC 10.\nGPS, GNSS, AND AIS INTERFERENCE REPORTED IN\nVICINITY OF FUJAIRAH (25-07.33N 056-20.05E).\nVESSELS ARE ADVISED TO NAVIGATE WITH EXTREME\nCAUTION."
-   },
-   {
-    "id": "HYDROLANT 2605/2026",
-    "area": "maghreb",
-    "areaName": "North African coast",
-    "kind": "exercise",
-    "issuedAt": "2026-12-29T01:27:00Z",
-    "until": "2026-12-31T00:59:00Z",
-    "at": [
-     29.883,
-     -10.25
-    ],
-    "text": "NORTH ATLANTIC.\nMOROCCO.\n1. HAZARDOUS OPERATIONS 300001Z TO 302359Z DEC\n   IN AREAS BOUND BY:\n   A. 29-53.00N 010-15.00W, 30-13.15N 010-15.05W,\n      30-11.60N 010-23.52W, 30-08.59N 010-29.38W,\n      30-03.55N 010-34.90W, 29-58.06N 010-37.45W,\n      29-53.04N 010-38.36W.\n   B. 26-50.00N 014-00.00W, 26-50.00N 014-22.36W,\n      26-57.65N 014-20.62W, 27-04.27N 014-15.70W,\n      27-08.60N 014-08.43W, 27-10.00N 014-00.00W.\n2. CANCEL THIS MSG 310059Z DEC 26."
    },
    {
     "id": "HYDROPAC 3866/2026",
