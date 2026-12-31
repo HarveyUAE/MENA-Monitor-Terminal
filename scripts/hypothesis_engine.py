@@ -5,6 +5,7 @@ import re
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+import theatre_research as research
 from atomic_io import write_json
 from hypothesis_rules import RULES, EDGES
 
@@ -132,7 +133,7 @@ def evaluate(rule, rows, previous, at):
                 state=status, supporting=plus, contrary=minus, revision=revision, history=history[-30:])
 
 
-def build(feed, old, now):
+def build(feed, old, now, live=False):
     if feed.get("curatedOnly") or feed.get("heldTitleKeys") or feed.get("moderationRevision"):
         return dict(version=VERSION, paused=True, reason="Editorial hold")
     at = stamp(feed["updated"])
@@ -165,20 +166,24 @@ def build(feed, old, now):
         for src,dest in ((a,b),(b,a)):
             profiles[src]["links"].append(dict(to=dest,label=label,here=pair[int(src==b)],there=pair[int(src==a)]))
         tracked.update(pair[0]+pair[1])
-    refs = {e["eventId"]:dict(revision=e["materialRevision"], theatre=e["theatre"], titleKey=binding(e),
-             evidenceRevision=e.get("evidenceRevision"), at=e["newFactAt"],
-             basis="Official record" if e["evidence"].get("official") else "Multiple newsrooms")
-            for e in rows if e["eventId"] in tracked}
-    # No copied article text, arbitrary URLs or forecasts in this ledger.
+    enriched = [dict(e,_ref=dict(revision=e["materialRevision"], theatre=e["theatre"], titleKey=binding(e),
+                evidenceRevision=e.get("evidenceRevision"), at=e["newFactAt"],
+                basis="Official record" if e["evidence"].get("official") else "Multiple newsrooms")) for e in rows]
+    refs = {e["eventId"]:e["_ref"] for e in enriched if e["eventId"] in tracked}
+    # No copied article text or arbitrary URLs in this ledger.
     today = (at + timedelta(hours=4)).date().isoformat()
     daily = [r for r in old.get("days",[]) if r["date"] < today][-6:]
     cases = [c for p in profiles.values() for c in p["cases"]]
     daily.append(dict(date=today, eligible=len(rows), reviewed=len(feed["events"]),
                       active=sum(bool(c["supporting"]+c["contrary"]) for c in cases),
                       mixed=sum(bool(c["supporting"] and c["contrary"]) for c in cases)))
-    return dict(version=VERSION,updated=feed["updated"],partial=bool(coverage["state"]=="partial" or
+    result = dict(version=VERSION,updated=feed["updated"],partial=bool(coverage["state"]=="partial" or
                 coverage.get("providerDegraded") or coverage.get("partialSources")),
                 profiles=profiles, refs=refs, days=daily)
+    research.track(result,old,feed,enriched)
+    models = research.configured() if live and research.due(result,old) else None
+    research.panel(result,old,enriched,models)
+    return result
 
 
 def run():
@@ -188,7 +193,7 @@ def run():
     if held_news_urls():
         feed["curatedOnly"] = True
     old = json.loads(path.read_text(encoding="utf8")) if path.exists() else {}
-    result = build(feed,old,datetime.now(timezone.utc))
+    result = build(feed,old,datetime.now(timezone.utc),live=True)
     if not result.get("paused"):
         expected = {x["id"] for x in json.loads((DATA/"taxonomy.json").read_text())["theatres"]}
         if expected != set(result["profiles"]):

@@ -6,6 +6,7 @@ on:
   push:
     branches: [main]
     paths:
+      - scripts/theatre_research.py
       - scripts/hypothesis_engine.py
       - scripts/hypothesis_rules.py
       - scripts/fetch_feeds.py
@@ -210,7 +211,22 @@ jobs:
         run: python scripts/ai_modes.py
       - name: Review theatre evidence
         continue-on-error: true
+        timeout-minutes: 4
         env:
+          THEATRE_AI: "1"
+          AI_BUDGET_SECONDS: "150"
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_ROUTINE_MODELS: ${{ vars.OPENAI_ROUTINE_MODELS }}
+          OPENAI_ANALYSIS_MODELS: ${{ vars.OPENAI_ANALYSIS_MODELS }}
+          OPENAI_JUDGMENT_MODELS: ${{ vars.OPENAI_JUDGMENT_MODELS }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          AI_ROUTINE_MODELS: ${{ vars.AI_ROUTINE_MODELS }}
+          AI_STRONG_MODELS: ${{ vars.AI_STRONG_MODELS }}
+          AI_PROVIDERS: ${{ vars.AI_PROVIDERS }}
+          GEMINI_ROUTINE_MODELS: ${{ vars.GEMINI_ROUTINE_MODELS }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          GEMINI_MODELS: ${{ vars.GEMINI_MODELS }}
           MENA_HELD_NEWS_URLS: ${{ secrets.MENA_HELD_NEWS_URLS }}
         run: python scripts/hypothesis_engine.py
       - name: Publish headlines and desk data
