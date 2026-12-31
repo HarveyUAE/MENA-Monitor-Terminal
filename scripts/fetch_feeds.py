@@ -2435,6 +2435,9 @@ def mark_provenance(members, carrying):
     """Pick one auditable representative per supporting family, retaining all reports."""
     eligible = sorted((r for r in carrying if independent_report(r)), key=grade_rank)
     support = independent_reports(eligible)
+    if members and members[0].get("bulletinKey"):
+        named = next((r for r in eligible if r.get("bulletinCredit") == "JMIC"), None)
+        support = {"JMIC": named} if named else {}
     names = {id(row): name for name, row in support.items()}
     for row in members:
         row.pop("evidenceFamily", None)
@@ -3023,6 +3026,11 @@ def cluster_events(items, window_hours=30):
             return sim
         return 0.0
 
+    from strategic_analysis import partition
+    for item in items:
+        item.pop("bulletinKey", None)
+        item.pop("bulletinCredit", None)
+    items, bulletins = partition(items)
     clusters, by_story = [], {}
     postings = {}
     for x in sorted(items, key=grade_rank):
@@ -3074,7 +3082,7 @@ def cluster_events(items, window_hours=30):
             by_story[sid] = cl
     for c in clusters:
         del c["_bit"]
-    clusters = _join_split_clusters(clusters, similarity)
+    clusters = _join_split_clusters(clusters, similarity) + bulletins
     for c in clusters:
         first = min(c["members"], key=lambda m: (m["_ts"], m.get("url", "")))
         key = hashlib.sha1(canonical_url(first.get("url", "")).encode()).hexdigest()[:10]
@@ -3492,6 +3500,9 @@ def build_events(clusters, now, limit=MAX_EVENTS, candidates=(), previous_items=
         evidence = evidence_of(carrying, lead, len(independent))
         # Publishers repeating an attributed account do not earn the
         # corroboration boost reserved for independently reported incidents.
+        if lead.get("bulletinKey"):
+            evidence.update(speaker="JMIC", status="attributed", origins=1,
+                            confirmers=["JMIC"] if independent else [])
         diversity = min(1, len(independent)) if evidence.get("speaker") else len(independent)
         uncertain = disputed_carrier or claims.unverified(lead.get("title"))
         if uncertain:

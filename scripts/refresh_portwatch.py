@@ -360,12 +360,16 @@ def weekly(payload, today):
 
 def refresh(previous, now, fetch=read):
     result = dict(checked=now.isoformat(), ok=False)
+    from strategic_analysis import compare, comparable_days
+    result = {**result, "capacityComparison": None}
+    live_crossings = False
     watched = set()
     try:
         daily = json.loads(fetch(CROSSINGS_URL))
         # Ships present that day. A crossing is dated back when a ship reappears, so it can fall on a day of outage.
         watched = {date.fromisoformat(row["day"]) for row in daily if row["direction"] == "in_strait" and row["count"] > 0}
         wider = crossings(daily, json.loads(fetch(CROSSINGS_DAY_URL)), now)
+        live_crossings = True
     except Exception as error:  # A separate source: the PortWatch week stands without it, and its own date shows its age.
         print("Hormuz crossings unavailable:", type(error).__name__)
         wider = previous.get("crossings")
@@ -374,7 +378,20 @@ def refresh(previous, now, fetch=read):
     for key, url, build in (("oilOut", OIL_URL, oil_out), ("gasOut", GAS_URL, gas_out), ("dryCargo", CARGO_URL, dry_cargo),
                             ("fujairah", FUJAIRAH_URL, fujairah), ("babCrossings", BAB_URL, lambda payload, at, _: bab_crossings(payload, at))):
         try:
-            part = build(json.loads(fetch(url)), now, watched)
+            payload = json.loads(fetch(url))
+            part = build(payload, now, watched)
+            if key == "oilOut" and live_crossings:
+                try:
+                    if not comparable_days(daily, payload, now.date() - timedelta(days=1)):
+                        raise ValueError("missing observations")
+                    prior = oil_out(payload, now - timedelta(days=7), watched)
+                    comparison = compare(wider, part, prior)
+                    if comparison:
+                        comparison["oilDays"] = sum(1 for r in payload["days"]
+                            if 1 <= (now.date() - date.fromisoformat(r["day"])).days <= 14)
+                        result["capacityComparison"] = comparison
+                except (TypeError, KeyError, ValueError):
+                    pass  # No comparable prior week. Keep the current observation.
         except Exception as error:  # Each stands alone; an old one keeps its own date, and the page drops it after five days.
             print(key, "unavailable:", type(error).__name__)
             part = previous.get(key)
@@ -407,5 +424,14 @@ def refresh(previous, now, fetch=read):
 if __name__ == "__main__":
     old = json.loads(OUTPUT.read_text()) if OUTPUT.exists() else {}
     data = refresh(old, datetime.now(timezone.utc).replace(microsecond=0))
+    from fetch_feeds import held_news_urls
+    from strategic_analysis import desk
+    data.pop("strategy", None)
+    try:
+        feed = json.loads(OUTPUT.with_name("feed.json").read_text(encoding="utf8"))
+        if not feed.get("curatedOnly") and not held_news_urls():
+            data["strategy"] = desk(feed, datetime.now(timezone.utc))
+    except (OSError, TypeError, KeyError, ValueError, AttributeError) as error:
+        print("Strategy unavailable:", type(error).__name__)
     write_json(OUTPUT, data, indent=2)
     print("Week through", data.get("through", "unavailable"))

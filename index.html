@@ -51,7 +51,21 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 @keyframes settled{to{opacity:1;pointer-events:auto}}
 @media print{html[data-settling] .view.an-view>*{opacity:1!important}html[data-settling] .view.an-view::before{display:none}}
 html[data-settling] :is(.view.an-view:not([hidden])>*,.terminal-foot){opacity:0;pointer-events:none;animation:settled 0s 4s forwards}
-html[data-settling][data-boot-view] #mainc::before,html[data-settling] .view.an-view:not([hidden])::before{content:"Loading…";position:absolute;padding:16px 0;color:var(--mute)}</style>
+html[data-settling][data-boot-view] #mainc::before,html[data-settling] .view.an-view:not([hidden])::before{content:"Loading…";position:absolute;padding:16px 0;color:var(--mute)}
+.tp-analysis .sd{border-block-end:1px solid var(--line);padding:0 0 12px;margin-bottom:14px;overflow-wrap:anywhere}
+.tp-analysis .sd p{margin:5px 0 9px;font-size:14px;line-height:1.45}
+.tp-analysis .sd .note,.sd small{color:var(--mute);font-size:13px}
+.tp-analysis .sd .sd-gap{border-left:3px solid var(--data);padding:8px;background:var(--panel2)}
+.sd table{width:100%;font:12px/1.4 var(--font-data);border-collapse:collapse;font-variant-numeric:tabular-nums}
+.sd caption{text-align:start;color:var(--mute)}
+.sd table :is(td,th){white-space:normal;text-align:end;padding:5px 2px;border-bottom:1px solid var(--line)}
+.sd table th:first-child{text-align:start;font-family:var(--font-reading)}
+.sd details,.sd-route{border-bottom:1px solid var(--line)}
+.sd summary,.sd-route a{cursor:pointer;color:var(--data);font:600 14px/1.4 var(--font-reading);padding:12px 0}
+.sd-route a{display:inline-block;padding-bottom:5px}
+.sd summary:focus-visible{outline:2px solid var(--data)}
+@media(max-width:390px){.sd table{font-size:11px}}
+</style>
 <script>(function(){try{var s=localStorage.getItem("color-scheme")||"dark";if(s==="light"||s==="dark"||s==="terminal"){document.querySelector('meta[name="color-scheme"]').content=s==="terminal"?"dark":s;if(s==="terminal")document.documentElement.dataset.skin="terminal";document.documentElement.dataset.theme=s==="terminal"?"dark":s}var dn=localStorage.getItem("menaDensity");if(dn==='"comfy"'||dn==="comfy")delete document.documentElement.dataset.density;}catch(e){}})()</script>
 <script>
 /* Shared provenance helper (package A). Every module guards for its absence and falls back to plain text. */
@@ -1008,6 +1022,7 @@ html[data-settling][data-boot-view] #mainc::before,html[data-settling] .view.an-
 <link rel="preload" href="news-view.js?v=3157f870" as="script">
 <link rel="preload" href="story-reader.js?v=0b8b5022" as="script">
 <link rel="preload" href="briefings.js?v=a2d3ac22" as="script">
+<link rel="preload" href="strategic-desk.js?v=4174ab20" as="script">
 <link rel="preload" href="theatre-guides.js?v=28ea26ca" as="script">
 <link rel="preload" href="research-citations.js?v=0d0d427d" as="script">
 <link rel="preload" href="issue-dossiers.js?v=d40e3850" as="script">
@@ -1073,6 +1088,7 @@ html[data-settling][data-boot-view] #mainc::before,html[data-settling] .view.an-
 <script src="news-view.js?v=3157f870"></script>
 <script src="story-reader.js?v=0b8b5022"></script>
 <script src="briefings.js?v=a2d3ac22"></script>
+<script src="strategic-desk.js?v=4174ab20"></script>
 <script src="theatre-guides.js?v=28ea26ca"></script>
 <script src="research-citations.js?v=0d0d427d"></script>
 <script src="issue-dossiers.js?v=d40e3850"></script>
@@ -3618,13 +3634,18 @@ const profileTime=new Intl.DateTimeFormat("en-GB",{hour:"2-digit",minute:"2-digi
 const coverageGroups=MenaTaxonomy.data.coverageGroups;
 /* Stories already in Gulf headlines or What changed are not repeated in the corridor lists below them. */
 let corridorTransits=null;
-window.menaSiteJson("data/portwatch.json",{maxAgeMs:36e5}).then(d=>{if(Array.isArray(d?.rows)){corridorTransits=d;renderTheatrePanel()}}).catch(()=>{});
+window.menaSiteJson("data/portwatch.json",{maxAgeMs:36e5}).then(d=>{if(Array.isArray(d?.rows)||d?.strategy){corridorTransits=Array.isArray(d.rows)?d:{...d,rows:[]};renderTheatrePanel()}}).catch(()=>{});
 const TRACKED={hormuz:["hormuz","gulf"],gulf:["gulf"],redsea:["redsea"]};
 function shippingHtml(id){
   const table=TRACKED[id]&&corridorTransits?MenaTodayHub.pure.trackerTable(corridorTransits,{theatres:TRACKED[id],title:"7 days to"}):"";
   return table?`<h3 class="sub">Oil and ships now</h3>${table}`:"";
 }
 // The projections weigh these figures, but no probability moves on them alone (scripts/scenario_shadow.py).
+function strategyBlock(id){
+  if(!siteFeed||siteFeed.curatedOnly||!window.MenaStrategicDesk)return "";
+  try{return window.MenaStrategicDesk.render(id,corridorTransits,k=>MenaTaxonomy.short(k))}
+  catch{return '<p class="note">Strategic analysis unavailable.</p>'}
+}
 function theatreAnalysis(id){
   const t=TM[id];
   const s=lvl(id);
@@ -3733,7 +3754,7 @@ function theatrePanelHtml({id,group,mode}){
     .map(([t,label])=>`<a href="${panelHash(t)}" data-panel-to="${t.id}" data-panel-mode="${t.mode}" ${t.mode===mode&&(region||t.id===id)?'aria-current="true"':""}>${esc(label)}</a>`).join("")}</nav>`:"";
   const tab=(to,label)=>`<a href="${panelHash({id,mode:to})}" data-panel-to="${id}" data-panel-mode="${to}" ${(to==="analysis")===(mode==="analysis")?'aria-current="page"':""}>${label}</a>`;
   const watching=watch.includes(id);
-  const body=mode==="analysis"?`<div class="tp-analysis">${theatreAnalysis(id)}<p class="tp-more"><a href="${theatreGuideHref(id)}">${esc(MenaTaxonomy.short(id))} guide →</a><a href="${theatreGuideHref(id,"research")}">Related research →</a></p></div>`:
+  const body=mode==="analysis"?`<div class="tp-analysis">${strategyBlock(id)}${theatreAnalysis(id)}<p class="tp-more"><a href="${theatreGuideHref(id)}">${esc(MenaTaxonomy.short(id))} guide →</a><a href="${theatreGuideHref(id,"research")}">Related research →</a></p></div>`:
     `<div class="tp-list-title"><h3>News timeline</h3>${ids.length===1?`<a href="#wires?theatre=${id}">View all ${esc(MenaTaxonomy.short(id))} news →</a>`:""}</div>${scope}<div class="tp-list-head"><span>Dubai time · latest per story</span>${rows.length>40?`<span>Newest 40 of ${rows.length}</span>`:`<span>${rows.length} ${rows.length===1?"story":"stories"}</span>`}</div>
     ${list||'<p class="note">No dated stories for this theatre in the current feed.</p>'}
     ${group?.countries.length?`<p class="tp-more"><span>News by country</span>${group.countries.map(code=>`<a href="#wires?country=${code}">${esc(CNAME[code]||code)} →</a>`).join("")}</p>`:""}`;
@@ -3756,7 +3777,9 @@ function renderTheatrePanel(){
   const key=panelHash(target),same=panel.dataset.key===key,top=same?$("tpBody")?.scrollTop||0:0;
   const active=panel.contains(document.activeElement)?document.activeElement:null;
   const href=active?.getAttribute("href"),focusId=active?.id;
+  const expanded=same?[...panel.querySelectorAll(".sd details[open] summary")].map(x=>x.id):[];
   panel.innerHTML=html;panel._rendered=html;panel.dataset.key=key;
+  for(const item of expanded){const control=$(item);if(control)control.parentElement.open=true}
   $("tpBody").scrollTop=top;
   if(active)((focusId&&$(focusId))||(href&&panel.querySelector(`a[href="${CSS.escape(href)}"]`))||$("tpTitle")).focus({preventScroll:true});
 }
