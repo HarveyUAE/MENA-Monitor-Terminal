@@ -1,6 +1,43 @@
 {
- "generated": "2026-12-31T04:31:07Z",
+ "generated": "2026-12-31T04:46:08Z",
  "alerts": [
+  {
+   "key": "86357e34d8",
+   "eventId": "86357e34d8",
+   "title": "IDF reveals scope of 2026 operations across Iran, Gaza, and Lebanon",
+   "theatre": "lebanon",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "IR",
+    "LB",
+    "PS",
+    "SY"
+   ],
+   "severity": 1,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Jerusalem Post",
+     "i24NEWS"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 2 newsrooms"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-31T04:00:04Z",
+   "updated": "2026-12-31T04:30:00Z",
+   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBhVF9qanhPaktlb0haaDNoN1pvc0h3QVZSb28wSi1OVkhKQkpNWnBvQkwtUS1vZy0tTFVjR04tWjZJZ0EwOVI2UnJzbXAxM0phX1hqLVlvVy1TVGxpRWwxcTJFUGN3SzNTSER3YWxR?oc=5"
+  },
   {
    "key": "9fcc5623e3",
    "eventId": "9fcc5623e3",
@@ -228,7 +265,7 @@
     "contestChecked": true,
     "label": "One eligible newsroom"
    },
-   "phase": "breaking",
+   "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2026-12-31T02:38:38Z",
@@ -979,39 +1016,6 @@
    "first": "2026-12-29T19:26:00Z",
    "updated": "2026-12-29T19:26:00Z",
    "url": "https://www.arabtimesonline.com/news/kuwait-police-seize-kd-90000-worth-of-fireworks-in-jahra-home-raid/"
-  },
-  {
-   "key": "5d32fff254",
-   "eventId": "5d32fff254",
-   "title": "Qatar’s LNG Fleet Comes Under Mounting Attack as Hormuz Shipping Crisis Deepens",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "IR",
-    "QA"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "gCaptain"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-29T16:08:35Z",
-   "updated": "2026-12-29T16:08:35Z",
-   "url": "https://gcaptain.com/qatars-lng-fleet-comes-under-mounting-attack-as-hormuz-shipping-crisis-deepens/"
   }
  ]
 }
