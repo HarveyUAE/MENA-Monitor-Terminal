@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-31T16:15:28Z",
+ "generated": "2026-12-31T16:16:38Z",
  "alerts": [
   {
    "key": "1bf6cfa43d",
@@ -77,8 +77,8 @@
    "countries": [
     "IR",
     "US",
-    "SA",
-    "IL"
+    "IL",
+    "SA"
    ],
    "severity": 4,
    "evidence": {
@@ -437,6 +437,38 @@
    "first": "2026-12-31T15:17:27Z",
    "updated": "2026-12-31T15:17:27Z",
    "url": "https://www.newarab.com/news/gaza-enters-2027-little-hope-end-israeli-attacks"
+  },
+  {
+   "key": "f486900b0f",
+   "eventId": "f486900b0f",
+   "title": "Iraqi Armed Groups Yet to Sign Weapons Deal with Government, Sources Tell Kurdistan24",
+   "theatre": "iraq",
+   "tag": "Conflict",
+   "countries": [
+    "IQ"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Kurdistan24"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-31T15:15:00Z",
+   "updated": "2026-12-31T15:15:00Z",
+   "url": "https://www.kurdistan24.net/en/story/964192/iraqi-armed-groups-yet-to-sign-weapons-deal-with-government-sources-tell-kurdistan24"
   },
   {
    "key": "89ff7f8683",
@@ -963,40 +995,6 @@
    "first": "2026-12-30T22:28:00Z",
    "updated": "2026-12-30T22:28:00Z",
    "url": "https://maritime-executive.com/article/second-tanker-hit-at-port-of-jazan-saudi-arabia"
-  },
-  {
-   "key": "3f5fb03df5",
-   "eventId": "3f5fb03df5",
-   "title": "Projectile Hits Tanker Moored at Saudi Red Sea Refinery, UKMTO Says",
-   "theatre": "redsea",
-   "tag": "Shipping",
-   "countries": [
-    "GB",
-    "SA"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Defense Post"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "UKMTO",
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-30T22:03:02Z",
-   "updated": "2026-12-30T22:03:02Z",
-   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQRmFEMGY0NXhyNlE4T01TeGlvZUNHbXFKeFdBZVJMMUs2Z1pOZ19tMjJHOXByU2NSeFFLX1AwVDhjLTB4elVxd2Zqc3BwUFRvZTBxbEtvdlVtSWVraXRoeUhsdXBSeGszWUtWUVJYS01nOFcwUTczS2RWSTNhOS1FdVlOOXZuZGlyUzA2ZndsOVdfb2UzNTVaNl83N1M4ekkwMzRGY3l1ZFU?oc=5"
   }
  ]
 }
