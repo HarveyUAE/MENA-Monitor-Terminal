@@ -393,7 +393,8 @@
       const fallback = document.getElementById("eventScenarioFallback");
       const market = document.getElementById("eventMarket");
       const filled = slot?.dataset.implFilled;
-      if (fallback) fallback.hidden = Boolean(rendered.model.impl && (!filled || slot.querySelector(".impl-ind")));
+      // The generic indicator list stands in only when the scenario data could not be read, not when it was read and nothing matched.
+      if (fallback) fallback.hidden = Boolean(rendered.model.impl && filled !== "unavailable");
       if (market && marketHtml) {
         const box = document.createElement("div");
         box.innerHTML = marketHtml;
@@ -540,11 +541,12 @@
       const saved=saveRow&&isSaved(saveRow);
       const saveButton=saveRow?`<button class="btn" type="button" data-save="-1" data-wire-url="${esc(model.kept?.localKey||saveRow.url)}" aria-pressed="${Boolean(saved)}">${saved?"Saved":"Save"}</button>`:"";
       const draft=model.note?.kind==="ai" && model.note.refs?.length ? model.note : null;
-      // What the AI line rests on, and every edit to a source, belong to the record at the foot, not above the news.
+      // What the AI line rests on, and every wording edit to a source, belong to the record at the foot. A withdrawn update stays with the news.
       const inputs=draft?`<h4>Why it matters: drafted by AI</h4>
         <p class="rd-note">Generated ${timeTag({publishedAt:draft.at})} from these headlines and available excerpts. Check the original reporting.</p>
         <ul class="rd-records">${draft.refs.map(ref=>`<li>${link(ref,esc(ref.title))}<div class="event-meta">${esc(shownPublisher(ref.source))} · ${timeTag({publishedAt:ref.t})}</div></li>`).join("")}</ul>`:"";
-      const edits=corrections.length?`<h4>Changes to these reports</h4><ul class="rel">${corrections.map(row=>`<li>${link(row,esc(shownPublisher(row.source)||"Source"))} · ${row.updateRemovedAt?"previous update withdrawn":"text changed"} ${esc(time(row.updateRemovedAt||row.correction.at,"minute"))}</li>`).join("")}</ul>`:"";
+      const withdrawn=corrections.filter(row=>row.updateRemovedAt), edited=corrections.filter(row=>!row.updateRemovedAt);
+      const edits=edited.length?`<h4>Changes to these reports</h4><ul class="rel">${edited.map(row=>`<li>${link(row,esc(shownPublisher(row.source)||"Source"))} · text changed ${esc(time(row.correction.at,"minute"))}</li>`).join("")}</ul>`:"";
       const why=SR.addsOnly(model.significance,[model.title,publisher,"says said reports",model.summary?.text||cleanSummary(lead?.summary,lead?.title||model.title)].join(" "));
       const significance=model.significance?`<div class="rd-why-callout"><strong>Why it matters${model.note?' <span class="rd-sub">AI-drafted</span>':""}</strong> ${esc(why)}</div>`:"";
       const relative=value=>{const t=Date.parse(value);if(!Number.isFinite(t))return "";const m=(Date.now()-t)/6e4;
@@ -574,6 +576,7 @@
           ${model.analysis&&model.summary&&model.summary.url!==lead?.url?`<details class="related-summary"><summary>Also reported by ${esc(shownPublisher(model.summary.publisher))}</summary>${summaryBlock(model,lead)}</details>`:""}
           ${evidenceLine?`<p class="report-basis" data-status="${esc(model.evidence?.status||"")}">${esc(evidenceLine)}</p>`:""}
           ${changes}
+          ${withdrawn.map(row=>`<p class="event-meta">Previous update no longer shown ${esc(time(row.updateRemovedAt,"minute"))}. ${link(row,esc(shownPublisher(row.source)||"Source"))}</p>`).join("")}
         </section>
         ${significance}
         ${SR.timelineHtml(model,h)}

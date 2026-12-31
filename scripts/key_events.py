@@ -96,8 +96,8 @@ SKIP = re.compile(r"^[^:]{3,40}\b(?:latest|live)\s*:|\b(?:latest|live) updates\b
 # Reported as a possibility, not a step: "Macron expected to visit", "Iran could close Hormuz".
 NOT = re.compile(r"\b(?:(?:did|does|do|is|was|were|are|has|have|had|wo|ca)n['’]?t|not|no|never|without)\b(?:\s+(?!(?:as|after|while)\b)[\w'’-]+){0,3}\s*$|\b(?:that|which|who)\s+(?:is|was|are|were|has|have|had)\s*$|\b(?:bids?|plans?|efforts?|attempts?|moves?|calls?|demands?|pressure|urged|asked|refus\w+|fail\w*)\s+to\s*$", re.I)     # what stands before a step that did not happen
 # "Renewed Iran strike risk" fears an attack; nobody has made one.
-FEARED = re.compile(r"\b(?:another|new|renewed|fresh|more|second)\s+(?:[\w’'-]+\s+){0,3}(?:strike|attack|war|invasion)s?\s+(?:risks?|fears?|threats?|jitters|worries|concerns?)\b"
-                    r"|\b(?:risks?|fears?|threat|prospect|possibility)\s+of\s+(?:[\w’'-]+\s+){0,4}(?:strike|attack|war|invasion)s?\b", re.I)
+FEARED = re.compile(r"\b(?:another|new|renewed|fresh|more|second)\s+(?:[\w’'-]+\s+){0,3}(?:strikes?|attacks?|war|invasion)\s+(?:risk|fears(?! reali[sz]ed)|jitters|worries)\b"
+                    r"|\b(?:risks?|fears?|threats?|prospect|possibility)\s+of\s+(?:[\w’'-]+\s+){0,4}(?:strikes?|attacks?|war|invasion)\b", re.I)
 MAYBE = re.compile(r"\b(?:could|may|might|would|if|expected to|set to|seeks? to|urges?|calls? (?:for|on)|wants?|considers?|mulls?|ahead of|fears? of)\b", re.I)
 # What a story already knows from a headline that says it in passing: that people died, and who struck.
 DEADLY = re.compile(r"\b(?:kill\w*|dead(?:ly)?|deaths?|died|slain|fatal\w*)\b", re.I)

@@ -50,10 +50,9 @@
     /* Two models read the same headlines apart. Their view is shown once there is one; how often such reports recur is shown
        only when enough days have been counted (theatre_research.estimate), never a promise that it is being collected. */
     function assessment(c){
-      const a=c.confidence||{}, pct=n=>Math.round(n*100)+"%", out=[];
+      const a=c.confidence||{}, out=[];
       if(Array.isArray(c.votes)&&c.votes.length===2)out.push(c.votes[0]===c.votes[1]?`Two AI readings agree: ${esc(c.votes[0].toLowerCase())}.`:`Two AI readings differ: ${esc(c.votes[0].toLowerCase())} and ${esc(c.votes[1].toLowerCase())}.`);
-      const rate=Number.isFinite(a.calibrated)?a.calibrated:a.rate;
-      if(Number.isFinite(rate))out.push(`New reports like this came on ${pct(rate)} of ${esc(a.n)} days checked. That is how often it is reported, not the odds of an event.`);
+      if(Number.isFinite(a.rate)&&a.n>0&&Number.isFinite(a.hits))out.push(`New reports like this came on ${esc(a.hits)} of ${esc(a.n)} days checked. That is how often it is reported, not the odds of an event.`);
       return out.length?`<p class="note">${out.join(" ")}</p>`:"";
     }
     const seen=p.cases.filter(c=>c.supporting.length+c.contrary.length), quiet=p.cases.filter(c=>!(c.supporting.length+c.contrary.length));
@@ -64,12 +63,13 @@
       ${assessment(c)}<p><b>Next check:</b> ${esc(c.test)}</p></details>`).join("")||`<p class="note">No confirmed report in 72 hours settles any of the ${p.cases.length} questions below.</p>`}
       ${paired.length?`<details><summary id="sd-pairs">Also seen in another theatre (${paired.length})</summary><p class="note">Happening together does not show that one caused the other.</p>
         ${paired.map(l=>`<p><a href="#theatres/${l.to}">${esc(short(l.to))}</a> · ${esc(l.label)}</p>${sources(l.here.concat(l.there))}`).join("")}</details>`:""}
-      ${quiet.length?`<details><summary id="sd-open">Still open (${quiet.length})</summary><ul class="sd-list">${quiet.map(c=>`<li><b>${esc(c.statement)}</b><br>${esc(c.test)}</li>`).join("")}</ul></details>`:""}`;
+      ${quiet.length?`<details><summary id="sd-open">Still open (${quiet.length})</summary><ul class="sd-list">${quiet.map(c=>`<li><b>${esc(c.statement)}</b><br>${esc(c.test)}</li>`).join("")}</ul></details>`:""}
+      <p class="note">Automated, from confirmed headlines of the past 72 hours.${d.partial?" Some sources could not be read, so a gap here is not a finding.":""} It does not change the risk level.</p>`;
   }
   function render(id, snapshot, short, now=Date.now(),feed,ledger){
     let block="";
     try{block=review(id,feed,ledger,short,now)}catch{}
-    const wrap=body=>body.trim()?`<section class="sd" aria-label="Strategic analysis">${body}<p class="note">Automated, from headlines of the past 72 hours. It does not change the risk level.</p></section>`:"";
+    const wrap=body=>body.trim()?`<section class="sd" aria-label="Strategic analysis">${body}</section>`:"";
     const d=snapshot?.strategy, p=d?.profiles?.[id];
     if(!p || d.version!==1)return wrap(block);
     const age=now-Date.parse(d.updated), live=d.fresh && age>=0 && age<=108e5;
@@ -84,7 +84,7 @@
     const posts=p.posts.filter(([h,n])=>/^\w{1,15}$/.test(h)&&/^\d{18,20}$/.test(n))
         .map(([h,n])=>external("https://x.com/"+h+"/status/"+n,"@"+h)).join(", ");
     return wrap(`${id==="hormuz"?capacity(snapshot.capacityComparison,now)+source(d.record,live,now):""}${block}
-      ${cases?`<h3 class="sub">Competing explanations</h3>${cases}${posts?`<p class="note">Drawn in part from analysts’ posts: ${posts}</p>`:""}`:""}
+      ${cases?`<h3 class="sub">Competing explanations</h3>${cases}${posts?`<p class="note">Drawn in part from posts by ${posts}</p>`:""}`:""}
       ${links?`<details><summary id="sd-links">How it could reach other theatres (${routes.length})</summary><ul class="sd-list">${links}</ul></details>`:""}`);
   }
   window.MenaStrategicDesk={render};

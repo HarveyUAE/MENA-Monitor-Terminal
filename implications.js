@@ -338,7 +338,7 @@
     }
     const touchRow = row(fold ? "Scenario" : "Touches", touches.length ? touches.map(t => `<div>${t}</div>`).join("") : '<span class="mute">No scenario indicator is linked to this event by the automated rules.</span>', "touches");
     // In the story reader an event that touches nothing says so by leaving the row out.
-    if (!fold || m.indicators?.length && m.indicatorsSpecific !== false || m.signposts?.length || m.set) rows.push(touchRow);
+    if (!fold || m.indicators?.length && m.indicatorsSpecific !== false || m.signposts?.length) rows.push(touchRow);
 
     const exp = [];
     for (const g of m.exposure) {

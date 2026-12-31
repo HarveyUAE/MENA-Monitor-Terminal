@@ -26,7 +26,12 @@ test("a question with reports is shown; one without waits in a closed list", () 
 });
 test("how often it is reported is given only once enough days are counted, and never as odds", () => {
   assert.doesNotMatch(render([one()]), /%/);
-  assert.match(render([one({ confidence: { n: 40, hits: 20, rate: 0.5 } })]), /50% of 40 days checked\. That is how often it is reported, not the odds/);
+  assert.match(render([one({ confidence: { n: 90, hits: 45, rate: 0.5, calibrated: 0.72, comparable: 31 } })]), /45 of 90 days/);
+  assert.match(render([one({ confidence: { n: 40, hits: 20, rate: 0.5 } })]), /20 of 40 days checked\. That is how often it is reported, not the odds/);
+});
+test("missing sources are said, so a gap is not read as a finding", () => {
+  assert.match(window.MenaStrategicDesk.render("hormuz", null, id => id, now, feed(), { ...ledger([quiet]), partial: true }), /a gap here is not a finding/);
+  assert.doesNotMatch(render([quiet]), /a gap here/);
 });
 test("an edited or withdrawn headline takes the whole block down", () => {
   assert.equal(render([one()], feed({ title: "Another headline" })), "");

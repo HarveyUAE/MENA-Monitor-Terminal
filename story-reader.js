@@ -331,10 +331,12 @@
   /* An AI line that says again what the summary above it says is cut to the part that adds something. Only a whole sentence or a
      clause after a semicolon goes, and only when nearly all its words are already on the page. */
   const words = (text) => new Set(String(text || "").toLowerCase().normalize("NFKD").match(/[a-z]{4,}|\d+/g)?.map((w) => w.slice(0, 5)) || []);
+  // A denial or a doubt is never a repeat, however many words it shares with the claim it qualifies.
+  const QUALIFIES = /\b(?:not|no|never|none|without|neither|nor|un(?:confirmed|verified|clear)|may|might|could|would|den(?:y|ies|ied)|disput\w*|but|however|although|though|if)\b|n['\u2019]t\b/i;
   function addsOnly(why, said) {
     const seen = words(said), parts = String(why || "").split(/(?<=[.!?;])\s+/);
     if (parts.length < 2 || !seen.size) return why;
-    const kept = parts.filter((part) => { const own = [...words(part)]; return own.length < 4 || own.filter((w) => seen.has(w)).length / own.length < 0.75; });
+    const kept = parts.filter((part) => { if (QUALIFIES.test(part)) return true; const own = [...words(part)]; return own.length < 4 || own.filter((w) => seen.has(w)).length / own.length < 0.75; });
     const text = kept.join(" ").replace(/;$/, ".").trim();
     return kept.length && kept.length < parts.length && text.length >= 40 ? text[0].toUpperCase() + text.slice(1) : why;
   }
@@ -359,7 +361,7 @@
     const old = reports.filter((r) => r.archived).length;
     const one = (n, word) => `<b>${n}</b> ${word}${n === 1 ? "" : "s"}`;
     const rows = [
-      [one(reports.length, "report"), `Every article grouped with this story${esc(span)}.${old ? ` ${old} came from the archive and ${old === 1 ? "is" : "are"} not in the counts below.` : ""} <button type="button" class="rd-link" data-rd-jump="rdTlH">See the reports</button>`],
+      [one(reports.length, "report"), `Every article grouped with this story${esc(span)}.${old ? ` ${old} came from the archive and ${old === 1 ? "is" : "are"} not in the counts below.` : ""}${(model.sources || []).length > 1 ? ' <button type="button" class="rd-link" data-rd-jump="rdTlH">See the reports</button>' : ""}`],
       [one(outlets.length, "outlet"), "The publishers behind those reports. One outlet can file several."],
     ];
     if (known.length) {

@@ -2825,22 +2825,21 @@ def casualty_visit(title):
                           title, re.I))
 
 
-# Harm the headline only refers to: last January's massacre, the risk of a strike. The rest of the headline says what is new.
+# Harm the headline only refers to. Each pattern takes out its own words and leaves the rest to be scored, so a real event in
+# the same headline still counts: "January massacre victims", "Israel's history of killings", oil moving on "strike risk".
 _MONTH = r"(?:January|February|March|April|May|June|July|August|September|October|November|December)"
-_HARM = r"(?:massacres?|assassinations?|killings?|bombings?|attacks?|strikes?|invasion|coup)"
 PAST_HARM = re.compile(
-    r"\b(?:" + _MONTH + r"(?: \d{1,2})?(?:,? (?:19|20)\d\d)?|(?:19|20)\d\d|last (?:year|month)(?:'s|’s)?) (?:massacre|assassination|coup)s?\b"
-    r"|\b(?:massacre|assassination|coup) (?:victims?|survivors?|memorials?|anniversary|commemorations?)\b"
-    r"|\bhistory of (?:\w+ ){0,2}" + _HARM + r"\b", re.I)
+    r"\b(?:" + _MONTH + r"(?:,? (?:19|20)\d\d)?|(?:19|20)\d\d|last (?:year|month)(?:'s|’s)?) (?:massacre|assassination) (?:victims?|survivors?|families|memorials?|anniversary)\b", re.I)
+HISTORY_OF = re.compile(r"(?:'s|’s) (?:long )?history of (?:\w+ ){0,2}(?:massacres|assassinations|killings|bombings|attacks|strikes)\b", re.I)
 FEARED_HARM = re.compile(
-    r"\b(?:(?:strike|attack|war|invasion|coup) risks?|(?:strikes?|attacks?|war|invasion|coup) (?:fears?|jitters|worries|concerns?))\b"
-    r"|\b(?:fears?|risks?|prospect|possibility|worries) of (?:(?!(?:after|as|following)\b)[\w’'-]+ ){0,3}(?:strikes?|attacks?|war|invasion|coup)\b", re.I)
-HISTORY_OF = re.compile(r"\bhistory of (?:\w+ ){0,2}" + _HARM + r"\b", re.I)
-# "We have not identified preparations to attack": the news is that nothing is coming.
+    r"\b(?:strike|attack|war) risk\b|\b(?:strikes?|attacks?|war) (?:fears|jitters|worries)\b"
+    r"|\b(?:fears?|risks?) of (?:(?!(?:after|as|following|nuclear)\b)[\w’'-]+ ){0,3}(?:strikes?|attacks?|war)\b", re.I)
+MARKET_MOVE = re.compile(r"\b(?:oil|crude|brent|stocks?|shares|markets?|prices?|yields?|bonds?|gold|copper)\b", re.I)
+# "We have not identified preparations to attack": that attack is not the news. The phrase never crosses into another clause.
 NOT_COMING = re.compile(
-    r"\b(?:no|not|without)\b (?:[\w’'-]+ ){0,3}(?:preparations?|plans?|signs?|intentions?|indications?)\b.{0,30}\b(?:attack|strike|invade|war)\b", re.I)
+    r"\b(?:no|not|without)\b (?:[\w’'-]+ ){0,3}(?:preparations?|plans?|signs?|intentions?|indications?) (?:to|of|for) (?:[\w’'-]+ ){0,2}(?:attacks?|strikes?|invade|war)\b", re.I)
 # A year's count of murders is crime, however high it runs.
-CRIME_TOLL = re.compile(r"\b(?:homicides?|murders?|crime)\b.{0,12}\b(?:toll|tally|count|rate)\b", re.I)
+CRIME_TOLL = re.compile(r"\b(?:homicide|murder) (?:toll|tally|count|rate)\b.{0,30}\bthis year\b", re.I)
 
 
 def severity_of(title, summary="", theatre="", label="", gr=""):
@@ -2856,12 +2855,14 @@ def severity_of(title, summary="", theatre="", label="", gr=""):
     # A pitch invasion is not a military invasion. Keep other harm in the same headline.
     full = PITCH_INCIDENT.sub("sports incident", full)
     full = RECORD_HIT.sub("reach a record", full)
-    if CRIME_TOLL.search(full):
+    if CRIME_TOLL.search(full) and not re.search(r"\bmassacre\b|\b" + KINETIC + r"\b", full, re.I):
         return 2
     past = HISTORY_OF.search(full)
-    full = FEARED_HARM.sub("worry", PAST_HARM.sub("past event", full))
-    if NOT_COMING.search(full) and not re.search(r"\b" + KINETIC + r"\b", NOT_COMING.sub("", full), re.I) and not casualty_count(full):
-        return 2
+    full = PAST_HARM.sub("past event", full)
+    if MARKET_MOVE.search(full):
+        full = FEARED_HARM.sub("worry", full)
+    full = NOT_COMING.sub("no such plan", full)
+    past = past and not re.search(r"\b" + KINETIC + r"\b", HISTORY_OF.sub("", full), re.I)
     text = SUBORDINATE.sub("", full) or full
     # "Stocks decline as lower oil prices hit energy shares": an "as" clause is background when the main clause is an
     # event of its own. A main clause that matches no rule ("Eisenkot replaces Netanyahu as Israel PM") keeps it all.

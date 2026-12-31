@@ -71,6 +71,13 @@ const TYPES = {html:'text/html', js:'text/javascript', css:'text/css', json:'app
     check(H.next <= 1 && !/crypto|petroleum inventories/i.test(H.nextText), `${name}: a next date is shown only when it is about this story (${H.nextText || "none"})`);
     check(/Test implication note/.test(H.note) && /UKMTO/.test(H.note), `${name}: cited model note shown with its report link`);
     check(H.scrollW <= H.innerW + 1, `${name}: no horizontal overflow (${H.scrollW}/${H.innerW})`);
+    // A notice that meets no indicator shows no scenario block at all.
+    const hijack = situation.events.find(e => e.scope === 'hormuz' && /Hijack/.test(e.title));
+    if (hijack) {
+      await open(hijack, 'nomatch');
+      await page.waitForFunction(() => document.querySelector('#eventImplications')?.dataset.implFilled);
+      check(!/No scenario indicator|Scenario indicators|Egyptian pound/.test(await page.locator('.rd-why').evaluate(el => el.hidden ? '' : el.innerText)), `${name}: no scenario block on a story that meets none`);
+    }
     await open(redsea, 'redsea');
     const R = await page.evaluate(() => document.querySelector('#eventImplications [data-impl="touches"]')?.innerText || '');
     check(/Red Sea/.test(R), `${name}: Red Sea event links to the Red Sea scenario set`);

@@ -83,6 +83,8 @@ test("the AI line loses only the part that repeats the summary", () => {
     "Restrictions on mourning could deepen political tensions in Iran.");
   const caveat = "The assessment may ease concerns about escalation; it does not establish that Iran poses no threat.";
   assert.equal(SR.addsOnly(caveat, said), caveat, "a caveat that adds something stays");
+  const denial = "The strike could disrupt Gulf oil exports for several weeks. Iran has not claimed responsibility for the attack.";
+  assert.equal(SR.addsOnly(denial, "Iran has claimed responsibility for the attack on the terminal"), denial, "a denial is not a repeat");
   assert.equal(SR.addsOnly("The regime apparently views graveside gatherings as a national security threat.", said), "The regime apparently views graveside gatherings as a national security threat.", "one sentence is never cut to nothing");
 });
 
