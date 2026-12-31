@@ -28,18 +28,21 @@ try{
   await page.goto(new URL("#theatres/hormuz",base).href);
   const block=page.locator("#theatrePanel .sd");
   await block.waitFor();
-  assert.match(await block.innerText(),/12.8 percentage points/);
+  assert.match(await block.innerText(),/crossings rose 21\.6% and the oil they carried rose 8\.8%/);
   assert.ok(await block.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
   await page.locator("#sd-record").click();
   assert.match(await block.innerText(),/JMIC/);
   await page.locator("#sd-case-0").click();
   assert.match(await block.innerText(),/downtime/);
   await page.screenshot({path:dir+"/"+width+".png"});
+  assert.doesNotMatch(await block.innerText(),/0 (?:topic|related)|No qualifying|Collecting|pending/i);
+  await page.locator("#sd-links").click();
   await block.locator('a[href="#theatres/iran"]').click();
   await block.getByText(/Pressure leads to talks/).waitFor();
   await page.goto(new URL("#theatres/sudan",base).href);
+  await page.locator("#sd-links").click();
   await block.locator('a[href="#theatres/redsea"]').click();
-  await block.locator('a[href="#theatres/sudan"]').waitFor();
+  await block.locator('a[href="#theatres/sudan"]').waitFor({state:"attached"});
   await page.close();
  }
 }finally{await browser.close()}

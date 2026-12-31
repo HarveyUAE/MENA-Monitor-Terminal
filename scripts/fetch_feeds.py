@@ -2825,6 +2825,23 @@ def casualty_visit(title):
                           title, re.I))
 
 
+# Harm the headline only refers to. Each pattern takes out its own words and leaves the rest to be scored, so a real event in
+# the same headline still counts: "January massacre victims", "Israel's history of killings", oil moving on "strike risk".
+_MONTH = r"(?:January|February|March|April|May|June|July|August|September|October|November|December)"
+PAST_HARM = re.compile(
+    r"\b(?:" + _MONTH + r"(?:,? (?:19|20)\d\d)?|(?:19|20)\d\d|last (?:year|month)(?:'s|’s)?) (?:massacre|assassination) (?:victims?|survivors?|families|memorials?|anniversary)\b", re.I)
+HISTORY_OF = re.compile(r"(?:'s|’s) (?:long )?history of (?:\w+ ){0,2}(?:massacres|assassinations|killings|bombings|attacks|strikes)\b", re.I)
+FEARED_HARM = re.compile(
+    r"\b(?:strike|attack|war) risk\b|\b(?:strikes?|attacks?|war) (?:fears|jitters)\b"
+    r"|\b(?:fears?|risks?) of (?:(?!(?:after|as|following|nuclear)\b)[\w’'-]+ ){0,3}(?:strikes?|attacks?|war)\b", re.I)
+MARKET_MOVE = re.compile(r"\b(?:oil|crude|brent|stocks?|shares|markets?|prices?|yields?|bonds?|gold|copper)\b", re.I)
+# "We have not identified preparations to attack": that attack is not the news. The phrase never crosses into another clause.
+NOT_COMING = re.compile(
+    r"\b(?:no|not|without)\b (?:[\w’'-]+ ){0,3}(?:preparations?|plans?|signs?|intentions?|indications?) (?:to|of|for) (?:(?!(?:after|as|following|since|from)\b)[\w’'-]+ ){0,2}(?:attacks?|strikes?|invade|war)\b", re.I)
+# A year's count of murders is crime, however high it runs.
+CRIME_TOLL = re.compile(r"\b(?:homicide|murder) (?:toll|tally|count|rate)\b.{0,30}\bthis year\b", re.I)
+
+
 def severity_of(title, summary="", theatre="", label="", gr=""):
     """Rule-table severity 1-5 by consequence. The headline's main clause sets the level. Reactions (denials, vows,
     warnings) are capped at 2, explicit CLAIM wording without casualties at 3, goods smuggling at 2,
@@ -2838,6 +2855,14 @@ def severity_of(title, summary="", theatre="", label="", gr=""):
     # A pitch invasion is not a military invasion. Keep other harm in the same headline.
     full = PITCH_INCIDENT.sub("sports incident", full)
     full = RECORD_HIT.sub("reach a record", full)
+    if CRIME_TOLL.search(full) and not re.search(r"\bmassacre\b|\bgunmen\b|\bkill(?:s|ed)? \d|\b" + KINETIC + r"\b", full, re.I):
+        return 2
+    past = HISTORY_OF.search(full)
+    full = PAST_HARM.sub("past event", full)
+    if MARKET_MOVE.search(full):
+        full = FEARED_HARM.sub("worry", full)
+    full = NOT_COMING.sub("no such plan", full)
+    past = past and not re.search(r"\b" + KINETIC + r"\b", HISTORY_OF.sub("", full), re.I)
     text = SUBORDINATE.sub("", full) or full
     # "Stocks decline as lower oil prices hit energy shares": an "as" clause is background when the main clause is an
     # event of its own. A main clause that matches no rule ("Eisenkot replaces Netanyahu as Israel PM") keeps it all.
@@ -2870,7 +2895,7 @@ def severity_of(title, summary="", theatre="", label="", gr=""):
         level = min(level, 3)
     if retrospective_feature(full):
         level = min(level, 2)
-    if RETROSPECTIVE.search(text):
+    if past or RETROSPECTIVE.search(text):
         level = min(level, 3)
     if (INVESTIGATION.search(text) or TALLY.search(text)) and not casualty_count(text):
         level = min(level, 3)

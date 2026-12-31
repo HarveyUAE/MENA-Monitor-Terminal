@@ -669,7 +669,8 @@ def newest(rows):
     headline about South Sudan alone would explain Sudan's level with the wrong country."""
     rows = [r for r in rows if not SOUTH_SUDAN_ONLY.search(r["title"])] or rows
     row = max([r for r in rows if not levels.is_estimate(r)] or rows, key=lambda r: (levels.strong(r), r["publishedAt"]))
-    return f"{row['publisher']}: {row['title']}"
+    # A maritime notice opens with its office's name: "UKMTO #281 · Attack", never "UKMTO: UKMTO #281".
+    return row["title"] if row["title"].startswith(row["publisher"] + " ") else f"{row['publisher']}: {row['title']}"
 
 
 def check_lines(result, cited_rows, models, store):

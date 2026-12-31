@@ -63,7 +63,6 @@ for (const [name, vp, mobile] of [['desktop', { width: 1440, height: 900 }, fals
   const leadHref = await lead.getAttribute('href');
   await lead.click();
   await page.locator('.rd-scorecard').first().waitFor();
-  await page.locator("#rdTlH").waitFor();
   await page.locator('#storyReaderClose').click();
   await lead.waitFor();
   // A data refresh can repaint the list at any moment and replace the link, so ask which story holds focus, not which node.

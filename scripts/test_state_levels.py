@@ -237,3 +237,9 @@ def test_calm_cannot_rest_on_a_report_of_harm(monkeypatch):
 def test_a_restricted_hormuz_is_a_minimum_for_iran_too():
     snap = {"chokepoints": {"hormuz": {"ladder": "Restricted"}, "babelmandeb": {"ladder": "Conditional"}, "suez": {"ladder": "Open"}}}
     assert {k: levels.chokepoint_floor(k, snap) for k in ("hormuz", "iran", "redsea", "sudan")} == {"hormuz": 4, "iran": 4, "redsea": 3, "sudan": 0}
+
+
+def test_a_maritime_notice_is_not_credited_to_itself_twice():
+    row = {"publisher": "UKMTO", "title": "UKMTO #281 · Attack · Gulf of Oman", "publishedAt": risk.iso(NOW), "grade": "A1", "label": "official"}
+    assert risk.newest([row]) == row["title"]
+    assert risk.newest([{**row, "publisher": "Reuters", "title": "Tanker hit off Oman"}]) == "Reuters: Tanker hit off Oman"

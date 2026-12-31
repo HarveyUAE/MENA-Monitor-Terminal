@@ -147,7 +147,7 @@ try {
   await impact.locator("..").locator(".sc-title").click();
   const callout = page.locator(".rd-why-callout:visible").first();
   await callout.waitFor();
-  assert.equal((await callout.innerText()).replace(/\s+/g, " "), "Why it matters " + why);
+  assert.equal((await callout.innerText()).replace(/\s+/g, " "), "Why it matters AI-drafted " + why);
   assert.ok(await callout.evaluate(el => el.scrollHeight <= el.clientHeight));
   assert.deepEqual(page.errors, []);
   await page.close();

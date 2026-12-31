@@ -95,6 +95,9 @@ SKIP = re.compile(r"^[^:]{3,40}\b(?:latest|live)\s*:|\b(?:latest|live) updates\b
                   r"|^(?:opinion|analysis|explainer|why|how|what|will|can|should|is|are|inside)\b|^the (?:\d+ )?(?:hours?|days?|story|making|rise|fall)\b|\bin (?:pictures|photos|maps)\b|\?\s*$", re.I)
 # Reported as a possibility, not a step: "Macron expected to visit", "Iran could close Hormuz".
 NOT = re.compile(r"\b(?:(?:did|does|do|is|was|were|are|has|have|had|wo|ca)n['’]?t|not|no|never|without)\b(?:\s+(?!(?:as|after|while)\b)[\w'’-]+){0,3}\s*$|\b(?:that|which|who)\s+(?:is|was|are|were|has|have|had)\s*$|\b(?:bids?|plans?|efforts?|attempts?|moves?|calls?|demands?|pressure|urged|asked|refus\w+|fail\w*)\s+to\s*$", re.I)     # what stands before a step that did not happen
+# "Renewed Iran strike risk" fears an attack; nobody has made one.
+FEARED = re.compile(r"\b(?:another|new|renewed|fresh|more|second)\s+(?:[\w’'-]+\s+){0,3}(?:strikes?|attacks?|war|invasion)\s+(?:risk|fears(?! reali[sz]ed)|jitters|worries)\b"
+                    r"|\b(?:risks?|fears?|threats?|prospect|possibility)\s+of\s+(?:[\w’'-]+\s+){0,4}(?:strikes?|attacks?|war|invasion)\b", re.I)
 MAYBE = re.compile(r"\b(?:could|may|might|would|if|expected to|set to|seeks? to|urges?|calls? (?:for|on)|wants?|considers?|mulls?|ahead of|fears? of)\b", re.I)
 # What a story already knows from a headline that says it in passing: that people died, and who struck.
 DEADLY = re.compile(r"\b(?:kill\w*|dead(?:ly)?|deaths?|died|slain|fatal\w*)\b", re.I)
@@ -292,7 +295,7 @@ def developments(members, headline=""):
         blamer, blamed = accusation(title)
         side = _who(" ".join(title.split()[:2]))       # who acts: "Israel intercepts Iranian missiles" after "Iran fires missiles" is news
         said = title[:min((m.start() for m in (MAYBE.search(title), BACKDROP.search(title)) if m), default=None)]     # "No immediate plan for new strikes" is no new strike
-        more = [m for m in AGAIN.finditer(said) if A_SHIP.search(topic if started else f"{topic} {title}") or not A_SHIP.search(m[0])] if not {"threat", "ruled-out"} & found.keys() else []
+        more = [m for m in AGAIN.finditer(FEARED.sub("", said)) if A_SHIP.search(topic if started else f"{topic} {title}") or not A_SHIP.search(m[0])] if not {"threat", "ruled-out"} & found.keys() else []
         nth = max((ORDINALS.index(m[1].lower()) for m in more if m[1].lower() in ORDINALS), default=0)
         at = _seconds(row.get("t"))
         # "Another", "new" and "two more" name no number, so the same phrase soon after is the same news.

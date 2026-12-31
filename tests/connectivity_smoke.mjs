@@ -54,7 +54,9 @@ for (const width of [1440, 390]) {
     await page.waitForSelector("#storyReader:not([hidden]) .rd-scorecard");
     await page.waitForSelector("#storyReader:not([hidden]) .rd-impact");
   };
-  const openReader = async () => { await page.goto(new URL(story, base).href); await reader(); };
+  // Ways on from the story wait in one closed list at its foot.
+  const explore = () => page.locator("#storyReader .rd-explore").evaluateAll(all => all.forEach(el => { el.open = true; }));
+  const openReader = async () => { await page.goto(new URL(story, base).href); await reader(); await explore(); };
   /* Click a link inside the reader, check the destination, then Back must land on the reader again. */
   async function viaReader(name, selector, expectHash, check) {
     await openReader();
@@ -79,7 +81,7 @@ for (const width of [1440, 390]) {
   ok("card chips and Map action carry the story's routes");
 
   // ---- Reader to News (theatre, country) ----
-  await viaReader("reader theatre to filtered News", '.rd-impact a.rd-act[href^="#wires?theatre="]', /^#wires\?theatre=redsea$|^#wires\?theatre=/, async () => {
+  await viaReader("reader theatre to filtered News", '.rd-explore a.rd-act[href^="#wires?theatre="]', /^#wires\?theatre=redsea$|^#wires\?theatre=/, async () => {
     assert.ok(await page.locator("#feed .sc").count() > 0);
     assert.ok(await page.locator(`#feed .sc[data-event-id="${id}"]`).count(), "the story we came from is in its theatre's list");
     assert.ok(await page.locator("#feed .sc-theatre").evaluateAll(chips => chips.filter(c => c.getAttribute("href") === "#wires?theatre=redsea").length >= 2), "the list is the theatre's stories");
@@ -87,7 +89,7 @@ for (const width of [1440, 390]) {
     const odd = await page.locator("#feed .sc").evaluateAll(cards => cards.filter(c => c.querySelector(".sc-theatre")?.getAttribute("href") !== "#wires?theatre=redsea").map(c => c.querySelector(".sc-h,.sc-title")?.textContent.trim().slice(0, 60)));
     assert.deepEqual(odd, [], "cards whose theatre chip names another theatre: " + odd.join(" | "));
   });
-  await viaReader("reader country to filtered News", '.rd-impact a[href^="#wires?country="]', /^#wires\?country=[A-Z]{2}$/, async () => {
+  await viaReader("reader country to filtered News", '.rd-explore a[href^="#wires?country="]', /^#wires\?country=[A-Z]{2}$/, async () => {
     assert.ok(await page.locator("#feed .sc").count() > 0, "the country list is not empty");
   });
   await viaReader("reader country to its profile", '.rd-impact a[href^="#scorecards/"]', /^#scorecards\/[A-Z]{2}$/, async () => {
@@ -95,7 +97,7 @@ for (const width of [1440, 390]) {
   });
 
   // ---- Reader to Map ----
-  await viaReader("reader to Map, centred on the theatre with its layer and window", '.rd-impact a[href^="#map/"]', /^#map\/24h\/shipping\/15\.50,42\.50,5\.5\?event=/, async () => {
+  await viaReader("reader to Map, centred on the theatre with its layer and window", '.rd-actions a[href^="#map/"]', /^#map\/24h\/shipping\/15\.50,42\.50,5\.5\?event=/, async () => {
     await page.waitForFunction(() => window.menaMapDebug?.state, null, { timeout: 15000 });
     const s = await page.evaluate(() => window.menaMapDebug.state());
     assert.equal(s.window, "24h");
@@ -145,19 +147,19 @@ for (const width of [1440, 390]) {
   ok("reader to Analysis, the scenario set");
 
   // ---- Reader to Situation (position) ----
-  await viaReader("reader to the Situation timeline at the story's position", '.rd-impact a[href^="#situation/"]', /^#situation\/redsea\/7d\?at=2026-12-16T/, async () => {
+  await viaReader("reader to the Situation timeline at the story's position", '.rd-explore a[href^="#situation/"]', /^#situation\/redsea\/7d\?at=2026-12-16T/, async () => {
     await page.waitForSelector('.view[data-view="situation"]:not([hidden])');
     assert.match(await page.locator("#timelineMap").getAttribute("href"), /^#map\/\w+\/\w+\/[\d.]+,[\d.]+/, "the timeline links to the map of its topic");
   });
 
   // ---- Reader to Live TV (scope) ----
-  await viaReader("reader to Live TV, the theatre's scope", '.rd-impact a[href^="#tv?scope="]', /^#tv\?scope=redsea$/, async () => {
+  await viaReader("reader to Live TV, the theatre's scope", '.rd-explore a[href^="#tv?scope="]', /^#tv\?scope=redsea$/, async () => {
     await page.waitForFunction(() => window.MenaTV?.state().scope === "redsea");
     assert.match(await page.locator("#tvFor").innerText(), /Channels that follow Red Sea[\s\S]*Al/);
   });
 
   // ---- Reader to the Changes log ----
-  await viaReader("reader to the Changes log entry", '.rd-impact a[href^="#overview/changes?event="]', /^#overview\/changes\?event=/, async () => {
+  await viaReader("reader to the Changes log entry", '.rd-explore a[href^="#overview/changes?event="]', /^#overview\/changes\?event=/, async () => {
     await page.waitForSelector(`.chg-row.chg-focus[data-key="wire:${id}"]`, { timeout: 8000 });
   });
 

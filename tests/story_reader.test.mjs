@@ -59,10 +59,10 @@ test("a long story opens on its key events, each named by what it added", () => 
   assert.match(html, /Key events \(4\)/);
   assert.match(html, /All \(9\)/);
   for (const label of ["First report", "Envoys sent", "Denial", "Deaths 3 to 5"]) assert.ok(html.includes(`class="rd-tl-step">${label}<`), label);
-  assert.match(html, /automatic and can be wrong\. They confirm nothing/);
+  assert.match(html, /Labels are automatic and confirm nothing/);
   assert.match(html, /Second newsroom/, "still marked in the full list");
   assert.equal(all.reduce((n, e) => n + (e.after || 0), 0), 5, "every other report is counted under a step");
-  assert.doesNotMatch(SR.timelineHtml({ sources }, h), /rd-tl-step|automatic and can be wrong/, "no steps, no labels");
+  assert.doesNotMatch(SR.timelineHtml({ sources }, h), /rd-tl-step|Labels are automatic/, "no steps, no labels");
 });
 
 test("the first report is the one that began this event, not an older one about something else", () => {
@@ -72,11 +72,26 @@ test("the first report is the one that began this event, not an older one about 
   assert.equal(SR.milestones({ sources })[0].kind, "first", "a feed without marks starts at its oldest report");
 });
 
-test("a single report gets no toggle or milestone label", () => {
-  const html = SR.timelineHtml({ sources: [src(1, "2026-12-16T08:00:00Z")] }, h);
-  assert.match(html, />Report<\/h3>/);
-  assert.doesNotMatch(html, /First report/);
-  assert.doesNotMatch(html, /data-rd-tl/);
+test("a single report is not listed again under its own headline", () => {
+  assert.equal(SR.timelineHtml({ sources: [src(1, "2026-12-16T08:00:00Z")] }, h), "");
+  assert.match(SR.timelineHtml({ sources: [src(1, "2026-12-16T08:00:00Z"), src(2, "2026-12-16T09:00:00Z")] }, h), />Reports<\/h3>/);
+});
+
+test("the AI line loses only the part that repeats the summary", () => {
+  const said = "Iranian families will mark the anniversary of their relatives\u2019 deaths, with the regime apparently viewing their graveside gatherings as a national security threat. The Jerusalem Post says";
+  assert.equal(SR.addsOnly("Restrictions on mourning could deepen political tensions in Iran; The Jerusalem Post says the regime apparently views graveside gatherings as a national security threat.", said),
+    "Restrictions on mourning could deepen political tensions in Iran.");
+  const caveat = "The assessment may ease concerns about escalation; it does not establish that Iran poses no threat.";
+  assert.equal(SR.addsOnly(caveat, said), caveat, "a caveat that adds something stays");
+  const denial = "The strike could disrupt Gulf oil exports for several weeks. Iran has not claimed responsibility for the attack.";
+  assert.equal(SR.addsOnly(denial, "Iran has claimed responsibility for the attack on the terminal"), denial, "a denial is not a repeat");
+  assert.equal(SR.addsOnly("The regime apparently views graveside gatherings as a national security threat.", said), "The regime apparently views graveside gatherings as a national security threat.", "one sentence is never cut to nothing");
+});
+
+test("a name on many stories does not make two of them related", () => {
+  const items = Array.from({length:12}, (_, i) => ({ eventKey:"k"+i, title:"T"+i, url:"https://e.test/"+i, t:"2026-12-16T10:00:00Z" }));
+  const events = items.map((row, i) => ({ key:row.eventKey, title:row.title, entities:i < 2 ? ["Donald Trump", "Port of Jazan"] : ["Donald Trump"] }));
+  assert.deepEqual(SR.relatedStories({ items, events }, [items[0]], h.safeUrl).map(x => x.lead.title), ["T1"]);
 });
 
 test("hostile text is escaped in every section and unsafe links are not written", () => {
@@ -88,7 +103,7 @@ test("hostile text is escaped in every section and unsafe links are not written"
     event: { impact: { theatre: 'a"b', markets: [{ id: evil, why: evil }], countries: ["IQ"] }, timeline: [{ url: "https://e.test/2", kind: "official", delta: evil }] },
   };
   const names = { theatre: evil, market: id => id, set: id => id, country: id => id };
-  const out = [SR.timelineHtml(model, h), SR.impactHtml(model, h, names), SR.evidenceHtml(model, h)].join("\n");
+  const out = [SR.timelineHtml(model, h), SR.impactHtml(model, h, names), SR.exploreHtml(model, h, names), SR.evidenceHtml(model, h)].join("\n");
   assert.doesNotMatch(out, /<img/);
   assert.doesNotMatch(out, /href="javascript/);
   assert.match(out, /&lt;img src=x onerror=alert\(1\)&gt;/);
@@ -227,20 +242,6 @@ test("regionalHtml renders separate original-language links and drops unsafe URL
   assert.doesNotMatch(html, /javascript:/);
 });
 
-
-test("key events preview only sourced changes, newest three first, without losing full coverage",()=>{
-  const sources=[1,2,3,4,5].map(n=>src(n,`2026-12-16T0${n}:00:00Z`));
-  const model={sources,event:{timeline:[]}};
-  assert.equal(SR.keyEventsHtml(model,h),"");
-  model.event.timeline=sources.map((row,i)=>({...row,kind:["first","development","update","number-change","correction"][i]}));
-  const html=SR.keyEventsHtml(model,h);
-  assert.match(html,/Key events/);
-  assert.match(html,/data-rd-jump="rdTlH"/);
-  assert.match(html,/Report 5[\s\S]*Report 4[\s\S]*Report 2/);
-  assert.doesNotMatch(html,/Report [13]/);
-  assert.match(html,/href="https:\/\/e.test\/5"/);
-  assert.match(SR.timelineHtml(model,h),/Report 1[\s\S]*Report 3/);
-});
 
 test("an isolated report retains a count without inheriting the old event assessment", () => {
   const status = kind => SR.scorecardHtml({sources:[{kind}], evidence:null}, h);

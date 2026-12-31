@@ -212,7 +212,7 @@ def test_a_theatre_line_that_fails_the_second_reading_gives_way_to_a_headline():
     result = {"hormuz": {"line": "A missile sank the Shinas."}, "iraq": {"line": "Exports go on."}}
     rows = {"hormuz": ROWS[:2], "iraq": [row(5, "Iraq exports go on")]}
     risk.check_lines(result, rows, Reader({"key": "hormuz", "problem": "It did not sink.", "fix": ""}), store())
-    assert result["hormuz"]["line"] == f"UKMTO: {ROWS[0]['title']}" and result["iraq"]["line"] == "Exports go on."
+    assert result["hormuz"]["line"] == ROWS[0]['title'] and result["iraq"]["line"] == "Exports go on."
 
 
 def test_a_profile_names_who_holds_the_office_now():

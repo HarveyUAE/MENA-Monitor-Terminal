@@ -3065,8 +3065,7 @@ html.term .event-paper .rd-actions { margin-inline: calc(clamp(12px, 3vw, 24px) 
 .rd-head-actions { display: flex; gap: 6px; flex: none; }
 .rd-head-actions .btn { min-block-size: 36px; min-inline-size: 36px; justify-content: center; }
 .story-panel .rd-head h2 { margin: 6px 0 0; font: 600 var(--fs-xl,20px) / 1.2 var(--font-reading); text-wrap: pretty; max-block-size: 24dvh; overflow: auto; }
-.story-panel .rd-head h2:focus { outline: none; }
-.story-panel .rd-head h2:focus-visible { outline: 2px solid var(--data); outline-offset: 3px; }
+.story-panel .rd-head h2:is(:focus, :focus-visible) { outline: none; }
 .story-panel .rd-body { flex: 1 1 auto; min-block-size: 0; overflow-y: auto; overscroll-behavior: contain; }
 html.reader-open:not(.reader-sheet) .view[data-view="wires"] { margin-inline-end: min(540px, 42vw); }
 html.reader-open:not(.reader-sheet) .terminal-bar { z-index: 80; }
@@ -3267,11 +3266,6 @@ html.term .story-reader .story-more-menu {inset-inline:auto 0}
 .rd-sc-jump, .rd-sc-how, .rd-link { background:none; border:0; padding:0; min-block-size:28px; color:var(--data); font:500 var(--fs-sm)/1.35 var(--font-reading); cursor:pointer; text-decoration:underline; text-underline-offset:3px; }
 .story-view .rd-why-callout { margin:8px 0 8px; padding:8px 12px; background:var(--panel2); border-inline-start:3px solid var(--data); border-radius:0 var(--radius,8px) var(--radius,8px) 0; max-width:68ch; font:400 var(--fs-md)/1.55 var(--font-reading); color:var(--ink); }
 .story-view .rd-why-callout strong { font-weight:600; color:var(--ink); }
-.rd-regional { margin:8px 0 4px; padding:0 12px; background:var(--panel2); border:1px solid var(--line); border-radius:var(--radius,8px); }
-.rd-regional > summary { cursor:pointer; padding-block:8px; font:600 var(--fs-sm)/1.35 var(--font-reading); color:var(--data); list-style:none; display:flex; align-items:center; gap:6px; }
-.rd-regional > summary::-webkit-details-marker { display:none; }
-.rd-regional > summary::before { content:"\25B8"; font-size:.8em; }
-.rd-regional[open] > summary::before { content:"\25BE"; }
 .rd-reg-list { list-style:none; margin:0 0 8px; padding:0; display:grid; gap:8px; }
 .rd-reg-list li { display:grid; grid-template-columns:28px minmax(0,1fr); gap:8px; align-items:start; padding-top:8px; border-top:1px solid var(--line); }
 .rd-reg-lang { font:600 11px/1.35 var(--font-data); text-align:center; padding:2px 4px; border-radius:4px; background:var(--panel); border:1px solid var(--line); color:var(--data); }
@@ -3287,6 +3281,17 @@ html.term .story-reader .story-more-menu {inset-inline:auto 0}
 .rd-counts dd { overflow-wrap: anywhere; }
 .rd-counts dd a { text-decoration: underline; text-underline-offset: 2px; }
 .rd-origins { margin-top: 4px; }
+.rd-why[hidden], .rd-jumps [hidden] { display: none; }
+.story-view .rd-why-callout strong .rd-sub { font-weight: 400; margin-inline-start: 4px; }
+.story-view details:is(.rd-evidence, .rd-explore, .rd-regional) { margin: 0; padding: 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; }
+.story-view details:is(.rd-evidence, .rd-explore, .rd-regional)[open] { padding-block-end: 12px; }
+.rd-why > :is(.impl-wrap, .event-market):empty { display: none; }
+.rd-why .impl-rows { grid-template-columns: 7.5rem minmax(0, 1fr); gap: 8px 12px; }
+.rd-why .impl-row dt { color: var(--mute); font: 400 var(--fs-sm)/1.35 var(--font-reading); letter-spacing: 0; text-transform: none; }
+@media (max-width: 599px) { .rd-why .impl-rows { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
+.rd-routes a.rd-pill, .rd-routes button.rd-pill { text-decoration: none; }
+.rd-routes button.rd-follow { cursor: pointer; font: inherit; color: inherit; background: none; border: 1px solid var(--line); border-radius: 999px; padding: 2px 8px; min-block-size: 28px; }
+.rd-routes button.rd-follow[aria-pressed="true"] { border-color: var(--data); color: var(--data); font-weight: 600; }
 /* markets.css */
 .market-study table { min-width: 36rem; }
 .market-study td small, .market-study th small { display: block; font-weight: normal; }
@@ -3664,10 +3669,6 @@ ul.list > .sc-compact:last-child { border-bottom: 0; }
 .sc-links .sc-chip { text-decoration: none; min-block-size: 24px; }
 .sc-chip.sc-watch { text-decoration: none; }
 tr.ind-hit > td { background: color-mix(in srgb, var(--amber, #c98a2b) 18%, transparent); }
-.rd-impact .rd-act { font-weight: 600; }
-.rd-impact a.rd-pill, .rd-impact button.rd-pill { text-decoration: none; }
-.rd-impact button.rd-follow { cursor: pointer; font: inherit; color: inherit; background: none; border: 1px solid var(--line, #ccc); border-radius: 999px; padding: 2px 8px; min-block-size: 28px; }
-.rd-impact button.rd-follow[aria-pressed="true"] { border-color: var(--data, #2b7c87); color: var(--data, #2b7c87); font-weight: 600; }
 .rd-fmenu { display: inline-block; vertical-align: top; }
 .rd-fmenu > summary { cursor: pointer; list-style: none; display: inline-block; border: 1px solid var(--line, #ccc); border-radius: 999px; padding: 2px 8px; min-block-size: 28px; line-height: 22px; }
 .rd-fmenu > summary::-webkit-details-marker { display: none; }
@@ -5068,10 +5069,10 @@ html.term #storyReader .rd-head h2 {
   overflow:hidden;
   text-overflow:ellipsis;
 }
-.story-view details.rd-evidence > summary { cursor:pointer; min-height:44px; display:flex; align-items:center; gap:8px; color:var(--mute); font:500 var(--fs-sm)/1.35 var(--font-reading); list-style:none; }
-.story-view details.rd-evidence > summary::-webkit-details-marker { display:none; }
-.story-view details.rd-evidence > summary::before { content:"\25B8"; font-size:.8em; }
-.story-view details.rd-evidence[open] > summary::before { content:"\25BE"; }
+.story-view details:is(.rd-evidence, .rd-explore, .rd-regional) > summary { cursor:pointer; min-height:44px; display:flex; align-items:center; gap:8px; color:var(--mute); font:500 var(--fs-sm)/1.35 var(--font-reading); list-style:none; }
+.story-view details:is(.rd-evidence, .rd-explore, .rd-regional) > summary::-webkit-details-marker { display:none; }
+.story-view details:is(.rd-evidence, .rd-explore, .rd-regional) > summary::before { content:"\25B8"; font-size:.8em; }
+.story-view details:is(.rd-evidence, .rd-explore, .rd-regional)[open] > summary::before { content:"\25BE"; }
 #storyReader .rd-actions .event-more > summary { white-space:nowrap; }
 @media (max-width: 599px) {
   #storyReader .rd-sc-jump, #storyReader .rd-scorecard:has(> .rd-sc-jump:only-child) { display:none; }
