@@ -5,7 +5,7 @@
     "change": null,
     "trend": [],
     "symbol": "BZH27.NYM",
-    "checkedAt": "2026-12-31T09:30:34.653360+00:00",
+    "checkedAt": "2026-12-31T09:45:37.019824+00:00",
     "contract": "Mar 2027",
     "contractBasis": "named"
   },
@@ -15,7 +15,7 @@
     "change": null,
     "trend": [],
     "symbol": "CL=F",
-    "checkedAt": "2026-12-31T09:30:34.479395+00:00",
+    "checkedAt": "2026-12-31T09:45:36.959571+00:00",
     "contract": "Feb 2027",
     "contractBasis": "provider"
   },
@@ -25,7 +25,7 @@
     "change": null,
     "trend": [],
     "symbol": "GC=F",
-    "checkedAt": "2026-12-31T09:30:34.481893+00:00",
+    "checkedAt": "2026-12-31T09:45:36.958334+00:00",
     "contract": "Feb 2027",
     "contractBasis": "provider"
   },
@@ -35,7 +35,7 @@
     "change": null,
     "trend": [],
     "symbol": "NGG27.NYM",
-    "checkedAt": "2026-12-31T09:30:34.589442+00:00",
+    "checkedAt": "2026-12-31T09:45:36.996564+00:00",
     "contract": "Feb 2027",
     "contractBasis": "named"
   },
@@ -45,7 +45,7 @@
     "change": null,
     "trend": [],
     "symbol": "TTF=F",
-    "checkedAt": "2026-12-31T09:30:34.478183+00:00"
+    "checkedAt": "2026-12-31T09:45:36.960143+00:00"
   },
   "KE": {
     "price": 216.6,
@@ -53,7 +53,7 @@
     "change": null,
     "trend": [],
     "symbol": "KE=F",
-    "checkedAt": "2026-12-31T09:30:34.542081+00:00",
+    "checkedAt": "2026-12-31T09:45:36.959708+00:00",
     "contract": "Mar 2027",
     "contractBasis": "provider"
   },
@@ -63,7 +63,7 @@
     "change": null,
     "trend": [],
     "symbol": "ZC=F",
-    "checkedAt": "2026-12-31T09:30:34.588747+00:00",
+    "checkedAt": "2026-12-31T09:45:37.007009+00:00",
     "contract": "Mar 2027",
     "contractBasis": "provider"
   },
@@ -73,16 +73,15 @@
     "change": null,
     "trend": [],
     "symbol": "ZS=F",
-    "checkedAt": "2026-12-31T09:30:34.591497+00:00",
+    "checkedAt": "2026-12-31T09:45:37.018500+00:00",
     "contract": "Mar 2027",
     "contractBasis": "provider"
   },
   "KC": {
-    "price": 6.0704,
-    "at": 1798655395,
-    "change": 0.036,
+    "price": 6.0407,
+    "at": 1798709112,
+    "change": -0.454,
     "trend": [
-      6.012,
       6.0186,
       6.0186,
       6.0065,
@@ -119,12 +118,14 @@
       6.238,
       6.2303,
       6.2523,
-      6.0704
+      6.0407,
+      6.0407
     ],
     "symbol": "KC=F",
-    "checkedAt": "2026-12-31T09:30:34.593523+00:00",
+    "checkedAt": "2026-12-31T09:45:37.030252+00:00",
     "contract": "May 2027",
-    "contractBasis": "price-match"
+    "contractBasis": "price-match",
+    "previousClose": 6.06825
   },
   "CC": {
     "price": 5.305,
@@ -169,16 +170,15 @@
       5.305
     ],
     "symbol": "CC=F",
-    "checkedAt": "2026-12-31T09:30:34.652628+00:00",
+    "checkedAt": "2026-12-31T09:45:37.023829+00:00",
     "contract": "May 2027",
     "contractBasis": "price-match"
   },
   "SB": {
-    "price": 0.3743,
-    "at": 1798708225,
-    "change": 0.059,
+    "price": 0.3739,
+    "at": 1798709128,
+    "change": -0.059,
     "trend": [
-      0.3785,
       0.3794,
       0.3801,
       0.3801,
@@ -215,14 +215,15 @@
       0.3737,
       0.3717,
       0.3735,
-      0.3741,
-      0.3743
+      0.3752,
+      0.3739,
+      0.3739
     ],
     "symbol": "SB=F",
-    "checkedAt": "2026-12-31T09:30:34.750039+00:00",
+    "checkedAt": "2026-12-31T09:45:37.076756+00:00",
     "contract": "Mar 2027",
     "contractBasis": "provider",
-    "previousClose": 0.374079
+    "previousClose": 0.374121
   },
   "SI": {
     "price": 42.48,
@@ -230,7 +231,7 @@
     "change": null,
     "trend": [],
     "symbol": "SI=F",
-    "checkedAt": "2026-12-31T09:30:34.704094+00:00",
+    "checkedAt": "2026-12-31T09:45:37.077575+00:00",
     "contract": "Mar 2027",
     "contractBasis": "price-match"
   },
@@ -240,7 +241,7 @@
     "change": null,
     "trend": [],
     "symbol": "HG=F",
-    "checkedAt": "2026-12-31T09:30:34.810276+00:00",
+    "checkedAt": "2026-12-31T09:45:37.113198+00:00",
     "contract": "Mar 2027",
     "contractBasis": "price-match"
   },
@@ -250,17 +251,15 @@
     "change": null,
     "trend": [],
     "symbol": "ALI=F",
-    "checkedAt": "2026-12-31T09:30:34.858252+00:00",
+    "checkedAt": "2026-12-31T09:45:37.121132+00:00",
     "contract": "Mar 2027",
     "contractBasis": "provider"
   },
   "EGP": {
-    "price": 53.55,
-    "at": 1798709369,
-    "change": 0.4126,
+    "price": 53.54,
+    "at": 1798710324,
+    "change": 0.3932,
     "trend": [
-      53.55,
-      53.47,
       53.42,
       53.42,
       53.45,
@@ -304,19 +303,19 @@
       53.57,
       53.55,
       53.55,
-      53.54,
-      53.55
+      53.55,
+      53.62,
+      53.54
     ],
     "symbol": "EGP=X",
-    "checkedAt": "2026-12-31T09:30:34.891944+00:00",
-    "previousClose": 53.329961
+    "checkedAt": "2026-12-31T09:45:37.145716+00:00",
+    "previousClose": 53.330305
   },
   "TRY": {
     "price": 51.83,
-    "at": 1798709433,
-    "change": 0.2336,
+    "at": 1798710335,
+    "change": 0.2344,
     "trend": [
-      51.7,
       51.7,
       51.7,
       51.7,
@@ -411,18 +410,18 @@
       51.84,
       51.83,
       51.83,
+      51.83,
       51.83
     ],
     "symbol": "TRY=X",
-    "checkedAt": "2026-12-31T09:30:35.019611+00:00",
-    "previousClose": 51.709207
+    "checkedAt": "2026-12-31T09:45:37.184386+00:00",
+    "previousClose": 51.708795
   },
   "ILS": {
-    "price": 3.3559,
-    "at": 1798709434,
-    "change": 0.7235,
+    "price": 3.3533,
+    "at": 1798710334,
+    "change": 0.6454,
     "trend": [
-      3.323,
       3.3244,
       3.3263,
       3.3249,
@@ -510,10 +509,11 @@
       3.3531,
       3.3544,
       3.3554,
-      3.3559
+      3.3529,
+      3.3533
     ],
     "symbol": "ILS=X",
-    "checkedAt": "2026-12-31T09:30:35.039851+00:00",
-    "previousClose": 3.331794
+    "checkedAt": "2026-12-31T09:45:37.300803+00:00",
+    "previousClose": 3.331797
   }
 }
