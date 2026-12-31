@@ -1,52 +1,51 @@
 {
  "version": 1,
- "generatedAt": "2026-12-31T00:30:40Z",
- "expiresAt": "2026-12-31T03:30:40Z",
+ "generatedAt": "2026-12-31T02:30:38Z",
+ "expiresAt": "2026-12-31T05:30:38Z",
  "model": "openai/gpt-6-luna",
  "cards": {
   "watch": {
-   "headline": "Iran tensions and Yemen pressure put regional diplomacy in focus",
+   "headline": "Iran deliberations and Hormuz fires raise regional escalation risk",
    "what": {
-    "text": "Anadolu reported a US call to lift the Houthi siege on Taiz; it also reported Hebrew-media fears of a possible Iranian or Hezbollah attack, with Israel on heightened alert.",
+    "text": "Gulf News, citing Axios and The New York Times, reported Trump is weighing new attacks on Iran; Al Jazeera reported tankers caught fire after hitting mines in the Strait of Hormuz.",
     "refs": [
      0,
      1
     ]
    },
    "why": {
-    "text": "If Iran-related escalation draws Washington’s attention, its push for relief in Taiz could lose diplomatic priority; that depends on the next steps US aides consider on Iran.",
+    "text": "If Washington moves toward strikes while shipping incidents continue, regional security risks could widen and add pressure to energy transit.",
     "refs": [
      0,
-     3
+     1
     ]
    },
    "watch": {
-    "text": "Any public decision or statement on Iran following the reported aides’ meeting would test whether Washington’s focus shifts.",
+    "text": "Watch for an announced decision from Trump’s Iran discussions and further vessel reports in Hormuz; Arab News reported aides met on next steps.",
     "refs": [
-     3
+     3,
+     1
     ]
    }
   },
   "markets": {
-   "headline": "Tanker incidents in Hormuz and Jazan raise shipping disruption risks",
+   "headline": "Saudi refinery incident could test oil supply assumptions",
    "what": {
-    "text": "Al Jazeera reported tankers burning after mine strikes in the Strait of Hormuz; Maritime Executive reported a second tanker hit at Jazan, Saudi Arabia.",
+    "text": "Reuters reported that the Houthis claimed attacks on four Saudi sites after a tanker was struck at an Aramco refinery.",
     "refs": [
-     2,
      4
     ]
    },
    "why": {
-    "text": "If incidents continue at both locations, tanker scheduling and freight could be disrupted; Hellenic Shipping News reports volatility in dirty-tanker freight from Hormuz to Houston.",
+    "text": "If damage or follow-on attacks affect refinery operations, that could complicate supply assumptions in a market Bloomberg says is bracing for a 2027 surplus.",
     "refs": [
-     2,
-     4
+     4,
+     2
     ]
    },
    "watch": {
-    "text": "Further incident reports or maritime advisories covering Hormuz and Jazan would test whether disruption is extending beyond these reported cases.",
+    "text": "Look for a Saudi or Aramco statement on damage or operating status, and any further Houthi claim; the reported attacks remain a Houthi claim.",
     "refs": [
-     2,
      4
     ]
    }
@@ -54,16 +53,10 @@
  },
  "sources": [
   {
-   "url": "https://www.aa.com.tr/en/americas/us-calls-for-immediate-lifting-of-houthi-siege-on-yemen-s-taiz-city/4176352",
-   "title": "US calls for immediate lifting of Houthi siege on Yemen’s Taiz city",
-   "publisher": "Anadolu Agency",
-   "publishedAt": "2026-12-31T00:09:10Z"
-  },
-  {
-   "url": "https://www.aa.com.tr/en/middle-east/israel-on-heightened-alert-amid-fears-of-a-potential-iranian-or-hezbollah-attack-hebrew-media/4176351",
-   "title": "Israel on heightened alert amid fears of a potential Iranian or Hezbollah attack: Hebrew media",
-   "publisher": "Anadolu Agency",
-   "publishedAt": "2026-12-31T00:00:05Z"
+   "url": "https://gulfnews.com/world/mena/trump-mulling-new-attacks-on-iran-axios-and-nyt-1.500801139",
+   "title": "Trump mulling new attacks on Iran: Axios and NYT",
+   "publisher": "Gulf News",
+   "publishedAt": "2026-12-31T01:45:08Z"
   },
   {
    "url": "https://www.aljazeera.com/news/liveblog/2026/12/31/iran-war-live-more-tankers-catch-fire-after-hitting-strait-of-hormuz-mines?traffic_source=rss",
@@ -72,16 +65,22 @@
    "publishedAt": "2026-12-31T00:00:00Z"
   },
   {
+   "url": "https://www.bloomberg.com/news/articles/2026-12-30/oil-market-braces-for-2027-surplus-after-a-year-beset-by-crises",
+   "title": "Oil Market Braces for 2027 Surplus After a Year Beset by Crises",
+   "publisher": "Bloomberg",
+   "publishedAt": "2026-12-30T23:01:59Z"
+  },
+  {
    "url": "https://www.arabnews.com/world/trump-aides-meet-on-iran-next-steps-possibly-cuba-sources-say-3018352",
    "title": "Trump aides meet on Iran next steps, possibly Cuba, sources say",
    "publisher": "Arab News",
    "publishedAt": "2026-12-30T22:59:21Z"
   },
   {
-   "url": "https://maritime-executive.com/article/second-tanker-hit-at-port-of-jazan-saudi-arabia",
-   "title": "Second Tanker Hit at Port of Jazan, Saudi Arabia",
-   "publisher": "Maritime Executive",
-   "publishedAt": "2026-12-30T22:28:00Z"
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQOVF1VjB6Skp6NGtCUVhWZ0NkQ3NqZmxVYkNpYUVXb1dGNGUxM1MwcnllcXc1cHRFSkpIbkcyWGtpMkRjc2x2NDh0bEE3NVFYQ1BhYmZ1cVl1LU00cjFjQ1hqS1FRbUxZZTc5NTdvQTlxalRYOEpBdlVLZHdMXzVTUmtCQ2hoaXQtMVlQVGo4Y1lpdEpMR08yeWNfYkNZVnBsa1pWTXpkVHNhWHFzYVQwYmhWZ2JoTFBNcFUyZjln?oc=5",
+   "title": "Houthis say they attacked four Saudi sites after tanker struck at Aramco refinery",
+   "publisher": "Reuters (via Google News)",
+   "publishedAt": "2026-12-30T22:30:53Z"
   }
  ]
 }
