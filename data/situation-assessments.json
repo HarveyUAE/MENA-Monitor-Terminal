@@ -1219,31 +1219,31 @@
    }
   },
   "a711d0d41c6c2be4eaa6": {
-   "evidenceVersion": "cfe97e6940faa88aaeb6",
-   "generatedAt": "2026-12-31T00:30:40Z",
+   "evidenceVersion": "3356ab086bfb1a5e28b8",
+   "generatedAt": "2026-12-31T06:30:39Z",
    "model": "openai/gpt-6-luna",
    "what": {
-    "text": "Al Jazeera English reports that more tankers caught fire after hitting mines in the Strait of Hormuz.",
+    "text": "Al Jazeera English reported that more tankers caught fire after hitting mines in the Strait of Hormuz.",
     "refs": [
      "0b460dca34a4042990ec"
     ]
    },
    "why": {
-    "text": "Further reported tanker incidents could affect shipping risk assessments and energy-market sentiment.",
+    "text": "The reported fires could add to concerns about tanker safety and shipping through the strait.",
     "refs": [
      "0b460dca34a4042990ec"
     ]
    },
    "watch": {
-    "text": "Check for confirmation of the reported incidents and details on the vessels involved.",
+    "text": "Check for confirmation of the reported mine strikes and any further tanker incidents.",
     "refs": []
    },
    "implications": {
     "scenario": "iran",
-    "deskAsOf": "30 Dec 2026",
+    "deskAsOf": "31 Dec 2026",
     "countries": [],
     "note": {
-     "text": "The reported tanker incidents in the Strait of Hormuz bear on the count of tankers struck there month to date.",
+     "text": "The reported tanker fires in Hormuz bear on the indicator tracking tankers struck there.",
      "refs": [
       "0b460dca34a4042990ec"
      ]
@@ -1254,15 +1254,18 @@
  },
  "storySimilarity": {
   "model": "openai/text-embedding-3-small",
-  "at": 1798695104.752519,
+  "at": 1798698639.259107,
   "keys": [
    "2e193d41264a9134efbd2c4aa42821a09e7123725005b7ac9bae58a594e1ad1f",
    "5f8a587d12b33e679e4a2255d33f2d8adefdc2dc2b4c0365e534fafd8f0297a0",
    "ed22520f01654bbd8079e89fa741e032d1799e9c9e5342c1bc318499526b22b9",
-   "2d65c044d5ca59eca63facc49e8e2dcda34f192392da62618e49faaee5b76113",
+   "c5fc86a45f19957de5affe4b13c05c837ff718040feb39e655666bab6d7729c5",
+   "e401c11e566b580c3d816c154a2877afb1b4ab4ead1e385d3890cf0de2cd74dd",
    "d430361714b84164bb29cf461ed22ae26b94a2bcc23b5a5015f9f701b2d13937",
    "ac8279891765775d897739b9ba04224cbde6f52fc15293c9e91b3bc9e43080f3",
+   "7d50e44109eeaabd82f66375cacdd7dfa70b0916a84f1b3d29dfca4fe123a24c",
    "3d0ee7aea9137c8f89f814606fcb0d6a8f7da09b896bc454457ac8134114e382",
+   "38780376abf29ce2e0e9abc33eff81e1199acab1ac753d0bdd3df1e2dfaf7366",
    "8ae25a10792888788e81b772318ed4893334049033994dfbca20edb83ea3d2d3",
    "43cbb9850a5f0e55a46783ed292b230cc341187d6c278482adcd410df57389aa",
    "2b92b42499da5ceeb200043ba8aa22fcadb0a8c6713538de16363e192aaafac9",
@@ -1272,25 +1275,31 @@
    "598385b6a541c87431df9a70f141c17ae51a2b3bdf84442c40e2b977a68a80d5",
    "7a13773f6922ad8cc0b1cddc686fe1fc457a8d8e536d515586b8e59c25816a3b",
    "d8d586af6a2dcc866a76ed91fdf525ea18d0489f8fa9c4df65787df2d8cd3e92",
+   "9e0d9c98b9626f252e0415332b346a43d43ccd898c1e7ce3dfbd54fba4f154f0",
    "721e35702efb048eb18de1a280db51faed2e4fc28db0deb0f99901b383f52926",
    "8bf106cd6273216f513b383c737fa2ea27d9fd6051be07908424ef81c0a82057",
    "b7964db163ee165993cbfc85db245d3bc5d23a299cc8d3cb07bd32333b88e12e",
+   "0a9944535fcbee1215ad5b10200db05f10c01210af4be72a3efb29fffb205972",
+   "60d5ee155e95fde7ed2941506fa38d90ad3fada33f56d865c2c1ac2282714c75",
    "6eca87cfa75c671df7719675c22d68ff09dcc02c3026c3b917c385fb04bce9ec",
-   "7d50e44109eeaabd82f66375cacdd7dfa70b0916a84f1b3d29dfca4fe123a24c",
-   "e401c11e566b580c3d816c154a2877afb1b4ab4ead1e385d3890cf0de2cd74dd",
-   "9d1b4a3c0ea68c891fbc03c97cd8494e58cb0305ed83aed3484c1ca219dbaf46",
-   "d7aa5bbfdc8449659c6fc805d274a5a7bb1f0c507530b59d846a92dd00c59305",
-   "e4419a47351b5a34b49b2843175b631d0ef27a2ea89bfe0b5885c3eb9d3ed9d8",
    "07b85e07114ba841e40ba0cdc5875997bb776a098d3e1c5f36f68db25346fdcd",
+   "9d1b4a3c0ea68c891fbc03c97cd8494e58cb0305ed83aed3484c1ca219dbaf46",
+   "d0d4509a73e444eb2e17dd0191debd7b3164ef0e3769117f73ccb609f127f6f7",
    "df66be2bd45765607fd3cb69ad9518d4b1bb6130bbb1ec836ecb328c84cbab39",
+   "d5395e348aba0d7d67fbd783cd0e8843fe6c2a2cdbbc4db1b8166b503f103967",
    "b9c96663cf4728ddad7e9888640ee23b722755765f0a7793bc78af1e67f9f5db",
    "9a5740793240a0ffc78725c5da92fd95a04d40393ca1c917647c34926d67d38a",
+   "9004bbfd36f23eef346929564f4b19ca96f7ea7e9f2aed3ad7c2f3c7a24f68d4",
+   "946af6ae5513f9288ade3d9f75b5140d185b5db4b7ea00bfa5b3bf328c4edcf7",
+   "7268bb2f18459748ad49335c1f0248c235cf04061d0b0ca26e76e3ac805cafb0",
+   "e4419a47351b5a34b49b2843175b631d0ef27a2ea89bfe0b5885c3eb9d3ed9d8",
    "87b1f87fa870a70b281dff8d799ef194dea9a057ff8c09520f7bea659b3fc5d1",
    "15562ec146466a57ea20e0404909625b5dc9efc48744462fa0d3f3140a0416aa",
-   "e35559a84a41180561e3c0ae7496539e9292780ee885f52e00b41fd49f039ca0",
    "a3cdeb56ffef249435d9fd4830f49a07f055cd38eb9007579d1d3aff6d39d542",
    "0706c4c35d65c4c216543abf3033fc084f55c1a9e84171226895dadd8beffcab",
    "5ed9a38fa9c945503046739817b0e8fc3510a40d7a8e6d1d7b947f58fa3a9083",
+   "25acb636229dad6ab1cb9daf0d980bbf5d81c9cf393b0208a94800f2cb27cf6e",
+   "b5bcdc825bc78c726cfb5abbcb9a9acc35bc6983ea0c2855ee67b97f5e16a33f",
    "474d8f024d363c3c889a893ba865a8dd2077253727cb4ad60d2c3cde4cb7a3a2",
    "45fe4f7d4b85185c5779eed0a32764bca55f938eb47bb64d6bfc59913f89d1df",
    "1a24655e87b3152a5a1d25ba4c49e509a92c087682aa9024b661fd6ae1404eea",
@@ -1298,280 +1307,301 @@
    "5cc402108e219e4b523b304ae32b49e8a838e3cbf4e0d3af1e199e7fefda2c29",
    "91ff1b7a03ad13fb31ac3bd641f4069e3f6c02e7285425688643ad7589a55401",
    "f9dc172a2339057c6524c2e44516682c09e594fc74e4147bac207e0967f8cdc2",
+   "9639a326364397d9de3e630487f84483468562fa00ffa46dcf6f450edf421c97",
    "c44c8f3ca32d96ab0165a8cc7e655b747cbab957042daf41eaf176681e96ac4f",
    "c333306e98f641d2db289568ce2f09e3cfdbc0d3877255cad95bc90e9e7121d8",
    "d59d0146fb83c42bcfee8f9ba008f6b497a6256262c32312b9c21313a18f23fc",
-   "6acde7e608fceb4228bec9997b1be948c85da8f99090b91e4c8f5a0d6e73eb22",
+   "fe9b8a0a18be27bb28b493b3c7deaaeabdf8e96e62afa347391269f3e5707f76",
    "3eb72a0ce98ca2b42f4d108a16d90e1f2ddc4ff57e4ef39de3fe57fc1da8e506",
    "b915113fb18a3cf997be5e50c917790f55b3ed94acc34832094fa80ec033d28a",
    "f999004e886273b94ae27d32a6e24f40b16cce43368763bb6ca8d1171c6a738b",
-   "7927a66526b0a14f4775fbf1b501393ff9af554c6ff5795d05ff8951c70c4772",
-   "27a948c404e9accb579a18feb7d0b9a209ef811f8c4ebe2e8e82202865e9111f",
-   "257c1ce0c76ffe1060a6dfb1ee0f1703a6bb5183924433b5cddb0c622205ae48",
-   "4af37940d0381da7e21c55cb5c8166732894b025677f0637782b698f5228ed7d",
-   "9639a326364397d9de3e630487f84483468562fa00ffa46dcf6f450edf421c97",
-   "8f225b62e2b01b5cc2d5f08478b92cc2fbdc54ad7283f633620d572f55d4bfbb",
-   "4066e6c43b135285a0c466408845755187861dc06f31026e06c02457242c584a",
-   "80e49e4c1a67f700a44cf9a9b4d3e8dc92f482bb64adbf35012542b1e6bf2be3",
-   "4bf1fb4456e30aa5ff539636790334f205b93886d3e3dce009bb03df331da490",
-   "0d4bef3bcfcca0ce2511ac286c5814a35a363ccd83389f5ab2fa9b6cd94475e4",
-   "3bcc1ffa7c09f9cecc1e93e7c60b7d04771a8a7d3fd92e2ee46f96972f99a066"
+   "7927a66526b0a14f4775fbf1b501393ff9af554c6ff5795d05ff8951c70c4772"
   ],
   "edges": [
    [
-    4,
-    47,
-    0.8682
+    7,
+    24,
+    0.8705
    ],
    [
-    19,
-    53,
+    5,
+    57,
+    0.8681
+   ],
+   [
+    25,
+    51,
     0.8217
    ],
    [
-    13,
-    53,
+    16,
+    51,
     0.8157
    ],
    [
-    7,
     10,
-    0.7996
+    13,
+    0.7997
+   ],
+   [
+    5,
+    22,
+    0.7935
+   ],
+   [
+    41,
+    56,
+    0.7901
    ],
    [
     4,
-    18,
-    0.7936
+    36,
+    0.7812
    ],
    [
-    34,
-    46,
-    0.79
+    7,
+    23,
+    0.7631
    ],
    [
-    21,
+    4,
+    9,
+    0.7628
+   ],
+   [
+    23,
     24,
-    0.7811
+    0.7614
    ],
    [
-    43,
-    49,
+    14,
+    19,
+    0.7519
+   ],
+   [
+    53,
+    59,
     0.7372
    ],
    [
-    13,
-    19,
+    16,
+    25,
     0.7369
    ],
    [
     3,
-    11,
-    0.7322
+    58,
+    0.7333
    ],
    [
-    4,
+    9,
+    36,
+    0.7294
+   ],
+   [
     31,
-    0.7279
+    54,
+    0.7267
    ],
    [
-    27,
-    44,
-    0.7271
+    22,
+    57,
+    0.7261
    ],
    [
+    8,
     18,
-    47,
-    0.7262
-   ],
-   [
-    6,
-    15,
     0.7158
    ],
    [
-    26,
-    42,
+    29,
+    52,
     0.7139
    ],
    [
     1,
-    6,
+    8,
     0.713
    ],
    [
     0,
-    17,
-    0.7058
+    21,
+    0.7055
    ],
    [
-    15,
-    25,
+    3,
+    24,
+    0.7021
+   ],
+   [
+    18,
+    26,
     0.7014
    ],
    [
-    6,
-    25,
+    3,
+    7,
+    0.6985
+   ],
+   [
+    8,
+    26,
     0.6957
    ],
    [
-    24,
     36,
+    45,
     0.6877
    ],
    [
-    12,
-    44,
-    0.6758
+    9,
+    45,
+    0.6814
    ],
    [
-    22,
-    41,
-    0.6702
+    15,
+    54,
+    0.6759
    ],
    [
-    21,
-    36,
+    27,
+    50,
+    0.6703
+   ],
+   [
+    4,
+    45,
     0.6643
    ],
    [
-    22,
-    30,
+    27,
+    38,
     0.6596
    ],
    [
-    6,
-    38,
+    8,
+    47,
     0.6594
    ],
    [
-    43,
-    57,
-    0.651
+    0,
+    11,
+    0.65
+   ],
+   [
+    0,
+    26,
+    0.643
    ],
    [
     0,
     8,
-    0.6499
-   ],
-   [
-    0,
-    25,
-    0.6429
-   ],
-   [
-    0,
-    6,
     0.6417
    ],
    [
-    25,
-    38,
+    26,
+    47,
     0.6407
    ],
    [
-    12,
-    27,
-    0.6393
+    3,
+    23,
+    0.6404
    ],
    [
-    10,
-    53,
-    0.6375
-   ],
-   [
-    33,
-    41,
-    0.6375
-   ],
-   [
-    39,
-    45,
-    0.6328
-   ],
-   [
-    0,
     15,
-    0.6316
-   ],
-   [
-    2,
     31,
-    0.6311
-   ],
-   [
-    6,
-    17,
-    0.6285
-   ],
-   [
-    22,
-    33,
-    0.6283
-   ],
-   [
-    31,
-    47,
-    0.6253
-   ],
-   [
-    8,
-    17,
-    0.624
-   ],
-   [
-    0,
-    38,
-    0.6236
-   ],
-   [
-    1,
-    38,
-    0.6208
-   ],
-   [
-    21,
-    55,
-    0.6184
-   ],
-   [
-    19,
-    51,
-    0.6174
-   ],
-   [
-    49,
-    57,
-    0.6156
-   ],
-   [
-    30,
-    41,
-    0.6154
-   ],
-   [
-    20,
-    21,
-    0.6121
-   ],
-   [
-    51,
-    53,
-    0.609
-   ],
-   [
-    17,
-    25,
-    0.6074
-   ],
-   [
-    10,
-    19,
-    0.6059
+    0.6393
    ],
    [
     13,
     51,
-    0.6005
+    0.6375
+   ],
+   [
+    40,
+    50,
+    0.6375
+   ],
+   [
+    24,
+    58,
+    0.6343
+   ],
+   [
+    48,
+    55,
+    0.633
+   ],
+   [
+    0,
+    18,
+    0.6316
+   ],
+   [
+    27,
+    40,
+    0.6283
+   ],
+   [
+    8,
+    21,
+    0.6278
+   ],
+   [
+    3,
+    8,
+    0.6271
+   ],
+   [
+    0,
+    47,
+    0.6236
+   ],
+   [
+    11,
+    21,
+    0.6235
+   ],
+   [
+    0,
+    33,
+    0.6231
+   ],
+   [
+    1,
+    47,
+    0.6207
+   ],
+   [
+    38,
+    50,
+    0.6155
+   ],
+   [
+    21,
+    33,
+    0.615
+   ],
+   [
+    4,
+    7,
+    0.6122
+   ],
+   [
+    23,
+    55,
+    0.6087
+   ],
+   [
+    21,
+    26,
+    0.6067
+   ],
+   [
+    13,
+    25,
+    0.6059
    ]
   ]
  }
