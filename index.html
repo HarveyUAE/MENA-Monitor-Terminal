@@ -1030,7 +1030,7 @@ html[data-settling][data-boot-view] #mainc::before,html[data-settling] .view.an-
 <link rel="preload" href="news-view.js?v=3157f870" as="script">
 <link rel="preload" href="story-reader.js?v=0b8b5022" as="script">
 <link rel="preload" href="briefings.js?v=a2d3ac22" as="script">
-<link rel="preload" href="strategic-desk.js?v=4174ab20" as="script">
+<link rel="preload" href="strategic-desk.js?v=157c91f6" as="script">
 <link rel="preload" href="theatre-guides.js?v=28ea26ca" as="script">
 <link rel="preload" href="research-citations.js?v=0d0d427d" as="script">
 <link rel="preload" href="issue-dossiers.js?v=d40e3850" as="script">
@@ -1096,7 +1096,7 @@ html[data-settling][data-boot-view] #mainc::before,html[data-settling] .view.an-
 <script src="news-view.js?v=3157f870"></script>
 <script src="story-reader.js?v=0b8b5022"></script>
 <script src="briefings.js?v=a2d3ac22"></script>
-<script src="strategic-desk.js?v=4174ab20"></script>
+<script src="strategic-desk.js?v=157c91f6"></script>
 <script src="theatre-guides.js?v=28ea26ca"></script>
 <script src="research-citations.js?v=0d0d427d"></script>
 <script src="issue-dossiers.js?v=d40e3850"></script>
@@ -3649,9 +3649,17 @@ function shippingHtml(id){
   return table?`<h3 class="sub">Oil and ships now</h3>${table}`:"";
 }
 // The projections weigh these figures, but no probability moves on them alone (scripts/scenario_shadow.py).
+let hypothesisData=null,hypothesisKey="",hypothesisRetry=0;
 function strategyBlock(id){
   if(!siteFeed||siteFeed.curatedOnly||!window.MenaStrategicDesk)return "";
-  try{return window.MenaStrategicDesk.render(id,corridorTransits,k=>MenaTaxonomy.short(k))}
+  const key=siteFeed.updated;
+  if(key&&(hypothesisKey!==key||Date.now()>hypothesisRetry)){
+    hypothesisKey=key;hypothesisRetry=Date.now()+60000;
+    getSiteJson("data/hypotheses.json",true).then(d=>d?.updated===key?d:readMainData("hypotheses.json")).then(d=>{
+      if(d?.updated===key&&siteFeed?.updated===key){hypothesisData=d;renderTheatrePanel()}
+    }).catch(()=>{});
+  }
+  try{return window.MenaStrategicDesk.render(id,corridorTransits,k=>MenaTaxonomy.short(k),Date.now(),siteFeed,hypothesisData)}
   catch{return '<p class="note">Strategic analysis unavailable.</p>'}
 }
 function theatreAnalysis(id){
