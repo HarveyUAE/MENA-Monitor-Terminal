@@ -1,0 +1,31 @@
+name: Strategic Analysis pilot
+on:
+  push:
+    branches: [main, research/strategic-analysis-83fd86e]
+    paths: ['research/strategy/**', '.github/workflows/strategic-shadow.yml']
+  schedule:
+    - cron: '38 */6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: strategic-pilot
+  cancel-in-progress: false
+jobs:
+  observe:
+    if: vars.STRATEGIC_DISABLED != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s research/strategy
+      - name: Inspect current feed and report aggregate results
+        env:
+          MENA_HELD_NEWS_URLS: ${{ github.ref == 'refs/heads/main' && secrets.MENA_HELD_NEWS_URLS || '' }}
+          CHECK_PUBLICATION: ${{ github.ref == 'refs/heads/main' && vars.STRATEGIC_PUBLICATION_DISABLED != 'true' }}
+        run: python research/strategy/live.py

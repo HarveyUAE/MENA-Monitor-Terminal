@@ -1,0 +1,145 @@
+{
+  "analysts": {
+    "political0s": {
+      "name": "@political0s",
+      "language": "ar",
+      "profile": "https://x.com/political0s",
+      "hosts": [
+        "teapaw.org"
+      ],
+      "lens": "Pseudonymous, mirror only, intent inference"
+    },
+    "smadi": {
+      "name": "فاطمة الصمادي",
+      "language": "ar",
+      "profile": "https://studies.aljazeera.net/ar/profile/883",
+      "hosts": [
+        "studies.aljazeera.net"
+      ],
+      "lens": "Al Jazeera Centre for Studies, Iran specialist, candidate only"
+    },
+    "vakil": {
+      "name": "Sanam Vakil",
+      "language": "en",
+      "profile": "https://www.chathamhouse.org/2026/10/yemen-war-not-just-saudi-arabias-problem-its-gulfs-too",
+      "hosts": [
+        "www.chathamhouse.org"
+      ],
+      "lens": "Chatham House, joint work with Farea Al-Muslimi"
+    },
+    "zimmt": {
+      "name": "רז צימט",
+      "language": "he",
+      "profile": "https://www.ynet.co.il/news/article/sjumi6rg7l",
+      "hosts": [
+        "www.ynet.co.il"
+      ],
+      "lens": "Israeli reading of Iranian commentary"
+    },
+    "uygur": {
+      "name": "Hakkı Uygur",
+      "language": "tr",
+      "profile": "https://www.aa.com.tr/tr/analiz/tahranin-2027-ajandasi-krizler-baskilar-ve-yeni-dengeler/4173098",
+      "hosts": [
+        "www.aa.com.tr"
+      ],
+      "lens": "Turkish National Intelligence Academy perspective"
+    },
+    "afshari": {
+      "name": "علی افشاری",
+      "language": "fa",
+      "profile": "https://www.radiofarda.com/a/the-state-of-masoud-pezeshkian-s-government-in-the-iran-u-s-confrontation/33310740.html",
+      "hosts": [
+        "www.radiofarda.com"
+      ],
+      "lens": "Diaspora political commentary, historical only"
+    }
+  },
+  "reviews": [
+    {
+      "analyst": "political0s",
+      "url": "https://teapaw.org/political0s?cursor=DAAHCgABHWCcBH1__-0LAAIAAAATMjExNTkwNjMxMzQ5NDQxMzM3NggAAwAAAAIAAA",
+      "date": "2026-10-14",
+      "terms": [
+        "Hormuz",
+        "هرمز"
+      ],
+      "origin": "political0s-2026-10-14",
+      "access": "secondary",
+      "claim": "The account links Gulf exports and oil buffers to US policy options.",
+      "hypothesis": "Iran may raise energy costs to deter renewed US action.",
+      "assumption": "Washington is sensitive to oil prices.",
+      "alternative": "Disruption could instead seek concessions in negotiations.",
+      "watch": "Compare transit and oil moves with diplomatic timelines.",
+      "weakener": "Continued pressure after credible de-escalation would weaken deterrence as the sole explanation."
+    },
+    {
+      "analyst": "vakil",
+      "url": "https://www.chathamhouse.org/2026/10/yemen-war-not-just-saudi-arabias-problem-its-gulfs-too",
+      "date": "2026-10-14",
+      "terms": [
+        "Yemen",
+        "اليمن"
+      ],
+      "origin": "vakil-2026-10-14",
+      "access": "publisher",
+      "claim": "The authors describe renewed fighting and attacks affecting Saudi infrastructure.",
+      "hypothesis": "Gulf coordination and a Yemeni settlement may be necessary for durable stability.",
+      "assumption": "Unilateral measures leave regional spillovers unresolved.",
+      "alternative": "Bilateral arrangements might contain the spillovers.",
+      "watch": "Track GCC statements and peace talks.",
+      "weakener": "Sustained stability without joint measures would challenge necessity."
+    },
+    {
+      "analyst": "zimmt",
+      "url": "https://www.ynet.co.il/news/article/sjumi6rg7l",
+      "date": "2026-12-09",
+      "terms": [
+        "Eisenkot",
+        "איזנקוט"
+      ],
+      "origin": "zimmt-2026-12-09",
+      "access": "publisher",
+      "claim": "Iranian commentators differ over Israeli leadership change.",
+      "hypothesis": "A leadership change might improve external support for Israeli policy.",
+      "assumption": "Leadership affects coalition support.",
+      "alternative": "The change might reduce tensions.",
+      "watch": "Compare public diplomatic commitments over time.",
+      "weakener": "Reduced external support despite outreach would weaken the coalition thesis."
+    },
+    {
+      "analyst": "uygur",
+      "url": "https://www.aa.com.tr/tr/analiz/tahranin-2027-ajandasi-krizler-baskilar-ve-yeni-dengeler/4173098",
+      "date": "2026-12-28",
+      "terms": [
+        "Iran sanctions",
+        "İran ekonomisi"
+      ],
+      "origin": "uygur-2026-12-28",
+      "access": "publisher",
+      "claim": "The author describes pressure on the Iranian economy.",
+      "hypothesis": "Tehran may seek to influence Washington by shifting costs to others.",
+      "assumption": "Affected governments can influence US choices.",
+      "alternative": "Domestic economic adjustment could dominate.",
+      "watch": "Track mediation and economic policy statements.",
+      "weakener": "Sustained domestic adjustment without external pressure would weaken this reading."
+    },
+    {
+      "analyst": "afshari",
+      "url": "https://www.radiofarda.com/a/the-state-of-masoud-pezeshkian-s-government-in-the-iran-u-s-confrontation/33310740.html",
+      "date": "2025-02-11",
+      "terms": [
+        "Iran talks",
+        "مذاکرات"
+      ],
+      "origin": "afshari-2025-02-11",
+      "access": "publisher",
+      "claim": "The author discusses mutual US and Iranian pressure.",
+      "hypothesis": "Talks could follow a period of pressure.",
+      "assumption": "Both sides retain room for diplomacy.",
+      "alternative": "Pressure could harden positions.",
+      "watch": "Look for acknowledged diplomatic contacts.",
+      "weakener": "Closure of diplomatic channels would weigh against talks. No defined deadline."
+    }
+  ]
+}
