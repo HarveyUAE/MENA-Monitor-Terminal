@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-31T08:45:43Z",
+ "generatedAt": "2026-12-31T13:31:53Z",
  "sanctions": {
   "days": 45,
   "lists": {
@@ -9,7 +9,7 @@
     "name": "US sanctions list (SDN)",
     "url": "https://ofac.treasury.gov/recent-actions",
     "ok": true,
-    "checkedAt": "2026-12-31T08:45:43Z",
+    "checkedAt": "2026-12-31T13:31:53Z",
     "total": 19821,
     "regional": 6190,
     "publishedAt": "2026-12-18T00:00:00Z"
@@ -19,7 +19,7 @@
     "name": "US consolidated list (non-SDN)",
     "url": "https://ofac.treasury.gov/recent-actions",
     "ok": true,
-    "checkedAt": "2026-12-31T08:45:43Z",
+    "checkedAt": "2026-12-31T13:31:53Z",
     "total": 1068,
     "regional": 56,
     "publishedAt": "2026-11-04T00:00:00Z"
@@ -29,7 +29,7 @@
     "name": "UK sanctions list",
     "url": "https://www.gov.uk/government/publications/the-uk-sanctions-list",
     "ok": true,
-    "checkedAt": "2026-12-31T08:45:43Z",
+    "checkedAt": "2026-12-31T13:31:53Z",
     "total": 6478,
     "regional": 1668,
     "publishedAt": "2026-12-30T00:00:00Z"
@@ -39,7 +39,7 @@
     "name": "UN Security Council list",
     "url": "https://main.un.org/securitycouncil/en/content/un-sc-consolidated-list",
     "ok": true,
-    "checkedAt": "2026-12-31T08:45:43Z",
+    "checkedAt": "2026-12-31T13:31:53Z",
     "total": 1008,
     "regional": 442,
     "publishedAt": "2026-12-31T00:00:03Z"
@@ -49,19 +49,9 @@
     "name": "EU sanctions laws (Official Journal)",
     "url": "https://www.sanctionsmap.eu/",
     "additionsOnly": true,
-    "ok": false,
-    "checkedAt": "2026-12-31T08:45:43Z",
-    "laws": 20,
-    "unread": [
-     {
-      "celex": "32026R2836",
-      "title": "Council Implementing Regulation (EU) 2026/2836 of 18 December 2026 implementing Regulation (EU) 2024/287 concerning restrictive measures in view of the situation in Guatemala"
-     },
-     {
-      "celex": "32026R2841",
-      "title": "Council Implementing Regulation (EU) 2026/2841 of 18 December 2026 implementing Regulation (EU) 2024/2642 concerning restrictive measures in view of Russia’s destabilising activities"
-     }
-    ]
+    "ok": true,
+    "checkedAt": "2026-12-31T13:31:53Z",
+    "laws": 19
    }
   },
   "groups": [
@@ -953,7 +943,7 @@
   "name": "US National Geospatial-Intelligence Agency",
   "url": "https://msi.nga.mil/NavWarnings",
   "ok": true,
-  "checkedAt": "2026-12-31T08:45:43Z",
+  "checkedAt": "2026-12-31T13:31:53Z",
   "asOf": "2026-12-30T14:20:00Z",
   "read": 403,
   "items": [
