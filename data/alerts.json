@@ -1,6 +1,38 @@
 {
- "generated": "2026-12-31T01:16:04Z",
+ "generated": "2026-12-31T01:31:22Z",
  "alerts": [
+  {
+   "key": "459d193b8a",
+   "eventId": "459d193b8a",
+   "title": "Explosion heard in Saudi capital after aerial threat alert",
+   "theatre": "gulf",
+   "tag": "Other",
+   "countries": [
+    "SA"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-31T01:23:09Z",
+   "updated": "2026-12-31T01:23:09Z",
+   "url": "https://gulfnews.com/world/gulf/saudi/explosion-heard-in-saudi-capital-after-aerial-threat-alert-1.500801111"
+  },
   {
    "key": "61aaeca5c1",
    "eventId": "61aaeca5c1",
@@ -157,46 +189,12 @@
     "contestChecked": true,
     "label": "One eligible newsroom"
    },
-   "phase": "developing",
+   "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2026-12-30T23:17:13Z",
    "updated": "2026-12-30T23:43:36Z",
    "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5tb1ZnenRYUVNCZ1VsMDBlNWFJVWtXTEFyeHFtRVl1NEoyMW44TTY5UVU5QlcxNWowM0RBWUNKc0lCSEtNZWNwR2c1QUotX1pabmhJbA?oc=5"
-  },
-  {
-   "key": "0b687c892d",
-   "eventId": "0b687c892d",
-   "title": "Iran retains 70% of missile stockpiles despite US-Israeli strikes, intelligence report says",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "IR",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-30T23:28:48Z",
-   "updated": "2026-12-30T23:28:48Z",
-   "url": "https://gulfnews.com/world/mena/iran-retains-70-of-missile-stockpiles-despite-us-israeli-strikes-intelligence-report-says-1.500801113"
   },
   {
    "key": "49d4f4c27d",
@@ -231,6 +229,44 @@
    "first": "2026-12-30T23:14:11Z",
    "updated": "2026-12-30T23:14:11Z",
    "url": "https://www.jpost.com/middle-east/iran-news/article-919882"
+  },
+  {
+   "key": "027ed96aa7",
+   "eventId": "4a11e26b42",
+   "title": "Houthis say they attacked four Saudi sites after tanker struck at Aramco refinery",
+   "theatre": "redsea",
+   "tag": "Shipping",
+   "countries": [
+    "SA",
+    "YE",
+    "GB",
+    "AE",
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 9,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "France 24",
+     "Splash247"
+    ],
+    "outlets": 11,
+    "origins": 1,
+    "speaker": "Houthis",
+    "independentCount": 9,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to Houthis, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-30T09:34:05Z",
+   "updated": "2026-12-30T22:30:53Z",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQOVF1VjB6Skp6NGtCUVhWZ0NkQ3NqZmxVYkNpYUVXb1dGNGUxM1MwcnllcXc1cHRFSkpIbkcyWGtpMkRjc2x2NDh0bEE3NVFYQ1BhYmZ1cVl1LU00cjFjQ1hqS1FRbUxZZTc5NTdvQTlxalRYOEpBdlVLZHdMXzVTUmtCQ2hoaXQtMVlQVGo4Y1lpdEpMR08yeWNfYkNZVnBsa1pWTXpkVHNhWHFzYVQwYmhWZ2JoTFBNcFUyZjln?oc=5"
   },
   {
    "key": "e1961ea5ac",
@@ -268,44 +304,6 @@
    "first": "2026-12-30T10:45:00Z",
    "updated": "2026-12-30T22:30:00Z",
    "url": "https://www.theguardian.com/world/2026/dec/30/yemens-houthis-attack-saudi-ports-airport-and-power-station"
-  },
-  {
-   "key": "373ef3b008",
-   "eventId": "4a11e26b42",
-   "title": "Houthis say they attacked four Saudi sites after tanker struck at Aramco refinery",
-   "theatre": "redsea",
-   "tag": "Shipping",
-   "countries": [
-    "SA",
-    "YE",
-    "GB",
-    "AE",
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 11,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "France 24",
-     "The National"
-    ],
-    "outlets": 13,
-    "origins": 1,
-    "speaker": "Houthis",
-    "independentCount": 11,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to Houthis, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-30T08:04:22Z",
-   "updated": "2026-12-30T22:28:00Z",
-   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQOVF1VjB6Skp6NGtCUVhWZ0NkQ3NqZmxVYkNpYUVXb1dGNGUxM1MwcnllcXc1cHRFSkpIbkcyWGtpMkRjc2x2NDh0bEE3NVFYQ1BhYmZ1cVl1LU00cjFjQ1hqS1FRbUxZZTc5NTdvQTlxalRYOEpBdlVLZHdMXzVTUmtCQ2hoaXQtMVlQVGo4Y1lpdEpMR08yeWNfYkNZVnBsa1pWTXpkVHNhWHFzYVQwYmhWZ2JoTFBNcFUyZjln?oc=5"
   },
   {
    "key": "e4eeab4421",
@@ -409,14 +407,14 @@
    "url": "https://shafaq.com/en/World/US-Treasury-sanctions-over-319-Iran-linked-targets"
   },
   {
-   "key": "bf0c76bd72",
+   "key": "79cd1b9fe0",
    "eventId": "bf0c76bd72",
    "title": "Somali pirates hijack a fishing vessel as piracy resurges",
    "theatre": "nile",
    "tag": "Shipping",
    "countries": [
-    "IN",
-    "SO"
+    "SO",
+    "IN"
    ],
    "severity": 4,
    "evidence": {
@@ -425,10 +423,10 @@
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Arab News"
+     "Associated Press"
     ],
-    "outlets": 1,
-    "origins": 0,
+    "outlets": 2,
+    "origins": 1,
     "independentCount": 1,
     "provenance": true,
     "contestChecked": true,
@@ -437,9 +435,9 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "Shipping and energy",
-   "first": "2026-12-30T19:28:51Z",
+   "first": "2026-12-30T19:24:00Z",
    "updated": "2026-12-30T19:28:51Z",
-   "url": "https://www.arabnews.com/world/somali-pirates-hijack-a-fishing-vessel-as-piracy-resurges-3018332"
+   "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBGNXJLaWxIZFNlcUc2Q3ZJanBLUS1GVVQyb2gzSTRNbk5TV2FtbmRaRU9rUFloM093SHRSVkZ0azF1LW5rbk9MckNMaWRfYVZ1WGpUWWtzazlVaGdtX3hfUmVRUTlqZ3NVLVhFYUd4OXFjX0tmVVhGWFR6aDczR1E?oc=5"
   },
   {
    "key": "16eaaea256",
