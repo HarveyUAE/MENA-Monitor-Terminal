@@ -1,0 +1,18 @@
+name: Analyst intake validation
+on:
+  push:
+    branches: [research/analyst-intake]
+    paths: ['research/strategy/**', '.github/workflows/analyst-intake.yml']
+permissions:
+  contents: read
+jobs:
+  validate:
+    if: vars.STRATEGIC_DISABLED != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s research/strategy
+      - run: python3 research/strategy/collect_x.py
