@@ -54,13 +54,16 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: "22"
+      - name: Read the Ubuntu release
+        id: ubuntu
+        run: echo "release=$(. /etc/os-release && echo "$VERSION_ID")" >> "$GITHUB_OUTPUT"
       - name: Cache the browser and its fonts
         uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: |
             ~/.cache/ms-playwright
-            ~/.cache/apt-archives
-          key: playwright-1.63.0-chromium-fonts-${{ runner.os }}
+            /var/tmp/apt-archives
+          key: playwright-1.63.0-chromium-fonts-${{ runner.os }}-${{ steps.ubuntu.outputs.release }}
       - name: Install Playwright (not a project dependency)
         run: bash tests/install_browser.sh 1.63.0
       - name: Publisher text cannot inject markup
@@ -83,13 +86,16 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: "22"
+      - name: Read the Ubuntu release
+        id: ubuntu
+        run: echo "release=$(. /etc/os-release && echo "$VERSION_ID")" >> "$GITHUB_OUTPUT"
       - name: Cache the browser and its fonts
         uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: |
             ~/.cache/ms-playwright
-            ~/.cache/apt-archives
-          key: playwright-1.63.0-chromium-fonts-${{ runner.os }}
+            /var/tmp/apt-archives
+          key: playwright-1.63.0-chromium-fonts-${{ runner.os }}-${{ steps.ubuntu.outputs.release }}
       - name: Install Playwright (not a project dependency)
         run: bash tests/install_browser.sh 1.63.0
       - name: Browser smokes
