@@ -1,18 +1,46 @@
 {
-  "checked": "2026-12-31T18:45:39+00:00",
+  "checked": "2026-12-31T19:21:06+00:00",
   "ok": true,
+  "capacityComparison": {
+    "through": "2026-12-30",
+    "prior": "2026-12-23",
+    "rows": [
+      {
+        "before": 162,
+        "after": 197,
+        "change": 21.6
+      },
+      {
+        "before": 8,
+        "after": 19,
+        "change": 137.5
+      },
+      {
+        "before": 1107586,
+        "after": 1204634,
+        "change": 8.8
+      },
+      {
+        "before": 969138,
+        "after": 443813,
+        "change": -54.2
+      }
+    ],
+    "gap": 12.8,
+    "oilDays": 12
+  },
   "crossings": {
     "source": "hormuz.data-tracking.net",
     "url": "https://hormuz.data-tracking.net/",
     "through": "2026-12-30",
     "prior": 162,
     "current": 197,
-    "checked": "2026-12-31T18:45:39+00:00",
+    "checked": "2026-12-31T19:21:06+00:00",
     "day": {
-      "total": 41,
-      "inbound": 31,
+      "total": 42,
+      "inbound": 32,
       "outbound": 10,
-      "to": "2026-12-31T18:31:25+00:00"
+      "to": "2026-12-31T19:01:24+00:00"
     }
   },
   "oilOut": {
@@ -211,5 +239,222 @@
       "usual": 516,
       "usualYear": 2023
     }
-  ]
+  ],
+  "strategy": {
+    "version": 1,
+    "updated": "2026-12-31T19:16:29Z",
+    "built": "2026-12-31T19:21:09.127916+00:00",
+    "fresh": true,
+    "partial": true,
+    "profiles": {
+      "gulf": {
+        "cases": [],
+        "links": [
+          {
+            "to": "hormuz",
+            "question": "Can alternative routes absorb lost exports?",
+            "watch": "Check Fujairah loadings separately from Hormuz.",
+            "incoming": true,
+            "leads": 3
+          },
+          {
+            "to": "redsea",
+            "question": "Could diversions increase Gulf shipping costs?",
+            "watch": "Compare freight quotes and voyage durations.",
+            "incoming": true,
+            "leads": 1
+          }
+        ],
+        "posts": []
+      },
+      "hormuz": {
+        "cases": [
+          {
+            "name": "Fleet disruption",
+            "idea": "Persistent repair delays could restrict lift even as traffic recovers.",
+            "test": "Check downtime and loaded volumes. A rapid return to service weakens this case.",
+            "leads": 7
+          },
+          {
+            "name": "Different vessel mix",
+            "idea": "More small product carriers could explain the same gap.",
+            "test": "Compare vessel classes. Falling capacity within each class would challenge this.",
+            "leads": 0
+          },
+          {
+            "name": "Tracking gaps",
+            "idea": "Delayed vessel signals could distort weekly counts.",
+            "test": "Recheck revised departures against port records. Stable revisions weaken this case.",
+            "leads": 0
+          }
+        ],
+        "links": [
+          {
+            "to": "iran",
+            "question": "Could a breakdown in talks affect transit?",
+            "watch": "Compare dated policy changes with departures.",
+            "incoming": true,
+            "leads": 2
+          },
+          {
+            "to": "gulf",
+            "question": "Can alternative routes absorb lost exports?",
+            "watch": "Check Fujairah loadings separately from Hormuz.",
+            "incoming": false,
+            "leads": 0
+          },
+          {
+            "to": "iraq",
+            "question": "Could delays at Basra affect Gulf shipments?",
+            "watch": "Check loading delays before inferring a transit problem.",
+            "incoming": true,
+            "leads": 0
+          }
+        ],
+        "posts": [
+          [
+            "political0s",
+            "2138579609016750502"
+          ],
+          [
+            "HamidRezaAz",
+            "2136186843624329503"
+          ]
+        ]
+      },
+      "iran": {
+        "cases": [
+          {
+            "name": "Pressure leads to talks",
+            "idea": "Economic strain could encourage concessions.",
+            "test": "Look for implemented commitments. Talks alone are insufficient.",
+            "leads": 0
+          },
+          {
+            "name": "Pressure hardens resistance",
+            "idea": "Economic costs could reinforce opposition to a deal.",
+            "test": "Look for rejected offers. Verified implementation would weaken this view.",
+            "leads": 0
+          },
+          {
+            "name": "Prolonged attrition",
+            "idea": "Both sides could absorb costs while keeping channels open.",
+            "test": "Track persistent restrictions alongside diplomacy. A durable agreement would challenge this.",
+            "leads": 0
+          }
+        ],
+        "links": [
+          {
+            "to": "hormuz",
+            "question": "Could a breakdown in talks affect transit?",
+            "watch": "Compare dated policy changes with departures.",
+            "incoming": false,
+            "leads": 20
+          }
+        ],
+        "posts": [
+          [
+            "HamidRezaAz",
+            "2138616904201695500"
+          ],
+          [
+            "RZimmt",
+            "2138706027994386664"
+          ]
+        ]
+      },
+      "iraq": {
+        "cases": [],
+        "links": [
+          {
+            "to": "hormuz",
+            "question": "Could delays at Basra affect Gulf shipments?",
+            "watch": "Check loading delays before inferring a transit problem.",
+            "incoming": false,
+            "leads": 0
+          }
+        ],
+        "posts": []
+      },
+      "nile": {
+        "cases": [],
+        "links": [
+          {
+            "to": "sudan",
+            "question": "Could water diplomacy affect regional backing?",
+            "watch": "Look for changes in documented agreements.",
+            "incoming": false,
+            "leads": 6
+          }
+        ],
+        "posts": []
+      },
+      "redsea": {
+        "cases": [],
+        "links": [
+          {
+            "to": "sudan",
+            "question": "Could fighting interrupt Port Sudan operations?",
+            "watch": "Check port notices and confirmed closures.",
+            "incoming": true,
+            "leads": 1
+          },
+          {
+            "to": "gulf",
+            "question": "Could diversions increase Gulf shipping costs?",
+            "watch": "Compare freight quotes and voyage durations.",
+            "incoming": false,
+            "leads": 0
+          }
+        ],
+        "posts": []
+      },
+      "sudan": {
+        "cases": [
+          {
+            "name": "Regional competition",
+            "idea": "Nile disputes and port access may shape external involvement.",
+            "test": "Look for documented shifts in support after regional agreements. Timing alone is weak evidence.",
+            "leads": 7
+          },
+          {
+            "name": "Domestic dynamics",
+            "idea": "Local alliances and resources could explain changes in fighting.",
+            "test": "Compare changes in territorial control with local deals and external support.",
+            "leads": 3
+          }
+        ],
+        "links": [
+          {
+            "to": "nile",
+            "question": "Could water diplomacy affect regional backing?",
+            "watch": "Look for changes in documented agreements.",
+            "incoming": true,
+            "leads": 2
+          },
+          {
+            "to": "redsea",
+            "question": "Could fighting interrupt Port Sudan operations?",
+            "watch": "Check port notices and confirmed closures.",
+            "incoming": false,
+            "leads": 0
+          }
+        ],
+        "posts": [
+          [
+            "political0s",
+            "2137974248769761379"
+          ]
+        ]
+      }
+    },
+    "record": {
+      "url": "https://www.ukmto.org/-/media/ukmto/products/update-127-jmic-advisory-31-dec.pdf?rev=b0f6f546dbb547918393696e5a1ca8dc",
+      "credits": {
+        "Mehr News": true,
+        "The Defense Post": true,
+        "Middle East Eye": false
+      }
+    }
+  }
 }
