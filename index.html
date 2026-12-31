@@ -125,7 +125,7 @@ html[data-settling][data-boot-view] #mainc::before,html[data-settling] .view.an-
 <meta name="mena-worker" content="https://mena-desk.mena-terminal.workers.dev">
 <meta name="mena-turnstile" content="">
 <!-- styles: situation.css map.css base.css terminal.css overlays.css reading.css theatre-guides.css changes.css tv.css compact.css news-nav.css story.css markets.css workspace.css news.css today-dense.css today-hub.css edition.css edition-today.css edition-news.css edition-analysis.css navigation-refine.css pulse.css redesign-news.css redesign-reader.css today-layout.css today-glance.css design-system.css compact-pages.css today-lead.css analysis-pages.css -->
-<link rel="stylesheet" href="site.css?v=53ebab6a">
+<link rel="stylesheet" href="site.css?v=7ffbe1c4">
 <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -135,7 +135,7 @@ html[data-settling][data-boot-view] #mainc::before,html[data-settling] .view.an-
 <a class="skip" href="#mainc">Skip to content</a>
 <div class="app" id="app">
 <header class="terminal-bar">
-  <a class="terminal-brand" href="#overview" aria-label="MENA Monitor today">
+  <a class="terminal-brand" href="#overview" aria-label="MENA Monitor beta, today">
     <svg class="edition-logo" width="32" height="32" viewBox="0 0 36 36" aria-hidden="true" fill="none">
       <circle cx="18" cy="18" r="15" stroke="currentColor" stroke-width="1.5"/>
       <path d="M3 18h30M18 3c-11 10-11 20 0 30M18 3c11 10 11 20 0 30M6 10q12 6 24 0M6 26q12-6 24 0" stroke="currentColor" opacity=".62"/>
@@ -815,6 +815,7 @@ html[data-settling][data-boot-view] #mainc::before,html[data-settling] .view.an-
     <div class="about-body">
       <p><b>What it holds.</b> It keeps a dated position on 11 theatres and 20 economies, with scenarios, signposts and the market moves that follow, built only from public sources.</p>
       <p><b>Who runs it.</b> It is maintained by the owner of the <a href="https://github.com/HarveyUAE/MENA-Monitor-Terminal" rel="noopener">public GitHub repository</a>, where every change to the code and the rules is recorded. Analysis, scores and briefs are written by an automated pipeline from cited sources and are not reviewed by a person before they publish.</p>
+      <p><b>Beta.</b> The site is being tested. <a href="https://github.com/HarveyUAE/MENA-Monitor-Terminal/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">See what to test</a> or <a href="https://github.com/HarveyUAE/MENA-Monitor-Terminal/issues/new/choose" target="_blank" rel="noopener noreferrer">report a problem</a>.</p>
       <p><b>How fresh it is.</b> Market data comes in several times a day. Each figure shows its own date, and <a href="#method/freshness">Data freshness</a> flags anything late.</p>
       <p><b>How levels are set.</b> Each theatre takes the highest level whose written criterion is met, on dated reporting from a well-graded source or two independent ones. Only events inside the theatre count, and a level comes down after 5 days without its criterion. <a href="#method">Rules</a> lists every criterion.</p>
       <p><b>Privacy.</b> There are no accounts, advertising or visitor analytics. Saved stories, notes, alert rules and settings stay in your browser. A question to Ask AI goes through this site’s server on Cloudflare to OpenAI or, as a backup, Google, whose own terms then apply. A search of the headline archive also goes to that server. It uses your network address to limit how many requests one visitor makes, and Cloudflare keeps short-lived technical logs. GitHub hosts the pages, and maps, video players and links load from other companies, which can see that you opened them.</p>
@@ -915,7 +916,7 @@ html[data-settling][data-boot-view] #mainc::before,html[data-settling] .view.an-
   <span>For information only. Public sources; not investment advice or credit ratings.</span>
   <span id="footUpdated"></span>
   <span id="footCoverage" class="foot-coverage" hidden></span>
-  <span><a href="#method/about">About</a> · <a href="#method">Methodology</a> · <a href="https://github.com/HarveyUAE/MENA-Monitor-Terminal/issues/new?title=Site%20feedback" target="_blank" rel="noopener noreferrer" title="Send public site feedback on GitHub">Feedback ↗</a></span>
+  <span><a href="#method/about">About</a> · <a href="#method">Methodology</a> · <a href="https://github.com/HarveyUAE/MENA-Monitor-Terminal/issues/new/choose" target="_blank" rel="noopener noreferrer" title="Send public site feedback on GitHub">Feedback ↗</a></span>
 </footer>
 </div></main>
 </div>
@@ -3651,11 +3652,14 @@ function shippingHtml(id){
   return table?`<h3 class="sub">Oil and ships now</h3>${table}`:"";
 }
 // The projections weigh these figures, but no probability moves on them alone (scripts/scenario_shadow.py).
+/* The hypothesis tracker (data/hypotheses.json) keeps collecting but is not shown: on 31 December 2026 only 5 of its 44 questions
+   had a confirmed report. Set this to true to show it again. */
+const SHOW_HYPOTHESES=false;
 let hypothesisData=null,hypothesisKey="",hypothesisRetry=0;
 function strategyBlock(id){
   if(!siteFeed||siteFeed.curatedOnly||!window.MenaStrategicDesk)return "";
   const key=siteFeed.updated;
-  if(key&&(hypothesisKey!==key||Date.now()>hypothesisRetry)){
+  if(SHOW_HYPOTHESES&&key&&(hypothesisKey!==key||Date.now()>hypothesisRetry)){
     hypothesisKey=key;hypothesisRetry=Date.now()+60000;
     getSiteJson("data/hypotheses.json",true).then(d=>d?.updated===key?d:readMainData("hypotheses.json")).then(d=>{
       if(d?.updated===key&&siteFeed?.updated===key){hypothesisData=d;renderTheatrePanel()}

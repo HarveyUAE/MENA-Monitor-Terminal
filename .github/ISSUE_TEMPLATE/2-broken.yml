@@ -1,0 +1,26 @@
+name: Something is broken
+description: A page, button or layout that does not work
+title: "Broken: "
+labels: [bug]
+body:
+  - type: textarea
+    id: detail
+    attributes:
+      label: What happened?
+      description: What you did, what you expected and what you saw. Screenshots help. This report is public.
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Page
+      description: Paste the link from your browser.
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and browser
+      placeholder: iPhone 16, Safari
+    validations:
+      required: true

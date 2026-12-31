@@ -1,0 +1,46 @@
+name: Wrong information
+description: A severity, source label, risk level, figure or date that is not right
+title: "Wrong information: "
+body:
+  - type: markdown
+    attributes:
+      value: This report is public. Leave out personal and confidential information.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is wrong?
+      options:
+        - Severity of a story
+        - Source label (confirmed, single source, one side's account)
+        - Reports grouped under the wrong story
+        - Risk level of a country or theatre
+        - Scenario probability
+        - Market or shipping figure
+        - Date or time
+        - Ask AI answer
+        - Something else
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where did you see it?
+      description: Paste the link from your browser, or the headline.
+    validations:
+      required: true
+  - type: textarea
+    id: detail
+    attributes:
+      label: What does it say, and what should it say?
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: A public link that shows the right version, if you have one.
+  - type: input
+    id: when
+    attributes:
+      label: When did you see it?
+      description: The site changes every 15 minutes. Date, time and time zone help.

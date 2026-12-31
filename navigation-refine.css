@@ -1,7 +1,11 @@
 /* Shared header and disclosures */
 html.term .terminal-bar .terminal-brand { gap: 8px; }
 .terminal-bar .edition-logo { inline-size: 25px; block-size: 25px; }
-@media(min-width:1200px){html.term #mtabs .ed-icon {display:block; width:15px; height:15px}}
+html.term .terminal-bar .terminal-brand::after {
+  content: "Beta"; flex: none; padding: 2px 6px;
+  border: 1px solid var(--line); border-radius: 4px;
+  color: var(--mute); font: 500 12px/1.2 var(--font-reading); letter-spacing: normal;
+}
 html.term #mtabs a {
   min-block-size: 36px;
   padding: 0 8px;

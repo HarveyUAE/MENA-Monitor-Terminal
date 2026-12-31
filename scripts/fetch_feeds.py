@@ -4041,17 +4041,6 @@ def refresh_headlines():
         news_index.refresh(feed, Path(FEED_OUT).with_name("news.json"))
     except Exception as error:  # A missing index never stops the wire; the page falls back to feed.json.
         print(f"News index unavailable: {type(error).__name__}", file=sys.stderr)
-    # A measurement failure does not interrupt the wire.
-    if Path(FEED_OUT).parent == Path(ROOT) / "data":
-        from evidence_quality import record_day
-        quality_path = Path(FEED_OUT).with_name("evidence-quality.json")
-        try:
-            existing = json.loads(quality_path.read_text(encoding="utf-8")) if quality_path.exists() else {}
-            updated = record_day(record_day(existing, previous), feed)
-            if updated != existing:
-                write_json(quality_path, updated)
-        except (OSError, TypeError, ValueError, KeyError, AttributeError) as error:
-            print(f"wire quality measurement unavailable: {type(error).__name__}", file=sys.stderr)
     print(f"feeds unchanged (304): {unchanged}, approved updates: {sum(bool(r.get('approvedUpdate')) for r in items)}")
     print(f"feed: {reachable}/{attempted} attempted sources reachable ({len(FEEDS)} configured, {len(resting)} resting), "
           f"{len(new)} candidates, {len(items)} kept in {feed['stories']} stories")

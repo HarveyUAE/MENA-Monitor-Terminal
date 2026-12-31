@@ -99,7 +99,7 @@ count "73 events from 639 reports" (screenshot) therefore mixes both, and 639 > 
 Tests that touch News: `tests/news_reader_smoke.mjs`, `wire_controls_smoke.mjs`, `reading_smoke.mjs`, `events_smoke.mjs`,
 `today_smoke.mjs`, `tests/card_summary.test.mjs`, `story_summary.test.mjs`, `news_evidence.test.mjs`, `storylines.test.mjs`,
 `scripts/test_story_summaries.py`, `test_story_links.py`, `test_story_background.py`, `test_fetch_feeds.py` (1065 lines),
-`test_google_links.py`, `test_editorial_gate.py`, `test_build_atom.py`. CI: `.github/workflows/tests.yml` (node tests line 35,
+`test_google_links.py`, `test_accuracy_check.py`, `test_build_atom.py`. CI: `.github/workflows/tests.yml` (node tests line 35,
 `bash tests/run_smokes.sh` line 57).
 
 ### 1.3 What the screenshots show
