@@ -48,13 +48,30 @@
       if(!e||!r||!/^[A-Za-z0-9_-]{1,40}$/.test(k))return "";
       return `<p><a href="#wires/story/${k}">${esc(e.title)}</a> · ${date(r.at)} · ${esc(r.basis)}</p>`;
     }).join("");
+    const panel=d.panel;
+    function assessment(c){
+      const a=c.confidence;
+      if(!a)return "";
+      const pct=n=>Number.isFinite(n)?Math.round(n*100)+"%":"—";
+      const votes=!c.supporting.length&&!c.contrary.length?"No evidence to review":c.votes?`Analyst · ${esc(c.votes[0])} / Challenger · ${esc(c.votes[1])}${c.votes[0]!==c.votes[1]?" · Disagreement":""}`:
+        panel?.status==="Reviewed"?"Evidence changed · awaiting next review":"Independent reviews pending";
+      return `<p><b>${c.topic?"AI topic relevance":"AI evidence review"}</b> · ${votes}</p>
+        <p><b>Historical confidence</b> · ${Number.isFinite(a.calibrated)?pct(a.calibrated)+" from "+esc(a.comparable)+" comparable forecasts":"Collecting outcomes"}</p>
+        <p class="note">${esc(a.hits)} matches in ${esc(a.n)} eligible daily samples${Number.isFinite(a.rate)?" · Smoothed frequency "+pct(a.rate)+" · 95% Wilson interval "+pct(a.low)+"–"+pct(a.high):""}${a.scored?" · Brier score "+esc(a.brier)+" over "+esc(a.scored)+" raw forecasts":""} · ${c.due?"Next check from "+esc(c.due.slice(0,16).replace("T"," "))+" UTC":"Awaiting next daily baseline"}</p>`;
+    }
+    const research=panel?`<details><summary id="sd-discovery">Generated hypothesis · ${p.watch?esc(p.watch.topic):"Awaiting a qualifying theme"}</summary>
+      ${p.watch?`<p><b>${esc(p.watch.statement)}</b></p>${sources(p.watch.supporting)}${assessment(p.watch)}`:"<p>No eligible headline matched a monitored theme in this theatre.</p>"}</details>
+      <details><summary id="sd-method">Daily AI review · ${esc(panel.status)} · Confidence history</summary>
+      <p>${panel.models?esc(panel.models.join(" / "))+" · "+esc(panel.at.slice(0,16).replace("T"," "))+" UTC":"No independent pair available yet."} Open a hypothesis for its two readings. The models work separately. Changes invalidate prior readings.</p>
+      <p>Each theatre tracks its most frequent qualifying theme. A match means a new qualifying report in the next daily sample, supporting the proposition or repeating the theme. Days without new eligible theatre coverage are skipped. These are reporting frequencies, not odds of real-world events.</p>
+      <p>Frequency requires 30 outcomes with at least five of each kind. Calibration then requires 30 previous forecasts in the same 20-point band. Lower Brier scores indicate smaller errors.</p></details>`:"";
     const day=d.days.at(-1);
     return `<h3>Evidence review · ${p.cases.filter(c=>c.supporting.length+c.contrary.length).length} of ${p.cases.length} with matches</h3>
-      <p class="note">${esc(d.updated.slice(0,16).replace("T"," "))} UTC · 72h headline screen${d.partial?" · partial coverage":""}. Matches are leads. Gaps are unknown. No score impact.</p>
+      <p class="note">${esc(d.updated.slice(0,16).replace("T"," "))} UTC · 72h headline screen${d.partial?" · partial coverage":""}. Matches are leads. Gaps are unknown. No score impact.</p>${research}
       ${p.cases.map((c,i)=>`<details><summary id="sd-evidence-${i}">${esc(c.statement)} · ${esc(c.state)}</summary>
       <p><b>Supporting · ${c.supporting.length}</b></p>${sources(c.supporting)}
       <p><b>Contrary · ${c.contrary.length}</b></p>${sources(c.contrary)}
-      <p><b>Next check</b> · ${esc(c.test)}</p>
+      ${assessment(c)}<p><b>Next check</b> · ${esc(c.test)}</p>
       ${c.history.slice(-5).reverse().map(h=>`<p class="note">${esc(h.at.slice(0,16).replace("T"," "))} UTC · ${esc(h.why)} · ${esc(h.forCount)} supporting / ${esc(h.againstCount)} contrary</p>`).join("")}</details>`).join("")}
       ${p.candidate?"<p>Follow-up · Is this an isolated event?</p>"+sources([p.candidate]):""}
       <details><summary id="sd-pairs">Cross-theatre checks · ${p.links.filter(l=>l.here.length&&l.there.length).length} paired</summary>
