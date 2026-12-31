@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-31T01:01:09Z",
+ "generated": "2026-12-31T01:16:04Z",
  "alerts": [
   {
    "key": "61aaeca5c1",
@@ -225,46 +225,12 @@
     "contestChecked": true,
     "label": "One eligible newsroom"
    },
-   "phase": "breaking",
+   "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2026-12-30T23:14:11Z",
    "updated": "2026-12-30T23:14:11Z",
    "url": "https://www.jpost.com/middle-east/iran-news/article-919882"
-  },
-  {
-   "key": "051711b363",
-   "eventId": "051711b363",
-   "title": "Israel national security adviser to meet US VP Vance on Iran: report",
-   "theatre": "iran",
-   "tag": "Other",
-   "countries": [
-    "IL",
-    "IR",
-    "US"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-30T23:11:33Z",
-   "updated": "2026-12-30T23:11:33Z",
-   "url": "https://gulfnews.com/world/mena/israel-national-security-adviser-to-meet-us-vp-vance-on-iran-report-1.500799966"
   },
   {
    "key": "e1961ea5ac",
@@ -304,7 +270,7 @@
    "url": "https://www.theguardian.com/world/2026/dec/30/yemens-houthis-attack-saudi-ports-airport-and-power-station"
   },
   {
-   "key": "99e1aec868",
+   "key": "373ef3b008",
    "eventId": "4a11e26b42",
    "title": "Houthis say they attacked four Saudi sites after tanker struck at Aramco refinery",
    "theatre": "redsea",
@@ -319,17 +285,17 @@
    "severity": 4,
    "evidence": {
     "status": "attributed",
-    "newsrooms": 12,
+    "newsrooms": 11,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "France 24",
      "The National"
     ],
-    "outlets": 14,
+    "outlets": 13,
     "origins": 1,
     "speaker": "Houthis",
-    "independentCount": 12,
+    "independentCount": 11,
     "provenance": true,
     "contestChecked": true,
     "label": "Attributed to Houthis, not independently confirmed"
@@ -337,7 +303,7 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "Shipping and energy",
-   "first": "2026-12-30T05:45:00Z",
+   "first": "2026-12-30T08:04:22Z",
    "updated": "2026-12-30T22:28:00Z",
    "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQOVF1VjB6Skp6NGtCUVhWZ0NkQ3NqZmxVYkNpYUVXb1dGNGUxM1MwcnllcXc1cHRFSkpIbkcyWGtpMkRjc2x2NDh0bEE3NVFYQ1BhYmZ1cVl1LU00cjFjQ1hqS1FRbUxZZTc5NTdvQTlxalRYOEpBdlVLZHdMXzVTUmtCQ2hoaXQtMVlQVGo4Y1lpdEpMR08yeWNfYkNZVnBsa1pWTXpkVHNhWHFzYVQwYmhWZ2JoTFBNcFUyZjln?oc=5"
   },
@@ -1018,6 +984,39 @@
    "first": "2026-12-29T19:26:00Z",
    "updated": "2026-12-29T19:26:00Z",
    "url": "https://www.arabtimesonline.com/news/kuwait-police-seize-kd-90000-worth-of-fireworks-in-jahra-home-raid/"
+  },
+  {
+   "key": "5d32fff254",
+   "eventId": "5d32fff254",
+   "title": "Qatar’s LNG Fleet Comes Under Mounting Attack as Hormuz Shipping Crisis Deepens",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "IR",
+    "QA"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "gCaptain"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-29T16:08:35Z",
+   "updated": "2026-12-29T16:08:35Z",
+   "url": "https://gcaptain.com/qatars-lng-fleet-comes-under-mounting-attack-as-hormuz-shipping-crisis-deepens/"
   }
  ]
 }
