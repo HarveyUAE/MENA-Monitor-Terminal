@@ -1,6 +1,110 @@
 {
- "generated": "2026-12-31T11:16:57Z",
+ "generated": "2026-12-31T11:31:11Z",
  "alerts": [
+  {
+   "key": "bdfc6f5e80",
+   "eventId": "49022df74d",
+   "title": "Trump Weighs Fresh Round of Major Strikes on Iran, NYT Says",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "US",
+    "IL"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 9,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Bloomberg",
+     "Al Jazeera English"
+    ],
+    "outlets": 11,
+    "origins": 1,
+    "speaker": "NYT",
+    "independentCount": 9,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to NYT, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-31T00:00:00Z",
+   "updated": "2026-12-31T11:30:23Z",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-31/trump-weighs-fresh-round-of-major-strikes-on-iran-nyt-says"
+  },
+  {
+   "key": "f8c31eb022",
+   "eventId": "f8c31eb022",
+   "title": "US Said to Weigh Iran Strike, Chinese Car Ban Takes Effect, More",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "CN",
+    "IR",
+    "US"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Bloomberg"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "US",
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-31T11:25:03Z",
+   "updated": "2026-12-31T11:25:03Z",
+   "url": "https://www.bloomberg.com/news/audio/2026-12-31/us-said-to-weigh-iran-strike-chinese-car-ban-takes-effect-more"
+  },
+  {
+   "key": "42ff6d579b",
+   "eventId": "42ff6d579b",
+   "title": "‘We won't be caught by surprise’: Israeli cities open bomb shelters amid Iran war fears",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "IR"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Ynetnews"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-31T09:55:09Z",
+   "updated": "2026-12-31T11:21:19Z",
+   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE53YzlZOU8td01EVUNEdVI5bktna1ZNWm9EZmxFcVljejRsdERPTThmdXRTQzhud2tQek56cl95azdsemlaalJPaWhLZkM5dmVUWGRGWFBR?oc=5"
+  },
   {
    "key": "756e0285a0",
    "eventId": "c7a2b00d12",
@@ -101,15 +205,15 @@
    "url": "https://www.ft.com/content/8926a9f4-670c-436a-afd2-c8eab8d94893"
   },
   {
-   "key": "ad96e91b04",
+   "key": "7dce0c9f6a",
    "eventId": "ad96e91b04",
    "title": "Turkey wants US to end sanctions 'as soon as possible'",
    "theatre": "turkey",
    "tag": "Sanctions",
    "countries": [
-    "RU",
     "TR",
-    "US"
+    "US",
+    "RU"
    ],
    "severity": 3,
    "evidence": {
@@ -118,55 +222,54 @@
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "The New Arab"
+     "Al Arabiya English"
     ],
-    "outlets": 1,
+    "outlets": 2,
     "origins": 0,
     "independentCount": 1,
     "provenance": true,
     "contestChecked": true,
     "label": "One eligible newsroom"
    },
-   "phase": "breaking",
-   "reason": "breaking",
+   "phase": "developing",
+   "reason": "developing",
    "label": "",
-   "first": "2026-12-31T10:58:37Z",
+   "first": "2026-12-31T10:12:00Z",
    "updated": "2026-12-31T10:58:37Z",
    "url": "https://www.newarab.com/news/turkey-wants-us-end-sanctions-soon-possible"
   },
   {
-   "key": "3d56ff0483",
-   "eventId": "3d56ff0483",
-   "title": "Araghchi Warns Iran Is More Ready For War Than Ever Before",
-   "theatre": "iran",
-   "tag": "Conflict",
+   "key": "6bdf891764",
+   "eventId": "6bdf891764",
+   "title": "Israeli forces arrest 38 Palestinians in occupied West Bank",
+   "theatre": "levant",
+   "tag": "Markets",
    "countries": [
+    "IL",
     "IR",
-    "US"
+    "PS"
    ],
-   "severity": 1,
+   "severity": 3,
    "evidence": {
-    "status": "reported",
-    "newsrooms": 2,
-    "partisanOnly": false,
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
     "official": false,
-    "confirmers": [
-     "Kurdistan24",
-     "Jordan News"
-    ],
-    "outlets": 3,
+    "confirmers": [],
+    "outlets": 1,
     "origins": 0,
-    "independentCount": 2,
+    "independentCount": 0,
     "provenance": true,
+    "sourceScope": "State media only",
     "contestChecked": true,
-    "label": "Reported by 2 newsrooms · unconfirmed"
+    "label": "Unverified claim · State media only"
    },
-   "phase": "developing",
-   "reason": "developing",
+   "phase": "breaking",
+   "reason": "breaking",
    "label": "",
-   "first": "2026-12-31T10:02:11Z",
-   "updated": "2026-12-31T10:49:32Z",
-   "url": "https://www.kurdistan24.net/en/story/964128/araghchi-warns-iran-is-more-ready-for-war-than-ever-before"
+   "first": "2026-12-31T10:57:27Z",
+   "updated": "2026-12-31T10:57:27Z",
+   "url": "https://en.mehrnews.com/news/250505/Israeli-forces-arrest-38-Palestinians-in-occupied-West-Bank"
   },
   {
    "key": "eb07bf4d1d",
@@ -265,42 +368,6 @@
    "first": "2026-12-31T10:46:52Z",
    "updated": "2026-12-31T10:46:52Z",
    "url": "https://www.jordannews.jo/Section-20/Middle%20East/Iran-Says-13-Oil-Tankers-Caught-Fire-After-Hitting-Sea-Mines-60683"
-  },
-  {
-   "key": "bdfc6f5e80",
-   "eventId": "49022df74d",
-   "title": "Trump Weighs Fresh Round of Major Strikes on Iran, NYT Says",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "US",
-    "IL"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 6,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Bloomberg",
-     "Al Jazeera English"
-    ],
-    "outlets": 7,
-    "origins": 1,
-    "speaker": "NYT",
-    "independentCount": 6,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to NYT, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-31T00:00:00Z",
-   "updated": "2026-12-31T10:37:06Z",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-31/trump-weighs-fresh-round-of-major-strikes-on-iran-nyt-says"
   },
   {
    "key": "a01619abe4",
@@ -703,39 +770,6 @@
    "url": "https://www.arabnews.com/middle-east/23-dead-as-tour-bus-plunges-off-road-in-eastern-turkiye-3018369"
   },
   {
-   "key": "42ff6d579b",
-   "eventId": "42ff6d579b",
-   "title": "‘We won't be caught by surprise’: Israeli cities open bomb shelters amid Iran war fears",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "IR"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Ynetnews"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-31T09:55:09Z",
-   "updated": "2026-12-31T09:55:09Z",
-   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE53YzlZOU8td01EVUNEdVI5bktna1ZNWm9EZmxFcVljejRsdERPTThmdXRTQzhud2tQek56cl95azdsemlaalJPaWhLZkM5dmVUWGRGWFBR?oc=5"
-  },
-  {
    "key": "fd7d924d11",
    "eventId": "fd7d924d11",
    "title": "Oil Prices Surge More Than 4% on Fears of Renewed US-Iran War",
@@ -834,39 +868,6 @@
    "first": "2026-12-31T09:45:53Z",
    "updated": "2026-12-31T09:45:53Z",
    "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1RQW1DNDNfdm9Bbl9aVHF4NC11Y2hiWDVsV0ZNZU9qbERoWDRlVk5PUmdNYmthVWNXaGtibmlPLXBlSlFNaFJ5Zk1oLUI1MzYta3hrbW9R?oc=5"
-  },
-  {
-   "key": "d793a0c800",
-   "eventId": "d793a0c800",
-   "title": "Risk of Fresh Iran Strikes Sees Israel Convene Security Cabinet",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "IR"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Bloomberg"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-31T09:21:00Z",
-   "updated": "2026-12-31T09:21:00Z",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-31/israel-convenes-security-cabinet-amid-risk-of-fresh-iran-strikes"
   },
   {
    "key": "3e7c6532fc",
