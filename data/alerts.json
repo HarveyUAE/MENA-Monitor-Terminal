@@ -1,6 +1,38 @@
 {
- "generated": "2026-12-31T19:22:10Z",
+ "generated": "2026-12-31T19:31:15Z",
  "alerts": [
+  {
+   "key": "5577e3a926",
+   "eventId": "5577e3a926",
+   "title": "Palestinian woman killed, 9 injured in Israeli strike on Gaza displacement camp",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "State media only",
+    "contestChecked": true,
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-31T19:20:32Z",
+   "updated": "2026-12-31T19:20:32Z",
+   "url": "https://www.aa.com.tr/en/middle-east/palestinian-woman-killed-9-injured-in-israeli-strike-on-gaza-displacement-camp/4177431"
+  },
   {
    "key": "485e8cd67c",
    "eventId": "485e8cd67c",
@@ -140,6 +172,7 @@
    "countries": [
     "IR",
     "US",
+    "GB",
     "IL",
     "OM",
     "SA"
@@ -147,17 +180,17 @@
    "severity": 4,
    "evidence": {
     "status": "attributed",
-    "newsrooms": 16,
+    "newsrooms": 17,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Bloomberg",
      "BBC News"
     ],
-    "outlets": 18,
+    "outlets": 19,
     "origins": 1,
     "speaker": "Trump",
-    "independentCount": 16,
+    "independentCount": 17,
     "provenance": true,
     "contestChecked": true,
     "label": "Attributed to Trump, not independently confirmed"
@@ -498,74 +531,39 @@
    "url": "https://yemenonline.info/special-reports/15116"
   },
   {
-   "key": "1d0bc5cc93",
-   "eventId": "1d0bc5cc93",
-   "title": "Mansour Abbas tells Italian newspaper Hamas is 'absolutely a terrorist organization'",
-   "theatre": "levant",
-   "tag": "Other",
+   "key": "cf88bfc5ec",
+   "eventId": "cf88bfc5ec",
+   "title": "Libya’s Parliament Questions Central Bank’s 2027 Monetary Policy Plan",
+   "theatre": "libya",
+   "tag": "Markets",
    "countries": [
-    "PS",
-    "IL",
-    "IT"
+    "LY"
    ],
-   "severity": 1,
+   "severity": 2,
    "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
+    "status": "reported",
+    "newsrooms": 1,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Haaretz",
-     "Ynetnews"
+     "Libya Review"
     ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 2 newsrooms"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-31T17:26:04Z",
-   "updated": "2026-12-31T17:28:19Z",
-   "url": "https://www.haaretz.com/israel-news/israel-politics/2026-12-31/ty-article/.premium/mansour-abbas-tells-italian-paper-hamas-is-absolutely-a-terrorist-organization/000001a2-cc98-de77-a7e7-feb928050000"
-  },
-  {
-   "key": "5e6f94502e",
-   "eventId": "5e6f94502e",
-   "title": "Israel to return Palestinian detainee’s body after 18 months",
-   "theatre": "levant",
-   "tag": "Other",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
     "outlets": 1,
     "origins": 0,
-    "independentCount": 0,
+    "independentCount": 1,
     "provenance": true,
-    "sourceScope": "Partisan media only",
     "contestChecked": true,
-    "label": "Unverified claim · Partisan media only"
+    "label": "One eligible newsroom"
    },
    "phase": "breaking",
    "reason": "breaking",
    "label": "",
-   "first": "2026-12-31T17:24:49Z",
-   "updated": "2026-12-31T17:24:49Z",
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/israel-return-palestinian-detainees-body-after-18-months"
+   "first": "2026-12-31T17:31:26Z",
+   "updated": "2026-12-31T17:31:26Z",
+   "url": "https://libyareview.com/70663/libyas-parliament-questions-central-banks-2027-monetary-policy-plan/"
   },
   {
-   "key": "a863a7dab7",
+   "key": "61aaeca5c1",
    "eventId": "b17217e6e3",
    "title": "Saudi-led coalition says Yemen's Houthis have begun laying naval mines in southern Red Sea",
    "theatre": "redsea",
@@ -595,7 +593,7 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-31T03:46:53Z",
+   "first": "2026-12-31T00:43:57Z",
    "updated": "2026-12-31T17:24:31Z",
    "url": "https://www.jpost.com/middle-east/article-919967"
   },
@@ -867,40 +865,6 @@
    "url": "https://www.arabnews.com/middle-east/iran-says-13-ships-hit-mines-near-hormuz-over-past-two-nights-3018371"
   },
   {
-   "key": "85e94a1e45",
-   "eventId": "f2f0a9cd8c",
-   "title": "Iran says seven tankers caught fire after hitting naval mines in Hormuz",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters"
-    ],
-    "outlets": 2,
-    "origins": 1,
-    "speaker": "Iran",
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-31T07:46:26Z",
-   "updated": "2026-12-31T07:51:43Z",
-   "url": "https://www.al-monitor.com/originals/2026/12/iran-says-seven-tankers-caught-fire-after-hitting-naval-mines-hormuz"
-  },
-  {
    "key": "00f2736698",
    "eventId": "00f2736698",
    "title": "Oil prices rise more than 2% after fresh Houthi strikes on Riyadh",
@@ -998,6 +962,39 @@
    "first": "2026-12-30T15:00:01Z",
    "updated": "2026-12-30T15:00:01Z",
    "url": "https://www.jordannews.jo/Section-20/Middle%20East/Vessel-Hit-by-Unknown-Projectile-off-UAE-Coast-60656"
+  },
+  {
+   "key": "6f3bcc0c81",
+   "eventId": "6f3bcc0c81",
+   "title": "UKMTO #281 · Attack · Gulf of Oman",
+   "theatre": "hormuz",
+   "tag": "Conflict",
+   "countries": [
+    "AE",
+    "GB"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 0,
+    "partisanOnly": false,
+    "official": true,
+    "confirmers": [
+     "UKMTO"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Official record"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-30T09:00:18Z",
+   "updated": "2026-12-30T09:00:18Z",
+   "url": "https://www.ukmto.org/recent-incidents?incident=925fe33c-41ff-46c9-b8c1-16503faf7006"
   }
  ]
 }
