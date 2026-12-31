@@ -1,6 +1,172 @@
 {
- "generated": "2026-12-31T15:46:14Z",
+ "generated": "2026-12-31T16:01:18Z",
  "alerts": [
+  {
+   "key": "f2f0a9cd8c",
+   "eventId": "f2f0a9cd8c",
+   "title": "Iran: Fire breaks out in 7 tankers after colliding with naval mines in the Strait of Hormuz",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Arab News",
+     "Asharq Al-Awsat"
+    ],
+    "outlets": 6,
+    "origins": 1,
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 2 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-31T06:44:26Z",
+   "updated": "2026-12-31T15:59:51Z",
+   "url": "https://www.arabnews.com/middle-east/iran-fire-breaks-out-in-7-tankers-after-colliding-with-naval-mines-in-the-strait-of-hormuz-3018371"
+  },
+  {
+   "key": "496ecb97bb",
+   "eventId": "496ecb97bb",
+   "title": "Renewed Iran Strike Risk, El Niño Storms Batter California, More",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Bloomberg"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-31T15:53:37Z",
+   "updated": "2026-12-31T15:53:37Z",
+   "url": "https://www.bloomberg.com/news/audio/2026-12-31/renewed-iran-strike-risk-el-nino-storms-batter-california-more"
+  },
+  {
+   "key": "b17217e6e3",
+   "eventId": "b17217e6e3",
+   "title": "Saudi-led coalition says Yemen's Houthis have begun laying naval mines in southern Red Sea",
+   "theatre": "redsea",
+   "tag": "Politics",
+   "countries": [
+    "YE",
+    "SA"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 8,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Khaleej Times",
+     "The National"
+    ],
+    "outlets": 11,
+    "origins": 1,
+    "speaker": "Saudi-led coalition",
+    "independentCount": 8,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to Saudi-led coalition, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-30T23:30:55Z",
+   "updated": "2026-12-31T15:53:21Z",
+   "url": "https://www.jpost.com/middle-east/article-919967"
+  },
+  {
+   "key": "89240fa291",
+   "eventId": "89240fa291",
+   "title": "MSF France president calls Israel’s UNICEF board seat ‘unacceptable’",
+   "theatre": "levant",
+   "tag": "Politics",
+   "countries": [
+    "IL",
+    "FR"
+   ],
+   "severity": 1,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Al Jazeera English"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "reactions": 1,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-31T14:48:32Z",
+   "updated": "2026-12-31T15:49:29Z",
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPVy00WnF4QWJBeE5wM25kMWRIVFlGX1k5VkY4RVhuM0ZMaUhlcWJCWkppbUk0QXJXNkRYRVozMkl0NmFlcE9zaVdZSklfWnRsVDRmaThOM2pmNXZkQWFZUEpTTC1WY1JwRHJ5R0ZQLXBwMVJmSl9aX1hUYmZxMEQwNTRGc0EwdDZtaWpZczZ5T3VIZDFjLUR1MDlQN1J1N3U0bHlCMGFyMFBUR1XSAbABQVVfeXFMTlJrYW1DRTRpOTlOTmI2NE0ybVBKaUh0NVROU1lrWng0OTdsZk92aUR2Y1hJQk8xaVRRT0dEUnZtSDc3RG1ndmZHaFFGWFpqeHowVnZ3SWZ2Z0xPZExKVzV5LVZ4TVc4VnBHaEhHQmRtZ1Q4YXhhUi1nSTFOdUtRdER1RUo5ZGlFWjZGa3dYak9uZjJQMC1zQ0w3RDBxUE40bU9uRE5HTGdlaTE4OFc2ajY?oc=5"
+  },
+  {
+   "key": "ca7ab69e10",
+   "eventId": "ca7ab69e10",
+   "title": "Türkiye's Borsa Istanbul closes final trading day of 2026 higher",
+   "theatre": "turkey",
+   "tag": "Other",
+   "countries": [
+    "TR"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "State media only",
+    "contestChecked": true,
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-31T15:44:12Z",
+   "updated": "2026-12-31T15:44:12Z",
+   "url": "https://www.aa.com.tr/en/turkiye/turkiyes-borsa-istanbul-closes-final-trading-day-of-2026-higher/4177276"
+  },
   {
    "key": "3b59a37294",
    "eventId": "3b59a37294",
@@ -135,39 +301,41 @@
    "url": "https://www.aa.com.tr/en/middle-east/iran-s-foreign-minister-warns-of-decisive-response-as-us-reportedly-weighs-fresh-strikes/4177255"
   },
   {
-   "key": "3a91fd6de6",
-   "eventId": "4b0035776c",
-   "title": "Saudi-led coalition says Yemen's Houthis have begun laying naval mines in southern Red Sea",
-   "theatre": "redsea",
-   "tag": "Politics",
+   "key": "e1041ec763",
+   "eventId": "5c7039eef7",
+   "title": "Trump Said to Weigh Fresh Round of Major Iran Strikes",
+   "theatre": "iran",
+   "tag": "Conflict",
    "countries": [
-    "YE",
+    "IR",
+    "US",
+    "IL",
     "SA"
    ],
    "severity": 4,
    "evidence": {
     "status": "attributed",
-    "newsrooms": 8,
+    "newsrooms": 13,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Khaleej Times",
-     "The National"
+     "Bloomberg",
+     "BBC News"
     ],
-    "outlets": 10,
+    "outlets": 15,
     "origins": 1,
-    "speaker": "Saudi-led coalition",
-    "independentCount": 8,
+    "speaker": "Trump",
+    "independentCount": 13,
     "provenance": true,
     "contestChecked": true,
-    "label": "Attributed to Saudi-led coalition, not independently confirmed"
+    "label": "Attributed to Trump, not independently confirmed"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-31T03:46:53Z",
-   "updated": "2026-12-31T15:21:28Z",
-   "url": "https://www.jpost.com/middle-east/article-919967"
+   "first": "2026-12-31T01:23:09Z",
+   "updated": "2026-12-31T15:21:24Z",
+   "url": "https://www.bloomberg.com/news/videos/2026-12-31/trump-said-to-weigh-fresh-round-of-major-iran-strikes-video"
   },
   {
    "key": "eec0b3fbce",
@@ -201,6 +369,38 @@
    "first": "2026-12-31T15:17:27Z",
    "updated": "2026-12-31T15:17:27Z",
    "url": "https://www.newarab.com/news/gaza-enters-2027-little-hope-end-israeli-attacks"
+  },
+  {
+   "key": "f486900b0f",
+   "eventId": "f486900b0f",
+   "title": "Iraqi Armed Groups Yet to Sign Weapons Deal with Government, Sources Tell Kurdistan24",
+   "theatre": "iraq",
+   "tag": "Conflict",
+   "countries": [
+    "IQ"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Kurdistan24"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-31T15:15:00Z",
+   "updated": "2026-12-31T15:15:00Z",
+   "url": "https://www.kurdistan24.net/en/story/964192/iraqi-armed-groups-yet-to-sign-weapons-deal-with-government-sources-tell-kurdistan24"
   },
   {
    "key": "89ff7f8683",
@@ -400,140 +600,38 @@
    "url": "https://shafaq.com/en/Security/Source-Detained-Kataib-Hezbollah-members-released"
   },
   {
-   "key": "c54bcdc4fb",
-   "eventId": "c54bcdc4fb",
-   "title": "Israeli forces injure civilian, abduct two others in Syria",
-   "theatre": "lebanon",
+   "key": "026ab7ddcd",
+   "eventId": "026ab7ddcd",
+   "title": "Tehran says scientists assassinated: Israel’s history of killings in Iran",
+   "theatre": "iran",
    "tag": "Conflict",
    "countries": [
     "IL",
-    "SY"
+    "IR"
    ],
-   "severity": 3,
+   "severity": 5,
    "evidence": {
     "status": "reported",
     "newsrooms": 1,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "The New Arab"
+     "Al Jazeera English"
     ],
     "outlets": 1,
     "origins": 0,
+    "speaker": "Tehran",
     "independentCount": 1,
     "provenance": true,
     "contestChecked": true,
     "label": "One eligible newsroom"
    },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-31T13:49:39Z",
-   "updated": "2026-12-31T13:49:39Z",
-   "url": "https://www.newarab.com/news/israeli-forces-injure-civilian-abduct-two-others-syria"
-  },
-  {
-   "key": "c5304776c5",
-   "eventId": "c7a2b00d12",
-   "title": "Saudi Defenses Down Houthi Ballistic Missile Fired at Riyadh",
-   "theatre": "gulf",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Asharq Al-Awsat",
-     "Ynetnews"
-    ],
-    "outlets": 3,
-    "origins": 0,
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 2 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-30T23:30:55Z",
-   "updated": "2026-12-31T12:30:26Z",
-   "url": "https://english.aawsat.com/node/5358705"
-  },
-  {
-   "key": "574bb6804d",
-   "eventId": "0de9d3212a",
-   "title": "Oil prices spike after reports Trump considering new strikes on Iran",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 5,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al Jazeera English",
-     "Asharq Al-Awsat"
-    ],
-    "outlets": 6,
-    "origins": 0,
-    "independentCount": 5,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 5 newsrooms"
-   },
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-31T02:52:00Z",
-   "updated": "2026-12-31T12:30:00Z",
-   "url": "https://www.aljazeera.com/economy/2026/12/31/oil-prices-spike-after-reports-trump-considering-new-strikes-on-iran?traffic_source=rss"
-  },
-  {
-   "key": "0923fdc309",
-   "eventId": "0923fdc309",
-   "title": "Iran holds funerals for two scientists it claims Israel assassinated",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "IR",
-    "US"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The National",
-     "Al Jazeera English"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Claim, not confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-31T04:55:00Z",
+   "first": "2026-12-31T12:12:55Z",
    "updated": "2026-12-31T12:12:55Z",
-   "url": "https://www.thenationalnews.com/news/gulf/2026/12/31/iran-holds-funerals-for-two-scientists-it-claims-israel-assassinated/"
+   "url": "https://www.aljazeera.com/news/2026/12/31/iran-says-scientists-assassinated-how-israel-carried-out-killings-in-iran?traffic_source=rss"
   },
   {
    "key": "6bdf891764",
@@ -670,40 +768,6 @@
    "url": "https://www.arabnews.com/middle-east/iran-says-13-ships-hit-mines-near-hormuz-over-past-two-nights-3018371"
   },
   {
-   "key": "f2f0a9cd8c",
-   "eventId": "f2f0a9cd8c",
-   "title": "Iran: Fire breaks out in 7 tankers after colliding with naval mines in the Strait of Hormuz",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Arab News",
-     "Asharq Al-Awsat"
-    ],
-    "outlets": 6,
-    "origins": 1,
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 2 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-31T06:44:26Z",
-   "updated": "2026-12-31T07:58:24Z",
-   "url": "https://www.arabnews.com/middle-east/iran-fire-breaks-out-in-7-tankers-after-colliding-with-naval-mines-in-the-strait-of-hormuz-3018371"
-  },
-  {
    "key": "5ac69e2ad1",
    "eventId": "5ac69e2ad1",
    "title": "Iran’s Plan 110: How the regime prepared for Khamenei’s assassination and suspects betrayal from within",
@@ -831,40 +895,6 @@
    "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOQ1pXVzVobUhtT0dEZEpPRzVKOE9uejN4UUNwb2EwTzdwRmkxWVdob2ozbXpINm5NVHFOUEdRODFmTDh2RkhqV1JPVmFoTUpGdGppSkdQSEJHQ3hRX2s5aHhwNm5LRlFzaC1obExrT0dpRGdzNm04X0FMTjFKaElhUUVoMnpteFB1RUlYX1kzZDVXYTdjY3drNml4aGlhVGdYdldxVGhFckFkQQ?oc=5"
   },
   {
-   "key": "3c7d8d7820",
-   "eventId": "3c7d8d7820",
-   "title": "Explosion heard in Saudi capital after aerial threat alert",
-   "theatre": "gulf",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "IR",
-    "US"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-31T01:23:09Z",
-   "updated": "2026-12-31T02:55:59Z",
-   "url": "https://gulfnews.com/world/gulf/saudi/explosion-heard-in-saudi-capital-after-aerial-threat-alert-1.500801111"
-  },
-  {
    "key": "fa2f1e07ca",
    "eventId": "934d00b317",
    "title": "Houthis say they attacked four Saudi sites after tanker struck at Aramco refinery",
@@ -964,40 +994,6 @@
    "first": "2026-12-30T22:03:02Z",
    "updated": "2026-12-30T22:03:02Z",
    "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQRmFEMGY0NXhyNlE4T01TeGlvZUNHbXFKeFdBZVJMMUs2Z1pOZ19tMjJHOXByU2NSeFFLX1AwVDhjLTB4elVxd2Zqc3BwUFRvZTBxbEtvdlVtSWVraXRoeUhsdXBSeGszWUtWUVJYS01nOFcwUTczS2RWSTNhOS1FdVlOOXZuZGlyUzA2ZndsOVdfb2UzNTVaNl83N1M4ekkwMzRGY3l1ZFU?oc=5"
-  },
-  {
-   "key": "7a5afc010a",
-   "eventId": "7a5afc010a",
-   "title": "Indian Crew Refuses to Rejoin Sanctioned Tanker in Yemen After Saudi Attack",
-   "theatre": "redsea",
-   "tag": "Shipping",
-   "countries": [
-    "IN",
-    "SA",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Maritime Executive"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-30T18:59:23Z",
-   "updated": "2026-12-30T18:59:23Z",
-   "url": "https://maritime-executive.com/article/indian-crew-refuses-to-rejoin-sanctioned-tanker-in-yemen-after-saudi-attack"
   }
  ]
 }
