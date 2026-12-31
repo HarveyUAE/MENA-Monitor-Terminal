@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-31T02:16:56Z",
+ "generated": "2026-12-31T02:31:23Z",
  "alerts": [
   {
    "key": "ba6d27c8f6",
@@ -13,25 +13,26 @@
    ],
    "severity": 3,
    "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
+    "status": "confirmed",
+    "newsrooms": 2,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Gulf News"
+     "Gulf News",
+     "The Guardian"
     ],
-    "outlets": 1,
+    "outlets": 2,
     "origins": 0,
-    "independentCount": 1,
+    "independentCount": 2,
     "provenance": true,
     "contestChecked": true,
-    "label": "One eligible newsroom"
+    "label": "Corroborated by 2 newsrooms"
    },
-   "phase": "breaking",
-   "reason": "breaking",
+   "phase": "developing",
+   "reason": "developing",
    "label": "",
    "first": "2026-12-31T01:45:08Z",
-   "updated": "2026-12-31T01:45:08Z",
+   "updated": "2026-12-31T02:29:02Z",
    "url": "https://gulfnews.com/world/mena/trump-mulling-new-attacks-on-iran-axios-and-nyt-1.500801139"
   },
   {
@@ -71,7 +72,7 @@
   {
    "key": "d82ed01335",
    "eventId": "d82ed01335",
-   "title": "Al Jazeera cameraman killed in drone strike on hotel in eastern Sudan",
+   "title": "Al Jazeera cameraman Eltayib Hassan killed in drone attack in Sudan",
    "theatre": "sudan",
    "tag": "Conflict",
    "countries": [
@@ -80,7 +81,7 @@
    ],
    "severity": 3,
    "evidence": {
-    "status": "confirmed",
+    "status": "attributed",
     "newsrooms": 2,
     "partisanOnly": false,
     "official": false,
@@ -90,10 +91,11 @@
     ],
     "outlets": 2,
     "origins": 0,
+    "speaker": "Al Jazeera's Hiba Morgan",
     "independentCount": 2,
     "provenance": true,
     "contestChecked": true,
-    "label": "Corroborated by 2 newsrooms"
+    "label": "Attributed to Al Jazeera's Hiba Morgan, not independently confirmed"
    },
    "phase": "developing",
    "reason": "developing",
