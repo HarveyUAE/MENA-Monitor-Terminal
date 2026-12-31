@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-31T02:01:24Z",
+ "generated": "2026-12-31T02:16:56Z",
  "alerts": [
   {
    "key": "ba6d27c8f6",
@@ -103,6 +103,39 @@
    "url": "https://www.aljazeera.com/news/2026/12/31/al-jazeera-cameraman-killed-in-drone-strike-on-hotel-in-eastern-sudan?traffic_source=rss"
   },
   {
+   "key": "51c92cdd37",
+   "eventId": "51c92cdd37",
+   "title": "Controversy over ‘secret meeting’ reflects Iranian division over US engagement",
+   "theatre": "iran",
+   "tag": "Negotiations",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Amwaj.media"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-31T01:29:02Z",
+   "updated": "2026-12-31T01:29:02Z",
+   "url": "https://amwaj.media/en/media-monitor/controversy-over-secret-meeting-reflects-iranian-division-over-us-engagement"
+  },
+  {
    "key": "459d193b8a",
    "eventId": "459d193b8a",
    "title": "Explosion heard in Saudi capital after aerial threat alert",
@@ -133,6 +166,39 @@
    "first": "2026-12-31T01:23:09Z",
    "updated": "2026-12-31T01:23:09Z",
    "url": "https://gulfnews.com/world/gulf/saudi/explosion-heard-in-saudi-capital-after-aerial-threat-alert-1.500801111"
+  },
+  {
+   "key": "b0a2d3caf1",
+   "eventId": "b0a2d3caf1",
+   "title": "Report: Trump's advisers divided on whether renewed strikes on Iran would be useful",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Ynetnews"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-31T00:45:49Z",
+   "updated": "2026-12-31T00:45:49Z",
+   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFAwMTJUdU90eHhyQUhZQWVZTFlIYURBQXhqWjdLeFRLSEE5RUlxN2ROR09pdk94QnhPbkJBaDA1RlVia3ZNNXEzbE53Sy04ZkRpOEdjRQ?oc=5"
   },
   {
    "key": "61aaeca5c1",
@@ -166,39 +232,6 @@
    "first": "2026-12-31T00:43:57Z",
    "updated": "2026-12-31T00:43:57Z",
    "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9DMTV1MDItSDF6d09KZzhKSFpubFdtQ2VRNDVTb2MxaDViNU9qYUFwenlZTnZBdWR6TVBpMFZHcnhieUVPUW5pTDBIQkVwcFNHeS1LMQ?oc=5"
-  },
-  {
-   "key": "b0a2d3caf1",
-   "eventId": "b0a2d3caf1",
-   "title": "Report: Trump's advisers divided on whether renewed strikes on Iran would be beneficial",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Ynetnews"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-31T00:40:12Z",
-   "updated": "2026-12-31T00:40:12Z",
-   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFAwMTJUdU90eHhyQUhZQWVZTFlIYURBQXhqWjdLeFRLSEE5RUlxN2ROR09pdk94QnhPbkJBaDA1RlVia3ZNNXEzbE53Sy04ZkRpOEdjRQ?oc=5"
   },
   {
    "key": "ffe38e98a9",
@@ -235,7 +268,7 @@
   {
    "key": "c5304776c5",
    "eventId": "c5304776c5",
-   "title": "Saudi Arabia: Echoes of Explosions in Riyadh After Houthis Issue 'Evacuation Warning'",
+   "title": "Yemen's Houthis urge evacuation of Riyadh commercial tower, say it is a target",
    "theatre": "gulf",
    "tag": "Other",
    "countries": [
@@ -244,26 +277,27 @@
    ],
    "severity": 4,
    "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
+    "status": "confirmed",
+    "newsrooms": 2,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
+     "Reuters",
      "Ynetnews"
     ],
     "outlets": 3,
-    "origins": 0,
-    "independentCount": 1,
+    "origins": 1,
+    "independentCount": 2,
     "provenance": true,
     "contestChecked": true,
-    "label": "One eligible newsroom"
+    "label": "Corroborated by 2 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2026-12-30T23:17:13Z",
    "updated": "2026-12-30T23:43:36Z",
-   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5tb1ZnenRYUVNCZ1VsMDBlNWFJVWtXTEFyeHFtRVl1NEoyMW44TTY5UVU5QlcxNWowM0RBWUNKc0lCSEtNZWNwR2c1QUotX1pabmhJbA?oc=5"
+   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQelY3ekpEWW5ONGNwVEZyalMzcEJRVVJveXhOSXJKZV96VC1aTm82a3cydGdSZ0NJV182SEt0LURKR0haRm9GVzJNeTNqUVV3TkZoYmNiNlNuZm84U01kWFpvdHptUnFSek9qNEd0VTdvaHhBMHRaLUVTeGZJLW5PeWdZRk5GLTZESFAxeDNPemxHTGFlSjhmMVRyTFZRWElPNFQtTVRCUi1LMjhZZHFhd1VMTUZTcnpwcXUxazBZTWFjWVE?oc=5"
   },
   {
    "key": "49d4f4c27d",
@@ -300,7 +334,7 @@
    "url": "https://www.jpost.com/middle-east/iran-news/article-919882"
   },
   {
-   "key": "027ed96aa7",
+   "key": "8f59496a40",
    "eventId": "4a11e26b42",
    "title": "Houthis say they attacked four Saudi sites after tanker struck at Aramco refinery",
    "theatre": "redsea",
@@ -315,17 +349,17 @@
    "severity": 4,
    "evidence": {
     "status": "attributed",
-    "newsrooms": 9,
+    "newsrooms": 12,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "France 24",
-     "Splash247"
+     "The National"
     ],
-    "outlets": 11,
+    "outlets": 14,
     "origins": 1,
     "speaker": "Houthis",
-    "independentCount": 9,
+    "independentCount": 12,
     "provenance": true,
     "contestChecked": true,
     "label": "Attributed to Houthis, not independently confirmed"
@@ -333,7 +367,7 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "Shipping and energy",
-   "first": "2026-12-30T09:34:05Z",
+   "first": "2026-12-30T05:45:00Z",
    "updated": "2026-12-30T22:30:53Z",
    "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQOVF1VjB6Skp6NGtCUVhWZ0NkQ3NqZmxVYkNpYUVXb1dGNGUxM1MwcnllcXc1cHRFSkpIbkcyWGtpMkRjc2x2NDh0bEE3NVFYQ1BhYmZ1cVl1LU00cjFjQ1hqS1FRbUxZZTc5NTdvQTlxalRYOEpBdlVLZHdMXzVTUmtCQ2hoaXQtMVlQVGo4Y1lpdEpMR08yeWNfYkNZVnBsa1pWTXpkVHNhWHFzYVQwYmhWZ2JoTFBNcFUyZjln?oc=5"
   },
@@ -612,7 +646,7 @@
    "url": "https://oilprice.com/Latest-Energy-News/World-News/Iran-Says-Two-More-Oil-Tankers-Explode-Near-the-Strait-of-Hormuz.html"
   },
   {
-   "key": "58135a5c8b",
+   "key": "6f5bc14ccc",
    "eventId": "5f64d515b2",
    "title": "Iran accuses Israel of assassinating scientist",
    "theatre": "iran",
@@ -624,17 +658,17 @@
    "severity": 5,
    "evidence": {
     "status": "claimed",
-    "newsrooms": 5,
+    "newsrooms": 4,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Financial Times",
      "Asharq Al-Awsat"
     ],
-    "outlets": 6,
+    "outlets": 5,
     "origins": 0,
     "speaker": "Iran",
-    "independentCount": 5,
+    "independentCount": 4,
     "provenance": true,
     "contestChecked": true,
     "label": "Claim, not confirmed"
@@ -642,7 +676,7 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-30T12:08:00Z",
+   "first": "2026-12-30T12:50:57Z",
    "updated": "2026-12-30T18:35:31Z",
    "url": "https://www.ft.com/content/f2d9760e-312f-456b-bc14-cfa251d2a426?syn-25a6b1a6=1"
   },
@@ -821,9 +855,7 @@
    "theatre": "hormuz",
    "tag": "Other",
    "countries": [
-    "GB",
-    "AE",
-    "OM"
+    "GB"
    ],
    "severity": 4,
    "evidence": {
@@ -832,10 +864,10 @@
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Reuters"
+     "Oman Observer"
     ],
-    "outlets": 2,
-    "origins": 1,
+    "outlets": 1,
+    "origins": 0,
     "speaker": "UKMTO",
     "independentCount": 1,
     "provenance": true,
@@ -846,7 +878,7 @@
    "reason": "severity",
    "label": "",
    "first": "2026-12-30T10:44:53Z",
-   "updated": "2026-12-30T12:46:28Z",
+   "updated": "2026-12-30T10:44:53Z",
    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNcEVYVnF4c0sxQ3FGY0dnUGtWM0lBby1RTXV2cHhnNkFld2R5Ym1mQzR3d05TN3RPMFdOSEpSYzVnYktJemhEbzFOcXIydFF2TEVKdk1CekpHdy0xUGRtMHZVNDlWeWc4RW1RZ20wLVRuMC13a21Kb0Q4UmpqM0FxOGRvWG9NUFlVU0JQdzc5Rm42d3E5M19naTRqbTRTVG5LM290cU1PQkVRYUNramdsZ21EMmJKd9IBWkFVX3lxTE92OFRrR2t0Skd4NXIzSUZVUWFKdzlwbzhjMjA2UW9WZDNQUWh6WmZsWXJWbVJhR00ySUFRWTk0RG5JQURfUmJFVkVSUm5KWFMxWFFSeTV6Zm5mZw?oc=5"
   },
   {
@@ -982,38 +1014,6 @@
    "first": "2026-12-29T21:05:00Z",
    "updated": "2026-12-29T21:05:00Z",
    "url": "https://english.pnn.ps/news/48435"
-  },
-  {
-   "key": "5965bf5b27",
-   "eventId": "5965bf5b27",
-   "title": "Kuwait Police Seize KD 90,000 Worth of Fireworks in Jahra Home Raid",
-   "theatre": "gulf",
-   "tag": "Conflict",
-   "countries": [
-    "KW"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Arab Times"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-29T19:26:00Z",
-   "updated": "2026-12-29T19:26:00Z",
-   "url": "https://www.arabtimesonline.com/news/kuwait-police-seize-kd-90000-worth-of-fireworks-in-jahra-home-raid/"
   }
  ]
 }
