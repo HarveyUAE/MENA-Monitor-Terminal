@@ -1217,29 +1217,61 @@
     },
     "indicator": "Bab el-Mandeb commercial transits per day (JMIC)"
    }
+  },
+  "a711d0d41c6c2be4eaa6": {
+   "evidenceVersion": "cfe97e6940faa88aaeb6",
+   "generatedAt": "2026-12-31T00:30:40Z",
+   "model": "openai/gpt-6-luna",
+   "what": {
+    "text": "Al Jazeera English reports that more tankers caught fire after hitting mines in the Strait of Hormuz.",
+    "refs": [
+     "0b460dca34a4042990ec"
+    ]
+   },
+   "why": {
+    "text": "Further reported tanker incidents could affect shipping risk assessments and energy-market sentiment.",
+    "refs": [
+     "0b460dca34a4042990ec"
+    ]
+   },
+   "watch": {
+    "text": "Check for confirmation of the reported incidents and details on the vessels involved.",
+    "refs": []
+   },
+   "implications": {
+    "scenario": "iran",
+    "deskAsOf": "30 Dec 2026",
+    "countries": [],
+    "note": {
+     "text": "The reported tanker incidents in the Strait of Hormuz bear on the count of tankers struck there month to date.",
+     "refs": [
+      "0b460dca34a4042990ec"
+     ]
+    },
+    "indicator": "Tankers struck in Hormuz (month to date)"
+   }
   }
  },
  "storySimilarity": {
   "model": "openai/text-embedding-3-small",
-  "at": 1798675404.420611,
+  "at": 1798677040.991406,
   "keys": [
    "ed22520f01654bbd8079e89fa741e032d1799e9c9e5342c1bc318499526b22b9",
-   "9f5452ab147647027c6e44c02a852a243af2556e2f62eeb079ed222df025fc86",
    "3d0ee7aea9137c8f89f814606fcb0d6a8f7da09b896bc454457ac8134114e382",
    "2d65c044d5ca59eca63facc49e8e2dcda34f192392da62618e49faaee5b76113",
    "d430361714b84164bb29cf461ed22ae26b94a2bcc23b5a5015f9f701b2d13937",
    "ac8279891765775d897739b9ba04224cbde6f52fc15293c9e91b3bc9e43080f3",
    "8ae25a10792888788e81b772318ed4893334049033994dfbca20edb83ea3d2d3",
+   "d6cd950687cfecc80c2a0fcce5ee82de724c7da2b21f2bab1e49d386cfb77b1c",
    "84ae612129bb0e535c684a0674919f48a4fc49524854fced52828f4f4a1e3b8b",
+   "9639a326364397d9de3e630487f84483468562fa00ffa46dcf6f450edf421c97",
    "07b85e07114ba841e40ba0cdc5875997bb776a098d3e1c5f36f68db25346fdcd",
    "bf953d1d66a9a74045bf1b9c88fbba1e7eb1e5523cee9f5ba31c7843f08a7ffb",
    "d8d586af6a2dcc866a76ed91fdf525ea18d0489f8fa9c4df65787df2d8cd3e92",
    "721e35702efb048eb18de1a280db51faed2e4fc28db0deb0f99901b383f52926",
    "7a13773f6922ad8cc0b1cddc686fe1fc457a8d8e536d515586b8e59c25816a3b",
    "6c9f7eee34fffc3462bd0ab7a284c62f8c8ef8693258af6864ac138ff0a07fc7",
-   "995a6aa197323d8f09a4f838707e49300b76ae2dc870e1dda6c07e6e65a70455",
    "b7964db163ee165993cbfc85db245d3bc5d23a299cc8d3cb07bd32333b88e12e",
-   "9639a326364397d9de3e630487f84483468562fa00ffa46dcf6f450edf421c97",
    "8b35f9da40d65a138a3735c4c4e23990fb075798182315cd4558f0251098c5c6",
    "e35559a84a41180561e3c0ae7496539e9292780ee885f52e00b41fd49f039ca0",
    "9d1b4a3c0ea68c891fbc03c97cd8494e58cb0305ed83aed3484c1ca219dbaf46",
@@ -1249,8 +1281,10 @@
    "28e046d8c3ddb08111e75c29e9c3909a4b1cf0207d8dad52a13ea94904c51cb3",
    "bbc9824861c6ad9a3b4020213674d5a0faa7296e0d5a964a6d619eec13d25c27",
    "87b1f87fa870a70b281dff8d799ef194dea9a057ff8c09520f7bea659b3fc5d1",
+   "15562ec146466a57ea20e0404909625b5dc9efc48744462fa0d3f3140a0416aa",
    "a3cdeb56ffef249435d9fd4830f49a07f055cd38eb9007579d1d3aff6d39d542",
    "5ed9a38fa9c945503046739817b0e8fc3510a40d7a8e6d1d7b947f58fa3a9083",
+   "995a6aa197323d8f09a4f838707e49300b76ae2dc870e1dda6c07e6e65a70455",
    "bd30833dccfb27a05076cb43ed31ca97e717659c5c27a9aeff7e619fa4b4a108",
    "8bf106cd6273216f513b383c737fa2ea27d9fd6051be07908424ef81c0a82057",
    "1a24655e87b3152a5a1d25ba4c49e509a92c087682aa9024b661fd6ae1404eea",
@@ -1281,193 +1315,172 @@
    "e93a3fa011f6645c5a65a4f2c6cb713048570fb04ef53e806ea2d6f906fe35e6",
    "99b47e222171caf7a67a0222dfc26b331ca4fb6e6fc448e9901160835abe5887",
    "263e9be0554364cbb029bc7b9bb69be8081ce280a7d7dee1f5da4c6a18186919",
-   "9fc6259868fb043a0e79dff29d073e19fb6c0abe1dfa5c394bc71b5e2cc0934c",
-   "ef05d4001258ad63203f5cfd2d6fc63c4b17b413f103c65514066c66061acdec"
+   "9fc6259868fb043a0e79dff29d073e19fb6c0abe1dfa5c394bc71b5e2cc0934c"
   ],
   "edges": [
    [
-    4,
-    41,
+    3,
+    42,
     0.8682
    ],
    [
-    4,
+    3,
     15,
     0.7936
    ],
    [
     27,
-    40,
-    0.7899
+    41,
+    0.79
    ],
    [
-    36,
-    59,
-    0.7702
-   ],
-   [
-    36,
-    43,
+    37,
+    44,
     0.7372
    ],
    [
-    3,
+    2,
     7,
     0.7322
    ],
    [
-    4,
-    18,
+    3,
+    17,
     0.7279
    ],
    [
-    21,
-    38,
-    0.7271
+    20,
+    39,
+    0.727
    ],
    [
     15,
-    41,
+    42,
     0.7262
    ],
    [
-    2,
-    10,
+    1,
+    11,
     0.7158
    ],
    [
-    20,
-    35,
+    19,
+    36,
     0.7139
    ],
    [
-    43,
-    59,
-    0.7054
-   ],
-   [
-    8,
-    10,
+    9,
+    11,
     0.7014
    ],
    [
     1,
-    29,
-    0.6976
-   ],
-   [
-    2,
-    8,
+    9,
     0.6957
    ],
    [
-    14,
-    56,
+    28,
+    57,
     0.686
    ],
    [
-    19,
-    34,
+    18,
+    35,
     0.6702
    ],
    [
-    2,
-    31,
+    18,
+    25,
+    0.6596
+   ],
+   [
+    1,
+    32,
     0.6594
    ],
    [
-    14,
-    39,
+    28,
+    40,
     0.653
    ],
    [
-    36,
-    49,
-    0.6511
+    37,
+    50,
+    0.651
    ],
    [
-    9,
-    31,
+    10,
+    32,
     0.6438
    ],
    [
-    8,
-    31,
-    0.6406
+    9,
+    32,
+    0.6407
    ],
    [
-    0,
-    18,
-    0.6359
-   ],
-   [
-    14,
-    20,
+    19,
+    28,
     0.6346
    ],
    [
-    32,
-    39,
+    33,
+    40,
     0.6328
    ],
    [
-    1,
-    10,
-    0.6287
+    0,
+    17,
+    0.631
    ],
    [
-    2,
-    29,
+    1,
+    30,
     0.6278
    ],
    [
-    38,
-    55,
-    0.6261
-   ],
-   [
-    18,
-    41,
-    0.6253
-   ],
-   [
-    49,
-    59,
-    0.6246
-   ],
-   [
-    1,
-    8,
-    0.6202
-   ],
-   [
-    43,
-    49,
-    0.6156
-   ],
-   [
-    35,
+    39,
     56,
+    0.6262
+   ],
+   [
+    17,
+    42,
+    0.6252
+   ],
+   [
+    44,
+    50,
+    0.6155
+   ],
+   [
+    25,
+    35,
+    0.6154
+   ],
+   [
+    36,
+    57,
     0.6126
    ],
    [
-    16,
-    45,
-    0.6089
+    8,
+    46,
+    0.6094
    ],
    [
-    8,
-    29,
+    9,
+    30,
     0.6066
    ],
    [
-    20,
-    56,
-    0.6063
+    19,
+    57,
+    0.6062
    ],
    [
-    42,
-    50,
+    43,
+    51,
     0.6061
    ]
   ]
