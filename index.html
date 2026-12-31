@@ -52,19 +52,19 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 @media print{html[data-settling] .view.an-view>*{opacity:1!important}html[data-settling] .view.an-view::before{display:none}}
 html[data-settling] :is(.view.an-view:not([hidden])>*,.terminal-foot){opacity:0;pointer-events:none;animation:settled 0s 4s forwards}
 html[data-settling][data-boot-view] #mainc::before,html[data-settling] .view.an-view:not([hidden])::before{content:"Loading…";position:absolute;padding:16px 0;color:var(--mute)}
-.tp-analysis .sd{border-block-end:1px solid var(--line);padding:0 0 12px;margin-bottom:14px;overflow-wrap:anywhere}
-.tp-analysis .sd p{margin:5px 0 9px;font-size:14px;line-height:1.45}
-.tp-analysis .sd .note,.sd small{color:var(--mute);font-size:13px}
+.tp-analysis .sd{border-block-end:1px solid var(--line);padding:0 0 12px;margin-bottom:16px;overflow-wrap:anywhere}
+.tp-analysis .sd p{margin:4px 0 8px;font-size:14px;line-height:1.45}
+.tp-analysis .sd .note,.sd small{color:var(--mute);font-size:14px}
 .tp-analysis .sd .sd-gap{border-left:3px solid var(--data);padding:8px;background:var(--panel2)}
 .sd table{width:100%;font:12px/1.4 var(--font-data);border-collapse:collapse;font-variant-numeric:tabular-nums}
 .sd caption{text-align:start;color:var(--mute)}
-.sd table :is(td,th){white-space:normal;text-align:end;padding:5px 2px;border-bottom:1px solid var(--line)}
+.sd table :is(td,th){white-space:normal;text-align:end;padding:4px 2px;border-bottom:1px solid var(--line)}
 .sd table th:first-child{text-align:start;font-family:var(--font-reading)}
 .sd details,.sd-route{border-bottom:1px solid var(--line)}
 .sd summary,.sd-route a{cursor:pointer;color:var(--data);font:600 14px/1.4 var(--font-reading);padding:12px 0}
-.sd-route a{display:inline-block;padding-bottom:5px}
+.sd-route a{display:inline-block;padding-bottom:4px}
 .sd summary:focus-visible{outline:2px solid var(--data)}
-@media(max-width:390px){.sd table{font-size:11px}}
+@media(max-width:375px){.sd table{font-size:11px}}
 /* Keep the lower desktop panels compact without clipping rows or reducing touch targets. */
 @media(min-width:1200px) and (pointer:fine){
   html.term[data-density="compact"] #mainc #todayMore .lw-rows a,
