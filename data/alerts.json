@@ -1,6 +1,40 @@
 {
- "generated": "2026-12-31T13:16:13Z",
+ "generated": "2026-12-31T13:31:26Z",
  "alerts": [
+  {
+   "key": "421e057399",
+   "eventId": "421e057399",
+   "title": "Palestinian-American goes on hunger strike in Israeli detention",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Guardian"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-31T13:24:24Z",
+   "updated": "2026-12-31T13:24:24Z",
+   "url": "https://www.theguardian.com/world/2026/dec/31/palestinian-american-goes-on-hunger-strike-in-israeli-detention"
+  },
   {
    "key": "b57f3ab609",
    "eventId": "b57f3ab609",
@@ -34,6 +68,74 @@
    "url": "https://www.aa.com.tr/en/middle-east/senior-isis-terrorist-group-leader-arrested-in-southern-syria/4177084"
   },
   {
+   "key": "8fbe865b33",
+   "eventId": "5c7039eef7",
+   "title": "Trump Said to Weigh Fresh Round of Major Iran Strikes",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "US",
+    "IL"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 13,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Bloomberg",
+     "BBC News"
+    ],
+    "outlets": 16,
+    "origins": 1,
+    "speaker": "Trump",
+    "independentCount": 13,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to Trump, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-31T00:00:00Z",
+   "updated": "2026-12-31T12:59:45Z",
+   "url": "https://www.bloomberg.com/news/videos/2026-12-31/trump-said-to-weigh-fresh-round-of-major-iran-strikes-video"
+  },
+  {
+   "key": "8a2a7ea265",
+   "eventId": "8a2a7ea265",
+   "title": "Yemeni parties demand UN action after Houthi attack kills two in Taiz",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "YE"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Al Jazeera English"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-31T12:59:41Z",
+   "updated": "2026-12-31T12:59:41Z",
+   "url": "https://www.aljazeera.com/news/2026/12/31/yemeni-parties-demand-un-action-after-houthi-attack-kills-two-in-taiz?traffic_source=rss"
+  },
+  {
    "key": "58ea9080c1",
    "eventId": "58ea9080c1",
    "title": "Saudi Arabia stocks higher at close of trade; Tadawul All Share up 0.17%",
@@ -64,42 +166,6 @@
    "first": "2026-12-31T12:54:30Z",
    "updated": "2026-12-31T12:54:30Z",
    "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxONXhOQ0plOTRfQ21NczN1ZUJoNEhocHFNdU1jYWtOeGhnZTJBWW9Jb1hlS2FCdVhSQ2Zubi1IazFnLVBneEg1dmhLLXQwTlJfUXViMk5wQW9fSmF5LXZQZlJidzFUblpBTzF4SnVkci15X1lfa2UxcmRtTzZQekZoSUwtWFdEX1Vld2ZCa0hxaFNBclI5dnRjbW55cVd2Qi1yY2FXYWtNRDNkMFNXS1BUcFpJbWhhbm9QOEZOVnRVLWM4WnRU?oc=5"
-  },
-  {
-   "key": "8fbe865b33",
-   "eventId": "5c7039eef7",
-   "title": "Trump Said to Weigh Fresh Round of Major Iran Strikes",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "US",
-    "IL"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 12,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Bloomberg",
-     "BBC News"
-    ],
-    "outlets": 15,
-    "origins": 1,
-    "speaker": "Trump",
-    "independentCount": 12,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to Trump, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-31T00:00:00Z",
-   "updated": "2026-12-31T12:50:41Z",
-   "url": "https://www.bloomberg.com/news/videos/2026-12-31/trump-said-to-weigh-fresh-round-of-major-iran-strikes-video"
   },
   {
    "key": "9bc867fb22",
@@ -434,6 +500,36 @@
    "url": "https://www.ft.com/content/8926a9f4-670c-436a-afd2-c8eab8d94893?syn-25a6b1a6=1"
   },
   {
+   "key": "3dd6382924",
+   "eventId": "3dd6382924",
+   "title": "Hormuz attacks boosted the Gulf Coast's importance. Cuba attacks expose its vulnerability.",
+   "theatre": "hormuz",
+   "tag": "Conflict",
+   "countries": [],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Politico"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-31T12:00:00Z",
+   "updated": "2026-12-31T12:00:00Z",
+   "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQUXE1eGMtQ1d1ekpLSnBvYzdGVnpZRXdPVTNwOHd6ell0REowaUpEYkszd19VWlgtT2hkMVJyRVF0WkROekc0ejlselQ4VG5uMVNZOWxYX2xka2ZMUzNaYXlfYTZGVi1ERGxBbzJpQkZMSlUzblkwR2x1MHFnQzY0YUxuVlpNdw?oc=5"
+  },
+  {
    "key": "6d530905a8",
    "eventId": "6d530905a8",
    "title": "INTERVIEW - 580 Gaza patients died awaiting medical evacuation in 2026: Official",
@@ -566,73 +662,6 @@
    "first": "2026-12-31T10:57:27Z",
    "updated": "2026-12-31T11:34:13Z",
    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNcDlBNjNaa1R5WGJlRV9xU3M3bTcxLW9mdmdGSmVQaTBsdHEtcmVHLVp1UzBadmtJa1huWlduV0tWOW9qLXV2U2FETFJRZEV0VklPUGRoXzdUaG9pVkJ5MXQyN0hMSnZTVVREU2ZWUzVqaFJ2QWs5SHY0TEU3MmNtb1dMZi1YS0E2VjF4LW5sYmk2U2dibTYwdmlhZmNScFRXcDNXcmpuLWpFLXhFVmV5S3F3?oc=5"
-  },
-  {
-   "key": "f8c31eb022",
-   "eventId": "f8c31eb022",
-   "title": "US Said to Weigh Iran Strike, Chinese Car Ban Takes Effect, More",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "CN",
-    "IR",
-    "US"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Bloomberg"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "US",
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-31T11:25:03Z",
-   "updated": "2026-12-31T11:25:03Z",
-   "url": "https://www.bloomberg.com/news/audio/2026-12-31/us-said-to-weigh-iran-strike-chinese-car-ban-takes-effect-more"
-  },
-  {
-   "key": "6635e774e7",
-   "eventId": "6635e774e7",
-   "title": "Three civilians killed, 18 injured in drone attack in eastern Sudan",
-   "theatre": "sudan",
-   "tag": "Conflict",
-   "countries": [
-    "SD"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Peninsula"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-31T11:23:29Z",
-   "updated": "2026-12-31T11:23:29Z",
-   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNN2FQRENvdVFiSUNQRC10QWx3WTg4b2dqMmFfSXdoUWxKSmJ1eEFsbEVJUEJVbGxIZEpPZG5oOHgwZFgxWUYzSTVMamg0eVNyenFLNHhNRVRoVy1KcWhDMWVwOXQwTFJLOS1CUWJtS0JMdFFCY0N0Mkh2ejh6VDNTd21KaXFzTlNzOVJIemhCSVRJYjF0MGg3MzYtT19VSkZkellLZmFabV9vTHZZMjRMQ3IxUnNjZw?oc=5"
   },
   {
    "key": "0a7fe0258a",
@@ -962,40 +991,6 @@
    "first": "2026-12-31T04:03:00Z",
    "updated": "2026-12-31T04:03:00Z",
    "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOQ1pXVzVobUhtT0dEZEpPRzVKOE9uejN4UUNwb2EwTzdwRmkxWVdob2ozbXpINm5NVHFOUEdRODFmTDh2RkhqV1JPVmFoTUpGdGppSkdQSEJHQ3hRX2s5aHhwNm5LRlFzaC1obExrT0dpRGdzNm04X0FMTjFKaElhUUVoMnpteFB1RUlYX1kzZDVXYTdjY3drNml4aGlhVGdYdldxVGhFckFkQQ?oc=5"
-  },
-  {
-   "key": "3c7d8d7820",
-   "eventId": "3c7d8d7820",
-   "title": "Explosion heard in Saudi capital after aerial threat alert",
-   "theatre": "gulf",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "IR",
-    "US"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-31T01:23:09Z",
-   "updated": "2026-12-31T02:55:59Z",
-   "url": "https://gulfnews.com/world/gulf/saudi/explosion-heard-in-saudi-capital-after-aerial-threat-alert-1.500801111"
   }
  ]
 }
