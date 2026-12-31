@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-31T03:31:12Z",
+ "generated": "2026-12-31T03:46:47Z",
  "alerts": [
   {
    "key": "7f7b06d1e8",
@@ -32,40 +32,6 @@
    "first": "2026-12-31T03:24:29Z",
    "updated": "2026-12-31T03:24:29Z",
    "url": "https://www.aa.com.tr/en/middle-east/at-least-400-civilians-killed-in-israeli-strikes-on-residential-areas-in-iran-report/4176363"
-  },
-  {
-   "key": "ba6d27c8f6",
-   "eventId": "ba6d27c8f6",
-   "title": "Trump mulling new attacks on Iran: Axios and NYT",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Guardian",
-     "Arab News"
-    ],
-    "outlets": 3,
-    "origins": 0,
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 2 newsrooms"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-31T01:45:08Z",
-   "updated": "2026-12-31T03:10:22Z",
-   "url": "https://gulfnews.com/world/mena/trump-mulling-new-attacks-on-iran-axios-and-nyt-1.500801139"
   },
   {
    "key": "ef080015e1",
@@ -203,38 +169,37 @@
    "url": "https://www.bloomberg.com/news/articles/2026-12-31/china-s-lng-imports-set-for-eight-year-low-as-war-curbs-demand"
   },
   {
-   "key": "07ad34f669",
-   "eventId": "07ad34f669",
-   "title": "Drones hit hotel in eastern Sudan near Ethiopian border: security source",
-   "theatre": "sudan",
+   "key": "3cdfa5f49c",
+   "eventId": "3cdfa5f49c",
+   "title": "Oil prices rise more than 2% after fresh Houthi strikes on Riyadh",
+   "theatre": "redsea",
    "tag": "Conflict",
    "countries": [
-    "ET",
-    "SD"
+    "SA",
+    "YE"
    ],
-   "severity": 3,
+   "severity": 4,
    "evidence": {
     "status": "reported",
     "newsrooms": 1,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Arab News"
+     "Reuters"
     ],
     "outlets": 1,
-    "origins": 0,
-    "speaker": "security source",
+    "origins": 1,
     "independentCount": 1,
     "provenance": true,
     "contestChecked": true,
     "label": "One eligible newsroom"
    },
    "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-31T01:37:49Z",
-   "updated": "2026-12-31T01:37:49Z",
-   "url": "https://www.arabnews.com/world/drones-hit-hotel-in-eastern-sudan-near-ethiopian-border-security-source-3018361"
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-31T02:05:23Z",
+   "updated": "2026-12-31T02:05:23Z",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNMkF0elRIakw4V0NmeFFla2VLbmR5REJwSEl5RTVkem9jTDZvRUxRMUJaczZwNlE5TWhFUUFoNXpKam1hczNZQTlpS1JLWmg2NGgyU1JIcXUwRjJMeWNxTUN0bU5ld09UcERENTFmanNiRGM2TVljcTZCZ0cwUER3Y3h1SWFyOXRlYmlZclRxQUlSZC1jZks1NEJDQmU3dGdTNXBFb29ORUdaVmpjZGQxNDFKSQ?oc=5"
   },
   {
    "key": "459d193b8a",
@@ -1013,6 +978,39 @@
    "first": "2026-12-29T06:37:58Z",
    "updated": "2026-12-29T12:16:50Z",
    "url": "https://www.aljazeera.com/news/2026/12/29/qatari-gas-carrier-struck-by-unidentified-objects-in-strait-of-hormuz?traffic_source=rss"
+  },
+  {
+   "key": "75d6b773b7",
+   "eventId": "a4b4c48e77",
+   "title": "Indian seafarer’s death in Hormuz attack: Consulate in Dubai offers support to family",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "AE",
+    "IN"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-29T08:00:13Z",
+   "updated": "2026-12-29T08:00:13Z",
+   "url": "https://gulfnews.com/uae/indian-seafarers-death-in-hormuz-attack-consulate-in-dubai-offers-support-to-family-1.500799230"
   }
  ]
 }
