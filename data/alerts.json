@@ -1,18 +1,48 @@
 {
- "generated": "2026-12-31T11:01:09Z",
+ "generated": "2026-12-31T11:16:57Z",
  "alerts": [
   {
-   "key": "a328a1bc1b",
-   "eventId": "a328a1bc1b",
-   "title": "Iraq 5th among Turkiye’s export markets",
-   "theatre": "iraq",
-   "tag": "Markets",
+   "key": "756e0285a0",
+   "eventId": "c7a2b00d12",
+   "title": "Saudi Defenses Down Houthi Ballistic Missile Fired at Riyadh",
+   "theatre": "redsea",
+   "tag": "Conflict",
    "countries": [
-    "DE",
-    "GB",
-    "IQ",
-    "TR",
-    "US"
+    "SA",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Asharq Al-Awsat",
+     "Ynetnews"
+    ],
+    "outlets": 3,
+    "origins": 0,
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 2 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-30T15:27:10Z",
+   "updated": "2026-12-31T11:10:54Z",
+   "url": "https://english.aawsat.com/node/5358705"
+  },
+  {
+   "key": "d51b5fd0d4",
+   "eventId": "d51b5fd0d4",
+   "title": "UN Chief Guterres Renews Call for Release of 71 Staff Detained by Houthis in Yemen",
+   "theatre": "redsea",
+   "tag": "Politics",
+   "countries": [
+    "YE"
    ],
    "severity": 2,
    "evidence": {
@@ -21,7 +51,7 @@
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Shafaq News"
+     "Yemen Online"
     ],
     "outlets": 1,
     "origins": 0,
@@ -33,9 +63,110 @@
    "phase": "breaking",
    "reason": "breaking",
    "label": "",
-   "first": "2026-12-31T10:50:58Z",
-   "updated": "2026-12-31T10:50:58Z",
-   "url": "https://shafaq.com/en/Economy/Iraq-5th-among-Turkiye-s-export-markets"
+   "first": "2026-12-31T11:08:43Z",
+   "updated": "2026-12-31T11:08:43Z",
+   "url": "https://yemenonline.info/special-reports/15108"
+  },
+  {
+   "key": "19f65ede70",
+   "eventId": "19f65ede70",
+   "title": "Oil rises as Trump considers new strikes on Iran",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Financial Times"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-31T11:04:37Z",
+   "updated": "2026-12-31T11:04:37Z",
+   "url": "https://www.ft.com/content/8926a9f4-670c-436a-afd2-c8eab8d94893"
+  },
+  {
+   "key": "ad96e91b04",
+   "eventId": "ad96e91b04",
+   "title": "Turkey wants US to end sanctions 'as soon as possible'",
+   "theatre": "turkey",
+   "tag": "Sanctions",
+   "countries": [
+    "RU",
+    "TR",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The New Arab"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-31T10:58:37Z",
+   "updated": "2026-12-31T10:58:37Z",
+   "url": "https://www.newarab.com/news/turkey-wants-us-end-sanctions-soon-possible"
+  },
+  {
+   "key": "3d56ff0483",
+   "eventId": "3d56ff0483",
+   "title": "Araghchi Warns Iran Is More Ready For War Than Ever Before",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 1,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Kurdistan24",
+     "Jordan News"
+    ],
+    "outlets": 3,
+    "origins": 0,
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Reported by 2 newsrooms · unconfirmed"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-31T10:02:11Z",
+   "updated": "2026-12-31T10:49:32Z",
+   "url": "https://www.kurdistan24.net/en/story/964128/araghchi-warns-iran-is-more-ready-for-war-than-ever-before"
   },
   {
    "key": "eb07bf4d1d",
@@ -67,6 +198,40 @@
    "first": "2026-12-31T10:47:53Z",
    "updated": "2026-12-31T10:47:53Z",
    "url": "https://www.iranintl.com/en/202612317483"
+  },
+  {
+   "key": "9cbc833b56",
+   "eventId": "9cbc833b56",
+   "title": "'Locked and loaded to confront aggression': Araghchi warns US against striking Iran",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Jerusalem Post",
+     "Gulf News"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 2 newsrooms"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-31T09:48:38Z",
+   "updated": "2026-12-31T10:47:34Z",
+   "url": "https://www.jpost.com/middle-east/iran-news/article-919928"
   },
   {
    "key": "0a7fe0258a",
@@ -102,37 +267,6 @@
    "url": "https://www.jordannews.jo/Section-20/Middle%20East/Iran-Says-13-Oil-Tankers-Caught-Fire-After-Hitting-Sea-Mines-60683"
   },
   {
-   "key": "06f20a974e",
-   "eventId": "06f20a974e",
-   "title": "Israel Cannot Afford To Leave Swaida Out Of A Syria Deal - Report",
-   "theatre": "lebanon",
-   "tag": "Markets",
-   "countries": [
-    "IL",
-    "SY"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 0,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "No independent reporting"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-31T10:46:21Z",
-   "updated": "2026-12-31T10:46:21Z",
-   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQWnVvUktRTDVmLWRORGRkZDFjT2k5cHY0N25yM3ZCLWVId2VtbzNtbFhGSzVKR3dob2R5VHBlQk1TZTViRFdyOFk4NXZxdS00Y0hsNjdQbEsxSXRPaF9ZWGJZeTFjLTZpVUxXYlV1RGZOX2kzd2xETTltdF9jdGtoSjJ1SGpIeFhyRll6anEzOFd6anktbmRLU1pGcjZZeEkzWnc0cVFka0NJXzJPdy1nSmxDeWxaQVE?oc=5"
-  },
-  {
    "key": "bdfc6f5e80",
    "eventId": "49022df74d",
    "title": "Trump Weighs Fresh Round of Major Strikes on Iran, NYT Says",
@@ -146,17 +280,17 @@
    "severity": 4,
    "evidence": {
     "status": "attributed",
-    "newsrooms": 7,
+    "newsrooms": 6,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Bloomberg",
      "Al Jazeera English"
     ],
-    "outlets": 8,
+    "outlets": 7,
     "origins": 1,
     "speaker": "NYT",
-    "independentCount": 7,
+    "independentCount": 6,
     "provenance": true,
     "contestChecked": true,
     "label": "Attributed to NYT, not independently confirmed"
@@ -234,37 +368,37 @@
    "url": "https://www.bloomberg.com/news/audio/2026-12-31/bloomberg-daybreak-us-reportedly-weighs-iran-strikes-podcast"
   },
   {
-   "key": "a11c940dcc",
-   "eventId": "a11c940dcc",
-   "title": "KSA: Coalition: Air defence intercepts and destroys ballistic missile launched by the terrorist Houthi militia towards Riyadh region",
-   "theatre": "redsea",
-   "tag": "Conflict",
+   "key": "a9f480d01b",
+   "eventId": "a9f480d01b",
+   "title": "Foreign minister meets Saudi Human Rights Commission chief",
+   "theatre": "gulf",
+   "tag": "Politics",
    "countries": [
-    "SA",
-    "YE"
+    "EG",
+    "SA"
    ],
-   "severity": 4,
+   "severity": 2,
    "evidence": {
     "status": "reported",
     "newsrooms": 1,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Gulf Daily News (Bahrain)"
+     "Egypt Independent"
     ],
-    "outlets": 2,
+    "outlets": 1,
     "origins": 0,
     "independentCount": 1,
     "provenance": true,
     "contestChecked": true,
     "label": "One eligible newsroom"
    },
-   "phase": "sustained",
-   "reason": "severity",
+   "phase": "breaking",
+   "reason": "breaking",
    "label": "",
-   "first": "2026-12-31T07:15:00Z",
-   "updated": "2026-12-31T10:31:01Z",
-   "url": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxOUW4wV05pOHpqc0RNTFZIc0xNZ0xDYzhFVktMZ2RQRjRadVR5eXU3QUw1M3FUc3VIWHZhWER3X3VnV2l4a1h2Z0xldWFyZmZnNkUwS25nRVk4VlQwSThkOEo5dk9STzNTTlVDYk9qalktc3hGRVRvZWVHakMtNFBwdGVmaUxYR21SUkNGWVFmOW9TcHBmb25ybm9UZlF3aUNCVmNNeFluNG5tdEgtem40SE1kbm5NS0EtdzhnX1JPUzM0ZkgxMzFLN2YxT2VyWmRORk5iTXlhY1RjNl92Zy1IX1FzZEE3aXoyM09WVkdaajM0REhJeGpzaEFRQnI?oc=5"
+   "first": "2026-12-31T10:31:49Z",
+   "updated": "2026-12-31T10:31:49Z",
+   "url": "https://www.egyptindependent.com/foreign-minister-meets-saudi-human-rights-commission-chief/"
   },
   {
    "key": "7d25ed24d5",
@@ -331,40 +465,6 @@
    "first": "2026-12-31T06:37:19Z",
    "updated": "2026-12-31T10:24:55Z",
    "url": "https://www.arabnews.com/middle-east/iran-fire-breaks-out-in-7-tankers-after-colliding-with-naval-mines-in-the-strait-of-hormuz-3018371"
-  },
-  {
-   "key": "756e0285a0",
-   "eventId": "c7a2b00d12",
-   "title": "Saudi Defenses Down Houthi Ballistic Missile Fired at Riyadh",
-   "theatre": "gulf",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Asharq Al-Awsat",
-     "Ynetnews"
-    ],
-    "outlets": 3,
-    "origins": 0,
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 2 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-30T15:27:10Z",
-   "updated": "2026-12-31T10:18:59Z",
-   "url": "https://english.aawsat.com/node/5358705"
   },
   {
    "key": "cf1e9e120a",
@@ -466,6 +566,40 @@
    "url": "https://www.egyptindependent.com/egyptair-reports-false-bomb-threat-against-flight-bound-for-new-york/"
   },
   {
+   "key": "3c490f5b8a",
+   "eventId": "63d80cffde",
+   "title": "Lebanese army finds no weapons on bus struck by Israel",
+   "theatre": "lebanon",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "LB",
+    "LY"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The New Arab"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-31T10:08:07Z",
+   "updated": "2026-12-31T10:08:07Z",
+   "url": "https://www.newarab.com/news/lebanese-army-finds-no-weapons-bus-struck-israel"
+  },
+  {
    "key": "39efb7565d",
    "eventId": "39efb7565d",
    "title": "Turkey says US must lift sanctions, restrictions after removal of S-400 systems",
@@ -518,10 +652,10 @@
     "official": false,
     "confirmers": [
      "Al Jazeera English",
-     "Reuters"
+     "Asharq Al-Awsat"
     ],
-    "outlets": 7,
-    "origins": 1,
+    "outlets": 6,
+    "origins": 0,
     "independentCount": 4,
     "provenance": true,
     "contestChecked": true,
@@ -861,140 +995,6 @@
    "first": "2026-12-30T20:24:49Z",
    "updated": "2026-12-31T05:50:08Z",
    "url": "https://en.mehrnews.com/news/250497/Another-tanker-hits-a-naval-mine-explodes-Iran-Navy"
-  },
-  {
-   "key": "00f2736698",
-   "eventId": "00f2736698",
-   "title": "Oil prices rise more than 2% after fresh Houthi strikes on Riyadh",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Zawya"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-31T04:03:00Z",
-   "updated": "2026-12-31T04:03:00Z",
-   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOQ1pXVzVobUhtT0dEZEpPRzVKOE9uejN4UUNwb2EwTzdwRmkxWVdob2ozbXpINm5NVHFOUEdRODFmTDh2RkhqV1JPVmFoTUpGdGppSkdQSEJHQ3hRX2s5aHhwNm5LRlFzaC1obExrT0dpRGdzNm04X0FMTjFKaElhUUVoMnpteFB1RUlYX1kzZDVXYTdjY3drNml4aGlhVGdYdldxVGhFckFkQQ?oc=5"
-  },
-  {
-   "key": "3c7d8d7820",
-   "eventId": "3c7d8d7820",
-   "title": "Explosion heard in Saudi capital after aerial threat alert",
-   "theatre": "gulf",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "IR",
-    "US"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-31T01:23:09Z",
-   "updated": "2026-12-31T02:55:59Z",
-   "url": "https://gulfnews.com/world/gulf/saudi/explosion-heard-in-saudi-capital-after-aerial-threat-alert-1.500801111"
-  },
-  {
-   "key": "d61acc28fa",
-   "eventId": "d61acc28fa",
-   "title": "Iran releases AI video depicting Trump's assassination",
-   "theatre": "iran",
-   "tag": "Other",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Ynetnews"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-31T02:38:38Z",
-   "updated": "2026-12-31T02:38:38Z",
-   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBHMkNId3VZWXlpVW43S3JjRThQSS1naFJaTk1vcW1abjdVdFEwalhTS01oYi1LRE90YzJiZ2RMbFBCcmpGdGM2czJuUzg3WkxMcjZKRVFB?oc=5"
-  },
-  {
-   "key": "49d4f4c27d",
-   "eventId": "49d4f4c27d",
-   "title": "IRGC-linked Tasnim shares AI-generated video of Trump assassination as revenge for Soleimani",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "IR",
-    "US"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Jerusalem Post"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-30T23:14:11Z",
-   "updated": "2026-12-30T23:14:11Z",
-   "url": "https://www.jpost.com/middle-east/iran-news/article-919882"
   }
  ]
 }
