@@ -1,23 +1,23 @@
 {
- "generated": "2026-12-31T06:46:22Z",
+ "generated": "2026-12-31T07:01:32Z",
  "alerts": [
   {
-   "key": "f2f0a9cd8c",
-   "eventId": "f2f0a9cd8c",
-   "title": "Iran: Fire breaks out in 7 tankers after colliding with naval mines in the Strait of Hormuz",
-   "theatre": "hormuz",
-   "tag": "Shipping",
+   "key": "46381f7c54",
+   "eventId": "46381f7c54",
+   "title": "Lebanon Central Bank: GDP Contracted 8% in 2026",
+   "theatre": "lebanon",
+   "tag": "Markets",
    "countries": [
-    "IR"
+    "LB"
    ],
-   "severity": 3,
+   "severity": 2,
    "evidence": {
     "status": "reported",
     "newsrooms": 1,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Arab News"
+     "Asharq Al-Awsat"
     ],
     "outlets": 1,
     "origins": 0,
@@ -29,9 +29,105 @@
    "phase": "breaking",
    "reason": "breaking",
    "label": "",
+   "first": "2026-12-31T06:55:07Z",
+   "updated": "2026-12-31T06:55:07Z",
+   "url": "https://english.aawsat.com/node/5358730"
+  },
+  {
+   "key": "e601f97a86",
+   "eventId": "e601f97a86",
+   "title": "23 dead as tour bus plunges off road in eastern Turkiye",
+   "theatre": "turkey",
+   "tag": "Conflict",
+   "countries": [
+    "TR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Arab News",
+     "Gulf News"
+    ],
+    "outlets": 3,
+    "origins": 0,
+    "independentCount": 3,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 3 newsrooms"
+   },
+   "phase": "developing",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-31T05:54:47Z",
+   "updated": "2026-12-31T06:54:24Z",
+   "url": "https://www.arabnews.com/middle-east/23-dead-as-tour-bus-plunges-off-road-in-eastern-turkiye-3018369"
+  },
+  {
+   "key": "f2f0a9cd8c",
+   "eventId": "f2f0a9cd8c",
+   "title": "Iran: Fire breaks out in 7 tankers after colliding with naval mines in the Strait of Hormuz",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Arab News"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "developing",
+   "reason": "severity",
+   "label": "Shipping and energy",
    "first": "2026-12-31T06:44:26Z",
-   "updated": "2026-12-31T06:44:26Z",
+   "updated": "2026-12-31T06:49:21Z",
    "url": "https://www.arabnews.com/middle-east/iran-fire-breaks-out-in-7-tankers-after-colliding-with-naval-mines-in-the-strait-of-hormuz-3018371"
+  },
+  {
+   "key": "7f7b06d1e8",
+   "eventId": "7f7b06d1e8",
+   "title": "At least 400 Iranian civilians killed in IDF strikes during war with Iran, NYT reveals - report",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "IR"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 0,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "No independent reporting"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-31T03:24:29Z",
+   "updated": "2026-12-31T06:48:12Z",
+   "url": "https://www.jpost.com/middle-east/iran-news/article-919895"
   },
   {
    "key": "6a48fff25b",
@@ -98,37 +194,37 @@
    "url": "https://shafaq.com/en/Economy/Basrah-crude-prices-stall-for-week"
   },
   {
-   "key": "e601f97a86",
-   "eventId": "e601f97a86",
-   "title": "23 dead as tour bus plunges off road in eastern Turkiye",
-   "theatre": "turkey",
-   "tag": "Conflict",
+   "key": "a2baa04b5c",
+   "eventId": "a2baa04b5c",
+   "title": "Iranian military: '7 tankers hit mines in Hormuz area overnight'",
+   "theatre": "hormuz",
+   "tag": "Shipping",
    "countries": [
-    "TR"
+    "IR"
    ],
    "severity": 4,
    "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
+    "status": "reported",
+    "newsrooms": 1,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Arab News",
-     "Hurriyet Daily News"
+     "Ynetnews"
     ],
-    "outlets": 2,
+    "outlets": 1,
     "origins": 0,
-    "independentCount": 2,
+    "speaker": "Iranian military",
+    "independentCount": 1,
     "provenance": true,
     "contestChecked": true,
-    "label": "Corroborated by 2 newsrooms"
+    "label": "One eligible newsroom"
    },
-   "phase": "developing",
+   "phase": "breaking",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-31T05:54:47Z",
-   "updated": "2026-12-31T06:36:07Z",
-   "url": "https://www.arabnews.com/middle-east/23-dead-as-tour-bus-plunges-off-road-in-eastern-turkiye-3018369"
+   "first": "2026-12-31T06:37:19Z",
+   "updated": "2026-12-31T06:37:19Z",
+   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5kemdZaUFvWk5yQ0hjQ0l6emZGQmFvNUZkMVBrUkt0cmV6a29qSnFoQW0tMnFfZlRWNHlGcFg0X2tMX3lWT01kVnB0THRLZXJ4UEVRWg?oc=5"
   },
   {
    "key": "322c120446",
@@ -263,6 +359,39 @@
    "first": "2026-12-31T06:06:35Z",
    "updated": "2026-12-31T06:06:35Z",
    "url": "https://www.ft.com/content/8926a9f4-670c-436a-afd2-c8eab8d94893"
+  },
+  {
+   "key": "b6c770c654",
+   "eventId": "b6c770c654",
+   "title": "Tour bus accident kills 23 and injures dozens in Turkey",
+   "theatre": "turkey",
+   "tag": "Humanitarian",
+   "countries": [
+    "TR"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The National",
+     "Reuters"
+    ],
+    "outlets": 2,
+    "origins": 1,
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 2 newsrooms"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-31T05:59:06Z",
+   "updated": "2026-12-31T06:03:19Z",
+   "url": "https://www.thenationalnews.com/news/mena/2026/12/31/turkey-crash-23-killed-and-dozens-injured-as-tour-bus-plunges-off-a-cliff/"
   },
   {
    "key": "019bc2fac4",
@@ -563,40 +692,6 @@
    "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOVU54amZDNF9ZTDJtSmZ1M21BV0tCUFN4RVRQTXFKS0VFZHYtd0QzZGNpWjh6NlZzQmw5ejFCVExvanJzSUF5cFNlOWI4NGp6MW5vd0p6eTdQY3lha2IzQW5Wb0kxaEtoNEhpWU9YdTUtZ3gyb1N5cVhXc2F3WUhuWHMybTk3TS1HR0FGLVBvZGZaRzhsZk5N?oc=5"
   },
   {
-   "key": "0923fdc309",
-   "eventId": "0923fdc309",
-   "title": "Iran holds funerals for two scientists it claims Israel assassinated",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "IR",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The National"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Claim, not confirmed"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-31T04:55:00Z",
-   "updated": "2026-12-31T04:55:00Z",
-   "url": "https://www.thenationalnews.com/news/gulf/2026/12/31/iran-holds-funerals-for-two-scientists-it-claims-israel-assassinated/"
-  },
-  {
    "key": "bdfc6f5e80",
    "eventId": "bdfc6f5e80",
    "title": "Trump Weighs Fresh Round of Major Strikes on Iran, NYT Says",
@@ -664,38 +759,6 @@
    "first": "2026-12-31T04:03:00Z",
    "updated": "2026-12-31T04:03:00Z",
    "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOQ1pXVzVobUhtT0dEZEpPRzVKOE9uejN4UUNwb2EwTzdwRmkxWVdob2ozbXpINm5NVHFOUEdRODFmTDh2RkhqV1JPVmFoTUpGdGppSkdQSEJHQ3hRX2s5aHhwNm5LRlFzaC1obExrT0dpRGdzNm04X0FMTjFKaElhUUVoMnpteFB1RUlYX1kzZDVXYTdjY3drNml4aGlhVGdYdldxVGhFckFkQQ?oc=5"
-  },
-  {
-   "key": "7f7b06d1e8",
-   "eventId": "7f7b06d1e8",
-   "title": "At least 400 civilians killed in Israeli strikes on residential areas in Iran: Report",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "IR"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "State media only",
-    "contestChecked": true,
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-31T03:24:29Z",
-   "updated": "2026-12-31T03:24:29Z",
-   "url": "https://www.aa.com.tr/en/middle-east/at-least-400-civilians-killed-in-israeli-strikes-on-residential-areas-in-iran-report/4176363"
   },
   {
    "key": "d61acc28fa",
@@ -835,31 +898,31 @@
    "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQOVF1VjB6Skp6NGtCUVhWZ0NkQ3NqZmxVYkNpYUVXb1dGNGUxM1MwcnllcXc1cHRFSkpIbkcyWGtpMkRjc2x2NDh0bEE3NVFYQ1BhYmZ1cVl1LU00cjFjQ1hqS1FRbUxZZTc5NTdvQTlxalRYOEpBdlVLZHdMXzVTUmtCQ2hoaXQtMVlQVGo4Y1lpdEpMR08yeWNfYkNZVnBsa1pWTXpkVHNhWHFzYVQwYmhWZ2JoTFBNcFUyZjln?oc=5"
   },
   {
-   "key": "f13200be87",
+   "key": "1c2cf2180d",
    "eventId": "8928dca48f",
    "title": "Yemen’s Houthis claim attacks on Saudi ports, airport and power station",
    "theatre": "redsea",
    "tag": "Conflict",
    "countries": [
-    "IR",
     "SA",
     "YE",
+    "IR",
     "GB"
    ],
    "severity": 3,
    "evidence": {
     "status": "claimed",
-    "newsrooms": 2,
+    "newsrooms": 3,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "The Guardian",
-     "Hurriyet Daily News"
+     "Yemen Online"
     ],
-    "outlets": 2,
+    "outlets": 3,
     "origins": 0,
     "speaker": "Yemen’s Houthis",
-    "independentCount": 2,
+    "independentCount": 3,
     "provenance": true,
     "contestChecked": true,
     "label": "Claim, not confirmed"
@@ -867,7 +930,7 @@
    "phase": "sustained",
    "reason": "material",
    "label": "GCC security",
-   "first": "2026-12-30T18:43:00Z",
+   "first": "2026-12-30T11:18:13Z",
    "updated": "2026-12-30T22:30:00Z",
    "url": "https://www.theguardian.com/world/2026/dec/30/yemens-houthis-attack-saudi-ports-airport-and-power-station"
   },
@@ -936,74 +999,6 @@
    "first": "2026-12-30T22:03:02Z",
    "updated": "2026-12-30T22:03:02Z",
    "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNOEo1OGtINFJldU5uajZiblNETkQ1akRleTQyRXRNWHNSMTdjdGp0Mks1RXpkRU5ibkhfTWFmSGdOUk10NjdDU05YVUZBalJJNDJ1OTByQXpLRGhNeERVM3VNT0l6RDZSUkFuRGdsOVBRNkVWUlp6S3htZGlaUXgwLU13b1hudDAxZUJCWVJfNkFYeXV3WUhzUmZyVWZhNXBJVGpHWTNjNmJKYU1fLWR1Mjl5cVJoQUk?oc=5"
-  },
-  {
-   "key": "79cd1b9fe0",
-   "eventId": "bf0c76bd72",
-   "title": "Somali pirates hijack a fishing vessel as piracy resurges",
-   "theatre": "nile",
-   "tag": "Shipping",
-   "countries": [
-    "SO",
-    "IN"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Associated Press"
-    ],
-    "outlets": 2,
-    "origins": 1,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-30T19:24:00Z",
-   "updated": "2026-12-30T19:28:51Z",
-   "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBGNXJLaWxIZFNlcUc2Q3ZJanBLUS1GVVQyb2gzSTRNbk5TV2FtbmRaRU9rUFloM093SHRSVkZ0azF1LW5rbk9MckNMaWRfYVZ1WGpUWWtzazlVaGdtX3hfUmVRUTlqZ3NVLVhFYUd4OXFjX0tmVVhGWFR6aDczR1E?oc=5"
-  },
-  {
-   "key": "16eaaea256",
-   "eventId": "b588991e13",
-   "title": "Vehicle Carrier Ablaze After Attack Off UAE Coast",
-   "theatre": "hormuz",
-   "tag": "Conflict",
-   "countries": [
-    "AE",
-    "GB",
-    "OM"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 4,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "gCaptain",
-     "Jordan News"
-    ],
-    "outlets": 4,
-    "origins": 0,
-    "independentCount": 4,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 4 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-30T11:39:00Z",
-   "updated": "2026-12-30T19:24:41Z",
-   "url": "https://gcaptain.com/vehicle-carrier-ablaze-after-attack-off-uae-coast/"
   }
  ]
 }
