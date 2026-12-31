@@ -29,9 +29,46 @@
       ${unknown.length?`<p>Unresolved · ${esc(unknown.join(", "))}</p>`:""}`:""}
       <p class="note">Matching figures do not establish independent reporting or loss of fleet capacity.</p></details>`;
   }
-  function render(id, snapshot, short, now=Date.now()){
+  function review(id,feed,d,short,now){
+    const p=d?.profiles?.[id], age=now-Date.parse(feed?.updated);
+    if(!p||d.version!==1||d.paused||!feed||feed.curatedOnly||feed.moderationRevision||feed.heldTitleKeys?.length||
+       feed.coverage?.servedStale||feed.updated!==d.updated||!(age>=0&&age<=108e5))return "";
+    const events=new Map(feed.events.map(e=>[e.eventId,e]));
+    for(const [k,r] of Object.entries(d.refs)){
+      const e=events.get(k);
+      if(!e||!e.digestEligible||e.offTheatre||e.contested||e.evidence?.status!=="confirmed"||
+         !e.evidence.contestChecked||!e.evidence.provenance||e.theatre!==r.theatre||e.newFactAt!==r.at||
+         e.evidenceRevision!==r.evidenceRevision||e.materialRevision!==r.revision)return "";
+      let n=2166136261;
+      for(const ch of e.title)n=Math.imul(n^ch.codePointAt(0),16777619)>>>0;
+      if(n!==r.titleKey)return "";
+    }
+    const sources=keys=>keys.map(k=>{
+      const e=events.get(k),r=d.refs[k];
+      if(!e||!r||!/^[A-Za-z0-9_-]{1,40}$/.test(k))return "";
+      return `<p><a href="#wires/story/${k}">${esc(e.title)}</a> · ${date(r.at)} · ${esc(r.basis)}</p>`;
+    }).join("");
+    const day=d.days.at(-1);
+    return `<h3>Evidence review · ${p.cases.filter(c=>c.supporting.length+c.contrary.length).length} of ${p.cases.length} with matches</h3>
+      <p class="note">${esc(d.updated.slice(0,16).replace("T"," "))} UTC · 72h headline screen${d.partial?" · partial coverage":""}. Matches are leads. Gaps are unknown. No score impact.</p>
+      ${p.cases.map((c,i)=>`<details><summary id="sd-evidence-${i}">${esc(c.statement)} · ${esc(c.state)}</summary>
+      <p><b>Supporting · ${c.supporting.length}</b></p>${sources(c.supporting)}
+      <p><b>Contrary · ${c.contrary.length}</b></p>${sources(c.contrary)}
+      <p><b>Next check</b> · ${esc(c.test)}</p>
+      ${c.history.slice(-5).reverse().map(h=>`<p class="note">${esc(h.at.slice(0,16).replace("T"," "))} UTC · ${esc(h.why)} · ${esc(h.forCount)} supporting / ${esc(h.againstCount)} contrary</p>`).join("")}</details>`).join("")}
+      ${p.candidate?"<p>Follow-up · Is this an isolated event?</p>"+sources([p.candidate]):""}
+      <details><summary id="sd-pairs">Cross-theatre checks · ${p.links.filter(l=>l.here.length&&l.there.length).length} paired</summary>
+      <p class="note">Concurrent topics do not establish causation.</p>
+      ${p.links.filter(l=>/^[a-z]+$/.test(l.to)).map(l=>`<p><a href="#theatres/${l.to}">${esc(short(l.to))}</a> · ${esc(l.label)} · ${l.here.length&&l.there.length?"Both sides observed":"Incomplete"}</p>${sources(l.here.concat(l.there))}`).join("")}</details>
+      <details><summary id="sd-daily">Regional brief · ${esc(day.active)} hypotheses with matches · ${esc(day.mixed)} mixed</summary>
+      <p class="note">Latest sample per Dubai day across all theatres. Only confirmed events passing the source, timing and wording checks qualify.</p>
+      ${d.days.slice().reverse().map(x=>`<p>${esc(x.date)} · ${esc(x.eligible)} of ${esc(x.reviewed)} events eligible · ${esc(x.active)} hypotheses with matches · ${esc(x.mixed)} mixed</p>`).join("")}</details>`;
+  }
+  function render(id, snapshot, short, now=Date.now(),feed,ledger){
+    let block="";
+    try{block=review(id,feed,ledger,short,now)}catch{}
     const d=snapshot?.strategy, p=d?.profiles?.[id];
-    if(!p || d.version!==1)return "";
+    if(!p || d.version!==1)return block?`<section class="sd" aria-label="Strategic analysis"><h3>Strategic analysis</h3>${block}</section>`:"";
     const age=now-Date.parse(d.updated), live=d.fresh && age>=0 && age<=108e5;
     const count=n=>live && Number.isInteger(n)?` · ${n} topic ${n===1?"match":"matches"}`:"";
     const cases=p.cases.map((c,i)=>`<details><summary id="sd-case-${i}">${esc(c.name)}${count(c.leads)}</summary>
@@ -44,7 +81,7 @@
     const posts=p.posts.filter(([h,n])=>/^\w{1,15}$/.test(h)&&/^\d{18,20}$/.test(n))
         .map(([h,n])=>external("https://x.com/"+h+"/status/"+n,"@"+h)).join(" · ");
     return `<section class="sd" aria-label="Strategic analysis"><h3>Strategic analysis</h3>
-      <p class="note">Research only · no score impact</p>
+      <p class="note">Research only · no score impact</p>${block}
       ${id==="hormuz"?capacity(snapshot.capacityComparison,now)+source(d.record,live):""}
       ${cases?"<h3>Competing explanations</h3>":""}
       <p class="note">${live?`72h headline matches · ${esc(d.updated.slice(0,16).replace("T"," "))} UTC${d.partial?" · partial coverage":""}. Each event counts once per topic. Matches can overlap and do not confirm a theory.`:"Current headline matches unavailable."}</p>

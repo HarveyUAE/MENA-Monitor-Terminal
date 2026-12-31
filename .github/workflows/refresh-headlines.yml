@@ -6,6 +6,8 @@ on:
   push:
     branches: [main]
     paths:
+      - scripts/hypothesis_engine.py
+      - scripts/hypothesis_rules.py
       - scripts/fetch_feeds.py
       - scripts/source_recovery.py
       - scripts/claims.py
@@ -206,6 +208,11 @@ jobs:
         env:
           MENA_HELD_NEWS_URLS: ${{ secrets.MENA_HELD_NEWS_URLS }}
         run: python scripts/ai_modes.py
+      - name: Review theatre evidence
+        continue-on-error: true
+        env:
+          MENA_HELD_NEWS_URLS: ${{ secrets.MENA_HELD_NEWS_URLS }}
+        run: python scripts/hypothesis_engine.py
       - name: Publish headlines and desk data
         env:
           MENA_HELD_NEWS_URLS: ${{ secrets.MENA_HELD_NEWS_URLS }}
@@ -219,6 +226,7 @@ jobs:
           python scripts/country_week.py || { echo "::warning::The past week by country was not written."; rm -f data/country-week.json; }   # for the same reason
           git add -A -- data/country-week.json 2>/dev/null || true
           git add data/feed.json data/desk.json data/wire-archive.json feed.xml
+          if [ -f data/hypotheses.json ]; then git add data/hypotheses.json; fi
           git add data/market-quotes.json
           git add -A -- data/financial-records.json 2>/dev/null || true
           git add -A -- data/issuer-coverage.json 2>/dev/null || true
