@@ -1,94 +1,81 @@
 {
  "version": 1,
- "generatedAt": "2026-12-31T08:30:38Z",
- "expiresAt": "2026-12-31T11:30:38Z",
+ "generatedAt": "2026-12-31T10:30:35Z",
+ "expiresAt": "2026-12-31T13:30:35Z",
  "model": "openai/gpt-6-luna",
  "cards": {
   "watch": {
-   "headline": "Hormuz mine claims and Beirut roadblocks sustain regional security risks",
+   "headline": "Iran-US warning and Lebanon strike keep escalation risk regional",
    "what": {
-    "text": "Iran says 13 ships hit mines near Hormuz; Anadolu Agency reports Hezbollah supporters blocked roads in Beirut amid protests over an explosives case.",
+    "text": "Khaleej Times reported Iran warned a new US attack would threaten the region; The Defense Post reported Israel said a bus it struck in Tripoli carried Hezbollah arms.",
     "refs": [
-     0,
-     2
+     1,
+     0
     ]
    },
    "why": {
-    "text": "If the Hormuz claims are confirmed and Beirut disruptions persist, maritime security concerns could compound regional tensions and complicate efforts to contain escalation.",
+    "text": "If Iran’s warning is followed by further action and the Lebanon strike prompts retaliation, security pressure could spread across the Gulf and Levant.",
     "refs": [
-     0,
-     2
+     1,
+     0
     ]
    },
    "watch": {
-    "text": "Further verified vessel-damage reports or shipping notices would test whether Hormuz risk is sustained; a UNIFIL mandate decision would signal any shift in Lebanon’s security framework.",
+    "text": "Further official statements from Iran, Israel or Lebanon on the warning and Tripoli strike would test whether tensions remain contained.",
     "refs": [
-     4,
-     3
+     1,
+     0
     ]
    }
   },
   "markets": {
-   "headline": "Tunisia investment inflows rise as Lebanon reports economic contraction",
+   "headline": "Hormuz mine claims and strike concerns add to energy-market sensitivity",
    "what": {
-    "text": "African Manager reports Tunisia’s foreign-investment inflows rose 15.8% in 2026; Asharq Al-Awsat says Lebanon’s central bank reported GDP contracted 8%.",
+    "text": "L’Orient Today reported Iran said 13 ships hit mines near Hormuz over two nights; OilPrice reported oil prices jumped 5.7% as Trump weighed new strikes.",
     "refs": [
-     1,
-     5
+     3,
+     2
     ]
    },
    "why": {
-    "text": "If Tunisia’s inflows are sustained, they could support external financing and investment; Lebanon’s contraction could weigh on revenue and sovereign-financing capacity.",
+    "text": "If shipping disruption continues, freight and insurance costs could rise, while energy prices may remain sensitive to security developments.",
     "refs": [
-     1,
-     5
+     3,
+     2
     ]
    },
    "watch": {
-    "text": "The next reported Tunisia investment-inflow update and Lebanon central-bank growth release would test whether the contrast persists.",
+    "text": "A further Iranian official count of affected ships or a new shipping incident notice would test whether the reported disruption is continuing.",
     "refs": [
-     1,
-     5
+     3
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://www.arabnews.com/middle-east/iran-says-13-ships-hit-mines-near-hormuz-over-past-two-nights-3018371",
+   "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFA1OU9pNjRGMm1JaS1jU05VTlBYamk3MHRlYi1Sc3IyRjF2RkF6b1BsZmw5VUJFX01jQk5mTEpueUZQNlJ0Yjh2Vk4xMVBldm1JU1JlM2oyS2MwSlFJTC1JeUNIeFRXd1J1MzMwTGw0bDJpa1E?oc=5",
+   "title": "Israel Strikes Bus in Lebanon’s Tripoli, Says It Carried Hezbollah Arms",
+   "publisher": "The Defense Post (via Google News)",
+   "publishedAt": "2026-12-31T10:11:27Z"
+  },
+  {
+   "url": "https://www.khaleejtimes.com/world/mena/iran-new-us-attack-threaten-whole-region",
+   "title": "Iran says new US attack would threaten whole region",
+   "publisher": "Khaleej Times",
+   "publishedAt": "2026-12-31T10:00:59Z"
+  },
+  {
+   "url": "https://oilprice.com/Latest-Energy-News/World-News/Oil-Prices-Jump-45-as-Trump-Weighs-New-Iran-Strikes.html",
+   "title": "Oil Prices Jump 5.7% as Trump Weighs New Iran Strikes",
+   "publisher": "OilPrice",
+   "publishedAt": "2026-12-31T09:28:00Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPbXMzUnhsaURnclB1Z0d6UGpoblNPWDlSM3QycUtFNXNfQlAtOFpSMVVaVy1uVWh6VnlrSHdwNDExMXVqTFVHWTVFNVFYMUdFcUV0ZkhSdmJSWlU2T2RfQUhjSEtjbE12M2R2dkhFNXd3OFVsQzZaUEpVRGRiOWJjdVJuN2FTOE92bmtHNVh4dDBuM1RGdklFeGhwS3BHcXZQdjZiaVAzX05zYjBVY2V6UWJqSmI?oc=5",
    "title": "Iran says 13 ships hit mines near Hormuz over past two nights",
-   "publisher": "Arab News",
-   "publishedAt": "2026-12-31T08:12:21Z"
-  },
-  {
-   "url": "https://en.africanmanager.com/renewed-confidence-foreign-investment-inflows-into-tunisia-rise-15-8-in-2026/",
-   "title": "Renewed Confidence: Foreign Investment inflows into Tunisia rise 15.8% in 2026",
-   "publisher": "African Manager",
-   "publishedAt": "2026-12-31T08:08:25Z"
-  },
-  {
-   "url": "https://www.aa.com.tr/en/middle-east/hezbollah-supporters-block-roads-in-beirut-amid-month-long-protests-over-explosives-case/4176541",
-   "title": "Hezbollah supporters block roads in Beirut amid month-long protests over explosives case",
-   "publisher": "Anadolu Agency",
-   "publishedAt": "2026-12-31T07:56:20Z"
-  },
-  {
-   "url": "https://www.france24.com/en/middle-east/20261231-guterres-hails-un-peacekeepers-in-lebanon-before-mandate-expires",
-   "title": "Guterres hails UN peacekeepers in Lebanon before mandate's expiration",
-   "publisher": "France 24",
-   "publishedAt": "2026-12-31T07:50:00Z"
-  },
-  {
-   "url": "https://www.al-monitor.com/originals/2026/12/iran-says-seven-tankers-caught-fire-after-hitting-naval-mines-hormuz",
-   "title": "Iran says seven tankers caught fire after hitting naval mines in Hormuz",
-   "publisher": "Al-Monitor",
-   "publishedAt": "2026-12-31T07:46:26Z"
-  },
-  {
-   "url": "https://english.aawsat.com/node/5358730",
-   "title": "Lebanon Central Bank: GDP Contracted 8% in 2026",
-   "publisher": "Asharq Al-Awsat",
-   "publishedAt": "2026-12-31T06:55:07Z"
+   "publisher": "L'Orient Today (via Google News)",
+   "publishedAt": "2026-12-31T08:19:11Z"
   }
  ]
 }
