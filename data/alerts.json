@@ -1,6 +1,40 @@
 {
- "generated": "2026-12-31T04:16:18Z",
+ "generated": "2026-12-31T04:31:07Z",
  "alerts": [
+  {
+   "key": "9fcc5623e3",
+   "eventId": "9fcc5623e3",
+   "title": "US Treasury sanctions over 319 Iran-linked targets",
+   "theatre": "iran",
+   "tag": "Sanctions",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Kurdistan24",
+     "Shafaq News"
+    ],
+    "outlets": 4,
+    "origins": 0,
+    "independentCount": 3,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Reported by 3 newsrooms · unconfirmed"
+   },
+   "phase": "sustained",
+   "reason": "material",
+   "label": "Sanctions",
+   "first": "2026-12-30T15:18:54Z",
+   "updated": "2026-12-31T04:20:22Z",
+   "url": "https://shafaq.com/en/World/US-Treasury-sanctions-over-319-Iran-linked-targets"
+  },
   {
    "key": "e414d5883d",
    "eventId": "e414d5883d",
@@ -33,6 +67,40 @@
    "first": "2026-12-31T03:03:33Z",
    "updated": "2026-12-31T04:12:56Z",
    "url": "https://www.thenationalnews.com/news/mena/2026/12/31/guterres-pays-tribute-to-peacekeepers-as-un-ends-lebanon-mission-after-nearly-50-years/"
+  },
+  {
+   "key": "b026af0cf9",
+   "eventId": "b026af0cf9",
+   "title": "Trump Signs Order to Prohibit Money Transfers to Somalia",
+   "theatre": "nile",
+   "tag": "Politics",
+   "countries": [
+    "SO",
+    "US"
+   ],
+   "severity": 1,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Bloomberg",
+     "Reuters"
+    ],
+    "outlets": 2,
+    "origins": 1,
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 2 newsrooms"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-31T02:46:42Z",
+   "updated": "2026-12-31T03:54:14Z",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-31/trump-signs-order-to-prohibit-money-transfers-to-somalia"
   },
   {
    "key": "c7a2b00d12",
@@ -316,26 +384,26 @@
     "IR",
     "GB"
    ],
-   "severity": 4,
+   "severity": 3,
    "evidence": {
     "status": "claimed",
-    "newsrooms": 4,
+    "newsrooms": 3,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "The Guardian",
      "Yemen Online"
     ],
-    "outlets": 4,
+    "outlets": 3,
     "origins": 0,
     "speaker": "Yemen’s Houthis",
-    "independentCount": 4,
+    "independentCount": 3,
     "provenance": true,
     "contestChecked": true,
     "label": "Claim, not confirmed"
    },
    "phase": "sustained",
-   "reason": "severity",
+   "reason": "material",
    "label": "GCC security",
    "first": "2026-12-30T10:45:00Z",
    "updated": "2026-12-30T22:30:00Z",
@@ -407,40 +475,6 @@
    "first": "2026-12-30T22:03:02Z",
    "updated": "2026-12-30T22:03:02Z",
    "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNOEo1OGtINFJldU5uajZiblNETkQ1akRleTQyRXRNWHNSMTdjdGp0Mks1RXpkRU5ibkhfTWFmSGdOUk10NjdDU05YVUZBalJJNDJ1OTByQXpLRGhNeERVM3VNT0l6RDZSUkFuRGdsOVBRNkVWUlp6S3htZGlaUXgwLU13b1hudDAxZUJCWVJfNkFYeXV3WUhzUmZyVWZhNXBJVGpHWTNjNmJKYU1fLWR1Mjl5cVJoQUk?oc=5"
-  },
-  {
-   "key": "4d8e877b91",
-   "eventId": "4d8e877b91",
-   "title": "US Treasury sanctions over 319 Iran-linked targets",
-   "theatre": "iran",
-   "tag": "Sanctions",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Shafaq News",
-     "Rudaw"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Reported by 2 newsrooms · unconfirmed"
-   },
-   "phase": "sustained",
-   "reason": "material",
-   "label": "Sanctions",
-   "first": "2026-12-30T16:41:18Z",
-   "updated": "2026-12-30T21:41:04Z",
-   "url": "https://shafaq.com/en/World/US-Treasury-sanctions-over-319-Iran-linked-targets"
   },
   {
    "key": "192f025f82",
@@ -978,39 +1012,6 @@
    "first": "2026-12-29T16:08:35Z",
    "updated": "2026-12-29T16:08:35Z",
    "url": "https://gcaptain.com/qatars-lng-fleet-comes-under-mounting-attack-as-hormuz-shipping-crisis-deepens/"
-  },
-  {
-   "key": "703d2d83c9",
-   "eventId": "4799921770",
-   "title": "Qatari gas carrier struck by unidentified objects in Strait of Hormuz",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "QA"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 5,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al Jazeera English",
-     "Doha News"
-    ],
-    "outlets": 5,
-    "origins": 0,
-    "independentCount": 5,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 5 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-29T06:37:58Z",
-   "updated": "2026-12-29T12:16:50Z",
-   "url": "https://www.aljazeera.com/news/2026/12/29/qatari-gas-carrier-struck-by-unidentified-objects-in-strait-of-hormuz?traffic_source=rss"
   }
  ]
 }
