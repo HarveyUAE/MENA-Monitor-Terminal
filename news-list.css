@@ -50,6 +50,7 @@ html.term #wireRegions button[aria-pressed="true"] { background: color-mix(in sr
 .news-lane i.on { outline: 2px solid var(--data); outline-offset: 2px; z-index: 1; }
 .lane-axis { display: block; position: relative; block-size: 20px; margin-inline: 128px calc(3ch + 16px); color: var(--mute); font: 400 12px/1.35 var(--font-data); }
 .lane-axis span { position: absolute; inset-inline-start: var(--x); translate: -50%; white-space: nowrap; }
+.lane-axis span:first-child { translate: 0; }
 #laneOne .lane-axis span:last-child { translate: -100%; }
 #laneReadout { margin: 4px 0 0; min-block-size: 38px; max-block-size: 38px; overflow: hidden; color: var(--mute); font: 400 14px/1.35 var(--font-reading); }
 #laneReadout:has(span) { display: flex; flex-wrap: wrap; align-items: start; }

@@ -107,7 +107,7 @@ Today answers one question in under a minute: what is the situation across the G
 
 **A line of context adds a fact, or is not there.** Under a leading story, one figure or threshold its own reports do not give, from this site's data, with its source (`scripts/story_context.py`). Rules choose it and no model writes it. A summary that only says the headline again is left out.
 
-**Map is not a tab.** Today opens on a map, and the full one is a step from Timeline and from any story with a place.
+**Map is not a tab.** Today opens on a map, and the full one is under More, on Timeline and on any story with a place.
 
 **News** carries how far to trust it, its type and its seriousness. Live TV opens from a button on the map: nothing streams until it is pressed. Risk uses one five-step scale, `--lv1` to `--lv5`. A first visit shows no unread or alert counts. Motion is short, starts on a choice, and stops within five seconds. Files: `situation-now.js`, `situation-map.js`, `today-lead.css`.
 

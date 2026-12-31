@@ -135,8 +135,8 @@
     /* The last 48 hours, one line a theatre. Each mark is a story at the time of its last new fact: larger and warmer when more
        serious, filled when confirmed. The line is also the theatre filter, so the picture and the control are one thing.
        The scale is a square root, so the last few hours, where most stories are, get most of the line; the ticks say so. */
-    const SPAN = 48 * 36e5, TICKS = [[24, "24h"], [12, "12h"], [6, "6h"], [2, "2h"], [0, "Now"]];
-    const at = age => 100 * (1 - Math.sqrt(age / SPAN));
+    const SPAN = 48 * 36e5, TICKS = [[99, "Older"], [24, "24h"], [12, "12h"], [6, "6h"], [2, "2h"], [0, "Now"]];
+    const at = age => age < SPAN ? 100 - 88 * Math.sqrt(age / SPAN) : 0;   // the left end holds what is older
     const factAt = c => Date.parse(c.ranked?.newFactAt || "") || Math.max(...c.items.map(x => Date.parse(x.t) || 0));
     function regionMenu(rows, eventTheatre) {
       const listed = state.triage === "signal" && !headline ? signalRows(rows) : rows;
@@ -145,10 +145,10 @@
       if (state.theatre !== "all" && !lanes.has(state.theatre)) lanes.set(state.theatre, []);
       const lane = list => {
         const last = [-99, -99, -99];
-        return `<span class="news-lane" aria-hidden="true">${list.map(c => ({ c, age: now - factAt(c) })).filter(({ age }) => age >= 0 && age < SPAN).sort((a, b) => b.age - a.age).map(({ c, age }) => {
-          const x = at(age), sev = Number(c.ranked?.severity) || window.MenaStorylines?.severity(c) || 0;
+        return `<span class="news-lane" aria-hidden="true">${list.map(c => ({ c, age: now - factAt(c) })).filter(({ age }) => age >= 0).sort((a, b) => b.age - a.age).map(({ c, age }, i) => {
+          const x = age < SPAN ? at(age) : Math.floor(i / 3) % 3 * 3, sev = Number(c.ranked?.severity) || window.MenaStorylines?.severity(c) || 0;
           // Stories close in time sit above and below the line instead of on top of each other.
-          let row = last.findIndex(end => x - end > 5); if (row < 0) row = last.indexOf(Math.min(...last));
+          let row = age < SPAN ? last.findIndex(end => x - end > 5) : i % 3; if (row < 0) row = last.indexOf(Math.min(...last));
           last[row] = x;
           return `<i data-dot="${esc(env.itemKey(c.lead))}" data-s="${sev >= 4 ? 4 : sev >= 3 ? 3 : 1}"${lastModel?.isConfirmed(c) ? " data-ok" : ""} style="--x:${x.toFixed(1)}%;--y:${[0, -1, 1][row]}"></i>`;
         }).join("")}</span>`;

@@ -46,7 +46,6 @@ STATUSES = ("confirmed", "claimed", "disputed", "corrected")
 LEAD = ("title", "bottomLine", "onePara", "keyJudgments.", "redHerrings.")   # what a reader takes from a brief first
 WATCH, HERRING = "Listed as still to come:", "Listed as a risk that gets too much attention:"
 LABEL_AGE = timedelta(hours=12)  # findings older than this no longer label a page
-NOTE_CHARS = 420                 # the longest note story-reader.js shows
 MAX_REWRITES = 3                 # a day, so two readings of the same news cannot rewrite the brief every hour
 
 

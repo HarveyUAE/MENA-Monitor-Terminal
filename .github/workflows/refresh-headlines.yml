@@ -114,11 +114,6 @@ jobs:
         run: |
           python scripts/fetch_feeds.py --headlines-only
           python scripts/archive_briefings.py wire
-      - name: Give the ranked stories one line of context each
-        # Figures and thresholds from this site's own data files. No model is asked.
-        continue-on-error: true
-        timeout-minutes: 2
-        run: python scripts/story_context.py
       - name: Apply editorial holds and archive older briefs
         # The Claude analysis branch is no longer read: every AI text on the site comes from the
         # Gemini jobs below and in ai-drafts.yml. This step only enforces holds and moves old briefs out.
@@ -174,6 +169,12 @@ jobs:
       - name: Keep the ship attack count, scenario price indicators and market ranges current (no model)
         continue-on-error: true
         run: python scripts/live_readings.py
+      - name: Give the ranked stories one line of context each
+        # Figures and thresholds from this site's own data files. No model is asked.
+        # After the scenarios and readings, so a line never disagrees with the page it cites.
+        continue-on-error: true
+        timeout-minutes: 2
+        run: python scripts/story_context.py
       - name: Label published texts that the news has overtaken
         continue-on-error: true
         env:

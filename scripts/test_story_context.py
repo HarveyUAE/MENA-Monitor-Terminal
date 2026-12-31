@@ -12,11 +12,11 @@ NOW = datetime(2026, 12, 31, 12, tzinfo=timezone.utc)
 def data(tmp_path):
     write = lambda name, value: (tmp_path / f"{name}.json").write_text(json.dumps(value))
     write("portwatch", {"through": "2026-12-27", "crossings": {"through": "2026-12-30", "current": 198, "prior": 162, "url": "https://t.test/"},
-                        "rows": [{"name": "Bab el-Mandeb Strait", "current": 191, "usual": 518, "usualYear": 2023}],
-                        "ports": {"through": "2026-12-25", "year": 2025, "rows": [{"name": "Ras Laffan", "current": 2, "usual": 33}]}})
+                        "rows": [{"name": "Strait of Hormuz", "current": 17, "usual": 599, "usualYear": 2025}, {"name": "Bab el-Mandeb Strait", "current": 191, "usual": 518, "usualYear": 2023}],
+                        "ports": {"through": "2026-12-25", "year": 2025, "rows": [{"name": "Ras Laffan", "current": 2, "usual": 33}, {"name": "Hamad", "current": 12, "usual": 23}, {"name": "Dammam", "current": 12, "usual": 39}]}})
     write("hormuz-exposure", {"year": 2025, "source": {"publisher": "IEA", "url": "https://iea.test/"}, "countries": [
         {"id": "QA", "name": "Qatar", "total": 1.43, "bypass": "It relies on the strait.", "lng": "About 93% of its LNG exports cross the strait, with no other route."},
-        {"id": "SA", "name": "Saudi Arabia", "total": 6.23, "bypass": "The pipeline takes 5 mb/d, with 3 mb/d spare."}]})
+        {"id": "SA", "name": "Saudi Arabia", "total": 6.23, "bypass": "The pipeline takes 5 mb/d by design, 7 mb/d reported but untested for long, about 3 to 5 mb/d spare."}]})
     write("desk", {"cols": {"scenarios": [["iran", {"asOf": "31 Dec 2026", "cases": [{"id": "esc", "name": "Renewed full-scale war", "prob": 37,
           "threshold": "Several consecutive days of US strikes, or Iranian strikes on GCC soil."}],
           "indicators": [{"name": "Tankers struck in Hormuz (month to date)", "current": "UKMTO published 32 reports of attacks in the 30 days to 31 Dec.",
@@ -37,28 +37,36 @@ def line(data, *events, now=NOW):
 
 def test_a_story_gets_the_figure_its_own_reports_do_not_give(data):
     note = line(data, event("Petronet renews force majeure as Qatar LNG supplies uncertain", "gulf", ["QA"]))
-    assert note == {"kind": "context", "id": "exposed-lng-QA", "text": "About 93% of Qatar's LNG exports cross Hormuz, with no other route.",
+    assert note == {"kind": "context", "id": "exposed-lng-QA", "text": "About 93% of Qatar's LNG exports went through Hormuz before the war, with no other route.",
                     "source": "IEA", "url": "https://iea.test/"}
-    assert line(data, event("Fire at Ras Laffan", "gulf", ["QA"]))["text"] == \
+    assert line(data, event("Fire on a tanker at Ras Laffan", "gulf", ["QA"]))["text"] == \
         "Ras Laffan port took 2 ship calls in the week to 25 December, against a usual 33 in 2025."
-    assert "3 million spare" in line(data, event("Saudi oil exports slip", "gulf", ["SA"]))["text"]
+    assert line(data, event("Saudi oil exports slip", "gulf", ["SA"]))["text"].endswith("before the war. The pipeline takes 5 million barrels a day by design.")
 
 
 def test_a_story_with_no_fitting_line_gets_none(data):
     assert line(data, event("Fed holds rates", "global")) is None
     assert line(data, event("Qatar wins the Gulf Cup", "gulf", ["QA"])) is None
+    for title in ("Emir's envoy Hamad Al Thani arrives in Tehran", "Dammam court jails three", "Gas leak in a Doha kitchen injures four"):
+        assert line(data, event(title, "gulf", ["QA", "SA"])) is None, title
     assert line(data, event("Ship hijacked in the Somali Basin")) is None
     assert line(data, event("Strike in Hormuz: tanker hit", evidence={"status": "disputed"})) is None
 
 
 def test_a_count_in_the_headline_is_not_set_beside_another_count_of_the_same_thing(data):
     assert line(data, event("Tanker struck in Hormuz"))["id"] == "hormuz-attacks"
-    assert line(data, event("Maritime centre counts 22 ships struck in Hormuz"))["id"] == "hormuz-crossings"
+    assert line(data, event("Maritime centre counts 22 ships struck in Hormuz"))["id"] == "transits-hormuz"
 
 
 def test_stories_share_a_line_only_when_nothing_else_fits(data):
     ids = [n and n["id"] for n in line(data, *(event(f"Tanker struck in Hormuz, day {w}") for w in "abcdefgh"))]
-    assert ids == ["hormuz-attacks", "hormuz-crossings", "hormuz-attacks", "hormuz-attacks", "hormuz-crossings", "hormuz-crossings", None, None]
+    assert ids == ["hormuz-attacks", "transits-hormuz", "hormuz-attacks", "hormuz-attacks", "transits-hormuz", "transits-hormuz", None, None]
+
+
+def test_scenario_odds_go_when_the_scenario_page_calls_them_stale(data):
+    story = event("US strikes on Iran resume", "iran", ["US", "IR"])
+    assert "37% (31 December)" in line(data, story)["text"]
+    assert line(data, event("US strikes on Iran resume", "iran", ["US", "IR"]), now=NOW + timedelta(days=3)) is None
 
 
 def test_an_old_count_is_not_used_and_a_broken_file_stops_nothing(data):

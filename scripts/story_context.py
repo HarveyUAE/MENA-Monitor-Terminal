@@ -16,15 +16,17 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 FRESH = timedelta(days=10)      # a weekly count older than this says nothing about today's story
+SCENARIO_LIFE = timedelta(days=2)   # the scenario page calls an older estimate stale
 SHIPS = re.compile(r"\b(?:ships?|vessels?|tankers?|carriers?|crossings?|transits?|mines?|minelaying|strait|shipping|ports?|seafarers?|ukmto)\b", re.I)
 OIL = re.compile(r"\b(?:oil|crude|barrels?|brent|opec\+?|refiner\w+|aramco|adnoc|pipelines?|petrol|fuel)\b", re.I)
-GAS = re.compile(r"\b(?:lng|gas|qatarenergy|ras laffan|petronet)\b", re.I)
+GAS = re.compile(r"\b(?:lng|qatarenergy|petronet|ras laffan|(?:natural )?gas (?:exports?|suppl\w+|cargo\w*|carriers?|tankers?|shipments?|prices?|fields?|deal)|gas-?(?:producer|exporter)s?)\b", re.I)
+MONEY = re.compile(r"\b(?:budget\w*|deficit\w*|borrow\w*|bonds?|sukuk|public spending|austerity|credit rating)\b", re.I)
 WAR = re.compile(r"\b(?:strikes?|struck|attacks?|missiles?|blockade|escalat\w+|war|ceasefire|talks|truce)\b", re.I)
 COUNTS_SHIPS = re.compile(r"\b\d+ (?:ships?|vessels?|tankers?|attacks?|incidents?)\b", re.I)
 # The most specific line first: a port the story names says more than the strait it stands on.
 FLOWS = re.compile(r"\b(?:exports?|shipments?|tankers?|pipelines?|refiner\w+|output|supply|supplies|cargo(?:es)?|oil sales|aramco|adnoc|hormuz)\b", re.I)
 ELSEWHERE = re.compile(r"\b(?:somali\w*|aden|red sea|mediterranean|black sea)\b", re.I)
-ORDER = ("port-", "exposed-lng-", "redsea-", "fujairah-", "hormuz-attacks", "transits-", "hormuz-oil", "scenario-", "exposed-oil-", "budget-", "hormuz-", "freight")
+ORDER = ("port-", "exposed-lng-", "redsea-", "fujairah-", "hormuz-attacks", "transits-", "hormuz-oil", "scenario-", "exposed-oil-", "budget-", "freight")
 REPEATS = 3   # stories that may carry one line
 
 
@@ -71,13 +73,6 @@ def build(folder, now):
     port, IMF = _load(folder, "portwatch"), "https://portwatch.imf.org/"
     in_hormuz = lambda s: s["theatre"] == "hormuz" and SHIPS.search(s["text"]) and not ELSEWHERE.search(s["text"])
 
-    def crossings():
-        row = port["crossings"]
-        if fresh(day := _day(row["through"])):
-            add("hormuz-crossings", f"Ship crossings of the Strait of Hormuz: {_count(row['current'])} in the week to {_said(day)}, against "
-                f"{_count(row['prior'])} the week before, by one tracker's estimate.", "Hormuz tracker", row["url"], in_hormuz)
-    safely(crossings)
-
     def oil_out():
         row, before = port["oilOut"], port["capacityComparison"]
         if fresh(day := _day(row["through"])) and before["through"] == row["through"]:
@@ -94,13 +89,14 @@ def build(folder, now):
                 lambda s: re.search(r"fujairah|gulf of oman|uae coast|khor fakkan", s["text"], re.I))
     safely(fujairah)
 
+    passages = {"Strait of Hormuz": ("Hormuz", in_hormuz), "Bab el-Mandeb Strait": ("Bab el-Mandeb", r"bab el|red sea|mandeb"), "Suez Canal": ("the Suez Canal", r"suez")}
     for row in port.get("rows") or ():
         def strait(row=row):
-            name, words = {"Bab el-Mandeb Strait": ("Bab el-Mandeb", r"bab el|red sea|mandeb"), "Suez Canal": ("the Suez Canal", r"suez")}[row["name"]]
+            name, fits = passages[row["name"]]
             if fresh(day := _day(port["through"])):
-                add("transits-" + row["name"].split()[0].lower(), f"{_count(row['current'])} ships passed {name} in the week to {_said(day)}, against a usual "
-                    f"{_count(row['usual'])} in {row['usualYear']}.", "IMF PortWatch", IMF,
-                    lambda s: re.search(words, s["text"], re.I) and SHIPS.search(s["text"]))
+                add("transits-" + row["name"].split()[-1 if "Hormuz" in row["name"] else 0].lower(), f"{_count(row['current'])} ships with their signals on passed {name} in the week to "
+                    f"{_said(day)}, against a usual {_count(row['usual'])} in {row['usualYear']}.", "IMF PortWatch", IMF,
+                    fits if callable(fits) else lambda s: re.search(fits, s["text"], re.I) and SHIPS.search(s["text"]))
         safely(strait)
 
     def ports():
@@ -108,7 +104,9 @@ def build(folder, now):
             if fresh(day := _day(port["ports"]["through"])):
                 name = re.sub(r"\s*\(.*", "", row["name"])
                 add("port-" + re.sub(r"\W+", "-", name.lower()), f"{name} port took {_count(row['current'])} ship {'call' if row['current'] == 1 else 'calls'} in the week to {_said(day)}, against a usual "
-                    f"{_count(row['usual'])} in {port['ports']['year']}.", "IMF PortWatch", IMF, lambda s, name=name: re.search(rf"\b{re.escape(name)}\b", s["text"], re.I))
+                    f"{_count(row['usual'])} in {port['ports']['year']}.", "IMF PortWatch", IMF, 
+                    # "Hamad" and "Dammam" are also a person and a city: the headline has to be about the port.
+                    lambda s, name=name: re.search(rf"\b{re.escape(name)}\b" + (r"(?= port)" if name == "Hamad" else ""), s["title"], re.I) and SHIPS.search(s["title"]))
     safely(ports)
 
     exposure = _load(folder, "hormuz-exposure")
@@ -116,11 +114,12 @@ def build(folder, now):
         def state(row=row):
             source, fits = exposure["source"], lambda s, id_=row["id"]: id_ in s["countries"]
             name = "The UAE" if row["id"] == "AE" else row["name"]
+            bypass = re.sub(r", [^,.]*untested[^.]*", "", row["bypass"])   # what was untested in February has carried oil since
             if row["total"] >= 1:
-                add(f"exposed-oil-{row['id']}", f"{name} sent {row['total']:.1f} million barrels a day of oil through Hormuz in {exposure['year']}. {row['bypass'].replace(' mb/d', ' million barrels a day', 1).replace(' mb/d', ' million')}",
+                add(f"exposed-oil-{row['id']}", f"{name} sent {row['total']:.1f} million barrels a day of oil through Hormuz in {exposure['year']}, before the war. {bypass.replace(' mb/d', ' million barrels a day', 1).replace(' mb/d', ' million')}",
                     source["publisher"], source["url"], lambda s: fits(s) and OIL.search(s["title"]) and FLOWS.search(s["title"]))
             if row.get("lng"):
-                add(f"exposed-lng-{row['id']}", re.sub(r"\bits LNG exports cross the strait", f"{name[0].lower() + name[1:] if name.startswith('The') else name}'s LNG exports cross Hormuz", row["lng"]), source["publisher"], source["url"],
+                add(f"exposed-lng-{row['id']}", re.sub(r"\bits LNG exports cross the strait", f"{name[0].lower() + name[1:] if name.startswith('The') else name}'s LNG exports went through Hormuz before the war", row["lng"]), source["publisher"], source["url"],
                     lambda s: fits(s) and GAS.search(s["text"]))
         safely(state)
 
@@ -134,8 +133,8 @@ def build(folder, now):
     names = {"SA": "Saudi Arabia", "AE": "The UAE", "QA": "Qatar", "KW": "Kuwait", "OM": "Oman", "IQ": "Iraq", "IR": "Iran", "BH": "Bahrain", "LY": "Libya", "DZ": "Algeria"}
     for id_, price in (budget.get("estimates") or {}).items():
         def breakeven(id_=id_, price=price):
-            add(f"budget-{id_}", f"{names[id_]} needs oil at about ${price:.0f} a barrel to balance its {budget['year']} budget, the IMF estimated in May 2025.",
-                "IMF", budget["sourceUrl"], lambda s: id_ in s["countries"] and re.search(r"\b(?:oil|crude|brent|opec\+?)\b.*\b(?:price|output|cut|quota|rise|fall|surge|slump|jump)|budget|deficit|borrow|bond", s["text"], re.I))
+            add(f"budget-{id_}", f"{names[id_]} needs oil at about ${price:.0f} a barrel to balance its {budget['year']} budget, the IMF estimated in May 2025, before the war.",
+                "IMF", budget["sourceUrl"], lambda s: id_ in s["countries"] and MONEY.search(s["title"]))
         safely(breakeven)
 
     for rate in _load(folder, "shipping").get("rates") or ():
@@ -155,15 +154,14 @@ def build(folder, now):
             row = scenarios[id_]
             day = datetime.strptime(row["asOf"], "%d %b %Y").date()
             worst = next(c for c in row["cases"] if c["id"] == "esc")
-            if fresh(day):
+            if fresh(day) and today - day <= SCENARIO_LIFE:
                 tests = re.sub(r"\s*\([^)]*\)", "", worst["threshold"]).rstrip(".").split(", OR ")
                 test = tests[0][0].lower() + tests[0][1:] if tests[0].startswith(("Several ", "A ")) else tests[0]
                 add(f"scenario-{id_}", f"This site puts \u201c{worst['name']}\u201d at {worst['prob']}% ({_said(day)}). {'One thing that' if len(tests) > 1 else 'What'} would count: {test}.",
                     "Scenarios", f"#scenarios/{id_}", fits)
             for item in row["indicators"]:
                 if item["name"].startswith("Tankers struck in Hormuz") and re.search(r"\d", item["current"]) and fresh(_day(item.get("asOf"))):
-                    add("hormuz-attacks", f"{item['current'].replace(' Not every ship was a tanker.', '')} More than 20 a month is this site's sign that escorts are failing.",
-                        "UKMTO", item["source"], lambda s: in_hormuz(s) and not COUNTS_SHIPS.search(s["title"]))
+                    add("hormuz-attacks", item["current"], "UKMTO", item["source"], lambda s: in_hormuz(s) and not COUNTS_SHIPS.search(s["title"]))
         safely(scenario)
     return out
 

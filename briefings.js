@@ -232,7 +232,7 @@
         market: /\b(?:wheat|grain prices?|grain exports?|grain imports?)\b/i.test(lead.title) ? "food" :
           isOilStory(lead) || energyScopes.has(lead.theatre) && event?.impact?.markets?.length ? "energy" : "",
         sourceName:lead.source,
-        context: note,
+        figure: note,
         summary: group.kept ? safeSaved : window.MenaStorySummary?.forRows(group.items, lead), kept: group.kept,
         analysis:alignedUpdates.length ? `<h2 class="sr-only">Reported updates</h2>${alignedUpdates.map(row=>`<p class="story-summary">${window.MenaNewsEvidence.statusLabel?.(row)?`<strong>${esc(window.MenaNewsEvidence.statusLabel(row))}. </strong>`:""}${esc(window.MenaNewsEvidence.update(row).text)} ${window.MenaNewsEvidence.citations(row).map(ref=>link(ref,esc(shownPublisher(ref.publisher)||"Source"))).join(" ")}</p>`).join("")}`
           : "",
@@ -542,7 +542,7 @@
       // Every wording edit to a source belongs to the record at the foot. A withdrawn update stays with the news.
       const withdrawn=corrections.filter(row=>row.updateRemovedAt), edited=corrections.filter(row=>!row.updateRemovedAt);
       const edits=edited.length?`<h4>Changes to these reports</h4><ul class="rel">${edited.map(row=>`<li>${link(row,esc(shownPublisher(row.source)||"Source"))} · text changed ${esc(time(row.correction.at,"minute"))}</li>`).join("")}</ul>`:"";
-      const context=model.context, outside=context&&!context.url.startsWith("#");
+      const context=model.figure, outside=context&&!context.url.startsWith("#");
       const significance=context?`<div class="rd-why-callout"><strong>In context</strong> ${esc(context.text)} <a href="${esc(context.url)}"${outside?' target="_blank" rel="noopener noreferrer"':""}>${esc(context.source)}</a></div>`:"";
       const relative=value=>{const t=Date.parse(value);if(!Number.isFinite(t))return "";const m=(Date.now()-t)/6e4;
         return m>=0&&m<60?Math.max(1,Math.floor(m))+"m ago":m>=0&&m<1440?Math.round(m/60)+"h ago":DAY.format(t)};

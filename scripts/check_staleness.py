@@ -7,7 +7,7 @@ The scenario sets and the regional snapshot inside desk.json carry their own ass
 page's own limits (48 and 8 hours, THRESHOLDS in index.html), so a judgement panel cannot go stale while
 desk.json as a whole still looks fresh. The other collectors are checked against a few missed runs.
 Limits can be overridden with FEED_MAX_MINUTES, DESK_MAX_HOURS, SCENARIO_MAX_HOURS, SCORES_MAX_HOURS, SNAPSHOT_MAX_HOURS,
-BRIEF_MAX_HOURS and NOTES_MAX_HOURS. With STALENESS_REPORT set, the problems are also written to that file.
+and BRIEF_MAX_HOURS. With STALENESS_REPORT set, the problems are also written to that file.
 """
 import json
 import os
