@@ -1,6 +1,106 @@
 {
- "generated": "2026-12-31T17:31:26Z",
+ "generated": "2026-12-31T17:46:26Z",
  "alerts": [
+  {
+   "key": "58da379efd",
+   "eventId": "58da379efd",
+   "title": "US seizes nearly $475M in Iran-linked cryptocurrency",
+   "theatre": "iran",
+   "tag": "Markets",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 1,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Shafaq News"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-31T16:49:17Z",
+   "updated": "2026-12-31T17:36:23Z",
+   "url": "https://shafaq.com/en/World/US-seizes-nearly-475M-in-Iran-linked-cryptocurrency"
+  },
+  {
+   "key": "668bba31ad",
+   "eventId": "668bba31ad",
+   "title": "Israel Gives Board of Peace Until April to Disarm Hamas in Gaza",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 1,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Asharq Al-Awsat"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-31T17:26:44Z",
+   "updated": "2026-12-31T17:35:53Z",
+   "url": "https://english.aawsat.com/node/5358999"
+  },
+  {
+   "key": "e0d95f308c",
+   "eventId": "e0d95f308c",
+   "title": "Iran’s Tasnim Blames Israel for Car Bomb That Killed Reported Chemical Weapons Chief",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "IR"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Defense Post"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "Iran’s Tasnim",
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-31T17:35:02Z",
+   "updated": "2026-12-31T17:35:02Z",
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOcGd1OTVfSmdWckVoQ0lGcGVYWkhJQ1BlSVo2NUlxVE5LS3JGRGhyNEx4YnlGSi1uY3EyVDl2R1VVSmpFbG9MQW5Nd3lvM0xzSTZrcWZuMzFCbnBHalBhRXBwY0d0SjVxamxEbDhselUxWEV2X21nNXZoNUljQnNKZUtfWXFBbHRyNkFEczRkaklnN3g4LVBmRXBNbldCd1pRSHlKVllfbE5ranQxNzNWQ2VRVWJaamFlSVlMN3I1dw?oc=5"
+  },
   {
    "key": "f0eff864ad",
    "eventId": "f0eff864ad",
@@ -34,39 +134,74 @@
    "url": "https://yemenonline.info/special-reports/15116"
   },
   {
-   "key": "a8e9729328",
-   "eventId": "a8e9729328",
-   "title": "Israel to return body of Palestinian detainee after 18 months: Rights groups",
+   "key": "cf88bfc5ec",
+   "eventId": "cf88bfc5ec",
+   "title": "Libya’s Parliament Questions Central Bank’s 2027 Monetary Policy Plan",
+   "theatre": "libya",
+   "tag": "Markets",
+   "countries": [
+    "LY"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Libya Review"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-31T17:31:26Z",
+   "updated": "2026-12-31T17:31:26Z",
+   "url": "https://libyareview.com/70663/libyas-parliament-questions-central-banks-2027-monetary-policy-plan/"
+  },
+  {
+   "key": "1d0bc5cc93",
+   "eventId": "1d0bc5cc93",
+   "title": "Mansour Abbas tells Italian newspaper Hamas is 'absolutely a terrorist organization'",
    "theatre": "levant",
    "tag": "Other",
    "countries": [
+    "PS",
     "IL",
-    "PS"
+    "IT"
    ],
-   "severity": 3,
+   "severity": 1,
    "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
+    "status": "confirmed",
+    "newsrooms": 2,
+    "partisanOnly": false,
     "official": false,
-    "confirmers": [],
+    "confirmers": [
+     "Haaretz",
+     "Ynetnews"
+    ],
     "outlets": 2,
     "origins": 0,
-    "independentCount": 0,
+    "independentCount": 2,
     "provenance": true,
-    "sourceScope": "Partisan or state media only",
     "contestChecked": true,
-    "label": "Unverified claim · Partisan or state media only"
+    "label": "Corroborated by 2 newsrooms"
    },
    "phase": "developing",
    "reason": "developing",
    "label": "",
-   "first": "2026-12-31T15:33:40Z",
-   "updated": "2026-12-31T17:24:49Z",
-   "url": "https://www.aa.com.tr/en/middle-east/israel-to-return-body-of-palestinian-detainee-after-18-months-rights-groups/4177266"
+   "first": "2026-12-31T17:26:04Z",
+   "updated": "2026-12-31T17:28:19Z",
+   "url": "https://www.haaretz.com/israel-news/israel-politics/2026-12-31/ty-article/.premium/mansour-abbas-tells-italian-paper-hamas-is-absolutely-a-terrorist-organization/000001a2-cc98-de77-a7e7-feb928050000"
   },
   {
-   "key": "b17217e6e3",
+   "key": "61aaeca5c1",
    "eventId": "b17217e6e3",
    "title": "Saudi-led coalition says Yemen's Houthis have begun laying naval mines in southern Red Sea",
    "theatre": "redsea",
@@ -96,7 +231,7 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-30T23:30:55Z",
+   "first": "2026-12-31T00:43:57Z",
    "updated": "2026-12-31T17:24:31Z",
    "url": "https://www.jpost.com/middle-east/article-919967"
   },
@@ -296,6 +431,45 @@
    "url": "https://www.radiotamazuj.org/en/news/article/sudan-approves-2027-budget-amid-economic-crisis"
   },
   {
+   "key": "e1041ec763",
+   "eventId": "5c7039eef7",
+   "title": "Trump Said to Weigh Fresh Round of Major Iran Strikes",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "US",
+    "SA",
+    "GB",
+    "IL",
+    "SO"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 16,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Bloomberg",
+     "BBC News"
+    ],
+    "outlets": 18,
+    "origins": 1,
+    "speaker": "Trump",
+    "independentCount": 16,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to Trump, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-31T01:23:09Z",
+   "updated": "2026-12-31T16:16:22Z",
+   "url": "https://www.bloomberg.com/news/videos/2026-12-31/trump-said-to-weigh-fresh-round-of-major-iran-strikes-video"
+  },
+  {
    "key": "1bf6cfa43d",
    "eventId": "1bf6cfa43d",
    "title": "Yemeni Army, Resistance Forces Engage in Fierce Clashes with Houthis South of Taiz, Inflicting Heavy Losses",
@@ -326,45 +500,6 @@
    "first": "2026-12-31T16:13:21Z",
    "updated": "2026-12-31T16:13:21Z",
    "url": "https://yemenonline.info/special-reports/15114"
-  },
-  {
-   "key": "e1041ec763",
-   "eventId": "5c7039eef7",
-   "title": "Trump Said to Weigh Fresh Round of Major Iran Strikes",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "US",
-    "SA",
-    "GB",
-    "IL",
-    "SO"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 15,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Bloomberg",
-     "BBC News"
-    ],
-    "outlets": 17,
-    "origins": 1,
-    "speaker": "Trump",
-    "independentCount": 15,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to Trump, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-31T01:23:09Z",
-   "updated": "2026-12-31T16:05:20Z",
-   "url": "https://www.bloomberg.com/news/videos/2026-12-31/trump-said-to-weigh-fresh-round-of-major-iran-strikes-video"
   },
   {
    "key": "496ecb97bb",
@@ -399,37 +534,6 @@
    "url": "https://www.bloomberg.com/news/audio/2026-12-31/renewed-iran-strike-risk-el-nino-storms-batter-california-more"
   },
   {
-   "key": "ca7ab69e10",
-   "eventId": "ca7ab69e10",
-   "title": "Türkiye's Borsa Istanbul closes final trading day of 2026 higher",
-   "theatre": "turkey",
-   "tag": "Other",
-   "countries": [
-    "TR"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "State media only",
-    "contestChecked": true,
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-31T15:44:12Z",
-   "updated": "2026-12-31T15:44:12Z",
-   "url": "https://www.aa.com.tr/en/turkiye/turkiyes-borsa-istanbul-closes-final-trading-day-of-2026-higher/4177276"
-  },
-  {
    "key": "3b59a37294",
    "eventId": "3b59a37294",
    "title": "Israeli source tells Saudi channel: 'We have not identified Iranian preparations to attack Israel'",
@@ -456,44 +560,12 @@
     "contestChecked": true,
     "label": "One eligible newsroom"
    },
-   "phase": "breaking",
+   "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2026-12-31T15:41:20Z",
    "updated": "2026-12-31T15:41:20Z",
    "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5PZnFvMXJHU0R2VXJDSHZ0MG8tcGVXempiempiTjJRa2twYW1RZlpMczRRWUMxUmdOa1FQdk9HR2o4TGhsal9vS1FYUnZCblM5Yk9rTQ?oc=5"
-  },
-  {
-   "key": "0b66b6d438",
-   "eventId": "0b66b6d438",
-   "title": "Platts corrects Brent Singapore swaps curve Dec. 31",
-   "theatre": "gulf",
-   "tag": "Energy",
-   "countries": [
-    "SG"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "S&P Global"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-31T15:33:51Z",
-   "updated": "2026-12-31T15:33:51Z",
-   "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPZEVUNnU3azJUYWg5Y1N6VU9YMGRjNFRFcEZpV0hZeDNvRTRITDEta0pYcGFFYVE0bkdPUld4SHJtUXctRWtwT193cDExOXppZE0xbDYzNVNMNFpxeXdjcHBuV0dneGNnRjRNcEZHUHBxQW03OHVBdUxmcXpIUl9tNzdxZ1VKc3NlYkNadVZmaExHZVJVdTNiZkUwM19LQVpSZE1xOExEVC1HS29aSTBkYkZDRFN2WERsRTNwQjFnM01xSU4yWXJTMGNMM1pESFNuMmtDZVo3Zk1rTEZl?oc=5"
   },
   {
    "key": "c58cce0aa8",
@@ -557,38 +629,69 @@
    "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9qMjlDbXRBNGtjSXdIdUFaZnFHd2dBNjJUUjcxTHplRExtdkpRdFB6QkRNY1ZEZlVWaC1nZ2RHbTJyamsyUDR0ZUdmMjBTRkVITkNVN0JQM1h2TFdLV1ZWbndMOVY4aGUxYVVBOGhPOHFoOXFTYlE?oc=5"
   },
   {
-   "key": "1663b21930",
-   "eventId": "e601f97a86",
-   "title": "23 dead as tour bus plunges off road in eastern Turkiye",
+   "key": "4df2f31f43",
+   "eventId": "4df2f31f43",
+   "title": "23 dead as tour bus plunges off road in eastern Turkey",
    "theatre": "turkey",
    "tag": "Conflict",
    "countries": [
-    "TR",
-    "AE"
+    "TR"
    ],
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 5,
+    "newsrooms": 3,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Arab News",
-     "Gulf News"
+     "Gulf News",
+     "News of Bahrain"
     ],
-    "outlets": 5,
+    "outlets": 3,
     "origins": 0,
-    "independentCount": 5,
+    "independentCount": 3,
     "provenance": true,
     "contestChecked": true,
-    "label": "Corroborated by 5 newsrooms"
+    "label": "Corroborated by 3 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-31T06:36:07Z",
+   "first": "2026-12-31T06:54:24Z",
    "updated": "2026-12-31T13:56:49Z",
-   "url": "https://www.arabnews.com/middle-east/23-dead-as-tour-bus-plunges-off-road-in-eastern-turkiye-3018369"
+   "url": "https://gulfnews.com/world/europe/23-dead-as-tour-bus-plunges-off-road-in-eastern-turkey-1.500801276"
+  },
+  {
+   "key": "78e391932c",
+   "eventId": "78e391932c",
+   "title": "Man shot dead in southern Israel, bringing Arab homicide toll to 227 this year",
+   "theatre": "levant",
+   "tag": "Other",
+   "countries": [
+    "IL"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Haaretz"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-31T13:32:25Z",
+   "updated": "2026-12-31T13:32:25Z",
+   "url": "https://www.haaretz.com/israel-news/2026-12-31/ty-article/.premium/man-shot-dead-in-southern-israel-bringing-arab-homicide-toll-to-227-this-year/000001a2-cbc9-d607-a7ff-fbddb19e0000"
   },
   {
    "key": "026ab7ddcd",
@@ -692,6 +795,44 @@
    "url": "https://www.jordannews.jo/Section-20/Middle%20East/Iran-Says-13-Oil-Tankers-Caught-Fire-After-Hitting-Sea-Mines-60683"
   },
   {
+   "key": "89458a01be",
+   "eventId": "89458a01be",
+   "title": "23 killed, 25 injured as tourist bus plunges down 50-metre slope in eastern Turkey",
+   "theatre": "turkey",
+   "tag": "Conflict",
+   "countries": [
+    "TR",
+    "AE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News",
+     "Al Jazeera English"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 2,
+    "provenance": true,
+    "unverifiedFigures": [
+     "deaths",
+     "injured"
+    ],
+    "contestChecked": true,
+    "label": "Reported incident · figures not corroborated"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-31T08:01:21Z",
+   "updated": "2026-12-31T08:30:17Z",
+   "url": "https://gulfnews.com/world/mena/23-killed-25-injured-as-tourist-bus-plunges-down-50-metre-slope-in-eastern-turkey-1.500801374"
+  },
+  {
    "key": "3e7c6532fc",
    "eventId": "3e7c6532fc",
    "title": "Iran says 13 ships hit mines near Hormuz over past two nights",
@@ -725,9 +866,9 @@
    "url": "https://www.arabnews.com/middle-east/iran-says-13-ships-hit-mines-near-hormuz-over-past-two-nights-3018371"
   },
   {
-   "key": "f2f0a9cd8c",
+   "key": "fce822be3e",
    "eventId": "f2f0a9cd8c",
-   "title": "Iran: Fire breaks out in 7 tankers after colliding with naval mines in the Strait of Hormuz",
+   "title": "Iran says seven tankers caught fire after hitting naval mines in Hormuz",
    "theatre": "hormuz",
    "tag": "Shipping",
    "countries": [
@@ -736,27 +877,27 @@
    ],
    "severity": 4,
    "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
+    "status": "reported",
+    "newsrooms": 1,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Arab News",
      "Asharq Al-Awsat"
     ],
-    "outlets": 6,
+    "outlets": 5,
     "origins": 1,
-    "independentCount": 2,
+    "speaker": "Iran",
+    "independentCount": 1,
     "provenance": true,
     "contestChecked": true,
-    "label": "Corroborated by 2 newsrooms"
+    "label": "One eligible newsroom"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "Shipping and energy",
-   "first": "2026-12-31T06:44:26Z",
+   "first": "2026-12-31T07:13:20Z",
    "updated": "2026-12-31T07:58:24Z",
-   "url": "https://www.arabnews.com/middle-east/iran-fire-breaks-out-in-7-tankers-after-colliding-with-naval-mines-in-the-strait-of-hormuz-3018371"
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPUHg4eGctbkJjNGFsZFBPc045dlpLNzJBbjdrR3FNRkRPRnNFei1nalJxdE1CTlREazNULXFoX045Tm5zZ29WY0lIYnlmSVN6dGNhMTZiYlkwVVU4Yzdab29ZbG1yZC0xclp2WWg4ck9PUGV3WHdYX2hUaDRQMVpPYk5EdG96Qjg0Zl9zQ1d0eHBGZHp3TDZPbV9adHFyYzhjR29CYl9oU1RncWQySUxSdGJRVTRNRWNsa0R2REFXSQ?oc=5"
   },
   {
    "key": "5ac69e2ad1",
@@ -789,37 +930,6 @@
    "first": "2026-12-31T06:56:37Z",
    "updated": "2026-12-31T06:56:37Z",
    "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBBZVd1amx3c2lRV1pVcGNuR2RaSXdQNG44Tzl1c0lhOFlNWEFfNVFzWUU4dnRmaWlNU3N0YTAxMVlwc3cxdHRuQjNfT3ZzZl9EQ2lPYzh3?oc=5"
-  },
-  {
-   "key": "ee8f6a9985",
-   "eventId": "7f7b06d1e8",
-   "title": "At least 400 Iranian civilians killed in IDF strikes during war with Iran, NYT reveals - report",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "IR"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 0,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "No independent reporting"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-31T06:48:12Z",
-   "updated": "2026-12-31T06:48:12Z",
-   "url": "https://www.jpost.com/middle-east/iran-news/article-919895"
   },
   {
    "key": "00f2736698",
@@ -855,40 +965,6 @@
    "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOQ1pXVzVobUhtT0dEZEpPRzVKOE9uejN4UUNwb2EwTzdwRmkxWVdob2ozbXpINm5NVHFOUEdRODFmTDh2RkhqV1JPVmFoTUpGdGppSkdQSEJHQ3hRX2s5aHhwNm5LRlFzaC1obExrT0dpRGdzNm04X0FMTjFKaElhUUVoMnpteFB1RUlYX1kzZDVXYTdjY3drNml4aGlhVGdYdldxVGhFckFkQQ?oc=5"
   },
   {
-   "key": "26253798b2",
-   "eventId": "934d00b317",
-   "title": "Houthis say they attacked four Saudi sites after tanker struck at Aramco refinery",
-   "theatre": "gulf",
-   "tag": "Energy",
-   "countries": [
-    "SA",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters"
-    ],
-    "outlets": 1,
-    "origins": 1,
-    "speaker": "Houthis",
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-30T22:30:53Z",
-   "updated": "2026-12-30T22:30:53Z",
-   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQOVF1VjB6Skp6NGtCUVhWZ0NkQ3NqZmxVYkNpYUVXb1dGNGUxM1MwcnllcXc1cHRFSkpIbkcyWGtpMkRjc2x2NDh0bEE3NVFYQ1BhYmZ1cVl1LU00cjFjQ1hqS1FRbUxZZTc5NTdvQTlxalRYOEpBdlVLZHdMXzVTUmtCQ2hoaXQtMVlQVGo4Y1lpdEpMR08yeWNfYkNZVnBsa1pWTXpkVHNhWHFzYVQwYmhWZ2JoTFBNcFUyZjln?oc=5"
-  },
-  {
    "key": "8b03930cc7",
    "eventId": "4a11e26b42",
    "title": "Second Tanker Hit at Port of Jazan, Saudi Arabia",
@@ -920,72 +996,6 @@
    "first": "2026-12-30T22:28:00Z",
    "updated": "2026-12-30T22:28:00Z",
    "url": "https://maritime-executive.com/article/second-tanker-hit-at-port-of-jazan-saudi-arabia"
-  },
-  {
-   "key": "8883ef7f34",
-   "eventId": "8883ef7f34",
-   "title": "Vessel Hit by Unknown Projectile off UAE Coast",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "AE",
-    "GB"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Jordan News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-30T15:00:01Z",
-   "updated": "2026-12-30T15:00:01Z",
-   "url": "https://www.jordannews.jo/Section-20/Middle%20East/Vessel-Hit-by-Unknown-Projectile-off-UAE-Coast-60656"
-  },
-  {
-   "key": "6f3bcc0c81",
-   "eventId": "6f3bcc0c81",
-   "title": "UKMTO #281 · Attack · Gulf of Oman",
-   "theatre": "hormuz",
-   "tag": "Conflict",
-   "countries": [
-    "AE",
-    "GB"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 0,
-    "partisanOnly": false,
-    "official": true,
-    "confirmers": [
-     "UKMTO"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Official record"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-30T09:00:18Z",
-   "updated": "2026-12-30T09:00:18Z",
-   "url": "https://www.ukmto.org/recent-incidents?incident=925fe33c-41ff-46c9-b8c1-16503faf7006"
   }
  ]
 }
