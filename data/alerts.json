@@ -1,6 +1,39 @@
 {
- "generated": "2026-12-31T01:46:25Z",
+ "generated": "2026-12-31T02:01:24Z",
  "alerts": [
+  {
+   "key": "ba6d27c8f6",
+   "eventId": "ba6d27c8f6",
+   "title": "Trump mulling new attacks on Iran: Axios and NYT",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-31T01:45:08Z",
+   "updated": "2026-12-31T01:45:08Z",
+   "url": "https://gulfnews.com/world/mena/trump-mulling-new-attacks-on-iran-axios-and-nyt-1.500801139"
+  },
   {
    "key": "07ad34f669",
    "eventId": "07ad34f669",
@@ -267,7 +300,7 @@
    "url": "https://www.jpost.com/middle-east/iran-news/article-919882"
   },
   {
-   "key": "45599795d3",
+   "key": "027ed96aa7",
    "eventId": "4a11e26b42",
    "title": "Houthis say they attacked four Saudi sites after tanker struck at Aramco refinery",
    "theatre": "redsea",
@@ -282,17 +315,17 @@
    "severity": 4,
    "evidence": {
     "status": "attributed",
-    "newsrooms": 11,
+    "newsrooms": 9,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "France 24",
-     "The National"
+     "Splash247"
     ],
-    "outlets": 13,
+    "outlets": 11,
     "origins": 1,
     "speaker": "Houthis",
-    "independentCount": 11,
+    "independentCount": 9,
     "provenance": true,
     "contestChecked": true,
     "label": "Attributed to Houthis, not independently confirmed"
@@ -300,7 +333,7 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "Shipping and energy",
-   "first": "2026-12-30T08:04:22Z",
+   "first": "2026-12-30T09:34:05Z",
    "updated": "2026-12-30T22:30:53Z",
    "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQOVF1VjB6Skp6NGtCUVhWZ0NkQ3NqZmxVYkNpYUVXb1dGNGUxM1MwcnllcXc1cHRFSkpIbkcyWGtpMkRjc2x2NDh0bEE3NVFYQ1BhYmZ1cVl1LU00cjFjQ1hqS1FRbUxZZTc5NTdvQTlxalRYOEpBdlVLZHdMXzVTUmtCQ2hoaXQtMVlQVGo4Y1lpdEpMR08yeWNfYkNZVnBsa1pWTXpkVHNhWHFzYVQwYmhWZ2JoTFBNcFUyZjln?oc=5"
   },
@@ -579,7 +612,7 @@
    "url": "https://oilprice.com/Latest-Energy-News/World-News/Iran-Says-Two-More-Oil-Tankers-Explode-Near-the-Strait-of-Hormuz.html"
   },
   {
-   "key": "6f5bc14ccc",
+   "key": "58135a5c8b",
    "eventId": "5f64d515b2",
    "title": "Iran accuses Israel of assassinating scientist",
    "theatre": "iran",
@@ -591,17 +624,17 @@
    "severity": 5,
    "evidence": {
     "status": "claimed",
-    "newsrooms": 4,
+    "newsrooms": 5,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Financial Times",
      "Asharq Al-Awsat"
     ],
-    "outlets": 5,
+    "outlets": 6,
     "origins": 0,
     "speaker": "Iran",
-    "independentCount": 4,
+    "independentCount": 5,
     "provenance": true,
     "contestChecked": true,
     "label": "Claim, not confirmed"
@@ -609,7 +642,7 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-30T12:50:57Z",
+   "first": "2026-12-30T12:08:00Z",
    "updated": "2026-12-30T18:35:31Z",
    "url": "https://www.ft.com/content/f2d9760e-312f-456b-bc14-cfa251d2a426?syn-25a6b1a6=1"
   },
@@ -748,43 +781,6 @@
    "first": "2026-12-30T10:20:00Z",
    "updated": "2026-12-30T15:27:10Z",
    "url": "https://saudigazette.com.sa/article/667326/saudi-arabia/coalition-destroys-houthi-workshops-to-assemble-missile-and-drone-components"
-  },
-  {
-   "key": "2882808ebd",
-   "eventId": "2882808ebd",
-   "title": "US-Iran war: What UAE residents need to know today (Dec. 30, 2026) as tanker attacks spread",
-   "theatre": "gulf",
-   "tag": "Conflict",
-   "countries": [
-    "AE",
-    "IR",
-    "SA",
-    "IL",
-    "US",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-30T06:40:44Z",
-   "updated": "2026-12-30T14:44:45Z",
-   "url": "https://gulfnews.com/world/mena/us-iran-war-what-uae-residents-need-to-know-today-dec-30-2026-as-tanker-attacks-spread-1.500800225"
   },
   {
    "key": "8ab57f353e",
