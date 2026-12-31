@@ -12,6 +12,7 @@ at severity 5 has the wrong severity.
 """
 import argparse
 import csv
+import io
 import json
 import sys
 from pathlib import Path
@@ -46,6 +47,31 @@ def sample(feeds, limit=STORIES):
     return rows
 
 
+def read(path):
+    """A sheet saved by Excel or Numbers: UTF-8 or Windows text, with commas, semicolons or tabs between the columns."""
+    data = path.read_bytes()
+    try:
+        text = data.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        text = data.decode("cp1252", errors="replace")
+    head = text.split("\n", 1)[0]
+    rows = csv.DictReader(io.StringIO(text, newline=""), delimiter=max(",;\t", key=head.count))
+    missing = [name for name in ("story", "severity", *CHECKS) if name not in (rows.fieldnames or [])]
+    if missing:
+        raise ValueError(f"Missing columns: {', '.join(missing)}")
+    return [row for row in rows if any(str(value or "").strip() for value in row.values())]
+
+
+def severity(row):
+    try:
+        value = float(str(row.get("severity")).strip().replace(",", "."))
+    except ValueError:
+        value = 0
+    if not 1 <= value <= 5:
+        raise ValueError(f"Story {row.get('story')} needs a severity from 1 to 5")
+    return value
+
+
 def score(rows):
     marked, right, wrong, top, seen = 0, 0, dict.fromkeys(CHECKS, 0), [], set()
     for row in rows:
@@ -58,12 +84,13 @@ def score(rows):
             continue
         if any(answer not in {"yes", "no"} for answer in answers.values()):
             raise ValueError(f"Story {story} needs yes or no in all three columns")
+        shown = severity(row)
         marked += 1
         missed = [check for check, answer in answers.items() if answer == "no"]
         right += not missed
         for check in missed:
             wrong[check] += 1
-        if "severity_right" in missed and str(row.get("severity")).strip() == "5":
+        if "severity_right" in missed and shown == 5:
             top.append(story)
     return {"stories": marked, "right": right, "shareRight": right / marked if marked else None,
             "wrong": wrong, "wrongAtSeverity5": top,
@@ -77,12 +104,13 @@ def main():
     commands.add_parser("score").add_argument("results", type=Path)
     args = parser.parse_args()
     if args.command == "sample":
+        sys.stdout.reconfigure(encoding="utf-8")
+        sys.stdout.write("\ufeff")  # Excel reads the file as UTF-8 only with this mark
         writer = csv.DictWriter(sys.stdout, COLUMNS, restval="", lineterminator="\n")
         writer.writeheader()
         writer.writerows(sample([json.loads(path.read_text(encoding="utf-8")) for path in args.snapshots]))
         return 0
-    with args.results.open(encoding="utf-8-sig", newline="") as handle:
-        result = score(list(csv.DictReader(handle)))
+    result = score(read(args.results))
     print(json.dumps(result, indent=2))
     return 0 if result["passed"] else 1
 

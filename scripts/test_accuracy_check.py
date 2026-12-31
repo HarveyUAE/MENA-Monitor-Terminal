@@ -1,6 +1,6 @@
 import pytest
 
-from accuracy_check import CHECKS, sample, score
+from accuracy_check import CHECKS, read, sample, score
 
 
 def marked(n=50, **changes):
@@ -42,3 +42,21 @@ def test_sample_takes_leading_stories_once_and_disarms_formulas():
     assert [row["story"] for row in rows] == ["b", "a"]
     assert rows[0]["title"] == "'=HYPERLINK(1)" and rows[0]["evidence"] == "Single source"
     assert len(sample([{"events": events}], 1)) == 1
+
+
+@pytest.mark.parametrize("mark,encoding", [(",", "utf-8-sig"), (";", "cp1252"), ("\t", "utf-8")])
+def test_a_sheet_saved_by_a_spreadsheet_is_read(tmp_path, mark, encoding):
+    lines = [mark.join(["story", "severity", *CHECKS, "notes"]), mark.join(["a", "5.0", "no", "yes", "yes", "it\u2019s"]), mark * 5]
+    path = tmp_path / "check.csv"
+    path.write_bytes("\r\n".join(lines).encode(encoding))
+    rows = read(path)
+    assert len(rows) == 1 and rows[0]["notes"] == "it\u2019s" and score(rows)["wrongAtSeverity5"] == ["a"]
+
+
+def test_a_missing_severity_is_refused(tmp_path):
+    with pytest.raises(ValueError, match="severity"):
+        score(marked(1, severity=""))
+    path = tmp_path / "check.csv"
+    path.write_text(",".join(["story", *CHECKS]) + "\n")
+    with pytest.raises(ValueError, match="Missing columns: severity"):
+        read(path)

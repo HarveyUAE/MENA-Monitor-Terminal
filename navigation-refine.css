@@ -6,6 +6,7 @@ html.term .terminal-bar .terminal-brand::after {
   border: 1px solid var(--line); border-radius: 4px;
   color: var(--mute); font: 500 12px/1.2 var(--font-reading); letter-spacing: normal;
 }
+@media(min-width:1200px){html.term #mtabs .ed-icon {display:block; width:15px; height:15px}}
 html.term #mtabs a {
   min-block-size: 36px;
   padding: 0 8px;

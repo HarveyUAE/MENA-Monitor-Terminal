@@ -137,7 +137,7 @@ Analysis draws exclusively on cited public sources and uses ICD 203 words of est
 
 ## Licence
 
-The code is under [AGPL-3.0-only](LICENSE). If you run a changed version for others to use, you must offer them its source. Bundled parts keep their own licences: World Monitor ([notice](third_party/worldmonitor/README.md)), MapLibre GL and axe-core (`vendor/`), and the fonts (`fonts/`).
+Copyright (C) 2026 HarveyUAE. The code is under [AGPL-3.0-only](LICENSE), with no later version. If you run a changed version for others to use, you must offer them its source. Bundled parts keep their own licences: World Monitor and sax ([notice](third_party/worldmonitor/README.md)), MapLibre GL and axe-core (`vendor/`), and the fonts (`fonts/`).
 
 **The licence does not cover the content.** Headlines, summaries, market prices, shipping figures and research in `data/`, `feed.xml` and the site belong to their publishers and providers, and their terms apply to any reuse. Some do not allow commercial use, for example the ship matches from OpenSanctions (CC BY-NC 4.0).
 
