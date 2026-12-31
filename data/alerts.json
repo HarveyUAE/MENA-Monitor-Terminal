@@ -1,6 +1,71 @@
 {
- "generated": "2026-12-31T21:16:05Z",
+ "generated": "2026-12-31T21:31:23Z",
  "alerts": [
+  {
+   "key": "d2b664b881",
+   "eventId": "d2b664b881",
+   "title": "UAE fuel prices fall for January",
+   "theatre": "gulf",
+   "tag": "Energy",
+   "countries": [
+    "AE"
+   ],
+   "severity": 1,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The National",
+     "Gulf Business"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 2 newsrooms"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-31T19:58:26Z",
+   "updated": "2026-12-31T21:26:07Z",
+   "url": "https://www.thenationalnews.com/business/energy/2026/12/31/uae-fuel-prices-to-fall-for-january/"
+  },
+  {
+   "key": "5877bd7cf0",
+   "eventId": "5877bd7cf0",
+   "title": "Sudan envoy urges UN action over alleged attacks from Ethiopia",
+   "theatre": "sudan",
+   "tag": "Politics",
+   "countries": [
+    "ET",
+    "SD"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "State media only",
+    "contestChecked": true,
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-31T21:21:11Z",
+   "updated": "2026-12-31T21:21:11Z",
+   "url": "https://www.aa.com.tr/en/africa/sudan-envoy-urges-un-action-over-alleged-attacks-from-ethiopia/4177534"
+  },
   {
    "key": "b7c3f59675",
    "eventId": "b7c3f59675",
@@ -34,38 +99,6 @@
    "first": "2026-12-31T20:46:46Z",
    "updated": "2026-12-31T21:10:50Z",
    "url": "https://www.jpost.com/middle-east/article-920014"
-  },
-  {
-   "key": "5cc0af9c1e",
-   "eventId": "5cc0af9c1e",
-   "title": "Anti-government activists vow to bring all of Tel Aviv to standstill as protests escalate",
-   "theatre": "levant",
-   "tag": "Politics",
-   "countries": [
-    "IL"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Ynetnews"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-31T21:04:55Z",
-   "updated": "2026-12-31T21:04:55Z",
-   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE90R3RfcWxlcXF0eFM1WHJpWW4wSzBoWnhoSWFXbU5ZREpRRDAtNUU4ZXhkQzRHa1dXUXA2NURSYUJNWnA5Q1hVRDlVRTFCRFZ2WVNHY3Nn?oc=5"
   },
   {
    "key": "57f3c9bb87",
@@ -103,7 +136,7 @@
    "url": "https://www.jpost.com/middle-east/article-919967"
   },
   {
-   "key": "66e65e49a8",
+   "key": "3c39119a9c",
    "eventId": "66e65e49a8",
    "title": "Trump says he was briefed on Israeli intelligence that Cuban drones could target Florida estate, NBC reports",
    "theatre": "levant",
@@ -122,7 +155,7 @@
      "Reuters",
      "Ynetnews"
     ],
-    "outlets": 2,
+    "outlets": 3,
     "origins": 1,
     "speaker": "NBC",
     "independentCount": 2,
@@ -133,9 +166,9 @@
    "phase": "developing",
    "reason": "developing",
    "label": "",
-   "first": "2026-12-31T20:46:26Z",
+   "first": "2026-12-31T19:52:30Z",
    "updated": "2026-12-31T20:47:47Z",
-   "url": "https://www.al-monitor.com/originals/2026/12/trump-says-he-was-briefed-israeli-intelligence-cuban-drones-could-target-florida"
+   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNU245UlRROTFkcXZIeHJJWEFCSGx3Mi1tY0pCcHB1UFkySTB0TWhMVGtmUkVOZkhWcFRfenVKME5HNExuWXMwWjljUjQ4YjMzRDh2R1daUVB1eS05SVlGWlVyald4V29JT29rV3Y2WDJSNVZwN3FVRzNWRzJ5TWlsMjMyUVpfcUJOYkdRS1BISmhKX2ljQlNOQ2FCZENTRE1TelpfMXJCeGVFcG1iTDFxeWNTTEZKc2lQWHhxbmJCd0V0dnJVa0E?oc=5"
   },
   {
    "key": "d6df726540",
@@ -368,35 +401,6 @@
    "first": "2026-12-31T18:11:52Z",
    "updated": "2026-12-31T20:02:52Z",
    "url": "https://www.bloomberg.com/news/audio/2026-12-31/iran-strike-risk-pushes-oil-higher-trump-bans-chinese-autos"
-  },
-  {
-   "key": "aaea3ed5ed",
-   "eventId": "aaea3ed5ed",
-   "title": "Brent crude surges over 48% in volatile 2026",
-   "theatre": "gulf",
-   "tag": "Energy",
-   "countries": [],
-   "severity": 2,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "State media only",
-    "contestChecked": true,
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-31T19:53:26Z",
-   "updated": "2026-12-31T19:53:26Z",
-   "url": "https://www.aa.com.tr/en/economy/brent-crude-surges-over-48-in-volatile-2026/4177454"
   },
   {
    "key": "a5c4e0216c",
@@ -763,6 +767,40 @@
    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPbXMzUnhsaURnclB1Z0d6UGpoblNPWDlSM3QycUtFNXNfQlAtOFpSMVVaVy1uVWh6VnlrSHdwNDExMXVqTFVHWTVFNVFYMUdFcUV0ZkhSdmJSWlU2T2RfQUhjSEtjbE12M2R2dkhFNXd3OFVsQzZaUEpVRGRiOWJjdVJuN2FTOE92bmtHNVh4dDBuM1RGdklFeGhwS3BHcXZQdjZiaVAzX05zYjBVY2V6UWJqSmI?oc=5"
   },
   {
+   "key": "fbc02edfe7",
+   "eventId": "fbc02edfe7",
+   "title": "Houthis say they attacked four Saudi sites after tanker struck at Aramco refinery",
+   "theatre": "gulf",
+   "tag": "Energy",
+   "countries": [
+    "SA",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Reuters"
+    ],
+    "outlets": 1,
+    "origins": 1,
+    "speaker": "Houthis",
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-30T22:30:53Z",
+   "updated": "2026-12-30T22:30:53Z",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQOVF1VjB6Skp6NGtCUVhWZ0NkQ3NqZmxVYkNpYUVXb1dGNGUxM1MwcnllcXc1cHRFSkpIbkcyWGtpMkRjc2x2NDh0bEE3NVFYQ1BhYmZ1cVl1LU00cjFjQ1hqS1FRbUxZZTc5NTdvQTlxalRYOEpBdlVLZHdMXzVTUmtCQ2hoaXQtMVlQVGo4Y1lpdEpMR08yeWNfYkNZVnBsa1pWTXpkVHNhWHFzYVQwYmhWZ2JoTFBNcFUyZjln?oc=5"
+  },
+  {
    "key": "8883ef7f34",
    "eventId": "8883ef7f34",
    "title": "Vessel Hit by Unknown Projectile off UAE Coast",
@@ -962,39 +1000,6 @@
    "first": "2026-12-28T21:51:53Z",
    "updated": "2026-12-28T22:33:29Z",
    "url": "https://gulfnews.com/world/mena/two-tankers-struck-off-oman-in-single-day-as-hormuz-tensions-escalate-1.500798892"
-  },
-  {
-   "key": "d35a34308b",
-   "eventId": "d35a34308b",
-   "title": "UKMTO #271 · Attack · Central Arabian Gulf",
-   "theatre": "hormuz",
-   "tag": "Conflict",
-   "countries": [
-    "GB",
-    "SA"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 0,
-    "partisanOnly": false,
-    "official": true,
-    "confirmers": [
-     "UKMTO"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Official record"
-   },
-   "phase": "sustained",
-   "reason": "material",
-   "label": "GCC security",
-   "first": "2026-12-27T07:34:29Z",
-   "updated": "2026-12-27T07:34:29Z",
-   "url": "https://www.ukmto.org/recent-incidents?incident=7e98ef35-acb3-4715-ae8b-86d542b52e73"
   }
  ]
 }
