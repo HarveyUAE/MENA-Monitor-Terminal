@@ -1,6 +1,138 @@
 {
- "generated": "2026-12-31T08:01:18Z",
+ "generated": "2026-12-31T08:16:14Z",
  "alerts": [
+  {
+   "key": "3e7c6532fc",
+   "eventId": "3e7c6532fc",
+   "title": "Iran says 13 ships hit mines near Hormuz over past two nights",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Arab News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "Iran",
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-31T08:12:21Z",
+   "updated": "2026-12-31T08:12:21Z",
+   "url": "https://www.arabnews.com/middle-east/iran-says-13-ships-hit-mines-near-hormuz-over-past-two-nights-3018371"
+  },
+  {
+   "key": "a37f0722d6",
+   "eventId": "a37f0722d6",
+   "title": "Iran foreign minister says country is ready for war",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "PS",
+    "US"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Arab News",
+     "Ynetnews"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "speaker": "Iran foreign minister",
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to Iran foreign minister, not independently confirmed"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-31T08:08:19Z",
+   "updated": "2026-12-31T08:10:48Z",
+   "url": "https://www.arabnews.com/middle-east/iran-foreign-minister-says-country-is-ready-for-war-3018387"
+  },
+  {
+   "key": "2847d54fb7",
+   "eventId": "2847d54fb7",
+   "title": "Renewed Confidence: Foreign Investment inflows into Tunisia rise 15.8% in 2026",
+   "theatre": "libya",
+   "tag": "Markets",
+   "countries": [
+    "TN"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "African Manager"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-31T08:08:25Z",
+   "updated": "2026-12-31T08:08:25Z",
+   "url": "https://en.africanmanager.com/renewed-confidence-foreign-investment-inflows-into-tunisia-rise-15-8-in-2026/"
+  },
+  {
+   "key": "5b328282e8",
+   "eventId": "5b328282e8",
+   "title": "Iran rations psychiatric drugs and firms cut production as war trauma mounts",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "Partisan media only",
+    "contestChecked": true,
+    "label": "Unverified claim · Partisan media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-31T08:00:21Z",
+   "updated": "2026-12-31T08:00:21Z",
+   "url": "https://www.iranintl.com/en/202612314484"
+  },
   {
    "key": "b08d115b8c",
    "eventId": "f2f0a9cd8c",
@@ -19,9 +151,9 @@
     "official": false,
     "confirmers": [
      "Arab News",
-     "Reuters"
+     "Asharq Al-Awsat"
     ],
-    "outlets": 7,
+    "outlets": 8,
     "origins": 1,
     "independentCount": 3,
     "provenance": true,
@@ -239,37 +371,38 @@
    "url": "https://shafaq.com/en/Security/Drone-wreckage-found-on-farmland-in-southern-Iraq"
   },
   {
-   "key": "74bd1d825a",
-   "eventId": "74bd1d825a",
-   "title": "Bus crash in eastern Turkiye kills at least 23 people, injures 25",
-   "theatre": "turkey",
-   "tag": "Humanitarian",
+   "key": "a1099f7bcb",
+   "eventId": "c7a2b00d12",
+   "title": "Houthis threaten Riyadh commercial tower as Saudi-led coalition intercepts missile",
+   "theatre": "gulf",
+   "tag": "Conflict",
    "countries": [
-    "TR"
+    "SA",
+    "YE"
    ],
-   "severity": 2,
+   "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 2,
+    "newsrooms": 3,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Asharq Al-Awsat",
-     "Al Jazeera English"
+     "Khaleej Times",
+     "Reuters"
     ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 2,
+    "outlets": 5,
+    "origins": 1,
+    "independentCount": 3,
     "provenance": true,
     "contestChecked": true,
-    "label": "Corroborated by 2 newsrooms"
+    "label": "Corroborated by 3 newsrooms"
    },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-31T06:04:42Z",
-   "updated": "2026-12-31T07:17:31Z",
-   "url": "https://www.aljazeera.com/news/2026/12/31/bus-crash-in-eastern-turkiye-kills-at-least-23-people-injures-25?traffic_source=rss"
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-30T12:19:48Z",
+   "updated": "2026-12-31T07:15:00Z",
+   "url": "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-31-2026"
   },
   {
    "key": "5ac69e2ad1",
@@ -566,106 +699,6 @@
    "url": "https://english.aawsat.com/node/5358722"
   },
   {
-   "key": "54bdd6313a",
-   "eventId": "54bdd6313a",
-   "title": "Saudi Arabia, Egypt Discuss Human Rights Coordination in Cairo Talks",
-   "theatre": "nile",
-   "tag": "Negotiations",
-   "countries": [
-    "EG",
-    "SA"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Asharq Al-Awsat"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-31T06:08:22Z",
-   "updated": "2026-12-31T06:08:22Z",
-   "url": "https://english.aawsat.com/node/5358715"
-  },
-  {
-   "key": "19f65ede70",
-   "eventId": "19f65ede70",
-   "title": "Oil rises on fears of fresh Iran attack",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Financial Times"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-31T06:06:35Z",
-   "updated": "2026-12-31T06:06:35Z",
-   "url": "https://www.ft.com/content/8926a9f4-670c-436a-afd2-c8eab8d94893"
-  },
-  {
-   "key": "a1099f7bcb",
-   "eventId": "c7a2b00d12",
-   "title": "Saudi Defenses Down Houthi Ballistic Missile Fired at Riyadh",
-   "theatre": "gulf",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Asharq Al-Awsat",
-     "Ynetnews"
-    ],
-    "outlets": 3,
-    "origins": 0,
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 2 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-30T12:19:48Z",
-   "updated": "2026-12-31T05:25:45Z",
-   "url": "https://english.aawsat.com/node/5358705"
-  },
-  {
    "key": "00f2736698",
    "eventId": "00f2736698",
    "title": "Oil prices rise more than 2% after fresh Houthi strikes on Riyadh",
@@ -908,6 +941,40 @@
    "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNOEo1OGtINFJldU5uajZiblNETkQ1akRleTQyRXRNWHNSMTdjdGp0Mks1RXpkRU5ibkhfTWFmSGdOUk10NjdDU05YVUZBalJJNDJ1OTByQXpLRGhNeERVM3VNT0l6RDZSUkFuRGdsOVBRNkVWUlp6S3htZGlaUXgwLU13b1hudDAxZUJCWVJfNkFYeXV3WUhzUmZyVWZhNXBJVGpHWTNjNmJKYU1fLWR1Mjl5cVJoQUk?oc=5"
   },
   {
+   "key": "7c2dc3ccfb",
+   "eventId": "7c2dc3ccfb",
+   "title": "New Piracy Warning Off Somalia After Fishing Vessel is Seized",
+   "theatre": "nile",
+   "tag": "Shipping",
+   "countries": [
+    "SO",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Maritime Executive",
+     "Lloyd's List"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 2 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-30T13:47:29Z",
+   "updated": "2026-12-30T21:38:20Z",
+   "url": "https://maritime-executive.com/article/new-piracy-warning-off-somalia-after-fishing-vessel-is-seized"
+  },
+  {
    "key": "79cd1b9fe0",
    "eventId": "bf0c76bd72",
    "title": "Somali pirates hijack a fishing vessel as piracy resurges",
@@ -939,76 +1006,6 @@
    "first": "2026-12-30T19:24:00Z",
    "updated": "2026-12-30T19:28:51Z",
    "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBGNXJLaWxIZFNlcUc2Q3ZJanBLUS1GVVQyb2gzSTRNbk5TV2FtbmRaRU9rUFloM093SHRSVkZ0azF1LW5rbk9MckNMaWRfYVZ1WGpUWWtzazlVaGdtX3hfUmVRUTlqZ3NVLVhFYUd4OXFjX0tmVVhGWFR6aDczR1E?oc=5"
-  },
-  {
-   "key": "2252599260",
-   "eventId": "b588991e13",
-   "title": "Vehicle Carrier Ablaze After Attack Off UAE Coast",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "AE",
-    "GB",
-    "OM"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 3,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "gCaptain",
-     "Jordan News"
-    ],
-    "outlets": 3,
-    "origins": 0,
-    "independentCount": 3,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 3 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-30T15:00:01Z",
-   "updated": "2026-12-30T19:24:41Z",
-   "url": "https://gcaptain.com/vehicle-carrier-ablaze-after-attack-off-uae-coast/"
-  },
-  {
-   "key": "4ef80c1b1e",
-   "eventId": "4ef80c1b1e",
-   "title": "Israel Behind Assassination of Scientist Near Tehran, Says Iran State Media",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "IR"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Asharq Al-Awsat",
-     "Rudaw"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "speaker": "Iran State Media",
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to Iran State Media, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-30T16:46:06Z",
-   "updated": "2026-12-30T19:21:18Z",
-   "url": "https://english.aawsat.com/node/5358576"
   }
  ]
 }
