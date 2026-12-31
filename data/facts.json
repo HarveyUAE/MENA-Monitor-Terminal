@@ -1,16 +1,16 @@
 {
  "version": 1,
- "generatedAt": "2026-12-31T13:30:37Z",
+ "generatedAt": "2026-12-31T17:30:39Z",
  "model": "openai/gpt-6.1-terra",
  "facts": [
   {
    "id": "796ba654",
-   "theatre": "sudan",
+   "theatre": "nile",
    "topic": "Sudan Ethiopia border",
    "status": "disputed",
    "firm": true,
    "since": "2026-12-31T01:30:40Z",
-   "now": "Sudan told the UN on 30 December that drones attacked from Ethiopia. On 27 December, Ethiopia denied an RSF attack had been launched from its territory. Sudan had closed the Galabat crossing by 28 December.",
+   "now": "On 30 December, Sudan told the UN drones had attacked from Ethiopia. On 27 December, Ethiopia denied an RSF attack had been launched from its territory. Sudan had closed the Galabat crossing by 28 December.",
    "before": "",
    "changedAt": "2026-12-30T21:48:32Z",
    "refs": [
@@ -38,21 +38,35 @@
    ]
   },
   {
-   "id": "2e7755a4",
-   "theatre": "levant",
-   "topic": "Gaza war death toll",
+   "id": "aadf4b79",
+   "theatre": "sudan",
+   "topic": "Gedaref hotel drone attack",
    "status": "confirmed",
    "firm": true,
-   "since": "2026-12-29T16:30:41Z",
-   "now": "By 29 December, Gaza’s Health Ministry said the war death toll in Gaza had passed 75,000, The Washington Post reported.",
+   "since": "2026-12-31T17:30:39Z",
+   "now": "A drone strike on a hotel in Gedaref, Sudan, killed Al Jazeera cameraman Eltayib Hassan on 31 December. Sudan said the drone came from Ethiopia; the UN rights chief called for an independent investigation, Reuters reported.",
    "before": "",
-   "changedAt": "2026-12-29T15:15:56Z",
+   "changedAt": "2026-12-31T16:12:15Z",
    "refs": [
     {
-     "title": "Gaza death toll passes 75,000, Health Ministry says",
-     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNdC1kdU5qcXFYMlluQWV1a29NTXhiaGZaTmRuZ214bDRnRENUQnhuTWdrUnFTX2dCcEhFTGplcVJiRXFpeXpVVnF0ckRyanFHaUUtc0hhV043cWZKRGh2Y3Z3MUhwSlluVGVETm1jdC14SGVaZW1TY1dqVjlQMHNMRzQteTYxc2hNNnRaM1VOd0xFck93b092c1k4N3N2OVk?oc=5",
-     "publisher": "The Washington Post (via Google News)",
-     "publishedAt": "2026-12-29T15:15:56Z",
+     "title": "Al Jazeera staff honour colleague killed in Sudan drone strike",
+     "url": "https://www.aljazeera.com/video/newsfeed/2026/12/31/31-12-clip-al-jazeera-cameraman-killed-sudan-drone-strike?traffic_source=rss",
+     "publisher": "Al Jazeera English",
+     "publishedAt": "2026-12-31T16:12:15Z",
+     "grade": "B3"
+    },
+    {
+     "title": "UN rights chief urges probe of strike in Sudan that killed Al Jazeera cameraman",
+     "url": "https://www.al-monitor.com/originals/2026/12/un-rights-chief-urges-probe-strike-sudan-killed-al-jazeera-cameraman",
+     "publisher": "Al-Monitor",
+     "publishedAt": "2026-12-31T15:46:28Z",
+     "grade": "B3"
+    },
+    {
+     "title": "Sudan Says Drone Launched from Ethiopia Killed Al Jazeera Cameraman",
+     "url": "https://english.aawsat.com/node/5358854",
+     "publisher": "Asharq Al-Awsat",
+     "publishedAt": "2026-12-31T11:44:02Z",
      "grade": "B3"
     }
    ]
@@ -76,6 +90,13 @@
      "grade": "B3"
     },
     {
+     "title": "Iran says 13 ships hit mines near Hormuz over past two nights",
+     "url": "https://www.arabnews.com/middle-east/iran-says-13-ships-hit-mines-near-hormuz-over-past-two-nights-3018371",
+     "publisher": "Arab News",
+     "publishedAt": "2026-12-31T08:12:21Z",
+     "grade": "B3"
+    },
+    {
      "title": "Iran says seven tankers caught fire after hitting naval mines in Hormuz",
      "url": "https://www.al-monitor.com/originals/2026/12/iran-says-seven-tankers-caught-fire-after-hitting-naval-mines-hormuz",
      "publisher": "Al-Monitor",
@@ -85,21 +106,41 @@
    ]
   },
   {
-   "id": "d90adf85",
-   "theatre": "iran",
-   "topic": "Conditions for US talks",
-   "status": "confirmed",
+   "id": "2b60a24a",
+   "theatre": "redsea",
+   "topic": "Red Sea mine claim",
+   "status": "claimed",
    "firm": true,
-   "since": "2026-12-30T09:30:42Z",
-   "now": "On 28 December, Iran said it would not hold talks with the US unless sanctions were lifted and the naval blockade ended, Reuters reported.",
+   "since": "2026-12-31T17:30:39Z",
+   "now": "On 31 December, the Saudi-led coalition said the Houthis had begun positioning naval mines in the southern Red Sea and that 26 explosives had been found and removed, The National reported.",
    "before": "",
-   "changedAt": "2026-12-28T10:45:55Z",
+   "changedAt": "2026-12-31T15:21:28Z",
    "refs": [
     {
-     "title": "Iran says no talks with US unless sanctions lifted, naval blockade ended",
-     "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQV2NoR0FWcDU3VlM0RDZZTllLRmNYWHJpTnhzWTdOMXF0VlVhWS1IU2JXYXlFUm1kNU0zSnd5aTZ6VlFfTk9WUHBBZkdIeU05OE9GNFdncnY0ME1XTFVaVlRsWlFrYnlQYnZsbkVjMGZmdXFnUnhnWnlybmcwZmFKNjBJUmlXQWRoWE5uSVQ2WTIwOWpZV0h5T0tBTnd4QnBPUFQ5LVhKUmdRN1FXRmUzLTNobUJrc3FmcUROY1VDVkpjODQ?oc=5",
-     "publisher": "Reuters (via Google News)",
-     "publishedAt": "2026-12-28T10:45:55Z",
+     "title": "Saudi-led coalition says Houthis have positioned naval mines in Red Sea",
+     "url": "https://www.thenationalnews.com/news/mena/2026/12/31/saudi-led-coalition-says-houthis-have-positioned-naval-mines-in-red-sea/",
+     "publisher": "The National",
+     "publishedAt": "2026-12-31T15:21:28Z",
+     "grade": "B3"
+    }
+   ]
+  },
+  {
+   "id": "2e7755a4",
+   "theatre": "levant",
+   "topic": "Gaza war death toll",
+   "status": "confirmed",
+   "firm": true,
+   "since": "2026-12-29T16:30:41Z",
+   "now": "By 29 December, Gaza’s Health Ministry said the war death toll in Gaza had passed 75,000, The Washington Post reported.",
+   "before": "",
+   "changedAt": "2026-12-29T15:15:56Z",
+   "refs": [
+    {
+     "title": "Gaza death toll passes 75,000, Health Ministry says",
+     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNdC1kdU5qcXFYMlluQWV1a29NTXhiaGZaTmRuZ214bDRnRENUQnhuTWdrUnFTX2dCcEhFTGplcVJiRXFpeXpVVnF0ckRyanFHaUUtc0hhV043cWZKRGh2Y3Z3MUhwSlluVGVETm1jdC14SGVaZW1TY1dqVjlQMHNMRzQteTYxc2hNNnRaM1VOd0xFck93b092c1k4N3N2OVk?oc=5",
+     "publisher": "The Washington Post (via Google News)",
+     "publishedAt": "2026-12-29T15:15:56Z",
      "grade": "B3"
     }
    ]
@@ -123,44 +164,30 @@
      "grade": "B3"
     },
     {
-     "title": "Turkey says US must lift sanctions, restrictions after removal of S-400 systems",
-     "url": "https://www.al-monitor.com/originals/2026/12/turkey-says-us-must-lift-sanctions-restrictions-after-removal-s-400-systems",
-     "publisher": "Al-Monitor",
-     "publishedAt": "2026-12-31T09:46:30Z",
-     "grade": "B3"
-    },
-    {
-     "title": "Turkey says its Russian S-400s have left the country, clearing a key hurdle for F-35 jets",
-     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQaGN3RGdldU1CZnV6NG92eWdUZ29kNkpIa2lBeEhIbXlvVk1Ra05VZ2xtejdWR3pDV1ZtZDA4QkZseUliUG92MGJQUG5CbURxenZPZTc3RWNDNloyc3p3SHNRSjlKRFI1bWZpb2d5S2t6Q05lX05TbFlpTHJwcTkwcG44T0xEdDhZRy1oUXZGNVhzWWVXMWNzU1Zrcjk1NGxybTNaelJ4WGs?oc=5",
-     "publisher": "AP News (via Google News)",
-     "publishedAt": "2026-12-30T09:45:50Z",
+     "title": "Turkiye says Russian-made S-400 missile systems have left the country",
+     "url": "https://www.aljazeera.com/news/2026/12/30/turkiye-says-russian-made-s-400-missile-systems-leave-the-country?traffic_source=rss",
+     "publisher": "Al Jazeera English",
+     "publishedAt": "2026-12-30T08:06:36Z",
      "grade": "B3"
     }
    ]
   },
   {
-   "id": "aadf4b79",
-   "theatre": "sudan",
-   "topic": "Gedaref hotel drone attack",
+   "id": "d90adf85",
+   "theatre": "iran",
+   "topic": "Conditions for US talks",
    "status": "confirmed",
    "firm": true,
-   "since": "2026-12-31T13:30:37Z",
-   "now": "By 31 December, an Al Jazeera cameraman had been killed in a drone attack on a hotel in Gedaref, Sudan. Sudan said the drone came from Ethiopia, Reuters reported.",
+   "since": "2026-12-30T09:30:42Z",
+   "now": "On 28 December, Iran said it would not hold talks with the US unless sanctions were lifted and the naval blockade ended, Reuters reported.",
    "before": "",
-   "changedAt": "2026-12-31T11:37:28Z",
+   "changedAt": "2026-12-28T10:45:55Z",
    "refs": [
     {
-     "title": "Sudan says drone launched from Ethiopia killed Al Jazeera cameraman",
-     "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNbzVuc1JieGJKbnh1bDRyU0M4blUtSG1GcFNuN0JXak1fRDZUTTJLUjhqUHJ4bGZmTVB6NGVDbUdIOFlfLTZuSTRUakIyYU9zNEthWTRKTUs4THlkcmlmTk9BT1N2OEt3WnA3VVRITFpHTklqVThISTdPRmtBZ1d2N0NIRENKMUNuVTBLU09wTHpSMFNIb0lPYWZBQ3F4THVWZUZTM0ZESnFoUEl0Z1pCU0lrdU9ORTEweGF0RnpjRTc?oc=5",
+     "title": "Iran says no talks with US unless sanctions lifted, naval blockade ended",
+     "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQV2NoR0FWcDU3VlM0RDZZTllLRmNYWHJpTnhzWTdOMXF0VlVhWS1IU2JXYXlFUm1kNU0zSnd5aTZ6VlFfTk9WUHBBZkdIeU05OE9GNFdncnY0ME1XTFVaVlRsWlFrYnlQYnZsbkVjMGZmdXFnUnhnWnlybmcwZmFKNjBJUmlXQWRoWE5uSVQ2WTIwOWpZV0h5T0tBTnd4QnBPUFQ5LVhKUmdRN1FXRmUzLTNobUJrc3FmcUROY1VDVkpjODQ?oc=5",
      "publisher": "Reuters (via Google News)",
-     "publishedAt": "2026-12-31T11:37:28Z",
-     "grade": "B3"
-    },
-    {
-     "title": "Drones hit hotel in eastern Sudan near Ethiopian border: security source",
-     "url": "https://www.arabnews.com/world/drones-hit-hotel-in-eastern-sudan-near-ethiopian-border-security-source-3018361",
-     "publisher": "Arab News",
-     "publishedAt": "2026-12-31T01:37:49Z",
+     "publishedAt": "2026-12-28T10:45:55Z",
      "grade": "B3"
     }
    ]
@@ -193,13 +220,33 @@
    ]
   },
   {
+   "id": "b2ed8b03",
+   "theatre": "sudan",
+   "topic": "Sudan prison deaths",
+   "status": "confirmed",
+   "firm": true,
+   "since": "2026-12-30T06:30:38Z",
+   "now": "By 29 December, at least 69 people had died in a week in an RSF-run prison in Sudan, a doctors’ group said, according to Al Jazeera.",
+   "before": "",
+   "changedAt": "2026-12-29T18:43:30Z",
+   "refs": [
+    {
+     "title": "At least 69 die in Sudan’s RSF-run prison in a week, doctors group says",
+     "url": "https://www.aljazeera.com/news/2026/12/29/at-least-69-die-in-sudans-rsf-run-prison-in-a-week-doctors-group-says?traffic_source=rss",
+     "publisher": "Al Jazeera English",
+     "publishedAt": "2026-12-29T18:43:30Z",
+     "grade": "B3"
+    }
+   ]
+  },
+  {
    "id": "3fc93c45",
    "theatre": "lebanon",
    "topic": "Tripoli bus strike",
    "status": "confirmed",
    "firm": true,
    "since": "2026-12-31T13:30:37Z",
-   "now": "Israel struck a bus in Tripoli, northern Lebanon, on 30 December, Al-Monitor reported. Al Jazeera said it was the first Israeli attack in northern Lebanon since June.",
+   "now": "Israel struck a bus in Tripoli, northern Lebanon, on 30 December, Al-Monitor reported. Israel said it was carrying Hezbollah weapons. Al Jazeera called it the first Israeli attack in northern Lebanon since June.",
    "before": "",
    "changedAt": "2026-12-30T21:15:19Z",
    "refs": [
@@ -216,52 +263,93 @@
      "publisher": "Al Jazeera English",
      "publishedAt": "2026-12-30T20:40:36Z",
      "grade": "B3"
+    },
+    {
+     "title": "IDF says it struck bus carrying Hezbollah weapons in north Lebanon's Tripoli",
+     "url": "https://www.haaretz.com/middle-east-news/lebanonnews/2026-12-30/ty-article/.premium/idf-says-it-struck-bus-carrying-hezbollah-weapons-in-north-lebanons-tripoli/000001a2-c76d-daf2-affe-d7ed7ba30000",
+     "publisher": "Haaretz",
+     "publishedAt": "2026-12-30T14:58:00Z",
+     "grade": "B3"
     }
    ]
   },
   {
-   "id": "9710356b",
-   "theatre": "gulf",
-   "topic": "Riyadh missile debris",
+   "id": "18393f0d",
+   "theatre": "nile",
+   "topic": "Somalia money transfer ban",
    "status": "confirmed",
    "firm": true,
-   "since": "2026-12-28T19:30:40Z",
-   "now": "By 27 December, intercepted missile debris had killed two women in Riyadh, Saudi Arabia; AP said the Houthis were blamed. Khaleej Times reported 24 people injured.",
-   "before": "",
-   "changedAt": "2026-12-27T12:01:02Z",
+   "since": "2026-12-31T17:30:39Z",
+   "now": "On 31 December, Reuters reported that Trump had banned money transfers from the US to Somalia.",
+   "before": "On 27 December, Bloomberg reported a planned ban on transfers of ‘looted’ welfare money to Somalia.",
+   "changedAt": "2026-12-31T04:30:44Z",
    "refs": [
     {
-     "title": "Debris from intercepted missile kills 2 women in Saudi capital as Houthis are blamed",
-     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQZ2EzWk4xZlU4Z2dmTEl0TU45cXpzZHhpUWt6Vm9abVJmOEd2TVpsbzZiX0xQWTdNUXMyVkVHODZfVkxDS0FRUHowTkUwakNZeTNiUFFlUno3N2R4cmJRMmo4YnpFZWt4eC1tTHJ5eUpSZ3ZCbVdteUNIX1BoY2UzQVVNVm9wSnJoMHBNZE9CNEhLc2NMNjlZOVIxcUlVV2cwSFlF?oc=5",
-     "publisher": "AP News (via Google News)",
-     "publishedAt": "2026-12-27T12:01:02Z",
+     "title": "Trump bans money transfers from US to Somalia, threatening vital lifeline",
+     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOMjRoWGhuX1JyZ3ZpLTBPY2ttZGFMTUIwRmxCTko2OGYtMXU3cjc3MDVRUS12dlI3czNCWmsxRHZ3T2k2WERKZU1qYmRVZmFIQ0RZdE1iRGdVVlNBUzNiU2tzcHNEVjdHdTUwN0FDbFpnSEJWeVoyX2lKSVVxVGJGbjBzM2Q0bWlyM2JKM3BnTTZsUXRQbTEyb2VuNjUtOEZ6WjlveTIwU3FEMEJOS1dZ?oc=5",
+     "publisher": "Reuters (via Google News)",
+     "publishedAt": "2026-12-31T04:30:44Z",
      "grade": "B3"
     },
     {
-     "title": "2 women killed, 24 injured after debris from Houthi missile falls in Saudi Arabia's Riyadh",
-     "url": "https://www.khaleejtimes.com/world/gulf/saudi-arabia-riyadh-houthi-missile-debris-dead-injured",
-     "publisher": "Khaleej Times",
-     "publishedAt": "2026-12-26T14:39:44Z",
+     "title": "Trump Plans Ban on Transfer of ‘Looted’ Welfare Money to Somalia",
+     "url": "https://www.bloomberg.com/news/articles/2026-12-27/trump-plans-ban-on-transfer-of-looted-welfare-money-to-somalia",
+     "publisher": "Bloomberg",
+     "publishedAt": "2026-12-27T17:11:06Z",
+     "grade": "B2"
+    }
+   ]
+  },
+  {
+   "id": "9104f418",
+   "theatre": "lebanon",
+   "topic": "Beirut airport roadblocks",
+   "status": "confirmed",
+   "firm": true,
+   "since": "2026-12-31T17:30:39Z",
+   "now": "By 29 December, Lebanon was seeking alternatives to the blockade of Beirut airport, L’Orient Today reported. Hezbollah supporters had renewed blockades by 27 December, according to The National.",
+   "before": "On 26 December, Al-Monitor said Hezbollah supporters would suspend the airport road blockade.",
+   "changedAt": "2026-12-29T06:54:52Z",
+   "refs": [
+    {
+     "title": "Hezbollah members' detention upheld by military court; skepticism over Beirut explosion account; Lebanon seeks alternatives to airport blockade: Everything you need to know this Tuesday",
+     "url": "https://news.google.com/rss/articles/CBMiqwJBVV95cUxORjZiNVd6RXdKdlZ6X0RBUEtOVjUtWHk5dVpwWmNKbjQxVVRfQWVnV2xyZlZZRGZXS0pjQW1OTk1uUVNibjVjUDRwRHk5dUlNZXRPN3MxXzI3azlSNnNsVjctMGJnNmQ1aTdUMnhOdVYzTC03U0E2TExPc2dYZEhweG92Z1Q4bXI4eG9OeFdBVzlJT1IwbGVtVy1RVEIwSjJiLTljZWoyWTdBaXpLaU9OVXpqWnIyUkxBV0tCaEVISS1JVHk5RWFVbkNwendWVm5XVXpxWXJIWnAySHJ6Nk43dXdGYmxVTDl4eTVDcV91MEJKYmZnU0VRQzJnXzVYYWxvSkR3OTlEU3VXT2NVYml1ZWlPMFZDRXBWLXgzYTlUYkt4SlM2RlQyM2k5Yw?oc=5",
+     "publisher": "L'Orient Today (via Google News)",
+     "publishedAt": "2026-12-29T06:54:52Z",
+     "grade": "B3"
+    },
+    {
+     "title": "Travel chaos grips Beirut as Hezbollah renews blockades",
+     "url": "https://www.thenationalnews.com/news/mena/2026/12/27/travel-chaos-grips-beirut-as-hezbollah-renews-blockades/",
+     "publisher": "The National",
+     "publishedAt": "2026-12-27T19:11:12Z",
+     "grade": "B3"
+    },
+    {
+     "title": "Hezbollah supporters to suspend Beirut airport road blockade",
+     "url": "https://www.al-monitor.com/originals/2026/12/hezbollah-supporters-suspend-beirut-airport-road-blockade",
+     "publisher": "Al-Monitor",
+     "publishedAt": "2026-12-26T20:30:23Z",
      "grade": "B3"
     }
    ]
   },
   {
-   "id": "38b065e1",
-   "theatre": "redsea",
-   "topic": "Second Jazan tanker",
+   "id": "3fc34c81",
+   "theatre": "lebanon",
+   "topic": "Beirut disarmament protest",
    "status": "confirmed",
    "firm": true,
-   "since": "2026-12-31T01:30:40Z",
-   "now": "Maritime Executive reported that a second tanker was hit at Jazan port on Saudi Arabia’s Red Sea coast on 30 December.",
+   "since": "2026-12-31T13:30:37Z",
+   "now": "By 31 December, Hezbollah supporters were blocking roads in Beirut’s banking district in a fresh protest against the government, AP reported.",
    "before": "",
-   "changedAt": "2026-12-30T22:28:00Z",
+   "changedAt": "2026-12-31T10:40:00Z",
    "refs": [
     {
-     "title": "Second Tanker Hit at Port of Jazan, Saudi Arabia",
-     "url": "https://maritime-executive.com/article/second-tanker-hit-at-port-of-jazan-saudi-arabia",
-     "publisher": "Maritime Executive",
-     "publishedAt": "2026-12-30T22:28:00Z",
+     "title": "‘The weapons will remain’ Hezbollah supporters continue protests in Beirut’s banking district",
+     "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQWmRUQkF3V3gzOWx3UnQ1LVNXTzNEZTR1MC10NWVPYmhSYmhWaC1FaVhJcmhDWVBYOXl4eWRnTjFLQVRPOXhvRV9rZGhXNHRTeC1tMUN4c2V5ZDUwOHc5R2kyei1ZU0c3ci1ERjlKLWlzN1A0QXlfU3BzUGduVS1Pa0RQMlpuMEhqRHFFajAyaUlEZDVYZ3dQWjkwX1ZmMTNGQ2h5aWlhSVJlUkQ5YnNfQnNBZWRTNm4xeGhGbGVWUWlkbGFuaWJhUUx3b2Rndkt5UENoR3FMRjNiVE1mM0JwMjF3?oc=5",
+     "publisher": "AP News (via Google News)",
+     "publishedAt": "2026-12-31T10:40:00Z",
      "grade": "B3"
     }
    ]
@@ -307,21 +395,21 @@
    ]
   },
   {
-   "id": "fe0381b8",
+   "id": "38b065e1",
    "theatre": "redsea",
-   "topic": "Ras Isa tanker strikes",
+   "topic": "Second Jazan tanker",
    "status": "confirmed",
    "firm": true,
-   "since": "2026-12-27T23:16:52Z",
-   "now": "By 27 December, Saudi forces had hit four more tankers at Ras Isa, Yemen, Maritime Executive reported.",
+   "since": "2026-12-31T01:30:40Z",
+   "now": "Maritime Executive reported that a second tanker was hit at Jazan port on Saudi Arabia’s Red Sea coast on 30 December.",
    "before": "",
-   "changedAt": "2026-12-27T20:35:00Z",
+   "changedAt": "2026-12-30T22:28:00Z",
    "refs": [
     {
-     "title": "Saudi Forces Hit Four More Tankers at Ras Isa",
-     "url": "https://maritime-executive.com/article/saudi-forces-hit-four-more-tankers-at-ras-isa",
+     "title": "Second Tanker Hit at Port of Jazan, Saudi Arabia",
+     "url": "https://maritime-executive.com/article/second-tanker-hit-at-port-of-jazan-saudi-arabia",
      "publisher": "Maritime Executive",
-     "publishedAt": "2026-12-27T20:35:00Z",
+     "publishedAt": "2026-12-30T22:28:00Z",
      "grade": "B3"
     }
    ]
@@ -347,95 +435,41 @@
    ]
   },
   {
-   "id": "b2ed8b03",
-   "theatre": "sudan",
-   "topic": "Sudan prison deaths",
+   "id": "9710356b",
+   "theatre": "gulf",
+   "topic": "Riyadh missile debris",
    "status": "confirmed",
    "firm": true,
-   "since": "2026-12-30T06:30:38Z",
-   "now": "By 29 December, at least 69 people had died in a week in an RSF-run prison in Sudan, a doctors’ group said, according to Al Jazeera.",
+   "since": "2026-12-28T19:30:40Z",
+   "now": "By 26 December, debris from an intercepted missile had killed two women and injured 24 people in Riyadh, Saudi Arabia, Khaleej Times reported. It identified the missile as Houthi.",
    "before": "",
-   "changedAt": "2026-12-29T18:43:30Z",
+   "changedAt": "2026-12-26T14:39:44Z",
    "refs": [
     {
-     "title": "At least 69 die in Sudan’s RSF-run prison in a week, doctors group says",
-     "url": "https://www.aljazeera.com/news/2026/12/29/at-least-69-die-in-sudans-rsf-run-prison-in-a-week-doctors-group-says?traffic_source=rss",
-     "publisher": "Al Jazeera English",
-     "publishedAt": "2026-12-29T18:43:30Z",
+     "title": "2 women killed, 24 injured after debris from Houthi missile falls in Saudi Arabia's Riyadh",
+     "url": "https://www.khaleejtimes.com/world/gulf/saudi-arabia-riyadh-houthi-missile-debris-dead-injured",
+     "publisher": "Khaleej Times",
+     "publishedAt": "2026-12-26T14:39:44Z",
      "grade": "B3"
     }
    ]
   },
   {
-   "id": "3ee66293",
-   "theatre": "nile",
-   "topic": "Ethiopia border shelling",
-   "status": "claimed",
-   "firm": true,
-   "since": "2026-12-31T13:30:37Z",
-   "now": "On 31 December, Ethiopia said Sudanese shelling had killed scores of civilians in a border town, Reuters reported.",
-   "before": "",
-   "changedAt": "2026-12-31T09:14:11Z",
-   "refs": [
-    {
-     "title": "Ethiopia says Sudan shelling killed scores of civilians in border town",
-     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPdlpvSmE1ZWJFRW1faXV2Rm9kZWF5d2tBS1FVX181OXNVbmt5OXY2RnZ1dlZ6VmQtRndvSzgxRzJUcm9xN3ZqSmx6Z1YxeGtqNkRyUjIyMXVhbG1iUEFRYU80dGRHaGMzLVRXaFVuVDAyWGNoVURWamExMG9YMTZpeUtjZ2MwS1luT2RmbHZXdmE4WjhfcUdSNjZnVTg1NVBULVdVQ1dNdmwyX25BR01PS3NEcw?oc=5",
-     "publisher": "Reuters (via Google News)",
-     "publishedAt": "2026-12-31T09:14:11Z",
-     "grade": "B3"
-    }
-   ]
-  },
-  {
-   "id": "9104f418",
-   "theatre": "lebanon",
-   "topic": "Beirut airport roadblocks",
+   "id": "fe0381b8",
+   "theatre": "redsea",
+   "topic": "Ras Isa tanker strikes",
    "status": "confirmed",
    "firm": true,
-   "since": "2026-12-31T13:30:37Z",
-   "now": "By 28 December, road blockades were disrupting access to Beirut airport, L’Orient Today reported.",
-   "before": "On 26 December, Al-Monitor reported that supporters planned to suspend the airport road blockade.",
-   "changedAt": "2026-12-28T07:14:36Z",
-   "refs": [
-    {
-     "title": "Israeli strikes hit Aley and Bekaa districts, kill Hezbollah military chief; road blockades disrupt Beirut airport: Everything you need to know this Monday",
-     "url": "https://news.google.com/rss/articles/CBMiqwJBVV95cUxOSHY3RHQwQUxMTk4xdjV4ejFubFEycXk0YjlyMC1lWlBiYWg2bk44VG1qLVl6aVRLeDhrcXNQWjBHNjNHclhpbEU2ZXVYeDFxcjRoSUhpN0hUdGp5TGlqbGQ2NEhWNUxTNnJvNWlnWXlnZktqN29OcWJvWFVOWGk2cjdYeEpWQXpnaThtdm1udkx0aGVJc1E1UFBUQzg1b0o0QW1FbjJIWEJKS3MwUlhtT29CdG01RUhkZU9TOVZuS2RfWU53VFVTcWl1Z2F3YTFQUFdoa0w4Z2t3WmtSMm5XQ0czX1RqY1lCcXN0Qy1oWllPWi1DMDN6RnI0c0JjVmswSXNGYlp1YmVBbS0xQ0VyY052RlpkZWxUUDVra0x4ZTF2a3lyQlhkWTI1QQ?oc=5",
-     "publisher": "L'Orient Today (via Google News)",
-     "publishedAt": "2026-12-28T07:14:36Z",
-     "grade": "B3"
-    },
-    {
-     "title": "Hezbollah supporters to suspend Beirut airport road blockade",
-     "url": "https://www.al-monitor.com/originals/2026/12/hezbollah-supporters-suspend-beirut-airport-road-blockade",
-     "publisher": "Al-Monitor",
-     "publishedAt": "2026-12-26T20:30:23Z",
-     "grade": "B3"
-    }
-   ]
-  },
-  {
-   "id": "3fc34c81",
-   "theatre": "lebanon",
-   "topic": "Beirut disarmament protest",
-   "status": "confirmed",
-   "firm": true,
-   "since": "2026-12-31T13:30:37Z",
-   "now": "By 31 December, Hezbollah supporters were blocking roads in Beirut’s banking district in a fresh protest against the government, AP reported.",
+   "since": "2026-12-27T23:16:52Z",
+   "now": "By 27 December, Saudi forces had hit four more tankers at Ras Isa, Yemen, Maritime Executive reported.",
    "before": "",
-   "changedAt": "2026-12-31T10:40:00Z",
+   "changedAt": "2026-12-27T20:35:00Z",
    "refs": [
     {
-     "title": "‘The weapons will remain’ Hezbollah supporters continue protests in Beirut’s banking district",
-     "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQWmRUQkF3V3gzOWx3UnQ1LVNXTzNEZTR1MC10NWVPYmhSYmhWaC1FaVhJcmhDWVBYOXl4eWRnTjFLQVRPOXhvRV9rZGhXNHRTeC1tMUN4c2V5ZDUwOHc5R2kyei1ZU0c3ci1ERjlKLWlzN1A0QXlfU3BzUGduVS1Pa0RQMlpuMEhqRHFFajAyaUlEZDVYZ3dQWjkwX1ZmMTNGQ2h5aWlhSVJlUkQ5YnNfQnNBZWRTNm4xeGhGbGVWUWlkbGFuaWJhUUx3b2Rndkt5UENoR3FMRjNiVE1mM0JwMjF3?oc=5",
-     "publisher": "AP News (via Google News)",
-     "publishedAt": "2026-12-31T10:40:00Z",
-     "grade": "B3"
-    },
-    {
-     "title": "Hezbollah supporters block roads in Beirut's banking district in fresh protest against government",
-     "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNZDRlSDc3bDdoU29KSUVwNXM5T045NUp6Y3d0Ulg5TmVMR1pZVmhCMV9rU3R1SVZ5TFRnUTM1RUJzNWVoVXNHRjAzUndpQTJXVmpsUi14NktUdl82YU9mZE9JQnhlSUtOQy1URFBadXh2WHlhY21XcVhGLW5ORjl2NlVzVlpFUHI2d3FvM0stcDhjT0pFVzFJTXVzZmowR2lDQUUyX0psZHB5ZVNPRmIyRVd1b1ZWMlh3ekdFVnVaaHdXMml4V2tmTjk4dUVmNkNHTWRVdlpJWlFqZw?oc=5",
-     "publisher": "The Times of Israel (via Google News)",
-     "publishedAt": "2026-12-31T09:16:21Z",
+     "title": "Saudi Forces Hit Four More Tankers at Ras Isa",
+     "url": "https://maritime-executive.com/article/saudi-forces-hit-four-more-tankers-at-ras-isa",
+     "publisher": "Maritime Executive",
+     "publishedAt": "2026-12-27T20:35:00Z",
      "grade": "B3"
     }
    ]
@@ -456,33 +490,6 @@
      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNS0dISUpoUk1PN2liSGdFZjgwY3FvQzE3bVlCcHYzX2xwcnZ6RVVBYktrRWdwbllSbVBBWTVoeGtUUFA2ZVlEV2tOVW1qd21vTzFPNEd5bFRXYmJ1ZnBPMHBXZ0wxR0ROMnVERHhFZlFXRUJJTUlDT0c2WTNLYXZQNVh2a3FDeHlQZk9mTG1yN3hmN2ROUmNKcU9DVjhocDVySXZMSWM1a2RBOEhnN1p0SDF2UEVOZWxTejdUNHdyNTB2ckgxQlE?oc=5",
      "publisher": "Reuters (via Google News)",
      "publishedAt": "2026-12-24T22:54:16Z",
-     "grade": "B3"
-    }
-   ]
-  },
-  {
-   "id": "529bf9dd",
-   "theatre": "gulf",
-   "topic": "Jeddah power station attack",
-   "status": "confirmed",
-   "firm": true,
-   "since": "2026-12-30T21:30:40Z",
-   "now": "By 27 December, Saudi Arabia had vowed a response after an attack on a power station in Jeddah. The Saudi-led coalition blamed the Houthis, Asharq Al-Awsat reported.",
-   "before": "",
-   "changedAt": "2026-12-27T14:41:03Z",
-   "refs": [
-    {
-     "title": "Coalition: Houthi Militia Attacks Power Transformer at Electricity Transmission Station in Jeddah",
-     "url": "https://english.aawsat.com/node/5357415",
-     "publisher": "Asharq Al-Awsat",
-     "publishedAt": "2026-12-27T14:41:03Z",
-     "grade": "B3"
-    },
-    {
-     "title": "Saudi Arabia vows firm response after Houthi attack on Jeddah power station",
-     "url": "https://gulfnews.com/world/gulf/saudi/saudi-arabia-vows-firm-response-after-houthi-attack-on-jeddah-power-station-1.500797487",
-     "publisher": "Gulf News",
-     "publishedAt": "2026-12-27T13:50:29Z",
      "grade": "B3"
     }
    ]
@@ -515,13 +522,40 @@
    ]
   },
   {
+   "id": "529bf9dd",
+   "theatre": "gulf",
+   "topic": "Jeddah power station attack",
+   "status": "confirmed",
+   "firm": true,
+   "since": "2026-12-30T21:30:40Z",
+   "now": "By 27 December, Saudi Arabia had vowed a response after an attack on a power station in Jeddah. The Saudi-led coalition blamed the Houthis, Asharq Al-Awsat reported.",
+   "before": "",
+   "changedAt": "2026-12-27T14:41:03Z",
+   "refs": [
+    {
+     "title": "Coalition: Houthi Militia Attacks Power Transformer at Electricity Transmission Station in Jeddah",
+     "url": "https://english.aawsat.com/node/5357415",
+     "publisher": "Asharq Al-Awsat",
+     "publishedAt": "2026-12-27T14:41:03Z",
+     "grade": "B3"
+    },
+    {
+     "title": "Saudi Arabia vows firm response after Houthi attack on Jeddah power station",
+     "url": "https://gulfnews.com/world/gulf/saudi/saudi-arabia-vows-firm-response-after-houthi-attack-on-jeddah-power-station-1.500797487",
+     "publisher": "Gulf News",
+     "publishedAt": "2026-12-27T13:50:29Z",
+     "grade": "B3"
+    }
+   ]
+  },
+  {
    "id": "84d966a9",
    "theatre": "iran",
    "topic": "Possible new Iran strikes",
    "status": "claimed",
    "firm": true,
    "since": "2026-12-31T13:30:37Z",
-   "now": "On 31 December, Gulf News reported that US President Trump was weighing new strikes on Iran. Haaretz reported an Iranian warning against renewed US strikes.",
+   "now": "On 31 December, Gulf News reported that US President Trump was weighing new strikes on Iran. Haaretz later reported an Iranian warning against renewed US strikes.",
    "before": "",
    "changedAt": "2026-12-31T10:51:52Z",
    "refs": [
@@ -537,46 +571,6 @@
      "url": "https://gulfnews.com/world/mena/middle-east-war-trump-weighs-new-iran-strikes-blast-heard-in-riyadh-after-aerial-threat-alert-1.500801180",
      "publisher": "Gulf News",
      "publishedAt": "2026-12-31T02:55:59Z",
-     "grade": "B3"
-    }
-   ]
-  },
-  {
-   "id": "ac3921b7",
-   "theatre": "gulf",
-   "topic": "Riyadh missile interception",
-   "status": "confirmed",
-   "firm": true,
-   "since": "2026-12-31T09:30:40Z",
-   "now": "Asharq Al-Awsat reported on 31 December that Saudi defences had downed a Houthi ballistic missile aimed at Riyadh.",
-   "before": "",
-   "changedAt": "2026-12-31T05:25:45Z",
-   "refs": [
-    {
-     "title": "Saudi Defenses Down Houthi Ballistic Missile Fired at Riyadh",
-     "url": "https://english.aawsat.com/node/5358705",
-     "publisher": "Asharq Al-Awsat",
-     "publishedAt": "2026-12-31T05:25:45Z",
-     "grade": "B3"
-    }
-   ]
-  },
-  {
-   "id": "0af91149",
-   "theatre": "gulf",
-   "topic": "Saudi sites attack claim",
-   "status": "claimed",
-   "firm": true,
-   "since": "2026-12-31T13:30:37Z",
-   "now": "On 30 December, Yemen’s Houthis said they had attacked four sites in Saudi Arabia, Reuters reported.",
-   "before": "",
-   "changedAt": "2026-12-30T22:30:53Z",
-   "refs": [
-    {
-     "title": "Houthis say they attacked four Saudi sites after tanker struck at Aramco refinery",
-     "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQOVF1VjB6Skp6NGtCUVhWZ0NkQ3NqZmxVYkNpYUVXb1dGNGUxM1MwcnllcXc1cHRFSkpIbkcyWGtpMkRjc2x2NDh0bEE3NVFYQ1BhYmZ1cVl1LU00cjFjQ1hqS1FRbUxZZTc5NTdvQTlxalRYOEpBdlVLZHdMXzVTUmtCQ2hoaXQtMVlQVGo4Y1lpdEpMR08yeWNfYkNZVnBsa1pWTXpkVHNhWHFzYVQwYmhWZ2JoTFBNcFUyZjln?oc=5",
-     "publisher": "Reuters (via Google News)",
-     "publishedAt": "2026-12-30T22:30:53Z",
      "grade": "B3"
     }
    ]
