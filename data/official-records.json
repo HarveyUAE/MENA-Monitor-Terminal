@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-31T14:45:41Z",
+ "generatedAt": "2026-12-31T20:45:37Z",
  "sanctions": {
   "days": 45,
   "lists": {
@@ -9,7 +9,7 @@
     "name": "US sanctions list (SDN)",
     "url": "https://ofac.treasury.gov/recent-actions",
     "ok": true,
-    "checkedAt": "2026-12-31T14:45:41Z",
+    "checkedAt": "2026-12-31T20:45:37Z",
     "total": 19821,
     "regional": 6190,
     "publishedAt": "2026-12-18T00:00:00Z"
@@ -19,7 +19,7 @@
     "name": "US consolidated list (non-SDN)",
     "url": "https://ofac.treasury.gov/recent-actions",
     "ok": true,
-    "checkedAt": "2026-12-31T14:45:41Z",
+    "checkedAt": "2026-12-31T20:45:37Z",
     "total": 1068,
     "regional": 56,
     "publishedAt": "2026-11-04T00:00:00Z"
@@ -29,7 +29,7 @@
     "name": "UK sanctions list",
     "url": "https://www.gov.uk/government/publications/the-uk-sanctions-list",
     "ok": true,
-    "checkedAt": "2026-12-31T14:45:41Z",
+    "checkedAt": "2026-12-31T20:45:37Z",
     "total": 6478,
     "regional": 1668,
     "publishedAt": "2026-12-30T00:00:00Z"
@@ -39,7 +39,7 @@
     "name": "UN Security Council list",
     "url": "https://main.un.org/securitycouncil/en/content/un-sc-consolidated-list",
     "ok": true,
-    "checkedAt": "2026-12-31T14:45:41Z",
+    "checkedAt": "2026-12-31T20:45:37Z",
     "total": 1008,
     "regional": 442,
     "publishedAt": "2026-12-31T00:00:03Z"
@@ -49,19 +49,9 @@
     "name": "EU sanctions laws (Official Journal)",
     "url": "https://www.sanctionsmap.eu/",
     "additionsOnly": true,
-    "ok": false,
-    "checkedAt": "2026-12-31T14:45:41Z",
-    "laws": 20,
-    "unread": [
-     {
-      "celex": "32026R2836",
-      "title": "Council Implementing Regulation (EU) 2026/2836 of 18 December 2026 implementing Regulation (EU) 2024/287 concerning restrictive measures in view of the situation in Guatemala"
-     },
-     {
-      "celex": "32026R2841",
-      "title": "Council Implementing Regulation (EU) 2026/2841 of 18 December 2026 implementing Regulation (EU) 2024/2642 concerning restrictive measures in view of Russia’s destabilising activities"
-     }
-    ]
+    "ok": true,
+    "checkedAt": "2026-12-31T20:45:37Z",
+    "laws": 19
    }
   },
   "groups": [
@@ -953,9 +943,9 @@
   "name": "US National Geospatial-Intelligence Agency",
   "url": "https://msi.nga.mil/NavWarnings",
   "ok": true,
-  "checkedAt": "2026-12-31T14:45:41Z",
-  "asOf": "2026-12-30T14:20:00Z",
-  "read": 403,
+  "checkedAt": "2026-12-31T20:45:37Z",
+  "asOf": "2026-12-31T19:15:00Z",
+  "read": 389,
   "items": [
    {
     "id": "HYDROPAC 3879/2026",
@@ -993,18 +983,6 @@
      56.547
     ],
     "text": "GULF OF OMAN.\nOMAN.\nM/V AL TARF SUFFERED A SECURITY INCIDENT,\nAND IS ON FIRE IN 24-52.56N 056-32.83E.\nVESSELS ARE ADVISED TO KEEP CLEAR OF THIS\nPOSITION AND TO EXERCISE EXTREME CAUTION."
-   },
-   {
-    "id": "HYDROPAC 3692/2026",
-    "area": "hormuz",
-    "areaName": "Gulf and Hormuz",
-    "kind": "threat",
-    "issuedAt": "2026-12-14T04:28:00Z",
-    "at": [
-     26.337,
-     56.515
-    ],
-    "text": "STRAIT OF HORMUZ.\nOMAN.\nVESSEL EMIRAT 5 SUFFERED A SECURITY INCIDENT,\nAND ON FIRE IN 26-20.20N 056-30.90E.\nVESSELS ARE ADVISED TO KEEP CLEAR OF THIS\nPOSITION AND TO EXERCISE EXTREME CAUTION."
    },
    {
     "id": "HYDROPAC 2875/2026",
@@ -1056,19 +1034,6 @@
     "text": "ARABIAN SEA.\nPAKISTAN.\n1. HAZARDOUS OPERATIONS 0300Z TO 1900Z DAILY\n   01 THRU 29 JAN 27 EXCEPT SATURDAYS AND SUNDAYS\n   IN AREAS BOUND BY:\n   A. 24-24.30N 066-42.00E, 24-19.00N 066-58.00E,\n      24-00.00N 066-39.00E, 24-11.00N 066-27.00E.\n   B. 24-36.02N 062-30.03E, 24-36.02N 063-15.03E,\n      24-21.02N 063-15.03E, 24-21.02N 062-30.03E.\n   C. 24-36.02N 061-45.03E, 24-36.02N 062-30.03E,\n      24-21.02N 062-30.03E, 24-21.02N 061-45.03E.\n   D. 24-22.00N 066-27.00E, 24-16.30N 066-33.00E,\n      24-10.30N 066-27.00E, 24-16.18N 066-20.50E.\n2. CANCEL THIS MSG 292000Z JAN 27."
    },
    {
-    "id": "HYDROPAC 3519/2026",
-    "area": "arabian",
-    "areaName": "Arabian Sea",
-    "kind": "exercise",
-    "issuedAt": "2026-11-27T15:54:00Z",
-    "until": "2026-12-31T20:00:00Z",
-    "at": [
-     24.6,
-     61.751
-    ],
-    "text": "ARABIAN SEA.\nPAKISTAN.\n1. HAZARDOUS OPERATIONS 0300Z-1900Z DAILY\n   01 THRU 04, 07 THRU 11, 14 THRU 18, 21 THRU 25,\n   AND 28 THRU 31 DEC IN AREAS BOUND BY:\n   A. 24-24.30N 066-42.00E, 24-19.00N 066-58.00E,\n      24-00.00N 066-39.00E, 24-11.00N 066-27.00E.\n   B. 24-36.02N 062-30.03E, 24-36.02N 063-15.03E,\n      24-21.02N 063-15.03E, 24-21.02N 062-30.03E.\n   C. 24-36.02N 061-45.03E, 24-36.02N 062-30.03E,\n      24-21.02N 062-30.03E, 24-21.02N 061-45.03E.\n   D. 24-22.00N 066-27.00E, 24-16.30N 066-33.00E,\n      24-10.30N 066-27.00E, 24-16.18N 066-20.50E.\n2. CANCEL THIS MSG 312000Z DEC 26."
-   },
-   {
     "id": "HYDROPAC 2362/2026",
     "area": "redsea",
     "areaName": "Red Sea and Gulf of Aden",
@@ -1079,6 +1044,18 @@
      38.914
     ],
     "text": "RED SEA.\nSAUDI ARABIA.\nHAZARDOUS OPERATIONS IN PROGRESS\nUNTIL FURTHER NOTICE IN AREA BOUND BY\n21-31.95N 038-54.85E, 21-29.50N 038-47.80E,\n21-19.60N 038-51.70E, 21-21.60N 038-57.50E,\n21-23.45N 038-58.20E."
+   },
+   {
+    "id": "HYDROPAC 3886/2026",
+    "area": "hormuz",
+    "areaName": "Gulf and Hormuz",
+    "kind": "hazard",
+    "issuedAt": "2026-12-30T15:16:00Z",
+    "at": [
+     29.021,
+     48.158
+    ],
+    "text": "PERSIAN GULF.\nKUWAIT.\n1. SURVEY OPERATIONS IN PROGRESS UNTIL FURTHER\n   NOTICE BY M/V SEP 2, M/V MOSAAID 01001,\n   M/V KNOZE 7, M/V AL-NOWKHADA ABOODAH,\n   VESSEL AL-BALLAM 6, M/V NAIA, VESSEL VISION 3\n   IN AREA BOUND BY\n   29-01.26N 048-09.51E, 29-01.61N 048-11.35E,\n   29-01.72N 048-11.32E, 29-01.84N 048-11.94E,\n   29-01.42N 048-12.09E, 29-01.30N 048-11.46E,\n   29-01.40N 048-11.42E, 29-01.04N 048-09.56E.\n   WIDE BERTH REQUESTED.\n2. CANCEL HYDROPAC 3272/26."
    },
    {
     "id": "HYDROPAC 3865/2026",
@@ -1215,18 +1192,6 @@
      28.68
     ],
     "text": "EASTERN MEDITERRANEAN SEA.\n1. CABLE OPERATIONS IN PROGRESS UNTIL\n   19 MAR 27 BY M/V ABEILLE MARENGO\n   ALONG TRACKLINES JOINING:\n   A. 35-20.46N 027-15.61E, 35-19.85N 027-25.20E,\n      35-13.14N 027-35.10E, 35-01.94N 027-42.89E,\n      34-47.85N 028-10.04E, 34-42.47N 028-40.81E,\n      34-26.64N 029-25.47E, 34-23.31N 029-32.66E,\n      34-17.27N 029-52.26E, 34-11.80N 029-58.14E,\n      34-11.30N 030-05.12E, 34-11.39N 030-10.16E,\n      34-14.77N 030-22.77E, 34-16.58N 030-47.94E,\n      34-16.21N 031-01.50E, 34-12.98N 031-58.64E,\n      34-11.33N 032-12.28E, 34-11.59N 032-16.26E.\n   B. 35-19.06N 027-15.23E, 35-18.46N 027-24.34E,\n      35-12.52N 027-33.34E, 35-00.55N 027-40.43E,\n      34-45.86N 028-08.84E, 34-40.75N 028-39.87E,\n      34-25.15N 029-24.13E, 34-21.91N 029-31.56E,\n      34-16.29N 029-50.62E, 34-10.31N 029-56.42E,\n      34-08.69N 030-03.04E, 34-09.16N 030-08.66E,\n      34-09.41N 030-12.39E, 34-11.58N 030-25.77E,\n      34-12.79N 030-44.83E, 34-13.69N 030-55.76E,\n      34-13.60N 031-07.73E, 34-12.80N 031-21.45E,\n      34-11.13N 031-31.70E, 34-08.16N 032-15.96E.\n   TWO MILE BERTH REQUESTED.\n2. CANCEL THIS MSG 200001Z MAR 27."
-   },
-   {
-    "id": "HYDROPAC 3272/2026",
-    "area": "hormuz",
-    "areaName": "Gulf and Hormuz",
-    "kind": "hazard",
-    "issuedAt": "2026-11-09T15:49:00Z",
-    "at": [
-     29.021,
-     48.158
-    ],
-    "text": "PERSIAN GULF.\nKUWAIT.\n1. SURVEY OPERATIONS IN PROGRESS\n   UNTIL FURTHER NOTICE BY M/V MOSAAID 01001,\n   M/V VISION 2, M/V KNOZE 7, M/V NAIA,\n   M/V AL-NOWKHADA ABOODAH, M/V SEP 2\n   IN AREA BOUND BY\n   29-01.26N 048-09.51E, 29-01.61N 048-11.35E,\n   29-01.72N 048-11.32E, 29-01.84N 048-11.94E,\n   29-01.42N 048-12.09E, 29-01.30N 048-11.46E,\n   29-01.40N 048-11.42E, 29-01.04N 048-09.56E.\n   WIDE BERTH REQUESTED.\n2. CANCEL HYDROPAC 2999/26."
    },
    {
     "id": "HYDROLANT 2151/2026",
