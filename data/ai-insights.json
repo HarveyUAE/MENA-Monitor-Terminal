@@ -1,87 +1,88 @@
 {
  "version": 1,
- "generatedAt": "2026-12-31T20:30:57Z",
- "expiresAt": "2026-12-31T23:30:57Z",
+ "generatedAt": "2026-12-31T22:30:53Z",
+ "expiresAt": "2027-01-01T01:30:53Z",
  "model": "openai/gpt-6-luna",
  "cards": {
   "watch": {
-   "headline": "Iran-US strike signals keep regional escalation risk in focus",
+   "headline": "Lebanon unrest puts road access and security response in focus",
    "what": {
-    "text": "Ynetnews reported that Israel was bracing for another Iran war but said US deployments showed no imminent offensive; Middle East Eye reported Iran warned it was “locked and loaded”.",
+    "text": "On 31 Dec, Al Arabiya English reported clashes between Lebanese Army forces and Hezbollah supporters; separately, Anadolu reported roadblocks in Beirut’s southern suburbs that day.",
     "refs": [
-     0,
+     2,
      1
     ]
    },
    "why": {
-    "text": "If Washington considers strikes despite the lack of an imminent-offensive signal, Iran’s warning could raise the risk of retaliatory escalation and wider regional security disruption.",
+    "text": "If clashes and blockages continue, movement could be disrupted and pressure on the security response could rise; the reports do not establish that either will persist.",
     "refs": [
-     0,
+     2,
      1
     ]
    },
    "watch": {
-    "text": "A Trump decision on strikes is a key test: The Jerusalem Post reported he would decide “within days”.",
+    "text": "Further reporting on road access or an army response would test whether disruption continues; neither is identified as scheduled.",
     "refs": [
-     4
+     1,
+     2
     ]
    }
   },
   "markets": {
-   "headline": "UAE fuel-price decline meets global crude volatility",
+   "headline": "Hormuz vessel reports add to market focus on Iran risks",
    "what": {
-    "text": "The National reported UAE fuel prices would fall for January; Anadolu Agency reported Brent crude had surged over 48% in a volatile 2026.",
+    "text": "Bloomberg reported stocks closed lower as oil jumped on Iran risks; separately, IRNA reported tanker explosions and fires in the Strait of Hormuz.",
     "refs": [
-     2,
+     0,
      3
     ]
    },
    "why": {
-    "text": "If benchmark volatility feeds into local pricing, January’s decline may not persist in later updates, affecting household and business fuel costs.",
+    "text": "If tanker incidents persist, concern about Hormuz shipping could reinforce energy-price volatility and affect broader markets; the reports do not establish lasting disruption.",
     "refs": [
-     2,
-     3
+     3,
+     0
     ]
    },
    "watch": {
-    "text": "The next UAE fuel-price announcement would show whether January’s fall is repeated or reversed against the reported Brent volatility.",
+    "text": "Further vessel reports or an official incident update on Hormuz would test whether the reported tanker incidents are recurring.",
     "refs": [
-     2,
-     3
+     3,
+     4
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE54WXpoZkEwa1JTQXAtTkJMSG1uMkd3WEhOcmdTSnQwbGZoYjJlVFVJZWdWZ0VmQjVsSm5yOHhfWF9DUXpQWUNGX2Fpd0RRNE83NlFBZUg2bw?oc=5",
-   "title": "It all depends on Trump: Israel braces for more Iran war, but US deployments show no imminent offensive",
-   "publisher": "Ynetnews (via Google News)",
-   "publishedAt": "2026-12-31T20:18:14Z"
+   "url": "https://www.bloomberg.com/news/audio/2026-12-31/stocks-close-lower-on-inflation-fears-oil-jumps-on-iran-risks",
+   "title": "Stocks Close Lower on Inflation Fears, Oil Jumps on Iran Risks",
+   "publisher": "Bloomberg",
+   "publishedAt": "2026-12-31T22:06:08Z"
   },
   {
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/iran-warns-it-locked-and-loaded-us-weighs-renewed-attacks",
-   "title": "Iran warns it is 'locked and loaded' as US weighs renewed attacks",
-   "publisher": "Middle East Eye",
-   "publishedAt": "2026-12-31T20:13:06Z"
-  },
-  {
-   "url": "https://www.thenationalnews.com/business/energy/2026/12/31/uae-fuel-prices-to-fall-for-january/",
-   "title": "UAE fuel prices fall for January",
-   "publisher": "The National",
-   "publishedAt": "2026-12-31T19:58:26Z"
-  },
-  {
-   "url": "https://www.aa.com.tr/en/economy/brent-crude-surges-over-48-in-volatile-2026/4177454",
-   "title": "Brent crude surges over 48% in volatile 2026",
+   "url": "https://www.aa.com.tr/en/middle-east/hezbollah-supporters-block-roads-in-beirut-s-southern-suburbs/4177549",
+   "title": "Hezbollah supporters block roads in Beirut’s southern suburbs",
    "publisher": "Anadolu Agency",
-   "publishedAt": "2026-12-31T19:53:26Z"
+   "publishedAt": "2026-12-31T22:02:47Z"
   },
   {
-   "url": "https://www.jpost.com/middle-east/iran-news/article-920000",
-   "title": "Trump to 'decide within days' on Iran strikes amid escalation in Hormuz strait, sources tell 'Post'",
-   "publisher": "The Jerusalem Post",
-   "publishedAt": "2026-12-31T18:30:16Z"
+   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPNnlLNkFwVTI2QkdNOUo2TS1VdldEWTF0OGUwNzBRNC00Tmg1bmwwSHJIVTN3MTl0dlhKamZFem5wUFFHRlB6UHFFazFBbTRUU3JudlBBSndDRmt1b19qQ1JJZF9pQ1NiVGR5V2FaV2pNNmh3alFSelB6Y2ZkRXhZVjQxQmhkWVBXLUJTWUg3VVhOZ0Fsd1lsUVNUU1p2UDR0OGhLVE5hOWNSdy1sa0l0T29LZUc4a1MyMk55OHBhQ2JHZDl3Ykk40gHMAUFVX3lxTE55cW93cEl3NXlmRVBXeE9GYXFOTENkVmp5Mk1EajV5VWVBZlBRMzN0MzFhdWk1VkNsUUxfYlZ0SEZMNDVPRHhDWEVLbDg4TVBBY1hRR21BcXNPU1F2dktwUEgzSzhJcG1SMFlIck4xQjJrWVNQdElEdHlQdGc3MnBmWHhaRGQ1d2ZCUEdhWVNmQUNRVEw0cE0taDUwMDRpWFdYQUNWUHQwY3J2Y2JQa0laWjJ0MXdFS25VTktiZXpiX2FtY1V1V2p6Q1FkZQ?oc=5",
+   "title": "Violent clashes erupt between Lebanese Army forces and Hezbollah supporters",
+   "publisher": "Al Arabiya English (via Google News)",
+   "publishedAt": "2026-12-31T21:52:45Z"
+  },
+  {
+   "url": "https://en.irna.ir/news/86364921/Six-more-violating-tankers-suffer-explosions-catch-fire-in-Strait",
+   "title": "Six more violating tankers suffer explosions, catch fire in Strait of Hormuz",
+   "publisher": "IRNA",
+   "publishedAt": "2026-12-31T20:27:15Z"
+  },
+  {
+   "url": "https://shafaq.com/en/Kurdistan/IRGC-claims-four-tankers-hit-Hormuz-mines",
+   "title": "IRGC claims four tankers hit Hormuz mines",
+   "publisher": "Shafaq News",
+   "publishedAt": "2026-12-31T18:59:02Z"
   }
  ]
 }
