@@ -7,7 +7,7 @@ Run with Python 3.10+ from research/strategy.
     python strategic.py --feed /path/to/feed.json --book pilot.json
     python intake.py /private/timeline.json PINNED_NUMERIC_USER_ID
 
-Both commands emit JSON only to stdout. No publisher requests, credentials, scheduler,
+Both commands emit JSON only to stdout. The offline commands above use no publisher requests, credentials, scheduler,
 generated assets, LLM calls or production consumers. Keep private inputs and output
 outside the site checkout. Treat all fields as untrusted data. Never render raw HTML
 or follow links automatically. Use the checked-in book or a trusted reviewed copy.
@@ -53,3 +53,15 @@ reviewer attestations, semantic aliases, common ownership and baseline vintage
 cannot be independently authenticated by this CLI. Do not use diagnostics as a
 performance record. No rankings or live influence until a durable prospective log,
 source rights, independent provenance review and production isolation tests exist.
+
+## Live pilot
+
+The strategic-shadow workflow runs live.py on pilot changes and every six hours on
+main. It reads the checked-out feed, rejects empty or >120-minute-old inputs and
+reports aggregate discovery counts in the Actions summary. On main only, it checks
+one public Substack RSS page when the operator holds list is available. Its count
+covers recent unique links visible on that page only. No X access is implied.
+Unavailable, skipped and held are gaps. A green run alone does not prove coverage.
+Set STRATEGIC_DISABLED=true to stop subsequent runs or STRATEGIC_PUBLICATION_DISABLED=true
+to stop external checks. Cancel an active run separately. Revert the pilot merge
+for removal. No production data migration or score rollback is needed.
