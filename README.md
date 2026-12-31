@@ -24,7 +24,7 @@ Today opens with Gulf headlines, the regional map and changes in the last 24 hou
 
 [News desk review and coverage measurements](docs/NEWS-DESK.md)
 
-Open **News → Coverage** to inspect the past 6, 24 or 72 hours. Pick a time bar or a theatre and topic to see its reporting in Wire. **Feed health** shows failures and exclusions. **Brief me** selects up to three visible leads and links to the reader and publishers. Search locally or choose **Search 7 days** for the Worker archive.
+Open **News → Coverage** to inspect the past 6, 24 or 72 hours. Pick a time bar or a theatre and topic to see its reporting in Wire. **Feed health** shows failures and exclusions. **Pick three to read** (⋯ menu) selects up to three visible leads and links to the reader and publishers. Search locally or choose **Search 7 days** for the Worker archive.
 
 **News** opens a ranked list. Use Storylines to jump within the filtered results. **Stories** (the default) groups reports about the same event into one row with its lead headline, a one-line summary, an evidence label, the publishers involved and a small activity spark. **Wire** sorts events by latest update and bypasses Signal. Both views cluster reports and link to the underlying sources. Related conversations can appear under one headline, with separate evidence labels and reader links. Headlines open the reader, a side panel on desktop and a bottom sheet on phones (swipe down on its header to close), with the story's timeline, the reporting origins, primary records and the originals. Open sources brings original public reports and social posts into the same workspace; these leads do not count toward corroboration or change risk scores.
 

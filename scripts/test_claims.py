@@ -7,7 +7,6 @@ import claims as C
 import digest_quality as D
 import fetch_feeds as F
 import news_index as N
-import story_notes
 import story_summaries as S
 
 BENCH = json.loads((Path(__file__).parents[1] / "tests/fixtures/claims-benchmark.json").read_text())
@@ -102,12 +101,6 @@ def test_a_role_from_an_earlier_run_is_cleared():
     members[1]["claimRole"] = "related"
     F.build_events([{"identity": None, "members": members}], NOW)
     assert "claimRole" not in members[1]
-
-
-def test_the_note_rests_on_reports_of_the_headline():
-    found, members = event(KUWAIT)
-    picked = story_notes.select_reports({**found, "summary": {"url": members[2]["url"]}}, members)
-    assert {row["title"] for row in picked} <= {KUWAIT[0][0], KUWAIT[1][0]}
 
 
 def test_the_summary_slot_never_shows_a_condemnation_of_the_event():

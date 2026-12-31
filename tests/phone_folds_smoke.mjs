@@ -31,7 +31,7 @@ const open = async (width, hash) => {
       const feed = await (await route.fetch()).json();
       for (const event of feed.events) {
         const ref = feed.items.find(item => item.eventKey === event.key);
-        if (ref) event.note = { kind: "ai", at: new Date().toISOString(), inputRevision: "a".repeat(64), refs: [ref], why };
+        if (ref) event.note = { kind: "context", id: event.key, text: why, source: "IEA", url: "https://example.org/iea" };
       }
       await route.fulfill({ json: feed });
     });
@@ -141,13 +141,13 @@ try {
   await page.close();
 
   page = await open(390, "#wires");
-  const impact = page.locator("#feed .sc-why").first();
-  await impact.waitFor({ state: "attached" });
-  assert.ok(!await impact.isVisible());
-  await impact.locator("..").locator(".sc-title").click();
+  const lead = page.locator("#feed .sc-lead:has(.sc-context)").first();
+  await lead.waitFor();
+  assert.ok(await lead.locator(".sc-context").isVisible());
+  await lead.locator(".sc-title").click();
   const callout = page.locator(".rd-why-callout:visible").first();
   await callout.waitFor();
-  assert.equal((await callout.innerText()).replace(/\s+/g, " "), "Why it matters AI-drafted " + why);
+  assert.equal((await callout.innerText()).replace(/\s+/g, " "), "In context " + why + " IEA");
   assert.ok(await callout.evaluate(el => el.scrollHeight <= el.clientHeight));
   assert.deepEqual(page.errors, []);
   await page.close();

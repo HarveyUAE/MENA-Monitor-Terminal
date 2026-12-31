@@ -1,0 +1,133 @@
+/* The News page: a theatre timeline beside a plain list.
+   One idea carries the page. "The last 48 hours" draws every story as a mark on its theatre's line, and each line is also the
+   filter. Everything around it stays quiet: no boxes, chips or numbers, one line of facts under each headline.
+   This file owns the News layout and the story row (.sc-lead, .sc-row, .sc-wire). Compact rows on Today stay in news.css. */
+
+/* ---------- page ---------- */
+html.term .news-desk.news-desk { background: none; border: 0; box-shadow: none; overflow: visible; container: news / inline-size; }
+html.term #mainc#mainc#mainc#mainc#mainc [data-view="wires"] .news-head { border-block-end: 0; padding-block-end: 0; }
+[data-view="wires"] #newsSub:empty { display: none; }
+.wire-layout { display: grid; grid-template-columns: minmax(0, 1fr); }
+.wire-stream { min-inline-size: 0; container: stream / inline-size; }
+html.term #mainc #feed { margin: 0; padding: 0; background: none; border: 0; }
+
+/* ---------- controls: one quiet line ---------- */
+.news-bar { display: flex; align-items: center; gap: 8px 16px; padding: 4px 0 8px; border-block-end: 1px solid var(--line); }
+.news-triage { order: -1; display: flex; gap: 16px; }
+html.term .news-bar .news-triage .btn.btn { padding: 0 2px; min-block-size: 36px; min-inline-size: 28px; border: 0; border-radius: 0; background: none; color: var(--mute); font: 500 14px/1.35 var(--font-reading); box-shadow: none; }
+html.term .news-bar .news-triage .btn.btn:is(:hover, [aria-pressed="true"]) { color: var(--ink); }
+html.term .news-bar .news-triage .btn.btn[aria-pressed="true"] { font-weight: 600; box-shadow: inset 0 -2px var(--data); }
+#newsCount { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); } /* for screen readers after a filter; the title above says it to everyone else */
+html.term .news-bar #nq { flex: 0 1 240px; margin-inline-start: auto; min-inline-size: 0; min-block-size: 36px; margin-block: 0; padding: 4px 8px; border: 1px solid var(--line); border-radius: 4px; background: var(--panel); color: var(--ink); font: 400 14px/1.35 var(--font-reading); order: 1; }
+html.term .news-bar :is(#newsArchive, .nfil-toggle, .news-more) { order: 2; }
+html.term .news-bar :is(#newsArchive, .nfil-toggle, .news-more > summary).btn { min-block-size: 36px; border-color: transparent; background: none; color: var(--mute); font: 500 14px/1.35 var(--font-reading); }
+html.term .news-bar :is(#newsArchive, .nfil-toggle, .news-more > summary).btn:is(:hover, [aria-expanded="true"]) { color: var(--data); border-color: var(--line); }
+.news-active { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 8px 0; color: var(--mute); font: 400 14px/1.35 var(--font-reading); }
+.news-active[hidden] { display: none; }
+.news-active :is(.news-chip, .news-clear, .news-link) { min-block-size: 28px; padding: 2px 4px; border: 0; background: none; color: var(--data); font: 500 14px/1.35 var(--font-reading); cursor: pointer; text-decoration: none; }
+.news-active :is(.news-chip, .news-clear, .news-link):hover { text-decoration: underline; text-underline-offset: 3px; }
+.news-active .news-chip { color: var(--ink); }
+
+/* ---------- the last 48 hours ---------- */
+.news-rail { padding: 16px 0 12px; border-block-end: 1px solid var(--line); min-inline-size: 0; }
+html.term .news-rail h2 { margin: 0 0 4px; font: 600 14px/1.35 var(--font-reading); color: var(--ink); letter-spacing: 0; text-transform: none; }
+#wireRegions { position: relative; display: grid; }
+html.term #wireRegions button { display: grid; grid-template-columns: 112px minmax(0, 1fr) 3ch; align-items: center; gap: 0 12px; inline-size: 100%; min-block-size: 36px; padding: 0 4px; border: 0; border-radius: 4px; background: none; color: var(--mute); font: 400 14px/1.35 var(--font-reading); text-align: start; cursor: pointer; }
+#wireRegions button > span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--ink); }
+#wireRegions button > b { grid-column: 3; font: 400 14px/1.35 var(--font-data); font-variant-numeric: tabular-nums; text-align: end; }
+html.term #wireRegions button:hover { background: var(--panel2); }
+html.term #wireRegions button[aria-pressed="true"] { background: color-mix(in srgb, var(--data) 10%, transparent); }
+#wireRegions button[aria-pressed="true"] > span:first-child { font-weight: 600; color: var(--data); }
+#wireRegions:has(button[aria-pressed="true"]:not([data-region="all"])) button[aria-pressed="false"] .news-lane { opacity: .4; }
+.news-lane { display: block; position: relative; block-size: 100%; min-block-size: 36px; }
+.news-lane::before { content: ""; position: absolute; inset-inline: 0; inset-block-start: 50%; block-size: 1px; background: var(--line); }
+.news-lane i, #laneReadout i { --mark: var(--mute); --d: 6px; box-sizing: border-box; inline-size: var(--d); block-size: var(--d); border: 1.5px solid var(--mark); border-radius: 50%; background: var(--panel); }
+.news-lane i { position: absolute; inset-inline-start: var(--x); inset-block-start: calc(50% + var(--y) * 8px); translate: -50% -50%; }
+:is(.news-lane, #laneReadout) i[data-s="3"] { --mark: var(--amber); --d: 8px; }
+:is(.news-lane, #laneReadout) i[data-s="4"] { --mark: var(--bad); --d: 12px; }
+:is(.news-lane, #laneReadout) i[data-ok] { background: var(--mark); }
+.news-lane i::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; } /* an easier target than the mark itself */
+.news-lane i.on { outline: 2px solid var(--data); outline-offset: 2px; z-index: 1; }
+.lane-axis { display: block; position: relative; block-size: 20px; margin-inline: 128px calc(3ch + 16px); color: var(--mute); font: 400 12px/1.35 var(--font-data); }
+.lane-axis span { position: absolute; inset-inline-start: var(--x); translate: -50%; white-space: nowrap; }
+#laneOne .lane-axis span:last-child { translate: -100%; }
+#laneReadout { margin: 4px 0 0; min-block-size: 38px; max-block-size: 38px; overflow: hidden; color: var(--mute); font: 400 14px/1.35 var(--font-reading); }
+#laneReadout:has(span) { display: flex; flex-wrap: wrap; align-items: start; }
+#laneReadout span { display: inline-flex; align-items: center; gap: 6px; margin-inline-end: 16px; }
+html.term #newsPulse { min-block-size: 32px; margin-block-start: 4px; padding: 4px 0; border: 0; background: none; color: var(--mute); font: 400 14px/1.35 var(--font-reading); text-align: start; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; cursor: pointer; }
+html.term #newsPulse:hover { color: var(--data); text-decoration-color: currentColor; }
+
+/* No room for a line each: the theatres become one row of names, and a single line shows the one chosen. */
+#laneOne { display: none; }
+@container news (max-width: 1023px) {   /* a narrow window, or the story reader open beside the list */
+  .news-rail h2, #wireRegions button > .news-lane, #wireRegions > .lane-axis { display: none; }
+  .news-rail { padding: 0 0 8px; }
+  html.term #wireRegions { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+  html.term #wireRegions button { display: inline-flex; gap: 6px; inline-size: auto; flex: none; min-block-size: 44px; padding: 0 8px; }
+  #laneOne { display: block; padding-inline: 8px; }
+  #laneOne .lane-axis { margin: 0; }
+  #laneReadout { min-block-size: 20px; }
+}
+
+/* ---------- list ---------- */
+html.term #feed .sl-head { display: flex; align-items: baseline; gap: 8px; margin: 0; padding: 32px 0 4px; border: 0; background: none; list-style: none; }
+html.term #feed .sl-head:first-child { padding-block-start: 16px; }
+html.term #feed .sl-head h3 { margin: 0; color: var(--ink); font: 600 16px/1.35 var(--font-reading); letter-spacing: 0; text-transform: none; }
+html.term #feed .sl-head .mute { color: var(--mute); font: 400 14px/1.35 var(--font-reading); }
+html.term #feed .sl-head .sl-unread { margin-inline-start: auto; }
+html.term #feed :is(.sl-more, .more-row, .sc-hidden-note) { padding: 8px 0; border: 0; list-style: none; color: var(--mute); font: 400 14px/1.55 var(--font-reading); }
+
+:is(.sc-lead, .sc-row, .sc-wire).sc.sc { grid-template-columns: 72px minmax(0, 1fr); gap: 0 12px; padding: 12px 0; border: 0; border-block-start: 1px solid var(--line); background: none; box-shadow: none; }
+:is(.sc-lead, .sc-row, .sc-wire).sc::before { display: none; }
+:is(.sc-lead, .sc-row, .sc-wire) .sc-when { display: grid; align-content: start; justify-items: start; gap: 2px; white-space: normal; padding-block-start: 2px; }
+:is(.sc-lead, .sc-row, .sc-wire) .sc-body { min-inline-size: 0; }
+html.term .view :is(.sc-lead, .sc-row, .sc-wire).sc .sc-title.sc-title:not(.btn):not(.more) { display: block; min-block-size: 24px; max-inline-size: 72ch; font: 500 16px/1.35 var(--font-reading); text-wrap: pretty; -webkit-line-clamp: none; overflow: visible; }
+html.term .view .sc-lead.sc .sc-title.sc-title:not(.btn):not(.more) { max-inline-size: 48ch; font: 600 20px/1.2 var(--en-serif, var(--font-reading)); letter-spacing: -.01em; }
+.sc-lead .sc-sum { display: block; margin-block-start: 6px; max-inline-size: 72ch; font: 400 16px/1.55 var(--font-reading); overflow: visible; -webkit-line-clamp: none; }
+.sc-context { margin: 8px 0 6px; max-inline-size: 72ch; padding-inline-start: 12px; border-inline-start: 2px solid var(--data); color: var(--ink); font: 400 14px/1.55 var(--font-reading); }
+.sc-foot { display: flex; align-items: center; gap: 4px 16px; margin-block-start: 2px; min-block-size: 28px; }
+.sc-foot .sc-meta { flex: 1 1 auto; align-items: baseline; gap: 0 12px; color: var(--mute); font: 400 14px/1.35 var(--font-reading); }
+html.term .view .sc-foot .sc-meta a:not(.btn):not(.more) { min-block-size: 24px; padding: 0; border: 0; background: none; color: var(--mute); font: 400 14px/24px var(--font-reading); text-decoration: none; }
+html.term .view .sc-foot .sc-meta a:not(.btn):not(.more):hover { color: var(--data); text-decoration: underline; text-underline-offset: 3px; }
+html.term .view .sc-foot .sc-meta a.sc-watch:not(.btn):not(.more) { color: var(--amber); }
+.sc-foot .ev-chip.sc-ev.sc-ev { margin: 0; padding: 0; border: 0; background: none; font: 400 14px/1.35 var(--font-reading); }
+.sc-foot .sc-sevtext { white-space: nowrap; }
+.sc-foot .sc-sev:not(:has(.sc-sevtext)) { position: absolute; }
+html.term #feed .sc-divider { padding: 16px 0 4px; border: 0; color: var(--mute); font: 400 14px/1.35 var(--font-reading); }
+html.term #feed .sl-more .btn { padding: 0; border: 0; background: none; color: var(--data); font: 500 14px/1.35 var(--font-reading); }
+html.term #feed .sl-more .btn:hover { text-decoration: underline; text-underline-offset: 3px; }
+.sc-foot .sc-act { opacity: 0; }
+.sc-foot .sc-act:has(.sc-save[aria-pressed="true"]) { opacity: 1; }
+:is(.sc-lead, .sc-row, .sc-wire):is(:hover, .lit, .kbd-focus, [aria-current="true"]).sc.sc { background: var(--panel2); box-shadow: 0 0 0 0 transparent; }
+#feed :is(.sl-head, .sc-divider) + .sc.sc, #feed > .sc:first-child.sc { border-block-start-color: transparent; }
+/* A heading or a filter that has just named the theatre is not repeated in every row. */
+#feed .sc-home .sc-theatre, .news-rail:has([aria-pressed="true"]:not([data-region="all"])) + .wire-stream .sc-theatre { display: none; }
+#feed .related-reports :is(a, small, summary) { font-size: 14px; }
+
+/* the "three to read" answer */
+#panelReadout:not([hidden]) { display: grid; gap: 12px 24px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); padding: 16px 0; border-block-end: 1px solid var(--line); }
+#panelReadout > small { grid-column: 1 / -1; color: var(--mute); }
+#panelReadout p { margin: 0; color: var(--mute); font-size: 14px; }
+#panelReadout p > a { color: var(--ink); font-weight: 600; }
+
+/* ---------- wide: the timeline stands beside the list ---------- */
+@container news (min-width: 1024px) {
+  .wire-layout { grid-template-columns: minmax(320px, 400px) minmax(0, 1fr); gap: 0 40px; }
+  .news-rail { position: sticky; inset-block-start: var(--terminal-height, 48px); align-self: start; max-block-size: calc(100dvh - 64px); overflow: auto; scrollbar-width: thin; border: 0; }
+}
+
+/* ---------- phone ---------- */
+@media (max-width: 839px) {
+  .news-bar { flex-wrap: wrap; gap: 0 12px; }
+  html.term .news-bar #nq { order: 3; flex: 1 1 100%; min-block-size: 44px; font-size: 16px; }
+  .news-bar:has(.nfil-toggle[aria-expanded="false"]) #nq:placeholder-shown:not(:focus) { display: none; } /* opens with the filters; the bar below has the site search */
+  html.term .news-bar .news-triage .btn.btn, html.term .news-bar :is(#newsArchive, .nfil-toggle, .news-more > summary).btn { min-block-size: 44px; }
+  .nfil-toggle { margin-inline-start: auto; }
+  #laneReadout span { margin-inline-end: 12px; }
+  :is(.sc-lead, .sc-row, .sc-wire).sc.sc { grid-template-columns: minmax(0, 1fr); padding: 12px 0; }
+  :is(.sc-lead, .sc-row, .sc-wire) .sc-when { display: flex; gap: 8px; padding: 0 0 2px; }
+  .sc-foot .sc-act { opacity: 1; }
+  .sc-foot .sc-save { min-inline-size: 44px; min-block-size: 44px; font-size: 20px; }
+}
+@media (hover: none) { .sc-foot .sc-act { opacity: 1; } }
+@media (prefers-reduced-motion: no-preference) { .news-lane { transition: opacity .16s; } }

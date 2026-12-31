@@ -482,15 +482,6 @@ def main(now=None):
             print(f"::warning::{notice}")
     for notice in silent_feeds(data, now):
         print(f"::warning title=Silent news feed::{notice}")
-    # Story notes: the headline job rewrites the file every run, and each line is written again after six hours, so a newest one
-    # older than 12 hours means the model step has stopped writing (key, quota or reply checks).
-    if (data / "story-notes.json").exists():
-        notes = lambda d: [n.get("at") for n in (d.get("notes") or {}).values() if isinstance(n, dict)] + [d.get("lastWritten")]
-        for problem in (check("data/story-notes.json", data / "story-notes.json", ("updated",), feed_limit, now),
-                        check("Story notes (newest line)", data / "story-notes.json", (notes,),
-                              hours("NOTES_MAX_HOURS", "12"), now)):
-            if problem and not (problem.endswith("no valid timestamp for this check") and credit_checks(data)):   # already explained
-                problems.append(problem)
     for problem in problems:
         print(f"::error::{'' if problem.startswith(('figures disagree', 'Worker ', 'AI writing', 'Failing job')) else 'Stale data: '}{problem}")
     if not problems:

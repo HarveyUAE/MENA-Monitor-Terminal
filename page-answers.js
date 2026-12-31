@@ -126,11 +126,15 @@
     return [...n].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
   }
   /** rows: [{place, confirmed, at, kept}], one for each story in the list; place and narrowed say how the reader filtered it. */
+  /** How many, how many of them matter, and how many of those are confirmed. The timeline below shows where. */
   function news(rows, {place = "", narrowed = false} = {}) {
     const all = list(rows); if (!all.length) return "";
-    const ok = all.filter(r => r.confirmed).length, sure = ok ? `${ok === all.length ? all.length === 1 ? "it is" : "all" : ok}${ok === all.length && all.length === 1 ? "" : ok === 1 ? " is" : " are"} confirmed ${TWICE}` : `none is confirmed ${TWICE} yet`;
-    const top = place || narrowed ? [] : places(all).slice(0, 2);
-    return `${place ? place + ": " : ""}${stories(all.length)}${narrowed ? " with these filters" : ""}${top.length === 2 ? `, led by ${on(top[0][0])}${top[0][1] === top[1][1] ? ` and by ${on(top[1][0])}, ${top[0][1]} each` : ` with ${top[0][1]} and ${on(top[1][0])} with ${top[1][1]}`}` : ""}; ${sure}.`;
+    const head = `${place ? place + ": " : ""}${stories(all.length)}${narrowed ? " with these filters" : ""}`;
+    const grave = all.filter(r => r.serious), sure = grave.filter(r => r.confirmed).length;
+    if (!grave.length) { const ok = all.filter(r => r.confirmed).length; return `${head}, none of them serious; ${ok || "none"} ${ok > 1 ? "are" : "is"} confirmed.`; }
+    const top = place || narrowed ? null : places(grave)[0];
+    const n = grave.length;
+    return `${head}. ${n} ${n === 1 ? "is" : "are"} serious${top && top[1] > 1 ? `, ${top[1]} of them on ${on(top[0])}` : ""}; ${n === 1 ? sure ? "it is confirmed" : "it is not confirmed" : `${sure || "none"} of the ${n} ${sure > 1 ? "are" : "is"} confirmed`}.`;
   }
   function wire(rows, {now, clock, place = "", narrowed = false}) {
     const all = list(rows).filter(r => r.at > 0); if (!all.length) return "";

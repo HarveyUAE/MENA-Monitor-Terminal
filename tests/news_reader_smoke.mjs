@@ -67,12 +67,12 @@ try {
     await page.locator('[data-triage="all"]').first().evaluate(button => button.click());
     // Everything is a triage filter, not a mode: the headline list is a separate choice.
     await page.locator("#newsHeadlineMode").click();
-    // The count names stories and reports ("3 stories from 5 reports"), and the report figure
-    // matches "All MENA" in Reports by theatre.
+    // The count names stories and reports ("3 stories from 5 reports"), and the story figure
+    // matches "All theatres" in the timeline.
     const countText = await page.locator("#newsCount").textContent();
     const allMena = await page.locator('#wireRegions [data-region="all"] b').textContent();
     assert.match(countText, /^\d+ stor(?:y|ies) from \d+ reports?$/, countText);
-    assert.equal(countText.match(/(\d+) reports?$/)[1], allMena, `${countText} vs All MENA ${allMena}`);
+    assert.equal(countText.match(/^(\d+)/)[1], allMena, `${countText} vs All theatres ${allMena}`);
     const wheat = page.locator("#feed .sc").filter({hasText:"wheat import agreement"});
     const lead = wheat.first();
     // A headline opens the Story reader over the list; the Original action opens the publisher.

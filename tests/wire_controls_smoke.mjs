@@ -18,8 +18,7 @@ try{
     await page.waitForSelector('#feed .sc');
     assert.equal(await page.getAttribute('[data-triage=all]','aria-pressed'),'true');
     const allMena=page.locator('#wireRegions [data-region=all]');
-    assert.match(await allMena.locator('.rail-unread').getAttribute('title'),/unread Signal/);
-    assert.match(await allMena.locator('b').getAttribute('title'),/reports/);
+    assert.match(await allMena.innerText(),/All theatres\s*\d+/);
     await page.goto(new URL('#wires',base).href);
     await page.waitForSelector('#feed .sc');
     const fits=async()=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),String(width));
@@ -36,8 +35,7 @@ try{
       &&el.getClientRects().length&&getComputedStyle(el).visibility!=='hidden'
       &&el.getBoundingClientRect().left<innerWidth).length,CONTROLS); // phone chip rows scroll sideways; count what is on screen
     assert.ok(controls-1<=32,`${width}px shows ${controls} controls`);
-    const theatre=async key=>{ // less busy theatres sit behind the rail's "more" toggle on wide screens
-      if(!await page.isVisible(`[data-region=${key}]`))await page.click('.rail-more');
+    const theatre=async key=>{
       await page.click(`[data-region=${key}]`);
     };
     const url=()=>new URL(page.url()).hash;
@@ -45,12 +43,13 @@ try{
       if(!await page.isVisible('#ntag'))await page.click('#nfilToggle');
     };
 
-    // Summarise sits in the Filters panel and fills the readout in place.
-    await panel();
+    // "Pick three to read" sits in the menu and fills the readout in place.
+    await page.click('#nMore > summary');
     await page.waitForFunction(()=>!document.getElementById('summarizePanel').disabled);
     await page.click('#summarizePanel');
     await page.waitForSelector('#panelReadout a');
     await fits();
+    await page.click('#nMore > summary');
     await page.click('#summarizePanel');
     assert.equal(await page.isVisible('#panelReadout'),false);
 

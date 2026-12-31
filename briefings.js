@@ -197,7 +197,7 @@
         safeUrl, retainNews, directOfficial:window.MenaWireClusters?.directOfficial
       });
       // The note and the evidence label are about the event's headline, not a condemnation or another incident inside the story.
-      const note = archive || lead.claimRole || event?.evidence?.contest ? null : SR.supportedNote(event, group.items, safeUrl);
+      const note = archive || lead.claimRole || event?.evidence?.contest ? null : SR.contextNote(event, safeUrl);
       const updates = archive ? [lead].filter(row=>window.MenaNewsEvidence.update(row))
         : window.MenaNewsEvidence.eventUpdates(group.items, event, lead);
       if (!archive && !updates.length && window.MenaNewsEvidence.update(lead) && !event) updates.push(lead);
@@ -232,8 +232,7 @@
         market: /\b(?:wheat|grain prices?|grain exports?|grain imports?)\b/i.test(lead.title) ? "food" :
           isOilStory(lead) || energyScopes.has(lead.theatre) && event?.impact?.markets?.length ? "energy" : "",
         sourceName:lead.source,
-        // One AI-drafted line on why the story matters (scripts/story_notes.py), labelled.
-        note, significance: note?.why || "",
+        context: note,
         summary: group.kept ? safeSaved : window.MenaStorySummary?.forRows(group.items, lead), kept: group.kept,
         analysis:alignedUpdates.length ? `<h2 class="sr-only">Reported updates</h2>${alignedUpdates.map(row=>`<p class="story-summary">${window.MenaNewsEvidence.statusLabel?.(row)?`<strong>${esc(window.MenaNewsEvidence.statusLabel(row))}. </strong>`:""}${esc(window.MenaNewsEvidence.update(row).text)} ${window.MenaNewsEvidence.citations(row).map(ref=>link(ref,esc(shownPublisher(ref.publisher)||"Source"))).join(" ")}</p>`).join("")}`
           : "",
@@ -540,15 +539,11 @@
       const saveRow=model.kept?.localKey ? savedCopy(model.kept.localKey)?.lead : lead&&(liveNews().find(row=>canonicalUrl(row.url)===canonicalUrl(lead.url)) || model.kept && savedCopy(lead.url)?.lead);
       const saved=saveRow&&isSaved(saveRow);
       const saveButton=saveRow?`<button class="btn" type="button" data-save="-1" data-wire-url="${esc(model.kept?.localKey||saveRow.url)}" aria-pressed="${Boolean(saved)}">${saved?"Saved":"Save"}</button>`:"";
-      const draft=model.note?.kind==="ai" && model.note.refs?.length ? model.note : null;
-      // What the AI line rests on, and every wording edit to a source, belong to the record at the foot. A withdrawn update stays with the news.
-      const inputs=draft?`<h4>Why it matters: drafted by AI</h4>
-        <p class="rd-note">Generated ${timeTag({publishedAt:draft.at})} from these headlines and available excerpts. Check the original reporting.</p>
-        <ul class="rd-records">${draft.refs.map(ref=>`<li>${link(ref,esc(ref.title))}<div class="event-meta">${esc(shownPublisher(ref.source))} · ${timeTag({publishedAt:ref.t})}</div></li>`).join("")}</ul>`:"";
+      // Every wording edit to a source belongs to the record at the foot. A withdrawn update stays with the news.
       const withdrawn=corrections.filter(row=>row.updateRemovedAt), edited=corrections.filter(row=>!row.updateRemovedAt);
       const edits=edited.length?`<h4>Changes to these reports</h4><ul class="rel">${edited.map(row=>`<li>${link(row,esc(shownPublisher(row.source)||"Source"))} · text changed ${esc(time(row.correction.at,"minute"))}</li>`).join("")}</ul>`:"";
-      const why=SR.addsOnly(model.significance,[model.title,publisher,"says said reports",model.summary?.text||cleanSummary(lead?.summary,lead?.title||model.title)].join(" "));
-      const significance=model.significance?`<div class="rd-why-callout"><strong>Why it matters${model.note?' <span class="rd-sub">AI-drafted</span>':""}</strong> ${esc(why)}</div>`:"";
+      const context=model.context, outside=context&&!context.url.startsWith("#");
+      const significance=context?`<div class="rd-why-callout"><strong>In context</strong> ${esc(context.text)} <a href="${esc(context.url)}"${outside?' target="_blank" rel="noopener noreferrer"':""}>${esc(context.source)}</a></div>`:"";
       const relative=value=>{const t=Date.parse(value);if(!Number.isFinite(t))return "";const m=(Date.now()-t)/6e4;
         return m>=0&&m<60?Math.max(1,Math.floor(m))+"m ago":m>=0&&m<1440?Math.round(m/60)+"h ago":DAY.format(t)};
       // Date the article alongside its publisher. The most recent report can be many hours newer.
@@ -591,7 +586,7 @@
         ${relatedBody?`<section class="rd-sec rd-related" aria-labelledby="rdRelH"><div class="rd-sec-head"><${hl} id="rdRelH">Related</${hl}></div>${relatedBody}</section>`:""}
         ${SR.regionalHtml?SR.regionalHtml(model,h):""}
         ${explore}
-        ${window.MenaStoryReader.evidenceHtml({...model,methodHtml:inputs+edits+renderMethod(model)},h)}
+        ${window.MenaStoryReader.evidenceHtml({...model,methodHtml:edits+renderMethod(model)},h)}
         <div class="rd-actions" role="group" aria-label="Story actions">
           ${openUrl?`<a class="btn pri" href="${esc(openUrl)}" target="_blank" rel="noopener">Read full article</a>`:""}
           ${saveButton||'<span id="eventSaveMount" class="event-save-mount"></span>'}

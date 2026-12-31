@@ -2,7 +2,7 @@
  * drawer. Two containers share this markup: a side panel (desktop) or full-screen sheet (phone) over the News list
  * (#wires/story/<key>), and the page host (#event/...) used by Today, Map, Following and Changes.
  *
- * Reading order, headline down: status line > what happened > why it matters > reports (when there is more than one) >
+ * Reading order, headline down: status line > what happened > a line of context > reports (when there is more than one) >
  * what it affects > related > explore and how it was assessed (both folded) > actions (sticky).
  * Each fact has one place: a section with nothing to add is left out, not shown empty.
  *
@@ -174,19 +174,13 @@
       stamp(b.lead.t) - stamp(a.lead.t)).slice(0, 3);
   }
 
-  // One AI-drafted line on why the story matters; what happened is told in the publisher's words. Every report it rests on
-  // must still belong to the story in the version the model read. story_notes.py writes it again when the lead, the
-  // summary, a correction or an official report changes, and takes it down after nine hours.
-  const NOTE_LIFE = 12 * 36e5;   // longer than the nine hours, for a page served while the headline job is late
-  function supportedNote(event, items, safeUrl) {
-    const note = event?.note;
-    const valid = v => typeof v === "string" && v.trim().length >= 30 && v.length <= 420 && !/https?:|[<>]/.test(v);
-    if (note?.kind !== "ai" || !valid(note.why) || !/^[0-9a-f]{64}$/.test(note.inputRevision)
-        || !Number.isFinite(stamp(note.at)) || !Array.isArray(note.refs) || !note.refs.length || note.refs.length > 4) return null;
-    const bound = ref => ref && safeUrl(ref.url) && ref.title && ref.source && Number.isFinite(stamp(ref.t))
-      && items.some(row => row.eventKey === event.key && row.url === ref.url && row.title === ref.title
-        && row.source === ref.source && row.t === ref.t && (row.sourceVersion || "") === (ref.sourceVersion || ""));
-    return note.refs.every(bound) && Date.now() - stamp(note.at) < NOTE_LIFE ? note : null;
+  // One line of context for a story: a figure or threshold from this site's own data, with its source (scripts/story_context.py).
+  // The sentences a model wrote before, which restated the headline, are no longer shown.
+  function contextNote(event, safeUrl) {
+    const note = event?.note, text = typeof note?.text === "string" ? note.text.trim() : "";
+    if (note?.kind !== "context" || text.length < 30 || text.length > 420 || /https?:|[<>]/.test(text) || !note.source) return null;
+    const url = /^#[a-z]+\/[a-z]+$/.test(note.url || "") ? note.url : safeUrl(note.url);
+    return url ? { id: String(note.id || ""), text, source: String(note.source), url } : null;
   }
 
   // One bar per Dubai clock interval. Keep undated and day-only records out of an intraday chart.
@@ -326,19 +320,6 @@
     }
     const body = factRows(rows, "rd-routes", h) + extra;
     return body ? `<details class="rd-sec rd-explore"><summary>Explore and follow</summary>${body}</details>` : "";
-  }
-
-  /* An AI line that says again what the summary above it says is cut to the part that adds something. Only a whole sentence or a
-     clause after a semicolon goes, and only when nearly all its words are already on the page. */
-  const words = (text) => new Set(String(text || "").toLowerCase().normalize("NFKD").match(/[a-z]{4,}|\d+/g)?.map((w) => w.slice(0, 5)) || []);
-  // A denial or a doubt is never a repeat, however many words it shares with the claim it qualifies.
-  const QUALIFIES = /\b(?:not|no|never|none|without|neither|nor|un(?:confirmed|verified|clear)|may|might|could|would|den(?:y|ies|ied)|disput\w*|alleg\w*|reportedly|claim\w*|suspected|according|but|however|although|though|if)\b|n['\u2019]t\b/i;
-  function addsOnly(why, said) {
-    const seen = words(said), parts = String(why || "").split(/(?<=[.!?;])\s+/);
-    if (parts.length < 2 || !seen.size) return why;
-    const kept = parts.filter((part) => { if (QUALIFIES.test(part)) return true; const own = [...words(part)]; return own.length < 4 || own.filter((w) => seen.has(w)).length / own.length < 0.75; });
-    const text = kept.join(" ").replace(/;$/, ".").trim();
-    return kept.length && kept.length < parts.length && text.length >= 40 ? text[0].toUpperCase() + text.slice(1) : why;
   }
 
   /* The four counts a reader meets for one story, each with what it counts, what it leaves out and the way to the
@@ -684,5 +665,5 @@
     });
   }
 
-  return { milestones, sourceKind, exploreHtml, addsOnly, incidentStories, relatedStories, supportedNote, activity, activityHtml, scorecardHtml, currentAssessment, assessmentHtml, regionalHtml, timelineHtml, impactHtml, evidenceHtml, countsHtml, typeMix, panel: panelApi, KIND_LABEL, TYPE_LABEL };
+  return { milestones, sourceKind, exploreHtml, incidentStories, relatedStories, contextNote, activity, activityHtml, scorecardHtml, currentAssessment, assessmentHtml, regionalHtml, timelineHtml, impactHtml, evidenceHtml, countsHtml, typeMix, panel: panelApi, KIND_LABEL, TYPE_LABEL };
 });

@@ -52,8 +52,6 @@ html.term .today-utility .desk-panel > .assessment-date {
 /* A single ranked list, with the selection window above all three columns. */
 html.term #newsModeNote {flex:1 1 230px;padding:2px 6px;margin:0}
 @media(max-width:839px){html.term #newsModeNote {order:5;flex-basis:100%;padding-inline:0}}
-html.term #feed .related-reports {order:6}
-html.term #feed .related-reports :is(a,small,summary) {font-size:14px}
 html.term #soWhat li {display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;border-top:1px solid var(--line)}
 #soWhat details {flex:1 1 260px}
 #soWhat details[open] {flex-basis:100%}

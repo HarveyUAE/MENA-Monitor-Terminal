@@ -84,24 +84,14 @@
     const short = id => window.MenaTaxonomy.short(id, TM[id]?.[1] || id || "Unassigned");
     let memo, asOf, tab;
     const data = (hours, now) => measure(getClusters(), Object.keys(TM), hours, now, eventTheatre, topicOf);
-    const shortTopic = key => key === "Markets" ? "Markets" : topicLabel(key);
-    function refresh(activeTag = "All") {
+    function refresh() {
       const feed = getFeed(), events = getClusters(), minute = Math.floor(Date.now()/60000);
-      if (memo && memo.feed === feed && memo.events === events && memo.minute === minute && memo.activeTag === activeTag) return;
+      if (memo && memo.feed === feed && memo.events === events && memo.minute === minute) return;
       if (dialog.open && tab === "languages" && memo?.feed !== feed) originals();
       if (dialog.open && tab === "sources" && memo?.feed !== feed) sources();
-      memo = {feed, events, minute, activeTag};
-      const {total, outlets, topics, bins} = data(24, Date.now());
-      const peak = Math.max(1, ...bins.map(b => b.n)), counts = feed?.sources;
-      const health = counts?.configured ? `${counts.usable ?? "?"} / ${counts.configured - (counts.standby || 0)} feeds usable` : "Check feeds";
-      pulse.innerHTML = `<span class="pulse-title">Coverage &amp; languages <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13L13 3M4 3H13V12" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
-        <span class="pulse-total"><b>${total}</b> reports <span>· 24h</span></span>
-        <span class="pulse-chart" aria-hidden="true">${bins.map(b => `<i style="--size:${100*b.n/peak}%" title="${clock.format(b.start)} GST · ${b.n} reports"></i>`).join("")}</span>
-        <span class="pulse-axis"><span>24h ago</span><span>12h</span><span>Now</span></span>
-        <span class="pulse-check">${outlets} outlets · ${esc(health)}</span>`;
-      const mix = topics.filter(([key]) => window.MenaNewsState.TAGS.includes(key)).slice(0, 6);
-      $("newsMix").innerHTML = mix.length ? '<h3>Topics <span>24h reports</span></h3>' + mix.map(([key,n]) =>
-        `<button type="button" class="mix-row" data-rail-topic="${esc(key)}" aria-pressed="${activeTag === key}" title="${esc("Filter News by " + topicLabel(key))}"><span>${esc(shortTopic(key))}</span><i><b style="--size:${100*n/mix[0][1]}%"></b></i><span>${n}</span></button>`).join("") : "";
+      memo = {feed, events, minute};
+      const {total, outlets} = data(24, Date.now());
+      pulse.textContent = `${total} reports from ${outlets} outlets in 24 hours`;
     }
     function reports() {
       const hours = Number(period.value);

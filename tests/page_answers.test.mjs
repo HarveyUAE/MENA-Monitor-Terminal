@@ -93,9 +93,11 @@ test("budgets, straits and dates read as one sentence and drop what is not known
 test("the News pages open on what is in the list below", () => {
   const {news, wire, saved, timeline, sources, notice, calm} = globalThis.MenaAnswers;
   const rows = [["Hormuz", true], ["Hormuz", false], ["Iran", true], ["Iraq", false]].map(([place, confirmed], i) => ({place, confirmed, at: Date.UTC(2026, 11, 29, 10, 50 - i * 20)}));
-  assert.equal(news(rows), "4 stories, led by Hormuz with 2 and Iran with 1; 2 are confirmed by two or more newsrooms or an official record.");
-  assert.equal(news(rows.slice(1, 2), {place: "Hormuz"}), "Hormuz: 1 story; none is confirmed by two or more newsrooms or an official record yet.");
-  assert.equal(news(rows, {narrowed: true}), "4 stories with these filters; 2 are confirmed by two or more newsrooms or an official record.", "a filtered list claims no leader");
+  assert.equal(news(rows), "4 stories, none of them serious; 2 are confirmed.");
+  const grave = rows.map((r, i) => ({...r, serious: i < 3}));
+  assert.equal(news(grave), "4 stories. 3 are serious, 2 of them on Hormuz; 2 of the 3 are confirmed.");
+  assert.equal(news(grave.slice(1, 2), {place: "Hormuz"}), "Hormuz: 1 story. 1 is serious; it is not confirmed.");
+  assert.equal(news(grave, {narrowed: true}), "4 stories with these filters. 3 are serious; 2 of the 3 are confirmed.", "a filtered list claims no leader");
   assert.equal(news([]), "");
   const clock = at => new Date(at).toISOString().slice(11, 16), now = Date.UTC(2026, 11, 29, 11);
   assert.equal(wire(rows, {now, clock}), "3 stories updated in the past hour, 2 of them on Hormuz; the newest came at 10:50.");

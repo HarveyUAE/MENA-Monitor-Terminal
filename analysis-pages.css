@@ -203,8 +203,7 @@ html.term #mainc#mainc#mainc#mainc#mainc [data-view="markets"] :is(.fn, .fn-link
 @media (max-width: 375px) { html.term #mainc#mainc#mainc#mainc#mainc .mkt thead th:first-child { inline-size: 32%; } html.term #mainc#mainc#mainc#mainc#mainc .mk-be :is(th, td):nth-child(4) { padding-inline: 4px; } html.term #mainc#mainc#mainc#mainc#mainc .mkt thead th.mkt-now { inline-size: 27%; } html.term #mainc#mainc#mainc#mainc#mainc .mkt td:is(.mkt-now, .mkt-move, .mkt-p7, .mkt-p30), html.term #mainc#mainc#mainc#mainc#mainc .mk-be td, html.term #mainc#mainc#mainc#mainc#mainc .mk-be td :is(b, span), html.term #mainc#mainc#mainc#mainc#mainc .mkt td:is(.mkt-now, .mkt-move, .mkt-p7, .mkt-p30) :is(b, span, strong) { font-size: var(--fs-sm); } }
 /* The News pages: the section bar, then the answer, then one row of controls. */
 html.term #mainc#mainc#mainc .analysis-nav > :is(.wire-status, #osBack) { margin-inline-start: auto; }
-html.term #mainc#mainc#mainc#mainc#mainc .an-view #feed .sc-lead:nth-child(2) .sc-title:not(.btn):not(.more) { font: 600 16px/1.35 var(--font-reading); letter-spacing: 0; }
-.view[data-view="wires"] #newsSub:empty::before, .view[data-view="situation"] #situationSub:empty::before { content: "\00a0"; }
+.view[data-view="situation"] #situationSub:empty::before { content: "\00a0"; }
 html.term #mainc#mainc#mainc .situation .sit-toolbar { flex: 1 0 100%; padding: 4px 12px; border-radius: 4px; } html.term #mainc#mainc#mainc .situation .sit-toolbar .timeline-link { margin-inline-start: auto; }
 html.term #mainc#mainc#mainc .situation :is(#sitNewsTitle, #sitInsightTitle) { flex: 1; } html.term #mainc#mainc#mainc #sitList .sit-row { padding: 6px 12px; }
 html.term #mainc#mainc#mainc #sitInsight { padding: 8px 12px 12px; } html.term #mainc#mainc#mainc #sitInsight h3 { margin: 0 0 4px; font: 600 var(--fs-md)/1.35 var(--font-reading); } html.term #mainc#mainc#mainc #sitInsight p { margin: 0 0 8px; } html.term #mainc#mainc#mainc #sitInsight .sit-label { margin: 0; color: var(--mute); font: 500 var(--fs-sm)/1.35 var(--font-reading); letter-spacing: 0; text-transform: none; }
@@ -254,14 +253,10 @@ html.term #mainc#mainc#mainc #dataUpdates .pad { padding: 8px 12px; } html.term 
 html.term #mainc#mainc#mainc .an-view :is(.sc-time, .os-meta time, .official-grid summary time, #reportLibrary time, .event-list time, .event-list .event-meta) { font-family: var(--font-reading); }   /* a date is words, not a figure in a column */
 /* A wire row on a phone: headline and age, then the source, its confirmation and the star on one line. */
 @media (max-width: 599px) {
-  html.term #mainc#mainc#mainc #feed .sc-wire { grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 4px 8px; } html.term #mainc#mainc#mainc #feed .sc-wire :is(.sc-body, .sc-foot) { display: contents; } html.term #mainc#mainc#mainc #feed .sc-wire .sc-body > :not(.sc-h, .sc-foot) { grid-column: 1 / -1; }
-  html.term #mainc#mainc#mainc #feed .sc-wire .sc-h { grid-area: 1 / 1 / 2 / 3; } html.term #mainc#mainc#mainc #feed .sc-wire > .sc-when { grid-area: 1 / 3; align-self: start; } html.term #mainc#mainc#mainc #feed .sc-wire .sc-meta { grid-area: 2 / 1; } html.term #mainc#mainc#mainc #feed .sc-wire > .sc-side { grid-area: 2 / 2; flex-wrap: nowrap; margin: 0; padding: 0; } html.term #mainc#mainc#mainc #feed .sc-wire .sc-act { grid-area: 2 / 3; margin: 0; }
-  html.term #mainc#mainc#mainc #feed .sc-wire:has(.sc-sevtext) > .sc-side { grid-area: 3 / 1 / 4 / 4; } html.term #mainc#mainc#mainc #feed .sc-wire:has(.sc-sevtext) .sc-meta { grid-area: 2 / 1 / 3 / 3; }
   html.term #mainc#mainc#mainc #dataUpdates .an-table { table-layout: fixed; } html.term #mainc#mainc#mainc#mainc #dataUpdates :is(th, td) { padding-inline: 12px 4px; font-size: var(--fs-sm); } #dataUpdates th:first-child { inline-size: 32%; } #dataUpdates th:nth-child(2) { inline-size: 40%; }
 }
 #mapStatus.watch-sr { inset-inline-start: 0; } .map-bar { position: relative; }
 html.term #mainc#mainc#mainc #tvCameraPick { padding: 8px 12px 0; } html.term #mainc#mainc#mainc .tv-camera { padding: 4px 12px 8px; }
-@media (max-width: 599px) { html.term #mainc#mainc#mainc #feed .sc-wire .sc-title { text-wrap: wrap; } }
 /* One mark for everything that opens: a plus, a minus once open. Menus and rows with a mark of their own keep it. */
 :where(#mainc details:not(.terminal-menu, .glance-menu, .dispBox, .event-more, .rd-fmenu, .news-more, .news-searches, .story-more, .sit-coverage, .official-grid li > *) > summary) { list-style: none; }
 :where(#mainc details:not(.terminal-menu, .glance-menu, .dispBox, .event-more, .rd-fmenu, .news-more, .news-searches, .story-more, .sit-coverage, .official-grid li > *) > summary)::-webkit-details-marker { display: none; }

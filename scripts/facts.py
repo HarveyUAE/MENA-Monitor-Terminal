@@ -7,7 +7,7 @@ port is open. This module gives them that record. Every hour it
   1. asks for the facts a reader must not get wrong, each resting on numbered reports (`facts`);
   2. compares the published brief, theatre lines and scenario summaries with that list (`conflicts`).
 The writers read the list before they write (`block`) and have their lines checked before publication (`verify`).
-A text that no longer fits is labelled within 15 minutes (`apply`, `mark_notes`): the current fact comes first and the overtaken
+A text that no longer fits is labelled within 15 minutes (`apply`): the current fact comes first and the overtaken
 sentence goes. When the news has reversed the brief's lead or a judgment, or a theatre's line, that text is also written
 again (`reversed_since`).
 
@@ -46,7 +46,6 @@ STATUSES = ("confirmed", "claimed", "disputed", "corrected")
 LEAD = ("title", "bottomLine", "onePara", "keyJudgments.", "redHerrings.")   # what a reader takes from a brief first
 WATCH, HERRING = "Listed as still to come:", "Listed as a risk that gets too much attention:"
 LABEL_AGE = timedelta(hours=12)  # findings older than this no longer label a page
-STORIES = 15                     # lead stories whose notes are compared
 NOTE_CHARS = 420                 # the longest note story-reader.js shows
 MAX_REWRITES = 3                 # a day, so two readings of the same news cannot rewrite the brief every hour
 
@@ -216,15 +215,12 @@ def latest_brief(desk):
     return max(briefs, key=lambda r: r[0])[1] if briefs else None
 
 
-def published(desk, feed=None):
+def published(desk):
     """Every text a conflict is looked for in: where it is, its key there, the words, and when it was written."""
     out, brief = [], latest_brief(desk)
     if brief:
         out += [{"where": "brief", "key": k, "t": t, "at": brief.get("generatedAt")} for k, t in brief_lines(brief)]
     out += [{"where": where, "key": key, "t": as_written(row, key), "at": row.get("assessedAt")} for where, row, key in slots(desk)]
-    for event in [e for e in (feed or {}).get("events") or [] if isinstance(e.get("note"), dict)][:STORIES]:
-        note = event["note"]
-        out.append({"where": f"story:{event['key']}", "key": "why", "t": note.get("why"), "at": note.get("at")})
     return out
 
 
@@ -381,22 +377,6 @@ def apply(desk, store, now, holds=frozenset()):
                             for c in updates]
 
 
-def mark_notes(feed, store, now, holds=frozenset()):
-    """Take down a lead story's "why it matters" line that no longer fits the facts. The publisher's own summary stays, and
-    story_notes.py forgets the stories returned here, so that it writes them a new line."""
-    find, down = finder(store, now, holds), []
-    for event in feed.get("events") or []:
-        note = event.get("note")
-        if isinstance(note, dict) and find(f"story:{event.get('key')}", "why", note.get("at"), note.get("why") or ""):
-            event.pop("note")
-            down.append(event["key"])
-            for row in feed.get("items") or []:   # its reports carry the same line
-                if row.get("eventKey") == event.get("key") and row.get("whyBy") == "ai":
-                    row.pop("why", None)
-                    row.pop("whyBy")
-    return down
-
-
 def reversed_since(store, where, written):
     """True when a fact listed since the text at `where` was written at `written` has reversed it. A writer that already had
     the fact on its list would not do better on a second try, so that is no reason to write again."""
@@ -493,7 +473,7 @@ def run(models, now, data_dir=ROOT / "data", force=False, holds=frozenset()):
         print(f"  refused: {line}")
     if len(facts) < MIN_FACTS:
         raise DraftError(f"only {len(facts)} usable facts")
-    lines, conflicts = published(desk, feed), []
+    lines, conflicts = published(desk), []
     if lines:
         try:
             reply, finder_model = models.complete(conflicts_prompt(lines, facts), max_tokens=8000, task="digest")

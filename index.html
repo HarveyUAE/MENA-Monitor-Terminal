@@ -124,8 +124,8 @@ html[data-settling][data-boot-view] #mainc::before,html[data-settling] .view.an-
 </script>
 <meta name="mena-worker" content="https://mena-desk.mena-terminal.workers.dev">
 <meta name="mena-turnstile" content="">
-<!-- styles: situation.css map.css base.css terminal.css overlays.css reading.css theatre-guides.css changes.css tv.css compact.css news-nav.css story.css markets.css workspace.css news.css today-dense.css today-hub.css edition.css edition-today.css edition-news.css edition-analysis.css navigation-refine.css pulse.css redesign-news.css redesign-reader.css today-layout.css today-glance.css design-system.css compact-pages.css today-lead.css analysis-pages.css -->
-<link rel="stylesheet" href="site.css?v=53ebab6a">
+<!-- styles: situation.css map.css base.css terminal.css overlays.css reading.css theatre-guides.css changes.css tv.css compact.css news-nav.css story.css markets.css workspace.css news.css today-dense.css today-hub.css edition.css edition-today.css edition-news.css edition-analysis.css navigation-refine.css pulse.css redesign-reader.css today-layout.css today-glance.css design-system.css compact-pages.css today-lead.css analysis-pages.css news-list.css -->
+<link rel="stylesheet" href="site.css?v=03455586">
 <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -622,12 +622,11 @@ html[data-settling][data-boot-view] #mainc::before,html[data-settling] .view.an-
           <button type="button" class="btn sm" data-triage="all" aria-pressed="false">All</button>
           <button type="button" class="btn sm" data-triage="unread" aria-pressed="false">Unread</button>
         </div>
-        <button class="btn sm" type="button" id="summarizePanel" title="Three stories from this view. AI can select from up to five headlines and excerpts." disabled aria-controls="panelReadout" aria-expanded="false">Brief me</button>
         <p id="newsCount" role="status"></p>
         <details class="news-more" id="nMore">
-          <summary class="btn sm" aria-label="More actions: timeline, mark caught up, mark visible read, saved searches" title="More actions">⋯</summary>
+          <summary class="btn sm" aria-label="More actions: pick three to read, mark caught up, mark visible read, saved searches" title="More actions">⋯</summary>
           <div class="news-more-panel">
-            <a class="btn sm" href="#situation">Situation timeline</a>
+            <button class="btn sm" type="button" id="summarizePanel" title="Three stories from this view. AI can select from up to five headlines and excerpts." disabled aria-controls="panelReadout" aria-expanded="false">Pick three to read</button>
             <button class="btn sm" type="button" id="markCaughtUp">Mark caught up across the desk</button>
             <button type="button" class="btn sm" id="nMarkRead" title="Mark every unread story in view as read (Shift+A). Undo is offered." aria-keyshortcuts="Shift+A">Mark visible read</button>
             <details class="news-searches" id="nSearches">
@@ -659,11 +658,13 @@ html[data-settling][data-boot-view] #mainc::before,html[data-settling] .view.an-
       </div>
       <div class="news-active" id="newsActive" aria-label="Active filters" hidden></div>
       <div class="wire-layout">
-        <div class="news-rail">
-          <button type="button" id="newsPulse" aria-haspopup="dialog" aria-controls="newsCoverage">Coverage &amp; languages</button>
+        <aside class="news-rail" aria-label="The last 48 hours by theatre">
+          <h2>The last 48 hours</h2>
           <nav id="wireRegions" aria-label="Browse news by theatre"></nav>
-          <div id="newsMix"></div>
-        </div>
+          <div id="laneOne" aria-hidden="true"></div>
+          <p id="laneReadout" aria-hidden="true"><span><i data-s="4" data-ok></i>Serious</span><span><i data-s="3" data-ok></i>Significant</span><span><i data-s="1" data-ok></i>Other</span><span><i data-s="3"></i>Unconfirmed</span></p>
+          <button type="button" id="newsPulse" aria-haspopup="dialog" aria-controls="newsCoverage">Coverage and languages</button>
+        </aside>
         <div class="wire-stream">
           <div id="panelDigest"><div id="panelReadout" aria-live="polite" hidden></div></div>
           <ul class="list feed" id="feed" data-news-mode="briefings" aria-label="Stories"><li class="empty feed-loading" role="status">Loading the wire…</li><li class="sc-skel" aria-hidden="true"></li><li class="sc-skel" aria-hidden="true"></li><li class="sc-skel" aria-hidden="true"></li></ul>
@@ -1020,18 +1021,18 @@ html[data-settling][data-boot-view] #mainc::before,html[data-settling] .view.an-
 <link rel="preload" href="news-index.js?v=57246b97" as="script">
 <link rel="preload" href="story-summary.js?v=42446927" as="script">
 <link rel="preload" href="wire-clusters.js?v=225bbda4" as="script">
-<link rel="preload" href="story-model.js?v=1df8fe82" as="script">
+<link rel="preload" href="story-model.js?v=a0ad89c7" as="script">
 <link rel="preload" href="site-data.js?v=0cc9b4f0" as="script">
 <link rel="preload" href="story-helpers.js?v=5bd09ac2" as="script">
-<link rel="preload" href="story-card.js?v=7e763e06" as="script">
+<link rel="preload" href="story-card.js?v=7a3ac68b" as="script">
 <link rel="preload" href="story-links.js?v=932f4e4d" as="script">
 <link rel="preload" href="saved-searches.js?v=cc30fe13" as="script">
 <link rel="preload" href="news-triage.js?v=c11240c2" as="script">
 <link rel="preload" href="news-state.js?v=f1cee54d" as="script">
-<link rel="preload" href="news-coverage.js?v=6000dc03" as="script">
-<link rel="preload" href="news-view.js?v=3157f870" as="script">
-<link rel="preload" href="story-reader.js?v=783bea3c" as="script">
-<link rel="preload" href="briefings.js?v=df640034" as="script">
+<link rel="preload" href="news-coverage.js?v=0d2508a7" as="script">
+<link rel="preload" href="news-view.js?v=fefdccbd" as="script">
+<link rel="preload" href="story-reader.js?v=96b5822b" as="script">
+<link rel="preload" href="briefings.js?v=79b5c433" as="script">
 <link rel="preload" href="strategic-desk.js?v=23b57d08" as="script">
 <link rel="preload" href="theatre-guides.js?v=28ea26ca" as="script">
 <link rel="preload" href="research-citations.js?v=0d0d427d" as="script">
@@ -1049,7 +1050,7 @@ html[data-settling][data-boot-view] #mainc::before,html[data-settling] .view.an-
 <link rel="preload" href="map-data.js?v=fc071ce5" as="script">
 <link rel="preload" href="map.js?v=ef962526" as="script">
 <link rel="preload" href="today-hub.js?v=e02ac4f4" as="script">
-<link rel="preload" href="page-answers.js?v=9e428368" as="script">
+<link rel="preload" href="page-answers.js?v=907d5616" as="script">
 <link rel="preload" href="today-more.js?v=60bbf542" as="script">
 <link rel="preload" href="today-arrange.js?v=9dab9728" as="script">
 <link rel="preload" href="start-view.js?v=4b194a01" as="script">
@@ -1057,7 +1058,7 @@ html[data-settling][data-boot-view] #mainc::before,html[data-settling] .view.an-
 <link rel="preload" href="situation-now.js?v=5040e154" as="script">
 <link rel="preload" href="signals.js?v=331ef721" as="script">
 <link rel="preload" href="official.js?v=9dcdad3a" as="script">
-<link rel="preload" href="mobile-nav.js?v=1f9fbcd8" as="script">
+<link rel="preload" href="mobile-nav.js?v=48cb1f70" as="script">
 <link rel="preload" href="phone-folds.js?v=9ad73467" as="script">
 <link rel="preload" href="freight.js?v=4416c09f" as="script">
 <!-- /preload -->
@@ -1086,18 +1087,18 @@ html[data-settling][data-boot-view] #mainc::before,html[data-settling] .view.an-
 <script src="news-index.js?v=57246b97"></script>
 <script src="story-summary.js?v=42446927"></script>
 <script src="wire-clusters.js?v=225bbda4"></script>
-<script src="story-model.js?v=1df8fe82"></script>
+<script src="story-model.js?v=a0ad89c7"></script>
 <script src="site-data.js?v=0cc9b4f0"></script>
 <script src="story-helpers.js?v=5bd09ac2"></script>
-<script src="story-card.js?v=7e763e06"></script>
+<script src="story-card.js?v=7a3ac68b"></script>
 <script src="story-links.js?v=932f4e4d"></script>
 <script src="saved-searches.js?v=cc30fe13"></script>
 <script src="news-triage.js?v=c11240c2"></script>
 <script src="news-state.js?v=f1cee54d"></script>
-<script src="news-coverage.js?v=6000dc03"></script>
-<script src="news-view.js?v=3157f870"></script>
-<script src="story-reader.js?v=783bea3c"></script>
-<script src="briefings.js?v=df640034"></script>
+<script src="news-coverage.js?v=0d2508a7"></script>
+<script src="news-view.js?v=fefdccbd"></script>
+<script src="story-reader.js?v=96b5822b"></script>
+<script src="briefings.js?v=79b5c433"></script>
 <script src="strategic-desk.js?v=23b57d08"></script>
 <script src="theatre-guides.js?v=28ea26ca"></script>
 <script src="research-citations.js?v=0d0d427d"></script>
@@ -1115,7 +1116,7 @@ html[data-settling][data-boot-view] #mainc::before,html[data-settling] .view.an-
 <script src="map-data.js?v=fc071ce5"></script>
 <script src="map.js?v=ef962526"></script>
 <script src="today-hub.js?v=e02ac4f4"></script>
-<script src="page-answers.js?v=9e428368"></script>
+<script src="page-answers.js?v=907d5616"></script>
 <script src="today-more.js?v=60bbf542"></script>
 <script src="today-arrange.js?v=9dab9728" defer></script>
 <script src="start-view.js?v=4b194a01" defer onerror="this.remove()"></script>
@@ -1123,12 +1124,12 @@ html[data-settling][data-boot-view] #mainc::before,html[data-settling] .view.an-
 <script src="situation-now.js?v=5040e154" defer></script>
 <script src="signals.js?v=331ef721" defer></script>
 <script src="official.js?v=9dcdad3a" defer></script>
-<script src="mobile-nav.js?v=1f9fbcd8" defer onerror="this.remove()"></script>
+<script src="mobile-nav.js?v=48cb1f70" defer onerror="this.remove()"></script>
 <script src="phone-folds.js?v=9ad73467" defer onerror="this.remove()"></script>
 
 <script>
 {
-const {reportUpdate,storySpark,previewText,storyModel,storiesWhere,storyListHtml,renderMarketNews,renderScenarioNews,renderTodayLinks,storyCard}=window.MenaStoryModel.create({get $(){return $},get CNAME(){return CNAME},get EVIDENCE_WORD(){return EVIDENCE_WORD},get NV(){return NV},get SPARK_BUCKETS(){return SPARK_BUCKETS},get TM(){return TM},get approvedNews(){return approvedNews},get arr(){return arr},get cachedFeedEventId(){return cachedFeedEventId},get canonicalWireUrl(){return canonicalWireUrl},get chipLink(){return chipLink},get esc(){return esc},get eventPrimaryRecords(){return eventPrimaryRecords},get evidenceTip(){return evidenceTip},get feedEvent(){return feedEvent},get isNew(){return isNew},get isRead(){return isRead},changesFor:row=>readStore.changes(readEvent(row)),get isSaved(){return isSaved},get itemKey(){return itemKey},get kwHit(){return kwHit},get news(){return news},get outletName(){return outletName},get ovCtry(){return ovCtry},get reports(){return reports},get safeUrl(){return safeUrl},get scenSel(){return scenSel},get siteFeed(){return siteFeed},get tidyText(){return tidyText},get topicLabel(){return topicLabel},get topicOf(){return topicOf},get wireCountries(){return wireCountries},get wireEvents(){return wireEvents}});
+const {reportUpdate,previewText,storyModel,storiesWhere,storyListHtml,renderMarketNews,renderScenarioNews,renderTodayLinks,storyCard}=window.MenaStoryModel.create({get $(){return $},get CNAME(){return CNAME},get EVIDENCE_WORD(){return EVIDENCE_WORD},get NV(){return NV},get TM(){return TM},get approvedNews(){return approvedNews},get arr(){return arr},get cachedFeedEventId(){return cachedFeedEventId},get canonicalWireUrl(){return canonicalWireUrl},get chipLink(){return chipLink},get esc(){return esc},get eventPrimaryRecords(){return eventPrimaryRecords},get evidenceTip(){return evidenceTip},get feedEvent(){return feedEvent},get isNew(){return isNew},get isRead(){return isRead},changesFor:row=>readStore.changes(readEvent(row)),get isSaved(){return isSaved},get itemKey(){return itemKey},get kwHit(){return kwHit},get news(){return news},get outletName(){return outletName},get ovCtry(){return ovCtry},get reports(){return reports},get safeUrl(){return safeUrl},get scenSel(){return scenSel},get siteFeed(){return siteFeed},get tidyText(){return tidyText},get topicLabel(){return topicLabel},get topicOf(){return topicOf},get wireCountries(){return wireCountries},get wireEvents(){return wireEvents}});
 const {deskDb,editorialKeep,retainNews,publicReviewStatus,readPublishedWire,preferPublishedNews,canonicalWireUrl,wireClaims,withWireBrief,withTopBrief,withAiBrief,publisherTag}=window.MenaSiteData.create({get DISCIPLINARY_ACTION(){return DISCIPLINARY_ACTION},get ECONOMIC_STATECRAFT(){return ECONOMIC_STATECRAFT},get FINANCIAL_SUPERVISOR(){return FINANCIAL_SUPERVISOR},get GENERIC_WIRE_HEADLINE(){return GENERIC_WIRE_HEADLINE},get HOUR(){return HOUR},get ROUTINE_COMPLIANCE(){return ROUTINE_COMPLIANCE},get STRATEGIC_ECONOMICS(){return STRATEGIC_ECONOMICS},get SUPERVISORY_ACTION(){return SUPERVISORY_ACTION},get approvedNews(){return approvedNews},get arr(){return arr},get calendarDate(){return calendarDate},get safeUrl(){return safeUrl},get siteFeed(){return siteFeed}});
 const {feedEvent,cachedFeedEventId,publisherPreview,newsUpdate,citedIn,storyMeta,storyActions,storyReferences,storyReportRows,openStoryRoute,storyBackground,sourceDetail,evidenceLink,sourceRecord,eventPrimaryRecords,primaryEvidence,openStoryFrom}=window.MenaStoryHelpers.create({get DN(){return DN},get PRIMARY_RECORDS(){return PRIMARY_RECORDS},get TM(){return TM},get approvedNews(){return approvedNews},get arr(){return arr},get briefs(){return briefs},get esc(){return esc},get fmtP(){return fmtP},get gulfTime(){return gulfTime},get hostOf(){return hostOf},get news(){return news},get openResearch(){return openResearch},get openUrl(){return openUrl},get reports(){return reports},get safeUrl(){return safeUrl},get scen(){return scen},get scenSets(){return scenSets},get statusReports(){return statusReports},get score(){return score},get siteFeed(){return siteFeed},get snap(){return snap},get tidyText(){return tidyText},get toast(){return toast}});
 const $=id=>document.getElementById(id);
@@ -5073,8 +5074,7 @@ use("db").then(async db=>{
 
 
 /* One story (a cluster of reports) as the model story-card.js draws. News and Today both call this, so the same story
-   carries the same severity, evidence, summary and impact chips on every surface. */
-const SPARK_BUCKETS=8;
+   carries the same severity, evidence and summary on every surface. */
 const chipLink=(href,text,title)=>`<a class="sc-chip" href="${esc(href)}"${title?` title="${esc(title)}"`:""}>${esc(text)}</a>`;
 /* The chart drawer for one instrument lists the stories whose chips name it. */
 window.menaMarketNews=ids=>{
