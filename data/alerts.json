@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-31T21:01:20Z",
+ "generated": "2026-12-31T21:16:05Z",
  "alerts": [
   {
    "key": "b7c3f59675",
@@ -20,7 +20,7 @@
     "confirmers": [
      "The Jerusalem Post"
     ],
-    "outlets": 2,
+    "outlets": 3,
     "origins": 0,
     "speaker": "statement",
     "independentCount": 1,
@@ -32,8 +32,75 @@
    "reason": "developing",
    "label": "",
    "first": "2026-12-31T20:46:46Z",
-   "updated": "2026-12-31T20:49:53Z",
+   "updated": "2026-12-31T21:10:50Z",
    "url": "https://www.jpost.com/middle-east/article-920014"
+  },
+  {
+   "key": "5cc0af9c1e",
+   "eventId": "5cc0af9c1e",
+   "title": "Anti-government activists vow to bring all of Tel Aviv to standstill as protests escalate",
+   "theatre": "levant",
+   "tag": "Politics",
+   "countries": [
+    "IL"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Ynetnews"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-31T21:04:55Z",
+   "updated": "2026-12-31T21:04:55Z",
+   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE90R3RfcWxlcXF0eFM1WHJpWW4wSzBoWnhoSWFXbU5ZREpRRDAtNUU4ZXhkQzRHa1dXUXA2NURSYUJNWnA5Q1hVRDlVRTFCRFZ2WVNHY3Nn?oc=5"
+  },
+  {
+   "key": "57f3c9bb87",
+   "eventId": "b17217e6e3",
+   "title": "Saudi-led coalition says Yemen's Houthis have begun laying naval mines in southern Red Sea",
+   "theatre": "redsea",
+   "tag": "Politics",
+   "countries": [
+    "YE",
+    "SA"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 10,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Khaleej Times",
+     "The National"
+    ],
+    "outlets": 14,
+    "origins": 1,
+    "speaker": "Saudi-led coalition",
+    "independentCount": 10,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to Saudi-led coalition, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-31T03:46:53Z",
+   "updated": "2026-12-31T21:01:01Z",
+   "url": "https://www.jpost.com/middle-east/article-919967"
   },
   {
    "key": "66e65e49a8",
@@ -396,102 +463,6 @@
    "url": "https://libyareview.com/70676/opec-libya-holds-africas-largest-oil-reserves/"
   },
   {
-   "key": "bede7a2963",
-   "eventId": "5577e3a926",
-   "title": "Palestinian woman killed, 9 injured in Israeli strike on Gaza displacement camp",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "State media only",
-    "contestChecked": true,
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-31T19:20:32Z",
-   "updated": "2026-12-31T19:20:32Z",
-   "url": "https://www.aa.com.tr/en/middle-east/palestinian-woman-killed-9-injured-in-israeli-strike-on-gaza-displacement-camp/4177431"
-  },
-  {
-   "key": "485e8cd67c",
-   "eventId": "485e8cd67c",
-   "title": "Iraq seizes more than 3 tons of drugs, arrests 14,000 suspects in 2026",
-   "theatre": "iraq",
-   "tag": "Other",
-   "countries": [
-    "IQ"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Shafaq News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-31T19:08:29Z",
-   "updated": "2026-12-31T19:08:29Z",
-   "url": "https://shafaq.com/en/Security/Iraq-seizes-more-than-3-tons-of-drugs-arrests-14-000-suspects-in-2026"
-  },
-  {
-   "key": "db17b1d7cd",
-   "eventId": "db17b1d7cd",
-   "title": "Houthi-Appointed District Director Waheed Al-Khadr Killed in Missile Strike South of Yemen’s Taiz",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "YE"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Yemen Online"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-31T19:04:15Z",
-   "updated": "2026-12-31T19:04:15Z",
-   "url": "https://yemenonline.info/special-reports/15118"
-  },
-  {
    "key": "5ebb2affda",
    "eventId": "5ebb2affda",
    "title": "Forbidden to mourn: Iran's crackdown on families of the January massacre victims",
@@ -522,41 +493,6 @@
    "first": "2026-12-31T18:15:55Z",
    "updated": "2026-12-31T18:15:55Z",
    "url": "https://www.jpost.com/middle-east/iran-news/article-919999"
-  },
-  {
-   "key": "32a51859a2",
-   "eventId": "b17217e6e3",
-   "title": "Saudi-led coalition says Yemen's Houthis have begun laying naval mines in southern Red Sea",
-   "theatre": "redsea",
-   "tag": "Politics",
-   "countries": [
-    "YE",
-    "SA"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 9,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The National",
-     "Asharq Al-Awsat"
-    ],
-    "outlets": 12,
-    "origins": 1,
-    "speaker": "Saudi-led coalition",
-    "independentCount": 9,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to Saudi-led coalition, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-31T03:47:00Z",
-   "updated": "2026-12-31T17:24:31Z",
-   "url": "https://www.jpost.com/middle-east/article-919967"
   },
   {
    "key": "3b59a37294",
@@ -992,6 +928,73 @@
    "first": "2026-12-29T07:30:00Z",
    "updated": "2026-12-29T08:45:55Z",
    "url": "https://dohanews.co/qatari-lng-carrier-hit-in-hormuz-days-after-qatars-un-letters-over-al-shamal/"
+  },
+  {
+   "key": "7248b072a8",
+   "eventId": "99f9604411",
+   "title": "Two tankers struck off Oman in single day as Hormuz tensions escalate",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "GB",
+    "OM"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News",
+     "Reuters"
+    ],
+    "outlets": 2,
+    "origins": 1,
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 2 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-28T21:51:53Z",
+   "updated": "2026-12-28T22:33:29Z",
+   "url": "https://gulfnews.com/world/mena/two-tankers-struck-off-oman-in-single-day-as-hormuz-tensions-escalate-1.500798892"
+  },
+  {
+   "key": "d35a34308b",
+   "eventId": "d35a34308b",
+   "title": "UKMTO #271 · Attack · Central Arabian Gulf",
+   "theatre": "hormuz",
+   "tag": "Conflict",
+   "countries": [
+    "GB",
+    "SA"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 0,
+    "partisanOnly": false,
+    "official": true,
+    "confirmers": [
+     "UKMTO"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Official record"
+   },
+   "phase": "sustained",
+   "reason": "material",
+   "label": "GCC security",
+   "first": "2026-12-27T07:34:29Z",
+   "updated": "2026-12-27T07:34:29Z",
+   "url": "https://www.ukmto.org/recent-incidents?incident=7e98ef35-acb3-4715-ae8b-86d542b52e73"
   }
  ]
 }
