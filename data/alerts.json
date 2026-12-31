@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-31T13:31:26Z",
+ "generated": "2026-12-31T13:46:16Z",
  "alerts": [
   {
    "key": "421e057399",
@@ -596,40 +596,6 @@
    "url": "https://yemenonline.info/middle-east/15109"
   },
   {
-   "key": "422bd13d4d",
-   "eventId": "422bd13d4d",
-   "title": "Iran says it is ‘locked and loaded’ after reports Trump is planning large-scale attack",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Guardian"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "Iran",
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-31T11:43:09Z",
-   "updated": "2026-12-31T11:43:09Z",
-   "url": "https://www.theguardian.com/world/2026/dec/31/trump-us-mulling-new-iran-strikes-reports"
-  },
-  {
    "key": "6bdf891764",
    "eventId": "6bdf891764",
    "title": "Israeli occupation forces kill 16-year-old Palestinian in occupied West Bank - Region - World",
@@ -991,6 +957,40 @@
    "first": "2026-12-31T04:03:00Z",
    "updated": "2026-12-31T04:03:00Z",
    "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOQ1pXVzVobUhtT0dEZEpPRzVKOE9uejN4UUNwb2EwTzdwRmkxWVdob2ozbXpINm5NVHFOUEdRODFmTDh2RkhqV1JPVmFoTUpGdGppSkdQSEJHQ3hRX2s5aHhwNm5LRlFzaC1obExrT0dpRGdzNm04X0FMTjFKaElhUUVoMnpteFB1RUlYX1kzZDVXYTdjY3drNml4aGlhVGdYdldxVGhFckFkQQ?oc=5"
+  },
+  {
+   "key": "3c7d8d7820",
+   "eventId": "3c7d8d7820",
+   "title": "Explosion heard in Saudi capital after aerial threat alert",
+   "theatre": "gulf",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "IR",
+    "US"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-31T01:23:09Z",
+   "updated": "2026-12-31T02:55:59Z",
+   "url": "https://gulfnews.com/world/gulf/saudi/explosion-heard-in-saudi-capital-after-aerial-threat-alert-1.500801111"
   }
  ]
 }
