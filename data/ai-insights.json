@@ -1,81 +1,88 @@
 {
  "version": 1,
- "generatedAt": "2026-12-31T10:30:35Z",
- "expiresAt": "2026-12-31T13:30:35Z",
+ "generatedAt": "2026-12-31T12:30:37Z",
+ "expiresAt": "2026-12-31T15:30:37Z",
  "model": "openai/gpt-6-luna",
  "cards": {
   "watch": {
-   "headline": "Iran-US warning and Lebanon strike keep escalation risk regional",
+   "headline": "Iran strike reports put Gulf diplomacy in focus",
    "what": {
-    "text": "Khaleej Times reported Iran warned a new US attack would threaten the region; The Defense Post reported Israel said a bus it struck in Tripoli carried Hezbollah arms.",
+    "text": "Bloomberg reports Trump is said to be weighing fresh strikes on Iran; Times of Oman reports Oman and Qatar stressed intensifying consultation for regional security.",
     "refs": [
      1,
      0
     ]
    },
    "why": {
-    "text": "If Iran’s warning is followed by further action and the Lebanon strike prompts retaliation, security pressure could spread across the Gulf and Levant.",
+    "text": "If strike planning advances, Gulf consultation could become a channel for de-escalation or a gauge of regional alignment.",
     "refs": [
      1,
      0
     ]
    },
    "watch": {
-    "text": "Further official statements from Iran, Israel or Lebanon on the warning and Tripoli strike would test whether tensions remain contained.",
+    "text": "Watch for any subsequent Oman-Qatar statement or reported diplomatic contact on regional security to test whether their call for consultation becomes operational.",
     "refs": [
-     1,
-     0
+     0,
+     1
     ]
    }
   },
   "markets": {
-   "headline": "Hormuz mine claims and strike concerns add to energy-market sensitivity",
+   "headline": "Hormuz incident reports add to energy-transport risk",
    "what": {
-    "text": "L’Orient Today reported Iran said 13 ships hit mines near Hormuz over two nights; OilPrice reported oil prices jumped 5.7% as Trump weighed new strikes.",
+    "text": "Anadolu reports oil prices extended gains after Iran said seven tankers caught fire in Hormuz; Semafor also reported oil rose on renewed Iran risks.",
     "refs": [
-     3,
+     4,
      2
     ]
    },
    "why": {
-    "text": "If shipping disruption continues, freight and insurance costs could rise, while energy prices may remain sensitive to security developments.",
+    "text": "If further incidents are confirmed, shipping disruption or higher risk costs could feed into energy transport and import costs.",
     "refs": [
      3,
-     2
+     4
     ]
    },
    "watch": {
-    "text": "A further Iranian official count of affected ships or a new shipping incident notice would test whether the reported disruption is continuing.",
+    "text": "Track the next maritime-security incident count or notice on Hormuz traffic, and whether further reports corroborate Iran's tanker-fire account.",
     "refs": [
-     3
+     3,
+     4
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFA1OU9pNjRGMm1JaS1jU05VTlBYamk3MHRlYi1Sc3IyRjF2RkF6b1BsZmw5VUJFX01jQk5mTEpueUZQNlJ0Yjh2Vk4xMVBldm1JU1JlM2oyS2MwSlFJTC1JeUNIeFRXd1J1MzMwTGw0bDJpa1E?oc=5",
-   "title": "Israel Strikes Bus in Lebanon’s Tripoli, Says It Carried Hezbollah Arms",
-   "publisher": "The Defense Post (via Google News)",
-   "publishedAt": "2026-12-31T10:11:27Z"
+   "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNdzBzYks3cDh3M19aaHJxdlFCQU5PbjMxOE41YmtUdlAwWi1hLV9BZEtJN2h0aVZBZlhFTXVNZmpuamMwUXNFWEZOc3F1anIyVWUzZzdQc1U1V0NqdVIwckNzSkJ3ejVFYzhFMXA0eDIxb2Jvb1M4TDRFYk81YTRpbVQ5UVh2cDlmVzBfYWFpaWdvN0hjSGw1SmJPSThseklwYThPU0lXdXhvSkVLZUoyd0JOTXRIaFZ2dEZ4bVpRTHFjcFRLUFg1MHpud0pfcHVhTW5hWVpB?oc=5",
+   "title": "Oman, Qatar affirm importance of intensifying consultation to consolidate regional security, stability",
+   "publisher": "Times of Oman (via Google News)",
+   "publishedAt": "2026-12-31T12:06:00Z"
   },
   {
-   "url": "https://www.khaleejtimes.com/world/mena/iran-new-us-attack-threaten-whole-region",
-   "title": "Iran says new US attack would threaten whole region",
-   "publisher": "Khaleej Times",
-   "publishedAt": "2026-12-31T10:00:59Z"
+   "url": "https://www.bloomberg.com/news/videos/2026-12-31/trump-said-to-weigh-fresh-round-of-major-iran-strikes-video",
+   "title": "Trump Said to Weigh Fresh Round of Major Iran Strikes",
+   "publisher": "Bloomberg",
+   "publishedAt": "2026-12-31T12:03:55Z"
   },
   {
-   "url": "https://oilprice.com/Latest-Energy-News/World-News/Oil-Prices-Jump-45-as-Trump-Weighs-New-Iran-Strikes.html",
-   "title": "Oil Prices Jump 5.7% as Trump Weighs New Iran Strikes",
-   "publisher": "OilPrice",
-   "publishedAt": "2026-12-31T09:28:00Z"
+   "url": "https://www.semafor.com/article/12/31/2026/oil-surges-on-renewed-iran-risks2",
+   "title": "Oil surges on renewed Iran risks",
+   "publisher": "Semafor",
+   "publishedAt": "2026-12-31T11:47:53Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPbXMzUnhsaURnclB1Z0d6UGpoblNPWDlSM3QycUtFNXNfQlAtOFpSMVVaVy1uVWh6VnlrSHdwNDExMXVqTFVHWTVFNVFYMUdFcUV0ZkhSdmJSWlU2T2RfQUhjSEtjbE12M2R2dkhFNXd3OFVsQzZaUEpVRGRiOWJjdVJuN2FTOE92bmtHNVh4dDBuM1RGdklFeGhwS3BHcXZQdjZiaVAzX05zYjBVY2V6UWJqSmI?oc=5",
-   "title": "Iran says 13 ships hit mines near Hormuz over past two nights",
-   "publisher": "L'Orient Today (via Google News)",
-   "publishedAt": "2026-12-31T08:19:11Z"
+   "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPT0ZUQ0NNcXlwOVB1eXozcHhMN1Uyc01IeG90ZlBGSVNlUFZMUkV6SzdvQVlhNVVZdWNWbGJ1c05VVGJGMnh2d2VfanJTakpJUmJBRzNobW5VSWZFZmJoekxGWXI3TDhrNFQ5dkpHZDJTQzZ2T0J3MjRscE5LenVRaWhDa0FKUjdMdXYwMnpPenRsRF9YTzl4TnlyU1RYSkFJVmU0VHU1Z0xOMDdPRWNWemdNMVpaYzM1S2taeUFVam5samdCWGJ4LXNNclpJcmdXVFNLTg?oc=5",
+   "title": "At least 22 vessels attacked in Strait of Hormuz in December, maritime security report says",
+   "publisher": "Anadolu Agency (via Google News)",
+   "publishedAt": "2026-12-31T11:23:35Z"
+  },
+  {
+   "url": "https://www.aa.com.tr/en/economy/oil-prices-extend-gains-to-over-5-as-iran-reports-7-tanker-fires-in-strait-of-hormuz/4176887",
+   "title": "Oil prices extend gains to over 5% as Iran reports 7 tanker fires in Strait of Hormuz",
+   "publisher": "Anadolu Agency",
+   "publishedAt": "2026-12-31T10:24:55Z"
   }
  ]
 }
