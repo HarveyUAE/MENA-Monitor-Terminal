@@ -1,6 +1,110 @@
 {
- "generated": "2026-12-31T08:31:03Z",
+ "generated": "2026-12-31T08:46:13Z",
  "alerts": [
+  {
+   "key": "0de9d3212a",
+   "eventId": "0de9d3212a",
+   "title": "US Bonds Drop as Oil Jumps on Report Trump May Strike Iran Again",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 5,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Bloomberg",
+     "Al Jazeera English"
+    ],
+    "outlets": 6,
+    "origins": 0,
+    "independentCount": 5,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 5 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-30T21:20:30Z",
+   "updated": "2026-12-31T08:39:21Z",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-31/us-bonds-drop-as-oil-jumps-on-report-trump-may-strike-iran-again"
+  },
+  {
+   "key": "f6bf1117d6",
+   "eventId": "a37f0722d6",
+   "title": "Iran foreign minister says country is ready for war",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "PS",
+    "US"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Arab News",
+     "Al Arabiya English"
+    ],
+    "outlets": 4,
+    "origins": 0,
+    "speaker": "Iran foreign minister",
+    "independentCount": 3,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to Iran foreign minister, not independently confirmed"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-31T08:03:00Z",
+   "updated": "2026-12-31T08:35:00Z",
+   "url": "https://www.arabnews.com/middle-east/iran-foreign-minister-says-country-is-ready-for-war-3018387"
+  },
+  {
+   "key": "e601f97a86",
+   "eventId": "e601f97a86",
+   "title": "23 dead as tour bus plunges off road in eastern Turkiye",
+   "theatre": "turkey",
+   "tag": "Conflict",
+   "countries": [
+    "TR",
+    "AE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 4,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Arab News",
+     "Gulf News"
+    ],
+    "outlets": 4,
+    "origins": 0,
+    "independentCount": 4,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 4 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-31T05:54:47Z",
+   "updated": "2026-12-31T08:30:17Z",
+   "url": "https://www.arabnews.com/middle-east/23-dead-as-tour-bus-plunges-off-road-in-eastern-turkiye-3018369"
+  },
   {
    "key": "3e7c6532fc",
    "eventId": "3e7c6532fc",
@@ -35,42 +139,6 @@
    "url": "https://www.arabnews.com/middle-east/iran-says-13-ships-hit-mines-near-hormuz-over-past-two-nights-3018371"
   },
   {
-   "key": "f6bf1117d6",
-   "eventId": "a37f0722d6",
-   "title": "Iran foreign minister says country is ready for war",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "PS",
-    "US"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 3,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Arab News",
-     "Al Arabiya English"
-    ],
-    "outlets": 3,
-    "origins": 0,
-    "speaker": "Iran foreign minister",
-    "independentCount": 3,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to Iran foreign minister, not independently confirmed"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-31T08:03:00Z",
-   "updated": "2026-12-31T08:16:48Z",
-   "url": "https://www.arabnews.com/middle-east/iran-foreign-minister-says-country-is-ready-for-war-3018387"
-  },
-  {
    "key": "70f807e6c0",
    "eventId": "70f807e6c0",
    "title": "Israeli warplanes strike southern Lebanon",
@@ -103,6 +171,42 @@
    "url": "https://www.aa.com.tr/en/middle-east/israeli-warplanes-strike-southern-lebanon/4176613"
   },
   {
+   "key": "bdfc6f5e80",
+   "eventId": "bdfc6f5e80",
+   "title": "Trump Weighs Fresh Round of Major Strikes on Iran, NYT Says",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "US",
+    "IL"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 4,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Bloomberg",
+     "Al Jazeera English"
+    ],
+    "outlets": 5,
+    "origins": 0,
+    "speaker": "NYT",
+    "independentCount": 4,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to NYT, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-31T00:00:00Z",
+   "updated": "2026-12-31T08:15:16Z",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-31/trump-weighs-fresh-round-of-major-strikes-on-iran-nyt-says"
+  },
+  {
    "key": "2847d54fb7",
    "eventId": "2847d54fb7",
    "title": "Renewed Confidence: Foreign Investment inflows into Tunisia rise 15.8% in 2026",
@@ -133,40 +237,6 @@
    "first": "2026-12-31T08:08:25Z",
    "updated": "2026-12-31T08:08:25Z",
    "url": "https://en.africanmanager.com/renewed-confidence-foreign-investment-inflows-into-tunisia-rise-15-8-in-2026/"
-  },
-  {
-   "key": "e601f97a86",
-   "eventId": "e601f97a86",
-   "title": "23 dead as tour bus plunges off road in eastern Turkiye",
-   "theatre": "turkey",
-   "tag": "Conflict",
-   "countries": [
-    "TR",
-    "AE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 3,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Arab News",
-     "Gulf News"
-    ],
-    "outlets": 3,
-    "origins": 0,
-    "independentCount": 3,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 3 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-31T05:54:47Z",
-   "updated": "2026-12-31T08:01:21Z",
-   "url": "https://www.arabnews.com/middle-east/23-dead-as-tour-bus-plunges-off-road-in-eastern-turkiye-3018369"
   },
   {
    "key": "5b328282e8",
@@ -226,7 +296,7 @@
     "contestChecked": true,
     "label": "Corroborated by 3 newsrooms"
    },
-   "phase": "developing",
+   "phase": "sustained",
    "reason": "severity",
    "label": "Shipping and energy",
    "first": "2026-12-31T06:37:19Z",
@@ -267,40 +337,6 @@
    "first": "2026-12-31T07:51:00Z",
    "updated": "2026-12-31T07:51:00Z",
    "url": "https://www.arabtimesonline.com/news/trump-signs-15-year-ban-on-vehicles-linked-to-china-russia-iran/"
-  },
-  {
-   "key": "0de9d3212a",
-   "eventId": "0de9d3212a",
-   "title": "US Bonds Drop as Oil Jumps on Report Trump May Strike Iran Again",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 4,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Bloomberg",
-     "OilPrice"
-    ],
-    "outlets": 5,
-    "origins": 0,
-    "independentCount": 4,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 4 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-30T21:20:30Z",
-   "updated": "2026-12-31T07:50:16Z",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-31/us-bonds-drop-as-oil-jumps-on-report-trump-may-strike-iran-again"
   },
   {
    "key": "6e5e14db74",
@@ -401,42 +437,6 @@
    "url": "https://www.bloomberg.com/news/audio/2026-12-31/car-ban-copper-tariffs-nyt-say-us-weighing-iran-strikes-more"
   },
   {
-   "key": "bdfc6f5e80",
-   "eventId": "bdfc6f5e80",
-   "title": "Trump Weighs Fresh Round of Major Strikes on Iran, NYT Says",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "US",
-    "IL"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 4,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Bloomberg",
-     "Al Jazeera English"
-    ],
-    "outlets": 5,
-    "origins": 0,
-    "speaker": "NYT",
-    "independentCount": 4,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to NYT, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-31T00:00:00Z",
-   "updated": "2026-12-31T07:25:04Z",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-31/trump-weighs-fresh-round-of-major-strikes-on-iran-nyt-says"
-  },
-  {
    "key": "d0501b8b07",
    "eventId": "d0501b8b07",
    "title": "Drone wreckage found on farmland in southern Iraq",
@@ -467,40 +467,6 @@
    "first": "2026-12-31T07:24:43Z",
    "updated": "2026-12-31T07:24:43Z",
    "url": "https://shafaq.com/en/Security/Drone-wreckage-found-on-farmland-in-southern-Iraq"
-  },
-  {
-   "key": "8b14ecb8b0",
-   "eventId": "c7a2b00d12",
-   "title": "Saudi Defenses Down Houthi Ballistic Missile Fired at Riyadh",
-   "theatre": "gulf",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Asharq Al-Awsat",
-     "Ynetnews"
-    ],
-    "outlets": 3,
-    "origins": 0,
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 2 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-30T15:27:10Z",
-   "updated": "2026-12-31T07:15:00Z",
-   "url": "https://english.aawsat.com/node/5358705"
   },
   {
    "key": "5ac69e2ad1",
@@ -632,68 +598,70 @@
    "url": "https://www.jpost.com/middle-east/iran-news/article-919895"
   },
   {
-   "key": "6a48fff25b",
-   "eventId": "6a48fff25b",
-   "title": "Comprehensive Plan for South Lebanon Includes Aid and Deployment of Multinational Force",
-   "theatre": "lebanon",
-   "tag": "Humanitarian",
+   "key": "43cc1f374b",
+   "eventId": "43cc1f374b",
+   "title": "Another tanker hits a naval mine in Hormuz: Iran Navy",
+   "theatre": "hormuz",
+   "tag": "Shipping",
    "countries": [
-    "LB"
+    "IR"
    ],
-   "severity": 2,
+   "severity": 4,
    "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
     "official": false,
-    "confirmers": [
-     "Asharq Al-Awsat"
-    ],
-    "outlets": 1,
+    "confirmers": [],
+    "outlets": 2,
     "origins": 0,
-    "independentCount": 1,
+    "speaker": "Iran Navy",
+    "independentCount": 0,
     "provenance": true,
+    "sourceScope": "Partisan or state media only",
     "contestChecked": true,
-    "label": "One eligible newsroom"
+    "label": "Unverified claim · Partisan or state media only"
    },
-   "phase": "breaking",
-   "reason": "breaking",
+   "phase": "sustained",
+   "reason": "severity",
    "label": "",
-   "first": "2026-12-31T06:43:05Z",
-   "updated": "2026-12-31T06:43:05Z",
-   "url": "https://english.aawsat.com/node/5358727"
+   "first": "2026-12-30T20:24:49Z",
+   "updated": "2026-12-31T05:50:08Z",
+   "url": "https://en.mehrnews.com/news/250497/Another-tanker-hits-a-naval-mine-explodes-Iran-Navy"
   },
   {
-   "key": "8cf4a0b154",
-   "eventId": "8cf4a0b154",
-   "title": "Basrah crude prices stall for week",
-   "theatre": "iraq",
-   "tag": "Energy",
+   "key": "c5304776c5",
+   "eventId": "c7a2b00d12",
+   "title": "Saudi Defenses Down Houthi Ballistic Missile Fired at Riyadh",
+   "theatre": "gulf",
+   "tag": "Conflict",
    "countries": [
-    "IQ"
+    "SA",
+    "YE"
    ],
-   "severity": 2,
+   "severity": 4,
    "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
+    "status": "confirmed",
+    "newsrooms": 2,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Shafaq News"
+     "Asharq Al-Awsat",
+     "Ynetnews"
     ],
-    "outlets": 1,
+    "outlets": 3,
     "origins": 0,
-    "independentCount": 1,
+    "independentCount": 2,
     "provenance": true,
     "contestChecked": true,
-    "label": "One eligible newsroom"
+    "label": "Corroborated by 2 newsrooms"
    },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-31T06:40:44Z",
-   "updated": "2026-12-31T06:40:44Z",
-   "url": "https://shafaq.com/en/Economy/Basrah-crude-prices-stall-for-week"
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-30T23:30:55Z",
+   "updated": "2026-12-31T05:25:45Z",
+   "url": "https://english.aawsat.com/node/5358705"
   },
   {
    "key": "00f2736698",
@@ -830,7 +798,7 @@
    "url": "https://www.jpost.com/middle-east/iran-news/article-919882"
   },
   {
-   "key": "6ecfe9193f",
+   "key": "9c8f50e3ad",
    "eventId": "4a11e26b42",
    "title": "Houthis say they attacked four Saudi sites after tanker struck at Aramco refinery",
    "theatre": "redsea",
@@ -852,7 +820,7 @@
      "Gulf News",
      "Maritime Executive"
     ],
-    "outlets": 8,
+    "outlets": 7,
     "origins": 1,
     "speaker": "Houthis",
     "independentCount": 6,
@@ -863,7 +831,7 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "Shipping and energy",
-   "first": "2026-12-30T12:20:33Z",
+   "first": "2026-12-30T14:27:10Z",
    "updated": "2026-12-30T22:30:53Z",
    "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQOVF1VjB6Skp6NGtCUVhWZ0NkQ3NqZmxVYkNpYUVXb1dGNGUxM1MwcnllcXc1cHRFSkpIbkcyWGtpMkRjc2x2NDh0bEE3NVFYQ1BhYmZ1cVl1LU00cjFjQ1hqS1FRbUxZZTc5NTdvQTlxalRYOEpBdlVLZHdMXzVTUmtCQ2hoaXQtMVlQVGo4Y1lpdEpMR08yeWNfYkNZVnBsa1pWTXpkVHNhWHFzYVQwYmhWZ2JoTFBNcFUyZjln?oc=5"
   },
@@ -1003,6 +971,41 @@
    "first": "2026-12-30T19:24:00Z",
    "updated": "2026-12-30T19:28:51Z",
    "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBGNXJLaWxIZFNlcUc2Q3ZJanBLUS1GVVQyb2gzSTRNbk5TV2FtbmRaRU9rUFloM093SHRSVkZ0azF1LW5rbk9MckNMaWRfYVZ1WGpUWWtzazlVaGdtX3hfUmVRUTlqZ3NVLVhFYUd4OXFjX0tmVVhGWFR6aDczR1E?oc=5"
+  },
+  {
+   "key": "2252599260",
+   "eventId": "b588991e13",
+   "title": "Vehicle Carrier Ablaze After Attack Off UAE Coast",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "AE",
+    "GB",
+    "OM"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "gCaptain",
+     "Jordan News"
+    ],
+    "outlets": 3,
+    "origins": 0,
+    "independentCount": 3,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 3 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-30T15:00:01Z",
+   "updated": "2026-12-30T19:24:41Z",
+   "url": "https://gcaptain.com/vehicle-carrier-ablaze-after-attack-off-uae-coast/"
   }
  ]
 }
