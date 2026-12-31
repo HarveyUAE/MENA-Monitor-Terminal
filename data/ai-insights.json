@@ -1,81 +1,94 @@
 {
  "version": 1,
- "generatedAt": "2026-12-31T06:30:39Z",
- "expiresAt": "2026-12-31T09:30:39Z",
+ "generatedAt": "2026-12-31T08:30:38Z",
+ "expiresAt": "2026-12-31T11:30:38Z",
  "model": "openai/gpt-6-luna",
  "cards": {
   "watch": {
-   "headline": "Iran-US escalation risks remain in view",
+   "headline": "Hormuz mine claims and Beirut roadblocks sustain regional security risks",
    "what": {
-    "text": "IRNA reports Iran’s top military commander vowed revenge for the killing of the “martyred Leader”; Gulf News reports Trump is weighing new Iran strikes and a blast was heard in Riyadh after an aerial threat alert.",
+    "text": "Iran says 13 ships hit mines near Hormuz; Anadolu Agency reports Hezbollah supporters blocked roads in Beirut amid protests over an explosives case.",
     "refs": [
      0,
-     3
+     2
     ]
    },
    "why": {
-    "text": "If the rhetoric turns into action, reciprocal incidents could widen security risks across the Gulf and complicate efforts to contain escalation.",
+    "text": "If the Hormuz claims are confirmed and Beirut disruptions persist, maritime security concerns could compound regional tensions and complicate efforts to contain escalation.",
     "refs": [
      0,
-     3
+     2
     ]
    },
    "watch": {
-    "text": "Any public US decision on strikes or a further Iranian military statement would test whether escalation moves beyond rhetoric.",
+    "text": "Further verified vessel-damage reports or shipping notices would test whether Hormuz risk is sustained; a UNIFIL mandate decision would signal any shift in Lebanon’s security framework.",
     "refs": [
-     3,
-     0
+     4,
+     3
     ]
    }
   },
   "markets": {
-   "headline": "Hormuz tanker fires put shipping risk in focus",
+   "headline": "Tunisia investment inflows rise as Lebanon reports economic contraction",
    "what": {
-    "text": "IRNA says the Iranian Navy reported a sixth tanker fire east of the Strait of Hormuz in 24 hours; Shafaq News reports oil prices rose 4% after US-Iran attack reports.",
+    "text": "African Manager reports Tunisia’s foreign-investment inflows rose 15.8% in 2026; Asharq Al-Awsat says Lebanon’s central bank reported GDP contracted 8%.",
     "refs": [
      1,
-     2
+     5
     ]
    },
    "why": {
-    "text": "If tanker incidents continue, shipping disruption risks could add to energy-supply concerns and raise trade-cost exposure for importers.",
+    "text": "If Tunisia’s inflows are sustained, they could support external financing and investment; Lebanon’s contraction could weigh on revenue and sovereign-financing capacity.",
     "refs": [
      1,
-     2
+     5
     ]
    },
    "watch": {
-    "text": "Further tanker-fire counts from the Iranian Navy would test whether the reported incidents persist beyond the 24-hour period cited by IRNA.",
+    "text": "The next reported Tunisia investment-inflow update and Lebanon central-bank growth release would test whether the contrast persists.",
     "refs": [
-     1
+     1,
+     5
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://en.irna.ir/news/86364284/Iran-s-top-military-commander-vows-revenge-for-killing-of-martyred",
-   "title": "Iran’s top military commander vows revenge for killing of martyred Leader",
-   "publisher": "IRNA",
-   "publishedAt": "2026-12-31T06:07:39Z"
+   "url": "https://www.arabnews.com/middle-east/iran-says-13-ships-hit-mines-near-hormuz-over-past-two-nights-3018371",
+   "title": "Iran says 13 ships hit mines near Hormuz over past two nights",
+   "publisher": "Arab News",
+   "publishedAt": "2026-12-31T08:12:21Z"
   },
   {
-   "url": "https://en.irna.ir/news/86364250/Sixth-tanker-catches-fire-east-of-Strait-of-Hormuz-in-24-hours",
-   "title": "Sixth tanker catches fire east of Strait of Hormuz in 24 hours, Iranian Navy says",
-   "publisher": "IRNA",
-   "publishedAt": "2026-12-31T06:05:20Z"
+   "url": "https://en.africanmanager.com/renewed-confidence-foreign-investment-inflows-into-tunisia-rise-15-8-in-2026/",
+   "title": "Renewed Confidence: Foreign Investment inflows into Tunisia rise 15.8% in 2026",
+   "publisher": "African Manager",
+   "publishedAt": "2026-12-31T08:08:25Z"
   },
   {
-   "url": "https://shafaq.com/en/Economy/Oil-prices-increase-4-after-US-Iran-attack-reports",
-   "title": "Oil prices increase 4% after US Iran attack reports",
-   "publisher": "Shafaq News",
-   "publishedAt": "2026-12-31T05:25:16Z"
+   "url": "https://www.aa.com.tr/en/middle-east/hezbollah-supporters-block-roads-in-beirut-amid-month-long-protests-over-explosives-case/4176541",
+   "title": "Hezbollah supporters block roads in Beirut amid month-long protests over explosives case",
+   "publisher": "Anadolu Agency",
+   "publishedAt": "2026-12-31T07:56:20Z"
   },
   {
-   "url": "https://gulfnews.com/world/mena/middle-east-war-trump-weighs-new-iran-strikes-blast-heard-in-riyadh-after-aerial-threat-alert-1.500801180",
-   "title": "Middle East war: Trump weighs new Iran strikes; blast heard in Riyadh after aerial threat alert",
-   "publisher": "Gulf News",
-   "publishedAt": "2026-12-31T02:55:59Z"
+   "url": "https://www.france24.com/en/middle-east/20261231-guterres-hails-un-peacekeepers-in-lebanon-before-mandate-expires",
+   "title": "Guterres hails UN peacekeepers in Lebanon before mandate's expiration",
+   "publisher": "France 24",
+   "publishedAt": "2026-12-31T07:50:00Z"
+  },
+  {
+   "url": "https://www.al-monitor.com/originals/2026/12/iran-says-seven-tankers-caught-fire-after-hitting-naval-mines-hormuz",
+   "title": "Iran says seven tankers caught fire after hitting naval mines in Hormuz",
+   "publisher": "Al-Monitor",
+   "publishedAt": "2026-12-31T07:46:26Z"
+  },
+  {
+   "url": "https://english.aawsat.com/node/5358730",
+   "title": "Lebanon Central Bank: GDP Contracted 8% in 2026",
+   "publisher": "Asharq Al-Awsat",
+   "publishedAt": "2026-12-31T06:55:07Z"
   }
  ]
 }
