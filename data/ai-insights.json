@@ -1,93 +1,87 @@
 {
  "version": 1,
- "generatedAt": "2026-12-31T18:30:36Z",
- "expiresAt": "2026-12-31T21:30:36Z",
+ "generatedAt": "2026-12-31T20:30:57Z",
+ "expiresAt": "2026-12-31T23:30:57Z",
  "model": "openai/gpt-6-luna",
  "cards": {
   "watch": {
-   "headline": "Iran’s warning and Lebanon’s disarmament dispute add to regional strain",
+   "headline": "Iran-US strike signals keep regional escalation risk in focus",
    "what": {
-    "text": "IRNA quoted Iran’s army spokesperson warning of an immediate, unlimited response to aggression; Middle East Eye reported fresh Hezbollah-supporter roadblocks in Beirut over disarmament.",
+    "text": "Ynetnews reported that Israel was bracing for another Iran war but said US deployments showed no imminent offensive; Middle East Eye reported Iran warned it was “locked and loaded”.",
     "refs": [
-     1,
-     2
+     0,
+     1
     ]
    },
    "why": {
-    "text": "If tensions harden into action, the combination could complicate regional de-escalation and Lebanon’s security management, especially as UNIFIL’s mandate ends.",
+    "text": "If Washington considers strikes despite the lack of an imminent-offensive signal, Iran’s warning could raise the risk of retaliatory escalation and wider regional security disruption.",
     "refs": [
-     1,
-     3
+     0,
+     1
     ]
    },
    "watch": {
-    "text": "Watch for the next UN statement or official step on Israeli strikes and the UNIFIL mandate transition; it would indicate whether security concerns are drawing a response.",
+    "text": "A Trump decision on strikes is a key test: The Jerusalem Post reported he would decide “within days”.",
     "refs": [
-     3
+     4
     ]
    }
   },
   "markets": {
-   "headline": "Reported Hormuz tanker fires add to energy and shipping risk",
+   "headline": "UAE fuel-price decline meets global crude volatility",
    "what": {
-    "text": "Anadolu reported Iran’s Revolutionary Guards said tankers caught fire in the Strait of Hormuz; Bloomberg reported that Iran strike risk pushed oil higher.",
+    "text": "The National reported UAE fuel prices would fall for January; Anadolu Agency reported Brent crude had surged over 48% in a volatile 2026.",
     "refs": [
-     4,
-     0
+     2,
+     3
     ]
    },
    "why": {
-    "text": "If vessel incidents persist, perceived transit risk could raise shipping costs and sustain energy-supply uncertainty; the reports do not establish the scale or duration of disruption.",
+    "text": "If benchmark volatility feeds into local pricing, January’s decline may not persist in later updates, affecting household and business fuel costs.",
     "refs": [
-     4,
-     0
+     2,
+     3
     ]
    },
    "watch": {
-    "text": "Watch for further Iranian military reporting on tanker fires or a UKMTO incident notice in the Gulf; additional reports would test whether the maritime risk is continuing.",
+    "text": "The next UAE fuel-price announcement would show whether January’s fall is repeated or reversed against the reported Brent volatility.",
     "refs": [
-     4,
-     5
+     2,
+     3
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://www.bloomberg.com/news/audio/2026-12-31/iran-strike-risk-pushes-oil-higher-trump-bans-chinese-autos",
-   "title": "Iran Strike Risk Pushes Oil Higher, Trump Bans Chinese Autos",
-   "publisher": "Bloomberg",
-   "publishedAt": "2026-12-31T18:11:52Z"
+   "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE54WXpoZkEwa1JTQXAtTkJMSG1uMkd3WEhOcmdTSnQwbGZoYjJlVFVJZWdWZ0VmQjVsSm5yOHhfWF9DUXpQWUNGX2Fpd0RRNE83NlFBZUg2bw?oc=5",
+   "title": "It all depends on Trump: Israel braces for more Iran war, but US deployments show no imminent offensive",
+   "publisher": "Ynetnews (via Google News)",
+   "publishedAt": "2026-12-31T20:18:14Z"
   },
   {
-   "url": "https://en.irna.ir/news/86364853/Army-spokesperson-Iran-will-not-tolerate-a-limited-war-any",
-   "title": "Army spokesperson: Iran will not tolerate a limited war; any aggression will be met with immediate and unlimited response",
-   "publisher": "IRNA",
-   "publishedAt": "2026-12-31T18:11:20Z"
-  },
-  {
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/hezbollah-supporters-block-beirut-roads-fresh-disarmament-protest",
-   "title": "Hezbollah supporters block Beirut roads in fresh disarmament protest",
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/iran-warns-it-locked-and-loaded-us-weighs-renewed-attacks",
+   "title": "Iran warns it is 'locked and loaded' as US weighs renewed attacks",
    "publisher": "Middle East Eye",
-   "publishedAt": "2026-12-31T18:11:01Z"
+   "publishedAt": "2026-12-31T20:13:06Z"
   },
   {
-   "url": "https://www.aa.com.tr/en/world/un-voices-concern-over-israeli-airstrikes-in-lebanon-as-unifil-mandate-ends/4177379",
-   "title": "UN voices concern over Israeli airstrikes in Lebanon as UNIFIL mandate ends",
+   "url": "https://www.thenationalnews.com/business/energy/2026/12/31/uae-fuel-prices-to-fall-for-january/",
+   "title": "UAE fuel prices fall for January",
+   "publisher": "The National",
+   "publishedAt": "2026-12-31T19:58:26Z"
+  },
+  {
+   "url": "https://www.aa.com.tr/en/economy/brent-crude-surges-over-48-in-volatile-2026/4177454",
+   "title": "Brent crude surges over 48% in volatile 2026",
    "publisher": "Anadolu Agency",
-   "publishedAt": "2026-12-31T18:02:34Z"
+   "publishedAt": "2026-12-31T19:53:26Z"
   },
   {
-   "url": "https://www.aa.com.tr/en/middle-east/iran-s-revolutionary-guards-say-4-tankers-caught-fire-in-strait-of-hormuz/4177350",
-   "title": "Iran’s Revolutionary Guards say 4 tankers caught fire in Strait of Hormuz",
-   "publisher": "Anadolu Agency",
-   "publishedAt": "2026-12-31T17:23:30Z"
-  },
-  {
-   "url": "https://www.ukmto.org/recent-incidents#74e3b9d5-6503-4b1d-9f9c-646f3d324fd3",
-   "title": "UKMTO #282 · Hijack · Persian Gulf",
-   "publisher": "UKMTO",
-   "publishedAt": "2026-12-31T16:21:12Z"
+   "url": "https://www.jpost.com/middle-east/iran-news/article-920000",
+   "title": "Trump to 'decide within days' on Iran strikes amid escalation in Hormuz strait, sources tell 'Post'",
+   "publisher": "The Jerusalem Post",
+   "publishedAt": "2026-12-31T18:30:16Z"
   }
  ]
 }
