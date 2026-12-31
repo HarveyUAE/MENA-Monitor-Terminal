@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-31T12:46:13Z",
+ "generated": "2026-12-31T13:01:16Z",
  "alerts": [
   {
    "key": "8fbe865b33",
@@ -22,7 +22,7 @@
      "Bloomberg",
      "BBC News"
     ],
-    "outlets": 14,
+    "outlets": 15,
     "origins": 1,
     "speaker": "Trump",
     "independentCount": 12,
@@ -34,8 +34,74 @@
    "reason": "severity",
    "label": "",
    "first": "2026-12-31T00:00:00Z",
-   "updated": "2026-12-31T12:33:17Z",
+   "updated": "2026-12-31T12:50:41Z",
    "url": "https://www.bloomberg.com/news/videos/2026-12-31/trump-said-to-weigh-fresh-round-of-major-iran-strikes-video"
+  },
+  {
+   "key": "9bc867fb22",
+   "eventId": "9bc867fb22",
+   "title": "Arab League urges UNSC to stop Israeli attacks on Syria",
+   "theatre": "lebanon",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "SY",
+    "IR"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "reactions": 1,
+    "sourceScope": "State media only",
+    "contestChecked": true,
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-31T11:57:53Z",
+   "updated": "2026-12-31T12:48:58Z",
+   "url": "https://en.mehrnews.com/news/250507/Arab-League-urges-UNSC-to-stop-Israeli-attacks-on-Syria"
+  },
+  {
+   "key": "58ea9080c1",
+   "eventId": "58ea9080c1",
+   "title": "Saudi Arabia stocks higher at close of trade; Tadawul All Share up 0.17%",
+   "theatre": "gulf",
+   "tag": "Markets",
+   "countries": [
+    "SA"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Investing.com"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-31T12:48:32Z",
+   "updated": "2026-12-31T12:48:32Z",
+   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxONXhOQ0plOTRfQ21NczN1ZUJoNEhocHFNdU1jYWtOeGhnZTJBWW9Jb1hlS2FCdVhSQ2Zubi1IazFnLVBneEg1dmhLLXQwTlJfUXViMk5wQW9fSmF5LXZQZlJidzFUblpBTzF4SnVkci15X1lfa2UxcmRtTzZQekZoSUwtWFdEX1Vld2ZCa0hxaFNBclI5dnRjbW55cVd2Qi1yY2FXYWtNRDNkMFNXS1BUcFpJbWhhbm9QOEZOVnRVLWM4WnRU?oc=5"
   },
   {
    "key": "c5304776c5",
@@ -364,7 +430,7 @@
     "contestChecked": true,
     "label": "One eligible newsroom"
    },
-   "phase": "developing",
+   "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2026-12-31T10:57:27Z",
@@ -500,37 +566,6 @@
    "url": "https://yemenonline.info/special-reports/15108"
   },
   {
-   "key": "eb07bf4d1d",
-   "eventId": "eb07bf4d1d",
-   "title": "Iran threatens to kill bereaved families' children abroad to stop memorials",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "Partisan media only",
-    "contestChecked": true,
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-31T10:47:53Z",
-   "updated": "2026-12-31T10:47:53Z",
-   "url": "https://www.iranintl.com/en/202612317483"
-  },
-  {
    "key": "0a7fe0258a",
    "eventId": "0a7fe0258a",
    "title": "Iran Says 13 Oil Tankers Caught Fire After Hitting Sea Mines",
@@ -556,7 +591,7 @@
     "contestChecked": true,
     "label": "One eligible newsroom"
    },
-   "phase": "breaking",
+   "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2026-12-31T10:46:52Z",
@@ -959,40 +994,6 @@
    "first": "2026-12-30T23:14:11Z",
    "updated": "2026-12-30T23:14:11Z",
    "url": "https://www.jpost.com/middle-east/iran-news/article-919882"
-  },
-  {
-   "key": "934d00b317",
-   "eventId": "934d00b317",
-   "title": "Houthis say they attacked four Saudi sites after tanker struck at Aramco refinery",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters"
-    ],
-    "outlets": 2,
-    "origins": 1,
-    "speaker": "Houthis",
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-30T17:07:03Z",
-   "updated": "2026-12-30T22:30:53Z",
-   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQOVF1VjB6Skp6NGtCUVhWZ0NkQ3NqZmxVYkNpYUVXb1dGNGUxM1MwcnllcXc1cHRFSkpIbkcyWGtpMkRjc2x2NDh0bEE3NVFYQ1BhYmZ1cVl1LU00cjFjQ1hqS1FRbUxZZTc5NTdvQTlxalRYOEpBdlVLZHdMXzVTUmtCQ2hoaXQtMVlQVGo4Y1lpdEpMR08yeWNfYkNZVnBsa1pWTXpkVHNhWHFzYVQwYmhWZ2JoTFBNcFUyZjln?oc=5"
   }
  ]
 }
