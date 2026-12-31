@@ -1,6 +1,72 @@
 {
- "generated": "2026-12-31T23:16:02Z",
+ "generated": "2026-12-31T23:31:08Z",
  "alerts": [
+  {
+   "key": "197e8585c7",
+   "eventId": "197e8585c7",
+   "title": "Iran to host regional summit, with Egypt, Saudi Arabia among expected attendees",
+   "theatre": "iran",
+   "tag": "Negotiations",
+   "countries": [
+    "EG",
+    "IR",
+    "SA"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "Partisan media only",
+    "contestChecked": true,
+    "label": "Unverified claim · Partisan media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-31T23:29:15Z",
+   "updated": "2026-12-31T23:29:15Z",
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/iran-host-regional-summit-egypt-saudi-arabia-among-expected-attendees"
+  },
+  {
+   "key": "8a5a65770d",
+   "eventId": "8a5a65770d",
+   "title": "Reports: US Strikes Iranian Sites on Qeshm Island and in Bandar Abbas",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Ynetnews"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-31T23:23:10Z",
+   "updated": "2026-12-31T23:23:10Z",
+   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE13TVZCaWk0Qml6LTVsa0dFakY1dXZhRDVEMmFDLXhxLTZHME9aZEtDQWxBWkFXNXJaS1YxV2JLTWZDTG0xWGtEaVNNOFV3TmhyV0dmQQ?oc=5"
+  },
   {
    "key": "709bc3ddf4",
    "eventId": "709bc3ddf4",
@@ -366,73 +432,6 @@
    "first": "2026-12-31T08:19:11Z",
    "updated": "2026-12-31T08:19:11Z",
    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPbXMzUnhsaURnclB1Z0d6UGpoblNPWDlSM3QycUtFNXNfQlAtOFpSMVVaVy1uVWh6VnlrSHdwNDExMXVqTFVHWTVFNVFYMUdFcUV0ZkhSdmJSWlU2T2RfQUhjSEtjbE12M2R2dkhFNXd3OFVsQzZaUEpVRGRiOWJjdVJuN2FTOE92bmtHNVh4dDBuM1RGdklFeGhwS3BHcXZQdjZiaVAzX05zYjBVY2V6UWJqSmI?oc=5"
-  },
-  {
-   "key": "fbc02edfe7",
-   "eventId": "fbc02edfe7",
-   "title": "Houthis say they attacked four Saudi sites after tanker struck at Aramco refinery",
-   "theatre": "gulf",
-   "tag": "Energy",
-   "countries": [
-    "SA",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters"
-    ],
-    "outlets": 1,
-    "origins": 1,
-    "speaker": "Houthis",
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-30T22:30:53Z",
-   "updated": "2026-12-30T22:30:53Z",
-   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQOVF1VjB6Skp6NGtCUVhWZ0NkQ3NqZmxVYkNpYUVXb1dGNGUxM1MwcnllcXc1cHRFSkpIbkcyWGtpMkRjc2x2NDh0bEE3NVFYQ1BhYmZ1cVl1LU00cjFjQ1hqS1FRbUxZZTc5NTdvQTlxalRYOEpBdlVLZHdMXzVTUmtCQ2hoaXQtMVlQVGo4Y1lpdEpMR08yeWNfYkNZVnBsa1pWTXpkVHNhWHFzYVQwYmhWZ2JoTFBNcFUyZjln?oc=5"
-  },
-  {
-   "key": "8883ef7f34",
-   "eventId": "8883ef7f34",
-   "title": "Vessel Hit by Unknown Projectile off UAE Coast",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "AE",
-    "GB"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Jordan News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-30T15:00:01Z",
-   "updated": "2026-12-30T15:00:01Z",
-   "url": "https://www.jordannews.jo/Section-20/Middle%20East/Vessel-Hit-by-Unknown-Projectile-off-UAE-Coast-60656"
   },
   {
    "key": "6f3bcc0c81",
