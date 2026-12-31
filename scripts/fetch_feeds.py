@@ -2825,6 +2825,24 @@ def casualty_visit(title):
                           title, re.I))
 
 
+# Harm the headline only refers to: last January's massacre, the risk of a strike. The rest of the headline says what is new.
+_MONTH = r"(?:January|February|March|April|May|June|July|August|September|October|November|December)"
+_HARM = r"(?:massacres?|assassinations?|killings?|bombings?|attacks?|strikes?|invasion|coup)"
+PAST_HARM = re.compile(
+    r"\b(?:" + _MONTH + r"(?: \d{1,2})?(?:,? (?:19|20)\d\d)?|(?:19|20)\d\d|last (?:year|month)(?:'s|’s)?) (?:massacre|assassination|coup)s?\b"
+    r"|\b(?:massacre|assassination|coup) (?:victims?|survivors?|memorials?|anniversary|commemorations?)\b"
+    r"|\bhistory of (?:\w+ ){0,2}" + _HARM + r"\b", re.I)
+FEARED_HARM = re.compile(
+    r"\b(?:(?:strike|attack|war|invasion|coup) risks?|(?:strikes?|attacks?|war|invasion|coup) (?:fears?|jitters|worries|concerns?))\b"
+    r"|\b(?:fears?|risks?|prospect|possibility|worries) of (?:(?!(?:after|as|following)\b)[\w’'-]+ ){0,3}(?:strikes?|attacks?|war|invasion|coup)\b", re.I)
+HISTORY_OF = re.compile(r"\bhistory of (?:\w+ ){0,2}" + _HARM + r"\b", re.I)
+# "We have not identified preparations to attack": the news is that nothing is coming.
+NOT_COMING = re.compile(
+    r"\b(?:no|not|without)\b (?:[\w’'-]+ ){0,3}(?:preparations?|plans?|signs?|intentions?|indications?)\b.{0,30}\b(?:attack|strike|invade|war)\b", re.I)
+# A year's count of murders is crime, however high it runs.
+CRIME_TOLL = re.compile(r"\b(?:homicides?|murders?|crime)\b.{0,12}\b(?:toll|tally|count|rate)\b", re.I)
+
+
 def severity_of(title, summary="", theatre="", label="", gr=""):
     """Rule-table severity 1-5 by consequence. The headline's main clause sets the level. Reactions (denials, vows,
     warnings) are capped at 2, explicit CLAIM wording without casualties at 3, goods smuggling at 2,
@@ -2838,6 +2856,12 @@ def severity_of(title, summary="", theatre="", label="", gr=""):
     # A pitch invasion is not a military invasion. Keep other harm in the same headline.
     full = PITCH_INCIDENT.sub("sports incident", full)
     full = RECORD_HIT.sub("reach a record", full)
+    if CRIME_TOLL.search(full):
+        return 2
+    past = HISTORY_OF.search(full)
+    full = FEARED_HARM.sub("worry", PAST_HARM.sub("past event", full))
+    if NOT_COMING.search(full) and not re.search(r"\b" + KINETIC + r"\b", NOT_COMING.sub("", full), re.I) and not casualty_count(full):
+        return 2
     text = SUBORDINATE.sub("", full) or full
     # "Stocks decline as lower oil prices hit energy shares": an "as" clause is background when the main clause is an
     # event of its own. A main clause that matches no rule ("Eisenkot replaces Netanyahu as Israel PM") keeps it all.
@@ -2870,7 +2894,7 @@ def severity_of(title, summary="", theatre="", label="", gr=""):
         level = min(level, 3)
     if retrospective_feature(full):
         level = min(level, 2)
-    if RETROSPECTIVE.search(text):
+    if past or RETROSPECTIVE.search(text):
         level = min(level, 3)
     if (INVESTIGATION.search(text) or TALLY.search(text)) and not casualty_count(text):
         level = min(level, 3)

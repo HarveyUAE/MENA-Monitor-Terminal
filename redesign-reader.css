@@ -55,11 +55,11 @@ html.term #storyReader .rd-head h2 {
   text-overflow:ellipsis;
 }
 
-/* The method is for the careful reader: folded, last, and quiet. */
-.story-view details.rd-evidence > summary { cursor:pointer; min-height:44px; display:flex; align-items:center; gap:8px; color:var(--mute); font:500 var(--fs-sm)/1.35 var(--font-reading); list-style:none; }
-.story-view details.rd-evidence > summary::-webkit-details-marker { display:none; }
-.story-view details.rd-evidence > summary::before { content:"\25B8"; font-size:.8em; }
-.story-view details.rd-evidence[open] > summary::before { content:"\25BE"; }
+/* The three closed lists at the foot look alike: other languages, ways on, and the method. */
+.story-view details:is(.rd-evidence, .rd-explore, .rd-regional) > summary { cursor:pointer; min-height:44px; display:flex; align-items:center; gap:8px; color:var(--mute); font:500 var(--fs-sm)/1.35 var(--font-reading); list-style:none; }
+.story-view details:is(.rd-evidence, .rd-explore, .rd-regional) > summary::-webkit-details-marker { display:none; }
+.story-view details:is(.rd-evidence, .rd-explore, .rd-regional) > summary::before { content:"\25B8"; font-size:.8em; }
+.story-view details:is(.rd-evidence, .rd-explore, .rd-regional)[open] > summary::before { content:"\25BE"; }
 #storyReader .rd-actions .event-more > summary { white-space:nowrap; }
 @media (max-width: 599px) {
   /* The Reports tab already carries the count. */

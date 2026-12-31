@@ -218,19 +218,22 @@
     return out.length ? {rows:out, note:set.ranges.note, escName:esc?.name, escProb:esc?.prob, impact:esc?.impact || null} : null;
   }
 
-  function pickTriggers(ctx, set, scn, theatre) {
+  function pickTriggers(ctx, set, scn, theatre, text = "") {
     const today = todayStr(), out = [];
     for (const d of Array.isArray(set?.keyDates) ? set.keyDates : []) {
       if (/^\d{4}-\d{2}-\d{2}$/.test(d?.date) && d.date >= today && d.label)
         out.push({date:d.date, label:voice(d.label), source:"scenario", scenario:set.title, asOf:set.asOf});
     }
-    const family = CAL_FAMILY[theatre] || [theatre];
+    const family = CAL_FAMILY[theatre] || [theatre], about = tokens(text);
     for (const c of ctx.calendar) {
       const end = c.endDate || c.date;
       if (!c?.title || !/^\d{4}-\d{2}-\d{2}$/.test(c.date || "") || end < today) continue;
       if (!family.includes(c.theatre) || /cancel|postpon/i.test(c.status || "")) continue;
+      // A neighbouring theatre's date counts only when it is about the same thing: a UAE tax rule is no trigger for the war in Iran.
+      const shared = [...tokens(c.title)].filter(w => about.has(w)).length;
+      if (c.theatre !== theatre && shared < 2) continue;
       out.push({date:c.date < today ? today : c.date, label:c.title + (c.endDate && c.endDate !== c.date ? ` (to ${shortDay(c.endDate)})` : ""),
-        source:"calendar", url:c.url, publisher:c.source, status:c.status});
+        source:"calendar", url:c.url, publisher:c.source, status:c.status, shared});
     }
     const seen = new Set();
     // Scenario key dates are the substantive triggers; calendar entries follow, each listed once.
@@ -281,7 +284,7 @@
     model.exposure = exp.groups;
     model.named = exp.named.map(iso => ({iso, name:ctx.profiles[iso]?.name || iso}));
     model.profilesAsOf = Object.values(ctx.profiles)[0]?.asOf;
-    model.triggers = pickTriggers(ctx, set, scn, theatre).slice(0, 3);
+    model.triggers = pickTriggers(ctx, set, scn, theatre, text).slice(0, 3);
     model.model = adoptModel(input.assessment, set, ctx.profiles, model.triggers);
     if (model.model?.indicator && !model.indicators?.includes(model.model.indicator)) model.indicators = [...(model.indicators || []), model.model.indicator].slice(0, 4);
     model.empty = !(model.indicators?.length || model.exposure.length || model.named.length || model.markets || model.triggers.length || model.model);
@@ -301,7 +304,16 @@
 
   // fold: event page. Touches, next trigger and the note stay visible; exposure and markets sit in a nested details.
   function html(m, {fold = false} = {}) {
-    const heading = `<h2 class="impl-h">So what ${m?.ok ? chip(m.asOf, {method:METHOD}) : ""}</h2>`;
+    // In the story reader the section already has its heading.
+    const heading = fold ? "" : `<h2 class="impl-h">So what ${m?.ok ? chip(m.asOf, {method:METHOD}) : ""}</h2>`;
+    const touched = m?.indicatorsSpecific !== false && m?.indicators?.length || m?.signposts?.length;
+    // A story that meets no indicator says so by saying nothing: the nearest thresholds and exposures belong to Scenarios and Exposure.
+    if (fold && m?.ok && !touched && !m.model?.note) {
+      const own = (m.triggers || []).filter(t => t.shared >= 2);
+      if (!own.length) return "";
+      m = {...m, triggers:own, indicators:[], signposts:[], set:null, exposure:[], named:[], markets:null};
+    }
+    if (fold && m?.ok && m.indicatorsSpecific === false) m = {...m, indicators:[]};
     if (!m?.ok) return `<section class="impl" data-implications="unavailable">${heading}<p class="mute">Implications unavailable: the automated scenario data did not load.</p></section>`;
     const rows = [];
     const th = m.theatre && THEATRE_LABEL[m.theatre];
@@ -310,21 +322,21 @@
       touches.push(...m.indicators.map(i => {
         const status = ["red", "amber", "green"].includes(i.status) ? i.status : "none";
         return `<span class="impl-ind"><span class="impl-dot" data-status="${status}" aria-hidden="true"></span>${esc(m.scn === "iran" ? "Iran war" : m.scn === "redsea" ? "Red Sea" : "Scenario")} › <a href="${esc(scnHref(m.scn, i.name))}"><strong>${esc(i.name)}</strong></a> `
-          + `(${esc(status === "none" ? "status n/a" : status)}${i.threshold ? ", threshold " + esc(voice(i.threshold)) : ""}) ${validUrl(i.source) ? `<span class="impl-src">${link("source", i.source)}</span>` : ""}</span>`;
+          + `(${esc(status === "none" ? "status n/a" : status)}${i.threshold && !fold ? ", threshold " + esc(voice(i.threshold)) : ""}) ${validUrl(i.source) ? `<span class="impl-src">${link("source", i.source)}</span>` : ""}</span>`;
       }));
       if (m.indicatorsSpecific === false) touches.unshift('<span class="mute">No indicator matches this report; nearest to threshold in the set:</span>');
     }
     if (m.signposts?.length) touches.push(...m.signposts.map(s =>
       `<span class="impl-sign">${s.dir === "raise" ? "Would raise" : "Would lower"} <strong>${esc(s.case)}</strong>${Number.isFinite(s.prob) ? ` (${esc(s.prob)}%)` : ""}: ${esc(s.line)}</span>`));
-    if (m.set) touches.push(`<span class="impl-src"><a href="${esc(scnHref(m.scn))}">${esc(voice(m.set.title || "Scenario set"))}</a>${th && m.theatre !== "sanctions" ? ` · <a href="#theatres/${esc(m.theatre)}">${esc(th)} theatre</a>` : ""}</span>`);
-    else if (th && !/sanctions/.test(m.theatre)) touches.push(`<span class="impl-src"><a href="#theatres/${esc(m.theatre)}">${esc(th)} theatre</a> · no scenario set covers it</span>`);
+    if (m.set && !fold) touches.push(`<span class="impl-src"><a href="${esc(scnHref(m.scn))}">${esc(voice(m.set.title || "Scenario set"))}</a>${th && m.theatre !== "sanctions" ? ` · <a href="#theatres/${esc(m.theatre)}">${esc(th)} theatre</a>` : ""}</span>`);
+    else if (!m.set && !fold && th && !/sanctions/.test(m.theatre)) touches.push(`<span class="impl-src"><a href="#theatres/${esc(m.theatre)}">${esc(th)} theatre</a> · no scenario set covers it</span>`);
     if (m.set) {
       const condition = window.scenarioCondition?.(m.set) || (m.scn === "redsea" ? "Conditional on the Iran base case" : "");
       if (condition) touches.push(esc(condition));
       if (!m.set.oddsOk) touches.push("Outdated or unavailable forecast. Odds and projections withheld.");
       else if (!m.set.impactOk) touches.push("Outdated or undated sector impacts withheld.");
     }
-    const touchRow = row("Touches", touches.length ? touches.map(t => `<div>${t}</div>`).join("") : '<span class="mute">No scenario indicator is linked to this event by the automated rules.</span>', "touches");
+    const touchRow = row(fold ? "Scenario" : "Touches", touches.length ? touches.map(t => `<div>${t}</div>`).join("") : '<span class="mute">No scenario indicator is linked to this event by the automated rules.</span>', "touches");
     // In the story reader an event that touches nothing says so by leaving the row out.
     if (!fold || m.indicators?.length && m.indicatorsSpecific !== false || m.signposts?.length || m.set) rows.push(touchRow);
 
@@ -337,7 +349,8 @@
         `<a href="#exposure?country=${encodeURIComponent(r.iso)}${route}" class="impl-cc" data-level="${esc(r.level)}" title="${esc(r.name + ": " + r.detail)}">${esc(r.iso)} ${esc(r.level)}${r.qualifier ? " · " + esc(r.qualifier) : ""}</a>`).join(" ")}`
         + `${g.rows.length > shown.length ? ` <span class="mute">+${g.rows.length - shown.length} more</span>` : ""}</div>`);
     }
-    if (m.named.length) exp.push(`<div><strong>Linked in coverage:</strong> ${m.named.map(n => `<a href="#exposure?country=${encodeURIComponent(n.iso)}" class="impl-cc" title="${esc(n.name)}">${esc(n.iso)}</a>`).join(" ")}</div>`);
+    // The reader lists the story's countries as links of their own.
+    if (m.named.length && !fold) exp.push(`<div><strong>Linked in coverage:</strong> ${m.named.map(n => `<a href="#exposure?country=${encodeURIComponent(n.iso)}" class="impl-cc" title="${esc(n.name)}">${esc(n.iso)}</a>`).join(" ")}</div>`);
     if (m.model?.countries?.length) exp.push(`<div class="mute">Model note also names ${m.model.countries.map(esc).join(", ")}</div>`);
     const foldRows = [];
     const addFold = r => (fold ? foldRows : rows).push(r);
@@ -362,19 +375,18 @@
       rows.push(row("Next trigger", `<div>${one(first)}</div>${fold ? "" : rest.map(t => `<div class="mute">${t.source === "calendar" ? "Also dated" : "Then"}: ${one(t)}</div>`).join("")}`, "next"));
     } else if (!fold) rows.push(row("Next trigger", '<span class="mute">No dated trigger on file for this theatre.</span>', "next"));
 
-    const touched = m.indicatorsSpecific !== false && m.indicators?.length || m.signposts?.length;
-    const table = fold && !touched && !m.triggers.length ? "" : consequenceTable(m, th, fold);
+    const table = fold && !touched ? "" : consequenceTable(m, th);
     const note = m.model?.note;
     const reports = m.input?.reports || {};
     const noteHtml = note ? `<p class="impl-note">${esc(stripIds(note.text))} ${note.refs.map(id => reports[id] ? link(reports[id].publisher || "source", reports[id].url) : "").filter(Boolean).join(" · ")}</p>` : "";
-    const foldHtml = foldRows.length ? `<details class="impl-more impl-fold"><summary>Exposed countries and markets (${foldRows.length})</summary><dl class="impl-rows">${foldRows.join("")}</dl></details>` : "";
+    const foldHtml = foldRows.length || fold && table ? `<details class="impl-more impl-fold"><summary>Thresholds, exposed countries and prices</summary>${table}${foldRows.length ? `<dl class="impl-rows">${foldRows.join("")}</dl>` : ""}</details>` : "";
     if (fold && !table && !rows.length && !noteHtml && !foldHtml) return "";
-    return `<section class="impl" data-implications="ready" data-prov="automated">${heading}${table}<dl class="impl-rows">${rows.join("")}</dl>${noteHtml}${foldHtml}</section>`;
+    return `<section class="impl" data-implications="ready" data-prov="automated">${heading}${fold ? "" : table}<dl class="impl-rows">${rows.join("")}</dl>${noteHtml}${foldHtml}</section>`;
   }
 
   /* The event against the standing assessment: each affected issue, what a reader needs to know about it now, and
      what would justify changing the assessment. "No assessment change" is a valid outcome and is said plainly. */
-  function consequenceTable(m, theatreLabel, fold = false) {
+  function consequenceTable(m, theatreLabel) {
     const rows = [];
     const specific = m.indicatorsSpecific !== false;
     for (const i of (specific ? m.indicators || [] : [])) {
@@ -397,8 +409,7 @@
       : `<p class="impl-verdict" data-change="none"><strong>Assessment:</strong> no change. This event does not meet any scenario indicator or signpost on its own.</p>`;
     const body = `<div class="impl-table-wrap"><table class="impl-table"><thead><tr><th scope="col">Affected issue</th><th scope="col">What you need to know</th><th scope="col">What would justify an update</th></tr></thead><tbody>${
       rows.map(r => `<tr>${r.map((c, k) => k ? `<td>${esc(c)}</td>` : `<th scope="row">${esc(c)}</th>`).join("")}</tr>`).join("")}</tbody></table></div>`;
-    // In the story reader the indicators and next date stay in view; the issue-by-issue audit trail folds.
-    return fold ? `<details class="impl-more impl-issues"><summary>What would change the assessment (${rows.length})</summary>${verdict}${body}</details>` : verdict + body;
+    return verdict + body;
   }
 
   async function fill(el, input, opts) {

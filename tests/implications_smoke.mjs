@@ -16,7 +16,7 @@ const TYPES = {html:'text/html', js:'text/javascript', css:'text/css', json:'app
 (async () => {
   fs.mkdirSync(OUT, {recursive:true});
   const situation = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/situation.json'), 'utf8'));
-  const hormuz = situation.events.find(e => e.scope === 'hormuz' && /^UKMTO/.test(e.title)) || situation.events.find(e => e.scope === 'hormuz');
+  const hormuz = situation.events.find(e => e.scope === 'hormuz' && /^UKMTO.*Attack/.test(e.title)) || situation.events.find(e => e.scope === 'hormuz');
   const redsea = situation.events.find(e => e.scope === 'redsea');
   if (!hormuz || !redsea) { console.log('FAIL fixtures: need a hormuz and a redsea event in data/situation.json'); process.exit(1); }
   const proxy = process.env.HTTPS_PROXY || process.env.https_proxy;
@@ -58,7 +58,7 @@ const TYPES = {html:'text/html', js:'text/javascript', css:'text/css', json:'app
         statuses: q('.impl-dot').map(d => d.dataset.status),
         exposed: q('[data-impl="exposed"] .impl-cc').length,
         markets: q('[data-impl="markets"] .impl-mkt').length,
-        next: q('[data-impl="next"] .impl-date').length,
+        next: q('[data-impl="next"] .impl-date').length, nextText: root.querySelector('[data-impl="next"]')?.innerText || '',
         note: root.querySelector('.impl-note')?.innerText || '',
         scrollW: document.documentElement.scrollWidth, innerW: innerWidth,
       };
@@ -68,7 +68,7 @@ const TYPES = {html:'text/html', js:'text/javascript', css:'text/css', json:'app
     check(H.statuses.includes('red') || H.statuses.includes('amber'), `${name}: indicator status is shown (${H.statuses.join(',')})`);
     check(H.exposed >= 1, `${name}: exposed countries listed (${H.exposed})`);
     check(H.markets >= 1, `${name}: market rows listed (${H.markets})`);
-    check(H.next >= 1, `${name}: a dated next trigger is shown (${H.next})`);
+    check(H.next <= 1 && !/crypto|petroleum inventories/i.test(H.nextText), `${name}: a next date is shown only when it is about this story (${H.nextText || "none"})`);
     check(/Test implication note/.test(H.note) && /UKMTO/.test(H.note), `${name}: cited model note shown with its report link`);
     check(H.scrollW <= H.innerW + 1, `${name}: no horizontal overflow (${H.scrollW}/${H.innerW})`);
     await open(redsea, 'redsea');

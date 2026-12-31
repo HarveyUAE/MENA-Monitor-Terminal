@@ -100,12 +100,14 @@ try {
     assert.equal(await page.locator("#feed").count(),1, "the list stays behind the reader");
     // Jump straight to a section without changing history or placing the heading beneath a sticky bar.
     const storyAddress=page.url();
-    for(const id of ["rdTlH","rdWhyH","rdRelH","rdBrief"]){
-      await reader.locator(`.rd-jumps [data-rd-jump="${id}"]`).click();
+    // A story of two reports is short enough to need no section menu; its report count is the way down on a wide screen.
+    assert.equal(await reader.locator(".rd-jumps").count(),0);
+    for(const id of width<600?[]:["rdTlH"]){
+      await reader.locator(`[data-rd-jump="${id}"]`).first().click();
       const head=await reader.locator("#"+id).boundingBox();
-      const nav=await reader.locator(".rd-jumps").boundingBox();
+      const top=await reader.locator(".rd-head").boundingBox();
       const actions=await reader.locator(".rd-actions").boundingBox();
-      assert(head.y>=nav.y+nav.height-1 && head.y+head.height<=actions.y+1, id+" is visible");
+      assert(head.y>=top.y+top.height-1 && head.y+head.height<=actions.y+1, id+" is visible");
       assert.equal(page.url(),storyAddress);
       assert.equal(await page.evaluate(()=>document.activeElement.id),id);
     }
@@ -115,15 +117,18 @@ try {
     assert(await reader.isVisible());
     // Reading order, headline down: what happened, what it affects, who reported it, related stories; the method is folded last.
     const order = await reader.locator(".rd-sec-head > :is(h2, h3)").allTextContents();
-    assert.deepEqual(order,["Impact","Reports","Related"]);
+    assert.deepEqual(order.filter(name=>name!=="Related"),["Reports","What it affects"]);
+    assert.equal(await reader.locator("details.rd-explore").evaluate(el=>el.open),false);
+    // The outlet is named once at the top and in its own report row, not again in a credit or on the button.
+    assert.equal(await reader.locator(".rd-what .story-attribution").count(),0);
+    assert.match(await reader.locator(".rd-byline .rd-src").textContent(),/BBC News/);
     assert.equal(await reader.locator("details.rd-evidence").evaluate(el=>el.open),false);
     // The summary is on the first screen, on a phone too.
-    await reader.locator('.rd-jumps [data-rd-jump="rdBrief"]').click();
+    await reader.locator("#storyReaderBody").evaluate(el=>el.scrollTo(0,0));
     const first=await reader.locator(".rd-what .story-summary").boundingBox();
     assert(first.y+first.height<850*.75,`summary ends at ${first.y+first.height} of 850`);
     await reader.locator(".rd-what .story-summary").filter({hasText:summaryText}).waitFor();
     assert.doesNotMatch(await reader.locator(".rd-what").innerText(), /live blog/i);
-    assert.match(await reader.locator(".rd-what .story-attribution").textContent(),/Summary by BBC News/);
     assert.equal(await reader.getByText("Headline only",{exact:true}).count(),0);
     assert.equal(await page.locator("#drawer[open]").count(),0, "no drawer");
     await reader.getByRole("link",{name:/^Read (?:at |full article)/}).waitFor();
@@ -205,8 +210,9 @@ try {
       const row = page.locator("#feed .sc").filter({hasText:title});
       await row.locator("a.sc-title").click();
       const reader2 = page.locator("#storyReader");
-      await reader2.locator("#rdTlH").waitFor();
-      assert.match(await reader2.locator(".rd-coverage").textContent(),/BBC News/);
+      await reader2.locator(".rd-scorecard").waitFor();
+      assert.match(await reader2.locator(".rd-byline").textContent(),/BBC News/);
+      assert.equal(await reader2.locator(".rd-coverage").count(),0,"one report is not listed under itself");
       assert.equal(/distinct reporting origin/.test(await reader2.locator(".rd-evidence").textContent()),credit,url);
       await page.keyboard.press("Escape");
       await reader2.waitFor({state:"hidden"});
@@ -215,7 +221,7 @@ try {
     await page.route("**/data/feed.json", route => route.abort("failed"));
     const resilientRow = page.locator("#feed .sc").filter({hasText:"Oman announces ceasefire talks"});
     await resilientRow.locator("a.sc-title").click();
-    await page.locator("#storyReader .rd-coverage").waitFor();
+    await page.locator("#storyReader .rd-scorecard").waitFor();
     assert.equal(await page.locator("#storyReader").getByText("Story not found").count(), 0);
     await page.keyboard.press("Escape");
     await page.locator("#storyReader").waitFor({state:"hidden"});
@@ -260,7 +266,7 @@ try {
     await exact.locator(".rd-incident-title").click();
     await page.locator("#eventBriefBody .rd-incidents summary").click();
     assert.equal(await page.locator("#eventBriefBody .rd-incident-title").innerText(),titles[0]);
-    assert.equal(await page.locator("#eventBriefBody .rd-tl-item").count(),1);
+    assert.equal(await page.locator("#eventBriefBody .rd-tl-item").count(),0,"one report is not listed under itself");
     await page.goto(new URL("#wires/story/imports",base).href);
     await linked.locator("summary").waitFor();
     assert.equal(await page.locator("#storyReaderTitle").innerText(),rows[2].title);

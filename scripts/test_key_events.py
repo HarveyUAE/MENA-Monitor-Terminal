@@ -50,6 +50,13 @@ def test_what_did_not_happen_is_no_step():
     assert all(label != "Another attack" for _, label in added("Trump meets Eisenkot", "Trump has 'no immediate plan' for new strikes on Iran"))
 
 
+def test_a_feared_attack_is_not_another_attack():
+    lead = "Oil prices rise after Iran attack on tanker"
+    for title in ("Oil Surge Weighs on Stocks, Renewed Iran Strike Risk, More", "Oil jumps on fears of new US strikes on Iran"):
+        assert all(label != "Another attack" for _, label in added(lead, title)), title
+    assert "Another attack" in [label for _, label in added("Houthis strike power station in Jazan", "Houthis attack second power station in Jazan")]
+
+
 def test_a_report_from_elsewhere_is_no_step_in_the_story():
     talks = "Trump, Israel's Eisenkot to meet for first time, with Iran and Gaza on agenda"
     assert added(talks, "Israeli Strikes Kill Six in Gaza Ahead of Eisenkot-Trump Talks", headline=talks) == []

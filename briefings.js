@@ -230,7 +230,7 @@
           text:group.items.map(row=>row.title).join(". ").slice(0,4000),
           countries:[...new Set(group.items.flatMap(row=>Array.isArray(row.countries)?row.countries:[]))]},
         market: /\b(?:wheat|grain prices?|grain exports?|grain imports?)\b/i.test(lead.title) ? "food" :
-          energyScopes.has(lead.theatre) || isOilStory(lead) ? "energy" : "",
+          isOilStory(lead) || energyScopes.has(lead.theatre) && event?.impact?.markets?.length ? "energy" : "",
         sourceName:lead.source,
         // One AI-drafted line on why the story matters (scripts/story_notes.py), labelled.
         note, significance: note?.why || "",
@@ -398,11 +398,24 @@
         const box = document.createElement("div");
         box.innerHTML = marketHtml;
         if (slot?.querySelector('[data-impl="markets"]')) box.querySelectorAll(".price-context-list").forEach(el => el.remove());
+        // Chart buttons alone are not a finding: the Markets pill above already opens the chart.
+        if (!box.querySelector("table,p")) box.replaceChildren();
         if (box.querySelector("table,p")) market.innerHTML = `<h3>Market context</h3>`;
         else market.replaceChildren();
         market.append(...box.childNodes);
         market.classList.add("event-market-ready");
       }
+      showAffects();
+    }
+    // The scenario join and prices arrive after the story. Until one has something to say, the section is not there.
+    function showAffects() {
+      const section=document.querySelector(".rd-why");
+      if (!section) return;
+      const slot=document.getElementById("eventImplications"), fallback=document.getElementById("eventScenarioFallback");
+      section.hidden=![section.querySelector(".rd-impact, :scope > .event-related"), !slot?.hidden && slot?.querySelector(".impl, [role=status]"),
+        fallback && !fallback.hidden && fallback.textContent.trim(), document.getElementById("eventMarket")?.childElementCount].some(Boolean);
+      const jump=section.parentElement.querySelector('[data-rd-jump="rdWhyH"]');
+      if (jump) jump.hidden=section.hidden;
     }
     function changeSinceRead(model) {
       if (!model.changeSources?.length) return "";
@@ -467,17 +480,17 @@
         const publisher=shownPublisher(story.publisher) || "the publisher";
         const wire=model.sources.find(r=>r.url===story.url)?.origin;
         const credit=window.MenaStoryCard.publisherCredit(publisher,wire);
+        // The line under the headline already names this publisher and time.
+        const own=story.url===lead?.url && credit===publisher && publisher===shownPublisher(lead?.publisher);
         const source=safeUrl(story.url) ? link({url:story.url},esc(credit)) : esc(credit);
         return `<div class="story-summary-block" data-summary-kind="${esc(story.kind||"publisher")}">
-          ${story.url!==lead?.url?`<strong class="summary-origin">Related report \u00b7 ${esc(publisher)}</strong>`:""}
-          <p class="story-summary">${esc(tidyText(story.text))}</p>
-          <p class="story-attribution">Summary by ${source}${story.t?" · "+timeTag({publishedAt:story.t}):""}${story.note?` (${esc(story.note)})`:""}</p></div>`;
+          <p class="story-summary">${esc(tidyText(story.text.replace(/([a-z]{2}[.!?])([A-Z][a-z])/g,"$1 $2")))}</p>
+          ${own&&!story.note?"":`<p class="story-attribution">Summary by ${source}${story.t&&!own?" · "+timeTag({publishedAt:story.t}):""}${story.note?` (${esc(story.note)})`:""}</p>`}</div>`;
       }
       if (model.analysis) return "";
       const text=cleanSummary(lead?.summary,lead?.title||model.title);
       if (!text) return "";
-      const publisher=shownPublisher(lead.publisher);
-      return `<div class="story-summary-block" data-summary-kind="feed"><p class="story-summary">${esc(tidyText(text))}</p>${publisher?`<p class="story-attribution">Summary by ${esc(publisher)}</p>`:""}</div>`;
+      return `<div class="story-summary-block" data-summary-kind="feed"><p class="story-summary">${esc(tidyText(text))}</p></div>`;
     }
     window.MenaBriefings.summaryBlock = summaryBlock;
     async function paint(model, hash, revision, host=pageHost) {
@@ -520,35 +533,37 @@
         title:"News correction request",
         body:[model.title, openUrl || "", lead?.publishedAt || "", "What should change and why?", "Supporting source:"].join("\n")
       });
-      const evShort=model.evidence&&window.MenaStoryCard?window.MenaStoryCard.evidenceShort(model.evidence,count):null;
-      // Show how far the reporting is confirmed only when it has been assessed, plus a caution on high-impact
-      // stories. A placeholder ("not assessed") told readers nothing, and the correction link lives in More.
-      // A confirmed story needs no second line: the status row above the summary already says so.
-      const evidenceLine=!model.evidence || model.assessment || model.evidence.status==="confirmed" ? "" :
-        [model.evidence.ukmto?"UKMTO takes its reports from the ships themselves":model.evidence.label||evShort?.text||"",sev>=4?"Check the source before acting.":""].filter(Boolean).join(" · ");
+      // The status row carries the evidence label. Only what it cannot say gets a line of its own.
+      const evidenceLine=model.evidence?.ukmto && !model.assessment && model.evidence.status!=="confirmed" ? "UKMTO takes its reports from the ships themselves" : "";
       const last=model.event?.last||model.sources.map(row=>row.publishedAt).filter(Boolean).sort().pop();
       const saveRow=model.kept?.localKey ? savedCopy(model.kept.localKey)?.lead : lead&&(liveNews().find(row=>canonicalUrl(row.url)===canonicalUrl(lead.url)) || model.kept && savedCopy(lead.url)?.lead);
       const saved=saveRow&&isSaved(saveRow);
       const saveButton=saveRow?`<button class="btn" type="button" data-save="-1" data-wire-url="${esc(model.kept?.localKey||saveRow.url)}" aria-pressed="${Boolean(saved)}">${saved?"Saved":"Save"}</button>`:"";
       const draft=model.note?.kind==="ai" && model.note.refs?.length ? model.note : null;
-      const inputs=draft?`<details class="rd-inputs"><summary>AI-drafted from ${draft.refs.length} ${draft.refs.length===1?"report":"reports"}</summary>
+      // What the AI line rests on, and every edit to a source, belong to the record at the foot, not above the news.
+      const inputs=draft?`<h4>Why it matters: drafted by AI</h4>
         <p class="rd-note">Generated ${timeTag({publishedAt:draft.at})} from these headlines and available excerpts. Check the original reporting.</p>
-        <ul class="rd-records">${draft.refs.map(ref=>`<li>${link(ref,esc(ref.title))}<div class="event-meta">${esc(shownPublisher(ref.source))} · ${timeTag({publishedAt:ref.t})}</div></li>`).join("")}</ul></details>`:"";
-      const significance=model.significance?`<div class="rd-why-callout"><strong>Why it matters</strong> ${esc(model.significance)}${model.note&&!inputs?' <span class="rd-sub">AI-drafted</span>':""}</div>`:"";
+        <ul class="rd-records">${draft.refs.map(ref=>`<li>${link(ref,esc(ref.title))}<div class="event-meta">${esc(shownPublisher(ref.source))} · ${timeTag({publishedAt:ref.t})}</div></li>`).join("")}</ul>`:"";
+      const edits=corrections.length?`<h4>Changes to these reports</h4><ul class="rel">${corrections.map(row=>`<li>${link(row,esc(shownPublisher(row.source)||"Source"))} · ${row.updateRemovedAt?"previous update withdrawn":"text changed"} ${esc(time(row.updateRemovedAt||row.correction.at,"minute"))}</li>`).join("")}</ul>`:"";
+      const why=SR.addsOnly(model.significance,[model.title,publisher,"says said reports",model.summary?.text||cleanSummary(lead?.summary,lead?.title||model.title)].join(" "));
+      const significance=model.significance?`<div class="rd-why-callout"><strong>Why it matters${model.note?' <span class="rd-sub">AI-drafted</span>':""}</strong> ${esc(why)}</div>`:"";
       const relative=value=>{const t=Date.parse(value);if(!Number.isFinite(t))return "";const m=(Date.now()-t)/6e4;
         return m>=0&&m<60?Math.max(1,Math.floor(m))+"m ago":m>=0&&m<1440?Math.round(m/60)+"h ago":DAY.format(t)};
       // Date the article alongside its publisher. The most recent report can be many hours newer.
       const stamped=lead?.publishedAt || model.publishedAt;
       const latest=last && Date.parse(last)>Date.parse(stamped) && lead?.precision!=="day";
-      const meta=[publisher?`<span class="rd-src">${esc(publisher)}</span>`:"",
+      const kind=model.sources.length===1 && lead ? SR.sourceKind(lead) : "";
+      const meta=[publisher?`<span class="rd-src">${esc(publisher)}</span>`:"",kind?`<span>${esc(kind)}</span>`:"",
         stamped?`<time datetime="${esc(stamped)}" title="${esc(time(stamped,lead?.precision))}">${esc(lead?.precision==="day"?time(stamped,"day"):relative(stamped))}</time>`:(model.clocks||""),
         latest?`<span>Updated <time datetime="${esc(last)}" title="${esc(time(last,"minute"))}">${esc(relative(last))}</time></span>`:"",
         model.kept?.localKey?"Publisher link may now show a different story":openUrl?"":'<span class="event-nolink">No source link</span>',model.kept?'<span>Saved copy, no longer updated</span>':model.archived?"<span>Archived</span>":""].filter(Boolean).join("");
-      const sections=[["rdBrief","Brief"],["rdWhyH","Impact"],...(model.sources.length?[["rdTlH",model.sources.length>1?`Reports (${model.sources.length})`:"Report"]]:[]),
-        ["rdRelH","Related"]];
+      const related=renderRelated(model), relatedBody=related?`<div id="eventRelated">${related}</div>`:"";
+      const explore=SR.exploreHtml(model,h,names,`<p class="rd-links">${theatreName(model.topic)?`<a href="#theatres/${esc(model.topic)}/news">News timeline</a>`:""}${guide?`<a href="${esc(guide)}">Theatre guide</a>`:""}<a href="${contextLink}">Open sources${area?" · "+esc(area):""}</a></p>${model.background||""}`);
+      // A short story fits on a screen or two and needs no table of contents.
+      const sections=model.sources.length>3 ? [["rdBrief","Brief"],["rdTlH",`Reports (${model.sources.length})`],["rdWhyH","Affects"],...(relatedBody?[["rdRelH","Related"]]:[])] : [];
       const jumps=sections.map(([id,text])=>`<button type="button" data-rd-jump="${id}"${panel&&id==="rdBrief"?' aria-current="location"':""}>${text}</button>`).join("");
       host.body.innerHTML=`<article class="rd story-view${panel?"":" card event-paper"}" data-reader="${panel?"panel":"page"}">
-        <nav class="rd-jumps" aria-label="Story sections">${jumps}</nav>
+        ${jumps?`<nav class="rd-jumps" aria-label="Story sections">${jumps}</nav>`:""}
         <div id="rdBrief" class="event-clocks story-meta story-byline rd-byline">${meta}</div>
         ${SR.scorecardHtml ? SR.scorecardHtml(model,h) : ""}
         ${SR.assessmentHtml(model.assessment,h)}
@@ -559,29 +574,23 @@
           ${model.analysis&&model.summary&&model.summary.url!==lead?.url?`<details class="related-summary"><summary>Also reported by ${esc(shownPublisher(model.summary.publisher))}</summary>${summaryBlock(model,lead)}</details>`:""}
           ${evidenceLine?`<p class="report-basis" data-status="${esc(model.evidence?.status||"")}">${esc(evidenceLine)}</p>`:""}
           ${changes}
-          ${corrections.map(row=>`<p class="event-meta">${row.updateRemovedAt?"Previous update no longer shown":"Report text changed in the terminal"} ${esc(time(row.updateRemovedAt||row.correction.at,"minute"))}. ${link(row,esc(shownPublisher(row.source)||"Source"))}</p>`).join("")}
         </section>
-        ${SR.keyEventsHtml(model,h)}
         ${significance}
-        ${inputs}
-        <section class="rd-sec rd-why" aria-labelledby="rdWhyH"><div class="rd-sec-head"><${hl} id="rdWhyH">Impact</${hl}></div>
-          ${window.MenaStoryReader.impactHtml(model,h,names)}
+        ${SR.timelineHtml(model,h)}
+        ${renderIncidents(model.incidents)}
+        <section class="rd-sec rd-why" aria-labelledby="rdWhyH"><div class="rd-sec-head"><${hl} id="rdWhyH">What it affects</${hl}></div>
+          ${SR.impactHtml(model,h,names)}
           ${consequences}
           <div id="eventImplications" data-mount="implications"></div>
           <div id="eventScenarioFallback" class="event-scn" hidden>${model.context || ""}</div>
           <div id="eventMarket" class="event-market"></div>
         </section>
-        ${window.MenaStoryReader.timelineHtml(model,h)}
-        ${renderIncidents(model.incidents)}
-        ${SR.regionalHtml ? SR.regionalHtml(model,h) : ""}
-        <section class="rd-sec rd-related" aria-labelledby="rdRelH"><div class="rd-sec-head"><${hl} id="rdRelH">Related</${hl}></div>
-          ${model.background||""}
-          <div id="eventRelated">${renderRelated(model)}</div>
-          <p class="rd-links">${theatreName(model.topic)?`<a href="#theatres/${esc(model.topic)}/news">${esc(model.scope)} news timeline</a>`:""}${guide?`<a href="${esc(guide)}">Theatre guide</a>`:""}<a href="${contextLink}">Open sources${area?" · "+esc(area):""}</a></p>
-        </section>
-        ${window.MenaStoryReader.evidenceHtml({...model,methodHtml:renderMethod(model)},h)}
+        ${relatedBody?`<section class="rd-sec rd-related" aria-labelledby="rdRelH"><div class="rd-sec-head"><${hl} id="rdRelH">Related</${hl}></div>${relatedBody}</section>`:""}
+        ${SR.regionalHtml?SR.regionalHtml(model,h):""}
+        ${explore}
+        ${window.MenaStoryReader.evidenceHtml({...model,methodHtml:inputs+edits+renderMethod(model)},h)}
         <div class="rd-actions" role="group" aria-label="Story actions">
-          ${openUrl?`<a class="btn pri" href="${esc(openUrl)}" target="_blank" rel="noopener">Read full article${publisher?`<small class="rd-publisher">${esc(publisher)}</small>`:""}</a>`:""}
+          ${openUrl?`<a class="btn pri" href="${esc(openUrl)}" target="_blank" rel="noopener">Read full article</a>`:""}
           ${saveButton||'<span id="eventSaveMount" class="event-save-mount"></span>'}
           ${mapHref?`<a class="btn" href="${esc(mapHref)}" aria-label="Show story on map">Map</a>`:""}
           <button class="btn" type="button" data-askabout="${esc(model.title)}" data-asksum="${esc(askText)}">Ask AI</button>
@@ -605,6 +614,7 @@
       }
       document.dispatchEvent(new Event("mena:event-actions"));
       fillImplications(model);
+      showAffects();
       if (model.market && model.publishedAt) {
         const market = await commodities.eventContext(model.publishedAt.slice(0,10),hash,model.market);
         if (revision===generation && (inlinePanelMode || hash===location.hash)) {

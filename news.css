@@ -230,10 +230,6 @@ ul.list > .sc-compact:last-child { border-bottom: 0; }
 .sc-links .sc-chip { text-decoration: none; min-block-size: 24px; }
 .sc-chip.sc-watch { text-decoration: none; }
 tr.ind-hit > td { background: color-mix(in srgb, var(--amber, #c98a2b) 18%, transparent); }
-.rd-impact .rd-act { font-weight: 600; }
-.rd-impact a.rd-pill, .rd-impact button.rd-pill { text-decoration: none; }
-.rd-impact button.rd-follow { cursor: pointer; font: inherit; color: inherit; background: none; border: 1px solid var(--line, #ccc); border-radius: 999px; padding: 2px 8px; min-block-size: 28px; }
-.rd-impact button.rd-follow[aria-pressed="true"] { border-color: var(--data, #2b7c87); color: var(--data, #2b7c87); font-weight: 600; }
 .rd-fmenu { display: inline-block; vertical-align: top; }
 .rd-fmenu > summary { cursor: pointer; list-style: none; display: inline-block; border: 1px solid var(--line, #ccc); border-radius: 999px; padding: 2px 8px; min-block-size: 28px; line-height: 22px; }
 .rd-fmenu > summary::-webkit-details-marker { display: none; }

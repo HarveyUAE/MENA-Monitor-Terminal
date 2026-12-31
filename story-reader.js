@@ -2,15 +2,15 @@
  * drawer. Two containers share this markup: a side panel (desktop) or full-screen sheet (phone) over the News list
  * (#wires/story/<key>), and the page host (#event/...) used by Today, Map, Following and Changes.
  *
- * Reading order, headline down: status line > what happened (attributed summary) > key events > why it matters >
- * impact (theatre, markets, scenario, countries, So what) > full reports > related and
- * background > how it was assessed (folded) > actions (sticky).
+ * Reading order, headline down: status line > what happened > why it matters > reports (when there is more than one) >
+ * what it affects > related > explore and how it was assessed (both folded) > actions (sticky).
+ * Each fact has one place: a section with nothing to add is left out, not shown empty.
  *
  * The pure builders below take a model from briefings.js and a helper bag `h` ({esc, time, timeTag, link, shownPublisher,
  * safeUrl, evidenceText, evidenceTip}) so they run in node. Every dynamic value passes through h.esc; links pass h.safeUrl.
  * Cross-tab routes come from window.MenaStoryLinks.for(story) (story-links.js); absent, the
  * reader shows only the links it can build itself.
- * Exports: window.MenaStoryReader = {milestones, timelineHtml, impactHtml, evidenceHtml, typeMix, panel, ...}. */
+ * Exports: window.MenaStoryReader = {milestones, timelineHtml, impactHtml, exploreHtml, evidenceHtml, typeMix, panel, ...}. */
 (function (root, factory) {
   const api = factory(root);
   if (typeof module === "object" && module.exports) module.exports = api;
@@ -142,6 +142,7 @@
     return results.sort((a,b) => Number(a.kind==="possible") - Number(b.kind==="possible") || stamp(b.lead.t) - stamp(a.lead.t));
   }
 
+  const COMMON = 6;   // stories in one edition, of some 160
   // Related is a reading path only. Keep reports and corroboration separate. Match the
   // entire visible feed by eventKey because event.items can stop after twenty reports.
   function relatedStories(feed, sources, canonicalUrl, exclude = new Set()) {
@@ -157,13 +158,16 @@
     const here = feed.events.filter(e => own.has(e.key));
     const linked = new Set(here.flatMap(e => e.relatedEvents || []));
     const tags = new Set(here.flatMap(e => e.entities || []));
+    const spread = new Map();
+    for (const event of feed.events) for (const tag of new Set(event.entities || [])) spread.set(tag, (spread.get(tag) || 0) + 1);
     const candidates = [];
     for (const event of feed.events) {
       const lead = leads.get(event.key);
       if (!lead || own.has(event.key) || exclude.has(event.key) || !canonicalUrl(lead.url)) continue;
       const shared = (event.entities || []).filter(tag => tag && tags.has(tag));
       const topic = linked.has(event.key);
-      if (!topic && !shared.length) continue;
+      // "United Nations" or "Donald Trump" is on dozens of stories a day; sharing it alone relates nothing.
+      if (!topic && shared.length < 2 && !shared.some(tag => spread.get(tag) <= COMMON)) continue;
       candidates.push({lead, shared, topic});
     }
     return candidates.sort((a,b) => Number(b.topic) - Number(a.topic) || b.shared.length - a.shared.length ||
@@ -222,29 +226,13 @@
       <span class="rd-range">${range}</span></div>`;
   }
 
-  // Preview material changes only. A second outlet or a later filing alone adds no event.
-  function keyEventsHtml(model, h) {
-    const { esc, hl = "h3" } = h;
-    const steps = milestones(model).filter(e => e.step && e.title && Number.isFinite(e.ms) && h.safeUrl(e.url));
-    if (steps.length < 2 || !steps.some(e => !["first", "official"].includes(e.kind))) return "";
-    const rows = steps.slice(-3).reverse().map(e => {
-      const headline = h.link({url: e.url}, `<bdi>${esc(e.title)}</bdi>`);
-      const time = h.timeTag({publishedAt: e.t, precision: e.precision});
-      return `<li><strong>${esc(stepLabel(e))}</strong> · ${headline}`
-        + `<div class="event-meta">${esc(h.shownPublisher(e.publisher) || "Source")} · ${time}</div></li>`;
-    });
-    return `<section class="rd-sec rd-key-events" aria-labelledby="rdKeyH"><div class="rd-sec-head"><${hl} id="rdKeyH">Key events</${hl}>`
-      + `<button type="button" class="rd-link" data-rd-jump="rdTlH">All reports</button></div>`
-      + `<p class="rd-note">Automatic labels · Latest reports first · Times show publication</p><ol class="rd-records">${rows.join("")}</ol></section>`;
-  }
-
   /* One list of reports, oldest first: outlet, headline, type and what each milestone added. */
   function timelineHtml(model, h) {
     const all = milestones(model);
-    if (!all.length) return "";
+    // One report is the page itself: its headline, outlet and time are at the top and its link is at the foot.
+    if (all.length < 2) return "";
     const { esc } = h;
     const ms = all.filter((e) => e.milestone).length;
-    const single = all.length === 1;
     const steps = all.some((e) => e.step);
     // A short list is shown whole; the milestone view only earns its place on long ones.
     const folded = all.length > 5 && all.length > ms;
@@ -262,7 +250,7 @@
       const lang = e.language === "ar" ? ' lang="ar" dir="rtl"' : "";
       const title = `<span${lang}>${esc(e.title)}</span>`;
       const step = e.step ? `<p class="rd-tl-step">${esc(stepLabel(e))}</p>` : "";
-      const kind = !single && e.kind !== "update" && (!e.step || e.kind === "confirmation") ? KIND_LABEL[e.kind] || "" : "";
+      const kind = e.kind !== "update" && (!e.step || e.kind === "confirmation") ? KIND_LABEL[e.kind] || "" : "";
       const meta = [esc(sourceKind(e)), kind ? `<span class="rd-tl-kind">${esc(kind)}</span>` : "",
         e.delta && !e.step ? `<span class="rd-delta">${esc(e.delta)}</span>` : ""].filter(Boolean).join(" \u00b7 ");
       const more = folded && e.milestone && e.after > 0 ? `<p class="rd-tl-more">${e.after} more ${e.after === 1 ? "report follows" : "reports follow"}</p>` : "";
@@ -273,56 +261,58 @@
     const toggle = folded
       ? `<div class="rd-toggle" role="group" aria-label="Report list"><button type="button" data-rd-tl="milestones" aria-pressed="true">${steps ? "Key events" : "Key reports"} (${ms})</button>`
         + `<button type="button" data-rd-tl="all" aria-pressed="false">All (${all.length})</button></div>` : "";
-    return `<section class="rd-sec rd-timeline rd-coverage" aria-labelledby="rdTlH"><div class="rd-sec-head"><h3 id="rdTlH">${single ? "Report" : "Reports"}</h3>${toggle}</div>`
-      + `${steps ? `<p class="rd-tl-note">Each label says what that headline added to the story. The labels are automatic and can be wrong. They confirm nothing.</p>` : ""}`
+    return `<section class="rd-sec rd-timeline rd-coverage" aria-labelledby="rdTlH"><div class="rd-sec-head"><h3 id="rdTlH">Reports</h3>${toggle}</div>`
+      + `${steps ? `<p class="rd-tl-note">Labels are automatic and confirm nothing.</p>` : ""}`
       + `${all.length > 7 ? activityHtml(model, h) : ""}<ol class="rd-tl" data-mode="${folded ? "milestones" : "all"}">${items}</ol></section>`;
   }
 
-  /* Why it matters: the impact block the collector computed (theatre, markets, scenarios, countries), as linked rows.
-     Every row is an action: the theatre opens the filtered News list and the map, an instrument opens its chart in Markets,
-     a country opens its profile and the filtered News list, and the Follow row adds them to the watchlist.
-     The So what join and market numbers (implications.js, commodities.js) are mounted below by briefings.js.
-     Hrefs come from MenaStoryLinks (story-links.js) so every surface builds the same routes. */
   const LINK_SAFE = /^#[\w\-./?=&%:,~]*$/;
+  const routes = (model) => (root && root.MenaStoryLinks && model.linkStory && root.MenaStoryLinks.for) ? root.MenaStoryLinks.for(model.linkStory) : null;
+  const factRows = (rows, cls, h) => rows.length ? `<dl class="rd-facts ${cls}">${rows.map(([k, v]) => `<div><dt>${h.esc(k)}</dt><dd>${v}</dd></div>`).join("")}</dl>` : "";
+  const countryIds = (model, links, names) => (links ? links.countries.map((c) => c.id) : ((model.event && model.event.impact && model.event.impact.countries) || (model.impl && model.impl.countries) || []))
+    .filter((id) => names && names.country && names.country(id)).slice(0, 6);
+  const linker = (esc) => (href, text, cls, title) => (typeof href === "string" && LINK_SAFE.test(href)
+    ? `<a${cls ? ` class="${cls}"` : ""} href="${esc(href)}"${title ? ` title="${esc(title)}"` : ""}>${text}</a>` : text);
+
+  /* What the story affects: the markets and countries the collector tied to it. The theatre is already named above the headline.
+     Ways to go elsewhere are in exploreHtml, so this holds findings only. Scenario rows are mounted below it by briefings.js. */
   function impactHtml(model, h, names) {
-    const { esc } = h;
-    const links = (root && root.MenaStoryLinks && model.linkStory && root.MenaStoryLinks.for) ? root.MenaStoryLinks.for(model.linkStory) : null;
-    const ok = (href) => (typeof href === "string" && LINK_SAFE.test(href) ? href : "");
-    const a = (href, text, cls, title) => (ok(href) ? `<a${cls ? ` class="${cls}"` : ""} href="${esc(href)}"${title ? ` title="${esc(title)}"` : ""}>${text}</a>` : text);
+    const { esc } = h, a = linker(esc), links = routes(model), rows = [];
     const impact = (model.event && model.event.impact) || {};
-    const rows = [];
-    const theatre = (links && links.theatreId) || impact.theatre || model.topic;
-    const tname = (names && names.theatre) || model.scope || "";
-    if (theatre && tname) {
-      const feed = links ? links.feed : `#wires?theatre=${encodeURIComponent(theatre)}`;
-      const parts = [a(feed, esc(tname), "rd-act", "Show this theatre in News")];
-      if (links && links.map) parts.push(a(links.map, "On the map", "rd-pill", "Centre the map on this story"));
-      if (links && links.theatre) parts.push(a(links.theatre, "Theatre profile", "rd-pill"));
-      rows.push(["Theatre", parts.join(" ")]);
-    }
     const instruments = links ? links.instruments : (impact.markets || []).filter((m) => m && m.id).map((m) => ({ id: m.id, why: m.why, label: (names && names.market && names.market(m.id)) || String(m.id).toUpperCase(), href: "#markets" }));
     if (instruments.length) {
       rows.push(["Markets", instruments.map((m) => `<span class="rd-pill rd-market">${a(m.href, esc(m.label), "", "Open " + m.label + " in Markets")}${m.why ? ` <span class="rd-sub">${esc(m.why)}</span>` : ""}</span>`).join(" ")]);
     }
     const scn = links ? links.scenarios : (impact.scenarios || []).filter((x) => x && x.set).map((x) => ({ ...x, href: "#scenarios" }));
-    // The So what join below lists the same indicators with their status; the pill row is only the fallback.
+    // The scenario join below lists the same indicators with their status; the pill row is only the fallback.
     if (scn.length && !model.impl) {
-      const lines = scn.slice(0, 3);
-      rows.push(["Scenario", lines.map((x) => `<span class="rd-pill rd-scn">${a(x.href, esc((names && names.set && names.set(x.set)) || x.set), "", "Open this scenario and indicator")}${x.indicator ? ` \u203a ${esc(x.indicator)}` : ""} <span class="rd-sub">${x.direction === "lower" ? "would lower" : "would raise"}</span></span>`).join(" ")]);
+      rows.push(["Scenario", scn.slice(0, 3).map((x) => `<span class="rd-pill rd-scn">${a(x.href, esc((names && names.set && names.set(x.set)) || x.set), "", "Open this scenario and indicator")}${x.indicator ? ` \u203a ${esc(x.indicator)}` : ""} <span class="rd-sub">${x.direction === "lower" ? "would lower" : "would raise"}</span></span>`).join(" ")]);
     }
-    const ids = (links ? links.countries.map((c) => c.id) : (impact.countries || (model.impl && model.impl.countries) || [])).filter((id) => names && names.country && names.country(id));
-    if (ids.length) {
-      rows.push(["Countries", ids.slice(0, 6).map((id) => {
-        const feed = root && root.MenaStoryLinks ? root.MenaStoryLinks.feedHref({ country: id }) : `#wires?country=${encodeURIComponent(id)}`;
-        const prof = root && root.MenaStoryLinks ? root.MenaStoryLinks.countryHref(id) : "";
-        return `<span class="rd-pill">${a(feed, esc(names.country(id)), "", "Show this country in News")}${prof ? ` <a class="rd-sub" href="${esc(prof)}" aria-label="${esc(names.country(id) + " country profile")}">Profile</a>` : ""}</span>`;
-      }).join(" ")]);
+    const ids = countryIds(model, links, names);
+    if (ids.length) rows.push(["Countries", ids.map((id) => {
+      const profile = root && root.MenaStoryLinks ? root.MenaStoryLinks.countryHref(id) : `#scorecards/${encodeURIComponent(id)}`;
+      return `<span class="rd-pill">${a(profile, esc(names.country(id)), "", names.country(id) + " country profile")}</span>`;
+    }).join(" ")]);
+    return factRows(rows, "rd-impact", h);
+  }
+
+  /* Every way on from the story, in one closed list: its theatre, its countries' news, other views, and what to follow.
+     Hrefs come from MenaStoryLinks (story-links.js) so every surface builds the same routes. `extra` is built by briefings.js. */
+  function exploreHtml(model, h, names, extra = "") {
+    const { esc } = h, a = linker(esc), links = routes(model), rows = [];
+    const theatre = (links && links.theatreId) || (model.event && model.event.impact && model.event.impact.theatre) || model.topic;
+    const tname = (names && names.theatre) || model.scope || "";
+    if (theatre && tname) {
+      const parts = [a(links ? links.feed : `#wires?theatre=${encodeURIComponent(theatre)}`, "All stories", "rd-pill rd-act", "Show " + tname + " in News")];
+      if (links && links.theatre) parts.push(a(links.theatre, "Profile", "rd-pill", tname + " profile"));
+      rows.push([tname, parts.join(" ")]);
     }
+    const ids = countryIds(model, links, names);
+    if (ids.length) rows.push(["News on", ids.map((id) => a(root && root.MenaStoryLinks ? root.MenaStoryLinks.feedHref({ country: id }) : `#wires?country=${encodeURIComponent(id)}`, esc(names.country(id)), "rd-pill")).join(" ")]);
     if (links) {
       const out = [["situation", "Situation timeline"], ["tv", "Watch coverage"], ["changes", "Changes log"]]
-        .filter(([k]) => ok(links[k]))
-        .map(([k, label]) => `<a class="rd-pill" href="${esc(links[k])}">${esc(label)}</a>`);
-      if (out.length) rows.push(["More", out.join(" ")]);
+        .filter(([k]) => typeof links[k] === "string" && LINK_SAFE.test(links[k])).map(([k, label]) => a(links[k], label, "rd-pill"));
+      if (out.length) rows.push(["See also", out.join(" ")]);
       const f = links.follow || {};
       const btn = (group, value, label) => `<button type="button" class="rd-pill rd-follow" data-wl-follow="${esc(group + "|" + value)}" aria-pressed="false">${esc(label)}</button>`;
       /* The theatre is the primary follow; countries and entities sit behind one compact "Follow..." menu. */
@@ -334,8 +324,19 @@
       const buttons = [primary, menu].filter(Boolean);
       if (buttons.length) rows.push(["Follow", buttons.join(" ") + ' <a class="rd-sub" href="#following">Watchlist</a>']);
     }
-    const dl = rows.length ? `<dl class="rd-facts rd-impact">${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join("")}</dl>` : "";
-    return dl;
+    const body = factRows(rows, "rd-routes", h) + extra;
+    return body ? `<details class="rd-sec rd-explore"><summary>Explore and follow</summary>${body}</details>` : "";
+  }
+
+  /* An AI line that says again what the summary above it says is cut to the part that adds something. Only a whole sentence or a
+     clause after a semicolon goes, and only when nearly all its words are already on the page. */
+  const words = (text) => new Set(String(text || "").toLowerCase().normalize("NFKD").match(/[a-z]{4,}|\d+/g)?.map((w) => w.slice(0, 5)) || []);
+  function addsOnly(why, said) {
+    const seen = words(said), parts = String(why || "").split(/(?<=[.!?;])\s+/);
+    if (parts.length < 2 || !seen.size) return why;
+    const kept = parts.filter((part) => { const own = [...words(part)]; return own.length < 4 || own.filter((w) => seen.has(w)).length / own.length < 0.75; });
+    const text = kept.join(" ").replace(/;$/, ".").trim();
+    return kept.length && kept.length < parts.length && text.length >= 40 ? text[0].toUpperCase() + text.slice(1) : why;
   }
 
   /* The four counts a reader meets for one story, each with what it counts, what it leaves out and the way to the
@@ -505,7 +506,6 @@
       : evObj?.label ? { text: evObj.label, status: evObj.status || labelStatus(evObj.label) }
         : evObj?.status ? { text: evObj.status, status: evObj.status } : null;
     if (short && !model.assessment) cells.push(`<span class="ev-chip${short.status ? " ev-" + esc(short.status) : ""}">${esc(short.text)}</span>`);
-    if (short && reporting.length > 1) cells.push('<button type="button" class="rd-sc-how" data-rd-jump="rdEvH">How counted</button>');
     if (rows.length > 1) {
       const times = rows.map((r) => stamp(r.publishedAt)).filter(Number.isFinite);
       const mins = times.length > 1 ? Math.round((Math.max(...times) - Math.min(...times)) / 60000) : 0;
@@ -682,5 +682,5 @@
     });
   }
 
-  return { milestones, keyEventsHtml, incidentStories, relatedStories, supportedNote, activity, activityHtml, scorecardHtml, currentAssessment, assessmentHtml, regionalHtml, timelineHtml, impactHtml, evidenceHtml, countsHtml, typeMix, panel: panelApi, KIND_LABEL, TYPE_LABEL };
+  return { milestones, sourceKind, exploreHtml, addsOnly, incidentStories, relatedStories, supportedNote, activity, activityHtml, scorecardHtml, currentAssessment, assessmentHtml, regionalHtml, timelineHtml, impactHtml, evidenceHtml, countsHtml, typeMix, panel: panelApi, KIND_LABEL, TYPE_LABEL };
 });

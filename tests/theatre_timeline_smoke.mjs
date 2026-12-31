@@ -52,7 +52,7 @@ try {
     await page.evaluate(()=>document.dispatchEvent(new Event("mena:feed-updated")));
     const story=page.locator("#theatrePanel .tp-story[href^='#event/']").first(),filed=filedUnder(await story.getAttribute("href"));
     await story.click();
-    await page.waitForSelector(`.rd-links a[href='#theatres/${filed}/news']`);
+    await page.waitForSelector(`.rd-links a[href='#theatres/${filed}/news']`,{state:"attached"});
     // Beside the page the story opens as a side card; under the sheet it opens its own page.
     if(width>=1280)await page.click("#storyReaderClose");
     else await page.goBack();

@@ -88,7 +88,6 @@ const VIEWS = ['overview','map','following','situation','alerts','scenarios','sc
     const headline = page.locator('#gnChanges li[data-event-id] > a').first(), headlineHref = await headline.getAttribute('href');
     await headline.click();
     await page.locator('.rd-scorecard').first().waitFor();
-    await page.locator("#rdTlH").waitFor();
     await page.locator('#storyReaderClose').click();
     // By link, not by node: a data refresh can repaint the list between finding the link and comparing it.
     check(await page.evaluate(href => document.activeElement.matches('#gnChanges li > a') && document.activeElement.getAttribute('href') === href, headlineHref), `${name}: Back to Today restores headline focus`);

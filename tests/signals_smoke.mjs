@@ -106,6 +106,7 @@ try {
     await fits();
     await page.click('#gnChanges li > a');
     await page.waitForSelector('.rd-scorecard');
+    await page.locator('.rd-explore > summary').click();
     await page.waitForSelector('.rd-links a[href^="#signals"]');
     const today = page.url();
     assert.equal(new URL(today).hash, "#overview");
