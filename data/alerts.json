@@ -1,6 +1,73 @@
 {
- "generated": "2026-12-31T21:46:06Z",
+ "generated": "2026-12-31T22:01:22Z",
  "alerts": [
+  {
+   "key": "57f3c9bb87",
+   "eventId": "b17217e6e3",
+   "title": "Saudi-led coalition says Yemen's Houthis have begun laying naval mines in southern Red Sea",
+   "theatre": "redsea",
+   "tag": "Politics",
+   "countries": [
+    "YE",
+    "SA"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 10,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Khaleej Times",
+     "The National"
+    ],
+    "outlets": 14,
+    "origins": 1,
+    "speaker": "Saudi-led coalition",
+    "independentCount": 10,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to Saudi-led coalition, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-31T03:46:53Z",
+   "updated": "2026-12-31T21:58:05Z",
+   "url": "https://www.jpost.com/middle-east/article-919967"
+  },
+  {
+   "key": "c8da348e2b",
+   "eventId": "c8da348e2b",
+   "title": "Violent clashes erupt between Lebanese Army forces and Hezbollah supporters",
+   "theatre": "lebanon",
+   "tag": "Conflict",
+   "countries": [
+    "LB"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Al Arabiya English"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-31T21:52:45Z",
+   "updated": "2026-12-31T21:52:45Z",
+   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPNnlLNkFwVTI2QkdNOUo2TS1VdldEWTF0OGUwNzBRNC00Tmg1bmwwSHJIVTN3MTl0dlhKamZFem5wUFFHRlB6UHFFazFBbTRUU3JudlBBSndDRmt1b19qQ1JJZF9pQ1NiVGR5V2FaV2pNNmh3alFSelB6Y2ZkRXhZVjQxQmhkWVBXLUJTWUg3VVhOZ0Fsd1lsUVNUU1p2UDR0OGhLVE5hOWNSdy1sa0l0T29LZUc4a1MyMk55OHBhQ2JHZDl3Ykk40gHMAUFVX3lxTE55cW93cEl3NXlmRVBXeE9GYXFOTENkVmp5Mk1EajV5VWVBZlBRMzN0MzFhdWk1VkNsUUxfYlZ0SEZMNDVPRHhDWEVLbDg4TVBBY1hRR21BcXNPU1F2dktwUEgzSzhJcG1SMFlIck4xQjJrWVNQdElEdHlQdGc3MnBmWHhaRGQ1d2ZCUEdhWVNmQUNRVEw0cE0taDUwMDRpWFdYQUNWUHQwY3J2Y2JQa0laWjJ0MXdFS25VTktiZXpiX2FtY1V1V2p6Q1FkZQ?oc=5"
+  },
   {
    "key": "69d6eacc50",
    "eventId": "69d6eacc50",
@@ -32,71 +99,6 @@
    "first": "2026-12-31T21:35:31Z",
    "updated": "2026-12-31T21:35:31Z",
    "url": "https://www.iraqinews.com/iraq/iraq-arrests-12-in-771-million-oil-sector-corruption-probe/"
-  },
-  {
-   "key": "d2b664b881",
-   "eventId": "d2b664b881",
-   "title": "UAE fuel prices fall for January",
-   "theatre": "gulf",
-   "tag": "Energy",
-   "countries": [
-    "AE"
-   ],
-   "severity": 1,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The National",
-     "Gulf Business"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 2 newsrooms"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-31T19:58:26Z",
-   "updated": "2026-12-31T21:26:07Z",
-   "url": "https://www.thenationalnews.com/business/energy/2026/12/31/uae-fuel-prices-to-fall-for-january/"
-  },
-  {
-   "key": "5877bd7cf0",
-   "eventId": "5877bd7cf0",
-   "title": "Sudan envoy urges UN action over alleged attacks from Ethiopia",
-   "theatre": "sudan",
-   "tag": "Politics",
-   "countries": [
-    "ET",
-    "SD"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "State media only",
-    "contestChecked": true,
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-31T21:21:11Z",
-   "updated": "2026-12-31T21:21:11Z",
-   "url": "https://www.aa.com.tr/en/africa/sudan-envoy-urges-un-action-over-alleged-attacks-from-ethiopia/4177534"
   },
   {
    "key": "b7c3f59675",
@@ -131,76 +133,6 @@
    "first": "2026-12-31T20:46:46Z",
    "updated": "2026-12-31T21:10:50Z",
    "url": "https://www.jpost.com/middle-east/article-920014"
-  },
-  {
-   "key": "57f3c9bb87",
-   "eventId": "b17217e6e3",
-   "title": "Saudi-led coalition says Yemen's Houthis have begun laying naval mines in southern Red Sea",
-   "theatre": "redsea",
-   "tag": "Politics",
-   "countries": [
-    "YE",
-    "SA"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 10,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Khaleej Times",
-     "The National"
-    ],
-    "outlets": 14,
-    "origins": 1,
-    "speaker": "Saudi-led coalition",
-    "independentCount": 10,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to Saudi-led coalition, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-31T03:46:53Z",
-   "updated": "2026-12-31T21:01:01Z",
-   "url": "https://www.jpost.com/middle-east/article-919967"
-  },
-  {
-   "key": "3c39119a9c",
-   "eventId": "66e65e49a8",
-   "title": "Trump says he was briefed on Israeli intelligence that Cuban drones could target Florida estate, NBC reports",
-   "theatre": "levant",
-   "tag": "Other",
-   "countries": [
-    "IL",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters",
-     "Ynetnews"
-    ],
-    "outlets": 3,
-    "origins": 1,
-    "speaker": "NBC",
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to NBC, not independently confirmed"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-31T19:52:30Z",
-   "updated": "2026-12-31T20:47:47Z",
-   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNU245UlRROTFkcXZIeHJJWEFCSGx3Mi1tY0pCcHB1UFkySTB0TWhMVGtmUkVOZkhWcFRfenVKME5HNExuWXMwWjljUjQ4YjMzRDh2R1daUVB1eS05SVlGWlVyald4V29JT29rV3Y2WDJSNVZwN3FVRzNWRzJ5TWlsMjMyUVpfcUJOYkdRS1BISmhKX2ljQlNOQ2FCZENTRE1TelpfMXJCeGVFcG1iTDFxeWNTTEZKc2lQWHhxbmJCd0V0dnJVa0E?oc=5"
   },
   {
    "key": "d6df726540",
@@ -401,70 +333,6 @@
    "first": "2026-12-31T18:11:52Z",
    "updated": "2026-12-31T20:02:52Z",
    "url": "https://www.bloomberg.com/news/audio/2026-12-31/iran-strike-risk-pushes-oil-higher-trump-bans-chinese-autos"
-  },
-  {
-   "key": "a5c4e0216c",
-   "eventId": "a5c4e0216c",
-   "title": "Israeli quadcopter attack kills woman in northern Gaza",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "Partisan media only",
-    "contestChecked": true,
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-31T19:51:33Z",
-   "updated": "2026-12-31T19:51:33Z",
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/israeli-quadcopter-attack-kills-woman-northern-gaza"
-  },
-  {
-   "key": "04758f0819",
-   "eventId": "04758f0819",
-   "title": "OPEC: Libya Holds Africa’s Largest Oil Reserves",
-   "theatre": "libya",
-   "tag": "Energy",
-   "countries": [
-    "LY"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Libya Review"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-31T19:46:59Z",
-   "updated": "2026-12-31T19:46:59Z",
-   "url": "https://libyareview.com/70676/opec-libya-holds-africas-largest-oil-reserves/"
   },
   {
    "key": "5ebb2affda",
@@ -968,38 +836,70 @@
    "url": "https://dohanews.co/qatari-lng-carrier-hit-in-hormuz-days-after-qatars-un-letters-over-al-shamal/"
   },
   {
-   "key": "7248b072a8",
-   "eventId": "99f9604411",
-   "title": "Two tankers struck off Oman in single day as Hormuz tensions escalate",
+   "key": "d35a34308b",
+   "eventId": "d35a34308b",
+   "title": "UKMTO #271 · Attack · Central Arabian Gulf",
    "theatre": "hormuz",
-   "tag": "Shipping",
+   "tag": "Conflict",
    "countries": [
     "GB",
-    "OM"
+    "SA"
    ],
-   "severity": 4,
+   "severity": 3,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 2,
+    "newsrooms": 0,
     "partisanOnly": false,
-    "official": false,
+    "official": true,
     "confirmers": [
-     "Gulf News",
-     "Reuters"
+     "UKMTO"
     ],
-    "outlets": 2,
-    "origins": 1,
-    "independentCount": 2,
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
     "provenance": true,
     "contestChecked": true,
-    "label": "Corroborated by 2 newsrooms"
+    "label": "Official record"
    },
    "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-28T21:51:53Z",
-   "updated": "2026-12-28T22:33:29Z",
-   "url": "https://gulfnews.com/world/mena/two-tankers-struck-off-oman-in-single-day-as-hormuz-tensions-escalate-1.500798892"
+   "reason": "material",
+   "label": "GCC security",
+   "first": "2026-12-27T07:34:29Z",
+   "updated": "2026-12-27T07:34:29Z",
+   "url": "https://www.ukmto.org/recent-incidents?incident=7e98ef35-acb3-4715-ae8b-86d542b52e73"
+  },
+  {
+   "key": "3d77aac145",
+   "eventId": "3d77aac145",
+   "title": "UKMTO #270 · Attack · Northern Arabian Gulf",
+   "theatre": "hormuz",
+   "tag": "Conflict",
+   "countries": [
+    "GB",
+    "SA"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 0,
+    "partisanOnly": false,
+    "official": true,
+    "confirmers": [
+     "UKMTO"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Official record"
+   },
+   "phase": "sustained",
+   "reason": "material",
+   "label": "GCC security",
+   "first": "2026-12-25T15:02:24Z",
+   "updated": "2026-12-25T15:02:24Z",
+   "url": "https://www.ukmto.org/recent-incidents?incident=6d457f0b-fc9c-42bd-a350-aaab1592e709"
   }
  ]
 }
