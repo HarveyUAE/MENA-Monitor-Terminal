@@ -1,6 +1,72 @@
 {
- "generated": "2026-12-31T20:31:16Z",
+ "generated": "2026-12-31T20:43:04Z",
  "alerts": [
+  {
+   "key": "3e08a0d76c",
+   "eventId": "3e08a0d76c",
+   "title": "Syrian president uses Nepalese channel to tell Israel he wants security negotiations resumed",
+   "theatre": "lebanon",
+   "tag": "Negotiations",
+   "countries": [
+    "IL",
+    "SY",
+    "US"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Jerusalem Post"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-31T20:33:47Z",
+   "updated": "2026-12-31T20:33:47Z",
+   "url": "https://www.jpost.com/middle-east/article-920012"
+  },
+  {
+   "key": "184d343e61",
+   "eventId": "184d343e61",
+   "title": "Iran reaffirms commitment to diplomacy as US reportedly weighs renewed strikes",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "State media only",
+    "contestChecked": true,
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-31T20:30:53Z",
+   "updated": "2026-12-31T20:30:53Z",
+   "url": "https://www.aa.com.tr/en/politics/iran-reaffirms-commitment-to-diplomacy-as-us-reportedly-weighs-renewed-strikes/4177484"
+  },
   {
    "key": "4d2d83c649",
    "eventId": "4d2d83c649",
@@ -388,39 +454,6 @@
    "first": "2026-12-31T18:58:12Z",
    "updated": "2026-12-31T18:58:12Z",
    "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1kRGZPcGpFODNZeVhOaE1IU1JKOFJZSmJQWmhiNzItQ1FlVXBLR2VJN3B3Ymp0M2xsSlExbU13dnZWOFA0LW9KaTZZN1dRREI4S2xPSw?oc=5"
-  },
-  {
-   "key": "91a0ed9f44",
-   "eventId": "91a0ed9f44",
-   "title": "Trump says no decision yet on potential resumption of Iran strikes",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "Trump",
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "State media only",
-    "contestChecked": true,
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-31T18:41:19Z",
-   "updated": "2026-12-31T18:41:19Z",
-   "url": "https://www.aa.com.tr/en/americas/trump-says-no-decision-yet-on-potential-resumption-of-iran-strikes/4177403"
   },
   {
    "key": "5ebb2affda",
@@ -956,40 +989,6 @@
    "first": "2026-12-29T07:30:00Z",
    "updated": "2026-12-29T08:45:55Z",
    "url": "https://dohanews.co/qatari-lng-carrier-hit-in-hormuz-days-after-qatars-un-letters-over-al-shamal/"
-  },
-  {
-   "key": "7248b072a8",
-   "eventId": "99f9604411",
-   "title": "Two tankers struck off Oman in single day as Hormuz tensions escalate",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "GB",
-    "OM"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News",
-     "Reuters"
-    ],
-    "outlets": 2,
-    "origins": 1,
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 2 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-28T21:51:53Z",
-   "updated": "2026-12-28T22:33:29Z",
-   "url": "https://gulfnews.com/world/mena/two-tankers-struck-off-oman-in-single-day-as-hormuz-tensions-escalate-1.500798892"
   }
  ]
 }

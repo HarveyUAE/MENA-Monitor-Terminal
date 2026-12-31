@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "days": {
+  "2026-12-31": {
+   "check|openai/gpt-6-luna|openai": {
+    "calls": 1,
+    "in": 1427,
+    "out": 387
+   },
+   "check|openai/gpt-6.1-terra|openai": {
+    "calls": 1,
+    "in": 1433,
+    "out": 359
+   }
+  }
+ },
+ "openaiLastReply": "2026-12-31T20:43:31+00:00",
+ "refusedSince": "2026-12-31T20:43:25+00:00"
+}
