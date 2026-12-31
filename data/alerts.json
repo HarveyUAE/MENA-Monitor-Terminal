@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-31T22:16:25Z",
+ "generated": "2026-12-31T22:31:23Z",
  "alerts": [
   {
    "key": "709bc3ddf4",
@@ -34,39 +34,71 @@
    "url": "https://www.bloomberg.com/news/audio/2026-12-31/stocks-close-lower-on-inflation-fears-oil-jumps-on-iran-risks"
   },
   {
-   "key": "57f3c9bb87",
-   "eventId": "b17217e6e3",
-   "title": "Saudi-led coalition says Yemen's Houthis have begun laying naval mines in southern Red Sea",
-   "theatre": "redsea",
-   "tag": "Politics",
+   "key": "efd517a739",
+   "eventId": "efd517a739",
+   "title": "Ex-Mossad director: Syria’s President Sharaa is someone Israel can make a deal with",
+   "theatre": "lebanon",
+   "tag": "Markets",
    "countries": [
-    "YE",
-    "SA"
+    "IL",
+    "SY"
    ],
-   "severity": 4,
+   "severity": 2,
    "evidence": {
-    "status": "attributed",
-    "newsrooms": 10,
+    "status": "reported",
+    "newsrooms": 1,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Khaleej Times",
-     "The National"
+     "The Times of Israel"
     ],
-    "outlets": 14,
-    "origins": 1,
-    "speaker": "Saudi-led coalition",
-    "independentCount": 10,
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
     "provenance": true,
     "contestChecked": true,
-    "label": "Attributed to Saudi-led coalition, not independently confirmed"
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-31T22:01:25Z",
+   "updated": "2026-12-31T22:01:25Z",
+   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQVVZJNzdQa0ZJbEM3MXhNSkhZV1N0cUVaYXhweldUTzVncmZlcWluUW1EVEhrRVpEZndRUjZkUEpFSWN5RFU4eTVuS1Fua0hhMHhXM3c5cHk2dVRkYy1uWnBoQ2cyaUczWm9iTlV0ZjMzN0dGejMzdnQyV0ZvcS1BR3owQURrcXRoeUE2Y0VBUEJlLTRhaV8wa2FRbEk5S0U0TUVEbjZwdkh6M0Q3ek1HZXNLcUZUNDFlT3VSUHN0Y20tYktnZEE?oc=5"
+  },
+  {
+   "key": "a11c940dcc",
+   "eventId": "a11c940dcc",
+   "title": "Saudi air defenses intercept Houthi cruise missile and drones launched toward Riyadh and western regions",
+   "theatre": "gulf",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 5,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The New Arab",
+     "Saudi Gazette"
+    ],
+    "outlets": 8,
+    "origins": 0,
+    "independentCount": 5,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Reported by 5 newsrooms · unconfirmed"
    },
    "phase": "sustained",
    "reason": "severity",
-   "label": "",
-   "first": "2026-12-31T03:46:53Z",
-   "updated": "2026-12-31T21:58:05Z",
-   "url": "https://www.jpost.com/middle-east/article-919967"
+   "label": "GCC security",
+   "first": "2026-12-31T07:15:00Z",
+   "updated": "2026-12-31T22:00:19Z",
+   "url": "https://saudigazette.com.sa/article/667367/saudi-arabia/saudi-air-defenses-intercept-houthi-cruise-missile-and-drones-launched-toward-riyadh-and-western-regions"
   },
   {
    "key": "c8da348e2b",
@@ -232,75 +264,6 @@
    "url": "https://www.jpost.com/middle-east/article-920012"
   },
   {
-   "key": "4d2d83c649",
-   "eventId": "4d2d83c649",
-   "title": "Palestinian American held by Israel begins hunger strike ahead of military court hearing, wife says",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Jerusalem Post"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "wife",
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-31T20:22:41Z",
-   "updated": "2026-12-31T20:22:41Z",
-   "url": "https://www.jpost.com/middle-east/article-920011"
-  },
-  {
-   "key": "5286169fb3",
-   "eventId": "5286169fb3",
-   "title": "It all depends on Trump: Israel braces for more Iran war, but US deployments show no imminent offensive",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "IR",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Ynetnews"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-31T20:18:14Z",
-   "updated": "2026-12-31T20:18:14Z",
-   "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE54WXpoZkEwa1JTQXAtTkJMSG1uMkd3WEhOcmdTSnQwbGZoYjJlVFVJZWdWZ0VmQjVsSm5yOHhfWF9DUXpQWUNGX2Fpd0RRNE83NlFBZUg2bw?oc=5"
-  },
-  {
    "key": "b87014c5b1",
    "eventId": "b87014c5b1",
    "title": "Iran Strike Risk Pushes Oil Higher, Trump Bans Chinese Autos",
@@ -365,6 +328,41 @@
    "first": "2026-12-31T18:15:55Z",
    "updated": "2026-12-31T18:15:55Z",
    "url": "https://www.jpost.com/middle-east/iran-news/article-919999"
+  },
+  {
+   "key": "57f3c9bb87",
+   "eventId": "b17217e6e3",
+   "title": "Saudi-led coalition says Yemen's Houthis have begun laying naval mines in southern Red Sea",
+   "theatre": "redsea",
+   "tag": "Politics",
+   "countries": [
+    "YE",
+    "SA"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 10,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Khaleej Times",
+     "The National"
+    ],
+    "outlets": 14,
+    "origins": 1,
+    "speaker": "Saudi-led coalition",
+    "independentCount": 10,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to Saudi-led coalition, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-31T03:46:53Z",
+   "updated": "2026-12-31T17:24:31Z",
+   "url": "https://www.jpost.com/middle-east/article-919967"
   },
   {
    "key": "3b59a37294",
@@ -667,39 +665,6 @@
    "first": "2026-12-30T22:30:53Z",
    "updated": "2026-12-30T22:30:53Z",
    "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQOVF1VjB6Skp6NGtCUVhWZ0NkQ3NqZmxVYkNpYUVXb1dGNGUxM1MwcnllcXc1cHRFSkpIbkcyWGtpMkRjc2x2NDh0bEE3NVFYQ1BhYmZ1cVl1LU00cjFjQ1hqS1FRbUxZZTc5NTdvQTlxalRYOEpBdlVLZHdMXzVTUmtCQ2hoaXQtMVlQVGo4Y1lpdEpMR08yeWNfYkNZVnBsa1pWTXpkVHNhWHFzYVQwYmhWZ2JoTFBNcFUyZjln?oc=5"
-  },
-  {
-   "key": "8883ef7f34",
-   "eventId": "8883ef7f34",
-   "title": "Vessel Hit by Unknown Projectile off UAE Coast",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "AE",
-    "GB"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Jordan News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-30T15:00:01Z",
-   "updated": "2026-12-30T15:00:01Z",
-   "url": "https://www.jordannews.jo/Section-20/Middle%20East/Vessel-Hit-by-Unknown-Projectile-off-UAE-Coast-60656"
   },
   {
    "key": "6f3bcc0c81",
