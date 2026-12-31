@@ -65,6 +65,14 @@ html[data-settling][data-boot-view] #mainc::before,html[data-settling] .view.an-
 .sd-route a{display:inline-block;padding-bottom:5px}
 .sd summary:focus-visible{outline:2px solid var(--data)}
 @media(max-width:390px){.sd table{font-size:11px}}
+/* Keep the lower desktop panels compact without clipping rows or reducing touch targets. */
+@media(min-width:1200px) and (pointer:fine){
+  html.term[data-density="compact"] #mainc #todayMore .lw-rows a,
+  html.term[data-density="compact"] #mainc #todayMore #todayBrief .lw-brief li,
+  html.term[data-density="compact"] #mainc #todayMore #todayMkt .today-idx :is(th,td),
+  html.term[data-density="compact"] #mainc #todayMore #lwChanges #todayChanges .chg-row,
+  html.term[data-density="compact"] #mainc #todayMore section[data-lower="next"] #todayNext .tn-list li {padding-block:4px}
+}
 </style>
 <script>(function(){try{var s=localStorage.getItem("color-scheme")||"dark";if(s==="light"||s==="dark"||s==="terminal"){document.querySelector('meta[name="color-scheme"]').content=s==="terminal"?"dark":s;if(s==="terminal")document.documentElement.dataset.skin="terminal";document.documentElement.dataset.theme=s==="terminal"?"dark":s}var dn=localStorage.getItem("menaDensity");if(dn==='"comfy"'||dn==="comfy")delete document.documentElement.dataset.density;}catch(e){}})()</script>
 <script>

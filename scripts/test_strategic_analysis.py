@@ -29,6 +29,15 @@ class Strategy(unittest.TestCase):
         self.assertEqual(rows[-1]["bulletinCredit"], "unresolved")
         self.assertLessEqual(sum(r.get("evidenceRole") == "counted" for r in rows), 1)
 
+    def test_shared_document(self):
+        from unittest.mock import patch
+        rows = [row("Finance ministry outlines a new budget", "Daily"),
+                row("Public expenditure plan released to parliament", "Review")]
+        records = {r["url"]: {"url": "https://example.org/budget"} for r in rows}
+        with patch.object(fetch_feeds.news_index, "curated_records", return_value=records):
+            self.assertEqual(len(fetch_feeds.mark_provenance(rows, rows)), 1)
+            self.assertEqual(sorted(r["evidenceRole"] for r in rows), ["counted", "shared"])
+
     def test_disjoint(self):
         r = row("22 vessels hit in Strait of Hormuz in December, JMIC says")
         self.assertTrue(desk.bulletin(r)[1])

@@ -2435,6 +2435,17 @@ def mark_provenance(members, carrying):
     """Pick one auditable representative per supporting family, retaining all reports."""
     eligible = sorted((r for r in carrying if independent_report(r)), key=grade_rank)
     support = independent_reports(eligible)
+    # A curated source document counts once within a claim. Never join different
+    # events simply because the same document covers them both.
+    if len(support) > 1:
+        records = news_index.curated_records()
+        seen_records = set()
+        for name, row in list(support.items()):
+            record = records.get(news_index.canonical(row.get("url")))
+            if record:
+                if record["url"] in seen_records:
+                    del support[name]
+                seen_records.add(record["url"])
     if members and members[0].get("bulletinKey"):
         named = next((r for r in eligible if r.get("bulletinCredit") == "JMIC"), None)
         support = {"JMIC": named} if named else {}
