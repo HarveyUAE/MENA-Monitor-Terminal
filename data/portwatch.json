@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-31T06:46:29+00:00",
+  "checked": "2026-12-31T07:45:46+00:00",
   "ok": true,
   "crossings": {
     "source": "hormuz.data-tracking.net",
@@ -7,12 +7,12 @@
     "through": "2026-12-30",
     "prior": 162,
     "current": 187,
-    "checked": "2026-12-31T06:46:29+00:00",
+    "checked": "2026-12-31T07:45:46+00:00",
     "day": {
-      "total": 15,
+      "total": 14,
       "inbound": 6,
-      "outbound": 9,
-      "to": "2026-12-31T06:31:17+00:00"
+      "outbound": 8,
+      "to": "2026-12-31T07:31:18+00:00"
     }
   },
   "oilOut": {
@@ -38,6 +38,13 @@
     "prior": 2018246,
     "priorLoadings": 9,
     "ships": [
+      {
+        "name": "ODIN STAR",
+        "flag": "MH",
+        "barrels": 1093270,
+        "left": "2026-12-31",
+        "to": "AE FJR"
+      },
       {
         "name": "PLATA CARRIER",
         "flag": "LR",
@@ -86,13 +93,6 @@
         "barrels": 1099418,
         "left": "2026-12-23",
         "to": "NO SAUDI ISRAEL US C"
-      },
-      {
-        "name": "FRONT CRYSTAL",
-        "flag": "MH",
-        "barrels": 1096118,
-        "left": "2026-12-23",
-        "to": "AEFJR"
       }
     ],
     "usual": 1200000,
