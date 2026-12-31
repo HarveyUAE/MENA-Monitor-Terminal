@@ -1,6 +1,238 @@
 {
- "generated": "2026-12-31T20:46:02Z",
+ "generated": "2026-12-31T21:46:06Z",
  "alerts": [
+  {
+   "key": "69d6eacc50",
+   "eventId": "69d6eacc50",
+   "title": "Iraq arrests 12 in $771 million oil sector corruption probe",
+   "theatre": "iraq",
+   "tag": "Markets",
+   "countries": [
+    "IQ"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "IraqiNews"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-31T21:35:31Z",
+   "updated": "2026-12-31T21:35:31Z",
+   "url": "https://www.iraqinews.com/iraq/iraq-arrests-12-in-771-million-oil-sector-corruption-probe/"
+  },
+  {
+   "key": "d2b664b881",
+   "eventId": "d2b664b881",
+   "title": "UAE fuel prices fall for January",
+   "theatre": "gulf",
+   "tag": "Energy",
+   "countries": [
+    "AE"
+   ],
+   "severity": 1,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The National",
+     "Gulf Business"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 2 newsrooms"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-31T19:58:26Z",
+   "updated": "2026-12-31T21:26:07Z",
+   "url": "https://www.thenationalnews.com/business/energy/2026/12/31/uae-fuel-prices-to-fall-for-january/"
+  },
+  {
+   "key": "5877bd7cf0",
+   "eventId": "5877bd7cf0",
+   "title": "Sudan envoy urges UN action over alleged attacks from Ethiopia",
+   "theatre": "sudan",
+   "tag": "Politics",
+   "countries": [
+    "ET",
+    "SD"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "State media only",
+    "contestChecked": true,
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-31T21:21:11Z",
+   "updated": "2026-12-31T21:21:11Z",
+   "url": "https://www.aa.com.tr/en/africa/sudan-envoy-urges-un-action-over-alleged-attacks-from-ethiopia/4177534"
+  },
+  {
+   "key": "b7c3f59675",
+   "eventId": "b7c3f59675",
+   "title": "Qatari emir, Trump discuss efforts to prevent widening of regional conflict, statement says",
+   "theatre": "gulf",
+   "tag": "Politics",
+   "countries": [
+    "QA",
+    "US"
+   ],
+   "severity": 1,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Jerusalem Post"
+    ],
+    "outlets": 3,
+    "origins": 0,
+    "speaker": "statement",
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-31T20:46:46Z",
+   "updated": "2026-12-31T21:10:50Z",
+   "url": "https://www.jpost.com/middle-east/article-920014"
+  },
+  {
+   "key": "57f3c9bb87",
+   "eventId": "b17217e6e3",
+   "title": "Saudi-led coalition says Yemen's Houthis have begun laying naval mines in southern Red Sea",
+   "theatre": "redsea",
+   "tag": "Politics",
+   "countries": [
+    "YE",
+    "SA"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 10,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Khaleej Times",
+     "The National"
+    ],
+    "outlets": 14,
+    "origins": 1,
+    "speaker": "Saudi-led coalition",
+    "independentCount": 10,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to Saudi-led coalition, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-31T03:46:53Z",
+   "updated": "2026-12-31T21:01:01Z",
+   "url": "https://www.jpost.com/middle-east/article-919967"
+  },
+  {
+   "key": "3c39119a9c",
+   "eventId": "66e65e49a8",
+   "title": "Trump says he was briefed on Israeli intelligence that Cuban drones could target Florida estate, NBC reports",
+   "theatre": "levant",
+   "tag": "Other",
+   "countries": [
+    "IL",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Reuters",
+     "Ynetnews"
+    ],
+    "outlets": 3,
+    "origins": 1,
+    "speaker": "NBC",
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to NBC, not independently confirmed"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-31T19:52:30Z",
+   "updated": "2026-12-31T20:47:47Z",
+   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNU245UlRROTFkcXZIeHJJWEFCSGx3Mi1tY0pCcHB1UFkySTB0TWhMVGtmUkVOZkhWcFRfenVKME5HNExuWXMwWjljUjQ4YjMzRDh2R1daUVB1eS05SVlGWlVyald4V29JT29rV3Y2WDJSNVZwN3FVRzNWRzJ5TWlsMjMyUVpfcUJOYkdRS1BISmhKX2ljQlNOQ2FCZENTRE1TelpfMXJCeGVFcG1iTDFxeWNTTEZKc2lQWHhxbmJCd0V0dnJVa0E?oc=5"
+  },
+  {
+   "key": "d6df726540",
+   "eventId": "d6df726540",
+   "title": "Dozens of young protesters rally against Israeli government in Jerusalem",
+   "theatre": "levant",
+   "tag": "Politics",
+   "countries": [
+    "IL"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "State media only",
+    "contestChecked": true,
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-31T20:43:10Z",
+   "updated": "2026-12-31T20:43:10Z",
+   "url": "https://www.aa.com.tr/en/middle-east/dozens-of-young-protesters-rally-against-israeli-government-in-jerusalem/4177493"
+  },
   {
    "key": "3e08a0d76c",
    "eventId": "3e08a0d76c",
@@ -137,38 +369,6 @@
    "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE54WXpoZkEwa1JTQXAtTkJMSG1uMkd3WEhOcmdTSnQwbGZoYjJlVFVJZWdWZ0VmQjVsSm5yOHhfWF9DUXpQWUNGX2Fpd0RRNE83NlFBZUg2bw?oc=5"
   },
   {
-   "key": "1d3e4701eb",
-   "eventId": "1d3e4701eb",
-   "title": "Israeli occupiers injure 2 Palestinians in attack near Nablus in West Bank",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "State media only",
-    "contestChecked": true,
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-31T20:10:57Z",
-   "updated": "2026-12-31T20:10:57Z",
-   "url": "https://www.aa.com.tr/en/middle-east/israeli-occupiers-injure-2-palestinians-in-attack-near-nablus-in-west-bank/4177469"
-  },
-  {
    "key": "b87014c5b1",
    "eventId": "b87014c5b1",
    "title": "Iran Strike Risk Pushes Oil Higher, Trump Bans Chinese Autos",
@@ -201,35 +401,6 @@
    "first": "2026-12-31T18:11:52Z",
    "updated": "2026-12-31T20:02:52Z",
    "url": "https://www.bloomberg.com/news/audio/2026-12-31/iran-strike-risk-pushes-oil-higher-trump-bans-chinese-autos"
-  },
-  {
-   "key": "aaea3ed5ed",
-   "eventId": "aaea3ed5ed",
-   "title": "Brent crude surges over 48% in volatile 2026",
-   "theatre": "gulf",
-   "tag": "Energy",
-   "countries": [],
-   "severity": 2,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "State media only",
-    "contestChecked": true,
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-31T19:53:26Z",
-   "updated": "2026-12-31T19:53:26Z",
-   "url": "https://www.aa.com.tr/en/economy/brent-crude-surges-over-48-in-volatile-2026/4177454"
   },
   {
    "key": "a5c4e0216c",
@@ -296,166 +467,6 @@
    "url": "https://libyareview.com/70676/opec-libya-holds-africas-largest-oil-reserves/"
   },
   {
-   "key": "bede7a2963",
-   "eventId": "5577e3a926",
-   "title": "Palestinian woman killed, 9 injured in Israeli strike on Gaza displacement camp",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "State media only",
-    "contestChecked": true,
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-31T19:20:32Z",
-   "updated": "2026-12-31T19:20:32Z",
-   "url": "https://www.aa.com.tr/en/middle-east/palestinian-woman-killed-9-injured-in-israeli-strike-on-gaza-displacement-camp/4177431"
-  },
-  {
-   "key": "485e8cd67c",
-   "eventId": "485e8cd67c",
-   "title": "Iraq seizes more than 3 tons of drugs, arrests 14,000 suspects in 2026",
-   "theatre": "iraq",
-   "tag": "Other",
-   "countries": [
-    "IQ"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Shafaq News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-31T19:08:29Z",
-   "updated": "2026-12-31T19:08:29Z",
-   "url": "https://shafaq.com/en/Security/Iraq-seizes-more-than-3-tons-of-drugs-arrests-14-000-suspects-in-2026"
-  },
-  {
-   "key": "db17b1d7cd",
-   "eventId": "db17b1d7cd",
-   "title": "Houthi-Appointed District Director Waheed Al-Khadr Killed in Missile Strike South of Yemen’s Taiz",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "YE"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Yemen Online"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-31T19:04:15Z",
-   "updated": "2026-12-31T19:04:15Z",
-   "url": "https://yemenonline.info/special-reports/15118"
-  },
-  {
-   "key": "f78a918b11",
-   "eventId": "f78a918b11",
-   "title": "UK Supreme Court to rule on Palestine Action ban on 6 January",
-   "theatre": "levant",
-   "tag": "Politics",
-   "countries": [
-    "GB",
-    "PS"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "Partisan media only",
-    "contestChecked": true,
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-31T18:59:14Z",
-   "updated": "2026-12-31T18:59:14Z",
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/uk-supreme-court-rule-palestine-action-ban-6-january"
-  },
-  {
-   "key": "f5d210334e",
-   "eventId": "f5d210334e",
-   "title": "Motorcyclist killed in accident in Gaza border area",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "PS"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Ynetnews"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-31T18:58:12Z",
-   "updated": "2026-12-31T18:58:12Z",
-   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1kRGZPcGpFODNZeVhOaE1IU1JKOFJZSmJQWmhiNzItQ1FlVXBLR2VJN3B3Ymp0M2xsSlExbU13dnZWOFA0LW9KaTZZN1dRREI4S2xPSw?oc=5"
-  },
-  {
    "key": "5ebb2affda",
    "eventId": "5ebb2affda",
    "title": "Forbidden to mourn: Iran's crackdown on families of the January massacre victims",
@@ -486,41 +497,6 @@
    "first": "2026-12-31T18:15:55Z",
    "updated": "2026-12-31T18:15:55Z",
    "url": "https://www.jpost.com/middle-east/iran-news/article-919999"
-  },
-  {
-   "key": "32a51859a2",
-   "eventId": "b17217e6e3",
-   "title": "Saudi-led coalition says Yemen's Houthis have begun laying naval mines in southern Red Sea",
-   "theatre": "redsea",
-   "tag": "Politics",
-   "countries": [
-    "YE",
-    "SA"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 9,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The National",
-     "Asharq Al-Awsat"
-    ],
-    "outlets": 12,
-    "origins": 1,
-    "speaker": "Saudi-led coalition",
-    "independentCount": 9,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to Saudi-led coalition, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-31T03:47:00Z",
-   "updated": "2026-12-31T17:24:31Z",
-   "url": "https://www.jpost.com/middle-east/article-919967"
   },
   {
    "key": "3b59a37294",
@@ -623,39 +599,6 @@
    "first": "2026-12-31T14:18:16Z",
    "updated": "2026-12-31T15:08:28Z",
    "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9qMjlDbXRBNGtjSXdIdUFaZnFHd2dBNjJUUjcxTHplRExtdkpRdFB6QkRNY1ZEZlVWaC1nZ2RHbTJyamsyUDR0ZUdmMjBTRkVITkNVN0JQM1h2TFdLV1ZWbndMOVY4aGUxYVVBOGhPOHFoOXFTYlE?oc=5"
-  },
-  {
-   "key": "1a6f6e0b5e",
-   "eventId": "44fd2d30ee",
-   "title": "Dozens killed after tour bus plunges down slope in Turkiye",
-   "theatre": "turkey",
-   "tag": "Conflict",
-   "countries": [
-    "TR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al Jazeera English",
-     "News of Bahrain"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 2 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-31T08:30:17Z",
-   "updated": "2026-12-31T13:56:49Z",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/31/dozens-killed-after-tour-bus-plunges-down-slope-in-turkiye?traffic_source=rss"
   },
   {
    "key": "78e391932c",
@@ -791,7 +734,7 @@
    "url": "https://www.jordannews.jo/Section-20/Middle%20East/Iran-Says-13-Oil-Tankers-Caught-Fire-After-Hitting-Sea-Mines-60683"
   },
   {
-   "key": "3e7c6532fc",
+   "key": "e1f5738554",
    "eventId": "3e7c6532fc",
    "title": "Iran says 13 ships hit mines near Hormuz over past two nights",
    "theatre": "hormuz",
@@ -806,9 +749,9 @@
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Arab News"
+     "L'Orient Today"
     ],
-    "outlets": 2,
+    "outlets": 1,
     "origins": 0,
     "speaker": "Iran",
     "independentCount": 1,
@@ -819,9 +762,43 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "Shipping and energy",
-   "first": "2026-12-31T08:12:21Z",
+   "first": "2026-12-31T08:19:11Z",
    "updated": "2026-12-31T08:19:11Z",
-   "url": "https://www.arabnews.com/middle-east/iran-says-13-ships-hit-mines-near-hormuz-over-past-two-nights-3018371"
+   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPbXMzUnhsaURnclB1Z0d6UGpoblNPWDlSM3QycUtFNXNfQlAtOFpSMVVaVy1uVWh6VnlrSHdwNDExMXVqTFVHWTVFNVFYMUdFcUV0ZkhSdmJSWlU2T2RfQUhjSEtjbE12M2R2dkhFNXd3OFVsQzZaUEpVRGRiOWJjdVJuN2FTOE92bmtHNVh4dDBuM1RGdklFeGhwS3BHcXZQdjZiaVAzX05zYjBVY2V6UWJqSmI?oc=5"
+  },
+  {
+   "key": "fbc02edfe7",
+   "eventId": "fbc02edfe7",
+   "title": "Houthis say they attacked four Saudi sites after tanker struck at Aramco refinery",
+   "theatre": "gulf",
+   "tag": "Energy",
+   "countries": [
+    "SA",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Reuters"
+    ],
+    "outlets": 1,
+    "origins": 1,
+    "speaker": "Houthis",
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-30T22:30:53Z",
+   "updated": "2026-12-30T22:30:53Z",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQOVF1VjB6Skp6NGtCUVhWZ0NkQ3NqZmxVYkNpYUVXb1dGNGUxM1MwcnllcXc1cHRFSkpIbkcyWGtpMkRjc2x2NDh0bEE3NVFYQ1BhYmZ1cVl1LU00cjFjQ1hqS1FRbUxZZTc5NTdvQTlxalRYOEpBdlVLZHdMXzVTUmtCQ2hoaXQtMVlQVGo4Y1lpdEpMR08yeWNfYkNZVnBsa1pWTXpkVHNhWHFzYVQwYmhWZ2JoTFBNcFUyZjln?oc=5"
   },
   {
    "key": "8883ef7f34",
@@ -989,6 +966,40 @@
    "first": "2026-12-29T07:30:00Z",
    "updated": "2026-12-29T08:45:55Z",
    "url": "https://dohanews.co/qatari-lng-carrier-hit-in-hormuz-days-after-qatars-un-letters-over-al-shamal/"
+  },
+  {
+   "key": "7248b072a8",
+   "eventId": "99f9604411",
+   "title": "Two tankers struck off Oman in single day as Hormuz tensions escalate",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "GB",
+    "OM"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News",
+     "Reuters"
+    ],
+    "outlets": 2,
+    "origins": 1,
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 2 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-28T21:51:53Z",
+   "updated": "2026-12-28T22:33:29Z",
+   "url": "https://gulfnews.com/world/mena/two-tankers-struck-off-oman-in-single-day-as-hormuz-tensions-escalate-1.500798892"
   }
  ]
 }
