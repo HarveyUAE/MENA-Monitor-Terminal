@@ -1,6 +1,106 @@
 {
- "generated": "2026-12-31T15:01:08Z",
+ "generated": "2026-12-31T15:16:21Z",
  "alerts": [
+  {
+   "key": "89ff7f8683",
+   "eventId": "89ff7f8683",
+   "title": "Iraqi factions agreed only to negotiations, source says",
+   "theatre": "iraq",
+   "tag": "Negotiations",
+   "countries": [
+    "IQ",
+    "IR"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Shafaq News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "An unnamed source",
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-31T15:12:33Z",
+   "updated": "2026-12-31T15:12:33Z",
+   "url": "https://shafaq.com/en/Iraq/Iraqi-factions-agreed-only-to-negotiations-source-says"
+  },
+  {
+   "key": "c58cce0aa8",
+   "eventId": "c58cce0aa8",
+   "title": "22 vessels struck in Strait of Hormuz in December: JMIC",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "Partisan or state media only",
+    "contestChecked": true,
+    "label": "Unverified claim · Partisan or state media only"
+   },
+   "phase": "developing",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-31T14:18:16Z",
+   "updated": "2026-12-31T15:08:28Z",
+   "url": "https://en.mehrnews.com/news/250508/22-vessels-struck-in-Strait-of-Hormuz-in-December-JMIC"
+  },
+  {
+   "key": "ce5d3a4c8f",
+   "eventId": "4b0035776c",
+   "title": "Saudi-led coalition says Yemen's Houthis have begun laying naval mines in southern Red Sea",
+   "theatre": "redsea",
+   "tag": "Politics",
+   "countries": [
+    "YE",
+    "SA"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 7,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The National",
+     "The Jerusalem Post"
+    ],
+    "outlets": 8,
+    "origins": 0,
+    "speaker": "Saudi-led coalition",
+    "independentCount": 7,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to Saudi-led coalition, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-31T03:47:00Z",
+   "updated": "2026-12-31T15:04:30Z",
+   "url": "https://www.jpost.com/middle-east/article-919967"
+  },
   {
    "key": "9ce414cde2",
    "eventId": "9ce414cde2",
@@ -99,70 +199,6 @@
    "first": "2026-12-31T14:37:15Z",
    "updated": "2026-12-31T14:37:15Z",
    "url": "https://shafaq.com/en/Middle-East/UN-Gaza-attacks-may-amount-to-war-crimes"
-  },
-  {
-   "key": "c911748517",
-   "eventId": "4b0035776c",
-   "title": "Saudi-led coalition says Yemen's Houthis have begun laying naval mines in southern Red Sea",
-   "theatre": "redsea",
-   "tag": "Politics",
-   "countries": [
-    "YE",
-    "SA"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 5,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Khaleej Times",
-     "The Jerusalem Post"
-    ],
-    "outlets": 6,
-    "origins": 0,
-    "speaker": "Saudi-led coalition",
-    "independentCount": 5,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to Saudi-led coalition, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-31T03:46:53Z",
-   "updated": "2026-12-31T14:31:01Z",
-   "url": "https://www.jpost.com/middle-east/article-919967"
-  },
-  {
-   "key": "c58cce0aa8",
-   "eventId": "c58cce0aa8",
-   "title": "At least 22 vessels hit in Strait of Hormuz attacks since December began",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "Partisan media only",
-    "contestChecked": true,
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "breaking",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-31T14:18:16Z",
-   "updated": "2026-12-31T14:18:16Z",
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/least-22-vessels-hit-strait-hormuz-attacks-december-began"
   },
   {
    "key": "85046390ee",
@@ -296,37 +332,6 @@
    "url": "https://www.newarab.com/news/israeli-forces-injure-civilian-abduct-two-others-syria"
   },
   {
-   "key": "e54cf50ecf",
-   "eventId": "e54cf50ecf",
-   "title": "Türkiye attracts $9.3B in foreign direct investment in first 10 months of 2026",
-   "theatre": "turkey",
-   "tag": "Markets",
-   "countries": [
-    "TR"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "State media only",
-    "contestChecked": true,
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-31T13:42:52Z",
-   "updated": "2026-12-31T13:42:52Z",
-   "url": "https://www.aa.com.tr/en/economy/turkiye-attracts-93b-in-foreign-direct-investment-in-first-10-months-of-2026/4177130"
-  },
-  {
    "key": "421e057399",
    "eventId": "421e057399",
    "title": "Palestinian-American goes on hunger strike in Israeli detention",
@@ -359,38 +364,6 @@
    "first": "2026-12-31T13:24:24Z",
    "updated": "2026-12-31T13:24:24Z",
    "url": "https://www.theguardian.com/world/2026/dec/31/palestinian-american-goes-on-hunger-strike-in-israeli-detention"
-  },
-  {
-   "key": "b57f3ab609",
-   "eventId": "b57f3ab609",
-   "title": "Senior ISIS terrorist group leader arrested in southern Syria",
-   "theatre": "lebanon",
-   "tag": "Politics",
-   "countries": [
-    "IQ",
-    "SY"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "State media only",
-    "contestChecked": true,
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-31T13:05:01Z",
-   "updated": "2026-12-31T13:05:01Z",
-   "url": "https://www.aa.com.tr/en/middle-east/senior-isis-terrorist-group-leader-arrested-in-southern-syria/4177084"
   },
   {
    "key": "c5304776c5",
@@ -791,39 +764,6 @@
    "url": "https://gulfnews.com/world/gulf/saudi/explosion-heard-in-saudi-capital-after-aerial-threat-alert-1.500801111"
   },
   {
-   "key": "d61acc28fa",
-   "eventId": "d61acc28fa",
-   "title": "Iran releases AI video depicting Trump's assassination",
-   "theatre": "iran",
-   "tag": "Other",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Ynetnews"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-31T02:38:38Z",
-   "updated": "2026-12-31T02:38:38Z",
-   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBHMkNId3VZWXlpVW43S3JjRThQSS1naFJaTk1vcW1abjdVdFEwalhTS01oYi1LRE90YzJiZ2RMbFBCcmpGdGM2czJuUzg3WkxMcjZKRVFB?oc=5"
-  },
-  {
    "key": "fa2f1e07ca",
    "eventId": "934d00b317",
    "title": "Houthis say they attacked four Saudi sites after tanker struck at Aramco refinery",
@@ -925,40 +865,6 @@
    "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQRmFEMGY0NXhyNlE4T01TeGlvZUNHbXFKeFdBZVJMMUs2Z1pOZ19tMjJHOXByU2NSeFFLX1AwVDhjLTB4elVxd2Zqc3BwUFRvZTBxbEtvdlVtSWVraXRoeUhsdXBSeGszWUtWUVJYS01nOFcwUTczS2RWSTNhOS1FdVlOOXZuZGlyUzA2ZndsOVdfb2UzNTVaNl83N1M4ekkwMzRGY3l1ZFU?oc=5"
   },
   {
-   "key": "8883ef7f34",
-   "eventId": "8883ef7f34",
-   "title": "Vessel Hit by Unknown Projectile off UAE Coast",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "AE",
-    "GB"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Jordan News",
-     "Ahram Online"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Reported by 2 newsrooms · unconfirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-30T15:00:01Z",
-   "updated": "2026-12-30T19:24:41Z",
-   "url": "https://www.jordannews.jo/Section-20/Middle%20East/Vessel-Hit-by-Unknown-Projectile-off-UAE-Coast-60656"
-  },
-  {
    "key": "7a5afc010a",
    "eventId": "7a5afc010a",
    "title": "Indian Crew Refuses to Rejoin Sanctioned Tanker in Yemen After Saudi Attack",
@@ -991,6 +897,105 @@
    "first": "2026-12-30T18:59:23Z",
    "updated": "2026-12-30T18:59:23Z",
    "url": "https://maritime-executive.com/article/indian-crew-refuses-to-rejoin-sanctioned-tanker-in-yemen-after-saudi-attack"
+  },
+  {
+   "key": "8883ef7f34",
+   "eventId": "8883ef7f34",
+   "title": "Vessel Hit by Unknown Projectile off UAE Coast",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "AE",
+    "GB"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Jordan News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-30T15:00:01Z",
+   "updated": "2026-12-30T15:00:01Z",
+   "url": "https://www.jordannews.jo/Section-20/Middle%20East/Vessel-Hit-by-Unknown-Projectile-off-UAE-Coast-60656"
+  },
+  {
+   "key": "6f3bcc0c81",
+   "eventId": "6f3bcc0c81",
+   "title": "UKMTO #281 · Attack · Gulf of Oman",
+   "theatre": "hormuz",
+   "tag": "Conflict",
+   "countries": [
+    "AE",
+    "GB"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 0,
+    "partisanOnly": false,
+    "official": true,
+    "confirmers": [
+     "UKMTO"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Official record"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-30T09:00:18Z",
+   "updated": "2026-12-30T09:00:18Z",
+   "url": "https://www.ukmto.org/recent-incidents?incident=925fe33c-41ff-46c9-b8c1-16503faf7006"
+  },
+  {
+   "key": "2552cd61ac",
+   "eventId": "2552cd61ac",
+   "title": "UKMTO #280 · Attack · Southern Red Sea",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "GB",
+    "SA"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 0,
+    "partisanOnly": false,
+    "official": true,
+    "confirmers": [
+     "UKMTO"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Official record"
+   },
+   "phase": "sustained",
+   "reason": "material",
+   "label": "GCC security",
+   "first": "2026-12-30T03:32:29Z",
+   "updated": "2026-12-30T03:32:29Z",
+   "url": "https://www.ukmto.org/recent-incidents?incident=da30f879-b416-421c-9d91-7b6b1043a2f4"
   }
  ]
 }
