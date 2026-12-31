@@ -1,6 +1,176 @@
 {
- "generated": "2026-12-31T09:46:05Z",
+ "generated": "2026-12-31T10:01:02Z",
  "alerts": [
+  {
+   "key": "e601f97a86",
+   "eventId": "e601f97a86",
+   "title": "23 dead as tour bus plunges off road in eastern Turkiye",
+   "theatre": "turkey",
+   "tag": "Conflict",
+   "countries": [
+    "TR",
+    "AE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 5,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Arab News",
+     "Gulf News"
+    ],
+    "outlets": 5,
+    "origins": 0,
+    "independentCount": 5,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 5 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-31T05:54:00Z",
+   "updated": "2026-12-31T09:55:31Z",
+   "url": "https://www.arabnews.com/middle-east/23-dead-as-tour-bus-plunges-off-road-in-eastern-turkiye-3018369"
+  },
+  {
+   "key": "42ff6d579b",
+   "eventId": "42ff6d579b",
+   "title": "‘We won't be caught by surprise’: Israeli cities open bomb shelters amid Iran war fears",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "IR"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Ynetnews"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-31T09:55:09Z",
+   "updated": "2026-12-31T09:55:09Z",
+   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE53YzlZOU8td01EVUNEdVI5bktna1ZNWm9EZmxFcVljejRsdERPTThmdXRTQzhud2tQek56cl95azdsemlaalJPaWhLZkM5dmVUWGRGWFBR?oc=5"
+  },
+  {
+   "key": "fd7d924d11",
+   "eventId": "fd7d924d11",
+   "title": "Oil Prices Surge More Than 4% on Fears of Renewed US-Iran War",
+   "theatre": "iran",
+   "tag": "Energy",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Jordan News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-31T09:54:51Z",
+   "updated": "2026-12-31T09:54:51Z",
+   "url": "https://www.jordannews.jo/Section-112/Economy/Oil-Prices-Surge-More-Than-4-on-Fears-of-Renewed-US-Iran-War-60674"
+  },
+  {
+   "key": "0203a5cd3b",
+   "eventId": "0203a5cd3b",
+   "title": "Iran says new US attack would threaten the whole region",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Arab News",
+     "Reuters"
+    ],
+    "outlets": 3,
+    "origins": 1,
+    "speaker": "Iran",
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to Iran, not independently confirmed"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-31T08:56:18Z",
+   "updated": "2026-12-31T09:46:30Z",
+   "url": "https://www.arabnews.com/middle-east/iran-says-new-us-attack-would-threaten-the-whole-region-3018387"
+  },
+  {
+   "key": "39efb7565d",
+   "eventId": "39efb7565d",
+   "title": "Turkey says US must lift sanctions, restrictions after removal of S-400 systems",
+   "theatre": "turkey",
+   "tag": "Sanctions",
+   "countries": [
+    "RU",
+    "TR",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Reuters"
+    ],
+    "outlets": 1,
+    "origins": 1,
+    "speaker": "Turkey",
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-31T09:46:30Z",
+   "updated": "2026-12-31T09:46:30Z",
+   "url": "https://www.al-monitor.com/originals/2026/12/turkey-says-us-must-lift-sanctions-restrictions-after-removal-s-400-systems"
+  },
   {
    "key": "d793a0c800",
    "eventId": "d793a0c800",
@@ -35,41 +205,41 @@
    "url": "https://www.bloomberg.com/news/articles/2026-12-31/israel-convenes-security-cabinet-amid-risk-of-fresh-iran-strikes"
   },
   {
-   "key": "0203a5cd3b",
-   "eventId": "0203a5cd3b",
-   "title": "Iran says new US attack would threaten the whole region",
+   "key": "eb36b0f141",
+   "eventId": "0de9d3212a",
+   "title": "Oil prices spike after reports Trump considering new strikes on Iran",
    "theatre": "iran",
    "tag": "Conflict",
    "countries": [
     "IR",
     "US"
    ],
-   "severity": 3,
+   "severity": 4,
    "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
+    "status": "confirmed",
+    "newsrooms": 5,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Arab News"
+     "Al Jazeera English",
+     "Reuters"
     ],
-    "outlets": 2,
-    "origins": 0,
-    "speaker": "Iran",
-    "independentCount": 1,
+    "outlets": 6,
+    "origins": 1,
+    "independentCount": 5,
     "provenance": true,
     "contestChecked": true,
-    "label": "One eligible newsroom"
+    "label": "Corroborated by 5 newsrooms"
    },
-   "phase": "developing",
-   "reason": "developing",
+   "phase": "sustained",
+   "reason": "severity",
    "label": "",
-   "first": "2026-12-31T08:56:18Z",
-   "updated": "2026-12-31T09:14:03Z",
-   "url": "https://www.arabnews.com/middle-east/iran-says-new-us-attack-would-threaten-the-whole-region-3018387"
+   "first": "2026-12-30T21:20:30Z",
+   "updated": "2026-12-31T08:55:57Z",
+   "url": "https://www.aljazeera.com/economy/2026/12/31/oil-prices-spike-after-reports-trump-considering-new-strikes-on-iran?traffic_source=rss"
   },
   {
-   "key": "49022df74d",
+   "key": "bdfc6f5e80",
    "eventId": "49022df74d",
    "title": "Trump Weighs Fresh Round of Major Strikes on Iran, NYT Says",
    "theatre": "iran",
@@ -82,17 +252,17 @@
    "severity": 4,
    "evidence": {
     "status": "attributed",
-    "newsrooms": 7,
+    "newsrooms": 5,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Bloomberg",
      "Al Jazeera English"
     ],
-    "outlets": 10,
+    "outlets": 7,
     "origins": 1,
     "speaker": "NYT",
-    "independentCount": 7,
+    "independentCount": 5,
     "provenance": true,
     "contestChecked": true,
     "label": "Attributed to NYT, not independently confirmed"
@@ -100,42 +270,9 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-30T20:33:07Z",
-   "updated": "2026-12-31T08:55:57Z",
+   "first": "2026-12-31T00:00:00Z",
+   "updated": "2026-12-31T08:52:00Z",
    "url": "https://www.bloomberg.com/news/articles/2026-12-31/trump-weighs-fresh-round-of-major-strikes-on-iran-nyt-says"
-  },
-  {
-   "key": "5c7039eef7",
-   "eventId": "5c7039eef7",
-   "title": "Fresh off Cuba attack, Trump convenes Cabinet officials as he seriously mulls new Iran strikes",
-   "theatre": "hormuz",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Egypt Independent"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-31T08:15:16Z",
-   "updated": "2026-12-31T08:52:15Z",
-   "url": "https://www.egyptindependent.com/fresh-off-cuba-attack-trump-convenes-cabinet-officials-as-he-seriously-mulls-new-iran-strikes/"
   },
   {
    "key": "19f65ede70",
@@ -171,40 +308,6 @@
    "url": "https://www.ft.com/content/8926a9f4-670c-436a-afd2-c8eab8d94893"
   },
   {
-   "key": "eb36b0f141",
-   "eventId": "0de9d3212a",
-   "title": "Oil prices spike after reports Trump considering new strikes on Iran",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 4,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al Jazeera English",
-     "Reuters"
-    ],
-    "outlets": 5,
-    "origins": 1,
-    "independentCount": 4,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 4 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-30T21:20:30Z",
-   "updated": "2026-12-31T08:39:21Z",
-   "url": "https://www.aljazeera.com/economy/2026/12/31/oil-prices-spike-after-reports-trump-considering-new-strikes-on-iran?traffic_source=rss"
-  },
-  {
    "key": "1a4473926a",
    "eventId": "1a4473926a",
    "title": "Israeli forces arrest 42 Palestinians in occupied West Bank",
@@ -236,40 +339,6 @@
    "first": "2026-12-31T08:38:24Z",
    "updated": "2026-12-31T08:38:24Z",
    "url": "https://www.aa.com.tr/en/middle-east/israeli-forces-arrest-42-palestinians-in-occupied-west-bank-/4176660"
-  },
-  {
-   "key": "e601f97a86",
-   "eventId": "e601f97a86",
-   "title": "23 dead as tour bus plunges off road in eastern Turkiye",
-   "theatre": "turkey",
-   "tag": "Conflict",
-   "countries": [
-    "TR",
-    "AE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 4,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Arab News",
-     "Gulf News"
-    ],
-    "outlets": 4,
-    "origins": 0,
-    "independentCount": 4,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 4 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-31T05:54:00Z",
-   "updated": "2026-12-31T08:30:17Z",
-   "url": "https://www.arabnews.com/middle-east/23-dead-as-tour-bus-plunges-off-road-in-eastern-turkiye-3018369"
   },
   {
    "key": "3e7c6532fc",
@@ -402,37 +471,6 @@
    "url": "https://en.africanmanager.com/renewed-confidence-foreign-investment-inflows-into-tunisia-rise-15-8-in-2026/"
   },
   {
-   "key": "5b328282e8",
-   "eventId": "5b328282e8",
-   "title": "Iran rations psychiatric drugs and firms cut production as war trauma mounts",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "Partisan media only",
-    "contestChecked": true,
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-31T08:00:21Z",
-   "updated": "2026-12-31T08:00:21Z",
-   "url": "https://www.iranintl.com/en/202612314484"
-  },
-  {
    "key": "b08d115b8c",
    "eventId": "f2f0a9cd8c",
    "title": "Iran: Fire breaks out in 7 tankers after colliding with naval mines in the Strait of Hormuz",
@@ -465,73 +503,6 @@
    "first": "2026-12-31T06:37:19Z",
    "updated": "2026-12-31T07:58:24Z",
    "url": "https://www.arabnews.com/middle-east/iran-fire-breaks-out-in-7-tankers-after-colliding-with-naval-mines-in-the-strait-of-hormuz-3018371"
-  },
-  {
-   "key": "af0c4261a7",
-   "eventId": "af0c4261a7",
-   "title": "Trump Signs 15-Year Ban on Vehicles Linked to China, Russia, Iran",
-   "theatre": "iran",
-   "tag": "Politics",
-   "countries": [
-    "CN",
-    "IR",
-    "RU",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Arab Times"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-31T07:51:00Z",
-   "updated": "2026-12-31T07:51:00Z",
-   "url": "https://www.arabtimesonline.com/news/trump-signs-15-year-ban-on-vehicles-linked-to-china-russia-iran/"
-  },
-  {
-   "key": "6e5e14db74",
-   "eventId": "261d35a92e",
-   "title": "Yemen’s foreign minister calls for urgent international action to break the siege of Taiz",
-   "theatre": "redsea",
-   "tag": "Politics",
-   "countries": [
-    "YE"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Arab News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-31T07:48:52Z",
-   "updated": "2026-12-31T07:48:52Z",
-   "url": "https://www.arabnews.com/middle-east/yemens-foreign-minister-calls-for-urgent-international-action-to-break-the-siege-of-taiz-3018381"
   },
   {
    "key": "93653befd4",
@@ -1002,6 +973,41 @@
    "first": "2026-12-30T19:24:00Z",
    "updated": "2026-12-30T19:28:51Z",
    "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBGNXJLaWxIZFNlcUc2Q3ZJanBLUS1GVVQyb2gzSTRNbk5TV2FtbmRaRU9rUFloM093SHRSVkZ0azF1LW5rbk9MckNMaWRfYVZ1WGpUWWtzazlVaGdtX3hfUmVRUTlqZ3NVLVhFYUd4OXFjX0tmVVhGWFR6aDczR1E?oc=5"
+  },
+  {
+   "key": "2252599260",
+   "eventId": "b588991e13",
+   "title": "Vehicle Carrier Ablaze After Attack Off UAE Coast",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "AE",
+    "GB",
+    "OM"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "gCaptain",
+     "Jordan News"
+    ],
+    "outlets": 3,
+    "origins": 0,
+    "independentCount": 3,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 3 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-30T15:00:01Z",
+   "updated": "2026-12-30T19:24:41Z",
+   "url": "https://gcaptain.com/vehicle-carrier-ablaze-after-attack-off-uae-coast/"
   }
  ]
 }
