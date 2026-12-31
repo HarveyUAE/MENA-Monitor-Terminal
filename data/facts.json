@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-31T05:30:41Z",
+ "generatedAt": "2026-12-31T09:30:40Z",
  "model": "openai/gpt-6.1-terra",
  "facts": [
   {
@@ -10,7 +10,7 @@
    "status": "disputed",
    "firm": true,
    "since": "2026-12-31T01:30:40Z",
-   "now": "On 30 December, Sudan said it gave the UN evidence that Ethiopia allowed attacks from its territory. Ethiopia denied an RSF attack came from Ethiopia. Sudan had closed the Galabat crossing by 28 December.",
+   "now": "Sudan told the UN on 30 December that Ethiopia allowed attacks from its territory; Ethiopia denied the RSF had launched an attack from Ethiopia. Sudan had closed the Galabat crossing by 28 December.",
    "before": "",
    "changedAt": "2026-12-30T21:48:32Z",
    "refs": [
@@ -58,6 +58,100 @@
    ]
   },
   {
+   "id": "36ade0a7",
+   "theatre": "hormuz",
+   "topic": "Hormuz mine claims",
+   "status": "claimed",
+   "firm": true,
+   "since": "2026-12-31T09:30:40Z",
+   "now": "Iran said 13 ships hit mines near Hormuz over two nights; its army said seven tankers caught fire after hitting mines there since late 30 December, Iranian state media reported on 31 December.",
+   "before": "",
+   "changedAt": "2026-12-31T08:19:11Z",
+   "refs": [
+    {
+     "title": "Iran says 13 ships hit mines near Hormuz over past two nights",
+     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPbXMzUnhsaURnclB1Z0d6UGpoblNPWDlSM3QycUtFNXNfQlAtOFpSMVVaVy1uVWh6VnlrSHdwNDExMXVqTFVHWTVFNVFYMUdFcUV0ZkhSdmJSWlU2T2RfQUhjSEtjbE12M2R2dkhFNXd3OFVsQzZaUEpVRGRiOWJjdVJuN2FTOE92bmtHNVh4dDBuM1RGdklFeGhwS3BHcXZQdjZiaVAzX05zYjBVY2V6UWJqSmI?oc=5",
+     "publisher": "L'Orient Today (via Google News)",
+     "publishedAt": "2026-12-31T08:19:11Z",
+     "grade": "B3"
+    },
+    {
+     "title": "Iran says seven tankers caught fire after hitting naval mines in Hormuz",
+     "url": "https://www.al-monitor.com/originals/2026/12/iran-says-seven-tankers-caught-fire-after-hitting-naval-mines-hormuz",
+     "publisher": "Al-Monitor",
+     "publishedAt": "2026-12-31T07:46:26Z",
+     "grade": "B3"
+    }
+   ]
+  },
+  {
+   "id": "84d966a9",
+   "theatre": "iran",
+   "topic": "Possible new Iran strikes",
+   "status": "claimed",
+   "firm": true,
+   "since": "2026-12-31T05:30:41Z",
+   "now": "On 31 December, Gulf News reported that US President Trump was weighing new strikes on Iran.",
+   "before": "",
+   "changedAt": "2026-12-31T02:55:59Z",
+   "refs": [
+    {
+     "title": "Middle East war: Trump weighs new Iran strikes; blast heard in Riyadh after aerial threat alert",
+     "url": "https://gulfnews.com/world/mena/middle-east-war-trump-weighs-new-iran-strikes-blast-heard-in-riyadh-after-aerial-threat-alert-1.500801180",
+     "publisher": "Gulf News",
+     "publishedAt": "2026-12-31T02:55:59Z",
+     "grade": "B3"
+    }
+   ]
+  },
+  {
+   "id": "d90adf85",
+   "theatre": "iran",
+   "topic": "Conditions for US talks",
+   "status": "confirmed",
+   "firm": true,
+   "since": "2026-12-30T09:30:42Z",
+   "now": "On 28 December, Iran said it would not hold talks with the US unless sanctions were lifted and the naval blockade ended, Reuters reported.",
+   "before": "",
+   "changedAt": "2026-12-28T10:45:55Z",
+   "refs": [
+    {
+     "title": "Iran says no talks with US unless sanctions lifted, naval blockade ended",
+     "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQV2NoR0FWcDU3VlM0RDZZTllLRmNYWHJpTnhzWTdOMXF0VlVhWS1IU2JXYXlFUm1kNU0zSnd5aTZ6VlFfTk9WUHBBZkdIeU05OE9GNFdncnY0ME1XTFVaVlRsWlFrYnlQYnZsbkVjMGZmdXFnUnhnWnlybmcwZmFKNjBJUmlXQWRoWE5uSVQ2WTIwOWpZV0h5T0tBTnd4QnBPUFQ5LVhKUmdRN1FXRmUzLTNobUJrc3FmcUROY1VDVkpjODQ?oc=5",
+     "publisher": "Reuters (via Google News)",
+     "publishedAt": "2026-12-28T10:45:55Z",
+     "grade": "B3"
+    }
+   ]
+  },
+  {
+   "id": "9661247b",
+   "theatre": "turkey",
+   "topic": "S-400 systems transferred",
+   "status": "confirmed",
+   "firm": true,
+   "since": "2026-12-30T17:30:41Z",
+   "now": "Turkey said on 30 December that its Russian-made S-400 defence systems had left the country, AP reported.",
+   "before": "Turkey began transferring the systems by 24 December.",
+   "changedAt": "2026-12-30T09:45:50Z",
+   "refs": [
+    {
+     "title": "Turkey says its Russian S-400s have left the country, clearing a key hurdle for F-35 jets",
+     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQaGN3RGdldU1CZnV6NG92eWdUZ29kNkpIa2lBeEhIbXlvVk1Ra05VZ2xtejdWR3pDV1ZtZDA4QkZseUliUG92MGJQUG5CbURxenZPZTc3RWNDNloyc3p3SHNRSjlKRFI1bWZpb2d5S2t6Q05lX05TbFlpTHJwcTkwcG44T0xEdDhZRy1oUXZGNVhzWWVXMWNzU1Zrcjk1NGxybTNaelJ4WGs?oc=5",
+     "publisher": "AP News (via Google News)",
+     "publishedAt": "2026-12-30T09:45:50Z",
+     "grade": "B3"
+    },
+    {
+     "title": "Turkiye begins transfer of Russian S-400 missile systems",
+     "url": "https://www.aljazeera.com/news/2026/12/24/turkiye-begins-transfer-of-russian-s-400-missile-systems?traffic_source=rss",
+     "publisher": "Al Jazeera English",
+     "publishedAt": "2026-12-24T11:43:44Z",
+     "grade": "B3"
+    }
+   ]
+  },
+  {
    "id": "3fc93c45",
    "theatre": "lebanon",
    "topic": "Tripoli bus strike",
@@ -76,10 +170,10 @@
      "grade": "B3"
     },
     {
-     "title": "Israel says Hezbollah arms shipment hit in rare strike on Lebanon’s Tripoli",
-     "url": "https://www.al-monitor.com/originals/2026/12/israel-says-hezbollah-arms-shipment-hit-rare-strike-lebanons-tripoli",
-     "publisher": "Al-Monitor",
-     "publishedAt": "2026-12-30T16:07:40Z",
+     "title": "IDF says it struck bus carrying Hezbollah weapons in north Lebanon's Tripoli",
+     "url": "https://www.haaretz.com/middle-east-news/lebanonnews/2026-12-30/ty-article/.premium/idf-says-it-struck-bus-carrying-hezbollah-weapons-in-north-lebanons-tripoli/000001a2-c76d-daf2-affe-d7ed7ba30000",
+     "publisher": "Haaretz",
+     "publishedAt": "2026-12-30T14:58:00Z",
      "grade": "B3"
     }
    ]
@@ -91,7 +185,7 @@
    "status": "disputed",
    "firm": true,
    "since": "2026-12-29T20:30:41Z",
-   "now": "By 29 December, the Houthis said a Saudi airstrike killed 28 people in Mocha, Yemen, Al-Monitor reported. A day earlier, the Houthi-run health ministry put the toll at 37, The Jerusalem Post reported.",
+   "now": "In Mocha, Yemen, the Houthis put the toll from a Saudi airstrike at 28 by 29 December, Al-Monitor reported. On 28 December, the Houthi-run health ministry put it at 37, The Jerusalem Post reported.",
    "before": "",
    "changedAt": "2026-12-29T11:46:28Z",
    "refs": [
@@ -158,7 +252,7 @@
    "status": "confirmed",
    "firm": true,
    "since": "2026-12-30T06:30:38Z",
-   "now": "By 29 December, at least 69 people had died in a week in an RSF-run prison in Sudan, a doctors group said, according to Al Jazeera.",
+   "now": "By 29 December, at least 69 people had died in a week in an RSF-run prison in Sudan, a doctors’ group said, according to Al Jazeera.",
    "before": "",
    "changedAt": "2026-12-29T18:43:30Z",
    "refs": [
@@ -172,13 +266,33 @@
    ]
   },
   {
+   "id": "b3bfd706",
+   "theatre": "hormuz",
+   "topic": "Bu Samra gas carrier",
+   "status": "confirmed",
+   "firm": true,
+   "since": "2026-12-29T09:30:39Z",
+   "now": "Nakilat said its gas carrier Bu Samra was hit by unidentified objects in the Strait of Hormuz on 28 December, with no crew injuries, Doha News reported.",
+   "before": "",
+   "changedAt": "2026-12-29T08:45:55Z",
+   "refs": [
+    {
+     "title": "Qatari LNG carrier hit in Hormuz days after Qatar’s UN letters over Al Shamal",
+     "url": "https://dohanews.co/qatari-lng-carrier-hit-in-hormuz-days-after-qatars-un-letters-over-al-shamal/",
+     "publisher": "Doha News",
+     "publishedAt": "2026-12-29T08:45:55Z",
+     "grade": "B3"
+    }
+   ]
+  },
+  {
    "id": "38b065e1",
    "theatre": "redsea",
    "topic": "Second Jazan tanker",
    "status": "confirmed",
    "firm": true,
    "since": "2026-12-31T01:30:40Z",
-   "now": "On 30 December, Maritime Executive reported that a second tanker had been hit at Jazan port in Saudi Arabia.",
+   "now": "Maritime Executive reported that a second tanker was hit at Jazan port on Saudi Arabia’s Red Sea coast on 30 December.",
    "before": "",
    "changedAt": "2026-12-30T22:28:00Z",
    "refs": [
@@ -212,140 +326,6 @@
    ]
   },
   {
-   "id": "9661247b",
-   "theatre": "turkey",
-   "topic": "S-400 systems transferred",
-   "status": "confirmed",
-   "firm": true,
-   "since": "2026-12-30T17:30:41Z",
-   "now": "Turkey said on 30 December that its Russian-made S-400 defence systems had left the country, AP reported.",
-   "before": "On 24 December, Al Jazeera reported that Turkey had begun transferring the systems.",
-   "changedAt": "2026-12-30T09:45:50Z",
-   "refs": [
-    {
-     "title": "Turkey says its Russian S-400s have left the country, clearing a key hurdle for F-35 jets",
-     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQaGN3RGdldU1CZnV6NG92eWdUZ29kNkpIa2lBeEhIbXlvVk1Ra05VZ2xtejdWR3pDV1ZtZDA4QkZseUliUG92MGJQUG5CbURxenZPZTc3RWNDNloyc3p3SHNRSjlKRFI1bWZpb2d5S2t6Q05lX05TbFlpTHJwcTkwcG44T0xEdDhZRy1oUXZGNVhzWWVXMWNzU1Zrcjk1NGxybTNaelJ4WGs?oc=5",
-     "publisher": "AP News (via Google News)",
-     "publishedAt": "2026-12-30T09:45:50Z",
-     "grade": "B3"
-    },
-    {
-     "title": "Turkiye begins transfer of Russian S-400 missile systems",
-     "url": "https://www.aljazeera.com/news/2026/12/24/turkiye-begins-transfer-of-russian-s-400-missile-systems?traffic_source=rss",
-     "publisher": "Al Jazeera English",
-     "publishedAt": "2026-12-24T11:43:44Z",
-     "grade": "B3"
-    }
-   ]
-  },
-  {
-   "id": "84d966a9",
-   "theatre": "iran",
-   "topic": "Possible new Iran strikes",
-   "status": "claimed",
-   "firm": true,
-   "since": "2026-12-31T05:30:41Z",
-   "now": "US and Israeli officials said President Donald Trump was seriously considering major new strikes on Iran, Khaleej Times reported on 31 December.",
-   "before": "",
-   "changedAt": "2026-12-31T04:04:58Z",
-   "refs": [
-    {
-     "title": "Trump weighing new round of major strikes against Iran: Officials in US, Israel",
-     "url": "https://www.khaleejtimes.com/world/mena/trump-weighs-new-round-strikes-iran-israel",
-     "publisher": "Khaleej Times",
-     "publishedAt": "2026-12-31T04:04:58Z",
-     "grade": "B3"
-    }
-   ]
-  },
-  {
-   "id": "d90adf85",
-   "theatre": "iran",
-   "topic": "Conditions for US talks",
-   "status": "confirmed",
-   "firm": true,
-   "since": "2026-12-30T09:30:42Z",
-   "now": "On 28 December, Iran said it would not hold talks with the US unless sanctions were lifted and the naval blockade ended, Reuters reported.",
-   "before": "",
-   "changedAt": "2026-12-28T10:45:55Z",
-   "refs": [
-    {
-     "title": "Iran says no talks with US unless sanctions lifted, naval blockade ended",
-     "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQV2NoR0FWcDU3VlM0RDZZTllLRmNYWHJpTnhzWTdOMXF0VlVhWS1IU2JXYXlFUm1kNU0zSnd5aTZ6VlFfTk9WUHBBZkdIeU05OE9GNFdncnY0ME1XTFVaVlRsWlFrYnlQYnZsbkVjMGZmdXFnUnhnWnlybmcwZmFKNjBJUmlXQWRoWE5uSVQ2WTIwOWpZV0h5T0tBTnd4QnBPUFQ5LVhKUmdRN1FXRmUzLTNobUJrc3FmcUROY1VDVkpjODQ?oc=5",
-     "publisher": "Reuters (via Google News)",
-     "publishedAt": "2026-12-28T10:45:55Z",
-     "grade": "B3"
-    }
-   ]
-  },
-  {
-   "id": "e83f72bc",
-   "theatre": "lebanon",
-   "topic": "Beirut road blockades",
-   "status": "confirmed",
-   "firm": true,
-   "since": "2026-12-30T13:30:43Z",
-   "now": "By 29 December, Hezbollah supporters had renewed road blockades in Beirut over a seized explosives shipment, Arab News reported.",
-   "before": "On 26 December, Al-Monitor reported that supporters planned to suspend the airport road blockade.",
-   "changedAt": "2026-12-29T21:17:16Z",
-   "refs": [
-    {
-     "title": "Hezbollah supporters block Beirut roads in renewed protest over seized explosives shipment",
-     "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNeVhqZ21aako4MjVCTk1Lc25RWGE0THVHVXhydjFrNnJmSlgyTW4wZXQ3cUxpelR0elpUQTNENC0tejU0NkFUU3ozUVZtUGRtYTB6bkJSZVVuUk4zb25Sc1hIQlJzdG9xazNGcGIzNnZpdUJfa2lfQ0hrUTVFS1RmQ3V2VmZWQXZGZXE5VzV6Q3BieHdHZkNzT19EOE9MblVudXcxMnkwOUFBeU5BZF9sSGs0Rk5aSmVxOWVIUXFIRnNXcFdQTWhSVnBlX1M2Z3ct?oc=5",
-     "publisher": "Arab News (via Google News)",
-     "publishedAt": "2026-12-29T21:17:16Z",
-     "grade": "B3"
-    },
-    {
-     "title": "Hezbollah supporters to suspend Beirut airport road blockade",
-     "url": "https://www.al-monitor.com/originals/2026/12/hezbollah-supporters-suspend-beirut-airport-road-blockade",
-     "publisher": "Al-Monitor",
-     "publishedAt": "2026-12-26T20:30:23Z",
-     "grade": "B3"
-    }
-   ]
-  },
-  {
-   "id": "b3bfd706",
-   "theatre": "hormuz",
-   "topic": "Bu Samra gas carrier",
-   "status": "confirmed",
-   "firm": true,
-   "since": "2026-12-29T09:30:39Z",
-   "now": "Nakilat said its gas carrier Bu Samra was hit by unidentified objects in the Strait of Hormuz on 28 December, with no crew injuries, Doha News reported.",
-   "before": "",
-   "changedAt": "2026-12-29T08:45:55Z",
-   "refs": [
-    {
-     "title": "Qatari LNG carrier hit in Hormuz days after Qatar’s UN letters over Al Shamal",
-     "url": "https://dohanews.co/qatari-lng-carrier-hit-in-hormuz-days-after-qatars-un-letters-over-al-shamal/",
-     "publisher": "Doha News",
-     "publishedAt": "2026-12-29T08:45:55Z",
-     "grade": "B3"
-    }
-   ]
-  },
-  {
-   "id": "d2e8f5c7",
-   "theatre": "hormuz",
-   "topic": "Qatar LNG exports",
-   "status": "confirmed",
-   "firm": true,
-   "since": "2026-12-31T05:30:41Z",
-   "now": "By 27 December, the Hormuz blockade and war had cut Qatar’s LNG exports in half, The Jerusalem Post reported.",
-   "before": "",
-   "changedAt": "2026-12-27T10:55:48Z",
-   "refs": [
-    {
-     "title": "Qatar shifts to resell millions of tons of US LNG as Hormuz blockade, war cuts exports in half",
-     "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOdnpsSW1ia29jcllnbUxhel9EOVdNNnY1U3BkS0hRNlRUTWNsX3BtUE5ZV2FnaXBqbThuS0ZpazBVdjhlY0hPeTJGUnJNQ1k2VzRwaHNGbS1POVhtZWU3dzVGS2RpZG9wX0ZzRGwxVGpPa09sandTcVBGb0ZmVzh1MVhZTEt1Z0w4Tl9nLVRqUQ?oc=5",
-     "publisher": "The Jerusalem Post (via Google News)",
-     "publishedAt": "2026-12-27T10:55:48Z",
-     "grade": "B3"
-    }
-   ]
-  },
-  {
    "id": "fd44ee90",
    "theatre": "hormuz",
    "topic": "Fujairah carrier fire",
@@ -373,7 +353,7 @@
    "firm": true,
    "since": "2026-12-24T12:20:51Z",
    "now": "On 24 December, UKMTO confirmed that a tug attached to a tanker was struck in the Gulf of Oman; the tanker itself was not hit.",
-   "before": "An earlier account suggested the tanker itself had been struck.",
+   "before": "An earlier account indicated that the tanker had been struck.",
    "changedAt": "2026-12-24T09:56:38Z",
    "refs": [
     {
@@ -386,49 +366,96 @@
    ]
   },
   {
-   "id": "6a40b27d",
-   "theatre": "hormuz",
-   "topic": "Tanker north of Sohar",
+   "id": "3fc34c81",
+   "theatre": "lebanon",
+   "topic": "Beirut disarmament protest",
    "status": "confirmed",
    "firm": true,
-   "since": "2026-12-29T16:30:41Z",
-   "now": "On 24 December, UKMTO said local authorities reported that a tanker at anchor 22 nautical miles north of Sohar, Oman, was struck by an unknown projectile, causing multiple casualties.",
+   "since": "2026-12-31T09:30:40Z",
+   "now": "By 31 December, Hezbollah supporters had blocked roads in Beirut’s financial district in a fresh protest against plans to disarm the group, Arab News reported.",
    "before": "",
-   "changedAt": "2026-12-24T08:57:20Z",
+   "changedAt": "2026-12-31T09:00:37Z",
    "refs": [
     {
-     "title": "UKMTO #268 · Attack · Gulf of Oman",
-     "url": "https://www.ukmto.org/recent-incidents?incident=6817a270-40e9-4d0e-b3a0-6fc66ebac3e8",
-     "publisher": "UKMTO",
-     "publishedAt": "2026-12-24T08:57:20Z",
-     "grade": "A1"
+     "title": "Hezbollah supporters block Beirut roads in fresh disarmament protest",
+     "url": "https://www.arabnews.com/middle-east/hezbollah-supporters-block-beirut-roads-in-fresh-disarmament-protest-3018392",
+     "publisher": "Arab News",
+     "publishedAt": "2026-12-31T09:00:37Z",
+     "grade": "B3"
     }
    ]
   },
   {
-   "id": "9710356b",
-   "theatre": "gulf",
-   "topic": "Riyadh missile debris",
+   "id": "e83f72bc",
+   "theatre": "lebanon",
+   "topic": "Beirut road blockades",
    "status": "confirmed",
    "firm": true,
-   "since": "2026-12-28T19:30:40Z",
-   "now": "By 27 December, intercepted missile debris had killed two women in Riyadh, Saudi Arabia; AP reported that the Houthis were blamed. Khaleej Times reported 24 people injured.",
-   "before": "",
-   "changedAt": "2026-12-27T12:01:02Z",
+   "since": "2026-12-30T13:30:43Z",
+   "now": "By 29 December, Hezbollah supporters had renewed road blockades in Beirut over a seized explosives shipment, Arab News reported.",
+   "before": "On 26 December, Al-Monitor reported plans to suspend the airport-road blockade.",
+   "changedAt": "2026-12-29T21:17:16Z",
    "refs": [
     {
-     "title": "Debris from intercepted missile kills 2 women in Saudi capital as Houthis are blamed",
-     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQZ2EzWk4xZlU4Z2dmTEl0TU45cXpzZHhpUWt6Vm9abVJmOEd2TVpsbzZiX0xQWTdNUXMyVkVHODZfVkxDS0FRUHowTkUwakNZeTNiUFFlUno3N2R4cmJRMmo4YnpFZWt4eC1tTHJ5eUpSZ3ZCbVdteUNIX1BoY2UzQVVNVm9wSnJoMHBNZE9CNEhLc2NMNjlZOVIxcUlVV2cwSFlF?oc=5",
-     "publisher": "AP News (via Google News)",
-     "publishedAt": "2026-12-27T12:01:02Z",
+     "title": "Hezbollah supporters block Beirut roads in renewed protest over seized explosives shipment",
+     "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNeVhqZ21aako4MjVCTk1Lc25RWGE0THVHVXhydjFrNnJmSlgyTW4wZXQ3cUxpelR0elpUQTNENC0tejU0NkFUU3ozUVZtUGRtYTB6bkJSZVVuUk4zb25Sc1hIQlJzdG9xazNGcGIzNnZpdUJfa2lfQ0hrUTVFS1RmQ3V2VmZWQXZGZXE5VzV6Q3BieHdHZkNzT19EOE9MblVudXcxMnkwOUFBeU5BZF9sSGs0Rk5aSmVxOWVIUXFIRnNXcFdQTWhSVnBlX1M2Z3ct?oc=5",
+     "publisher": "Arab News (via Google News)",
+     "publishedAt": "2026-12-29T21:17:16Z",
      "grade": "B3"
     },
     {
-     "title": "2 women killed, 24 injured after debris from Houthi missile falls in Saudi Arabia's Riyadh",
-     "url": "https://www.khaleejtimes.com/world/gulf/saudi-arabia-riyadh-houthi-missile-debris-dead-injured",
-     "publisher": "Khaleej Times",
-     "publishedAt": "2026-12-26T14:39:44Z",
+     "title": "Hezbollah supporters to suspend Beirut airport road blockade",
+     "url": "https://www.al-monitor.com/originals/2026/12/hezbollah-supporters-suspend-beirut-airport-road-blockade",
+     "publisher": "Al-Monitor",
+     "publishedAt": "2026-12-26T20:30:23Z",
      "grade": "B3"
+    }
+   ]
+  },
+  {
+   "id": "b8999eaa",
+   "theatre": "libya",
+   "topic": "Tripoli airport reopening",
+   "status": "confirmed",
+   "firm": true,
+   "since": "2026-12-29T16:30:41Z",
+   "now": "By 24 December, Tripoli International Airport in Libya had reopened after 12 years of closure, Reuters reported.",
+   "before": "The airport had been closed for 12 years.",
+   "changedAt": "2026-12-24T22:54:16Z",
+   "refs": [
+    {
+     "title": "Libyan authorities reopen Tripoli International Airport after 12 years of closure",
+     "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNS0dISUpoUk1PN2liSGdFZjgwY3FvQzE3bVlCcHYzX2xwcnZ6RVVBYktrRWdwbllSbVBBWTVoeGtUUFA2ZVlEV2tOVW1qd21vTzFPNEd5bFRXYmJ1ZnBPMHBXZ0wxR0ROMnVERHhFZlFXRUJJTUlDT0c2WTNLYXZQNVh2a3FDeHlQZk9mTG1yN3hmN2ROUmNKcU9DVjhocDVySXZMSWM1a2RBOEhnN1p0SDF2UEVOZWxTejdUNHdyNTB2ckgxQlE?oc=5",
+     "publisher": "Reuters (via Google News)",
+     "publishedAt": "2026-12-24T22:54:16Z",
+     "grade": "B3"
+    }
+   ]
+  },
+  {
+   "id": "ed10ad29",
+   "theatre": "levant",
+   "topic": "Hamas leader protection",
+   "status": "disputed",
+   "firm": true,
+   "since": "2026-12-29T20:30:41Z",
+   "now": "A Palestinian official told the BBC on 26 December that Turkey had put Hamas chief al-Hayya under protection. On 29 December, a Turkish daily denied he had been moved to a secure Istanbul site, The Jerusalem Post reported.",
+   "before": "",
+   "changedAt": "2026-12-29T17:46:55Z",
+   "refs": [
+    {
+     "title": "Turkish daily denies BBC report claiming Ankara moved Hamas leader al-Hayya to secure Istanbul site",
+     "url": "https://www.jpost.com/middle-east/article-919728",
+     "publisher": "The Jerusalem Post",
+     "publishedAt": "2026-12-29T17:46:55Z",
+     "grade": "B3"
+    },
+    {
+     "title": "Turkey put Hamas chief under protection over Israel assassination fears, Palestinian official tells BBC",
+     "url": "https://www.bbc.co.uk/news/articles/crz99gl7dpdzo",
+     "publisher": "BBC News",
+     "publishedAt": "2026-12-26T19:03:59Z",
+     "grade": "B2"
     }
    ]
   },
@@ -460,21 +487,28 @@
    ]
   },
   {
-   "id": "b8999eaa",
-   "theatre": "libya",
-   "topic": "Tripoli airport reopening",
+   "id": "9710356b",
+   "theatre": "gulf",
+   "topic": "Riyadh missile debris",
    "status": "confirmed",
    "firm": true,
-   "since": "2026-12-29T16:30:41Z",
-   "now": "By 24 December, Tripoli International Airport in Libya had reopened after 12 years of closure, Reuters reported.",
+   "since": "2026-12-28T19:30:40Z",
+   "now": "By 27 December, intercepted missile debris had killed two women in Riyadh, Saudi Arabia; AP reported that the Houthis were blamed. Khaleej Times reported 24 people injured.",
    "before": "",
-   "changedAt": "2026-12-24T22:54:16Z",
+   "changedAt": "2026-12-27T12:01:02Z",
    "refs": [
     {
-     "title": "Libyan authorities reopen Tripoli International Airport after 12 years of closure",
-     "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNS0dISUpoUk1PN2liSGdFZjgwY3FvQzE3bVlCcHYzX2xwcnZ6RVVBYktrRWdwbllSbVBBWTVoeGtUUFA2ZVlEV2tOVW1qd21vTzFPNEd5bFRXYmJ1ZnBPMHBXZ0wxR0ROMnVERHhFZlFXRUJJTUlDT0c2WTNLYXZQNVh2a3FDeHlQZk9mTG1yN3hmN2ROUmNKcU9DVjhocDVySXZMSWM1a2RBOEhnN1p0SDF2UEVOZWxTejdUNHdyNTB2ckgxQlE?oc=5",
-     "publisher": "Reuters (via Google News)",
-     "publishedAt": "2026-12-24T22:54:16Z",
+     "title": "Debris from intercepted missile kills 2 women in Saudi capital as Houthis are blamed",
+     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQZ2EzWk4xZlU4Z2dmTEl0TU45cXpzZHhpUWt6Vm9abVJmOEd2TVpsbzZiX0xQWTdNUXMyVkVHODZfVkxDS0FRUHowTkUwakNZeTNiUFFlUno3N2R4cmJRMmo4YnpFZWt4eC1tTHJ5eUpSZ3ZCbVdteUNIX1BoY2UzQVVNVm9wSnJoMHBNZE9CNEhLc2NMNjlZOVIxcUlVV2cwSFlF?oc=5",
+     "publisher": "AP News (via Google News)",
+     "publishedAt": "2026-12-27T12:01:02Z",
+     "grade": "B3"
+    },
+    {
+     "title": "2 women killed, 24 injured after debris from Houthi missile falls in Saudi Arabia's Riyadh",
+     "url": "https://www.khaleejtimes.com/world/gulf/saudi-arabia-riyadh-houthi-missile-debris-dead-injured",
+     "publisher": "Khaleej Times",
+     "publishedAt": "2026-12-26T14:39:44Z",
      "grade": "B3"
     }
    ]
@@ -507,32 +541,50 @@
    ]
   },
   {
-   "id": "ed10ad29",
-   "theatre": "turkey",
-   "topic": "Hamas leader protection",
-   "status": "disputed",
+   "id": "ac3921b7",
+   "theatre": "gulf",
+   "topic": "Riyadh missile interception",
+   "status": "confirmed",
    "firm": true,
-   "since": "2026-12-29T20:30:41Z",
-   "now": "A Palestinian official told the BBC on 26 December that Turkey had put Hamas chief al-Hayya under protection. On 29 December, a Turkish daily denied he had been moved to a secure Istanbul site, The Jerusalem Post reported.",
+   "since": "2026-12-31T09:30:40Z",
+   "now": "Asharq Al-Awsat reported on 31 December that Saudi defences had downed a Houthi ballistic missile aimed at Riyadh.",
    "before": "",
-   "changedAt": "2026-12-29T17:46:55Z",
+   "changedAt": "2026-12-31T05:25:45Z",
    "refs": [
     {
-     "title": "Turkish daily denies BBC report claiming Ankara moved Hamas leader al-Hayya to secure Istanbul site",
-     "url": "https://www.jpost.com/middle-east/article-919728",
-     "publisher": "The Jerusalem Post",
-     "publishedAt": "2026-12-29T17:46:55Z",
+     "title": "Saudi Defenses Down Houthi Ballistic Missile Fired at Riyadh",
+     "url": "https://english.aawsat.com/node/5358705",
+     "publisher": "Asharq Al-Awsat",
+     "publishedAt": "2026-12-31T05:25:45Z",
      "grade": "B3"
-    },
-    {
-     "title": "Turkey put Hamas chief under protection over Israel assassination fears, Palestinian official tells BBC",
-     "url": "https://www.bbc.co.uk/news/articles/crz99gl7dpdzo",
-     "publisher": "BBC News",
-     "publishedAt": "2026-12-26T19:03:59Z",
-     "grade": "B2"
     }
    ]
   }
  ],
- "conflicts": []
+ "conflicts": [
+  {
+   "where": "story:3e7c6532fc",
+   "key": "why",
+   "textAt": "2026-12-31T08:31:13Z",
+   "quote": "Iranian army’s claim that 13 ships struck mines near Hormuz",
+   "kind": "disputed",
+   "fact": "36ade0a7",
+   "now": "Iran said 13 ships hit mines near Hormuz over two nights; its army said seven tankers caught fire after hitting mines there since late 30 December, Iranian state media reported on 31 December.",
+   "since": "2026-12-31T09:30:40Z",
+   "changedAt": "2026-12-31T08:19:11Z",
+   "refs": [
+    {
+     "title": "Iran says 13 ships hit mines near Hormuz over past two nights",
+     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPbXMzUnhsaURnclB1Z0d6UGpoblNPWDlSM3QycUtFNXNfQlAtOFpSMVVaVy1uVWh6VnlrSHdwNDExMXVqTFVHWTVFNVFYMUdFcUV0ZkhSdmJSWlU2T2RfQUhjSEtjbE12M2R2dkhFNXd3OFVsQzZaUEpVRGRiOWJjdVJuN2FTOE92bmtHNVh4dDBuM1RGdklFeGhwS3BHcXZQdjZiaVAzX05zYjBVY2V6UWJqSmI?oc=5",
+     "publisher": "L'Orient Today (via Google News)"
+    },
+    {
+     "title": "Iran says seven tankers caught fire after hitting naval mines in Hormuz",
+     "url": "https://www.al-monitor.com/originals/2026/12/iran-says-seven-tankers-caught-fire-after-hitting-naval-mines-hormuz",
+     "publisher": "Al-Monitor"
+    }
+   ],
+   "at": "2026-12-31T09:30:40Z"
+  }
+ ]
 }
