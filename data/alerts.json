@@ -1,6 +1,71 @@
 {
- "generated": "2026-12-31T23:46:14Z",
+ "generated": "2027-01-01T00:01:12Z",
  "alerts": [
+  {
+   "key": "c7fb1f7136",
+   "eventId": "c7fb1f7136",
+   "title": "Stocks end tumultuous year on a low note, oil surges on Iran war fears",
+   "theatre": "iran",
+   "tag": "Markets",
+   "countries": [
+    "IR"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-31T23:50:15Z",
+   "updated": "2026-12-31T23:50:15Z",
+   "url": "https://gulfnews.com/business/markets/stocks-end-tumultuous-year-on-a-low-note-oil-surges-on-iran-war-fears-1.500801166"
+  },
+  {
+   "key": "08eccdf032",
+   "eventId": "08eccdf032",
+   "title": "Renewed strikes would not destroy Iran’s nuclear or missile programs, US senator says",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "US senator",
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "Partisan media only",
+    "contestChecked": true,
+    "label": "Unverified claim · Partisan media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-31T23:42:33Z",
+   "updated": "2026-12-31T23:42:33Z",
+   "url": "https://www.iranintl.com/en/202612311011"
+  },
   {
    "key": "072d108728",
    "eventId": "072d108728",
@@ -196,38 +261,6 @@
    "first": "2026-12-31T07:15:00Z",
    "updated": "2026-12-31T22:00:19Z",
    "url": "https://saudigazette.com.sa/article/667367/saudi-arabia/saudi-air-defenses-intercept-houthi-cruise-missile-and-drones-launched-toward-riyadh-and-western-regions"
-  },
-  {
-   "key": "c8da348e2b",
-   "eventId": "c8da348e2b",
-   "title": "Violent clashes erupt between Lebanese Army forces and Hezbollah supporters",
-   "theatre": "lebanon",
-   "tag": "Conflict",
-   "countries": [
-    "LB"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al Arabiya English"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-31T21:52:45Z",
-   "updated": "2026-12-31T21:52:45Z",
-   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPNnlLNkFwVTI2QkdNOUo2TS1VdldEWTF0OGUwNzBRNC00Tmg1bmwwSHJIVTN3MTl0dlhKamZFem5wUFFHRlB6UHFFazFBbTRUU3JudlBBSndDRmt1b19qQ1JJZF9pQ1NiVGR5V2FaV2pNNmh3alFSelB6Y2ZkRXhZVjQxQmhkWVBXLUJTWUg3VVhOZ0Fsd1lsUVNUU1p2UDR0OGhLVE5hOWNSdy1sa0l0T29LZUc4a1MyMk55OHBhQ2JHZDl3Ykk40gHMAUFVX3lxTE55cW93cEl3NXlmRVBXeE9GYXFOTENkVmp5Mk1EajV5VWVBZlBRMzN0MzFhdWk1VkNsUUxfYlZ0SEZMNDVPRHhDWEVLbDg4TVBBY1hRR21BcXNPU1F2dktwUEgzSzhJcG1SMFlIck4xQjJrWVNQdElEdHlQdGc3MnBmWHhaRGQ1d2ZCUEdhWVNmQUNRVEw0cE0taDUwMDRpWFdYQUNWUHQwY3J2Y2JQa0laWjJ0MXdFS25VTktiZXpiX2FtY1V1V2p6Q1FkZQ?oc=5"
   },
   {
    "key": "57f3c9bb87",
