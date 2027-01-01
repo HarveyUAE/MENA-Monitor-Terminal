@@ -1,0 +1,99 @@
+"""Two AI readers for what the rules leave in doubt. Neither sees the rules' verdict or the other reader's answer.
+
+first()   OpenAI's small model, asked for probabilities. Each pair is read twice, once in each order, and the lower certainty counts.
+second()  a larger model, asked in words. It may say that the reports do not settle the question.
+
+Both bill a few cents a day. A call that fails answers None, and the caller leaves things as they are until the next run.
+"""
+import json
+import math
+import sys
+from concurrent.futures import ThreadPoolExecutor
+
+import ai_usage
+from ai_drafts import OPENAI_URL, DraftError, post_json, reply_text
+
+FIRST, SECOND = "gpt-6-luna", "gpt-6.1-terra"
+DECISIONS_URL = "https://api.openai.com/v1/decisions"
+WORKERS, BATCH = 8, 8
+FIRST_SECONDS, SECOND_SECONDS = 30, 80
+
+
+class Readers:
+    def __init__(self, key, send=post_json):
+        self.headers, self.send, self.why = {"Authorization": f"Bearer {key}"}, send, Trouble()
+
+    def _ask(self, url, payload, seconds, task, model, tier):
+        """The reply, or None. Every billed reply is recorded before anything in it can be wrong."""
+        if self.why.stop:
+            return None
+        try:
+            data = self.send(url, payload, self.headers, timeout=seconds)
+            used = data.get("usage") or {}
+            if "input_tokens" in used:      # the Decisions API bills what it reads and nothing that it writes
+                used = {"prompt_tokens": used["input_tokens"], "total_tokens": used["input_tokens"]}
+            with self.why.lock:
+                ai_usage.record(task, f"openai/{model}", tier, used)
+            return data
+        except (DraftError, AttributeError, TypeError) as error:
+            self.why.note(str(error))
+            return None
+
+    def first(self, texts, questions, task):
+        """For each text, {question name: answer}, or None."""
+        def one(text):
+            data = self._ask(DECISIONS_URL, {"model": FIRST, "input": text, "questions": questions}, FIRST_SECONDS, task, FIRST, "openai")
+            try:
+                found = {answer["name"]: answer for answer in data["answers"]}
+                return {q["name"]: number(found[q["name"]]["probability"]) if q["type"] == "predicate" else known(q, found[q["name"]]["choice"])
+                        for q in questions}
+            except (KeyError, TypeError, ValueError):       # a refusal has no answer
+                return None
+        with ThreadPoolExecutor(WORKERS) as pool:
+            return list(pool.map(one, texts))
+
+    def second(self, texts, rule, answers, task):
+        """For each text, one of ``answers``, or None."""
+        def few(batch):
+            body = "\n\n".join(f"ITEM {n}\n{text}" for n, text in enumerate(batch, 1))
+            payload = {"model": SECOND, "messages": [{"role": "system", "content": rule}, {"role": "user", "content": body}],
+                       "reasoning_effort": "low", "max_completion_tokens": 16_000, "response_format": {"type": "json_object"}, "service_tier": "flex"}
+            data = self._ask(OPENAI_URL, payload, SECOND_SECONDS, task, SECOND, "openai-flex")
+            try:
+                said = json.loads(reply_text(data)[0])["answers"]
+                return [said.get(str(n)) if said.get(str(n)) in answers else None for n in range(1, len(batch) + 1)]
+            except (DraftError, KeyError, TypeError, ValueError, AttributeError):
+                return [None] * len(batch)
+        with ThreadPoolExecutor(WORKERS) as pool:
+            return [answer for batch in pool.map(few, [texts[i:i + BATCH] for i in range(0, len(texts), BATCH)]) for answer in batch]
+
+
+class Trouble:
+    """Counts failed calls, so that a refused account or an outage ends the run early."""
+    LIMIT = 6
+
+    def __init__(self):
+        import threading
+        self.lock, self.failed, self.last = threading.Lock(), 0, ""
+
+    def note(self, why):
+        with self.lock:
+            self.failed += 1
+            self.last = why.split(":")[0][:40]
+        print(f"  reader: {why[:160]}", file=sys.stderr)
+
+    @property
+    def stop(self):
+        return self.failed >= self.LIMIT
+
+
+def number(value):
+    if type(value) not in (int, float) or not math.isfinite(value) or not 0 <= value <= 1:
+        raise ValueError("not a probability")
+    return float(value)
+
+
+def known(question, value):
+    if value not in {choice["value"] for choice in question["choices"]}:
+        raise ValueError("not one of the choices")
+    return value

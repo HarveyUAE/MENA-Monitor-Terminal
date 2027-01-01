@@ -25,6 +25,7 @@ import key_events  # noqa: E402
 import news_index  # noqa: E402
 import same_event  # noqa: E402
 import source_recovery as recovery  # noqa: E402
+import story_matches  # noqa: E402
 from theatre_merge import retire  # noqa: E402
 from safe_http import (MAX_BODY_BYTES, MAX_DECOMPRESSED_BYTES, FetchError, SafeRedirect, UnsafeURL,  # noqa: E402,F401
                        _public_host, bounded_decompress, build_opener, fetch_bytes, open_url, read_capped)
@@ -3002,11 +3003,34 @@ def edition_of(rows):
                                for x in rows])
 
 
-def cluster_events(items, window_hours=30):
+def report_key(row):
+    return hashlib.sha1(canonical_url(row.get("url", "")).encode()).hexdigest()[:10]
+
+
+def story_rules(rows):
+    """What the collector knows before it compares any wording: the tracked decision that each report tells (a vote, a rate), if any, and
+    ``apart(left, right)``, which says that two stories, given as lists of report numbers, can not be one event."""
+    decided = [(profile["type"], profile["subject"]) if (profile := x.get("development")) else None for x in rows]
+    tokens = [x.get("_toks") or event_tokens(x.get("title", "")) for x in rows]
+
+    def apart(left, right):
+        ours, theirs = (next((decided[n] for n in story if decided[n]), None) for story in (left, right))
+        if ours and theirs and ours != theirs:
+            return True
+        if bool(ours) != bool(theirs):
+            subject, plain = (ours, right) if ours else (theirs, left)
+            if not any(subject[1] in (rows[n].get("countries") or []) for n in plain):
+                return True
+        return any(conflict(rows[i]["title"], rows[j]["title"]) or not compatible_incidents(tokens[i], tokens[j]) for i in left for j in right)
+    return decided, apart
+
+
+def cluster_events(items, window_hours=30, matches=None):
     """Assign eventKey to every item: one key for the reports of one event, however they word it (``same_event``).
 
     Reports that the collector can already tell apart never share a key: another place, target, outcome or ship notice. Reports of one
-    tracked decision (a vote, a rate) start as one story, and plain reports of its outcome from the same country may join it."""
+    tracked decision (a vote, a rate) start as one story, and plain reports of its outcome from the same country may join it.
+    ``matches`` holds what the AI readers answered about the matches in doubt (``settle_stories``)."""
     for x in items:
         x["_toks"] = event_tokens(x.get("title", ""))
         x["_ts"] = to_utc(x.get("t")) or datetime.now(timezone.utc)
@@ -3016,7 +3040,7 @@ def cluster_events(items, window_hours=30):
         item.pop("bulletinCredit", None)
     items, bulletins = partition(items)
     rows = sorted(items, key=lambda m: (m["_ts"], m.get("url", "")))
-    decided = [(profile["type"], profile["subject"]) if (profile := x.get("development")) else None for x in rows]
+    decided, apart = story_rules(rows)
     tracked = []
     for n in sorted((n for n, identity in enumerate(decided) if identity), key=lambda n: grade_rank(rows[n])):
         x = rows[n]
@@ -3029,25 +3053,14 @@ def cluster_events(items, window_hours=30):
         else:
             tracked.append([n])
 
-    def identity_of(story):
-        return next((decided[n] for n in story if decided[n]), None)
-
-    def apart(left, right):
-        ours, theirs = identity_of(left), identity_of(right)
-        if ours and theirs and ours != theirs:
-            return True
-        if bool(ours) != bool(theirs):
-            subject, plain = (ours, right) if ours else (theirs, left)
-            if not any(subject[1] in (rows[n].get("countries") or []) for n in plain):
-                return True
-        return any(conflict(rows[i]["title"], rows[j]["title"]) or not compatible_incidents(rows[i]["_toks"], rows[j]["_toks"])
-                   for i in left for j in right)
-
-    clusters = [{"members": [rows[n] for n in story], "identity": identity_of(story)}
-                for story in same_event.groups(edition_of(rows), apart, tracked)] + bulletins
+    stories = same_event.groups(edition_of(rows), apart, tracked)
+    if matches:
+        stories = story_matches.settle(stories, [report_key(x) for x in rows], matches, apart)
+    clusters = [{"members": [rows[n] for n in story], "identity": next((decided[n] for n in story if decided[n]), None)}
+                for story in stories] + bulletins
     for c in clusters:
         first = min(c["members"], key=lambda m: (m["_ts"], m.get("url", "")))
-        key = hashlib.sha1(canonical_url(first.get("url", "")).encode()).hexdigest()[:10]
+        key = report_key(first)
         for m in c["members"]:
             m["eventKey"] = key
     return clusters
@@ -3486,7 +3499,7 @@ def build_events(clusters, now, limit=MAX_EVENTS, candidates=(), previous_items=
     return events
 
 
-def enrich(items, now, gaz=None, previous_items=(), dates=None):
+def enrich(items, now, gaz=None, previous_items=(), dates=None, matches=None):
     """Add countries, entities, severity, sourceType and eventKey to every item, and return the top events[].
     Every field is optional for readers, and nothing already on an item is removed."""
     gaz = gaz or load_gazetteer()
@@ -3508,7 +3521,7 @@ def enrich(items, now, gaz=None, previous_items=(), dates=None):
             x["development"] = profile
         else:
             x.pop("development", None)
-    clusters = cluster_events(items)
+    clusters = cluster_events(items, matches=matches)
     if dates is not None:
         from publisher_dates import mark_undated
         mark_undated([cluster["members"] for cluster in clusters], dates, family)
@@ -3707,7 +3720,7 @@ def refresh_headlines():
                                                    arrivals=arrivals, filtered_summaries=filtered_summaries))) if reachable else []
     items, guard, coverage_status = protect_digest(previous, candidate, healthy, checked, holds, health)
     try:
-        events = enrich(items, now, previous_items=previous.get("items", []), dates=publisher_dates)
+        events = enrich(items, now, previous_items=previous.get("items", []), dates=publisher_dates, matches=story_matches.load())
     except Exception as e:
         print("enrich failed:", repr(e)[:120], file=sys.stderr)
         items, guard, coverage_status = protect_digest(previous, candidate, healthy, checked, holds, health, failed=True)
