@@ -57,6 +57,7 @@ TASKS = {
     "digest": ("routine", "medium", 150, 16_000),      # the insight cards, and published texts against the fact list
     "analysis": ("strong", "high", 200, 24_000),       # brief sections, theatre levels, country scores, context
     "judgment": ("strong", "xhigh", 300, 40_000),      # the brief's overview and the scenario odds
+    "second": ("strong", "high", 240, 24_000),         # a second rating of a level about to rise, by the judgment models
 }
 XHIGH_MODELS = {"gemini-helium", "gemini-4-neon", "gemini-4-hydrogen"}   # elsewhere "high" is the deepest level
 # Gemini's Flex tier gives the same model and effort at half the price, but may be slow or refuse when it is busy. Every
@@ -349,7 +350,7 @@ class Models:
         return None
 
     def _openai_models(self, task):
-        return self.openai_routine if TASKS[task][0] == "routine" else self.openai_judgment if task == "judgment" else self.openai_analysis
+        return self.openai_routine if TASKS[task][0] == "routine" else self.openai_judgment if task in ("judgment", "second") else self.openai_analysis
 
     def _openai(self, messages, max_tokens, errors, task):
         if self.no_openai:

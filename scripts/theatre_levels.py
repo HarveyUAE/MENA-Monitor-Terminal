@@ -65,8 +65,11 @@ STATES = {
     "YE": ("Yemen", r"\b(?:Yemenis?|Yemen|Sana'?a|Taiz|Aden|Hodeidah?|Hudaydah|Saada|Ras Isa|Marib|Mocha)\b"),
 }
 STATE_IDS = tuple(STATES)
-STATE_SCOPE = {key: f"{name}'s own land, airspace, ports and terminals. Not attacks that {name} carries out elsewhere, and not "
-                    "ships hit at sea, unless in its port" for key, (name, _) in STATES.items()}
+# A ship attacked this close to a country's coast counts for that country. UKMTO measures from a town on the shore.
+COAST_NM = 24
+STATE_SCOPE = {key: f"{name}'s own land, airspace, ports and terminals, and the sea within {COAST_NM} nautical miles of its coast, so a ship "
+                    f"attacked there counts. Not attacks that {name} carries out elsewhere, and not its ships hit anywhere else"
+               for key, (name, _) in STATES.items()}
 MEMBERS = {"gulf": ("SA", "AE", "QA", "KW", "BH", "OM"), "redsea": ("YE",)}
 # Iran's ports lie behind the strait and under the same blockade, so its status is a minimum for Iran as well.
 CHOKE = {"hormuz": ("hormuz",), "iran": ("hormuz",), "redsea": ("babelmandeb", "suez")}
@@ -84,7 +87,7 @@ HISTORY_LIMIT = 300
 BATCH = 8  # theatres per model call, to keep each reply within the time limit
 MODEL_TIMEOUT = 200
 # Bump when the way levels are derived changes, so earlier state is not carried into the new comparison.
-METHOD = 5
+METHOD = 6
 HISTORY_WINDOW = timedelta(days=120)
 # A tracker's count of ships ("estimate", from refresh_portwatch.estimates) tells a review how large the disruption is. It
 # is not a report of an event, so it never meets the evidence rule, adds a day or renews a level.
@@ -120,14 +123,16 @@ def evidence_ok(rows):
 
 
 def supported(claim, rows):
-    """The highest level up to the claim that the cited reports are broad enough to carry."""
+    """The highest level up to the claim that the cited reports are broad enough to carry. A country is at war on its own
+    soil only: ships attacked off its coast carry it to 4 and no further."""
     rows = [row for row in rows if not is_estimate(row)]
     days = {row["publishedAt"][:10] for row in rows}
+    ashore = {row["publishedAt"][:10] for row in rows if not row.get("atSea")}
     names = [{"source": row["origin"], "title": row.get("title") or "", "summary": row.get("note")}
              for row in rows if not is_weak(row)]
     broad = (len({name.casefold() for name in independent_sources(names)}) >= 2
              or any(row["grade"][:1] == "A" and not is_weak(row) for row in rows))
-    if claim >= 5 and len(days) >= 4 and broad:   # "most days of the past week"
+    if claim >= 5 and len(ashore) >= 4 and broad:   # "most days of the past week"
         return 5
     if claim >= 4 and len(days) >= 2 and broad:
         return 4
@@ -167,16 +172,78 @@ def theatres_of(row):
     return home, named
 
 
-def named_states(title):
-    """The countries a headline names, leaving out a clause about a ship hit at sea: that is not on any state's soil."""
-    clauses = []
-    for part in re.split(r"[,;:]\s", title):   # "tankers hit off Iraq, UAE": a word or two carries on the clause before it
-        if clauses and len(part.split()) < 3:
+SHIP_ATTACKED = re.compile(
+    r"(?=.*\b(?:tankers?|ships?|vessels?|(?<!aircraft )carriers?|freighters?|fleet)\b)"
+    r"(?=.*\b(?:hits?|struck|strikes? on|attack\w*|projectiles?|explo\w+|ablaze|damaged|incident)\b)", re.I)
+ONSHORE_SITE = r"(?:terminal|refinery|port|depot|airport|base|facility|plant|harbou?r|berth)s?\b"
+AT_A_SITE = re.compile(rf"\b{ONSHORE_SITE} (?:(?:was|is|were) )?(?:hit|struck|attacked|targeted|bombed)\b"
+                       rf"|\b(?:on|at|in|inside) (?:(?!near\b|off\b)[\w'’-]+ ){{0,4}}{ONSHORE_SITE}", re.I)
+SEA_PLACE = r"(?:off|near|outside|(?:north|south)?(?:east|west)(?:ern)?|north(?:ern)?|south(?:ern)?|coast|waters)"
+DISTANCE = re.compile(r"(\d+(?:\.\d+)?)[ -]?(nm\b|nautical miles?\b|miles?\b|km\b|kilomet\w+)", re.I)
+IN_NM = {"n": 1, "m": 0.869, "k": 0.54}
+NOTICE_KIND = re.compile(r"UKMTO #?[\d-]+ · (?:Attack|Hijack|Boarding|Seizure)\b", re.I)
+NOTICE_PLACE = re.compile(r"\bincident (?:(?P<far>\d+(?:\.\d+)?) ?NM [\w-]+ of|(?:with)?in|at) (?P<place>[^.]{3,60})", re.I)
+
+
+def near_coast(text):
+    """False when the text puts the event further out than COAST_NM."""
+    return all(float(n) * IN_NM[unit[0].lower()] <= COAST_NM for n, unit in DISTANCE.findall(text))
+
+
+def off_coast(text, terms):
+    return re.search(rf"\b{SEA_PLACE}\b[^;:]{{0,30}}?{terms}", text, re.I)
+
+
+def states_named(title):
+    """{country: whether the report is of a ship attacked off its coast} for the countries a headline names.
+
+    Who owns the ship says nothing of where it was hit: "Qatari tanker struck off Oman" is Oman's, and the same tanker
+    struck in Hormuz is no country's."""
+    clauses, out = [], {}
+    for part in re.split(r"[,;:]\s", title):   # "tankers hit off Iraq, UAE": a word or two, or a place, carries on the clause before it
+        if clauses and (len(part.split()) < 3 or re.match(SEA_PLACE + r"\b", part, re.I)):
             clauses[-1] += ", " + part
         else:
             clauses.append(part)
-    return [key for key, (_, terms) in STATES.items()
-            if any(re.search(terms, part, re.I) and not (key != "YE" and SHIP_HIT_AT_SEA.search(part)) for part in clauses)]
+    for part in clauses:
+        at_sea = SHIP_ATTACKED.search(part) and not AT_A_SITE.search(part)
+        # "Tanker hit off Oman as drones strike Kuwait": the two halves are judged apart.
+        for piece in re.split(r"\s(?:as|while|amid|after|before)\s", part, flags=re.I) if at_sea else [part]:
+            for key, (_, terms) in STATES.items():
+                if not re.search(terms, piece, re.I):
+                    continue
+                if not at_sea or VIOLENCE.search(piece) and not SHIP_ATTACKED.search(piece) and not off_coast(piece, terms):
+                    out[key] = False   # on its soil, which outweighs a ship in another clause
+                elif (SHIP_ATTACKED.search(piece) or VIOLENCE.search(piece)) and off_coast(piece, terms) and near_coast(piece):
+                    out.setdefault(key, True)
+    return out
+
+
+def named_states(title):
+    return list(states_named(title))
+
+
+def notice_states(title, note):
+    """The same for an official shipping notice, which gives the place in its text: "an incident 9NM north of Sohar, Oman"."""
+    found = NOTICE_PLACE.search(note) if NOTICE_KIND.match(title) else None
+    if not found or found["far"] and float(found["far"]) > COAST_NM:
+        return {}
+    # The town comes first. An early version of one notice put Fujairah in Oman.
+    first = min(((m.start(), key) for key, (_, terms) in STATES.items() if (m := re.search(terms, found["place"], re.I))), default=None)
+    return {first[1]: bool(found["far"])} if first else {}
+
+
+VIOLENCE = re.compile(r"\b(?:kill(?:s|ed|ing)?|dead|dies|wound(?:s|ed)|injur(?:es|ed)|air ?strikes?|strikes?|struck|hits?|shell(?:s|ed|ing)|"
+                      r"raids?|attack(?:s|ed)?|intercept(?:s|ed)?|shot down|downed|clash(?:es)?|explo\w+|blasts?)\b", re.I)
+# A toll since the war began, a fear or a plan says nothing of what happened that day.
+NOT_THAT_DAY = re.compile(r"\b(?:toll (?:\w+ ){0,3}(?:pass|reach|top|exceed|near)\w*|(?:pass|reach|top|exceed)\w* \d+,\d{3}|\d+,\d{3} \w+ killed|"
+                          r"since (?:the|october|20\d\d)|genocid\w*|fears?|risks?|could|would|should|must|may|weigh\w*|plans?|threat\w*|warns?|ready to|"
+                          r"vows?|hunger strikes?|mistake|key to|how|why|what|year[s]? of|in 20\d\d)\b", re.I)
+
+
+def carried_out_by(key, title):
+    """A country's own strike abroad ("Saudi airstrike kills 12 in Yemen") is no event on its soil."""
+    return key in STATES and bool(re.search(rf"{STATES[key][1]}(?:-led)?(?: coalition)? (?:air ?)?(?:strikes?|attacks?|raids?)\b", title, re.I))
 
 
 def pick(rows, theatre):
@@ -206,7 +273,11 @@ def pick(rows, theatre):
             titles.append((day, words, row["severity"]))
             picked.append(row)
 
-    # The highest levels ask what happened on most days of the week, so one busy day must not fill the list.
+    # The highest levels ask what happened on most days of the week. So each day's own violence comes first, before the
+    # tolls, killings of leaders and comment that rank higher, and one busy day must not fill the list.
+    take(sorted((r for r in gravest if strong(r) and r["severity"] >= 3 and (theatre in STATES or r["home"] == theatre)
+                 and VIOLENCE.search(r["title"]) and not NOT_THAT_DAY.search(r["title"]) and not carried_out_by(theatre, r["title"])),
+                key=lambda r: -min(r["severity"], 4)), 8, per_day=1)
     take([r for r in gravest if strong(r) and r["severity"] >= 2], GRAVEST, per_day=GRAVEST_PER_DAY)
     take([r for r in newest if strong(r) and r["severity"] >= 2], PER_THEATRE)
     # A quiet theatre: politics from strong sources, then events that only weak ones report.
@@ -266,7 +337,8 @@ def gather_evidence(feed, archive, situation, holds, now, shipping=None, states=
             if notice.group(1) in notices:
                 continue
             notices.add(notice.group(1))
-        note = re.sub(r"\s+", " ", str(row["note"] or "")).strip()[:200]
+        full = re.sub(r"\s+", " ", str(row["note"] or "")).strip()
+        note = full[:200]
         clean = {"title": title, "url": link, "publisher": publisher, "publishedAt": iso(published),
                  "origin": row["origin"] or publisher.split(" (via ", 1)[0], "grade": row["grade"] or "",
                  "label": row["label"] or "", "story": row["story"], "note": note}
@@ -277,9 +349,9 @@ def gather_evidence(feed, archive, situation, holds, now, shipping=None, states=
             # A story filed elsewhere is evidence here only if it reports an event, not a passing mention.
             if key == home or clean["severity"] >= 2:
                 buckets[key].append(clean)
-        if states and home and not UKMTO_NOTICE.match(title):
-            for key in named_states(title) if clean["severity"] >= 2 else ():
-                buckets[key].append(clean)
+        if states and home and clean["severity"] >= 2:
+            for key, at_sea in (notice_states(title, full) if notice else states_named(title)).items():
+                buckets[key].append({**clean, "atSea": True} if at_sea else clean)
 
     measured, number = estimates(shipping, now) if shipping else {}, 0
     for key in keys:
@@ -334,8 +406,18 @@ def cited(refs, rows_by_id):
     return [rows_by_id[r] for r in dict.fromkeys(x for x in refs if type(x) is int) if r in rows_by_id]
 
 
-def decide(prior, proposal, rows_by_id, floor, now):
-    """Apply the published rules to one proposal. Pure: no I/O and no model."""
+def raises(prior, proposal, rows_by_id, now):
+    """Whether a proposal would take a level to 3 or more that is not already met. Such a rise needs a second reading."""
+    proposal = proposal if isinstance(proposal, dict) else {}
+    level, rows = proposal.get("level"), cited(proposal.get("refs"), rows_by_id)
+    if type(level) is not int or not 3 <= level <= 5 or not evidence_ok(rows):
+        return False
+    return supported(level, rows) > max(2, held_level(prior.get("lastMet"), now))
+
+
+def decide(prior, proposal, rows_by_id, floor, now, second=None):
+    """Apply the published rules to one proposal. Pure: no I/O and no model. `second` is the level that a second reading
+    of the same reports gave: a level not already met is taken only as far as that."""
     proposal = proposal if isinstance(proposal, dict) else {}
     last_met = dict(prior.get("lastMet") or {})
     rows, claim, reasons = cited(proposal.get("refs"), rows_by_id), None, []
@@ -349,6 +431,10 @@ def decide(prior, proposal, rows_by_id, floor, now):
             claim = supported(level, rows)
             if claim < level:
                 reasons.append(f"lowered from {level}: too few days or independent sources for that level")
+            agreed = claim if second is None else max(second, min(claim, held_level(last_met, now)))
+            if claim > agreed:
+                reasons.append(f"second reading: {claim} not confirmed")
+                claim = agreed
             met = max(row["publishedAt"] for row in rows if not is_estimate(row))
             for step in range(1, claim + 1):
                 last_met[str(step)] = max(last_met.get(str(step), ""), met)
@@ -404,8 +490,9 @@ def held_level(last_met, now):
 def roll_up(theatres, states, prior, now):
     """A theatre of several countries takes the highest level among them, so the map and the list cannot disagree.
 
-    `prior` is the theatres as last published. A level they still hold is kept until it runs out, and a country without a
-    rating, or one kept from an earlier review, never pulls its theatre down: the theatre's own level then counts as well.
+    `prior` is the theatres as last published. A level they still hold is kept until it runs out. A country without a
+    rating, or one kept from an earlier review, never pulls its theatre down: where the theatre's own level rests on a report
+    that names such a country, that level counts as well.
     """
     for key, members in MEMBERS.items():
         # The page stops showing a country rating after three days, so it stops counting here too.
@@ -416,7 +503,8 @@ def roll_up(theatres, states, prior, now):
             continue
         own, held = row.get("level") or 0, (prior.get(key) or {}).get("lastMet") or {}
         top, stamp = max(rated.values()), now.strftime("%Y-%m-%dT%H:%M:%SZ")
-        whole = key == "gulf" and all(m in rated and states[m].get("assessedAt") == stamp for m in members)
+        unread = {m for m in members if m not in rated or states[m].get("assessedAt") != stamp}
+        whole = key == "gulf" and not any(unread & set(states_named(ref.get("title") or "")) for ref in row.get("refs") or [])
         # The Gulf states theatre is its countries and nothing else; the Red Sea is also a strait and a sea.
         level = max(top, held_level(held, now)) if whole else max(top, own)
         drivers = [m for m in members if rated.get(m) == level]
@@ -453,10 +541,12 @@ def build_prompt(evidence, keys=THEATRE_IDS):
         "statements, anniversaries and wars in other theatres, even when a report mentions them. Routine policy, such as a yearly "
         "budget, a minimum wage or a central bank meeting, is not a crisis. Take the highest "
         "level whose criterion is met by the reports you cite. Ordinary crime, accidents, business and diplomatic visits are "
-        "not incidents. Drones or missiles intercepted over a state's territory "
+        "not incidents. Good news is not a crisis: sanctions lifted, weapons removed, a deal or a return to normal never raises a "
+        "level. Drones or missiles intercepted over a state's territory "
         "count as strikes on it. A blockade, siege or occupation counts every day the reports show it still in force, "
         "even with no new incident. Level 5 needs reports of fighting or strikes from at least four different days, level 4 from "
-        "at least two, so cite every report that shows it. A criterion needs at least one source graded B3 or "
+        "at least two, so cite every report that shows it. At level 5 the deaths, or the stop to trade, come on most days too: a week of "
+        "intercepted missiles with one deadly day is level 4. A criterion needs at least one source graded B3 or "
         "better, or two independent sources; partisan or state media alone cannot raise a level.\n"
         f"{ESTIMATE_RULE}\n"
         "For each theatre give: level; criterion (one sentence on how the cited reports meet it); refs "

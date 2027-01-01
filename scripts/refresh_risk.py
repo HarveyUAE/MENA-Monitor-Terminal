@@ -744,19 +744,40 @@ def harmful(row):
     return (row.get("severity") or 0) >= 4 or row.get("severity") == 3 and bool(GRAVE.search(text) or alarm_level(text) > 1)
 
 
+def second_reading(priors, proposals, evidence, models, now):
+    """A level rises to 3 or more only when a stronger model, given the same reports and not told of the first answer, rates
+    the place at least as high. One reading has raised a level on good news, and a level once raised stays for five days.
+
+    Returns {key: level} for the rises that were put to it. Without an answer the whole review waits for the next try."""
+    due = [key for key, proposal in proposals.items() if key in priors
+           and levels.raises(priors[key], proposal, {row["id"]: row for row in evidence.get(key) or []}, now)]
+    if not due:
+        return {}
+    text, _ = models.complete(levels.build_prompt(evidence, due), max_tokens=24000, task="second",
+                              unlike=getattr(models, "writer", ""))
+    reply = levels.read_reply(text, due)
+    if missing := [key for key in due if not isinstance(reply.get(key), dict)]:
+        raise DraftError(f"No second reading of {', '.join(missing)}")
+    found = {key: reply[key].get("level") for key in due}
+    found = {key: level if type(level) is int and 1 <= level <= 5 else 1 for key, level in found.items()}   # null: nothing to rate
+    print("Second reading: " + ", ".join(f"{key} {proposals[key]['level']}>{level}" for key, level in found.items()))
+    return found
+
+
 def state_levels(old, evidence, models, now, used, store, snapshot):
     """The countries on the map, rated on the theatre criteria in the same review, so the two can never disagree."""
     text, model = models.complete(levels.build_prompt(evidence, levels.STATE_IDS), max_tokens=24000, task="analysis")
     proposals = levels.read_reply(text, levels.STATE_IDS)
     used.append(model)
     out, kept, cited = {}, {}, {}
+    second = second_reading({key: old.get(key) or {} for key in levels.STATE_IDS}, proposals, evidence, models, now)
     for key in levels.STATE_IDS:
         prior, rows = deepcopy(old.get(key) or {}), evidence.get(key) or []
         lookup = {row["id"]: row for row in rows}
         proposal = proposals.get(key)
         answered = isinstance(proposal, dict)
         proposal = proposal if answered else {}
-        assessed = levels.decide(prior, proposal, lookup, 0, now)
+        assessed = levels.decide(prior, proposal, lookup, 0, now, second.get(key))
         refs, claim = assessed["refs"], proposal.get("level")
         # Calm needs the model to have read the reports and found nothing, not a missing or a rejected answer.
         calm = bool(answered and rows and (claim == 1 and refs or claim is None and not any(alarming(row) for row in rows)))
@@ -800,33 +821,35 @@ def regional(snapshot, evidence, models, now, store=None):
     rescaled = snapshot.get("levelsMethod") != levels.METHOD
     if set(old) != set(levels.THEATRE_IDS):
         raise DraftError("Incomplete theatre baseline")
-    result, used, cited_rows = {}, [], {}
+    result, used, cited_rows, proposed, priors = {}, [], {}, {}, {}
     for start in range(0, len(old), levels.BATCH):
         keys = levels.THEATRE_IDS[start:start+levels.BATCH]
         text, model = models.complete(levels.build_prompt(evidence, keys), max_tokens=24000, task="analysis")
         proposals = levels.read_reply(text, keys)
         used.append(model)
         for key in keys:
-            proposal = proposals[key]
-            prior = deepcopy(old[key])
+            proposed[key] = proposals[key]
+            prior = priors[key] = deepcopy(old[key])
             if "own" in prior:   # raised between reviews by the strait: judge it on its own level again
                 prior.update(level=prior.pop("own"), line="", refs=[], reasons=[])
             if rescaled:
                 prior["lastMet"] = {}
             if "lastMet" not in prior:
                 prior["lastMet"] = {str(prior["level"]): snapshot["updated"]}
-            lookup = {row["id"]: row for row in evidence[key]}
-            assessed = levels.decide(prior, proposal, lookup, levels.chokepoint_floor(key, snapshot), now)
-            refs = assessed.pop("refs")
-            if not refs or assessed["level"] is None:
-                result[key] = dict(prior, basis="structural", assessedAt=prior.get("assessedAt", snapshot["updated"]))
-                continue
-            new = assessed["level"]
-            line = levels.optional_fields(proposal, lookup)["line"] or newest(refs)
-            cited_rows[key] = refs
-            result[key] = dict(level=new, lastMet=assessed["lastMet"], assessedAt=iso(now),
-                               line=line, reasons=assessed["reasons"], refs=[source(r) for r in refs],
-                               trend="flat" if rescaled else "up" if new > prior["level"] else "down" if new < prior["level"] else "flat")
+    second = second_reading(priors, proposed, evidence, models, now)
+    for key, prior in priors.items():
+        lookup = {row["id"]: row for row in evidence[key]}
+        assessed = levels.decide(prior, proposed[key], lookup, levels.chokepoint_floor(key, snapshot), now, second.get(key))
+        refs = assessed.pop("refs")
+        if not refs or assessed["level"] is None:
+            result[key] = dict(prior, basis="structural", assessedAt=prior.get("assessedAt", snapshot["updated"]))
+            continue
+        new = assessed["level"]
+        line = levels.optional_fields(proposed[key], lookup)["line"] or newest(refs)
+        cited_rows[key] = refs
+        result[key] = dict(level=new, lastMet=assessed["lastMet"], assessedAt=iso(now),
+                           line=line, reasons=assessed["reasons"], refs=[source(r) for r in refs],
+                           trend="flat" if rescaled else "up" if new > prior["level"] else "down" if new < prior["level"] else "flat")
     if sum(v.get("assessedAt") == iso(now) for v in result.values()) < len(result) * 3 // 4:
         raise DraftError("Insufficient regional evidence")
     states = {} if rescaled else deepcopy(snapshot.get("states") or {})
@@ -835,6 +858,8 @@ def regional(snapshot, evidence, models, now, store=None):
         try:
             states = state_levels(states, evidence, models, now, used, store or {}, snapshot)
         except DraftError as error:   # the theatres stand on their own; the countries keep their last ratings
+            if rescaled:   # none of them is on the new scale, so the whole review is tried again
+                raise
             print(f"::warning::Country levels kept: {str(error)[:160]}")
     check_lines(result, cited_rows, models, store or {})
     if states:
