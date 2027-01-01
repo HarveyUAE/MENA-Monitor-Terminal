@@ -117,6 +117,17 @@ def test_two_newsrooms_with_nearly_the_same_count_carry_a_leap():
     assert "11" in event["title"]
 
 
+def test_a_days_dead_do_not_become_the_toll_of_one_strike():
+    event, _ = story(b3(0, "Reuters", "Israeli airstrike kills four in Gaza City"), b3(2, "AFP", "Israeli fire kills 18 in Gaza"),
+                     b3(3, "Al Jazeera", "Israel kills 21 in Gaza"))
+    assert "four" in event["title"]
+
+
+def test_a_leap_needs_only_one_of_its_newsrooms_to_name_the_attack():
+    event, _ = story(b3(0, "Reuters", STRIKE.format(4)), b3(2, "AFP", STRIKE.format(18)), b3(3, "BBC News", "Houthi missile kills 18 in Yemen market"))
+    assert "18" in event["title"]
+
+
 def test_a_toll_may_grow_step_by_step():
     event, _ = story(*(b3(hour, source, STRIKE.format(n)) for hour, source, n in ((0, "Haaretz", 3), (2, "Al-Monitor", 8), (4, "Reuters", 15), (8, "AFP", 28))))
     assert "28" in event["title"]

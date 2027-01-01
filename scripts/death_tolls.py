@@ -20,6 +20,7 @@ _OTHER_COUNT = re.compile(rf";|\band other (?:\w+ )?news\b|\b(?:latest|live)\s*:
                           r"|\b(?:dead|killed)(?: or | and | & |/)(?:injured|wounded|hurt)\b|\b(?:dead|killed), (?:injured|wounded|hurt)(?= (?:in|after|as|by|from|when)\b|$)", re.I)
 _ATTACK = r"(?:air ?strike|strike|attack|raid|bombing|shelling|blast|explosion)"
 _ONE = re.compile(rf"\b(?:{_ATTACK}|hits?)\b", re.I)
+_TOLL = re.compile(r"\bdeath toll\b", re.I)
 _MANY = re.compile(rf"\b(?:across|throughout|{_ATTACK}s)\b", re.I)
 _AGAIN = re.compile(rf"\b(?:another|new|fresh|separate|latest|further|renewed) (?:[\w-]+ ){{0,2}}{_ATTACK}", re.I)
 # A headline about the dead and not about the attack: "strike that killed 19", "mourners bury 19".
@@ -101,7 +102,9 @@ def newest(lead, members, standing, newsrooms, leads=lambda row: True):
             continue
         if n > ours:
             near = [row for m, same in counts.items() if m < OUTVOTED * n and n < OUTVOTED * m for row in same]
-            fits = n <= LEAP * max(m for m, first in grown if first < rows[0]["_ts"]) or newsrooms(near) > 1
+            # Beside one attack, "Israel kills 21 in Gaza" may be the whole day's dead: one of the two must name an attack or its toll.
+            named = not _ONE.search(lead["title"]) or any(_ONE.search(row["title"]) or _TOLL.search(row["title"]) for row in near)
+            fits = n <= LEAP * max(m for m, first in grown if first < rows[0]["_ts"]) or named and newsrooms(near) > 1
             grown += [(n, rows[0]["_ts"])] if fits else []
         else:
             fits = ours not in counts and (len(outlets(every)) > 1 or any(news_index.CORRECTION.search(row["title"]) for row in rows))
