@@ -171,7 +171,8 @@ const deskWith = mutate => () => { const d = readJson('data/desk.json'); mutate(
   const errors = []; page.on('pageerror', e => errors.push(e.message));
   await page.clock.setFixedTime(new Date('2026-12-07T21:30:00Z'));
   const sit = readJson('data/situation.json');
-  const ev = sit.events.find(e => e.scope === 'hormuz' && /^UKMTO/.test(e.title)) || sit.events.find(e => e.scope === 'hormuz');
+  // An attack notice. The newest notice can be of another kind, such as suspicious activity, which brings up no calendar item.
+  const ev = sit.events.find(e => e.scope === 'hormuz' && /^UKMTO.* · Attack · /.test(e.title)) || sit.events.find(e => e.scope === 'hormuz');
   await page.goto(BASE + '#event/situation/' + ev.id, { waitUntil: 'domcontentloaded' });
   await page.waitForSelector('#eventImplications [data-implications="ready"]', { state: 'attached', timeout: 30000 }).catch(() => {});
   // So what sits in the closed "Background and context" fold; open it so innerText reads the rendered text.
