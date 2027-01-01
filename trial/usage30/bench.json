@@ -1,0 +1,23 @@
+{
+ "version": 1,
+ "days": {
+  "2027-01-01": {
+   "self-check|openai/gpt-6.2-sol|openai": {
+    "calls": 50,
+    "in": 122304,
+    "out": 44721
+   },
+   "severity|openai/gpt-6-luna|openai": {
+    "calls": 205,
+    "in": 159719,
+    "out": 0
+   },
+   "severity|openai/gpt-6.1-terra|openai-flex": {
+    "calls": 11,
+    "in": 14693,
+    "out": 1219
+   }
+  }
+ },
+ "openaiLastReply": "2027-01-01T20:05:37+00:00"
+}
