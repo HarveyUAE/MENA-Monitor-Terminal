@@ -38,7 +38,7 @@ try {
     assert.match(await page.locator('#sourcesTitle').innerText(), /ships? on a sanctions list crossed Hormuz in the past 7 days; \d+ security warnings? (?:is|are) in force at sea\.$/, 'the page opens on its answer');
     const said = (await ships.locator('.official-note').allTextContents()).join(' ');
     assert.match(said, /150 of 153 ships that crossed, 5 of 7 ships in oil transfers, 1 of 7 tankers loading at Fujairah, 1,900 of 1,940 ships in the area\. 4 ships that share only a name[^]*Left open: BREEZ/);
-    for (const part of [/listings to 21 Dec \(CC BY-NC 4\.0\)/, /Fujairah loadings last read/, /the UK list was last read/i]) assert.match(said, part);
+    for (const part of [/listings to 21 Dec(?: 2026)? \(CC BY-NC 4\.0\)/, /Fujairah loadings last read/, /the UK list was last read/i]) assert.match(said, part);
     await ships.locator('summary').nth(1).click();
     assert.match(await ships.locator('.official-text').nth(1).innerText(), /OFAC SDN: listed as Old Name on 24 Apr 2026 \(IRAN-EO13902\)\s+Broadcasts the radio number/);
     assert.ok(await ships.getByText('ANCHORED').isHidden(), 'ships in the area wait behind a tap');

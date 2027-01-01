@@ -125,7 +125,7 @@ def build(folder, now):
 
     for row in _load(folder, "bab-exposure").get("countries") or ():
         def around(row=row):
-            add(f"redsea-{row['id']}", re.sub(r"^Its\b", f"{row['name']}'s", row["text"]), row["source"][0], row["source"][1],
+            add(f"redsea-{row['id']}", re.sub(r"^Its\b|(?<=^Aqaba is )its\b", f"{row['name']}'s", row["text"]), row["source"][0], row["source"][1],
                 lambda s: row["id"] in s["countries"] and re.search(r"red sea|bab el|suez|aqaba|yanbu|jeddah|hodeid\w+|jazan", s["text"], re.I))
         safely(around)
 
