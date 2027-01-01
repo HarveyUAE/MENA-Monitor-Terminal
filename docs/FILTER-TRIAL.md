@@ -44,7 +44,7 @@ The readers answer about every dropped report that the trial flagged or sampled.
 
 Otherwise the rules stay as they are. Either way the owner gets one alert with the result. A review that could not read everything decides nothing, and the next run tries again.
 
-RESULTS
+A rehearsal on the first two days of the trial, on 1 January 2027, passed. Of 205 dropped reports the readers would have brought back 50, and the examiner agreed on 48. About 19 a day were not on the wire, among them Kingdom Holding's sale of $2 billion in foreign stakes, a video of the attack on a bulk carrier off Novorossiysk and the security plan of Qatar and Türkiye. The examiner was right on 77 of the 90 known headlines. The review decides again on the whole week.
 
 ## What this cannot prove
 
