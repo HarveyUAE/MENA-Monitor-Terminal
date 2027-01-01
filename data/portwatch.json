@@ -1,5 +1,5 @@
 {
-  "checked": "2027-01-01T06:45:54+00:00",
+  "checked": "2027-01-01T07:45:39+00:00",
   "ok": true,
   "capacityComparison": {
     "through": "2026-12-31",
@@ -35,12 +35,12 @@
     "through": "2026-12-31",
     "prior": 162,
     "current": 207,
-    "checked": "2027-01-01T06:45:54+00:00",
+    "checked": "2027-01-01T07:45:39+00:00",
     "day": {
       "total": 55,
       "inbound": 43,
       "outbound": 12,
-      "to": "2027-01-01T06:31:20+00:00"
+      "to": "2027-01-01T07:31:17+00:00"
     }
   },
   "oilOut": {
@@ -242,8 +242,8 @@
   ],
   "strategy": {
     "version": 1,
-    "updated": "2027-01-01T06:31:10Z",
-    "built": "2027-01-01T06:45:57.636215+00:00",
+    "updated": "2027-01-01T07:31:23Z",
+    "built": "2027-01-01T07:45:45.048435+00:00",
     "fresh": true,
     "partial": true,
     "profiles": {
@@ -340,7 +340,7 @@
             "name": "Prolonged attrition",
             "idea": "Both sides could absorb costs while keeping channels open.",
             "test": "Track persistent restrictions alongside diplomacy. A durable agreement would challenge this.",
-            "leads": 0
+            "leads": 1
           }
         ],
         "links": [
@@ -349,7 +349,7 @@
             "question": "Could a breakdown in talks affect transit?",
             "watch": "Compare dated policy changes with departures.",
             "incoming": false,
-            "leads": 16
+            "leads": 15
           }
         ],
         "posts": [
@@ -430,7 +430,7 @@
             "question": "Could water diplomacy affect regional backing?",
             "watch": "Look for changes in documented agreements.",
             "incoming": true,
-            "leads": 1
+            "leads": 2
           },
           {
             "to": "redsea",
