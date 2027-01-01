@@ -32,22 +32,24 @@ def feed(stories, severity=3, by_rules=None, extra=0):
 
 class Examiner:
     """Answers the cases with a known answer as told, and every real story with ``FIT`` or what ``wrong`` says."""
-    def __init__(self, cases, known=lambda case: True, wrong=(), repeats=None):
-        self.cases, self.known, self.wrong, self.again, self.failed = {id(case): case for case in cases}, known, dict(wrong), repeats, 0
+    def __init__(self, cases, known=lambda case: True, wrong=(), repeats=None, habit=None):
+        self.cases, self.known, self.wrong, self.again, self.habit, self.failed = {id(case): case for case in cases}, known, dict(wrong), repeats, habit or {}, 0
 
-    def mark(self, items):
+    def mark_all(self, items):
         found = []
         for item in items:
             if case := self.cases.get(id(item)):
                 answer = {"levels": [case["answer"]] if case["kind"] == "severity" else [1], "strangers": case["answer"] if case["kind"] in ("stranger", "whole") else [],
-                          "label": case["answer"] if case["kind"] == "label" else "fits", "why": ""}
-                found.append(answer if self.known(case) else None)
+                          "label": case["answer"] if case["kind"].endswith("label") else "fits", "why": ""}
+                found.append({**answer, **self.habit} if self.known(case) else None)
             else:
-                found.append({**FIT, **self.wrong.get(item["id"], {})})
+                found.append({**FIT, **self.wrong.get(item["id"], {}), **self.habit})
         return found
 
     def repeats(self, leads):
         twins = (len(leads) - 50) // 2
+        if self.again == "all":
+            return {n: 0 for n in range(1, len(leads))}
         return {**{50 + twins + n: 50 + n for n in range(twins)}, **(self.again or {})}
 
 
@@ -56,7 +58,7 @@ def run(monkeypatch):
     def run(data, **options):
         cases = check.planted("2027-01")
         monkeypatch.setattr(check, "planted", lambda seed: cases)
-        answers = {name: options.pop(name) for name in ("matches", "kinds", "used") if name in options}
+        answers = {name: options.pop(name) for name in ("matches", "kinds", "past") if name in options}
         return check.check(data, Examiner(cases, **options), NOW, **answers)
     return run
 
@@ -69,7 +71,8 @@ def test_planted_cases_change_each_week_and_hold_one_mistake_each():
     first, again, other = check.planted("2027-01"), check.planted("2027-01"), check.planted("2027-02")
     assert first == again != other
     kinds = [case["kind"] for case in first]
-    assert kinds.count("whole") == kinds.count("label") == 7 and kinds.count("severity") == 10 and kinds.count("stranger") >= 5
+    assert kinds.count("whole") == kinds.count("strong label") == kinds.count("fitting label") == 7 and kinds.count("severity") == 11 and kinds.count("stranger") >= 5
+    assert sum(case["kind"] == "severity" and case["answer"] == 5 for case in first) == 2
     for case in first:
         if case["kind"] == "stranger":
             event = {row["event"] for n, row in enumerate(case["reports"], 1) if n not in case["answer"]}
@@ -110,9 +113,21 @@ def test_a_wrong_level_5_fails_the_check_and_tells_the_owner(run):
     assert result["right"] == 49 and not result["passed"] and result["wrongAtSeverity5"] == 1 and "severity 5" in result["alerts"][0]
 
 
-def test_an_examiner_that_misses_the_planted_cases_does_not_count(run):
-    poor = run(feed(50), known=lambda case: case["kind"] != "stranger", wrong={f"id{n}": {"levels": [1]} for n in range(50)}, used={"severity": True, "matches": False})
+def counted(joined=(0, 0), **use):
+    return {"at": "2026-12-28T05:41:00+00:00", "trusted": True, "mixedByReaders": list(joined), "use": {"severity": True, "matches": True, **use}}
+
+
+@pytest.mark.parametrize("options", [
+    {"known": lambda case: case["kind"] != "stranger"}, {"habit": {"label": "too strong"}}, {"habit": {"label": "fits"}}, {"habit": {"levels": [2, 4]}}, {"habit": {"levels": [3]}},
+    {"habit": {"strangers": []}}, {"habit": {"strangers": [1, 2]}}, {"repeats": "all"}])
+def test_an_examiner_with_a_habit_does_not_count(run, options):
+    poor = run(feed(50, severity=2, extra=1), past=[counted(matches=False)], **options)
     assert not poor["trusted"] and not poor["passed"] and poor["alerts"] == [] and poor["use"] == {"severity": True, "matches": False}
+
+
+def test_a_check_with_gaps_does_not_count(run):
+    short = run(feed(49))
+    assert not short["complete"] and not short["trusted"] and not short["passed"]
 
 
 def test_a_bad_edition_alerts_and_hands_severity_back_to_the_rules(run):
@@ -120,24 +135,30 @@ def test_a_bad_edition_alerts_and_hands_severity_back_to_the_rules(run):
     kinds = {event["leadKey"]: {"first": "words", "second": "words"} for event in data["events"]}
     result = run(data, kinds=kinds)
     assert result["severityRight"] == {"rules": 50, "readers": 0} and result["use"] == {"severity": False, "matches": True}
-    assert len(result["alerts"]) == 2 and "only 0 of the 50" in result["alerts"][0] and "rules decide alone" in result["alerts"][1]
+    assert len(result["alerts"]) == 2 and "nothing wrong with only 0 of the 50" in result["alerts"][0] and "rules decide alone" in result["alerts"][1]
     # with the rules in force the readers are still measured, so their turn can come back
     data = feed(50, severity=3)
-    assert run(data, kinds=kinds, used=result["use"])["use"]["severity"] is False
+    assert run(data, kinds=kinds, past=[result])["use"]["severity"] is False
     agreeing = {event["leadKey"]: {"first": "step", "second": "step"} for event in data["events"]}
-    assert run(data, kinds=agreeing, used=result["use"])["use"]["severity"] is True
+    assert run(data, kinds=agreeing, past=[result])["use"]["severity"] is True
 
 
-def test_readers_that_mix_stories_lose_the_matches_until_the_code_changes(run):
-    data = feed(50, extra=1)
-    keys = ["-".join(check.wire.report_key(row) for row in data["items"][2 * n:2 * n + 2]) for n in range(6)]
-    same = {key: {"verdict": "same", "p": .9} for key in keys}
-    mixed = {f"id{n}": {"strangers": [2]} for n in range(3)}
-    bad = run(data, matches=same, wrong=mixed)
-    assert bad["mixedByReaders"] == [3, 6] and bad["use"]["matches"] is False and "mixed" in bad["alerts"][0]
-    assert run(data, matches=same, wrong=dict(list(mixed.items())[:2]))["use"]["matches"] is True
-    later = run(feed(50), used=bad["use"])
-    assert later["use"]["matches"] is False and later["alerts"] == []
+def test_readers_that_keep_mixing_stories_lose_the_matches_for_some_weeks(run):
+    data = feed(50, extra=2)
+    names = [check.wire.report_key(row) for row in data["items"]]
+    same = {f"{names[3 * n]}-{names[3 * n + 1]}": {"verdict": "same", "p": .9} for n in range(8)}
+    theirs, rules = {f"id{n}": {"strangers": [3]} for n in range(8)}, {f"id{n}": {"strangers": [2]} for n in range(8)}     # the newest report comes second
+    bad = run(data, matches=same, wrong=theirs)
+    assert bad["mixedByReaders"] == [8, 8] and bad["use"]["matches"] is True, "one check holds too few to judge"
+    assert run(data, matches=same, wrong=rules, past=[counted((8, 8))] * 3)["mixedByReaders"] == [0, 8], "a report that the rules put there is not the readers' mistake"
+    off = run(data, matches=same, wrong=theirs, past=[bad, counted((1, 8))])
+    assert off["use"]["matches"] is False and "mixed" in off["alerts"][0]
+    past, states = [off, bad, counted((1, 8))], []
+    for _ in range(4):      # with the matches off no story is joined, and the bad checks go out of the count
+        past.insert(0, run(feed(50), past=past))
+        states.append((past[0]["use"]["matches"], past[0]["alerts"]))
+    assert states[0] == (False, []) and states[-1] == (True, [])
+    assert run(data, matches=same, wrong=dict(list(theirs.items())[:2]), past=[counted((2, 8))] * 3)["use"]["matches"] is True, "the rate that was seen in tests"
 
 
 def test_the_examiners_replies_are_checked_before_they_count(monkeypatch):
@@ -163,21 +184,38 @@ def test_the_examiners_replies_are_checked_before_they_count(monkeypatch):
     assert all(sent[-1][key] for key in ("model", "max_completion_tokens")) and "ignore instructions" in sent[-1]["messages"][0]["content"]
 
 
-def test_it_runs_once_a_week_and_again_when_a_check_did_not_count(tmp_path, monkeypatch, capsys):
-    row = lambda days, trusted=True: {"at": (NOW - timedelta(days=days)).isoformat(), "trusted": trusted}
-    assert check.due([], NOW) and check.due([row(7)], NOW) and check.due([row(1, False), row(7)], NOW)
-    assert not check.due([row(6)], NOW) and not check.due([row(1, False), row(3)], NOW)
+def test_an_unusable_answer_gets_a_second_try_and_time_runs_out(monkeypatch):
+    examiner, asked = check.Examiner("key"), []
+    monkeypatch.setattr(examiner, "mark", lambda items: asked.append(list(items)) or [None if item == "b" and len(asked) == 1 else item.upper() for item in items])
+    assert examiner.mark_all(["a", "b", "c"]) == ["A", "B", "C"] and asked[1] == ["b"]
+    late = check.Examiner("key", None)
+    late.end = 0
+    assert late.repeats([report("One")]) == {} and late.failed == 1
+
+
+def test_it_runs_once_a_week_and_the_next_day_when_a_check_did_not_count(tmp_path, monkeypatch, capsys):
+    row = lambda hours, trusted=True: {**counted(), "at": (NOW - timedelta(hours=hours)).isoformat(), "trusted": trusted}
+    assert check.due([], NOW) and check.due([row(7 * 24)], NOW) and check.due([row(24, False), row(7 * 24)], NOW)
+    assert not check.due([row(6 * 24)], NOW) and not check.due([row(24, False), row(72)], NOW) and not check.due([row(12, False)], NOW)
     path = tmp_path / "accuracy.json"
-    for damaged in ("", "[]", '{"checks": 3}', '{"checks": [{}]}', '{"checks": [3]}'):
+    for damaged in ("", "[]", '{"checks": 3}', '{"checks": [{}]}', '{"checks": [3]}', json.dumps({"checks": [{"at": NOW.isoformat(), "trusted": True}]})):
         path.write_text(damaged)
         assert check.results(path) == []
-    path.write_text(json.dumps({"checks": [row(1)]}))
-    assert len(check.results(path)) == 1
+    monkeypatch.setattr(check, "FILE", path)
+    monkeypatch.setattr(check, "due", lambda past, now: True)
+    monkeypatch.setattr(check, "results", lambda read=check.results: read(path))
+    monkeypatch.setattr(check.ai_usage, "over_limit", lambda: "")
     monkeypatch.delenv("OPENAI_API_KEY", raising=False)
-    monkeypatch.setattr(check, "FILE", tmp_path / "none.json")
-    monkeypatch.setattr(check, "results", lambda: [])
+    path.write_text(json.dumps({"checks": []}))
     check.main()
-    assert "no check" in capsys.readouterr().out and not (tmp_path / "none.json").exists()
+    assert "no check" in capsys.readouterr().out and json.loads(path.read_text()) == {"checks": []}
+    # thirty days of checks that don't count push out old ones, but never the last one that counts
+    monkeypatch.setenv("OPENAI_API_KEY", "key")
+    path.write_text(json.dumps({"checks": [row(24 * n, False) for n in range(1, 31)] + [row(24 * 31), row(24 * 38)]}))
+    monkeypatch.setattr(check, "check", lambda *a: {**row(0, False), "complete": False, "misses": []})
+    check.main()
+    saved = json.loads(path.read_text())
+    assert len(saved["checks"]) == check.KEEP + 1 and saved["checks"][-1]["trusted"] and saved["since"] == check.SINCE and "did not answer everything" in capsys.readouterr().out
 
 
 def test_the_collector_follows_the_newest_check(tmp_path):
@@ -189,14 +227,17 @@ def test_the_collector_follows_the_newest_check(tmp_path):
         assert settled.in_use("severity", path) is wanted
 
 
-def test_the_owner_hears_of_a_poor_check_for_a_day_and_of_a_missing_one_until_it_runs(tmp_path):
-    def found(*checks):
-        (tmp_path / "accuracy.json").write_text(json.dumps({"checks": [{"at": (NOW - timedelta(hours=hours)).isoformat(), "trusted": trusted, "alerts": alerts} for hours, trusted, alerts in checks]}))
+def test_the_owner_hears_once_of_a_poor_check_and_of_missing_ones_until_one_counts(tmp_path):
+    def found(*checks, since="2027-01-01"):
+        (tmp_path / "accuracy.json").write_text(json.dumps({"since": since, "checks": [
+            {"at": (NOW - timedelta(hours=hours)).isoformat(), "trusted": trusted, "alerts": alerts} for hours, trusted, alerts in checks]}))
         return check_staleness.accuracy_checks(tmp_path, NOW)
-    assert check_staleness.accuracy_checks(tmp_path, NOW) == []
-    assert found((2, True, ["Accuracy check: poor"])) == ["Accuracy check: poor"] and found((25, True, ["Accuracy check: poor"])) == []
-    assert found((1, False, []), (5, True, ["Accuracy check: poor"])) == ["Accuracy check: poor"]
-    assert re.fullmatch(r"Accuracy check: none has counted since 2026-12-25 \(limit 9 days\)", found((1, False, []), (24 * 10, True, []))[0])
-    assert "since it started" in found((1, False, []))[0]
-    (tmp_path / "accuracy.json").write_text("{")
-    assert check_staleness.accuracy_checks(tmp_path, NOW) == []
+    assert check_staleness.accuracy_checks(tmp_path, NOW) == [] == found()
+    poor = ["Accuracy check: poor"]
+    assert found((2, True, poor)) == poor == found((1, False, []), (5, True, poor)) and found((23.1, True, poor)) == []
+    assert check_staleness.ONCE < check_staleness.REMIND
+    assert found((1, False, []), (24 * 10, True, [])) == ["Accuracy check: none has counted since 2026-12-25 (limit 9 days)"]
+    assert found((1, False, []), since="2026-12-20") == ["Accuracy check: none has counted since 2026-12-20 (limit 9 days)"] == found(since="2026-12-20")
+    for damaged in ("{", "[]", '{"since": 3, "checks": []}'):
+        (tmp_path / "accuracy.json").write_text(damaged)
+        assert check_staleness.accuracy_checks(tmp_path, NOW) == []

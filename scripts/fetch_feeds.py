@@ -786,19 +786,7 @@ def _path_denied(url):
         return False
 
 
-FILTER_DOUBTS = {"score", "no_title_anchor", "hard_exclude"}       # the rules that drop reports an analyst may want (docs/FILTER-TRIAL.md)
-DROPPED = []            # what those rules dropped in this run, for settle_filter.py
-
-
 def relevance_decision(title, source="", url="", summary="", label=""):
-    """(keep, reason) by the rules, or "readers" for a report that the rules drop and two AI readers brought back (settled.py)."""
-    keep, reason = relevance_rules(title, source, url, summary, label)
-    if not keep and reason.split("=")[0] in FILTER_DOUBTS and title_key(title) in settled.brought_back():
-        return True, "readers"
-    return keep, reason
-
-
-def relevance_rules(title, source="", url="", summary="", label=""):
     """Return (keep, reason). Rules, in order: generic recap, accident, hard exclusion, URL-path deny, title anchor,
     then a topic score against the source's threshold (3, or 4 for STRICTEST outlets)."""
     base = norm_src((source or "").replace(" (via Google News)", ""))
@@ -1596,8 +1584,6 @@ def collect(now, health, background=None):
                 keep_report, reason = relevance_decision(title, src, it.get("link", ""), desc, lab)
                 if not keep_report:
                     excluded["lowScore" if reason.startswith("score=") else reason] += 1
-                    if reason.split("=")[0] in FILTER_DOUBTS:
-                        DROPPED.append({"title": title, "source": src, "url": it.get("link", ""), "summary": desc, "t": iso(d)})
                     continue
                 tg = report_tag(title, desc)
                 th = classify_theatre(title, desc)
@@ -3751,8 +3737,6 @@ def refresh_headlines():
         print("enrich failed:", repr(e)[:120], file=sys.stderr)
         items, guard, coverage_status = protect_digest(previous, candidate, healthy, checked, holds, health, failed=True)
         events = [dict(event) for event in previous.get("events", [])] if items else []
-    if os.environ.get("DROPPED_REPORTS"):      # for settle_filter.py, in the same run
-        write_json(Path(os.environ["DROPPED_REPORTS"]), DROPPED)
     healthy = coverage_status["state"] == "fresh"
     deferred = sum(h.get("deferredAt") == iso(now) and h.get("status") == "deferred" for h in health.values())
     # Freshness and provider availability are independent. Report both and
