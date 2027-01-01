@@ -1,5 +1,5 @@
 {
-  "checked": "2027-01-01T11:45:36+00:00",
+  "checked": "2027-01-01T12:45:36+00:00",
   "ok": true,
   "capacityComparison": {
     "through": "2026-12-31",
@@ -35,12 +35,12 @@
     "through": "2026-12-31",
     "prior": 162,
     "current": 207,
-    "checked": "2027-01-01T11:45:36+00:00",
+    "checked": "2027-01-01T12:45:36+00:00",
     "day": {
-      "total": 59,
-      "inbound": 41,
-      "outbound": 18,
-      "to": "2027-01-01T11:31:23+00:00"
+      "total": 52,
+      "inbound": 33,
+      "outbound": 19,
+      "to": "2027-01-01T12:31:25+00:00"
     }
   },
   "oilOut": {
@@ -242,8 +242,8 @@
   ],
   "strategy": {
     "version": 1,
-    "updated": "2027-01-01T11:31:07Z",
-    "built": "2027-01-01T11:45:37.780491+00:00",
+    "updated": "2027-01-01T12:36:16Z",
+    "built": "2027-01-01T12:45:37.703643+00:00",
     "fresh": true,
     "partial": true,
     "profiles": {
@@ -294,7 +294,7 @@
             "question": "Could a breakdown in talks affect transit?",
             "watch": "Compare dated policy changes with departures.",
             "incoming": true,
-            "leads": 3
+            "leads": 4
           },
           {
             "to": "gulf",
@@ -340,7 +340,7 @@
             "name": "Prolonged attrition",
             "idea": "Both sides could absorb costs while keeping channels open.",
             "test": "Track persistent restrictions alongside diplomacy. A durable agreement would challenge this.",
-            "leads": 0
+            "leads": 1
           }
         ],
         "links": [
@@ -349,7 +349,7 @@
             "question": "Could a breakdown in talks affect transit?",
             "watch": "Compare dated policy changes with departures.",
             "incoming": false,
-            "leads": 15
+            "leads": 14
           }
         ],
         "posts": [
@@ -384,7 +384,7 @@
             "question": "Could water diplomacy affect regional backing?",
             "watch": "Look for changes in documented agreements.",
             "incoming": false,
-            "leads": 9
+            "leads": 7
           }
         ],
         "posts": []
@@ -415,7 +415,7 @@
             "name": "Regional competition",
             "idea": "Nile disputes and port access may shape external involvement.",
             "test": "Look for documented shifts in support after regional agreements. Timing alone is weak evidence.",
-            "leads": 10
+            "leads": 8
           },
           {
             "name": "Domestic dynamics",
@@ -450,9 +450,7 @@
     },
     "record": {
       "url": "https://www.ukmto.org/-/media/ukmto/products/update-127-jmic-advisory-31-dec.pdf?rev=b0f6f546dbb547918393696e5a1ca8dc",
-      "credits": {
-        "The Defense Post": true
-      }
+      "credits": {}
     }
   }
 }
