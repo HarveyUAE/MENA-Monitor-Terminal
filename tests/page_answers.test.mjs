@@ -16,6 +16,8 @@ test("theatres lead with how many are at the top level and the latest move", () 
   const rows = [{name: "Iran", level: 5, prev: 4, changedAt: "2026-12-29T04:00:00Z"}, {name: "Iraq", level: 5}, {name: "Libya", level: 3}];
   assert.equal(theatres(rows, now), "2 of 3 theatres are at 5 of 5, active conflict; Iran rose from 4 to 5 on 29 Dec.");
   assert.equal(theatres([{name: "Libya", level: 3, prev: 2, changedAt: "2026-12-01T04:00:00Z"}], now), "Libya is at 3 of 5, elevated; no level has moved in seven days.");
+  assert.equal(theatres([{name: "Libya", level: 3}], now, "2026-12-29T04:00:00Z"), "Libya is at 3 of 5, elevated.");
+  assert.equal(theatres([{name: "Libya", level: 3}], now, "2026-12-01T04:00:00Z"), "Libya is at 3 of 5, elevated; no level has moved in seven days.");
   assert.equal(theatres([{name: "Libya", level: 0}], now), "");
 });
 test("three-way ties name all three, and an unrated theatre is not counted silently", () => {
