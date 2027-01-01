@@ -6,7 +6,7 @@ Rules in [fetch_feeds.py](../scripts/fetch_feeds.py) decide which reports reach 
 |---|---|
 | 30 December 2026 to 6 January 2027 | **The trial.** [filter_shadow.py](../scripts/filter_shadow.py) asks a model about reports that the rules kept and dropped. Nothing on the site reads the answers |
 | The first run after it ends, in the night to 7 January in Dubai | **The review.** [filter_review.py](../scripts/filter_review.py) decides by the test below and writes `data/filter-review.json` |
-| From then on, only if the review says yes | **The second look.** [settle_filter.py](../scripts/settle_filter.py) asks two readers about dropped reports after every headline run |
+| From then on, only if the review says yes | **The second look.** [settle_filter.py](../scripts/settle_filter.py) asks two readers about dropped reports, about every half hour |
 
 ## What belongs on the wire
 

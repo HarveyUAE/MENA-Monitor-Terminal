@@ -132,16 +132,16 @@ def copy_signature(row):
 
 
 # What a republisher adds around someone else's headline: a column name before it or a publisher credit after it.
-HEADLINE_FRAME = re.compile(r"^(?:mideast stocks|markets|exclusive|breaking|update \d|analysis|factbox)\s*[:|-]+\s*"
-                            r"|\s+[-|–—]\s+[^-|–—]{2,40}$", re.I)
+HEADLINE_FRAME = re.compile(r"^(?:mideast stocks|markets|exclusive|breaking|update \d|analysis|factbox|report)\s*[:|-]+\s*"
+                            r"|\s+[-|–—]\s+[^-|–—]{2,40}$|:\s*report$", re.I)
 
 
-NUMBER_NAMES = dict(zip("two three four five six seven eight nine ten eleven twelve".split(), map(str, range(2, 13))))
+SPELLINGS = dict(zip("two three four five six seven eight nine ten eleven twelve".split(), map(str, range(2, 13))), turkiye="turkey", govt="government")
 
 
 @lru_cache(maxsize=1024)
 def _copy_signature(title, summary):
-    order = tuple(NUMBER_NAMES.get(w, w) for w in words(HEADLINE_FRAME.sub("", title)))
+    order = tuple(SPELLINGS.get(w, w) for w in words(HEADLINE_FRAME.sub("", title)))
     head = frozenset(order)
     lead = words(summary)[:60]
     # A boilerplate or headline-length excerpt must not disable title matching.
@@ -161,40 +161,61 @@ def family(row):
 
 
 SAME_TEXT = 8       # words in the same order: a headline this long is rarely written twice
+# Words that make another statement of a headline when they replace one of its words.
+NAMES = re.compile(r"(?:iran|tehran|israel|saudi|riyadh|emirat|dubai|qatar|doha|kuwait|bahrain|oman|iraq|baghdad|kurd|syria|damascus|leban|beirut|jordan|amman|egypt|cairo"
+                   r"|sudan|khartoum|ethiopia|libya|tripoli|tunisia|algeria|morocc|turk|ankara|yemen|palestin|houthi|america|russia|moscow|chin|india|pakistan|brit|fr[ae]nc|german"
+                   r"|europe)\w*|uae|irgc|idf|hezbollah|hamas|rsf|gaza|us|un|eu|uk|nato|opec|trump|washington|eisenkot|netanyahu")
+TURNS = re.compile(r"(?:not?|never|without|den(?:y|ie)|reject|refus|accept|agree|approv|halt|suspend|resum|reopen|clos|shut|open|ris|rose|fall|fell|gain|drop|slip|jump|climb|fail|releas"
+                   r"|start|beg[iau]n|stop|end)(?:s|es|ed|d|ing|ning|ped|ping)?")
+VOICE = re.compile(r"says?|said|claims?|claimed|reports?|reported|confirms?|confirmed|announces?|announced")
+
+
+def changes(left, right):
+    return [place for place in SequenceMatcher(None, left, right, False).get_opcodes() if place[0] != "equal"]
 
 
 @lru_cache(maxsize=4096)
+def says_another(left, right):
+    """Whether what differs between two headlines is a name, a number, an outcome or who says it. Then they are two reports, however alike."""
+    for kind, a, b, c, d in changes(left, right):
+        changed = left[a:b] + right[c:d]
+        named, voiced = any(map(NAMES.fullmatch, changed)), any(map(VOICE.fullmatch, changed))
+        if any(w.isdigit() or TURNS.fullmatch(w) for w in changed) or named and (kind == "replace" or voiced) or voiced and min(a, c) < 4:
+            return True
+    return False
+
+
 def reworded(left, right):
-    """One agency's headline with a word changed or cut: "Israeli forces kill four in Gaza, including girl" and "Israeli forces kill 4 in
-    Gaza, including girl: civil defense". Two newsrooms that write their own put the words in another order or count other dead."""
-    short, long = sorted((left, right), key=len)
-    if len(short) < SAME_TEXT or any(w.isdigit() for w in set(short) - set(long)):
+    """One agency's headline with a word or two changed, added or cut: "Israeli forces kill four in Gaza, including girl" and "Israeli forces
+    kill 4 in Gaza, including girl: civil defense"."""
+    if min(len(left), len(right)) < SAME_TEXT or len(places := changes(left, right)) > 2:
         return False
-    same = sum(block.size for block in SequenceMatcher(None, left, right, False).get_matching_blocks())
-    return same >= max(SAME_TEXT, .75 * len(long))
+    same = len(left) - sum(b - a for _, a, b, _, _ in places)
+    return same >= max(SAME_TEXT, .75 * max(len(left), len(right))) and not says_another(left, right)
 
 
 def copied(a, b):
     """Compare comparable text. A headline alone cannot demonstrate original reporting."""
     left, first, excerpt, told = a
     right, second, other, heard = b
-    if excerpt and excerpt == other:
+    shorter = min(len(excerpt), len(other)) - 1     # a feed can cut its text short, and its last word too
+    if excerpt and excerpt == other or shorter >= 12 and excerpt[:shorter] == other[:shorter]:
         return True
     if first and first == second or reworded(told, heard):
         return True
     # A text that is another outlet's headline: an agency's own, under a new one.
     if reworded(told, other) or reworded(heard, excerpt):
         return True
-    if any(x.isdigit() for x in left ^ right):
+    if first and second and len(first & second) >= .85 * min(len(first), len(second)):
+        return True
+    if first and second or any(x.isdigit() for x in left ^ right):
         return False
-    if first and second:
-        return len(first & second) >= .85 * min(len(first), len(second))
-    return bool(left and right and len(left & right) >= .85 * len(left | right))
+    return bool(left and right and len(left & right) >= .85 * len(left | right) and (left == right or not says_another(told, heard)))
 
 
 # A report credited only to other coverage cannot independently verify it.
 SECONDARY_CREDIT = re.compile(
-    r"(?:\s[-–—]|:)\s*(?:media )?reports?\s*$|^(?:media )?reports?:\s|, (?:media )?reports? says?$|\b(?:according to|citing) (?:a |an |the )?"
+    r"\s[-–—]\s*(?:media )?reports?\s*$|\b(?:according to|citing) (?:a |an |the )?"
     r"(?:media reports?|news reports?|report (?:by|in))\b", re.I)
 WIRE_REFERENCE = re.compile(
     r"\b(?:according to|citing|told|tells?|(?:witness(?:es)?|officials?|sources?) to) (?:the )?"
@@ -244,16 +265,19 @@ def independent_reports(rows):
 
     def priority(name):
         explicit = any(r.get("reportingOrigin") or agency_text(r) for r in groups[name])
-        return not explicit, len(signatures[name]), name.casefold(), name
+        return not explicit, len(signatures[name]), min(str(r.get("grade") or "Z") for r in groups[name]), name.casefold(), name
 
-    chosen, prior = {}, []
+    chosen, prior, speaking = {}, [], set()
     for name in sorted(groups, key=priority):
+        if name in speaking:
+            continue        # its own article already stands for the agency that it quotes: one newsroom, one count
         for row in groups[name]:
             sig = copy_signature(row)
             if not any(copied(sig, other) for other in prior):
                 chosen[name] = row
-                prior.extend(signatures[name])
+                speaking.add(family(row))
                 break
+        prior.extend(signatures[name])      # a copy's copies are copies too
     return {name: chosen[name] for name in groups if name in chosen}
 
 

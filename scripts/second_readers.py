@@ -43,7 +43,7 @@ def update(path, about, answers, todo, live, ask, limit, job, daily_usd, now, ke
         print("OPENAI_API_KEY is not set: the rules decide alone")
     elif ai_usage.over_limit(now) or ai_usage.spent(folder, now.strftime("%Y-%m-%d"), {job}) >= so_far(daily_usd, now):
         print("no budget left for now: the rules decide alone")
-    elif not urgent and max((str(row.get("at")) for row in answers.values()), default="") > (now - PAUSE).isoformat(timespec="seconds"):
+    elif not urgent and max((row.get("at") or "" for row in answers.values()), default="") > (now - PAUSE).isoformat(timespec="seconds"):
         print("asked a moment ago: these wait for the next round")
     elif todo:
         readers = Readers(key)

@@ -28,11 +28,10 @@ Words that three newsrooms report, such as a threat of new strikes, stay in the 
 
 ## How many newsrooms report it?
 
-The source label counts the newsrooms that report the headline's own news, in three steps.
+The source label counts the newsrooms that report the headline's own news, in two steps.
 
-1. **Which reports tell that news?** A story also holds reactions, consequences and neighbouring news. The rules compare the words of two headlines, so "Britain evacuates embassy staff" did not count for "UK withdraws diplomats", and a search for sailors did count for "Two more crew members missing". Where a report does not plainly repeat the headline, both readers are asked. Only both of them together can overrule the rules. At most ten reports of a story are asked about: with more, it is well supported either way.
-2. **Which of these are one text?** Rules decide, without AI. An agency's report counts once, whoever carries it: under the same words, under the agency's headline with a word changed or cut, or when the text says "told AFP". A report of someone else's report does not count.
-3. **Is there a second source at all?** When at least half of the counted reports, and two or more, give the same party as their source, the label says "Attributed to" that party.
+1. **Which reports tell that news?** A story also holds reactions, consequences and neighbouring news. The rules compare the words of two headlines, so "Britain evacuates embassy staff" did not count for "UK withdraws diplomats", and a search for sailors did count for "Two more crew members missing". Where a report does not plainly repeat the headline, the first reader is asked, and where it disagrees with the rules, the second. Only both of them together can overrule the rules, and never to count a report that denies the headline. At most ten reports of a story are asked about: with more, it is well supported either way.
+2. **Which of these are one text?** Rules decide, without AI. An agency's report counts once, whoever carries it: under the same words, under the agency's headline with a word or two changed or cut, or when the text says "told AFP". Another name, number, outcome or speaker in the headline makes it another report. Of equal copies, the best graded stands for the text.
 
 ## Which death toll?
 
@@ -66,7 +65,7 @@ An AI reader of another company compared the 22 labels that had changed in kind 
 
 ## What it costs
 
-About 12 cents a day, and with the weekly check at most 15. Each job has a limit of its own: 5 cents for the matches, 5 for the severities, 2 for the source labels and 1 for [the filter's second look](FILTER-TRIAL.md). Much of the price is the fixed text of each call, so a job collects its questions for half an hour. Only a story that the rules put at level 5 is read at once. A quarter of the money is there at midnight UTC and the rest comes evenly over the day. Replaying two full days showed that the severities would otherwise run out of money by the afternoon. On a busy day the least urgent questions still wait, those about the lowest-ranked stories and the least likely matches. The repository variable `SETTLING_DISABLED=true` stops the questions. The collector still applies the answers in the three files, so delete those as well to go back to rules alone.
+About 12 cents a day, and with the weekly check at most 15. Each job has a limit of its own: 5 cents for the matches, 5 for the severities, 2 for the source labels and 1 for [the filter's second look](FILTER-TRIAL.md). Much of the price is the fixed text of each call, so a job collects its questions for half an hour. A story that the rules put at level 5 does not wait for that. A quarter of the money is there at midnight UTC and the rest comes evenly over the day. Replaying two full days showed that the severities would otherwise run out of money by the afternoon. On a busy day up to a third of the match questions, the least likely ones, are not asked at all. The repository variable `SETTLING_DISABLED=true` stops the questions. The collector still applies the answers in the three files, so delete those as well to go back to rules alone.
 
 ## What this cannot prove
 
@@ -75,7 +74,7 @@ About 12 cents a day, and with the weekly check at most 15. Each job has a limit
 - The readers see headlines and the start of the text, as a visitor does. They do not check whether a report is true.
 - None of the 76 stories was clearly at level 5, so the test says little about a level 5 that is missed.
 - About three events in ten still take more than one card, most often when a headline leaves out the place or the day, or when a report is mainly a reaction.
-- A newsroom that rewrites an agency's story in its own words, without naming it, still counts as a second one.
+- Some copies still count as a second newsroom: an agency's story rewritten without naming it, and headlines that differ in a name or a number.
 - When A matches B and B matches C, all three share a card, even if the readers were unsure about A and C.
 
 Before you change a model, a question or a limit, run `python scripts/measure_settling.py --ask` (about 30 cents) and compare. It repeats the first table, not the one for the source labels. A change chosen by looking at the check days needs newly marked ones.

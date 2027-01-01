@@ -2452,20 +2452,6 @@ def account_of(row):
     return _speaker(named[1]) if named else ""
 
 
-PARTY_FRAME = re.compile(r"^(?:the )?(?:[\w.-]+['’]s? )?(?:saudi-led )?", re.I)
-
-
-def one_account(rows):
-    """The party that at least half of the counted reports, and two of them, give as the source of the news, though the headline does not
-    name it: "Saudi-led coalition says Houthis targeted Jeddah" and "Coalition: Houthis attack Jeddah station"."""
-    named = defaultdict(list)
-    for row in rows:
-        if who := account_of(row):
-            named[PARTY_FRAME.sub("", who).casefold()].append(who)
-    most = max(named.values(), key=len, default=[])
-    return max(most, key=len) if len(most) >= 2 and len(most) * 2 >= len(rows) else ""
-
-
 def mark_provenance(members, carrying):
     """Pick one auditable representative per supporting family, retaining all reports."""
     eligible = sorted((r for r in carrying if independent_report(r)), key=grade_rank)
@@ -2527,7 +2513,7 @@ def evidence_of(members, lead, newsrooms):
     official = any(news_index.direct_official(m) for m in members)
     reliable = any(str(m.get("grade") or "")[:1] in {"A", "B"} for m in credible
                    if news_index.confirmation_eligible(m))
-    speaker = "" if official else account_of(lead) or one_account([m for m in members if m.get("evidenceRole") == "counted"])
+    speaker = "" if official else account_of(lead)
     def newsroom(row):
         name = (row.get("source") or "").replace(gn, "")
         return row.get("reportingOrigin") or reporting_origin(row.get("source") or "", row.get("summary", "")) or name
@@ -3237,7 +3223,7 @@ def mark_roles(lead, members, earlier=(), tells=None):
         m.pop("claimRole", None)
         found = "carries" if m is lead or same(m) or id(m) in earlier else claims.role(lead.get("title", ""), m.get("title", ""))
         settled_as = ((tells or {}).get(f"{report_key(lead)}-{report_key(m)}") or {}).get("verdict") if m is not lead and not same(m) else None
-        if settled_as == "tells":
+        if settled_as == "tells" and not claims.contradicts(lead.get("title", ""), m.get("title", "")):
             found = "carries"
         elif settled_as == "other" and found == "carries":
             found = "related"
