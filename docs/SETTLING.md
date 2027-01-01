@@ -52,16 +52,16 @@ Measured on 1 January 2027 on four editions of 580 reports for the matches and 7
 
 On the five editions that were looked at, reports in the wrong story went from 37 to 47 while events on several cards fell from 156 to 111 of 326. So the gain is in fewer repeats, not in fewer wrong merges.
 
-For the source labels, 200 leading stories of 19, 20, 22 and 25 December, which the change had not seen. The examiner of the [weekly check](ACCURACY-CHECK.md) marked the labels before and after without being told which was which:
+For the source labels, 200 leading stories of 21, 24, 27 and 29 December, which the change had not seen. The examiner of the [weekly check](ACCURACY-CHECK.md) marked the labels before and after without being told which was which:
 
 | | Before | After |
 |---|---|---|
-| Labels that fit | 170 | 182 |
-| Too strong | 18 | 8 |
-| Too cautious | 12 | 10 |
-| Right on everything, with settled severities | 121 | 129 |
+| Labels that fit | 176 | 184 |
+| Too strong | 16 | 10 |
+| Too cautious | 8 | 6 |
+| Right on everything | 105 | 112 |
 
-An AI reader of another company compared the 22 labels that had changed in kind or number. It preferred the new one 15 times and the old one 4 times. No story changed its reports or its settled severity.
+Every label that fitted before still did, and one of the 200 places went to another story. Among all 640 stories of those days, 27 labels changed. An AI reader of another company, also not told which was which, preferred the new one 21 times and the old one 5 times. No story changed its reports, and three low-ranked ones moved by one level of severity. A label that is still wrong is mostly a count that is too high.
 
 ## What it costs
 

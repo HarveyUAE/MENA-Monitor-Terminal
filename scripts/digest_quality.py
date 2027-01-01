@@ -165,8 +165,8 @@ SAME_TEXT = 8       # words in the same order: a headline this long is rarely wr
 NAMES = re.compile(r"(?:iran|tehran|israel|saudi|riyadh|emirat|dubai|qatar|doha|kuwait|bahrain|oman|iraq|baghdad|kurd|syria|damascus|leban|beirut|jordan|amman|egypt|cairo"
                    r"|sudan|khartoum|ethiopia|libya|tripoli|tunisia|algeria|morocc|turk|ankara|yemen|palestin|houthi|america|russia|moscow|chin|india|pakistan|brit|fr[ae]nc|german"
                    r"|europe)\w*|uae|irgc|idf|hezbollah|hamas|rsf|gaza|us|un|eu|uk|nato|opec|trump|washington|eisenkot|netanyahu")
-TURNS = re.compile(r"(?:not?|never|without|den(?:y|ie)|reject|refus|accept|agree|approv|halt|suspend|resum|reopen|clos|shut|open|ris|rose|fall|fell|gain|drop|slip|jump|climb|fail|releas"
-                   r"|start|beg[iau]n|stop|end)(?:s|es|ed|d|ing|ning|ped|ping)?")
+TURNS = re.compile(r"(?:not?|never|without|den(?:y|ie)|reject|refus|accept|agree|approv|oppos|halt|suspend|cancel|resum|reopen|clos|shut|open|rais|ris|rose|cut|fall|fell|gain|drop|slip"
+                   r"|jump|climb|fail|releas|start|beg[iau]n|stop|end|remain|withdr[ae]w|captur|los|lost|win|won|up|down|higher|lower)(?:e|s|es|ed|d|ing|ning|ped|ping|ting|led|ling)?")
 VOICE = re.compile(r"says?|said|claims?|claimed|reports?|reported|confirms?|confirmed|announces?|announced")
 
 
@@ -269,9 +269,9 @@ def independent_reports(rows):
 
     chosen, prior, speaking = {}, [], set()
     for name in sorted(groups, key=priority):
-        if name in speaking:
-            continue        # its own article already stands for the agency that it quotes: one newsroom, one count
-        for row in groups[name]:
+        for row in sorted(groups[name], key=lambda r: (family(r) != name, str(r.get("grade") or "Z"), r.get("url") or "", r.get("title") or "")):
+            if family(row) in speaking and not row.get("reportingOrigin"):
+                continue    # this newsroom already stands for the agency that it quotes: one newsroom, one count
             sig = copy_signature(row)
             if not any(copied(sig, other) for other in prior):
                 chosen[name] = row

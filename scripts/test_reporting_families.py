@@ -164,11 +164,19 @@ def test_one_newsroom_cannot_back_itself_by_quoting_an_agency():
     for order in permutations(rows):
         assert len(independent_sources(list(order))) == 1
     assert len(independent_sources([*rows, report("Wire", "Blasts heard near Jurf al-Sakhar")])) == 2
+    reuters = dict(rows[1], summary="A third man was wounded, a hospital worker told Reuters.")      # quoting two agencies does not make it two
+    afp = report("AFP", "Strikes on militia cars kill three in Iraq", url="https://example.org/3")
+    for order in permutations([rows[0], reuters]):
+        assert len(independent_sources(list(order))) == 1
+    for order in permutations([*rows, afp]):
+        assert len(independent_sources(list(order))) == 2
 
 
 @pytest.mark.parametrize("left, right", [
     ("Hamas accepts US proposal for 60-day ceasefire in Gaza Strip", "Israel accepts US proposal for 60-day ceasefire in Gaza Strip"),
     ("Oil exports from Iraq's southern terminals resume after drone attack", "Oil exports from Iraq's southern terminals halted after drone attack"),
+    ("Airlines resume flights to Tehran after two weeks of strikes", "Airlines cancel flights to Tehran after two weeks of strikes"),
+    ("Syrian army captures strategic town north of Aleppo after days of fighting", "Syrian army loses strategic town north of Aleppo after days of fighting"),
     ("US strikes hit oil facility on Iran's Kharg Island overnight", "Iran says US strikes hit oil facility on Iran's Kharg Island overnight"),
     ("Israeli strikes kill dozens in central Gaza overnight, medics say", "Israeli strikes kill 31 in central Gaza overnight, medics say"),
     ("Israeli strike kills at least four Nepalese UN peacekeepers in Syria", "Israeli fire kills at least four UN peacekeepers in southern Syria")])
