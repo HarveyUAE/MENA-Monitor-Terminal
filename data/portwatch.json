@@ -1,5 +1,5 @@
 {
-  "checked": "2027-01-01T03:45:37+00:00",
+  "checked": "2027-01-01T04:45:37+00:00",
   "ok": true,
   "capacityComparison": {
     "through": "2026-12-31",
@@ -35,12 +35,12 @@
     "through": "2026-12-31",
     "prior": 162,
     "current": 206,
-    "checked": "2027-01-01T03:45:37+00:00",
+    "checked": "2027-01-01T04:45:37+00:00",
     "day": {
-      "total": 54,
-      "inbound": 40,
-      "outbound": 14,
-      "to": "2027-01-01T03:31:18+00:00"
+      "total": 56,
+      "inbound": 41,
+      "outbound": 15,
+      "to": "2027-01-01T04:31:18+00:00"
     }
   },
   "oilOut": {
@@ -242,8 +242,8 @@
   ],
   "strategy": {
     "version": 1,
-    "updated": "2027-01-01T03:42:12Z",
-    "built": "2027-01-01T03:45:41.595252+00:00",
+    "updated": "2027-01-01T04:31:04Z",
+    "built": "2027-01-01T04:45:39.935851+00:00",
     "fresh": true,
     "partial": true,
     "profiles": {
@@ -294,7 +294,7 @@
             "question": "Could a breakdown in talks affect transit?",
             "watch": "Compare dated policy changes with departures.",
             "incoming": true,
-            "leads": 2
+            "leads": 3
           },
           {
             "to": "gulf",
@@ -349,7 +349,7 @@
             "question": "Could a breakdown in talks affect transit?",
             "watch": "Compare dated policy changes with departures.",
             "incoming": false,
-            "leads": 18
+            "leads": 17
           }
         ],
         "posts": [
@@ -384,7 +384,7 @@
             "question": "Could water diplomacy affect regional backing?",
             "watch": "Look for changes in documented agreements.",
             "incoming": false,
-            "leads": 8
+            "leads": 9
           }
         ],
         "posts": []
@@ -415,7 +415,7 @@
             "name": "Regional competition",
             "idea": "Nile disputes and port access may shape external involvement.",
             "test": "Look for documented shifts in support after regional agreements. Timing alone is weak evidence.",
-            "leads": 9
+            "leads": 10
           },
           {
             "name": "Domestic dynamics",
@@ -430,7 +430,7 @@
             "question": "Could water diplomacy affect regional backing?",
             "watch": "Look for changes in documented agreements.",
             "incoming": true,
-            "leads": 2
+            "leads": 1
           },
           {
             "to": "redsea",
