@@ -92,7 +92,8 @@ def reading(metric, snap, desk, prices, now):
     if kind == "score":
         country, _, dimension = key.partition(":")
         row = next((c for c in source.get("countries") or [] if c.get("id") == country), {})
-        withdrawn = ((row.get("dimensionEvidence") or {}).get(dimension) or {}).get("status") == "withdrawn"
+        withdrawn = (((row.get("dimensionEvidence") or {}).get(dimension) or {}).get("status") == "withdrawn"
+                     or str((row.get("why") or {}).get(dimension) or "").lower().startswith("source withdrawn pending review"))
         return (row[dimension], f"now {row[dimension]} of 10") if isinstance(row.get(dimension), (int, float)) and not withdrawn else None
     if metric == "theatre:count5":
         found = {k: (snap.get("theatres") or {}).get(k, {}).get("level") for k in THEATRES}

@@ -128,6 +128,8 @@ def test_an_old_reading_neither_crosses_nor_clears_a_rule():
     doc["cols"]["scorecards"][0][1].update(asOf="2027-01-01T00:00:00Z", countries=[{"id": "EG", "fx": 10, "dimensionEvidence": {"fx": {"status": "withdrawn"}}}])
     snap(doc)["kpis"][0].update(value="45+", unit="attack reports/30 days")
     assert alerts.compare(SEEN, doc, prices(), NOW)[1] == []
+    doc["cols"]["scorecards"][0][1]["countries"] = [{"id": "EG", "fx": 10, "why": {"fx": "Source withdrawn pending review."}}]
+    assert alerts.compare(SEEN, doc, prices(), NOW)[1] == []
 
 
 def test_a_rule_with_a_new_value_only_takes_note():
