@@ -2,8 +2,8 @@ name: Backup schedule
 
 # The Worker starts the refresh jobs. If it stops, or its GitHub token expires, this takes over until it is back: it starts the
 # jobs the Worker would have started, waits for the next quarter hour and runs again. It needs neither the Worker nor its token.
-# GitHub skips many scheduled runs, so every scheduled run of any job also sets off this check: across all jobs the longest gap
-# was three hours in the week to 30 December 2026, against eleven hours for one job alone.
+# backup-watch.yml starts it within minutes of a missed run. The timer below and the scheduled runs of the other jobs are there in
+# case it does not: GitHub skips most of them, and the longest gap in the week to 1 January 2027 was almost four hours.
 on:
   schedule:
     - cron: "11,26,41,56 * * * *"
@@ -64,5 +64,9 @@ jobs:
           case "$TURN" in ''|*[!0-9]*) ;; *) turn=$((10#$TURN)) ;; esac
           # A day in a row at most. After that the schedule above has to start it again.
           if [ "$turn" -ge 96 ]; then echo "::warning::Stood in for a day. Waiting for the schedule."; exit 0; fi
+          # Asked for before the wait: the group above holds it until this run ends, also when this run is lost halfway.
+          next() { gh workflow run backup-schedule.yml --repo "$GITHUB_REPOSITORY" --ref main -f turn=$((turn + 1)); }
+          asked=false
+          if next; then asked=true; fi
           sleep $((900 - $(date -u +%s) % 900 + 20))
-          gh workflow run backup-schedule.yml --repo "$GITHUB_REPOSITORY" --ref main -f turn=$((turn + 1))
+          if [ "$asked" = false ]; then next; fi

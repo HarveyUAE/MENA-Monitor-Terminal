@@ -277,12 +277,16 @@ def test_every_limit_catches_a_dead_collector(tmp_path, monkeypatch, capsys):
 def test_the_worker_is_checked_for_stopped_refreshes(monkeypatch):
     fresh = {"at": stamp(timedelta(minutes=10)), "failed": 0, "total": 4}
 
-    def checks(aircraft=(200, {"ac": []}), **health):
+    def checks(aircraft=(200, {"ac": []}), limit=cs.WORKER_LIMIT, **health):
         replies = {"/health": (200, {"refresh": True, "lastDispatch": fresh, **health}), "/adsb/mil": aircraft}
         monkeypatch.setattr(cs, "worker_answer", lambda url: replies[url.removeprefix("https://w.example")])
-        return cs.worker_checks("https://w.example", NOW)
+        return cs.worker_checks("https://w.example", NOW, limit)
     assert checks() == ([], [])
     assert "limit 50 minutes" in checks(lastDispatch={**fresh, "at": stamp(timedelta(hours=2))})[0][0]
+    # One missed start is enough for the backup, but not for an alert.
+    late = {**fresh, "at": stamp(timedelta(minutes=17))}
+    assert checks(lastDispatch=late)[0] == [] and "limit 16 minutes" in checks(lastDispatch=late, limit=cs.ONE_START)[0][0]
+    assert checks(lastDispatch={**fresh, "at": stamp(timedelta(minutes=15, seconds=10))}, limit=cs.ONE_START)[0] == []
     assert "unknown time" in checks(lastDispatch=None)[0][0]
     assert "expired" in checks(lastDispatch={**fresh, "failed": 4})[0][0]
     assert checks(lastDispatch={**fresh, "failed": 1})[0] == []        # one refused job is not an outage
@@ -291,6 +295,36 @@ def test_the_worker_is_checked_for_stopped_refreshes(monkeypatch):
     assert problems == [] and "502" in notices[0]
     monkeypatch.setattr(cs, "worker_answer", lambda url: (0, None))
     assert "does not answer" in cs.worker_checks("https://w.example", NOW)[0][0]
+
+
+def test_the_watch_is_checked_for_its_wait_timer(tmp_path, monkeypatch, capsys):
+    path = tmp_path / "watch.json"
+
+    def run(created, minutes=None):
+        began = NOW - timedelta(minutes=created)
+        ended = minutes is not None
+        return {"created_at": began.isoformat(), "updated_at": (began + timedelta(minutes=minutes or 0)).isoformat(), "conclusion": "success" if ended else None}
+
+    def found(*runs):
+        path.write_text(json.dumps(runs))
+        return cs.watch_checks(path, NOW)
+    assert found(run(2), run(17), run(32, 17.5)) == ([], [])           # two waiting, one that waited
+    assert "waited 0 minutes" in found(run(2, 0.5))[0][0]              # no timer, so it ended at once
+    assert "waited 0 minutes" in found(run(2), run(17, 0.5), run(32, 17.5))[0][0]
+    assert "waited 170 minutes" in found(run(2), run(180, 170.5))[0][0]
+    assert "limit 90 minutes" in found(run(95, 17.5))[0][0]
+    assert found(run(2)) == ([], [])
+    assert found() == ([], ["Backup watch has not run yet"])
+    path.write_text("")
+    assert cs.watch_checks(path, NOW)[0] == [] and "could not be read" in cs.watch_checks(path, NOW)[1][0]
+    # While the Worker is down it leaves none behind, and that is one problem, not two.
+    found(run(200, 17.5))
+    monkeypatch.setenv("CHECK_WATCH", str(path))
+    monkeypatch.setenv("CHECK_WORKER", "https://w.example")
+    for problems, expected in (([], True), (["Worker /health does not answer"], False)):
+        monkeypatch.setattr(cs, "worker_checks", lambda base, now: (list(problems), []))
+        cs.main(NOW)
+        assert ("Backup watch last ran" in capsys.readouterr().out) is expected
 
 
 def test_a_job_that_keeps_failing_is_reported(tmp_path):
