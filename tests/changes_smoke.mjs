@@ -81,6 +81,16 @@ async function openDesk(page) {
       });
     }
     const page = await ctx.newPage();
+    // The seeded visit is six hours old. The rules for levels changed long before it on the desktop, and after it on the phone.
+    // Kuwait is rated now and has not moved since the visit, so only the visit itself can list a move.
+    const levelsMethodAt = new Date(Date.now() - (mobile ? 1 : 24 * 30) * 3600e3).toISOString(), assessedAt = new Date().toISOString();
+    await page.route(/\/data\/desk\.json(?:\?|$)/, r => {
+      const desk = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'data/desk.json'), 'utf8'));
+      const snapshot = desk.cols.snapshot.find(row => row[0] === 'latest')?.[1];
+      if (snapshot) Object.assign(snapshot, { levelsMethodAt });
+      if (snapshot?.states?.KW) Object.assign(snapshot.states.KW, { assessedAt, changedAt: undefined });
+      return r.fulfill({ json: desk });
+    });
     const errors = [];
     page.on('pageerror', e => errors.push(e.message));
     page.on('console', m => { if (m.type() === 'error' && !/Failed to load resource|GL Driver|CORS/.test(m.text())) errors.push(m.text()); });
@@ -147,7 +157,8 @@ async function openDesk(page) {
     const rows = await page.$$eval('#todayChanges .chg-row', els => els.map(e => ({ t: e.textContent.replace(/\s+/g, ' ').trim(), prov: e.dataset.prov, type: e.dataset.type })));
     check(rows.some(r => r.type === 'scen' && new RegExp(SEEN_ESC + '.*' + CUR_ESC + '%').test(r.t)), `${name}: seeded esc ${SEEN_ESC} -> current % listed`);
     check(rows.some(r => /Kuwait security/.test(r.t) && new RegExp(`${SEEN_KW}.*${CUR_KW}`).test(r.t)), `${name}: seeded Kuwait security ${SEEN_KW} -> ${CUR_KW} listed`);
-    if (CUR_KWL) check(rows.some(r => r.type === 'level' && /Kuwait risk level/.test(r.t) && new RegExp(`${SEEN_KWL}.*${CUR_KWL}`).test(r.t)), `${name}: a move in Kuwait's own risk level is listed`);
+    const kuwait = rows.some(r => r.type === 'level' && /Kuwait risk level/.test(r.t) && new RegExp(`${SEEN_KWL}.*${CUR_KWL}`).test(r.t));
+    if (CUR_KWL) check(kuwait === !mobile, mobile ? 'mobile: a level seen under older rules is not compared' : "desktop: a move in Kuwait's own risk level is listed");
     check(!rows.some(r => r.type === 'scen' && /Red Sea/.test(r.t)), `${name}: a 1 point move inside the same ICD 203 band is not a change`);
     const graded = await page.$$eval('#todayChanges .chg-row[data-type="scen"]', els => els.map(e => e.querySelector('.chg-grade')?.textContent || ''));
     check(graded.length > 0 && graded.every(g => /^[A-F][1-6]$/.test(g)), `${name}: scenario rows carry their evidence grade (${graded.join(',')})`);

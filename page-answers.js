@@ -18,14 +18,15 @@
     const tied = cases.filter(c => c.prob === first.prob).map(c => c.name); if (tied.length > 1) return `${words(tied)} are equally likely, at ${first.prob}% each.`;
     return `${first.name} is the likeliest outcome at ${first.prob}%${change}.`;
   }
-  /** rows: [{name, level, prev, changedAt}] for the theatres with a current level. */
-  function theatres(rows, now = Date.now()) {
+  /** rows: [{name, level, prev, changedAt}] for the theatres with a current level. rules: when the rules for levels last changed;
+      for a week after that, a level that has not moved since says nothing about the days before. */
+  function theatres(rows, now = Date.now(), rules = "") {
     const known = list(rows).filter(r => r.level >= 1); if (!known.length) return "";
     const rated = known.length < rows.length ? "rated " : "";   // a theatre with no current level is not counted, and the sentence says so
     const top = Math.max(...known.map(r => r.level)), at = known.filter(r => r.level === top);
     const moved = known.filter(r => r.prev && r.prev !== r.level && now - Date.parse(r.changedAt) < 7 * DAY && Date.parse(r.changedAt) <= now).sort((a, b) => Date.parse(b.changedAt) - Date.parse(a.changedAt))[0];
     const lead = at.length === 1 ? `${at[0].name} is at ${top} of 5, ${LEVELS[top]}` : at.length === known.length ? `All ${known.length} ${rated}theatres are at ${top} of 5, ${LEVELS[top]}` : `${at.length} of ${known.length} ${rated}theatres are at ${top} of 5, ${LEVELS[top]}`;
-    return lead + (moved ? `; ${moved.name} ${moved.level > moved.prev ? "rose" : "fell"} from ${moved.prev} to ${moved.level} on ${day(moved.changedAt)}` : "; no level has moved in seven days") + ".";
+    return lead + (moved ? `; ${moved.name} ${moved.level > moved.prev ? "rose" : "fell"} from ${moved.prev} to ${moved.level} on ${day(moved.changedAt)}` : now - Date.parse(rules) < 7 * DAY ? "" : "; no level has moved in seven days") + ".";
   }
   /** A theatre's published level at the end of each Dubai day since `from`, at most `days` of them, with that day's moves:
       [{day, level, moves:[[from, to]]}]. Empty when the record is missing or does not add up to today's level. */

@@ -1053,7 +1053,7 @@ html[data-settling][data-boot-view] #mainc::before,html[data-settling] .view.an-
 <link rel="preload" href="map-data.js?v=fc071ce5" as="script">
 <link rel="preload" href="map.js?v=ef962526" as="script">
 <link rel="preload" href="today-hub.js?v=2878e196" as="script">
-<link rel="preload" href="page-answers.js?v=907d5616" as="script">
+<link rel="preload" href="page-answers.js?v=5f02e9f2" as="script">
 <link rel="preload" href="today-more.js?v=60bbf542" as="script">
 <link rel="preload" href="today-arrange.js?v=9dab9728" as="script">
 <link rel="preload" href="start-view.js?v=4b194a01" as="script">
@@ -1119,7 +1119,7 @@ html[data-settling][data-boot-view] #mainc::before,html[data-settling] .view.an-
 <script src="map-data.js?v=fc071ce5"></script>
 <script src="map.js?v=ef962526"></script>
 <script src="today-hub.js?v=2878e196"></script>
-<script src="page-answers.js?v=907d5616"></script>
+<script src="page-answers.js?v=5f02e9f2"></script>
 <script src="today-more.js?v=60bbf542"></script>
 <script src="today-arrange.js?v=9dab9728" defer></script>
 <script src="start-view.js?v=4b194a01" defer onerror="this.remove()"></script>
@@ -4408,7 +4408,7 @@ function drawTheatres(){
       <td class="th-now">${data.assessedAt&&data.assessedAt!==regionalStamp()?`<strong>Retained · ${esc(MenaProv.assessment("snapshot",data.assessedAt))}</strong> `:""}${nowCell(data.line||summary)}${why?`<small>${esc(why)}</small>`:""}</td>
     </tr>`;
   }).join("");
-  const answer=deskUnread===false&&!levelsEnded()?MenaAnswers.theatres(T.map(([id])=>({name:MenaTaxonomy.short(id),level:lv(id),prev:Number(lvl(id).prev),changedAt:lvl(id).changedAt}))):"";
+  const answer=deskUnread===false&&!levelsEnded()?MenaAnswers.theatres(T.map(([id])=>({name:MenaTaxonomy.short(id),level:lv(id),prev:Number(lvl(id).prev),changedAt:lvl(id).changedAt})),Date.now(),snap?.levelsMethodAt):"";
   $("theatreTitle").textContent=answer||"Theatres";
   $("thGrid").innerHTML=`<section class="card an-p" aria-labelledby="thTableT"><div class="ch"><h2 id="thTableT">Levels</h2><small>1 calm to 5 active conflict. Line over a day: the level moved</small></div><div class="scroll noclip" tabindex="0" role="region" aria-label="Theatres risk table">
     <table class="t an-table"><thead><tr><th scope="col">Theatre</th><th scope="col">Level</th><th scope="col">30 days</th><th scope="col">Latest assessment</th></tr></thead>
