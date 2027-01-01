@@ -739,7 +739,7 @@ def alarming(row):
     return severity >= 4 or severity == 3 and not routine
 
 
-CONDEMNS = re.compile(r"\b(?:condem\w+|denounc\w+)\b", re.I)
+CONDEMNS = re.compile(r"\b(?:condemn\w*|denounc\w*)\b", re.I)
 
 
 def harmful(row):
@@ -751,11 +751,12 @@ def harmful(row):
     return (row.get("severity") or 0) >= 4 or row.get("severity") == 3 and bool(GRAVE.search(text) or alarm_level(text) > 1)
 
 
-def second_reading(priors, proposals, evidence, models, now):
+def second_reading(priors, proposals, evidence, models, now, rescaled=False):
     """A level rises to 3 or more only when a stronger model, given the same reports and not told of the first answer, rates
     the place at least as high. One reading has raised a level on good news, and a level once raised stays for five days.
 
-    Returns {key: level} for the rises that were put to it. Without an answer the whole review waits for the next try."""
+    Returns {key: level} for the rises that were put to it. On a new scale there is no level to rise from, so the stronger
+    reading takes the place of the first. Without an answer the whole review waits for the next try."""
     due = [key for key, proposal in proposals.items() if key in priors
            and levels.raises(priors[key], proposal, {row["id"]: row for row in evidence.get(key) or []}, now)]
     if not due:
@@ -765,6 +766,9 @@ def second_reading(priors, proposals, evidence, models, now):
     reply = levels.read_reply(text, due)
     if missing := [key for key in due if not isinstance(reply.get(key), dict)]:
         raise DraftError(f"No second reading of {', '.join(missing)}")
+    if rescaled:
+        proposals.update({key: reply[key] for key in due})
+        return {}
     found = {key: reply[key].get("level") for key in due}
     found = {key: level if type(level) is int and 1 <= level <= 5 else 1 for key, level in found.items()}   # null: nothing to rate
     print("Second reading: " + ", ".join(f"{key} {proposals[key]['level']}>{level}" for key, level in found.items()))
@@ -777,7 +781,8 @@ def state_levels(old, evidence, models, now, used, store, snapshot):
     proposals = levels.read_reply(text, levels.STATE_IDS)
     used.append(model)
     out, kept, cited = {}, {}, {}
-    second = second_reading({key: old.get(key) or {} for key in levels.STATE_IDS}, proposals, evidence, models, now)
+    second = second_reading({key: old.get(key) or {} for key in levels.STATE_IDS}, proposals, evidence, models, now,
+                            snapshot.get("levelsMethod", levels.METHOD) != levels.METHOD)
     for key in levels.STATE_IDS:
         prior, rows = deepcopy(old.get(key) or {}), evidence.get(key) or []
         lookup = {row["id"]: row for row in rows}
@@ -789,13 +794,14 @@ def state_levels(old, evidence, models, now, used, store, snapshot):
         # Calm needs the model to have read the reports and found nothing, not a missing or a rejected answer.
         calm = bool(answered and rows and (claim == 1 and refs or claim is None and not any(alarming(row) for row in rows)))
         level = assessed["level"] or (1 if calm else None)
-        denied = level == 1 and any(harmful(row) for row in refs)   # calm cannot rest on a report of harm, nor be kept in the face of one
-        if denied:
-            level = None
+        harm = [row for row in refs if harmful(row)] if level == 1 else []   # calm cannot rest on a report of harm, nor be kept in the face of one
+        if harm:   # so it is not calm, and nothing worse was found: isolated incidents
+            level = 2 if levels.evidence_ok(harm) else None
+            assessed.update(level=level, reasons=["criterion 2 met"])
         if level is None:   # nothing to rate it on, which is not calm: its last rating stands, under its own date, while the page still shows it
             at = _parse_ts(prior.get("assessedAt"))
             own = prior.get("own", prior.get("level"))
-            if prior.get("level") and at and now - at < timedelta(days=3) and not (denied and own == 1):
+            if prior.get("level") and at and now - at < timedelta(days=3) and not (harm and own == 1):
                 kept[key] = dict(prior, level=own, own=own, kept=True, line=levels.KEPT if own == 1 else prior.get("line", ""), trend="flat")
             continue
         if assessed["reasons"] and assessed["reasons"][0].startswith("held at"):   # today's lesser reports do not describe it
@@ -804,6 +810,9 @@ def state_levels(old, evidence, models, now, used, store, snapshot):
             line = f"Held at {level} on incidents up to {when}." if level > 1 else levels.QUIET if calm else f"Rated calm on {when}; not rated again since."
         elif level == 1:
             line, refs, shown = levels.QUIET, [], []
+        elif harm:
+            line, refs = newest(harm), []
+            shown = [source(r) for r in harm]
         else:
             line, shown = levels.optional_fields(proposal, lookup)["line"] or newest(refs), [source(r) for r in refs]
         out[key] = dict(level=level, lastMet=assessed["lastMet"], assessedAt=iso(now), line=line,
@@ -843,7 +852,7 @@ def regional(snapshot, evidence, models, now, store=None):
                 prior["lastMet"] = {}
             if "lastMet" not in prior:
                 prior["lastMet"] = {str(prior["level"]): snapshot["updated"]}
-    second = second_reading(priors, proposed, evidence, models, now)
+    second = second_reading(priors, proposed, evidence, models, now, rescaled)
     for key, prior in priors.items():
         lookup = {row["id"]: row for row in evidence[key]}
         assessed = levels.decide(prior, proposed[key], lookup, levels.chokepoint_floor(key, snapshot), now, second.get(key))

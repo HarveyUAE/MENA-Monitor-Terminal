@@ -158,6 +158,19 @@ def test_a_rise_needs_a_second_reading_that_agrees(monkeypatch):
     assert risk.state_levels(old, evidence, model, NOW, [], {}, {})["OM"]["level"] == 2, "a low level is not read twice"
 
 
+def test_on_a_new_scale_the_stronger_reading_sets_the_level(monkeypatch):
+    monkeypatch.setattr(risk, "check_lines", lambda *args: None)
+    evidence = {key: rows(key, 1 + 10 * n) for n, key in enumerate((*levels.THEATRE_IDS, *levels.STATE_IDS))}
+    answer = lambda level: {"theatres": {key: {"level": level, "criterion": "Strikes on most days", "refs": [r["id"] for r in bucket]} for key, bucket in evidence.items()}}
+    model = Mock(writer="")
+    model.complete.side_effect = lambda prompt, **kw: (json.dumps(answer(5 if kw["task"] == "second" else 4)), "test")
+    snap = {"updated": risk.iso(NOW), "levelsMethod": levels.METHOD - 1, "theatres": {k: {"level": 3} for k in levels.THEATRE_IDS}, "states": {}}
+    out = risk.regional(snap, evidence, model, NOW, {})
+    assert {r["level"] for r in (*out["theatres"].values(), *out["states"].values())} == {5}
+    out = risk.regional(dict(snap, levelsMethod=levels.METHOD), evidence, model, NOW, {})
+    assert {r["level"] for r in out["states"].values()} == {4}, "afterwards it can only hold a rise back"
+
+
 def test_a_new_scale_waits_for_every_country(monkeypatch):
     monkeypatch.setattr(risk, "check_lines", lambda *args: None)
     evidence = {key: rows(key, 1 + 10 * n) for n, key in enumerate((*levels.THEATRE_IDS, *levels.STATE_IDS))}
@@ -301,13 +314,15 @@ def test_calm_cannot_rest_on_a_report_of_harm(monkeypatch):
     model = Mock()
     model.complete.return_value = json.dumps({"theatres": reply}), "test"
     out = risk.state_levels({}, evidence, model, NOW, [], {}, {"chokepoints": {"hormuz": {"ladder": "Open"}}})
-    assert "BH" not in out and out["KW"]["level"] == 5
+    assert (out["BH"]["level"], out["BH"]["line"]) == (2, "Reuters: Missile strike in BH") and out["KW"]["level"] == 5, "a report of harm is an incident, not calm"
     model.complete.return_value = json.dumps({"theatres": reply}), "test"
     prior = {"BH": {"level": 3, "own": 1, "assessedAt": risk.iso(NOW - timedelta(days=1)), "lastMet": {}}}
-    out = risk.state_levels(prior, evidence, model, NOW, [], {}, {"chokepoints": {"hormuz": {"ladder": "Open"}}})
-    assert "BH" not in out, "nor is an older calm kept in the face of it"
     for row in evidence["BH"]:
-        row.update(title="Bahrain Bourse index closes marginally lower", severity=3)
+        row.update(label="state")
+    out = risk.state_levels(prior, evidence, model, NOW, [], {}, {"chokepoints": {"hormuz": {"ladder": "Open"}}})
+    assert "BH" not in out, "nor is an older calm kept in the face of it, when only weak sources tell of it"
+    for row in evidence["BH"]:
+        row.update(title="Bahrain Bourse index closes marginally lower", severity=3, label="global")
     out = risk.state_levels(prior, evidence, model, NOW, [], {}, {"chokepoints": {"hormuz": {"ladder": "Open"}}})
     assert out["BH"]["level"] == 1, "a routine story does not stand in its way"
     for row in evidence["BH"]:
