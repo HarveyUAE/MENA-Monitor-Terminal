@@ -51,6 +51,13 @@ test("the ranked event's severity wins over item scores", () => {
   assert.equal(S.severity(ev("x", "iran", 2, { ranked: { severity: 4 } })), 4);
 });
 
+test("a story without a ranked event shows the severity that the readers settled, not its reports'", () => {
+  const story = ev("Iranian media airs AI-generated video", "iran", 5);
+  assert.equal(S.severity(story), 5);
+  story.items[0].storySeverity = 2;
+  assert.equal(S.severity(story), 2);
+});
+
 test("each event says why it belongs, and off-topic news from a storyline's area is not forced in", () => {
   const war = S.explain(ev("Israeli strikes hit Iranian air defences near Isfahan", "iran", 4));
   assert.equal(war.storyline.id, "iran-war");

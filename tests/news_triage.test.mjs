@@ -57,7 +57,7 @@ test("saved rewrites URL entries to eventIds and keeps unknown ones", () => {
 });
 
 test("a saved story outlives the wire, in a new visit too", () => {
-  const { c, make } = store(), first = make(), x = { ...row("https://a.test/1", "evt1"), approvedUpdate: { text: "assessed" }, evidence: { status: "confirmed" } };
+  const { c, make } = store(), first = make(), x = { ...row("https://a.test/1", "evt1"), severity: 5, storySeverity: 2, approvedUpdate: { text: "assessed" }, evidence: { status: "confirmed" } };
   const summary = { text: "The publisher's words.", publisher: "A", url: x.url, kind: "publisher" };
   first.toggle(x, story([x, row("https://b.test/2", "evt1")], summary), 5);
   assert.deepEqual(first.offWire(), [], "still on the wire");
@@ -65,6 +65,7 @@ test("a saved story outlives the wire, in a new visit too", () => {
   later.sync([story([row("https://c.test/3", "evt3")])]);
   const [{ key, copy }] = later.offWire();
   assert.equal(key, "evt1");
+  assert.equal(copy.items[0].storySeverity, 2, "the settled severity");
   assert.deepEqual([copy.at, copy.total, copy.items.map(i => i.url), copy.summary.text], [5, 2, ["https://a.test/1", "https://b.test/2"], summary.text]);
   assert.doesNotMatch(JSON.stringify(c.get()), /assessed|confirmed/, "assessments can be corrected later, so they are not copied");
   assert.equal(later.find("https://b.test/2").key, "evt1");

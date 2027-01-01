@@ -208,7 +208,7 @@ def check(feed, examiner, now, matches=None, kinds=None, past=()):
     trusted = sum(ok for ok, _ in control.values()) >= SURE * len(found) and all(ok * 2 > n for ok, n in control.values())
 
     misses = []
-    marked = by_rules = by_readers = wrong_five = strange = many = joined = joined_wrong = 0
+    marked = by_rules = by_readers = wrong_five = lowered = strange = many = joined = joined_wrong = 0
     agreed = {"severity": 0, "label": 0, "grouping": 0}
     same = [set(key.split("-")) for key, answer in (matches or {}).items() if answer["verdict"] == "same"]
     for n, story in enumerate(stories):
@@ -219,13 +219,15 @@ def check(feed, examiner, now, matches=None, kinds=None, past=()):
         many += story["many"]
         strange += bool(answer["strangers"])
         by_rules += story["byRules"] in answer["levels"]
-        by_readers += settled.severity(story["byRules"], (kinds or {}).get(story["lead"])) in answer["levels"]
+        level = settled.severity(story["byRules"], (kinds or {}).get(story["lead"]))
+        by_readers += level in answer["levels"]
         names = [wire.report_key(row) for row in story["reports"]]
         if linked := [pair for pair in same if pair <= set(names)]:         # a report that the rules put here is not the readers' mistake
             joined += 1
             joined_wrong += any(names[k - 1] in pair for k in answer["strangers"] for pair in linked)
         wrong = {"severity": story["severity"] not in answer["levels"], "label": answer["label"] != "fits", "grouping": bool(answer["strangers"]), "repeated": n in again}
         wrong_five += wrong["severity"] and story["severity"] == 5
+        lowered += wrong["severity"] and story["severity"] == 5 > level
         for name in agreed:
             agreed[name] += not wrong[name] and not (name == "grouping" and wrong["repeated"])
         if any(wrong.values()):
@@ -242,6 +244,8 @@ def check(feed, examiner, now, matches=None, kinds=None, past=()):
     # they joined are mixed, over several checks, since one holds only about eight. They get another try once those checks are out of the count.
     wrong_ones, all_ones = (sum(n) for n in zip([joined_wrong, joined], *(row["mixedByReaders"] for row in counted[:POOL - 1])))
     use = {"severity": by_readers >= by_rules, "matches": not (all_ones >= JOINED and wrong_ones * 3 > all_ones)} if trusted else used
+    if use["severity"]:
+        wrong_five -= lowered       # the readers lowered these since the last edition, and the next one shows it
     return {"at": now.isoformat(timespec="seconds"), "examiner": EXAMINER, "stories": marked, "right": good, "agreed": agreed, "wrongAtSeverity5": wrong_five,
             "severityRight": {"rules": by_rules, "readers": by_readers}, "mixed": [strange, many], "mixedByReaders": [joined_wrong, joined],
             "control": control, "complete": complete, "trusted": trusted, "passed": bool(trusted and good * 100 >= marked * RIGHT and not wrong_five),

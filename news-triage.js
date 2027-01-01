@@ -14,7 +14,7 @@
   const READ_CAP = 2000;
   const SAVED_CAP = 500;
   const COPY_REPORTS = 8; // reports kept per saved story: its lead, then the newest
-  const COPY_FIELDS = ["title", "source", "url", "t", "theatre", "tag", "label", "grade", "severity", "countries", "reportingOrigin"];
+  const COPY_FIELDS = ["title", "source", "url", "t", "theatre", "tag", "label", "grade", "severity", "storySeverity", "countries", "reportingOrigin"];
   const HASHED = "~";
 
   /* cyrb53: a small, fast, well-spread 53-bit string hash. Not for security; it only keeps stored keys short. */
