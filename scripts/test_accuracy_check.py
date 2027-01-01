@@ -35,15 +35,16 @@ def test_unmarked_stories_do_not_count_and_half_marked_ones_are_refused():
 
 
 def test_sample_takes_leading_stories_once_and_disarms_formulas():
-    events = [{"eventId": "a", "title": "Low", "score": 1, "severity": 2},
-              {"eventId": "b", "title": "=HYPERLINK(1)", "score": 9, "severity": 5, "evidence": {"label": "Single source"},
-               "sources": ["Example"], "items": ["https://a.example/1", "https://a.example/2", "https://a.example/gone"]}]
-    items = [{"url": "https://a.example/1", "source": "Example", "title": "Tanker hit"},
-             {"url": "https://a.example/2", "source": "=Other", "title": "Ship struck"}]
+    events = [{"eventId": "a", "key": "a", "title": "Low", "score": 1, "severity": 2},
+              {"eventId": "b", "key": "k", "title": "=HYPERLINK(1)", "score": 9, "severity": 5, "evidence": {"label": "Single source"},
+               "sources": ["Example"]}]
+    items = [{"eventKey": "k", "source": "Example", "title": f"Tanker hit {n}"} for n in range(24)] + [
+        {"eventKey": "k", "source": "=Other", "title": "Ship struck"}, {"eventKey": "other", "source": "Example", "title": "Elsewhere"}]
     rows = sample([{"events": events, "items": items}, {"events": events}])
     assert [row["story"] for row in rows] == ["b", "a"]
     assert rows[0]["title"] == "'=HYPERLINK(1)" and rows[0]["evidence"] == "Single source"
-    assert rows[0]["reports"] == "Example: Tanker hit\n'=Other: Ship struck" and rows[1]["reports"] == ""
+    reports = rows[0]["reports"].split("\n")
+    assert len(reports) == 25 and reports[0] == "Example: Tanker hit 0" and reports[-1] == "'=Other: Ship struck" and rows[1]["reports"] == ""
     assert len(sample([{"events": events}], 1)) == 1
 
 

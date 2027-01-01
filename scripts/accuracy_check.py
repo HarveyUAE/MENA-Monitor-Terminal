@@ -30,9 +30,8 @@ def cell(value):
     return "'" + text if text[:1] in "=+-@" else text
 
 
-def grouped(event, reports):
+def grouped(rows):
     """Every report in the story, one to a line, so that the grouping can be judged without opening each page."""
-    rows = [reports[url] for url in event.get("items", []) if url in reports]
     return "\n".join(cell(f"{row.get('source')}: {row.get('title')}") for row in rows)
 
 
@@ -40,7 +39,9 @@ def sample(feeds, limit=STORIES):
     """The highest-ranked stories, each once. With several snapshots, give the newest first."""
     rows, seen = [], set()
     for feed in feeds:
-        reports = {item.get("url"): item for item in feed.get("items", [])}
+        reports = {}
+        for item in feed.get("items", []):   # an event's own list stops at 20
+            reports.setdefault(item.get("eventKey"), []).append(item)
         for event in sorted(feed.get("events", []), key=lambda e: e.get("score", 0), reverse=True):
             story = event.get("eventId") or event.get("key")
             if not story or story in seen:
@@ -48,7 +49,7 @@ def sample(feeds, limit=STORIES):
             seen.add(story)
             rows.append({"story": cell(story), "title": cell(event.get("title")), "severity": event.get("severity"),
                          "evidence": cell((event.get("evidence") or {}).get("label")),
-                         "outlets": cell(", ".join(event.get("sources", []))), "reports": grouped(event, reports),
+                         "outlets": cell(", ".join(event.get("sources", []))), "reports": grouped(reports.get(event.get("key"), [])),
                          "link": SITE + str(story)})
             if len(rows) == limit:
                 return rows
