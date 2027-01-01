@@ -1,5 +1,5 @@
 {
-  "checked": "2027-01-01T11:23:24+00:00",
+  "checked": "2027-01-01T11:45:36+00:00",
   "ok": true,
   "capacityComparison": {
     "through": "2026-12-31",
@@ -35,12 +35,12 @@
     "through": "2026-12-31",
     "prior": 162,
     "current": 207,
-    "checked": "2027-01-01T11:23:24+00:00",
+    "checked": "2027-01-01T11:45:36+00:00",
     "day": {
-      "total": 62,
-      "inbound": 44,
+      "total": 59,
+      "inbound": 41,
       "outbound": 18,
-      "to": "2027-01-01T11:01:23+00:00"
+      "to": "2027-01-01T11:31:23+00:00"
     }
   },
   "oilOut": {
@@ -242,8 +242,8 @@
   ],
   "strategy": {
     "version": 1,
-    "updated": "2027-01-01T11:16:12Z",
-    "built": "2027-01-01T11:23:27.466056+00:00",
+    "updated": "2027-01-01T11:31:07Z",
+    "built": "2027-01-01T11:45:37.780491+00:00",
     "fresh": true,
     "partial": true,
     "profiles": {
@@ -328,7 +328,7 @@
             "name": "Pressure leads to talks",
             "idea": "Economic strain could encourage concessions.",
             "test": "Look for implemented commitments. Talks alone are insufficient.",
-            "leads": 2
+            "leads": 3
           },
           {
             "name": "Pressure hardens resistance",
