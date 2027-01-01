@@ -129,6 +129,7 @@
     }
     const snap = deskRow(desk, "snapshot", "latest");
     cur.meta.snapAsOf = snap?.asOf || snap?.updated || "";
+    cur.meta.levelsFrom = snap?.levelsMethodAt || "";
     for (const [id, t] of Object.entries(obj(snap?.theatres))) {
       if (Date.now() - ts(t.assessedAt || snap.levelsAssessedAt || snap.updated || snap.asOf) > 72 * 3600e3) { cur.meta.levelsEnded = true; continue; }   // LEVELS_END in index.html
       const level = num(t.level);
@@ -258,6 +259,7 @@
     }
     return {
       at,
+      rules: cur.meta.levelsFrom,
       scen,
       scores: Object.fromEntries(Object.entries(cur.scores).map(([id, r]) => [id, { ...r }])),
       theatres: Object.fromEntries(Object.entries(cur.theatres).map(([id, t]) => [id, { level: t.level, trend: t.trend }])),
@@ -385,9 +387,10 @@
     }
 
     /* theatre levels */
+    const sameRules = seen && !(ts(seen.at) < ts(cur.meta.levelsFrom)) && (seen.rules ?? cur.meta.levelsFrom) === cur.meta.levelsFrom;   // a level on older rules is no measure of a change
     for (const [id, t] of Object.entries(cur.theatres)) {
       let before = null;
-      if (seen) before = num(obj(obj(seen.theatres)[id]).level);
+      if (sameRules) before = num(obj(obj(seen.theatres)[id]).level);
       else if (t.prev != null && t.prev !== t.level && ts(t.changedAt) > cutoff) before = t.prev;
       if (before == null || before === t.level) continue;
       const name = window.MenaWatchlist?.names?.theatres?.[id] || id;
@@ -402,7 +405,7 @@
     /* country levels */
     for (const [id, s] of Object.entries(cur.states)) {
       const moved = s.prev != null && s.prev !== s.level;
-      const before = num(seen?.states?.[id]) ?? (moved && ts(s.changedAt) > (seen ? ts(seen.at) : cutoff) ? s.prev : null);
+      const before = (sameRules ? num(seen.states?.[id]) : null) ?? (moved && ts(s.changedAt) > (seen ? ts(seen.at) : cutoff) ? s.prev : null);
       if (before == null || before === s.level) continue;
       const name = STATE_NAMES[id] || id;
       add({

@@ -164,7 +164,7 @@ def test_routine_work_goes_to_a_cheap_model_and_judgments_to_a_strong_one(monkey
     models = ai_drafts.Models(BOTH)
     answered = {task: models.complete("a", 100, task)[1] for task in ai_drafts.TASKS}
     assert answered == {"note": "openai/gpt-6-luna", "check": "openai/gpt-6-luna", "digest": "openai/gpt-6-luna",
-                        "analysis": "google/gemini-helium", "judgment": "google/gemini-helium"}
+                        "analysis": "google/gemini-helium", "judgment": "google/gemini-helium", "second": "google/gemini-helium"}
     assert [p["reasoning"]["effort"] for p in sent[:3]] == ["low", "medium", "medium"]
     assert all(p["max_tokens"] > 5000 and "temperature" not in p and "models" not in p for p in sent[:3])   # room to think
 
@@ -238,9 +238,9 @@ def test_openai_uses_a_model_for_each_kind_of_work_and_gemini_backs_it_up(monkey
     models = ai_drafts.Models({**DIRECT, "AI_FLEX": ""})
     answered = {task: models.complete("a", 100, task)[1] for task in ai_drafts.TASKS}
     assert answered == {"note": "openai/gpt-6-luna", "check": "openai/gpt-6-luna", "digest": "openai/gpt-6-luna",
-                        "analysis": "openai/gpt-6.1-terra", "judgment": "openai/gpt-6.2-sol"}
-    assert [p["reasoning_effort"] for p in sent] == ["low", "medium", "medium", "high", "high"]
-    assert [p.get("service_tier") for p in sent] == [None, None, None, "flex", None]
+                        "analysis": "openai/gpt-6.1-terra", "judgment": "openai/gpt-6.2-sol", "second": "openai/gpt-6.2-sol"}
+    assert [p["reasoning_effort"] for p in sent] == ["low", "medium", "medium", "high", "high", "high"]
+    assert [p.get("service_tier") for p in sent] == [None, None, None, "flex", None, None]
     assert sent[0]["max_completion_tokens"] == 6100 and not any({"max_tokens", "temperature", "reasoning"} & set(p) for p in sent)
     sent = answering(monkeypatch, lambda model: "HTTP 503: down" if model.startswith("gpt") else None)
     assert ai_drafts.Models(DIRECT).complete("a", 100, "judgment")[1] == "google/gemini-helium"
@@ -319,6 +319,12 @@ def test_openrouter_still_has_its_turn_after_a_slow_openai_and_a_refusing_gemini
     models = ai_drafts.Models({**DIRECT, "OPENROUTER_API_KEY": "o", "AI_BUDGET_SECONDS": "700"})
     assert models.complete("a", 10, "judgment")[1] == "anthropic/claude-sonnet-5.6"
     assert asked == ["gpt-6.2-sol", "gemini-helium", "anthropic/claude-sonnet-5.6"]
+
+
+def test_the_model_that_rates_a_place_does_not_read_it_again(monkeypatch):
+    monkeypatch.setenv("OPENAI_API_KEY", "k")
+    models = ai_drafts.Models()
+    assert set(models._openai_models("second")) and not set(models._openai_models("second")) & set(models._openai_models("analysis"))
 
 
 def test_a_second_reading_goes_to_another_company_than_the_writer(monkeypatch):

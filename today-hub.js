@@ -103,9 +103,10 @@
       if ((m = /^held at (\d): criterion last met (\d{4}-\d\d-\d\d), hold until (\d{4}-\d\d-\d\d)$/.exec(r))) return `Stays at ${m[1]} until at least ${day(m[3])}. The last event this serious was on ${day(m[2])}.`;
       if ((m = /^criterion (\d) met$/.exec(r))) return `This week's reports meet level ${m[1]}.`;
       if ((m = /^chokepoint floor (\d)$/.exec(r))) return `The strait's status sets a minimum of ${m[1]}.`;
-      if ((m = /^highest of its countries: (.+)$/.exec(r))) return `Set by its highest country: ${m[1].split(", ").map(c => names[c] || c).join(", ")}.`;
+      if ((m = /^highest of its countries: (.+)$/.exec(r))) { const top = m[1].split(", ").map(c => names[c] || c); return top.length > 1 ? `Set by its highest countries: ${top.slice(0, -1).join(", ")} and ${top.at(-1)}.` : `Set by its highest country: ${top[0]}.`; }
       if ((m = /^evidence rule failed for proposed level (\d)$/.exec(r))) return `Reports pointing to ${m[1]} came from too few reliable sources to count.`;
       if ((m = /^lowered from (\d):/.exec(r))) return `Reports pointing to ${m[1]} covered too few days or sources.`;
+      if ((m = /^second reading: (\d) not confirmed$/.exec(r))) return `A second reading of the reports did not support level ${m[1]}.`;
       if (r === "no assessment this run") return "Not rated again in the latest review.";
       return r;
     }).join(" ");
