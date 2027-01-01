@@ -5,7 +5,7 @@ of each headline the other one also tells, in its headline or its opening text, 
 another place, figure, price move or speaker. Two stories join only when their reports match on the whole. One report that resembles both
 ("Oil jumps as Trump weighs strikes" between the oil story and Iran's answer to Trump) no longer chains them into one.
 
-The weights were fitted on reports labelled by hand (scripts/fit_same_event.py, tests/fixtures/same-event-benchmark.json.gz). Nothing here
+The weights were fitted on reports labelled by AI readers (scripts/fit_same_event.py, tests/fixtures/same-event-benchmark.json.gz). Nothing here
 says that a report is true, and no model or outside service is asked.
 """
 import heapq

@@ -1,4 +1,4 @@
-"""Measure and refit the weights in same_event.py on editions grouped by hand.
+"""Measure and refit the weights in same_event.py on editions grouped by AI readers.
 
 python scripts/fit_same_event.py          how the site groups each labelled day, against the labels
 python scripts/fit_same_event.py --fit    the weights the "fit" days give (needs numpy, which the site itself does not use)

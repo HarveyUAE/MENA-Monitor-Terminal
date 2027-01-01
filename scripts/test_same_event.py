@@ -1,4 +1,4 @@
-"""One story, one event: scripts/same_event.py on invented headlines and on editions grouped by hand."""
+"""One story, one event: scripts/same_event.py on invented headlines and on editions grouped by AI readers."""
 from collections import Counter
 from datetime import datetime, timedelta, timezone
 
