@@ -1,6 +1,105 @@
 {
- "generated": "2027-01-01T19:01:24Z",
+ "generated": "2027-01-01T19:16:07Z",
  "alerts": [
+  {
+   "key": "d45e63f56b",
+   "eventId": "d45e63f56b",
+   "title": "Iran arrests dozens over alleged links to anti-government protests",
+   "theatre": "iran",
+   "tag": "Politics",
+   "countries": [
+    "IR"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "Partisan media only",
+    "contestChecked": true,
+    "label": "Unverified claim · Partisan media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2027-01-01T19:12:43Z",
+   "updated": "2027-01-01T19:12:43Z",
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/iran-arrests-dozens-over-alleged-links-anti-government-protests"
+  },
+  {
+   "key": "75932e47c7",
+   "eventId": "75932e47c7",
+   "title": "Trump, Eisenkot Discuss Iran As US Weighs Renewed Strikes",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "IR",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Kurdistan24",
+     "Ynetnews"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Reported by 2 newsrooms · unconfirmed"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2027-01-01T17:35:45Z",
+   "updated": "2027-01-01T19:04:20Z",
+   "url": "https://www.kurdistan24.net/en/story/964372/trump-eisenkot-discuss-iran-as-us-weighs-renewed-strikes"
+  },
+  {
+   "key": "6b4c245bca",
+   "eventId": "6b4c245bca",
+   "title": "Israeli drone attacks, shelling hit southern Lebanon",
+   "theatre": "lebanon",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "LB"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Shafaq News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2027-01-01T19:01:23Z",
+   "updated": "2027-01-01T19:01:23Z",
+   "url": "https://shafaq.com/en/Middle-East/Israeli-drone-attacks-shelling-hit-southern-Lebanon"
+  },
   {
    "key": "a28fbd530f",
    "eventId": "a28fbd530f",
@@ -43,7 +142,7 @@
     "IR",
     "US"
    ],
-   "severity": 3,
+   "severity": 2,
    "evidence": {
     "status": "reported",
     "newsrooms": 1,
@@ -75,7 +174,7 @@
    "countries": [
     "IR"
    ],
-   "severity": 1,
+   "severity": 2,
    "evidence": {
     "status": "claimed",
     "newsrooms": 0,
@@ -107,7 +206,7 @@
     "AE",
     "IN"
    ],
-   "severity": 5,
+   "severity": 3,
    "evidence": {
     "status": "reported",
     "newsrooms": 1,
@@ -124,7 +223,7 @@
     "label": "One eligible newsroom"
    },
    "phase": "breaking",
-   "reason": "severity",
+   "reason": "breaking",
    "label": "",
    "first": "2027-01-01T18:52:00Z",
    "updated": "2027-01-01T18:52:00Z",
@@ -300,41 +399,6 @@
    "url": "https://www.ukmto.org/recent-incidents?incident=92689a29-f379-4da5-9095-285a7d1f984a"
   },
   {
-   "key": "04a2f5dd38",
-   "eventId": "15951f4797",
-   "title": "Joint List says new government’s Gaza strikes belie its ‘repair and change’ pledge",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "PS",
-    "IL"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Times of Israel"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "Joint List",
-    "independentCount": 1,
-    "provenance": true,
-    "reactions": 2,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2027-01-01T17:11:39Z",
-   "updated": "2027-01-01T18:23:33Z",
-   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPRDJJd3VVb2NidXBFbEFCVzgzaVRUdkRhMzBZVFdjeXlzSVctWDNwXzVMOXlMZHc4VDlXTlR2M2hINGhZLUlfMjhZY3RmWktfcW9VNFlYS2VKZFFXcW5fX2RFOXhRbGZWYzZXMU16R25nbmRyX052Q0NfN3E0c2Y5QnQtbDV2VVRYWGNPdW04UTBNTmlsNm5HMmd5R1IxOUF4dlJRMFI5dGtTR1pib3M2UzFyUlJTOU8wbVVJMWlSdkR2ck0?oc=5"
-  },
-  {
    "key": "e3acad39bb",
    "eventId": "e3acad39bb",
    "title": "Death toll from day’s Gaza strikes climbs to 20",
@@ -466,6 +530,38 @@
    "url": "https://www.newarab.com/news/pro-palestine-protests-hit-dozens-cities-morocco"
   },
   {
+   "key": "36cc704e54",
+   "eventId": "36cc704e54",
+   "title": "Syria’s Housing Strategy Faces Funding and Delivery Hurdles",
+   "theatre": "lebanon",
+   "tag": "Markets",
+   "countries": [
+    "SY"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Enab Baladi"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2027-01-01T17:48:26Z",
+   "updated": "2027-01-01T17:48:26Z",
+   "url": "https://english.enabbaladi.net/archives/2027/01/syrias-housing-strategy-faces-funding-and-delivery-hurdles/"
+  },
+  {
    "key": "7ad38dff45",
    "eventId": "7ad38dff45",
    "title": "Iraq captures three 'ISIS leaders' after tracking them across Middle East",
@@ -566,70 +662,6 @@
    "first": "2027-01-01T14:03:10Z",
    "updated": "2027-01-01T17:15:29Z",
    "url": "https://www.kurdistan24.net/en/story/964331/centcom-reports-redirecting-323-vessels-in-iran-blockade"
-  },
-  {
-   "key": "27ecaa1c9e",
-   "eventId": "27ecaa1c9e",
-   "title": "Iran Ends 2026 With Spate of Claims of Attacks on Tankers",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Maritime Executive"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Claim, not confirmed"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2027-01-01T17:14:04Z",
-   "updated": "2027-01-01T17:14:04Z",
-   "url": "https://maritime-executive.com/article/iran-ends-2026-with-spate-of-claims-of-attacks-on-tankers"
-  },
-  {
-   "key": "a5f6401f06",
-   "eventId": "a5f6401f06",
-   "title": "Hezbollah Seeking to Escalate Protests, Lebanese Army Vows to Deal ‘Firmly with Rioters’",
-   "theatre": "lebanon",
-   "tag": "Politics",
-   "countries": [
-    "LB"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Asharq Al-Awsat"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2027-01-01T17:09:28Z",
-   "updated": "2027-01-01T17:09:28Z",
-   "url": "https://english.aawsat.com/node/5359275"
   },
   {
    "key": "d6c928f576",
@@ -1001,39 +1033,6 @@
    "first": "2026-12-30T03:32:29Z",
    "updated": "2026-12-30T03:32:29Z",
    "url": "https://www.ukmto.org/recent-incidents?incident=da30f879-b416-421c-9d91-7b6b1043a2f4"
-  },
-  {
-   "key": "d35a34308b",
-   "eventId": "d35a34308b",
-   "title": "UKMTO #271 · Attack · Central Arabian Gulf",
-   "theatre": "hormuz",
-   "tag": "Conflict",
-   "countries": [
-    "GB",
-    "SA"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 0,
-    "partisanOnly": false,
-    "official": true,
-    "confirmers": [
-     "UKMTO"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Official record"
-   },
-   "phase": "sustained",
-   "reason": "material",
-   "label": "GCC security",
-   "first": "2026-12-27T07:34:29Z",
-   "updated": "2026-12-27T07:34:29Z",
-   "url": "https://www.ukmto.org/recent-incidents?incident=7e98ef35-acb3-4715-ae8b-86d542b52e73"
   }
  ]
 }
