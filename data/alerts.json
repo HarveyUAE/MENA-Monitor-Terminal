@@ -1,6 +1,73 @@
 {
- "generated": "2027-01-01T09:30:56Z",
+ "generated": "2027-01-01T09:46:18Z",
  "alerts": [
+  {
+   "key": "6b6587d43f",
+   "eventId": "6b6587d43f",
+   "title": "Iran Denies US Claim It Provided Military Aid to Cuba",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Asharq Al-Awsat"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "Iran",
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Claim, not confirmed"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2027-01-01T09:43:52Z",
+   "updated": "2027-01-01T09:43:52Z",
+   "url": "https://english.aawsat.com/node/5359160"
+  },
+  {
+   "key": "53fbe57cad",
+   "eventId": "53fbe57cad",
+   "title": "Israeli attacks kill 15+ in Gaza, West Bank raids continue",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Shafaq News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2027-01-01T09:31:32Z",
+   "updated": "2027-01-01T09:31:32Z",
+   "url": "https://shafaq.com/en/Middle-East/Israeli-attacks-kill-15-in-Gaza-West-Bank-raids-continue"
+  },
   {
    "key": "88771a3a10",
    "eventId": "88771a3a10",
@@ -179,16 +246,16 @@
    "severity": 4,
    "evidence": {
     "status": "reported",
-    "newsrooms": 4,
+    "newsrooms": 6,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Asharq Al-Awsat",
      "Al Jazeera English"
     ],
-    "outlets": 6,
+    "outlets": 8,
     "origins": 0,
-    "independentCount": 4,
+    "independentCount": 6,
     "provenance": true,
     "unverifiedFigures": [
      "deaths"
@@ -200,7 +267,7 @@
    "reason": "severity",
    "label": "",
    "first": "2027-01-01T07:05:50Z",
-   "updated": "2027-01-01T09:15:00Z",
+   "updated": "2027-01-01T09:16:45Z",
    "url": "https://www.aljazeera.com/news/2027/1/1/israeli-attacks-in-gaza-kill-13-including-two-children?traffic_source=rss"
   },
   {
@@ -231,7 +298,7 @@
     "contestChecked": true,
     "label": "Attributed to Palestinian health officials, not independently confirmed"
    },
-   "phase": "developing",
+   "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2027-01-01T07:41:31Z",
@@ -435,40 +502,6 @@
    "first": "2027-01-01T07:55:36Z",
    "updated": "2027-01-01T07:55:36Z",
    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPM09ZbzJpTUhEX3JTbWNsdVB0MVl2cTF1VUlyVTQycWRFclBhNWxfaURDQkRBbDRnaVkyYnRqSE9Wb0Iyd2dQTWJWby1XM1ZRYkFZOGtLeXpMYkNPUTBmdDVYMG5ieGRSVC1PS2VNNXBZOFBLTDljZ0dMT19IMUdVVGxSTmw0VVdvTmhQSDlvWVBNWmZMTjZBbXEydDZGZUItOUdxN20xSl9WVGRHMFhxVFJR?oc=5"
-  },
-  {
-   "key": "1c3ccef865",
-   "eventId": "1c3ccef865",
-   "title": "KRI car exports to Iran suspended for months",
-   "theatre": "iraq",
-   "tag": "Markets",
-   "countries": [
-    "CN",
-    "IQ",
-    "IR"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Shafaq News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2027-01-01T07:45:45Z",
-   "updated": "2027-01-01T07:45:45Z",
-   "url": "https://shafaq.com/en/Kurdistan/KRI-car-exports-to-Iran-suspended-for-months"
   },
   {
    "key": "f5c69806dc",
@@ -904,40 +937,6 @@
    "first": "2026-12-30T03:32:29Z",
    "updated": "2026-12-30T03:32:29Z",
    "url": "https://www.ukmto.org/recent-incidents?incident=da30f879-b416-421c-9d91-7b6b1043a2f4"
-  },
-  {
-   "key": "377564f552",
-   "eventId": "4b4bef786d",
-   "title": "Qatar’s Nakilat Reports LNG Tanker Damage in Hormuz",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "QA"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Jordan News",
-     "Yemen Online"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "speaker": "Qatar’s Nakilat",
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to Qatar’s Nakilat, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-29T09:41:07Z",
-   "updated": "2026-12-29T12:16:50Z",
-   "url": "https://www.jordannews.jo/Section-20/Middle%20East/Qatar-s-Nakilat-Reports-LNG-Tanker-Damage-in-Hormuz-60597"
   },
   {
    "key": "d35a34308b",
