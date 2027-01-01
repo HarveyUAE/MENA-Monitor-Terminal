@@ -134,20 +134,6 @@
     return [["all", reports.length], ...[...counts].sort((a, b) => b[1] - a[1])];
   }
 
-  /* The same count for the rail, taken from stories: a story counts under its event theatre (the one its card names), so
-     the number beside a theatre equals the reports in the stories the filter then lists. rows: clustered stories. */
-  function theatreCountsByEvent(rows, selected, eventTheatre) {
-    const counts = new Map();
-    let total = 0;
-    for (const c of rows) {
-      const id = eventTheatre(c), n = c.matchCount ?? c.items.length;
-      total += n;
-      if (id) counts.set(id, (counts.get(id) || 0) + n);
-    }
-    if (selected !== "all" && !counts.has(selected)) counts.set(selected, 0);
-    return [["all", total], ...[...counts].sort((a, b) => b[1] - a[1])];
-  }
-
   /* The theatre a story card names: the event's theatre, else its lead report's. */
   const defaultEventTheatre = c => (c.ranked && c.ranked.theatre) || (c.lead && c.lead.theatre) || "";
 
@@ -156,17 +142,6 @@
     const since = now - 7 * 864e5, counts = {};
     for (const x of news) if (new Date(x.t) > since) counts[x.theatre] = (counts[x.theatre] || 0) + 1;
     return Object.entries(counts).sort((a, b) => b[1] - a[1]);
-  }
-
-  /* Reports per theatre per day for the last seven days (oldest first), for the rail sparklines. */
-  function dailyByTheatre(news, now) {
-    const day = 864e5, out = {};
-    for (const x of news) {
-      const age = Math.floor((now - Date.parse(x.t)) / day);
-      if (!x.theatre || !(age >= 0 && age < 7)) continue;
-      (out[x.theatre] = out[x.theatre] || new Array(7).fill(0))[6 - age]++;
-    }
-    return out;
   }
 
   /* Filter, cluster, group and rank. Returns a view model; the view only turns it into HTML.
@@ -263,5 +238,5 @@
   }
 
   return { TAGS, TRIAGES, SOURCE_TYPES, MODES, PAGE, defaultState, clone, same, activeCount, parseNewsRoute,
-    serialiseNewsRoute, matches, theatreCounts, theatreCountsByEvent, defaultEventTheatre, activityByTheatre, dailyByTheatre, buildStories };
+    serialiseNewsRoute, matches, theatreCounts, defaultEventTheatre, activityByTheatre, buildStories };
 });

@@ -488,11 +488,11 @@ def compact_index(doc):
     used = size(slim)
 
     def fit_notes(pairs):
-        """Ship grounded AI notes (the card's "Why it matters") in rank order while the budget lasts."""
+        """Ship the stories' lines of context in rank order while the budget lasts."""
         nonlocal used
         for row, event in pairs:
             note = event.get("note")
-            if row.get("note") or not isinstance(note, dict) or not note.get("why"):
+            if row.get("note") or not isinstance(note, dict) or not note.get("text"):
                 continue
             cost = size({"note": note}) - 1
             if used + cost < INDEX_BUDGET:

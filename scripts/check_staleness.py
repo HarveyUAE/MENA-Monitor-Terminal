@@ -7,7 +7,7 @@ The scenario sets and the regional snapshot inside desk.json carry their own ass
 page's own limits (48 and 8 hours, THRESHOLDS in index.html), so a judgement panel cannot go stale while
 desk.json as a whole still looks fresh. The other collectors are checked against a few missed runs.
 Limits can be overridden with FEED_MAX_MINUTES, DESK_MAX_HOURS, SCENARIO_MAX_HOURS, SCORES_MAX_HOURS, SNAPSHOT_MAX_HOURS,
-BRIEF_MAX_HOURS and NOTES_MAX_HOURS. With STALENESS_REPORT set, the problems are also written to that file.
+and BRIEF_MAX_HOURS. With STALENESS_REPORT set, the problems are also written to that file.
 """
 import json
 import os
@@ -482,15 +482,6 @@ def main(now=None):
             print(f"::warning::{notice}")
     for notice in silent_feeds(data, now):
         print(f"::warning title=Silent news feed::{notice}")
-    # Story notes: the headline job rewrites the file every run, and each line is written again after six hours, so a newest one
-    # older than 12 hours means the model step has stopped writing (key, quota or reply checks).
-    if (data / "story-notes.json").exists():
-        notes = lambda d: [n.get("at") for n in (d.get("notes") or {}).values() if isinstance(n, dict)] + [d.get("lastWritten")]
-        for problem in (check("data/story-notes.json", data / "story-notes.json", ("updated",), feed_limit, now),
-                        check("Story notes (newest line)", data / "story-notes.json", (notes,),
-                              hours("NOTES_MAX_HOURS", "12"), now)):
-            if problem and not (problem.endswith("no valid timestamp for this check") and credit_checks(data)):   # already explained
-                problems.append(problem)
     for problem in problems:
         print(f"::error::{'' if problem.startswith(('figures disagree', 'Worker ', 'AI writing', 'Failing job')) else 'Stale data: '}{problem}")
     if not problems:

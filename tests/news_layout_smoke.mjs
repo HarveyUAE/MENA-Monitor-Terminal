@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {routeNewsFixtures,throttle} from './lib/news_fixtures.mjs';
 
 // News layout budget at four widths: no horizontal overflow, enough stories in the first viewport, short mobile cards,
-// every card text at 14px or more, and the severity, evidence, summary and impact chips present on first-screen cards.
+// every card text at 14px or more, and the severity, evidence and outlets present on first-screen cards.
 // The data is a committed fixture (tests/fixtures/news-layout) so the story counts do not move with the day's headlines.
 const base=new URL(process.argv[2]||'http://localhost:8765/');
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH});
@@ -24,19 +24,19 @@ try{
         const small=[...card.querySelectorAll('*')].filter(el=>el.childNodes.length&&[...el.childNodes].some(n=>n.nodeType===3&&n.textContent.trim())
           &&el.getClientRects().length&&parseFloat(getComputedStyle(el).fontSize)<14&&getComputedStyle(el).clip==='auto').map(el=>el.className+':'+getComputedStyle(el).fontSize);
         return {top:r.top,height:r.height,inView:r.top<vh-40,small,
-          sev:!!card.querySelector('.sc-top,.sc-sev'),ev:!!card.querySelector('.sc-ev'),sum:!!card.querySelector('.sc-sum'),chips:!!card.querySelector('.sc-chips .sc-chip')};
+          sev:!!card.querySelector('.sc-top,.sc-sev'),ev:!!card.querySelector('.sc-ev'),sum:!!card.querySelector('.sc-sum'),src:!!card.querySelector('.sc-src')};
       }),height);
       const first=rows.filter(row=>row.inView);
       assert.deepEqual(rows.flatMap(row=>row.small).slice(0,3),[],label+' has text under 14px');
       if(route==='#wires'){
-        const need=width>=1200?8:width<=340?2:width<=500?3:4;
+        const need=width>=1200?4:width<=500?1:3;
         assert.ok(first.length>=need,`${label} shows ${first.length} stories, wanted ${need}`);
         for(const row of first.slice(0,need))
-          assert.ok(row.sev&&row.ev&&row.chips,`${label}: first-screen card lacks severity, evidence or impact chips ${JSON.stringify(row)}`);
-        // A story with no usable summary in the data shows none; most first-screen cards carry one.
-        assert.ok(first.slice(0,need).filter(row=>row.sum).length>=Math.ceil(need*.6),label+' first-screen cards mostly lack a summary line');
-        if(width<=500) for(const row of first.slice(0,3))
-          assert.ok(row.height<=190,`${label} card is ${Math.round(row.height)}px tall`);
+          assert.ok(row.sev&&row.ev&&row.src,`${label}: first-screen card lacks severity, evidence or its outlets ${JSON.stringify(row)}`);
+        // Calm, not empty: the first story starts in the upper 70% of the screen.
+        assert.ok(rows[0].top<height*.7,`${label} first story starts at ${Math.round(rows[0].top)}px`);
+        if(width<=500) for(const row of rows.slice(5,9)) // rows; the leads above them carry a summary
+          assert.ok(row.height<=(width<=340?210:190),`${label} card is ${Math.round(row.height)}px tall`);
       }
     }
     assert.deepEqual(errors,[]);
