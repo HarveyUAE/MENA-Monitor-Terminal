@@ -17,7 +17,7 @@ _WORDS = "|".join(news_index.NUMBER_WORDS)
 _NUMBER = re.compile(r"\d[\d,.]*\+?|\b(?:" + "|".join([*(w for w in news_index.NUMBER_WORDS if w not in {"zero", "one"}), *news_index.TENS]) + r")\b", re.I)
 # The number is not this event's dead: a list of stories, an addition to a toll not given, the dead and the hurt together.
 _OTHER_COUNT = re.compile(rf";|\band other (?:\w+ )?news\b|\b(?:latest|live)\s*:|\b(?:another|a further|additional) (?:\d|{_WORDS})|\b(?:\d+|{_WORDS}) (?:\w+ )?(?:more|others?|additional)\b"
-                          r"|\b(?:dead|killed)(?:,| or| and) (?:injured|wounded|hurt)\b", re.I)
+                          r"|\b(?:dead|killed)(?: or | and | & |/)(?:injured|wounded|hurt)\b|\b(?:dead|killed), (?:injured|wounded|hurt)(?= (?:in|after|as|by|from|when)\b|$)", re.I)
 _ATTACK = r"(?:air ?strike|strike|attack|raid|bombing|shelling|blast|explosion)"
 _ONE = re.compile(rf"\b(?:{_ATTACK}|hits?)\b", re.I)
 _MANY = re.compile(rf"\b(?:across|throughout|{_ATTACK}s)\b", re.I)
@@ -93,15 +93,16 @@ def newest(lead, members, standing, newsrooms, leads=lambda row: True):
         later = {outlet(row) for m, rows in counts.items() if m * OUTVOTED < n for row in rows if row["_ts"] > counts[n][-1]["_ts"]}
         return len(later) > max(1, len(outlets(counts[n])))
 
-    later, known = {}, ours
+    later, grown = {}, [(ours, lead["_ts"])]  # a toll grows step by step: the counts that fit, and when each was first given
     for n, every in sorted(counts.items()):
         rows = [row for row in every if row["_ts"] > lead["_ts"] and leads(row) and not _AFTER.search(row["title"])
                 and deaths(claims.SECOND_CLAUSE.sub("", row["title"])) == n]
         if not rows or n == ours or not supported(every, lead, standing, newsrooms) or outvoted(n):
             continue
         if n > ours:
-            fits = n <= LEAP * known or newsrooms(every) > 1
-            known = n if fits else known
+            near = [row for m, same in counts.items() if m < OUTVOTED * n and n < OUTVOTED * m for row in same]
+            fits = n <= LEAP * max(m for m, first in grown if first < rows[0]["_ts"]) or newsrooms(near) > 1
+            grown += [(n, rows[0]["_ts"])] if fits else []
         else:
             fits = ours not in counts and (len(outlets(every)) > 1 or any(news_index.CORRECTION.search(row["title"]) for row in rows))
         if fits:

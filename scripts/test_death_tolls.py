@@ -107,6 +107,16 @@ def test_late_repeats_of_the_first_count_do_not_take_a_shared_toll_back():
     assert "18" in event["title"]
 
 
+def test_a_lone_leap_is_not_reached_through_a_count_given_after_it():
+    event, _ = story(b3(0, "Haaretz", STRIKE.format(3)), b3(1, "Al-Monitor", STRIKE.format(20)), b3(4, "Reuters", STRIKE.format(8)))
+    assert "8" in event["title"]
+
+
+def test_two_newsrooms_with_nearly_the_same_count_carry_a_leap():
+    event, _ = story(b3(0, "Haaretz", STRIKE.format(3)), b3(2, "Reuters", STRIKE.format(10)), b3(3, "AFP", STRIKE.format(11)))
+    assert "11" in event["title"]
+
+
 def test_a_toll_may_grow_step_by_step():
     event, _ = story(*(b3(hour, source, STRIKE.format(n)) for hour, source, n in ((0, "Haaretz", 3), (2, "Al-Monitor", 8), (4, "Reuters", 15), (8, "AFP", 28))))
     assert "28" in event["title"]
@@ -116,7 +126,7 @@ def test_only_a_headline_about_the_same_attack_brings_a_new_toll():
     for title in ("Middle East crisis: strike on Yemen market kills 19", "Strike on Yemen market kills 19, Brent jumps, more",
                   "Houthis vow revenge after strike on Yemen market kills 19", "Why strike on Yemen market that killed 19 matters",
                   "Second strike on Yemen market kills 19", "New strike on Yemen market kills 19", "Renewed strike on Yemen market kills 19", "Another 19 killed in strike on Yemen market",
-                  "Strike on Yemen market kills 19 more", "Strike on Yemen market leaves 19 dead or injured", "Strike on Yemen market leaves 19 dead, injured", "Saudi strikes on Yemen kill 19",
+                  "Strike on Yemen market kills 19 more", "Strike on Yemen market leaves 19 dead or injured", "Strike on Yemen market leaves 19 dead, injured", "Strike on Yemen market leaves 19 dead & injured", "Strike on Yemen market: 19 killed/wounded", "Saudi strikes on Yemen kill 19",
                   "Mourners bury 19 killed in strike on Yemen market", "UN calls for inquiry into strike on Yemen market that killed 19"):
         event, rows = story(b3(0, "Al Jazeera", STRIKE.format(11)), b3(3, "Reuters", title))
         assert event["title"] == rows[0]["title"], title
