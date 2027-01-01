@@ -1,0 +1,9 @@
+# Blank issues stay on: links on the site open a prefilled one.
+blank_issues_enabled: true
+contact_links:
+  - name: Security problem
+    url: https://github.com/HarveyUAE/MENA-Monitor-Terminal/security/advisories/new
+    about: Report it privately, not in a public issue.
+  - name: What to test
+    url: https://github.com/HarveyUAE/MENA-Monitor-Terminal/blob/main/CONTRIBUTING.md
+    about: A 20-minute guide for beta testers.
