@@ -400,7 +400,7 @@ def test_country_scores_go_on_from_the_batches_already_reviewed(tmp_path, monkey
             pass
         return json.loads((tmp_path / "desk.json").read_text())
 
-    doc = run(0, good, good, good, good, good, good, slow)     # two level calls, their second reading and one for bare headlines, two country batches
+    doc = run(0, good, good, good, good, good, good, good, slow)     # two level calls, the second reading of the rises, that of their lines and one for bare headlines, two country batches
     assert len(doc["reviewDrafts"]["countries"]["cards"]) == 10
     assert doc["cols"]["scorecards"][0][1]["asOf"] == OLD      # nothing is published until all 20 are reviewed
     assert "reviewDrafts" in merge_desk(doc, dict(cols={}))

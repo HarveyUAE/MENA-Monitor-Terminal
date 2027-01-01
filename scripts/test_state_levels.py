@@ -20,10 +20,13 @@ def test_each_country_gets_reports_on_its_own_soil():
     rows = levels.gather_evidence(feed(
         ("Two killed by missile debris in Riyadh", "gulf", 1), ("Kuwait air defences intercept drones", "gulf", 2),
         ("Tanker hit by projectile off Oman in Gulf of Oman", "hormuz", 1), ("Air strike kills eleven in Taiz market, Yemen", "redsea", 1),
+        ("Qatari LNG carrier hit in Strait of Hormuz", "hormuz", 1),
     ), {}, {}, frozenset(), NOW, None, True)
     titles = {key: [r["title"] for r in rows[key]] for key in levels.STATE_IDS}
     assert "Riyadh" in titles["SA"][0] and "Kuwait" in titles["KW"][0] and "Taiz" in titles["YE"][0]
-    assert not titles["OM"], "a ship hit at sea is not an attack on Oman"
+    assert "Tanker hit" in titles["OM"][0] and rows["OM"][0]["atSea"], "a ship hit off its coast counts for Oman, as one at sea"
+    assert not titles["QA"], "a Qatari ship hit elsewhere is not an attack on Qatar"
+    assert not any("atSea" in r for key in ("SA", "KW", "YE", "hormuz") for r in rows[key])
     ids = [r["id"] for bucket in rows.values() for r in bucket]
     assert len(ids) == len(set(ids))
     assert set(levels.gather_evidence(feed(), {}, {}, frozenset(), NOW)) == set(levels.THEATRE_IDS), "other reviews are unchanged"
@@ -48,14 +51,15 @@ def test_a_theatre_takes_its_worst_country():
 
 
 def test_a_country_without_a_rating_never_pulls_its_theatre_down():
-    theatres = {"gulf": {"level": 5}}
-    levels.roll_up(theatres, rated(SA=0, KW=0), {}, NOW)
-    assert theatres["gulf"]["level"] == 5
+    for title, level in (("Missiles kill forty in Kuwait City", 5), ("Missiles kill two in Dubai", 2), ("Oil price falls", 2)):
+        theatres = {"gulf": {"level": 5, "refs": [{"title": title}]}}
+        levels.roll_up(theatres, rated(SA=0, KW=0), {}, NOW)
+        assert theatres["gulf"]["level"] == level, f"its own level counts only for a country nobody rated: {title}"
 
 
 def test_ratings_kept_from_an_earlier_review_do_not_hide_a_new_escalation():
     kept = {key: {**row, "assessedAt": risk.iso(NOW - timedelta(hours=4))} for key, row in rated().items()}
-    theatres = {"gulf": {"level": 5, "lastMet": {"5": risk.iso(NOW)}}}
+    theatres = {"gulf": {"level": 5, "lastMet": {"5": risk.iso(NOW)}, "refs": [{"title": "Missiles kill forty in Kuwait City"}]}}
     levels.roll_up(theatres, kept, {}, NOW)
     assert theatres["gulf"]["level"] == 5
     # and the level it met on its own evidence is held at the next full review
@@ -94,11 +98,98 @@ def test_red_sea_keeps_its_own_level_when_the_strait_is_worse():
 
 
 def test_which_countries_a_headline_puts_on_the_map():
-    assert levels.named_states("Five killed in Iraq attack, drones target Kuwait, tankers struck off Oman") == ["KW"]
-    assert levels.named_states("Tankers struck off Iraq, UAE") == []
+    assert levels.states_named("Five killed in Iraq attack, drones target Kuwait, tankers struck off Oman") == {"KW": False, "OM": True}
+    assert levels.states_named("Tankers struck off Iraq, UAE") == {"AE": True}
     assert levels.named_states("Saudis intercept missile over capital") == ["SA"]
     assert levels.named_states("Air strike hits Hodeida port") == ["YE"]
     assert levels.named_states("Beirut airport reopens; Emirates cancels flights") == []
+
+
+@pytest.mark.parametrize("title,found", [
+    ("Tanker reports explosion off Oman as UK issues warning near Strait of Hormuz", {"OM": True}),
+    ("Three oil tankers explode west of Strait of Hormuz, north of Khasab", {"OM": True}),
+    ("Indian sailor killed in drone strike on ship near UAE", {"AE": True}),
+    ("Tanker hit off Oman as drones strike Kuwait", {"OM": True, "KW": False}),
+    ("Tanker attacked as Oman hosts talks near Muscat", {}),
+    ("Qatari tanker struck off Oman", {"OM": True}), ("Qatar's LNG fleet comes under mounting attack as Hormuz crisis deepens", {}),
+    ("UAE condemns attack on tanker in Hormuz", {}), ("Saudi tanker struck in Red Sea", {}),
+    ("Tanker hit 60 nautical miles off Oman", {}), ("Tanker hit 20 nautical miles off Oman", {"OM": True}),
+    ("Tanker hit at Saudi refinery by projectile", {"SA": False}), ("Two killed as tanker hit in Fujairah port", {"AE": False}),
+    ("US aircraft carrier strikes Yemen's Hodeidah", {"YE": False}),
+])
+def test_a_ship_counts_where_it_was_hit_not_where_it_is_from(title, found):
+    assert levels.states_named(title) == found
+
+
+@pytest.mark.parametrize("place,found", [
+    ("9NM north of Sohar, Oman", {"OM": True}), ("42NM south of Duqm, Oman", {}), ("5NM east of Fujairah, Oman", {"AE": True}),
+    ("in the Jizan refinery, Saudi Arabia", {"SA": False}), ("within the Strait of Hormuz", {}), ("42NM south of Al Faw, Iraq", {}),
+])
+def test_an_official_notice_gives_its_place_in_the_text(place, found):
+    assert levels.notice_states("UKMTO #283 · Attack · Gulf of Oman", f"UKMTO has received a report of an incident {place}. A tanker was hit.") == found
+    assert levels.notice_states("UKMTO #284 · Advisory · Gulf of Oman", f"UKMTO has received a report of an incident {place}.") == {}
+
+
+def test_ships_alone_never_put_a_country_at_war():
+    days = [dict(row, atSea=True) for row in rows("OM", 1)]
+    assert levels.supported(5, days) == 4 and levels.supported(5, [dict(row, atSea=False) for row in days]) == 5
+
+
+def test_a_rise_needs_a_second_reading_that_agrees(monkeypatch):
+    monkeypatch.setattr(risk, "check_lines", lambda *args: None)
+    evidence = {key: rows(key, 1 + 10 * n) for n, key in enumerate(levels.STATE_IDS)}
+    answer = lambda level, keys=levels.STATE_IDS: (json.dumps({"theatres": {
+        key: {"level": level, "criterion": "Strikes on most days", "refs": [r["id"] for r in evidence[key]]} for key in keys}}), "test")
+    fresh = risk.iso(NOW - timedelta(days=1))
+    old = {"SA": {"level": 4, "lastMet": {"4": fresh}}, "KW": {"level": 5, "lastMet": {"5": fresh}}}
+    model = Mock(writer="")
+    model.complete.side_effect = [answer(5), answer(3, [k for k in levels.STATE_IDS if k != "KW"])]
+    out = risk.state_levels(old, evidence, model, NOW, [], {}, {})
+    prompt = model.complete.call_args.args[0]
+    assert model.complete.call_args.kwargs["task"] == "second" and "## SA" in prompt and "## KW" not in prompt, "a level already met is not read again"
+    assert (out["SA"]["level"], out["KW"]["level"], out["OM"]["level"]) == (4, 5, 3), "no rise, no fall, and a new rating takes the lower one"
+    assert "second reading: 5 not confirmed" in out["SA"]["reasons"] and "5" not in out["SA"]["lastMet"]
+    model.complete.side_effect = [answer(5), answer(5)]
+    assert risk.state_levels(old, evidence, model, NOW, [], {}, {})["SA"]["level"] == 5
+    model.complete.side_effect = [answer(5), answer(5, ["SA"])]
+    with pytest.raises(risk.DraftError, match="second reading"):
+        risk.state_levels(old, evidence, model, NOW, [], {}, {})
+    model.complete.side_effect = [answer(2)]
+    assert risk.state_levels(old, evidence, model, NOW, [], {}, {})["OM"]["level"] == 2, "a low level is not read twice"
+
+
+def test_on_a_new_scale_the_stronger_reading_sets_the_level(monkeypatch):
+    monkeypatch.setattr(risk, "check_lines", lambda *args: None)
+    evidence = {key: rows(key, 1 + 10 * n) for n, key in enumerate((*levels.THEATRE_IDS, *levels.STATE_IDS))}
+    answer = lambda level: {"theatres": {key: {"level": level, "criterion": "Strikes on most days", "refs": [r["id"] for r in bucket]} for key, bucket in evidence.items()}}
+    model = Mock(writer="")
+    model.complete.side_effect = lambda prompt, **kw: (json.dumps(answer(5 if kw["task"] == "second" else 4)), "test")
+    snap = {"updated": risk.iso(NOW), "levelsMethod": levels.METHOD - 1, "theatres": {k: {"level": 3} for k in levels.THEATRE_IDS}, "states": {}}
+    out = risk.regional(snap, evidence, model, NOW, {})
+    assert {r["level"] for r in (*out["theatres"].values(), *out["states"].values())} == {5}
+    out = risk.regional(dict(snap, levelsMethod=levels.METHOD), evidence, model, NOW, {})
+    assert {r["level"] for r in out["states"].values()} == {4}, "afterwards it can only hold a rise back"
+
+
+def test_a_new_scale_waits_for_every_country(monkeypatch):
+    monkeypatch.setattr(risk, "check_lines", lambda *args: None)
+    evidence = {key: rows(key, 1 + 10 * n) for n, key in enumerate((*levels.THEATRE_IDS, *levels.STATE_IDS))}
+    good = {"theatres": {key: {"level": 4, "criterion": "Strikes", "refs": [r["id"] for r in evidence[key]]} for key in levels.THEATRE_IDS}}
+    model = Mock(writer="")
+    model.complete.side_effect = lambda prompt, **kw: ("{}" if "## SA" in prompt else json.dumps(good), "test")
+    snap = {"updated": risk.iso(NOW), "levelsMethod": levels.METHOD - 1, "theatres": {k: {"level": 3} for k in levels.THEATRE_IDS}, "states": {}}
+    with pytest.raises(risk.DraftError):
+        risk.regional(snap, evidence, model, NOW, {})
+
+
+def test_each_day_of_the_week_keeps_its_own_violence():
+    week = [("Israeli strikes kill nine in Gaza", n, 3) for n in range(7)]
+    loud = [(f"Six more chiefs assassinated, year {n} of the war reviewed", n % 3, 5) for n in range(20)]
+    items = [{"title": f"{title} on day {n}", "url": f"https://example.org/{k}", "source": "Reuters", "t": risk.iso(NOW - timedelta(days=age)), "grade": "B2",
+              "label": "global", "theatre": "levant", "severity": severity} for k, ((title, age, severity), n) in enumerate(zip(week + loud, range(99)))]
+    titles = [r["title"] for r in levels.gather_evidence({"items": items}, {}, {}, frozenset(), NOW)["levant"]]
+    assert sum(t.startswith("Israeli strikes") for t in titles) == 7
+    assert levels.carried_out_by("SA", "Saudi airstrike kills 12 people in Yemen") and not levels.carried_out_by("SA", "Houthi strike kills two in Saudi capital")
 
 
 def rows(key, start, severity=4):
@@ -223,15 +314,25 @@ def test_calm_cannot_rest_on_a_report_of_harm(monkeypatch):
     model = Mock()
     model.complete.return_value = json.dumps({"theatres": reply}), "test"
     out = risk.state_levels({}, evidence, model, NOW, [], {}, {"chokepoints": {"hormuz": {"ladder": "Open"}}})
-    assert "BH" not in out and out["KW"]["level"] == 5
+    assert (out["BH"]["level"], out["BH"]["line"]) == (2, "Reuters: Missile strike in BH") and out["KW"]["level"] == 5, "a report of harm is an incident, not calm"
     model.complete.return_value = json.dumps({"theatres": reply}), "test"
     prior = {"BH": {"level": 3, "own": 1, "assessedAt": risk.iso(NOW - timedelta(days=1)), "lastMet": {}}}
+    for n, row in enumerate(evidence["BH"]):
+        row.update(label="state") if n else row.update(title="Bahrain Bourse index closes marginally lower", severity=3)
     out = risk.state_levels(prior, evidence, model, NOW, [], {}, {"chokepoints": {"hormuz": {"ladder": "Open"}}})
-    assert "BH" not in out, "nor is an older calm kept in the face of it"
+    assert "BH" not in out, "nor is an older calm kept in the face of it, when only weak sources tell of it"
     for row in evidence["BH"]:
-        row.update(title="Bahrain Bourse index closes marginally lower", severity=3)
+        row.update(title="Bahrain Bourse index closes marginally lower", severity=3, label="global")
     out = risk.state_levels(prior, evidence, model, NOW, [], {}, {"chokepoints": {"hormuz": {"ladder": "Open"}}})
     assert out["BH"]["level"] == 1, "a routine story does not stand in its way"
+    for row in evidence["BH"]:
+        row.update(title="Bahrain's cabinet renews condemnation of Iran over tanker attack", severity=4)
+    assert risk.state_levels(prior, evidence, model, NOW, [], {}, {"chokepoints": {"hormuz": {"ladder": "Open"}}})["BH"]["level"] == 1, "nor do words on an attack elsewhere"
+    evidence["BH"] = [dict(evidence["BH"][0], grade="C3", label="regional")]
+    reply["BH"]["refs"] = [evidence["BH"][0]["id"]]
+    model.complete.return_value = json.dumps({"theatres": reply}), "test"
+    calm = risk.state_levels({}, evidence, model, NOW, [], {}, {"chokepoints": {"hormuz": {"ladder": "Open"}}})["BH"]
+    assert (calm["level"], calm["reasons"]) == (1, ["criterion 1 met"]), "and that nothing happened needs no second source"
 
 
 def test_a_restricted_hormuz_is_a_minimum_for_iran_too():

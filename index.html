@@ -840,8 +840,10 @@ html[data-settling][data-boot-view] #mainc::before,html[data-settling] .view.an-
 <li><b>Event severity.</b> Routine, Notable, Significant, Serious and Critical describe one event. Theatre levels describe the broader situation. The last change can predate an unchanged review.</li>
 <li><b>News evidence.</b> Severity estimates consequences if the report is accurate. Explicit claim or allegation wording without casualties caps severity at 3. A state outlet can still report a Serious incident. Signal includes eligible events at 3–5 even when unverified. Automated brief and market summaries require separate source approval.</li>
 <li><b>Publisher coverage.</b> “Confirmed by N” counts independent reporting origins after grouping known wire copies and repeated reports. Multiple publishers can repeat one claim. Official records are labelled separately. Social leads do not count.</li>
-<li><b>Inside the theatre.</b> Only events in the area count. A price rise, a statement or a war next door does not raise a level.</li>
-<li><b>Breadth.</b> Level 4 needs reports from at least two days of the past week and level 5 from at least four, with two independent sources or an official record. A claim that falls short is lowered.</li>
+<li><b>Inside the theatre.</b> Only events in the area count. A price rise, a statement, good news or a war next door does not raise a level.</li>
+<li><b>Ships off a coast.</b> A ship attacked within 24 nautical miles of a Gulf country’s coast counts for that country, up to level 4. One of its ships hit elsewhere does not.</li>
+<li><b>Breadth.</b> Level 4 needs reports from at least two days of the past week and level 5 from at least four, with two independent sources or an official record. A claim that falls short is lowered. Missiles that were intercepted do not count towards level 5, so a week of them with one deadly day is level 4.</li>
+<li><b>Second reading.</b> A level goes up to 3 or more only when a second, stronger AI model, given the same reports, rates it at least as high.</li>
 <li><b>Chokepoint floor.</b> A theatre is never rated below the status of its chokepoint: Conditional 3, Restricted 4, Closed 5. Hormuz counts for Iran too, whose ports lie behind it. The Gulf states lie on Hormuz or behind it, so none is rated more than one level below that minimum. Other criteria can raise the theatre above this minimum.</li>
 <li><b>Ship counts.</b> Theatre levels, chokepoint reviews and projections also weigh trackers’ estimates of ships, oil, gas and Fujairah loadings. These see only part of the traffic, so none of these moves on them alone.</li>
 <li><b>Coming down.</b> A level is lowered only after its criterion has not been met for 5 days, so one quiet day does not reset it.</li>
@@ -1050,13 +1052,13 @@ html[data-settling][data-boot-view] #mainc::before,html[data-settling] .view.an-
 <link rel="preload" href="situation.js?v=363ee93f" as="script">
 <link rel="preload" href="map-data.js?v=fc071ce5" as="script">
 <link rel="preload" href="map.js?v=ef962526" as="script">
-<link rel="preload" href="today-hub.js?v=e02ac4f4" as="script">
+<link rel="preload" href="today-hub.js?v=1146374b" as="script">
 <link rel="preload" href="page-answers.js?v=907d5616" as="script">
 <link rel="preload" href="today-more.js?v=60bbf542" as="script">
 <link rel="preload" href="today-arrange.js?v=9dab9728" as="script">
 <link rel="preload" href="start-view.js?v=4b194a01" as="script">
 <link rel="preload" href="situation-map.js?v=ecc0688f" as="script">
-<link rel="preload" href="situation-now.js?v=5040e154" as="script">
+<link rel="preload" href="situation-now.js?v=b2197161" as="script">
 <link rel="preload" href="signals.js?v=331ef721" as="script">
 <link rel="preload" href="official.js?v=9dcdad3a" as="script">
 <link rel="preload" href="mobile-nav.js?v=48cb1f70" as="script">
@@ -1116,13 +1118,13 @@ html[data-settling][data-boot-view] #mainc::before,html[data-settling] .view.an-
 <script src="situation.js?v=363ee93f"></script>
 <script src="map-data.js?v=fc071ce5"></script>
 <script src="map.js?v=ef962526"></script>
-<script src="today-hub.js?v=e02ac4f4"></script>
+<script src="today-hub.js?v=1146374b"></script>
 <script src="page-answers.js?v=907d5616"></script>
 <script src="today-more.js?v=60bbf542"></script>
 <script src="today-arrange.js?v=9dab9728" defer></script>
 <script src="start-view.js?v=4b194a01" defer onerror="this.remove()"></script>
 <script src="situation-map.js?v=ecc0688f" defer></script>
-<script src="situation-now.js?v=5040e154" defer></script>
+<script src="situation-now.js?v=b2197161" defer></script>
 <script src="signals.js?v=331ef721" defer></script>
 <script src="official.js?v=9dcdad3a" defer></script>
 <script src="mobile-nav.js?v=48cb1f70" defer onerror="this.remove()"></script>
@@ -4397,7 +4399,7 @@ function drawTheatres(){
     const data=lvl(id),n=lv(id),was=Number(data.prev),at=Date.parse(data.changedAt);
     const steps=`<span class="an-steps" aria-hidden="true">${[1,2,3,4,5].map(i=>`<i${i<=n?` style="background:${RC[n]}"`:""}></i>`).join("")}</span>`;
     const since=Number.isFinite(at)?(was&&was!==n?`${n>was?"Up":"Down"} from ${was} on `:"Since ")+calendarShort(at):"";
-    const why=MenaTodayHub.pure.reasonText(arr(data.reasons).filter(r=>/^(held at|chokepoint floor|highest of|lowered from|evidence rule|no assessment)/.test(r)));
+    const why=MenaTodayHub.pure.reasonText(arr(data.reasons).filter(r=>/^(held at|chokepoint floor|highest of|lowered from|second reading|evidence rule|no assessment)/.test(r)));
     const turn=data.basis==="structural"?"Structural: no fresh reporting":["up","down"].includes(data.trend)?cwWord(data.trend):"";
     return `<tr data-th="${esc(id)}">
       <th scope="row"><button class="theatre-name" type="button">${esc(name)}</button><small>${esc(type)}${watch.includes(id)?" · Watching":""} <span class="an-nw"><a class="th-dive" href="#theatres/${esc(id)}/news" aria-label="News timeline for ${esc(name)}">News</a><span aria-hidden="true"> · </span><a class="th-dive" href="${theatreGuideHref(id)}" aria-label="Theatre guide: ${esc(name)}">Guide</a></span></small></th>

@@ -106,6 +106,7 @@
       if ((m = /^highest of its countries: (.+)$/.exec(r))) return `Set by its highest country: ${m[1].split(", ").map(c => names[c] || c).join(", ")}.`;
       if ((m = /^evidence rule failed for proposed level (\d)$/.exec(r))) return `Reports pointing to ${m[1]} came from too few reliable sources to count.`;
       if ((m = /^lowered from (\d):/.exec(r))) return `Reports pointing to ${m[1]} covered too few days or sources.`;
+      if ((m = /^second reading: (\d) not confirmed$/.exec(r))) return `A second reading of the reports did not support level ${m[1]}.`;
       if (r === "no assessment this run") return "Not rated again in the latest review.";
       return r;
     }).join(" ");
