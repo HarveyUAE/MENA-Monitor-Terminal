@@ -1,6 +1,69 @@
 {
- "generated": "2027-01-01T15:31:06Z",
+ "generated": "2027-01-01T15:46:40Z",
  "alerts": [
+  {
+   "key": "e3acad39bb",
+   "eventId": "e3acad39bb",
+   "title": "Israeli strikes kill at least 18 in Gaza, highest daily toll under Eisenkot",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 21,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "France 24",
+     "BBC News"
+    ],
+    "outlets": 24,
+    "origins": 2,
+    "independentCount": 21,
+    "provenance": true,
+    "tolls": [
+     {
+      "deaths": 18,
+      "by": [
+       "Al-Monitor",
+       "Reuters",
+       "Arab News"
+      ],
+      "more": 2
+     },
+     {
+      "deaths": 15,
+      "by": [
+       "The National",
+       "The Times of Israel",
+       "France 24"
+      ],
+      "more": 2
+     },
+     {
+      "deaths": 14,
+      "by": [
+       "AP News",
+       "The New York Times",
+       "The Guardian"
+      ],
+      "more": 2
+     }
+    ],
+    "contestChecked": true,
+    "label": "Corroborated by 21 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2027-01-01T07:34:53Z",
+   "updated": "2027-01-01T15:39:51Z",
+   "url": "https://www.al-monitor.com/originals/2027/01/israeli-strikes-kill-least-18-gaza-highest-daily-toll-under-eisenkot"
+  },
   {
    "key": "d93f6de587",
    "eventId": "d93f6de587",
@@ -33,69 +96,6 @@
    "first": "2027-01-01T15:02:04Z",
    "updated": "2027-01-01T15:02:04Z",
    "url": "https://www.bloomberg.com/news/audio/2027-01-01/new-year-storms-lash-ca-trump-won-t-rule-out-iran-strikes-more-myd4fshw"
-  },
-  {
-   "key": "e3acad39bb",
-   "eventId": "e3acad39bb",
-   "title": "Israeli strikes kill at least 18 in Gaza, highest daily toll under Eisenkot",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 21,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "BBC News",
-     "France 24"
-    ],
-    "outlets": 24,
-    "origins": 2,
-    "independentCount": 21,
-    "provenance": true,
-    "tolls": [
-     {
-      "deaths": 18,
-      "by": [
-       "Al-Monitor",
-       "Reuters",
-       "Arab News"
-      ],
-      "more": 2
-     },
-     {
-      "deaths": 15,
-      "by": [
-       "The National",
-       "The Times of Israel",
-       "France 24"
-      ],
-      "more": 2
-     },
-     {
-      "deaths": 14,
-      "by": [
-       "AP News",
-       "The New York Times",
-       "The Guardian"
-      ],
-      "more": 1
-     }
-    ],
-    "contestChecked": true,
-    "label": "Corroborated by 21 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2027-01-01T07:34:53Z",
-   "updated": "2027-01-01T15:01:43Z",
-   "url": "https://www.al-monitor.com/originals/2027/01/israeli-strikes-kill-least-18-gaza-highest-daily-toll-under-eisenkot"
   },
   {
    "key": "76379c19cc",
