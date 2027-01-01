@@ -1,41 +1,107 @@
 {
- "generated": "2027-01-01T17:31:12Z",
+ "generated": "2027-01-01T17:46:08Z",
  "alerts": [
   {
-   "key": "b94d0a4755",
-   "eventId": "3c6364485b",
-   "title": "NYC Rings in 2027, CA Storms, Trump: 'Nothing Imminent' on Iran",
-   "theatre": "iran",
-   "tag": "Conflict",
+   "key": "85de9d47f1",
+   "eventId": "85de9d47f1",
+   "title": "Wife of US citizen Hatem Mohtaseb detained in Israel speaks out",
+   "theatre": "levant",
+   "tag": "Other",
    "countries": [
-    "IR",
-    "US",
-    "OM",
-    "AE"
+    "IL",
+    "PS",
+    "US"
    ],
-   "severity": 4,
+   "severity": 3,
    "evidence": {
-    "status": "confirmed",
-    "newsrooms": 8,
+    "status": "reported",
+    "newsrooms": 1,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Bloomberg",
-     "Financial Times"
+     "The New Arab"
     ],
-    "outlets": 10,
-    "origins": 1,
-    "independentCount": 8,
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
     "provenance": true,
     "contestChecked": true,
-    "label": "Corroborated by 8 newsrooms"
+    "label": "One eligible newsroom"
    },
-   "phase": "sustained",
-   "reason": "severity",
+   "phase": "breaking",
+   "reason": "breaking",
    "label": "",
-   "first": "2026-12-31T15:25:30Z",
-   "updated": "2027-01-01T17:26:05Z",
-   "url": "https://www.bloomberg.com/news/audio/2027-01-01/nyc-rings-in-2027-ca-storms-trump-nothing-imminent-on-iran"
+   "first": "2027-01-01T17:31:45Z",
+   "updated": "2027-01-01T17:31:45Z",
+   "url": "https://www.newarab.com/news/wife-us-citizen-hatem-mohtaseb-detained-israel-speaks-out"
+  },
+  {
+   "key": "73e28d3713",
+   "eventId": "73e28d3713",
+   "title": "flydubai resumes daily flights between Dubai and Riyadh",
+   "theatre": "gulf",
+   "tag": "Other",
+   "countries": [
+    "AE",
+    "SA"
+   ],
+   "severity": 1,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News",
+     "Khaleej Times"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 2 newsrooms"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2027-01-01T16:24:01Z",
+   "updated": "2027-01-01T17:31:26Z",
+   "url": "https://gulfnews.com/business/aviation/flydubai-resumes-daily-flights-between-dubai-and-riyadh-1.500802781"
+  },
+  {
+   "key": "945907b458",
+   "eventId": "945907b458",
+   "title": "Iraq Repatriates 421 Migrants from Libya in 2026",
+   "theatre": "iraq",
+   "tag": "Politics",
+   "countries": [
+    "IQ",
+    "LY"
+   ],
+   "severity": 1,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Libya Review",
+     "Kurdistan24"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Reported by 2 newsrooms · unconfirmed"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2027-01-01T16:26:26Z",
+   "updated": "2027-01-01T17:30:42Z",
+   "url": "https://libyareview.com/70688/iraq-repatriates-421-migrants-from-libya-in-2026/"
   },
   {
    "key": "e3acad39bb",
@@ -73,11 +139,11 @@
      {
       "deaths": 18,
       "by": [
+       "Al-Monitor",
        "The National",
-       "AP News",
-       "Khaleej Times"
+       "AP News"
       ],
-      "more": 3
+      "more": 5
      },
      {
       "deaths": 15,
@@ -95,8 +161,44 @@
    "reason": "severity",
    "label": "",
    "first": "2027-01-01T07:34:53Z",
-   "updated": "2027-01-01T17:19:25Z",
+   "updated": "2027-01-01T17:26:15Z",
    "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxONmhQcnl3ODlIRlNXUHh4Z0xZa2wtYXJXR3dJbDRuU1J6Z2VRbFlLeGJkVGpRMzVncU9UMG1LUlVGdFhmY1dhdlFvOExBMUY1Smhhc0YzSllKbDdfWm5ybnljOW1CV2NVbk1DS2pITEttY1hFVDd0alIzcDBxNlhXek9QQVU3NEthTXA4REVNSTZ2RHFrdGZj?oc=5"
+  },
+  {
+   "key": "cc9654d368",
+   "eventId": "3c6364485b",
+   "title": "NYC Rings in 2027, CA Storms, Trump: 'Nothing Imminent' on Iran",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "US",
+    "OM",
+    "AE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 8,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Bloomberg",
+     "Financial Times"
+    ],
+    "outlets": 10,
+    "origins": 1,
+    "independentCount": 8,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 8 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2027-01-01T00:00:00Z",
+   "updated": "2027-01-01T17:26:05Z",
+   "url": "https://www.bloomberg.com/news/audio/2027-01-01/nyc-rings-in-2027-ca-storms-trump-nothing-imminent-on-iran"
   },
   {
    "key": "04a2f5dd38",
@@ -264,23 +366,22 @@
    "url": "https://yemenonline.info/middle-east/15123"
   },
   {
-   "key": "bf8cf0ca4b",
-   "eventId": "bf8cf0ca4b",
-   "title": "Iranian media airs AI-generated video depicting assassination of Donald Trump",
-   "theatre": "iran",
-   "tag": "Other",
+   "key": "f7d64d9897",
+   "eventId": "51101f4413",
+   "title": "Yemeni forces launch 2.1K+ attacks on Houthis",
+   "theatre": "redsea",
+   "tag": "Conflict",
    "countries": [
-    "IR",
-    "US"
+    "YE"
    ],
-   "severity": 5,
+   "severity": 3,
    "evidence": {
     "status": "reported",
     "newsrooms": 1,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Arab News"
+     "Shafaq News"
     ],
     "outlets": 1,
     "origins": 0,
@@ -290,11 +391,11 @@
     "label": "One eligible newsroom"
    },
    "phase": "breaking",
-   "reason": "severity",
+   "reason": "breaking",
    "label": "",
-   "first": "2027-01-01T16:43:05Z",
-   "updated": "2027-01-01T16:43:05Z",
-   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNODRpd21zSzBmdGIxWTFXbjRTVjlNZWcxVW9PbWFWRG1HTlFKSHFhb2ZCLVc0TjRIOEhNNlB6blFMOUR6YWZpdHpoakt1RXI2ZVd0UXJHWWJ6b19oZ2J5R2lIYkFZQm5xQ0FUQVhSdmNvVTdHY3o0TDNjNEZteTVtcnQtUnQyRzJiWVdzUUctT0pYZ0h4alpnUXVvZHVmaXFEWGVISHZMSXNub1djWERiWGRxODJtNzg?oc=5"
+   "first": "2027-01-01T16:35:24Z",
+   "updated": "2027-01-01T16:35:24Z",
+   "url": "https://shafaq.com/en/Middle-East/Yemeni-forces-launch-2-1K-attacks-on-Houthis"
   },
   {
    "key": "6bcbe59509",
@@ -579,17 +680,17 @@
    "severity": 4,
    "evidence": {
     "status": "attributed",
-    "newsrooms": 11,
+    "newsrooms": 10,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Khaleej Times",
      "The National"
     ],
-    "outlets": 14,
+    "outlets": 13,
     "origins": 1,
     "speaker": "Saudi-led coalition",
-    "independentCount": 11,
+    "independentCount": 10,
     "provenance": true,
     "contestChecked": true,
     "label": "Attributed to Saudi-led coalition, not independently confirmed"
