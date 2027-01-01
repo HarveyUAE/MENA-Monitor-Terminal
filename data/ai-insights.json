@@ -1,52 +1,52 @@
 {
  "version": 1,
- "generatedAt": "2027-01-01T00:30:38Z",
- "expiresAt": "2027-01-01T03:30:38Z",
+ "generatedAt": "2027-01-01T02:30:41Z",
+ "expiresAt": "2027-01-01T05:30:41Z",
  "model": "openai/gpt-6-luna",
  "cards": {
   "watch": {
-   "headline": "West Bank toll and Iran summit sharpen regional diplomacy watch",
+   "headline": "Gaza policy faces competing security and access pressures",
    "what": {
-    "text": "Anadolu said the Palestinian Health Ministry recorded 125 deaths in the occupied West Bank in 2026; MEE reported Iran will host a summit, with Egypt and Saudi Arabia among expected attendees.",
+    "text": "Ynetnews reported Gaza border residents demanding Hamas be disarmed first; Anadolu reported Gaza families urging crossings to reopen.",
     "refs": [
      0,
-     2
+     1
     ]
    },
    "why": {
-    "text": "If Egypt and Saudi Arabia attend, the forum could provide a channel for regional diplomacy; the reported West Bank toll may add pressure to address Palestinian issues, though no agenda is reported.",
+    "text": "If disarmament demands shape policy, crossing access could remain politically contested, complicating efforts to address the families’ calls.",
     "refs": [
      0,
-     2
+     1
     ]
    },
    "watch": {
-    "text": "Any public attendee list, agenda or outcome statement would test whether the planned summit becomes a substantive diplomatic channel.",
+    "text": "Watch for an Israeli government response to the disarmament demand or a reported decision on reopening crossings; neither is reported as scheduled.",
     "refs": [
-     2
+     0,
+     1
     ]
    }
   },
   "markets": {
-   "headline": "Gulf of Oman attack notice meets planned Suez surcharge rise",
+   "headline": "Iran tensions and maritime risk shape the energy outlook",
    "what": {
-    "text": "UKMTO issued an attack notice for the Gulf of Oman; Maritime Executive reported that Suez Canal transit surcharges will increase in 2027 as ship volumes rise.",
+    "text": "Gulf News reported oil surged on Iran war fears as stocks ended the year lower; Al Jazeera reported Iran’s foreign minister said Tehran was “ready for war.”",
     "refs": [
-     1,
-     3
+     4,
+     2
     ]
    },
    "why": {
-    "text": "If the Gulf of Oman incident disrupts transits, shipping costs could face additional pressure alongside the reported Suez surcharge increase; the notice gives no disruption details.",
+    "text": "If the Iran-US standoff deepens, energy-cost concerns could persist and weigh on risk appetite; the reports do not establish a lasting market move.",
     "refs": [
-     1,
-     3
+     2,
+     4
     ]
    },
    "watch": {
-    "text": "Further UKMTO notices on Gulf of Oman incidents and any Suez Canal notice detailing the 2027 surcharge would test whether security or fees are changing trade costs.",
+    "text": "Further UKMTO attack notices in the Gulf of Oman would test whether the reported maritime risk is broadening; no further notices are cited here.",
     "refs": [
-     1,
      3
     ]
    }
@@ -54,10 +54,22 @@
  },
  "sources": [
   {
-   "url": "https://www.aa.com.tr/en/middle-east/israel-killed-125-palestinians-in-occupied-west-bank-in-2026-health-ministry/4177600",
-   "title": "Israel killed 125 Palestinians in occupied West Bank in 2026: Health Ministry",
+   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1lMm1PN2dtYTR1RXQxcG9PZFVLd2hWNExoNHMwcXJZTkd5RTFTT3NzZFFSU2dFcFBHRWk0d05vbU5XRWI2RkNaUlpURkc2cWdXVms2VEln?oc=5",
+   "title": "‘Disarm Hamas first’: Gaza border residents demand government uphold ultimatum",
+   "publisher": "Ynetnews (via Google News)",
+   "publishedAt": "2027-01-01T02:02:24Z"
+  },
+  {
+   "url": "https://www.aa.com.tr/en/middle-east/gaza-families-plead-for-crossings-to-reopen-as-5-200-sick-children-await-treatment-abroad/4177603",
+   "title": "Gaza families plead for crossings to reopen as 5,200 sick children await treatment abroad",
    "publisher": "Anadolu Agency",
-   "publishedAt": "2027-01-01T00:12:14Z"
+   "publishedAt": "2027-01-01T00:53:39Z"
+  },
+  {
+   "url": "https://www.aljazeera.com/news/2027/1/1/iranian-foreign-minister-says-tehran-ready-for-war-as-us-mulls-next-steps?traffic_source=rss",
+   "title": "Iranian foreign minister says Tehran ‘ready for war’ as US mulls next steps",
+   "publisher": "Al Jazeera English",
+   "publishedAt": "2027-01-01T00:16:17Z"
   },
   {
    "url": "https://www.ukmto.org/recent-incidents?incident=b7882bde-0c42-4301-89b7-e451e0444d7d",
@@ -66,16 +78,10 @@
    "publishedAt": "2027-01-01T00:07:13Z"
   },
   {
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/iran-host-regional-summit-egypt-saudi-arabia-among-expected-attendees",
-   "title": "Iran to host regional summit, with Egypt, Saudi Arabia among expected attendees",
-   "publisher": "Middle East Eye",
-   "publishedAt": "2026-12-31T23:29:15Z"
-  },
-  {
-   "url": "https://maritime-executive.com/article/suez-canal-to-increase-transit-surcharges-in-2027-as-ship-volumes-rise",
-   "title": "Suez Canal to Increase Transit Surcharges in 2027 as Ship Volumes Rise",
-   "publisher": "Maritime Executive",
-   "publishedAt": "2026-12-31T21:21:39Z"
+   "url": "https://gulfnews.com/business/markets/stocks-end-tumultuous-year-on-a-low-note-oil-surges-on-iran-war-fears-1.500801166",
+   "title": "Stocks end tumultuous year on a low note, oil surges on Iran war fears",
+   "publisher": "Gulf News",
+   "publishedAt": "2026-12-31T23:50:15Z"
   }
  ]
 }
