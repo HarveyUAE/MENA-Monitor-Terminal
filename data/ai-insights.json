@@ -1,82 +1,88 @@
 {
  "version": 1,
- "generatedAt": "2027-01-01T18:30:39Z",
- "expiresAt": "2027-01-01T21:30:39Z",
+ "generatedAt": "2027-01-01T20:31:18Z",
+ "expiresAt": "2027-01-01T23:31:18Z",
  "model": "openai/gpt-6-luna",
  "cards": {
   "watch": {
-   "headline": "Iraq’s security integration faces an early test",
+   "headline": "Gaza attacks and Red Sea operations raise de-escalation stakes",
    "what": {
-    "text": "The New Arab reported that Iraq’s Zaidi said four pro-Iran groups committed to disarm; IraqiNews reported that Peshmerga would join the Iraqi Army Day parade for the first time.",
+    "text": "BBC reported medics and witnesses said Israeli attacks killed 18 Palestinians in Gaza; Anadolu reported the Saudi-led coalition said it destroyed an explosives-laden boat in the southern Red Sea.",
     "refs": [
      0,
-     1
+     2
     ]
    },
    "why": {
-    "text": "If disarmament commitments lead to action and the parade signals closer military integration, Baghdad could strengthen the appearance of state control over armed forces.",
+    "text": "If Gaza attacks continue alongside Red Sea security operations, regional de-escalation could become harder and maritime security could remain a policy concern.",
     "refs": [
      0,
-     1
+     2
     ]
    },
    "watch": {
-    "text": "Published details of any disarmament steps and reporting on Peshmerga’s parade participation would test whether the commitments and integration signal translate into action.",
+    "text": "A further UKMTO notice or coalition update on Red Sea activity would test whether maritime security pressure persists.",
     "refs": [
-     0,
-     1
+     2,
+     3
     ]
    }
   },
   "markets": {
-   "headline": "Blockade enforcement and tanker incident keep shipping risks in view",
+   "headline": "Gulf maritime alerts could affect shipping decisions",
    "what": {
-    "text": "Anadolu Agency reported that the US said it redirected 323 vessels and disabled 17 under its Iran blockade in 2026; Yemen Online reported a tanker explosion off Sohar, Oman.",
+    "text": "Shafaq reported an unidentified projectile fell near a tanker off Oman; UKMTO issued an attack alert for the Strait of Hormuz.",
     "refs": [
-     2,
+     1,
      3
     ]
    },
    "why": {
-    "text": "If enforcement and tanker incidents continue to affect shipping, operators could face rerouting or delays, with possible knock-on effects for trade; the reports do not establish a direct link.",
+    "text": "If alerts persist, ship operators could reassess Gulf transit and insurance exposure, potentially adding friction to energy and trade movements.",
     "refs": [
-     2,
+     1,
      3
     ]
    },
    "watch": {
-    "text": "Further tanker-incident notices and any US update on vessels redirected or disabled would test whether shipping disruption persists.",
+    "text": "A further UKMTO notice for the Gulf of Oman or Strait of Hormuz would test whether reported maritime risk continues.",
     "refs": [
-     2,
-     3
+     3,
+     4
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://www.newarab.com/news/iraqs-zaidi-says-four-pro-iran-groups-commit-disarmament",
-   "title": "Iraq's Zaidi says four pro-Iran groups commit to disarmament",
-   "publisher": "The New Arab",
-   "publishedAt": "2027-01-01T18:06:39Z"
+   "url": "https://www.bbc.co.uk/news/articles/cmzxx0gyj8k0o",
+   "title": "Israeli attacks kill 18 Palestinians in Gaza, medics and witnesses say",
+   "publisher": "BBC News",
+   "publishedAt": "2027-01-01T20:09:27Z"
   },
   {
-   "url": "https://www.iraqinews.com/iraq-war/peshmerga-to-join-iraqi-army-day-parade-for-first-time/",
-   "title": "Peshmerga to join Iraqi Army Day parade for first time",
-   "publisher": "IraqiNews",
-   "publishedAt": "2027-01-01T18:06:32Z"
+   "url": "https://shafaq.com/en/World/Unidentified-projectile-falls-near-tanker-off-Oman-coast",
+   "title": "Unidentified projectile falls near tanker off Oman coast",
+   "publisher": "Shafaq News",
+   "publishedAt": "2027-01-01T19:57:14Z"
   },
   {
-   "url": "https://www.aa.com.tr/en/americas/us-says-it-redirected-323-vessels-disabled-17-others-under-naval-blockade-of-iran-in-2026/4178227",
-   "title": "US says it redirected 323 vessels, disabled 17 others under naval blockade of Iran in 2026",
+   "url": "https://www.aa.com.tr/en/middle-east/saudi-led-coalition-says-it-destroyed-houthi-explosives-laden-boat-in-southern-red-sea/4178309",
+   "title": "Saudi-led coalition says it destroyed Houthi explosives-laden boat in southern Red Sea",
    "publisher": "Anadolu Agency",
-   "publishedAt": "2027-01-01T17:15:29Z"
+   "publishedAt": "2027-01-01T19:54:59Z"
   },
   {
-   "url": "https://yemenonline.info/gulf-news/15121",
-   "title": "British Authority: Tanker Reports Explosion off Sohar, Oman",
-   "publisher": "Yemen Online",
-   "publishedAt": "2027-01-01T15:54:31Z"
+   "url": "https://www.ukmto.org/recent-incidents?incident=a536892e-897b-4c81-b10c-9f8317a5f540",
+   "title": "UKMTO #2 · Attack · Strait of Hormuz",
+   "publisher": "UKMTO",
+   "publishedAt": "2027-01-01T19:44:09Z"
+  },
+  {
+   "url": "https://www.ukmto.org/recent-incidents?incident=92689a29-f379-4da5-9095-285a7d1f984a",
+   "title": "UKMTO #1 · Suspicious Activity · Gulf of Oman",
+   "publisher": "UKMTO",
+   "publishedAt": "2027-01-01T18:32:14Z"
   }
  ]
 }
