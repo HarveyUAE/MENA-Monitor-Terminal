@@ -1,5 +1,5 @@
 {
-  "checked": "2027-01-01T20:45:37+00:00",
+  "checked": "2027-01-01T21:45:36+00:00",
   "ok": true,
   "capacityComparison": {
     "through": "2026-12-31",
@@ -7,8 +7,8 @@
     "rows": [
       {
         "before": 162,
-        "after": 208,
-        "change": 28.4
+        "after": 209,
+        "change": 29.0
       },
       {
         "before": 12,
@@ -26,7 +26,7 @@
         "change": -23.9
       }
     ],
-    "gap": 39.6,
+    "gap": 40.3,
     "oilDays": 12
   },
   "crossings": {
@@ -34,13 +34,13 @@
     "url": "https://hormuz.data-tracking.net/",
     "through": "2026-12-31",
     "prior": 162,
-    "current": 208,
-    "checked": "2027-01-01T20:45:37+00:00",
+    "current": 209,
+    "checked": "2027-01-01T21:45:36+00:00",
     "day": {
-      "total": 45,
-      "inbound": 16,
-      "outbound": 29,
-      "to": "2027-01-01T20:31:21+00:00"
+      "total": 41,
+      "inbound": 14,
+      "outbound": 27,
+      "to": "2027-01-01T21:31:23+00:00"
     }
   },
   "oilOut": {
@@ -55,7 +55,7 @@
   },
   "dryCargo": {
     "through": "2026-12-31",
-    "current": 83,
+    "current": 84,
     "tonsIn": 784778,
     "tonsOut": 962902
   },
@@ -242,8 +242,8 @@
   ],
   "strategy": {
     "version": 1,
-    "updated": "2027-01-01T20:31:30Z",
-    "built": "2027-01-01T20:45:39.914026+00:00",
+    "updated": "2027-01-01T21:31:12Z",
+    "built": "2027-01-01T21:45:40.603313+00:00",
     "fresh": true,
     "partial": true,
     "profiles": {
@@ -273,7 +273,7 @@
             "name": "Fleet disruption",
             "idea": "Persistent repair delays could restrict lift even as traffic recovers.",
             "test": "Check downtime and loaded volumes. A rapid return to service weakens this case.",
-            "leads": 3
+            "leads": 4
           },
           {
             "name": "Different vessel mix",
@@ -328,7 +328,7 @@
             "name": "Pressure leads to talks",
             "idea": "Economic strain could encourage concessions.",
             "test": "Look for implemented commitments. Talks alone are insufficient.",
-            "leads": 2
+            "leads": 3
           },
           {
             "name": "Pressure hardens resistance",
@@ -349,7 +349,7 @@
             "question": "Could a breakdown in talks affect transit?",
             "watch": "Compare dated policy changes with departures.",
             "incoming": false,
-            "leads": 8
+            "leads": 10
           }
         ],
         "posts": [
@@ -384,7 +384,7 @@
             "question": "Could water diplomacy affect regional backing?",
             "watch": "Look for changes in documented agreements.",
             "incoming": false,
-            "leads": 7
+            "leads": 6
           }
         ],
         "posts": []
@@ -415,7 +415,7 @@
             "name": "Regional competition",
             "idea": "Nile disputes and port access may shape external involvement.",
             "test": "Look for documented shifts in support after regional agreements. Timing alone is weak evidence.",
-            "leads": 8
+            "leads": 7
           },
           {
             "name": "Domestic dynamics",
