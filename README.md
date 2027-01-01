@@ -204,7 +204,7 @@ To review an updated chapter, check each linked document directly, including per
 
 ## AI drafts
 
-The site uses as little AI as it can. Code collects, sorts and ranks the news, publishers' own words say what happened, and code checks every AI text before it is shown. Two tiers of model do the rest:
+The site uses as little AI as it can. Code collects, sorts and ranks the news, two AI readers settle the matches and severities its rules leave in doubt ([how](docs/SETTLING.md)), publishers' own words say what happened, and code checks every AI text before it is shown. Two tiers of model do the rest:
 
 | Tier | Work | Order tried |
 |---|---|---|

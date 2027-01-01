@@ -29,11 +29,11 @@ def reports(day):
             for i, row in enumerate(day["reports"], 1)]
 
 
-def agreement(day):
+def agreement(day, matches=None):
     """How many stories hold a report of another event, how many reports those are, how many events sit on more than one card, and how many
     reports sit outside their event's main card."""
     rows, loose = reports(day), {frozenset(pair) for pair in day["loose"]}
-    f.enrich(rows, max(f.to_utc(row["t"]) for row in rows))
+    f.enrich(rows, max(f.to_utc(row["t"]) for row in rows), matches=matches)
     rows = [row for row in rows if not row["title"].startswith("UKMTO #")]       # notices follow their own numbering
     stories, events = {}, {}
     for row in rows:

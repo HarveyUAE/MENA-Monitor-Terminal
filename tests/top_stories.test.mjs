@@ -59,6 +59,11 @@ test("a repeat cannot renew Today or crowd out a fresh story below the table lim
   assert.equal(rows[0].last, at(4));
 });
 
+test("words that several newsrooms report qualify at severity 2, and other stories there do not", () => {
+  const rows = pick([event("talk","Trump weighs new strikes on Iran",1,{severity:2,prominent:true}), event("minor","Minister visits Muscat",1,{severity:2})]);
+  assert.equal(rows.map(r=>r.id).join(), "talk");
+});
+
 test("lead balance requires a close, confirmed outcome and protects urgent first reports", () => {
   const {balanceLeads} = site.MenaEvents;
   const base = event("c", "Another incident", 4, {score:10});

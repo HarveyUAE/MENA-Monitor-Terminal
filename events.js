@@ -6,7 +6,7 @@
  * Inputs: window.menaSiteJson (shared cached fetch, falls back to fetch), "mena:feed-updated" {items,events},
  *   "mena:watchlist", localStorage menaWatchlist.v1 (read only), window.MenaBriefings.wireHref (optional deep link).
  * Outputs: window.MenaEvents supplies ranked events and briefing links. "mena:event-select" carries an expanded event.
- * Severity is rule-based on the headline (see severity_of in fetch_feeds.py). It is not an analyst judgement. */
+ * Severity comes from rules and two AI readers (docs/SETTLING.md). It is not an analyst judgement. */
 (() => {
   "use strict";
   const MOUNT_ID = "todayEvents";
@@ -153,7 +153,7 @@
     return at <= now && now - at < 36 * 3600e3;
   }
   function todayRows(feed, limit, now = Date.now()) {
-    const eligible = row => row.digestEligible !== false && Number(row.severity) >= 3 && currentDevelopment(row, now);
+    const eligible = row => row.digestEligible !== false && (Number(row.severity) >= 3 || row.prominent === true) && currentDevelopment(row, now);
     const recent = rowsFrom(feed, eligible, now).rows;
     const distinct = distinctRows(freshLead(gulfFirst(recent), now), limit * 2, { incidents: true });
     return balanceLeads(distinct, limit, now);
