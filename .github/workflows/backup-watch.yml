@@ -1,0 +1,47 @@
+name: Backup watch
+
+# GitHub runs its own timers only a few times a day, so backup-schedule.yml alone can take hours to see that the Worker has stopped.
+# Every headline run that the Worker starts therefore leaves one check behind. It waits for 17 minutes, until two minutes after the
+# Worker should have started the next run, and if that did not happen it starts the backup. So the last run before the Worker stops
+# is the one that starts the backup.
+# The wait is the wait timer of the "backup-watch" environment (Settings > Environments), which holds the job without a runner.
+# Without that timer the check runs at once and proves nothing, so the run says so.
+on:
+  workflow_run:
+    workflows: [Refresh headlines]
+    types: [requested]
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  check:
+    # A run that GitHub's own timer starts says nothing about the Worker, and runs the backup starts set nothing off.
+    if: github.event.workflow_run.event == 'workflow_dispatch'
+    environment:
+      name: backup-watch
+      deployment: false   # the site is not deployed here; the wait timer applies all the same
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        continue-on-error: true   # without the files the next step starts the backup, which asks for itself
+        with:
+          ref: main
+      - name: Start the backup unless the Worker started the next run
+        env:
+          CHECK_WORKER: https://mena-desk.mena-terminal.workers.dev
+          GH_TOKEN: ${{ github.token }}
+          STARTED: ${{ github.event.workflow_run.created_at }}
+        run: |
+          waited=$(( ($(date -u +%s) - $(date -u -d "$STARTED" +%s)) / 60 ))
+          echo "$waited minutes after the headline run."
+          if [ "$waited" -lt 16 ]; then echo "::warning title=No wait timer::Set a wait timer of 17 minutes on the backup-watch environment, or this check cannot see a missed run."; fi
+          if python3 scripts/check_staleness.py --worker; then exit 0; fi
+          # Anything but a clear yes starts the backup. It asks the Worker again and stops if all is well.
+          for wait in 10 30 0; do
+            if gh workflow run backup-schedule.yml --repo "$GITHUB_REPOSITORY" --ref main; then exit 0; fi
+            sleep "$wait"
+          done
+          exit 1

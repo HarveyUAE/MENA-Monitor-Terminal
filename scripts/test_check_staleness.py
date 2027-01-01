@@ -277,12 +277,16 @@ def test_every_limit_catches_a_dead_collector(tmp_path, monkeypatch, capsys):
 def test_the_worker_is_checked_for_stopped_refreshes(monkeypatch):
     fresh = {"at": stamp(timedelta(minutes=10)), "failed": 0, "total": 4}
 
-    def checks(aircraft=(200, {"ac": []}), **health):
+    def checks(aircraft=(200, {"ac": []}), limit=cs.WORKER_LIMIT, **health):
         replies = {"/health": (200, {"refresh": True, "lastDispatch": fresh, **health}), "/adsb/mil": aircraft}
         monkeypatch.setattr(cs, "worker_answer", lambda url: replies[url.removeprefix("https://w.example")])
-        return cs.worker_checks("https://w.example", NOW)
+        return cs.worker_checks("https://w.example", NOW, limit)
     assert checks() == ([], [])
     assert "limit 50 minutes" in checks(lastDispatch={**fresh, "at": stamp(timedelta(hours=2))})[0][0]
+    # One missed start is enough for the backup, but not for an alert.
+    late = {**fresh, "at": stamp(timedelta(minutes=17))}
+    assert checks(lastDispatch=late)[0] == [] and "limit 16 minutes" in checks(lastDispatch=late, limit=cs.ONE_START)[0][0]
+    assert checks(lastDispatch={**fresh, "at": stamp(timedelta(minutes=15, seconds=10))}, limit=cs.ONE_START)[0] == []
     assert "unknown time" in checks(lastDispatch=None)[0][0]
     assert "expired" in checks(lastDispatch={**fresh, "failed": 4})[0][0]
     assert checks(lastDispatch={**fresh, "failed": 1})[0] == []        # one refused job is not an outage

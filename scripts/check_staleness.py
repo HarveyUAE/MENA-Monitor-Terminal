@@ -306,9 +306,13 @@ def worker_answer(url):
     return status, None
 
 
-def worker_checks(base, now):
-    """(problems, notices) for the live Worker. It starts this check as well as the refreshes, so a run that GitHub's own
-    schedule starts is the one that finds the Worker stopped or its GitHub token expired."""
+WORKER_LIMIT = timedelta(minutes=50)   # three missed starts, for the alert
+ONE_START = timedelta(minutes=16)      # one missed start, for the backup: starting a job twice does no harm
+
+
+def worker_checks(base, now, limit=WORKER_LIMIT):
+    """(problems, notices) for the live Worker. It starts this check as well as the refreshes, so it is the backup, or a run that
+    GitHub's own schedule starts, that finds the Worker stopped or its GitHub token expired."""
     status, health = worker_answer(base + "/health")
     if not isinstance(health, dict):
         return [f"Worker /health does not answer (status {status}): live headlines and the refresh schedule may be down"], []
@@ -317,8 +321,8 @@ def worker_checks(base, now):
     started = parse_time(last.get("at"), now)
     if not health.get("refresh"):
         problems.append("Worker has no GitHub token, so it cannot start the refresh jobs")
-    elif not started or now - started > timedelta(minutes=50):
-        problems.append(f"Worker last started the refresh jobs at {last.get('at') or 'an unknown time'} (limit 50 minutes)")
+    elif not started or now - started > limit:
+        problems.append(f"Worker last started the refresh jobs at {last.get('at') or 'an unknown time'} (limit {limit // timedelta(minutes=1)} minutes)")
     elif last.get("failed") and last.get("failed") == last.get("total"):
         problems.append("Worker could not start any refresh job on its last run: its GitHub token may have expired")
     # The map loses two layers, but nothing published is wrong, so this is a notice and not an incident.
@@ -532,7 +536,7 @@ def alert(report, previous, now):
 
 if __name__ == "__main__":
     if sys.argv[1:] == ["--worker"]:   # exit 3 when the Worker does not start the refresh jobs; anything else is not an answer
-        found, _ = worker_checks(os.environ["CHECK_WORKER"].rstrip("/"), datetime.now(timezone.utc))
+        found, _ = worker_checks(os.environ["CHECK_WORKER"].rstrip("/"), datetime.now(timezone.utc), ONE_START)
         print("\n".join(found) or "The Worker starts the refresh jobs.")
         sys.exit(3 if found else 0)
     if sys.argv[1:2] == ["--alert"]:   # exit 1 when this run should fail
