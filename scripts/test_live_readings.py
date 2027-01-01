@@ -46,6 +46,8 @@ def test_the_tile_and_the_rule_share_one_unit():
     l.refresh(doc, archive(("UKMTO #281 · Attack · Gulf of Oman", 1)), READ, {}, NOW)
     assert (old["value"], old["unit"], old["spark"]) == ("1", l.UNIT, [["2026-12-30", 1]])
     assert [r["id"] for r in doc["cols"]["alerts"][0][1]["rules"]] == ["strikes20", "mine"]
+    rule = doc["cols"]["alerts"][0][1]["rules"][0]
+    assert rule["value"] == 40 and all("40" in rule[key] for key in ("label", "meaning"))
     l.refresh(doc, archive(("UKMTO #281 · Attack · Gulf of Oman", 1), ("UKMTO #282 · Attack · Gulf of Oman", 0)), READ, {}, NOW + timedelta(hours=1))
     assert old["spark"] == [["2026-12-30", 2]]
 
