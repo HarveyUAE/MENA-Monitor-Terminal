@@ -156,22 +156,22 @@ def edition(*rows):
     return rows
 
 
-NEAR = (row(1, "Drone strike hits fuel depot in Port Sudan, army says", summary="A drone hit a fuel depot in Port Sudan on Friday."),
-        row(2, "Fuel storage burns in Port Sudan after night attack", "AFP", 12, summary="A fire broke out at the harbour."))
+NEAR = (row(1, "Israel approves thousands of new settlement homes, as Eisenkot signals continuity"),
+        row(2, "Eisenkot government approves settlement units in the occupied West Bank", "AFP", 12))
 
 
 def test_only_matches_near_the_line_are_in_doubt_and_each_once():
-    rows = edition(*NEAR, row(3, "Central Bank of Egypt holds interest rates", "Zawya"), row(4, "UKMTO #290 · Attack · Port Sudan", "UKMTO"))
+    rows = edition(*NEAR, row(3, "Central Bank of Egypt holds interest rates", "Zawya"), row(4, "UKMTO #290 · Attack · Gulf of Oman", "UKMTO"))
     found = settle_stories.doubts(rows, {})
     assert [doubt["ask"] for doubt in found] == ["join"]
     for doubt in found:
-        assert not {"Central Bank of Egypt holds interest rates", "UKMTO #290 · Attack · Port Sudan"} & {r["title"] for r in doubt["a"] + doubt["b"]}
+        assert not {"Central Bank of Egypt holds interest rates", "UKMTO #290 · Attack · Gulf of Oman"} & {r["title"] for r in doubt["a"] + doubt["b"]}
     assert settle_stories.doubts(rows, {doubt["key"]: {"verdict": "open"} for doubt in found}) == []
 
 
 def test_what_the_readers_see_holds_no_verdict_of_the_rules():
     text = settle_stories.pair([NEAR[0]], [NEAR[1]])
-    assert text.startswith("STORY A\n- 2027-01-01 09:00 UTC, Reuters: Drone strike") and "STORY B\n- 2027-01-01 12:00 UTC, AFP: Fuel storage" in text
+    assert text.startswith("STORY A\n- 2027-01-01 09:00 UTC, Reuters: Israel approves") and "STORY B\n- 2027-01-01 12:00 UTC, AFP: Eisenkot government" in text
     assert "score" not in text and "severity" not in text.lower()
 
 

@@ -24,23 +24,24 @@ ABOUT = "Which row of the severity table two AI readers chose for each story. No
 QUESTIONS = 60          # new ones in one run
 DAILY_USD = .08
 ROWS = {
-    "routine": "Everyday news with no effect on security, politics or trade: culture, sport, weather, tourism, local services.",
-    "words": "Words without action: a statement, threat, warning, fear, forecast, denial, appeal, condemnation, plan still under discussion, visit, "
-             "meeting, phone call or talks. Also when the words are about an attack that may come, or about one that is over.",
-    "business": "Business, market, price, trade, company, project or aid news.",
-    "comment": "Comment, analysis, interview, feature, podcast, look back, anniversary, year's total, or a round-up of several subjects.",
+    "routine": "Everyday news with no effect on security, politics or trade: culture, sport, weather, tourism, local services, an ordinary court case.",
+    "words": "Words without action: a statement, accusation, threat, warning, fear, forecast, denial, appeal, condemnation, finding of an inquiry, plan "
+             "still under discussion, visit, delegation, meeting, phone call or talks, or weapons put on show. Also when the words are about an attack that "
+             "may come, or about one that is over.",
+    "business": "Business, market, price, trade, shipping, company, project or aid news, also when attacks are the reason for it.",
+    "comment": "Comment, analysis, interview, feature, podcast, look back, anniversary, or a round-up of several subjects.",
     "accident": "An accident or ordinary crime, such as a bus crash, a fire or a murder, however many die.",
-    "step": "A step that was taken or an act that took place: sanctions, a ban or suspension, an arrest or detention, a kidnapping, a protest, a vote, "
-            "a court ruling, a deployment, an interest rate or credit rating decision, an order to leave or to take shelter.",
+    "step": "One of these, when it took place: sanctions, a ban or suspension, an arrest or detention, a kidnapping, a protest, a strike by workers, a vote, "
+            "a deployment of troops, an interest rate or credit rating decision, an order to leave or to take shelter. Any other step is words or business.",
     "disaster": "A flood, earthquake, storm or epidemic, however many die.",
     "violence": "An attack, strike, clash or shooting that took place and killed fewer than ten people, or for which no number of dead is given, and that "
-                "fits no row below.",
+                "fits no row below. Also a running total of the dead since a war or a government began, however high.",
     "violence_10": "An attack, strike or clash that killed 10 to 49 people.",
     "violence_50": "An attack, strike or clash that killed 50 people or more.",
     "key_target": "An attack that took place, or was intercepted, on a ship, an energy site, a port, an airport, a base, an embassy or a hospital, or on "
                   "Saudi Arabia, the UAE, Qatar, Kuwait, Bahrain or Oman. Later reports about the crew, the damage or the claim of that attack count too.",
-    "grave_step": "Sea mines laid or struck, a seized ship, an execution carried out, a blockade, a state of emergency, a closed port, airspace or border, "
-                  "a ceasefire violation, or a currency devaluation.",
+    "grave_step": "Sea mines laid or struck, a seized ship, an execution carried out, a blockade of a country or port, a state of emergency, a closed port, "
+                  "airspace or border, a ceasefire violation, or a currency devaluation.",
     "critical": "War declared, an invasion begun, a coup, a national leader assassinated, a ceasefire ended, or the Strait of Hormuz closed.",
 }
 HOW = ("Judge the event that the first headline reports, from what the reports say happened. What is only mentioned as background, such as fears of a "
