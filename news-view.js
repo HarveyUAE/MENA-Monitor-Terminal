@@ -79,7 +79,7 @@
       const shown = headline && state.triage === "signal" ? "all" : state.triage;
       $("nTriage").querySelectorAll("[data-triage]").forEach(b => {
         b.setAttribute("aria-pressed", String(b.dataset.triage === shown));
-        if (b.dataset.triage === "signal") { b.disabled = headline; b.title = headline ? "Signal applies to Stories. The Wire lists every story." : "Severity 3 and up includes unverified claims. Severity 2 requires two independent reporting origins."; }
+        if (b.dataset.triage === "signal") { b.disabled = headline; b.title = headline ? "Signal applies to Stories. The Wire lists every story." : "Signal includes serious reports and recent decisions. Check the evidence label on each story."; }
       });
       $("nGulf").checked = state.exp === "gulf";
       $("nEnergy").checked = state.lens === "energy";
@@ -306,7 +306,7 @@
       }
       return index;
     }
-    function relatedLinks(c, index) {
+    function relatedLinks(c, index, variant) {
       function render(other) {
         const m = env.relatedModel(other);
         const source = m.outlets.join(" · ") || m.lead;
@@ -328,6 +328,12 @@
       }
       const links = (c.related || []).filter(other=>!incident?.link.keys.includes(other.lead.eventKey));
       if (links.length) html += `<details class="related-reports"><summary>${links.length} related ${links.length === 1 ? "story" : "stories"}</summary>${links.map(render).join("")}</details>`;
+      if (state.triage === "signal" && !headline && c.ranked) {
+        const why = window.MenaStorylines?.editorial?.(c);
+        const disputed = /disputed|contested|conflicting/.test(c.ranked.evidence?.status || "");
+        if (disputed) html += '<span class="mute" style="font-size:14px">Accounts differ. Check the original reports.</span>';
+        if (variant === "lead" && why && !disputed) html += '<span class="mute" style="font-size:14px">' + esc(why) + '</span>';
+      }
       return html;
     }
 
@@ -349,23 +355,23 @@
       lastModel = model;
       const note = saved ? "Saved stories · Your bookmarks in this browser" :
         live ? "Every story by latest update" :
-        model.signalOn ? "Priority stories grouped by theme" :
+        model.signalOn ? "Top developments and latest decisions" :
         "All matching stories";
       if ($("newsModeNote").textContent !== note) $("newsModeNote").textContent = note;
       const incidents = incidentIndex();
       // One line of context serves one story: the second of two leads on Hormuz does not repeat the first one's figure.
       const leadCards = rows => { const said = new Set(); return rows.map(c => { const id = c.ranked?.note?.id, again = id && said.has(id); said.add(id); return card(c, "lead", null, again); }).join(""); };
       // A row does not name its theatre again under a heading that has just named it.
-      const card = (c, variant, g, again) => env.card(c, variant, {context: !again, cls: g && g.storyline.name.includes(env.theatreName(model.eventTheatre(c))) ? "sc-home" : "", detail: c.kept ? keptNote(c) : relatedLinks(c, incidents)});
+      const card = (c, variant, g, again) => env.card(c, variant, {context: !again, cls: g && g.storyline.name.includes(env.theatreName(model.eventTheatre(c))) ? "sc-home" : "", detail: c.kept ? keptNote(c) : relatedLinks(c, incidents, variant)});
       showTitle(model, live, saved);
       $("newsCount").textContent = model.count.text;
       $("newsCount").title = model.count.title;
-      const { cl, shown, groups, leadRows } = model;
+      const { cl, shown, groups, leadRows, nextRows = [] } = model;
       const moreRow = shown.length < cl.length ? `<li class="more-row"><button class="btn sm" id="newsMore" type="button">Show ${Math.min(pageSize(), cl.length - shown.length)} more</button><span class="mute">${shown.length} of ${cl.length} stories shown</span></li>` : "";
       bindPanelDigest(live ? [] : groups ? leadRows : shown);
       $("summarizePanel").hidden = live;
       const slBody = g => {
-        const remaining = g.events.filter(event => !leadRows.includes(event));
+        const remaining = g.events.filter(event => !leadRows.includes(event) && !nextRows.includes(event));
         if (!remaining.length) return "";
         const rows = slOpen.has(g.storyline.id) || remaining.length === SL_SHOWN + 1 ? remaining : remaining.slice(0, SL_SHOWN), rest = remaining.length - rows.length;
         return `<li class="sl-head" data-storyline="${esc(g.storyline.id)}"><h3>${esc(g.storyline.name)}</h3><span class="mute">${remaining.length}</span><span class="mute sl-unread" data-sl-unread="${esc(g.storyline.id)}">${unreadNote(remaining)}</span></li>`
@@ -374,7 +380,16 @@
       const lead = leadRows.length ? `<li class="sl-head"><h3>Top developments</h3><span class="mute sl-unread" data-sl-unread="lead">${unreadNote(leadRows)}</span></li>${leadCards(leadRows)}` : "";
       const publicRow = model.withPublicRow ? '<li id="newsPublic" hidden></li>' : "";
       let body;
-      if (groups) body = lead + groups.map(slBody).join("") + publicRow;
+      if (groups) {
+        const more = nextRows.length ? '<li class="sl-head"><h3>Also developing</h3></li>' + nextRows.map(c => card(c, "row")).join("") : "";
+        const queries = leadRows.map(c => {
+          const terms = (c.lead.title || "").match(/[\p{L}]{4,}/gu)?.filter(t => !/^(says|said|after|with|from|into|over|that|amid|their|report|more|reports|against|while|under|about)$/i.test(t)).slice(0,3).join(" ");
+          return terms && terms.length <= 100 ? '<button type="button" class="sc-act-btn" data-archive-query="' + esc(terms) + '">'+esc(terms)+'</button>' : "";
+        }).join(" ");
+        const history = queries && env.askWorker() && !env.getFeed()?.curatedOnly
+          ? '<li class="sl-more"><details class="related-reports"><summary>Earlier coverage · Search seven days</summary><p>Search by headline keywords. Results may include other events.</p>' + queries + '</details></li>' : "";
+        body = lead + history + more + groups.map(slBody).join("") + publicRow;
+      }
       else if (saved) {
         const first = shown.findIndex(c => c.kept);
         body = shown.map((c, i) => (i === first ? `<li class="sc-divider" role="separator"><span>No longer on the wire</span></li>` : "") + card(c, live ? "wire" : "row")).join("") + moreRow;
@@ -493,7 +508,7 @@
       regionMenu(lastModel.theatreRows, lastModel.eventTheatre);
       if (lastModel.groups) for (const g of lastModel.groups) {
         const el = feed.querySelector(`[data-sl-unread="${CSS.escape(g.storyline.id)}"]`);
-        const remaining = lastModel.leadRows ? g.events.filter(event => !lastModel.leadRows.includes(event)) : g.events;
+        const remaining = lastModel.leadRows ? g.events.filter(event => !lastModel.leadRows.includes(event) && !lastModel.nextRows?.includes(event)) : g.events;
         if (el) el.textContent = unreadNote(remaining);
       }
       const lead = feed.querySelector('[data-sl-unread="lead"]');
@@ -587,6 +602,11 @@
       if (feed.getBoundingClientRect().top < 50) feed.scrollIntoView({ block: "start" });
     });
     feed.addEventListener("click", e => {
+      const historyButton = e.target.closest("[data-archive-query]");
+      if (historyButton) {
+        if (env.askWorker() && !env.getFeed()?.curatedOnly) env.searchHistory(historyButton.dataset.archiveQuery);
+        return;
+      }
       const act = e.target.closest("[data-empty-act]");
       if (!act) return;
       if (act.dataset.emptyAct === "triage-all") apply({ triage: "all" });
