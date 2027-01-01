@@ -55,7 +55,7 @@ try {
     assert.ok(await lists.getByText('Old entry').isHidden(), 'edits wait behind a tap');
     await lists.getByText('Show edits to older entries (9 names)').click();
     const stale = await lists.locator('.official-stale').innerText();
-    assert.match(stale, /UK list last read \d+ \w+\.[^]*OFAC SDN list: 12 removals are being confirmed/);
+    assert.match(stale, /UK list last read \d+ \w+(?: \d{4})?\.[^]*OFAC SDN list: 12 removals are being confirmed/);
     assert.match((await lists.locator('.official-how').textContent()), /names that a law adds and ties to this region\. EU removals are not covered/);
     assert.match(stale, /One recent EU law could not be read: the situation in Guatemala\./);
     assert.match(await nav.locator('summary').first().innerText(), /Mine reported[^]*Gulf and Hormuz · Security/, 'a notice in capitals reads as a sentence');
