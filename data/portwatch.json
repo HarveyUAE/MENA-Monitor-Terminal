@@ -1,5 +1,5 @@
 {
-  "checked": "2027-01-01T09:45:39+00:00",
+  "checked": "2027-01-01T10:45:53+00:00",
   "ok": true,
   "capacityComparison": {
     "through": "2026-12-31",
@@ -35,12 +35,12 @@
     "through": "2026-12-31",
     "prior": 162,
     "current": 207,
-    "checked": "2027-01-01T09:45:39+00:00",
+    "checked": "2027-01-01T10:45:53+00:00",
     "day": {
-      "total": 59,
+      "total": 61,
       "inbound": 43,
-      "outbound": 16,
-      "to": "2027-01-01T09:31:25+00:00"
+      "outbound": 18,
+      "to": "2027-01-01T10:31:24+00:00"
     }
   },
   "oilOut": {
@@ -71,7 +71,7 @@
         "flag": "MH",
         "barrels": 1093270,
         "left": "2026-12-31",
-        "to": "AE FJR"
+        "to": "AE KLF"
       },
       {
         "name": "PLATA CARRIER",
@@ -99,7 +99,7 @@
         "flag": "PK",
         "barrels": 765915,
         "left": "2026-12-26",
-        "to": "KARACHI PAKISTAN"
+        "to": "FUJAIRAH UAE"
       },
       {
         "name": "SESTREA",
@@ -242,8 +242,8 @@
   ],
   "strategy": {
     "version": 1,
-    "updated": "2027-01-01T09:30:56Z",
-    "built": "2027-01-01T09:45:43.146571+00:00",
+    "updated": "2027-01-01T10:31:26Z",
+    "built": "2027-01-01T10:45:55.338050+00:00",
     "fresh": true,
     "partial": true,
     "profiles": {
@@ -328,7 +328,7 @@
             "name": "Pressure leads to talks",
             "idea": "Economic strain could encourage concessions.",
             "test": "Look for implemented commitments. Talks alone are insufficient.",
-            "leads": 1
+            "leads": 2
           },
           {
             "name": "Pressure hardens resistance",
@@ -451,7 +451,6 @@
     "record": {
       "url": "https://www.ukmto.org/-/media/ukmto/products/update-127-jmic-advisory-31-dec.pdf?rev=b0f6f546dbb547918393696e5a1ca8dc",
       "credits": {
-        "Mehr News": true,
         "The Defense Post": true,
         "Middle East Eye": false
       }
