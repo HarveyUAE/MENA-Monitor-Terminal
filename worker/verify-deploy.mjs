@@ -18,10 +18,11 @@ async function get(path) {
 }
 
 async function verifyDrill() {
-  const result = await fetch(new URL("/health", WORKER_URL), {headers: {Origin: SITE_ORIGIN}, signal: AbortSignal.timeout(12000)});
+  const result = await fetch(new URL("/health", WORKER_URL), {signal: AbortSignal.timeout(12000)});   // no Origin: as the checks ask
   const health = await result.json();
   assert.equal(result.status, 503, "/health during a drill");
   assert.deepEqual([health.paused, health.until, health.revision], [true, PAUSE_UNTIL, BUILD_REVISION]);
+  await get("/wire");   // readers keep the headlines
   console.log(`Paused until ${PAUSE_UNTIL}. It ends by itself then.`);
 }
 

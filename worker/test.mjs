@@ -48,15 +48,18 @@ test("a drill stops the refresh jobs and /health until its time, and then ends b
     return calls.length;
   };
   assert.equal(await tick(0), 0);
-  const down = await get("/health", drill);
+  const ask = (path, e, init) => worker.fetch(new Request("https://w.example" + path, init), e, ctx);   // as the checks ask, with no page behind it
+  const down = await ask("/health", drill);
   assert.equal(down.status, 503);
+  assert.equal((await get("/health", drill)).status, 200, "a page still learns which map layers there are");
+  assert.notEqual((await get("/adsb/mil", drill)).status, 503, "readers keep the other routes");
   assert.deepEqual(await down.json(), {ok: false, paused: true, until: "2026-12-13T12:30:00Z", revision: "r"});
   assert.equal(await tick(15), 0);
   assert.ok(await tick(30) > 0, "back on the quarter hour it ends");
-  assert.equal((await get("/health", drill)).status, 200);
+  assert.equal((await ask("/health", drill)).status, 200);
   for (const PAUSE_UNTIL of ["none", "", "2026-12-14T12:00:00Z"]) {
     assert.ok(await tick(0, {...drill, PAUSE_UNTIL}) > 0, PAUSE_UNTIL);
-    assert.equal((await get("/health", {...drill, PAUSE_UNTIL})).status, 200, PAUSE_UNTIL);
+    assert.equal((await ask("/health", {...drill, PAUSE_UNTIL})).status, 200, PAUSE_UNTIL);
   }
 });
 

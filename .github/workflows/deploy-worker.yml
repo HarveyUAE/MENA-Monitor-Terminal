@@ -15,7 +15,7 @@ on:
   workflow_dispatch:
     inputs:
       pause_minutes:
-        description: "Test the backup schedule: how many minutes the worker starts no refresh job and reports itself down (1 to 30). It ends by itself. Leave at 0 for an ordinary deploy, which also ends a test early."
+        description: "Test the backup schedule: how many minutes the worker starts no refresh job and reports itself down (1 to 30). It ends by itself on the last quarter hour in that time. Leave at 0 for an ordinary deploy, which also ends a test early."
         type: number
         default: 0
 
@@ -58,11 +58,18 @@ jobs:
       - name: Set how long a test of the backup lasts
         env:
           MINUTES: ${{ inputs.pause_minutes || 0 }}
+          ATTEMPT: ${{ github.run_attempt }}   # running a failed deploy again must not start another test
         run: |
           until=none
+          if [ "$ATTEMPT" -gt 1 ]; then MINUTES=0; fi
           case "$MINUTES" in
             0) ;;
-            [1-9]|[12][0-9]|30) until=$(date -u -d "+$MINUTES minutes" +%Y-%m-%dT%H:%M:%SZ); echo "::warning title=Backup test::The worker starts no refresh job until $until." ;;
+            [1-9]|[12][0-9]|30)
+              # It ends on a quarter of an hour, when the worker starts its jobs, so the jobs are back within the minutes given.
+              end=$(( ($(date +%s) + MINUTES * 60) / 900 * 900 ))
+              if [ "$end" -le $(( $(date +%s) + 120 )) ]; then echo "::error::No quarter hour falls in the next $MINUTES minutes. Start just after one."; exit 1; fi
+              until=$(date -u -d "@$end" +%Y-%m-%dT%H:%M:%SZ)
+              echo "::warning title=Backup test::The worker starts no refresh job before $until." ;;
             *) echo "::error::pause_minutes must be a whole number from 0 to 30."; exit 1 ;;
           esac
           echo "PAUSE_UNTIL=$until" >> "$GITHUB_ENV"
