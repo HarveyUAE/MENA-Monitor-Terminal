@@ -1,10 +1,77 @@
 {
- "generated": "2027-01-01T16:16:09Z",
+ "generated": "2027-01-01T16:31:17Z",
  "alerts": [
+  {
+   "key": "6bcbe59509",
+   "eventId": "6bcbe59509",
+   "title": "Houthi Offensive on Taiz Meets Fierce Resistance and Counterstrikes",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "YE"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Asharq Al-Awsat"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2027-01-01T16:27:41Z",
+   "updated": "2027-01-01T16:27:41Z",
+   "url": "https://english.aawsat.com/node/5359257"
+  },
+  {
+   "key": "22b5f21dfb",
+   "eventId": "22b5f21dfb",
+   "title": "Kushner hails first year without Gaza rockets crossing into Israel in over 25 years",
+   "theatre": "levant",
+   "tag": "Politics",
+   "countries": [
+    "AE",
+    "IL",
+    "PS",
+    "US"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Jerusalem Post"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2027-01-01T16:23:41Z",
+   "updated": "2027-01-01T16:23:41Z",
+   "url": "https://www.jpost.com/middle-east/article-920056"
+  },
   {
    "key": "e3acad39bb",
    "eventId": "e3acad39bb",
-   "title": "Israeli strikes in Gaza kill at least 18 Palestinians",
+   "title": "Israeli attacks kill 18 Palestinians in Gaza, medics and witnesses say",
    "theatre": "levant",
    "tag": "Conflict",
    "countries": [
@@ -13,7 +80,7 @@
    ],
    "severity": 4,
    "evidence": {
-    "status": "confirmed",
+    "status": "attributed",
     "newsrooms": 22,
     "partisanOnly": false,
     "official": false,
@@ -23,6 +90,7 @@
     ],
     "outlets": 25,
     "origins": 2,
+    "speaker": "medics and witnesses",
     "independentCount": 22,
     "provenance": true,
     "tolls": [
@@ -33,7 +101,7 @@
        "Reuters",
        "Arab News"
       ],
-      "more": 3
+      "more": 4
      },
      {
       "deaths": 15,
@@ -49,55 +117,19 @@
       "by": [
        "AP News",
        "The New York Times",
-       "BBC News"
-      ],
-      "more": 1
+       "DW"
+      ]
      }
     ],
     "contestChecked": true,
-    "label": "Corroborated by 22 newsrooms"
+    "label": "Attributed to medics and witnesses, not independently confirmed"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2027-01-01T07:34:53Z",
-   "updated": "2027-01-01T16:15:03Z",
-   "url": "https://english.aawsat.com/node/5359120"
-  },
-  {
-   "key": "8655a38334",
-   "eventId": "8655a38334",
-   "title": "Bahrain welcomes success of UAE-US mediation efforts in completing new prisoner exchange between Russia and Ukraine",
-   "theatre": "gulf",
-   "tag": "Negotiations",
-   "countries": [
-    "AE",
-    "BH",
-    "RU",
-    "UA",
-    "US"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "State media only",
-    "contestChecked": true,
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2027-01-01T16:14:50Z",
-   "updated": "2027-01-01T16:14:50Z",
-   "url": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxPb0hEbkxpbmJnbHhhbHlLbEVEbXhUVVBVT0dYRWx5bkRQbFk1a2xYUVd0OWdwXzhkNS1aRVlaSXc3bXUxV3F6TW5xMnF3djNpX19ia3lFTXdOaDRDTU5acFJxY3lkaDl3XzdVa1ZEQzB4SEdmay0zSzRyUXlvUl9FWkZ5VGZlc2wyTmpMVk50NERwU1pjZ0V2MEQ1X2RwMGR5ZGZmS0pHbFNIbnQ3UmVRUnVJU3p5enFTdlRDWjkteVZhOERzdHBvNHVFNkFCT1Rzblo4R1U4V19Yd3pwbVlLV19EaU5wU3ZBVjJUWXR1OEN1UVprNG4xRGcwZHRaSlpINUxySVpLV0wtYlE?oc=5"
+   "updated": "2027-01-01T16:22:45Z",
+   "url": "https://www.bbc.co.uk/news/articles/cmzxx0gyj8k0o?at_medium=RSS&at_campaign=rss"
   },
   {
    "key": "821951cd36",
@@ -269,39 +301,6 @@
    "url": "https://shafaq.com/en/World/Projectile-hits-tanker-off-Oman-s-Sohar-UKMTO-says"
   },
   {
-   "key": "e69bcfbf37",
-   "eventId": "a4d1fec721",
-   "title": "UN force says begins ‘orderly’ withdrawal from Lebanon",
-   "theatre": "lebanon",
-   "tag": "Politics",
-   "countries": [
-    "LB"
-   ],
-   "severity": 1,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Arab News"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "speaker": "UN force",
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2027-01-01T14:46:08Z",
-   "updated": "2027-01-01T15:47:41Z",
-   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPcEZDZGM4dnBGTlJ5QWhjREluLWIzQ3NTU25qTlY4Rmc2Z0NtNEdBMlFZNnFuWXpwY0NDbUptUG81VW11VHNpSnR0c2RET2x5M3NZd3RTbWxxbHNRYUNBWW9ZNzVMekoxakh1NzBQNkNNcUxrSmpiYzJ4UmNjQTBGODlOMHhWb0lkNllKRFVyWHBzZG42YmlYMWRobGNtdw?oc=5"
-  },
-  {
    "key": "d93f6de587",
    "eventId": "d93f6de587",
    "title": "New Year Storms Lash CA, Trump Won't Rule Out Iran Strikes, More",
@@ -333,71 +332,6 @@
    "first": "2027-01-01T15:02:04Z",
    "updated": "2027-01-01T15:02:04Z",
    "url": "https://www.bloomberg.com/news/audio/2027-01-01/new-year-storms-lash-ca-trump-won-t-rule-out-iran-strikes-more-myd4fshw"
-  },
-  {
-   "key": "76379c19cc",
-   "eventId": "76379c19cc",
-   "title": "Israeli forces target the vehicle of Gaza's Deir al-Balah Mayor Khalil",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 1,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al Arabiya English"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2027-01-01T14:16:53Z",
-   "updated": "2027-01-01T14:59:27Z",
-   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPaEtZRzhQeURDaEV5YW9WUlg1TW5IREhwa1V5NHdRdFpzVTd4blRiekZ2eUtrNnBhd1FBa1FtX2dVTTNYRHFUTGw3UDZzZFdUdnJhT0RrRWR1UHI3UFJkV09KSm1MbnNDckwwb2dPMmxIOTRRRmhyOEdhcjBpWFdsRFZkMzlVNm1TM2oyV1JJT1J6d3RBRDNZRS0yZ1BjTDhmd1o2dVVqeHotYVc0SnVGR0N0ZXY1WXZTeDA4d1h3?oc=5"
-  },
-  {
-   "key": "21bc6c5a42",
-   "eventId": "21bc6c5a42",
-   "title": "KSA Business: Saudi finance minister approves $67.38bn funding plan",
-   "theatre": "gulf",
-   "tag": "Markets",
-   "countries": [
-    "SA"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf Daily News (Bahrain)"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2027-01-01T14:27:55Z",
-   "updated": "2027-01-01T14:27:55Z",
-   "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBQd2VlaklxY3RHRnE5YUM0S1RVd2ZxYzVrLUNTOHdZVzVFU19sOUE4WnhFWEJ6QmpyaUFKUGxhZnFOWW9MNHRfN0pxOU5qbk1BOEVn?oc=5"
   },
   {
    "key": "d1777d7506",
