@@ -28,7 +28,7 @@ The label is in the `evidence` column. Judge it from `reports`, because `outlets
 | Corroborated by 5 newsrooms | Five separate newsrooms reported the event, even if their death tolls differ |
 | One eligible newsroom, or Single source | One newsroom has it so far |
 | Reported by 2 newsrooms, unconfirmed | Two newsrooms carry it, but nobody has confirmed it |
-| No independent reporting | Only copies of one report, or outlets that don't count as independent |
+| No independent reporting, or Reported, no independent confirmation | Only copies of one report, or outlets that don't count as independent |
 | Attributed to someone, not independently confirmed | That person or body says so, and nobody else has confirmed it, even if many newsrooms quote it |
 | Claim, not confirmed, or Unverified claim | It rests on one side's word, or only on state or partisan media |
 | Figures not corroborated | The event is reported, but the numbers come from one place |
