@@ -1,87 +1,82 @@
 {
  "version": 1,
- "generatedAt": "2027-01-01T16:31:46Z",
- "expiresAt": "2027-01-01T19:31:46Z",
+ "generatedAt": "2027-01-01T18:30:39Z",
+ "expiresAt": "2027-01-01T21:30:39Z",
  "model": "openai/gpt-6-luna",
  "cards": {
   "watch": {
-   "headline": "Iran strike talk and Lebanon peacekeeper drawdown",
+   "headline": "Iraq’s security integration faces an early test",
    "what": {
-    "text": "Bloomberg says Trump is weighing Iran strikes; separately, Anadolu reports the UN peacekeeping force in southern Lebanon has begun a troop drawdown and withdrawal.",
+    "text": "The New Arab reported that Iraq’s Zaidi said four pro-Iran groups committed to disarm; IraqiNews reported that Peshmerga would join the Iraqi Army Day parade for the first time.",
     "refs": [
      0,
-     3
+     1
     ]
    },
    "why": {
-    "text": "If strike talk sharpens while the drawdown proceeds, regional crisis management could face added pressure; the reports do not establish a link.",
+    "text": "If disarmament commitments lead to action and the parade signals closer military integration, Baghdad could strengthen the appearance of state control over armed forces.",
     "refs": [
      0,
-     3
+     1
     ]
    },
    "watch": {
-    "text": "Whether the security talks Iran says it will host with five regional foreign ministers take place would test whether a diplomatic channel is active.",
+    "text": "Published details of any disarmament steps and reporting on Peshmerga’s parade participation would test whether the commitments and integration signal translate into action.",
     "refs": [
+     0,
      1
     ]
    }
   },
   "markets": {
-   "headline": "Hormuz traffic and tanker incident keep shipping disruption in focus",
+   "headline": "Blockade enforcement and tanker incident keep shipping risks in view",
    "what": {
-    "text": "Gulf News says Hormuz traffic remains 75% below pre-conflict levels; separately, Yemen Online reports a tanker explosion off Sohar, citing a British authority.",
+    "text": "Anadolu Agency reported that the US said it redirected 323 vessels and disabled 17 under its Iran blockade in 2026; Yemen Online reported a tanker explosion off Sohar, Oman.",
     "refs": [
-     4,
-     2
+     2,
+     3
     ]
    },
    "why": {
-    "text": "If reduced Hormuz traffic and further vessel incidents persist, shipping disruption could complicate delivery schedules and raise trade costs.",
+    "text": "If enforcement and tanker incidents continue to affect shipping, operators could face rerouting or delays, with possible knock-on effects for trade; the reports do not establish a direct link.",
     "refs": [
-     4,
-     2
+     2,
+     3
     ]
    },
    "watch": {
-    "text": "Any further British-authority incident notices and subsequent Hormuz traffic reports would test whether the shipping disruption is persisting.",
+    "text": "Further tanker-incident notices and any US update on vessels redirected or disabled would test whether shipping disruption persists.",
     "refs": [
      2,
-     4
+     3
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://www.bloomberg.com/news/audio/2027-01-01/intel-agencies-brief-congress-on-cuba-trump-weighs-iran-strikes",
-   "title": "Intel Agencies Brief Congress on Cuba, Trump Weighs Iran Strikes",
-   "publisher": "Bloomberg",
-   "publishedAt": "2027-01-01T16:13:49Z"
+   "url": "https://www.newarab.com/news/iraqs-zaidi-says-four-pro-iran-groups-commit-disarmament",
+   "title": "Iraq's Zaidi says four pro-Iran groups commit to disarmament",
+   "publisher": "The New Arab",
+   "publishedAt": "2027-01-01T18:06:39Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1VdEpieXBTcVlsN2dxSkNoNlRrV2hOUWl5WUxQVWdqR2JoZ0puN2d4dGlSWFJPNzFlYWV0QlpaUW1qcWU5ZWVpRGF4d2ZuZExVNEI5YWw4eDNtcTUtQTBpLWUzN0FWYjNhZHpzUVppV3A4UXRQT3c?oc=5",
-   "title": "Iran Says It Will Host Five Regional Foreign Ministers for Security Talks",
-   "publisher": "The Defense Post (via Google News)",
-   "publishedAt": "2027-01-01T16:04:18Z"
+   "url": "https://www.iraqinews.com/iraq-war/peshmerga-to-join-iraqi-army-day-parade-for-first-time/",
+   "title": "Peshmerga to join Iraqi Army Day parade for first time",
+   "publisher": "IraqiNews",
+   "publishedAt": "2027-01-01T18:06:32Z"
+  },
+  {
+   "url": "https://www.aa.com.tr/en/americas/us-says-it-redirected-323-vessels-disabled-17-others-under-naval-blockade-of-iran-in-2026/4178227",
+   "title": "US says it redirected 323 vessels, disabled 17 others under naval blockade of Iran in 2026",
+   "publisher": "Anadolu Agency",
+   "publishedAt": "2027-01-01T17:15:29Z"
   },
   {
    "url": "https://yemenonline.info/gulf-news/15121",
    "title": "British Authority: Tanker Reports Explosion off Sohar, Oman",
    "publisher": "Yemen Online",
    "publishedAt": "2027-01-01T15:54:31Z"
-  },
-  {
-   "url": "https://www.aa.com.tr/en/middle-east/un-peacekeeping-force-in-southern-lebanon-begins-troop-drawdown-withdrawal-/4178175",
-   "title": "UN peacekeeping force in southern Lebanon begins troop drawdown, withdrawal",
-   "publisher": "Anadolu Agency",
-   "publishedAt": "2027-01-01T15:47:41Z"
-  },
-  {
-   "url": "https://gulfnews.com/world/mena/strait-of-hormuz-shipping-traffic-remains-75-below-pre-conflict-levels-1.500802656",
-   "title": "Strait of Hormuz shipping traffic remains 75% below pre-conflict levels",
-   "publisher": "Gulf News",
-   "publishedAt": "2027-01-01T13:17:16Z"
   }
  ]
 }
