@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "days": {
+  "2027-01-01": {
+   "match|openai/gpt-6-luna|openai": {
+    "calls": 906,
+    "in": 497969,
+    "out": 0
+   },
+   "match|openai/gpt-6.1-terra|openai-flex": {
+    "calls": 25,
+    "in": 39425,
+    "out": 2342
+   },
+   "severity|openai/gpt-6-luna|openai": {
+    "calls": 516,
+    "in": 397069,
+    "out": 0
+   },
+   "severity|openai/gpt-6.1-terra|openai-flex": {
+    "calls": 32,
+    "in": 43437,
+    "out": 3363
+   },
+   "self-check|openai/gpt-6.2-sol|openai": {
+    "calls": 84,
+    "in": 169782,
+    "out": 56909
+   },
+   "filter|openai/gpt-6-luna|openai": {
+    "calls": 351,
+    "in": 169593,
+    "out": 0
+   },
+   "filter|openai/gpt-6.1-terra|openai-flex": {
+    "calls": 44,
+    "in": 27730,
+    "out": 6005
+   }
+  }
+ },
+ "openaiLastReply": "2027-01-01T18:20:41+00:00"
+}
