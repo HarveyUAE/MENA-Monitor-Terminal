@@ -1,6 +1,38 @@
 {
- "generated": "2027-01-01T13:50:43Z",
+ "generated": "2027-01-01T14:02:02Z",
  "alerts": [
+  {
+   "key": "8cad8ef7e4",
+   "eventId": "8cad8ef7e4",
+   "title": "Egyptian FM to visit Tehran to discuss bilateral ties, regional issues",
+   "theatre": "iran",
+   "tag": "Politics",
+   "countries": [
+    "EG",
+    "IR"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "State media only",
+    "contestChecked": true,
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2027-01-01T13:52:07Z",
+   "updated": "2027-01-01T13:52:07Z",
+   "url": "https://en.irna.ir/news/86365314/Egyptian-FM-to-visit-Tehran-to-discuss-bilateral-ties-regional"
+  },
   {
    "key": "e3acad39bb",
    "eventId": "e3acad39bb",
@@ -367,38 +399,6 @@
    "url": "https://www.bloomberg.com/news/audio/2027-01-01/new-year-storms-lash-ca-trump-won-t-rule-out-iran-strikes-more"
   },
   {
-   "key": "9cf92210cd",
-   "eventId": "9cf92210cd",
-   "title": "Yemenis Protest Fuel Shortages in Houthi-Controlled Sanaa",
-   "theatre": "redsea",
-   "tag": "Energy",
-   "countries": [
-    "YE"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al Arabiya English"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2027-01-01T12:00:47Z",
-   "updated": "2027-01-01T12:00:47Z",
-   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOZTNyMUNiVHI5RzVTejA1X0trZmhLZDNIaEFGYlRIWVM3UnhBNF9YSXNwVFdPR0tEZFN0Y2l0cThyQ3Ric2wxdGJHeFRuUFNYSVRTeFRTdm5DcVlZRkNpcUUxd2RiaFVXc1VVQUNwdmxodTAzMTBXV2pSdk5DeGRIMnBrR3E1ZjFEZjRTSXFESDZwYUlCRFVTRkpnV1FOS3ZTSENtOHNtbmktNUZFbXfSAbMBQVVfeXFMUHJ6ajJHWG1hajVka195bjFNTGdTSUIyajh4WDBLeDkwQ2tlNlJJcmVCUF9CLXF5R0pQcV9kTGVMUjFoVzNDQVdaUk96dF9tYnlkUHRHaTFzbjRJOTNhdjJob1dvcXRIakw2MUw1M1NPLWJESUk2TjAtOFpYTVUta25nQzRjM1dqMnBZdGxxVlBTQXQ2cHRzY2hXLWl3Vkp4SzJwaktiRGRGMnl4dWRkblgwYWc?oc=5"
-  },
-  {
    "key": "5f2d85778b",
    "eventId": "5f2d85778b",
    "title": "Iran confines bereaved families to their homes to block massacre memorials",
@@ -672,37 +672,36 @@
    "url": "https://gcaptain.com/vehicle-carrier-ablaze-after-attack-off-uae-coast/"
   },
   {
-   "key": "8928dca48f",
+   "key": "027ed96aa7",
    "eventId": "0d55b0b65d",
    "title": "Tanker hit at Saudi Arabian port",
-   "theatre": "redsea",
+   "theatre": "gulf",
    "tag": "Shipping",
    "countries": [
     "SA",
-    "YE",
-    "GB"
+    "YE"
    ],
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 3,
+    "newsrooms": 2,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "France 24",
      "Maritime Executive"
     ],
-    "outlets": 3,
+    "outlets": 2,
     "origins": 0,
-    "independentCount": 3,
+    "independentCount": 2,
     "provenance": true,
     "contestChecked": true,
-    "label": "Corroborated by 3 newsrooms"
+    "label": "Corroborated by 2 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "Shipping and energy",
-   "first": "2026-12-30T03:57:00Z",
+   "first": "2026-12-30T09:34:05Z",
    "updated": "2026-12-30T22:28:00Z",
    "url": "https://www.france24.com/en/tanker-hit-at-saudi-arabian-port"
   },
