@@ -739,7 +739,7 @@ def alarming(row):
     return severity >= 4 or severity == 3 and not routine
 
 
-CONDEMNS = re.compile(r"\b(?:condem\w+|denounc\w+)\b", re.I)
+CONDEMNS = re.compile(r"\b(?:condemn\w*|denounc\w*)\b", re.I)
 
 
 def harmful(row):
