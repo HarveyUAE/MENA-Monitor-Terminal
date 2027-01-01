@@ -1,6 +1,245 @@
 {
- "generated": "2027-01-01T23:38:34Z",
+ "generated": "2027-01-01T23:46:09Z",
  "alerts": [
+  {
+   "key": "58031cc906",
+   "eventId": "58031cc906",
+   "title": "Mojtaba Khamenei targeted in Mashhad as US, Israeli joint strikes rock Iran",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "US",
+    "IL"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Jerusalem Post",
+     "Reuters"
+    ],
+    "outlets": 3,
+    "origins": 1,
+    "speaker": "Israeli sources",
+    "independentCount": 3,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to Israeli sources, not independently confirmed"
+   },
+   "phase": "developing",
+   "reason": "severity",
+   "label": "",
+   "first": "2027-01-01T22:04:51Z",
+   "updated": "2027-01-01T23:44:45Z",
+   "url": "https://www.jpost.com/middle-east/iran-news/article-920067"
+  },
+  {
+   "key": "aaa999f5e4",
+   "eventId": "aaa999f5e4",
+   "title": "US Launches Missile and Drone Strikes in Iran, Trump Says",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "US",
+    "IL"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Bloomberg",
+     "The Guardian"
+    ],
+    "outlets": 4,
+    "origins": 1,
+    "speaker": "Trump",
+    "independentCount": 3,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to Trump, not independently confirmed"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2027-01-01T22:49:36Z",
+   "updated": "2027-01-01T23:43:12Z",
+   "url": "https://www.bloomberg.com/news/articles/2027-01-01/us-israel-launch-major-strikes-against-iran-axios"
+  },
+  {
+   "key": "17a65475ef",
+   "eventId": "17a65475ef",
+   "title": "Burnham urged alternative to Iran strikes in Trump call, No 10 says",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "GB",
+    "IR",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "BBC News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2027-01-01T23:42:46Z",
+   "updated": "2027-01-01T23:42:46Z",
+   "url": "https://www.bbc.co.uk/news/articles/cv4gg681zw37o?at_medium=RSS&at_campaign=rss"
+  },
+  {
+   "key": "a0d91a3e7c",
+   "eventId": "a0d91a3e7c",
+   "title": "The most intense wave of strikes on targets in Tehran in months",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "No independent reporting",
+    "contestChecked": true,
+    "label": "Unverified claim · No independent reporting"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2027-01-01T23:41:00Z",
+   "updated": "2027-01-01T23:41:00Z",
+   "url": "https://bsky.app/profile/spectatorindexen.bsky.social/post/3n63eqyzr5n22"
+  },
+  {
+   "key": "31971e8a6c",
+   "eventId": "31971e8a6c",
+   "title": "Israeli security forces shoot man at Ben Gurion Airport",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "News of Bahrain",
+     "Ynetnews"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Reported by 2 newsrooms · unconfirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2027-01-01T12:29:52Z",
+   "updated": "2027-01-01T23:40:45Z",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQY3p6M0dJQlJSQUc2aHdUS0lDeHp0U1hQVk1aUkRLSmhGdnkySGFNWFBiSXpFdjFTZjE2RDhocFlkdGVXczRBd1EwcFZTUWtmWmZRYU1qazI2a0JXaHp5cG52UFRMWTRTSWtlSkxCdVpjMGJRRFQ4WTlpZGVURDBiV2FHbkFvc2RSYXBVWmNwQkRiM0ZSX1FGaUF0TUw?oc=5"
+  },
+  {
+   "key": "d6264b97d8",
+   "eventId": "d6264b97d8",
+   "title": "US-Israeli strikes on Iran planned during Trump-Eisenkot Mar-a-Lago meeting, sources say",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "IR",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Jerusalem Post"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "Unnamed sources",
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2027-01-01T23:39:41Z",
+   "updated": "2027-01-01T23:39:41Z",
+   "url": "https://www.jpost.com/middle-east/iran-news/article-920069"
+  },
+  {
+   "key": "2801522f88",
+   "eventId": "2801522f88",
+   "title": "Members of US Congress have been informed that a major new round of airstrikes on Iran has begun, according to NY Post.",
+   "theatre": "iran",
+   "tag": "Politics",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "NY Post",
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "No independent reporting",
+    "contestChecked": true,
+    "label": "Unverified claim · No independent reporting"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2027-01-01T23:39:00Z",
+   "updated": "2027-01-01T23:39:00Z",
+   "url": "https://bsky.app/profile/spectatorindexen.bsky.social/post/3n63eo4hf4a2i"
+  },
   {
    "key": "6abc566150",
    "eventId": "6abc566150",
@@ -70,39 +309,37 @@
    "url": "https://www.al-monitor.com/originals/2027/01/us-israel-launch-new-strikes-against-iran-explosions-heard-nationwide"
   },
   {
-   "key": "58031cc906",
-   "eventId": "58031cc906",
-   "title": "Live Updats: US, Israel Launch New Strikes Against Iran",
+   "key": "4df7435ca2",
+   "eventId": "4df7435ca2",
+   "title": "US struck Iran, threatens its energy sector",
    "theatre": "iran",
-   "tag": "Conflict",
+   "tag": "Energy",
    "countries": [
     "IR",
-    "IL",
     "US"
    ],
    "severity": 3,
    "evidence": {
-    "status": "confirmed",
-    "newsrooms": 7,
+    "status": "reported",
+    "newsrooms": 1,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Bloomberg",
-     "The Jerusalem Post"
+     "Shafaq News"
     ],
-    "outlets": 9,
-    "origins": 1,
-    "independentCount": 7,
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
     "provenance": true,
     "contestChecked": true,
-    "label": "Corroborated by 7 newsrooms"
+    "label": "One eligible newsroom"
    },
-   "phase": "developing",
-   "reason": "developing",
+   "phase": "breaking",
+   "reason": "breaking",
    "label": "",
-   "first": "2027-01-01T22:04:51Z",
-   "updated": "2027-01-01T23:31:29Z",
-   "url": "https://www.bloomberg.com/news/live-blog/2027-01-01/us-israel-launch-strikes-against-iran"
+   "first": "2027-01-01T23:34:39Z",
+   "updated": "2027-01-01T23:34:39Z",
+   "url": "https://shafaq.com/en/World/US-struck-Iran-threatens-its-energy-sector"
   },
   {
    "key": "4ac6d2ec55",
@@ -137,42 +374,6 @@
    "first": "2027-01-01T23:29:17Z",
    "updated": "2027-01-01T23:29:17Z",
    "url": "https://en.mehrnews.com/news/250526/Iran-targets-Israel-in-retaliation-for-renewed-attacks"
-  },
-  {
-   "key": "aaa999f5e4",
-   "eventId": "aaa999f5e4",
-   "title": "US Launches Missile and Drone Strikes in Iran, Trump Says",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "IR",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Bloomberg",
-     "The Guardian"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "speaker": "Trump",
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to Trump, not independently confirmed"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2027-01-01T22:49:36Z",
-   "updated": "2027-01-01T23:28:45Z",
-   "url": "https://www.bloomberg.com/news/articles/2027-01-01/us-israel-launch-major-strikes-against-iran-axios"
   },
   {
    "key": "bbbd1c698a",
@@ -520,7 +721,7 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 22,
+    "newsrooms": 24,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
@@ -529,7 +730,7 @@
     ],
     "outlets": 27,
     "origins": 2,
-    "independentCount": 22,
+    "independentCount": 24,
     "provenance": true,
     "tolls": [
      {
@@ -539,7 +740,7 @@
        "Reuters",
        "The Times of Israel"
       ],
-      "more": 6
+      "more": 8
      },
      {
       "deaths": 18,
@@ -548,7 +749,7 @@
        "AP News",
        "France 24"
       ],
-      "more": 4
+      "more": 3
      },
      {
       "deaths": 15,
@@ -559,7 +760,7 @@
      }
     ],
     "contestChecked": true,
-    "label": "Corroborated by 22 newsrooms"
+    "label": "Corroborated by 24 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
@@ -839,209 +1040,6 @@
    "first": "2027-01-01T12:54:02Z",
    "updated": "2027-01-01T12:54:02Z",
    "url": "https://www.aljazeera.com/video/newsfeed/2027/1/1/new-year-attacks-kill-seven-relatives-of-al-jazeera-reporter-in-gaza?traffic_source=rss"
-  },
-  {
-   "key": "5b275d7e67",
-   "eventId": "985f43f9bd",
-   "title": "Iran reports supertanker explosions near Hormuz",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Shafaq News",
-     "The Peninsula"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "speaker": "Iran",
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to Iran, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2027-01-01T12:18:15Z",
-   "updated": "2027-01-01T12:45:08Z",
-   "url": "https://shafaq.com/en/World/Iran-reports-supertanker-explosions-near-Hormuz"
-  },
-  {
-   "key": "8052acc576",
-   "eventId": "8052acc576",
-   "title": "UKMTO #283 · Attack · Gulf of Oman",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "GB",
-    "OM"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 0,
-    "partisanOnly": false,
-    "official": true,
-    "confirmers": [
-     "UKMTO"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Official record"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2027-01-01T00:07:13Z",
-   "updated": "2027-01-01T00:07:13Z",
-   "url": "https://www.ukmto.org/recent-incidents?incident=b7882bde-0c42-4301-89b7-e451e0444d7d"
-  },
-  {
-   "key": "027ed96aa7",
-   "eventId": "efba22cc7a",
-   "title": "Tanker hit at Saudi Arabian port",
-   "theatre": "gulf",
-   "tag": "Shipping",
-   "countries": [
-    "SA",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "France 24",
-     "Maritime Executive"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 2 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-30T09:34:05Z",
-   "updated": "2026-12-30T22:28:00Z",
-   "url": "https://www.france24.com/en/tanker-hit-at-saudi-arabian-port"
-  },
-  {
-   "key": "7a5afc010a",
-   "eventId": "7a5afc010a",
-   "title": "Indian Crew Refuses to Rejoin Sanctioned Tanker in Yemen After Saudi Attack",
-   "theatre": "redsea",
-   "tag": "Shipping",
-   "countries": [
-    "IN",
-    "SA",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Maritime Executive"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-30T18:59:23Z",
-   "updated": "2026-12-30T18:59:23Z",
-   "url": "https://maritime-executive.com/article/indian-crew-refuses-to-rejoin-sanctioned-tanker-in-yemen-after-saudi-attack"
-  },
-  {
-   "key": "1f6de328e9",
-   "eventId": "1e63e447e0",
-   "title": "Vehicle Carrier Ablaze After Attack Off UAE Coast",
-   "theatre": "hormuz",
-   "tag": "Conflict",
-   "countries": [
-    "AE",
-    "GB",
-    "OM"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "gCaptain",
-     "Jordan News"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 2 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-30T15:00:01Z",
-   "updated": "2026-12-30T15:41:39Z",
-   "url": "https://gcaptain.com/vehicle-carrier-ablaze-after-attack-off-uae-coast/"
-  },
-  {
-   "key": "6f3bcc0c81",
-   "eventId": "6f3bcc0c81",
-   "title": "UKMTO #281 · Attack · Gulf of Oman",
-   "theatre": "hormuz",
-   "tag": "Conflict",
-   "countries": [
-    "AE",
-    "GB"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 0,
-    "partisanOnly": false,
-    "official": true,
-    "confirmers": [
-     "UKMTO"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Official record"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-30T09:00:18Z",
-   "updated": "2026-12-30T09:00:18Z",
-   "url": "https://www.ukmto.org/recent-incidents?incident=925fe33c-41ff-46c9-b8c1-16503faf7006"
   }
  ]
 }
