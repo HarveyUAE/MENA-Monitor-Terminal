@@ -1,6 +1,72 @@
 {
- "generated": "2027-01-01T13:16:17Z",
+ "generated": "2027-01-01T13:31:01Z",
  "alerts": [
+  {
+   "key": "2eb8aed6a9",
+   "eventId": "2eb8aed6a9",
+   "title": "Eisenkot, amid Iran tension: 'We will make decisions with sound judgment and careful consideration'",
+   "theatre": "iran",
+   "tag": "Other",
+   "countries": [
+    "IL",
+    "IR"
+   ],
+   "severity": 1,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Ynetnews"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2027-01-01T12:55:01Z",
+   "updated": "2027-01-01T13:25:34Z",
+   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9kc0JSUFg0N2xiSGdRVDVVTFdWem9YTmpsX2pWdmlod2RyMWJSMENXUVZ4bE9xREZxOVlXWXhZdjJzRzdrbjNPeU1yclAxLTM5bUxWSw?oc=5"
+  },
+  {
+   "key": "c45bdcbc0e",
+   "eventId": "c45bdcbc0e",
+   "title": "Israel killed a Palestinian child every 34 hours in 2026",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The New Arab"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2027-01-01T13:01:36Z",
+   "updated": "2027-01-01T13:01:36Z",
+   "url": "https://www.newarab.com/news/israel-killed-palestinian-child-every-34-hours-2026"
+  },
   {
    "key": "f3e6ed4688",
    "eventId": "f3e6ed4688",
@@ -199,7 +265,7 @@
    "reason": "severity",
    "label": "",
    "first": "2026-12-31T13:56:49Z",
-   "updated": "2027-01-01T12:33:45Z",
+   "updated": "2027-01-01T12:34:36Z",
    "url": "https://www.newsofbahrain.com/en/article/23-killed-as-tour-bus-plunges-into-ravine-in-turkey"
   },
   {
@@ -304,6 +370,41 @@
    "url": "https://www.aa.com.tr/en/middle-east/lebanese-army-says-24-security-personnel-injured-during-protests-in-beirut/4178020"
   },
   {
+   "key": "49fcdaea0b",
+   "eventId": "61433ceb60",
+   "title": "Houthi cruise missile, 2 drones and bomb boat intercepted: Saudi-led coalition",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 4,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News",
+     "Asharq Al-Awsat"
+    ],
+    "outlets": 6,
+    "origins": 0,
+    "speaker": "Saudi-led coalition",
+    "independentCount": 4,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to Saudi-led coalition, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-31T12:30:26Z",
+   "updated": "2027-01-01T12:21:19Z",
+   "url": "https://gulfnews.com/world/gulf/saudi/houthi-cruise-missile-2-drones-and-bomb-boat-intercepted-saudi-led-coalition-1.500802130"
+  },
+  {
    "key": "2dd874e56a",
    "eventId": "2dd874e56a",
    "title": "New Year Storms Lash CA, Trump Won't Rule Out Iran Strikes, More",
@@ -367,38 +468,6 @@
    "first": "2027-01-01T12:00:47Z",
    "updated": "2027-01-01T12:00:47Z",
    "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOZTNyMUNiVHI5RzVTejA1X0trZmhLZDNIaEFGYlRIWVM3UnhBNF9YSXNwVFdPR0tEZFN0Y2l0cThyQ3Ric2wxdGJHeFRuUFNYSVRTeFRTdm5DcVlZRkNpcUUxd2RiaFVXc1VVQUNwdmxodTAzMTBXV2pSdk5DeGRIMnBrR3E1ZjFEZjRTSXFESDZwYUlCRFVTRkpnV1FOS3ZTSENtOHNtbmktNUZFbXfSAbMBQVVfeXFMUHJ6ajJHWG1hajVka195bjFNTGdTSUIyajh4WDBLeDkwQ2tlNlJJcmVCUF9CLXF5R0pQcV9kTGVMUjFoVzNDQVdaUk96dF9tYnlkUHRHaTFzbjRJOTNhdjJob1dvcXRIakw2MUw1M1NPLWJESUk2TjAtOFpYTVUta25nQzRjM1dqMnBZdGxxVlBTQXQ2cHRzY2hXLWl3Vkp4SzJwaktiRGRGMnl4dWRkblgwYWc?oc=5"
-  },
-  {
-   "key": "cca5f318b9",
-   "eventId": "cca5f318b9",
-   "title": "Several troops wounded after Hezbollah supporters lob hand grenade",
-   "theatre": "lebanon",
-   "tag": "Politics",
-   "countries": [
-    "LB"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Naharnet"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2027-01-01T11:59:10Z",
-   "updated": "2027-01-01T11:59:10Z",
-   "url": "https://www.naharnet.com/stories/en/324770-several-troops-wounded-after-hezbollah-supporters-lob-hand-grenade"
   },
   {
    "key": "8e597358eb",
@@ -498,7 +567,7 @@
    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQYmZKMEhHcm9weEI2VHpZN3h5Xzk5NXkyN0ZTWHFEM1FGc3c4MzVtVVFiWHpsRDA4bHAxRDZSUW1NdWl2bGUwODROYjVJd1BZWmlQR3lodFlINURnV1lETUh6dV9GMDljanNKS3IwdjFjaktNWlp6a25PVWl5ZHFzelhkS2llR0VLZ2RnWUNza2JPNUdUUzdBakNfbFIyU2RJa05JNzZsWUtudFVYaDhyaGJvczZMUQ?oc=5"
   },
   {
-   "key": "d24a2eca77",
+   "key": "f661a32813",
    "eventId": "d24a2eca77",
    "title": "14 killed in Israeli strikes on Gaza",
    "theatre": "levant",
@@ -510,16 +579,16 @@
    "severity": 4,
    "evidence": {
     "status": "reported",
-    "newsrooms": 4,
+    "newsrooms": 2,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "France 24",
      "The Times of Israel"
     ],
-    "outlets": 4,
+    "outlets": 2,
     "origins": 0,
-    "independentCount": 4,
+    "independentCount": 2,
     "provenance": true,
     "unverifiedFigures": [
      "deaths"
@@ -530,7 +599,7 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2027-01-01T07:55:36Z",
+   "first": "2027-01-01T11:16:31Z",
    "updated": "2027-01-01T11:43:12Z",
    "url": "https://www.france24.com/en/14-killed-in-israeli-strikes-on-gaza"
   },
@@ -635,204 +704,9 @@
    "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPQnM5TGhzQklleGpTOVRkdVlpdnYwUXlzdXZraDBfdVJDWUVmSE0yQlpJWC1hV19uejNmYUxmTzNraWJGS2hTSDlIV1ctSXBGZ2Z1c0RGUWJMU1Y1ZVdONXRHTFB3eXQtanRJUWpueExfbUpEN1llcWZQZnhPSFZnUzlnRXNyb28tVzRVcUZEQk9lM2tLbEtIRmZFMWMzZ2w1UXduVjhB?oc=5"
   },
   {
-   "key": "2ff0000965",
-   "eventId": "2ff0000965",
-   "title": "Jordanian and Syrian Foreign Ministers Discuss Regional De-escalation",
-   "theatre": "lebanon",
-   "tag": "Politics",
-   "countries": [
-    "JO",
-    "SY"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Jordan News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2027-01-01T11:25:47Z",
-   "updated": "2027-01-01T11:25:47Z",
-   "url": "https://www.jordannews.jo/Section-109/News/Jordanian-and-Syrian-Foreign-Ministers-Discuss-Regional-De-escalation-60701"
-  },
-  {
-   "key": "2f5c337072",
-   "eventId": "2f5c337072",
-   "title": "Oman to unveil 2027 state budget on Sunday",
-   "theatre": "gulf",
-   "tag": "Markets",
-   "countries": [
-    "OM"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Times of Oman"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2027-01-01T11:24:00Z",
-   "updated": "2027-01-01T11:24:00Z",
-   "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQWFp2bVdZQ3FhUEU5ekFHX1k2MzF6dFRkc2VzXzEwMUg3c3BnUnJVdTZqbzhPVGltcW5ncVZFOGlSMzdlal9PbEt0b1B0clpqQjdhbjdKSkVRZUNtUzduLXFsbnN5RjE2N3B5MzVaaUV3UGk1RmVRVmljYnZWMU5zTEhaa1BvbGlO?oc=5"
-  },
-  {
-   "key": "2753c840a9",
-   "eventId": "2753c840a9",
-   "title": "Jordan Distributes Thousands of Winter Aid Packages in Gaza",
-   "theatre": "levant",
-   "tag": "Humanitarian",
-   "countries": [
-    "JO",
-    "PS"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Jordan News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2027-01-01T11:23:20Z",
-   "updated": "2027-01-01T11:23:20Z",
-   "url": "https://www.jordannews.jo/Section-109/News/Jordan-Distributes-Thousands-of-Winter-Aid-Packages-in-Gaza-60700"
-  },
-  {
-   "key": "12df19b437",
-   "eventId": "12df19b437",
-   "title": "Iranian press review: Tehran seeks to break US oil siege as hardliners demand retaliation",
-   "theatre": "iran",
-   "tag": "Energy",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "Partisan media only",
-    "contestChecked": true,
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2027-01-01T11:21:45Z",
-   "updated": "2027-01-01T11:21:45Z",
-   "url": "https://www.middleeasteye.net/news/iranian-press-review-tehran-sanctions-oil-exports-gulf"
-  },
-  {
-   "key": "924ac3c354",
-   "eventId": "924ac3c354",
-   "title": "UAE urges Iran toward diplomacy, Tehran plans talks",
-   "theatre": "iran",
-   "tag": "Negotiations",
-   "countries": [
-    "AE",
-    "IR"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Shafaq News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2027-01-01T11:19:10Z",
-   "updated": "2027-01-01T11:19:10Z",
-   "url": "https://shafaq.com/en/Middle-East/UAE-urges-Iran-toward-diplomacy-Tehran-plans-talks"
-  },
-  {
-   "key": "82cef196e8",
-   "eventId": "82cef196e8",
-   "title": "Jordan Keeps Fuel Price Difference Tariff at Zero for January",
-   "theatre": "levant",
-   "tag": "Energy",
-   "countries": [
-    "JO"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Jordan News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2027-01-01T11:18:22Z",
-   "updated": "2027-01-01T11:18:22Z",
-   "url": "https://www.jordannews.jo/Section-113/All/Jordan-Keeps-Fuel-Price-Difference-Tariff-at-Zero-for-January-60697"
-  },
-  {
    "key": "a7df3a1300",
    "eventId": "a7df3a1300",
-   "title": "Israeli strikes kill nine in Gaza, Palestinian health officials say",
+   "title": "Israeli strikes kill 13 Palestinians in Gaza, rescuers say",
    "theatre": "levant",
    "tag": "Conflict",
    "countries": [
@@ -842,27 +716,64 @@
    "severity": 4,
    "evidence": {
     "status": "attributed",
-    "newsrooms": 7,
+    "newsrooms": 6,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Reuters",
-     "The National"
+     "BBC News",
+     "Reuters"
     ],
     "outlets": 9,
     "origins": 2,
-    "speaker": "Palestinian health officials",
-    "independentCount": 7,
+    "speaker": "rescuers",
+    "independentCount": 6,
     "provenance": true,
     "contestChecked": true,
-    "label": "Attributed to Palestinian health officials, not independently confirmed"
+    "label": "Attributed to rescuers, not independently confirmed"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2027-01-01T07:34:53Z",
-   "updated": "2027-01-01T11:03:29Z",
-   "url": "https://www.al-monitor.com/originals/2027/01/israeli-strikes-kill-nine-gaza-palestinian-health-officials-say"
+   "updated": "2027-01-01T11:10:21Z",
+   "url": "https://www.bbc.co.uk/news/articles/cmzxx0gyj8k0o?at_medium=RSS&at_campaign=rss"
+  },
+  {
+   "key": "72d61eeaba",
+   "eventId": "72d61eeaba",
+   "title": "Israeli strikes kill at least 15 people in Gaza on New Year's Day",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The National",
+     "The New Arab"
+    ],
+    "outlets": 3,
+    "origins": 0,
+    "independentCount": 3,
+    "provenance": true,
+    "unverifiedFigures": [
+     "deaths"
+    ],
+    "contestChecked": true,
+    "label": "Reported incident · figures not corroborated"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2027-01-01T08:38:00Z",
+   "updated": "2027-01-01T10:45:36Z",
+   "url": "https://www.thenationalnews.com/news/mena/2027/01/01/israeli-strikes-kill-at-least-15-people-in-gaza-on-new-years-day/"
   },
   {
    "key": "53fbe57cad",
@@ -934,41 +845,6 @@
    "url": "https://www.bloomberg.com/news/audio/2027-01-01/us-to-boost-canada-auto-tariffs-trump-nothing-imminent-on-iran"
   },
   {
-   "key": "ec57f2ec78",
-   "eventId": "61433ceb60",
-   "title": "Houthi cruise missile, 2 drones and bomb boat intercepted: Saudi-led coalition",
-   "theatre": "gulf",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 4,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News",
-     "Asharq Al-Awsat"
-    ],
-    "outlets": 5,
-    "origins": 0,
-    "speaker": "Saudi-led coalition",
-    "independentCount": 4,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to Saudi-led coalition, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-31T11:10:54Z",
-   "updated": "2027-01-01T05:34:30Z",
-   "url": "https://gulfnews.com/world/gulf/saudi/houthi-cruise-missile-2-drones-and-bomb-boat-intercepted-saudi-led-coalition-1.500802130"
-  },
-  {
    "key": "aaab7bb391",
    "eventId": "aaab7bb391",
    "title": "Egypt’s killer roads: Motorists and ministers trade blame over deadly accidents",
@@ -999,6 +875,141 @@
    "first": "2027-01-01T04:00:00Z",
    "updated": "2027-01-01T04:00:00Z",
    "url": "https://www.thenationalnews.com/news/mena/2027/01/01/egypts-killer-roads-motorists-and-ministers-trade-blame-over-deadly-accidents/"
+  },
+  {
+   "key": "995b37efc8",
+   "eventId": "995b37efc8",
+   "title": "Trump accuses Iran of ‘misbehaving’ as Tehran copies his ‘locked and loaded’ warning",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "US",
+    "OM"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "Trump",
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Claim, not confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2027-01-01T02:49:49Z",
+   "updated": "2027-01-01T03:50:28Z",
+   "url": "https://gulfnews.com/world/mena/trump-accuses-iran-of-misbehaving-as-tehran-copies-his-locked-and-loaded-warning-1.500802166"
+  },
+  {
+   "key": "8052acc576",
+   "eventId": "8052acc576",
+   "title": "UKMTO #283 · Attack · Gulf of Oman",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "GB",
+    "OM"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 0,
+    "partisanOnly": false,
+    "official": true,
+    "confirmers": [
+     "UKMTO"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Official record"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2027-01-01T00:07:13Z",
+   "updated": "2027-01-01T00:07:13Z",
+   "url": "https://www.ukmto.org/recent-incidents?incident=b7882bde-0c42-4301-89b7-e451e0444d7d"
+  },
+  {
+   "key": "0d55b0b65d",
+   "eventId": "0d55b0b65d",
+   "title": "Second Tanker Hit at Port of Jazan, Saudi Arabia",
+   "theatre": "redsea",
+   "tag": "Shipping",
+   "countries": [
+    "SA",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Maritime Executive"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-30T22:28:00Z",
+   "updated": "2026-12-30T22:28:00Z",
+   "url": "https://maritime-executive.com/article/second-tanker-hit-at-port-of-jazan-saudi-arabia"
+  },
+  {
+   "key": "7a5afc010a",
+   "eventId": "7a5afc010a",
+   "title": "Indian Crew Refuses to Rejoin Sanctioned Tanker in Yemen After Saudi Attack",
+   "theatre": "redsea",
+   "tag": "Shipping",
+   "countries": [
+    "IN",
+    "SA",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Maritime Executive"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-30T18:59:23Z",
+   "updated": "2026-12-30T18:59:23Z",
+   "url": "https://maritime-executive.com/article/indian-crew-refuses-to-rejoin-sanctioned-tanker-in-yemen-after-saudi-attack"
   }
  ]
 }
