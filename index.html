@@ -866,6 +866,7 @@ html[data-settling][data-boot-view] #mainc::before,html[data-settling] .view.an-
       <tr><td><b>Calibration</b></td><td>Probability history is kept so outcomes can be scored later (Brier score) once scenarios resolve.</td></tr>
       <tr><td><b>Limits</b></td><td>Public sources only; not ratings or investment advice.</td></tr>
       <tr><td><b>Provenance</b></td><td>Analysis, scores, scenarios and briefs are produced by an automated pipeline from cited public sources and are not reviewed by a person.</td></tr>
+      <tr><td><b>Accuracy</b></td><td>Each week a separate AI model marks the 50 leading stories from their headlines. No person does, and it can't tell whether a report is true. <span id="accuracyNote"></span></td></tr>
       <tr><td><b>Freshness</b></td><td>The footnote shows when the wire was last updated. Data freshness lists each data set and flags any that is late.</td></tr>
       <tr><td><b>Market prices</b></td><td>Each price is one series with its own source and date. Change is shown against the previous reading, not as good or bad. Pre-war change compares with 27 Feb 2026 (daily) or Jan 2026 (monthly).</td></tr>
       <tr><td><b>Scenarios</b></td><td>Probability words follow ICD 203. Probabilities are judgments, updated as signposts change. Trend lines show the last 10 assessments.</td></tr>
@@ -1048,7 +1049,7 @@ html[data-settling][data-boot-view] #mainc::before,html[data-settling] .view.an-
 <link rel="preload" href="weekly-pack.js?v=a66842ed" as="script">
 <link rel="preload" href="market-observations.js?v=aaae49c6" as="script">
 <link rel="preload" href="commodities.js?v=186d6a1f" as="script">
-<link rel="preload" href="data-health.js?v=6a51c775" as="script">
+<link rel="preload" href="data-health.js?v=d19baee6" as="script">
 <link rel="preload" href="situation.js?v=363ee93f" as="script">
 <link rel="preload" href="map-data.js?v=fc071ce5" as="script">
 <link rel="preload" href="map.js?v=ef962526" as="script">
@@ -1114,7 +1115,7 @@ html[data-settling][data-boot-view] #mainc::before,html[data-settling] .view.an-
 <script src="weekly-pack.js?v=a66842ed"></script>
 <script src="market-observations.js?v=aaae49c6"></script>
 <script src="commodities.js?v=186d6a1f"></script>
-<script src="data-health.js?v=6a51c775"></script>
+<script src="data-health.js?v=d19baee6"></script>
 <script src="situation.js?v=363ee93f"></script>
 <script src="map-data.js?v=fc071ce5"></script>
 <script src="map.js?v=ef962526"></script>
@@ -3271,7 +3272,7 @@ $("heat").addEventListener("click",e=>{const cb=e.target.closest("input[data-cmp
   if(row&&!e.target.closest("td.cn")&&row.dataset.c!==selC){selC=row.dataset.c;renderScore()}});
 $("cmpClear").addEventListener("click",()=>{cmpSel=[];store.set("menaCmp",cmpSel);renderScore()});
 const ro3=new ResizeObserver(()=>{if(score&&curView()==="scorecards"){renderProfile();renderCompare();drawScoreHist()}});ro3.observe($("radar"));ro3.observe($("cmpRadar"));$("scoreHistCard").addEventListener("toggle",()=>{if($("scoreHistCard").open)drawScoreHist()});
-function renderAnchors(){if(later("method",renderAnchors))return;const a=score?.anchors||{};$("anchorT").innerHTML=Object.entries(a).map(([k,v])=>`<tr><td><b>${esc(k)}</b></td><td>${esc(String(v).replace(/^\w+: (.)/,(m,c)=>c.toUpperCase()))}</td></tr>`).join("")||`<tr><td class="mute">Anchors appear with the scorecard data.</td></tr>`;const W=score?.weights;const wn=W?"Overall = weighted mean: "+Object.entries(W).map(([k,v])=>(DN[k]||k)+" "+Math.round(v*100)+"%").join(", ")+".":"";const sm=analysisLanguage(score?.method||"");$("weightNote").textContent=[wn,sm,"Displayed scores round to tenths, with ties rounded up. Changes compare displayed scores across assessment days. Unchanged dimensions retain zero change when an earlier release rounded a tie down."].filter(Boolean).join(" ")}
+function renderAnchors(){if(later("method",renderAnchors))return;window.menaSiteJson("data/accuracy.json",{maxAgeMs:36e5}).then(d=>{$("accuracyNote").textContent=MenaDataHealth.accuracy(d,MenaProv.fmtFull)},()=>{});const a=score?.anchors||{};$("anchorT").innerHTML=Object.entries(a).map(([k,v])=>`<tr><td><b>${esc(k)}</b></td><td>${esc(String(v).replace(/^\w+: (.)/,(m,c)=>c.toUpperCase()))}</td></tr>`).join("")||`<tr><td class="mute">Anchors appear with the scorecard data.</td></tr>`;const W=score?.weights;const wn=W?"Overall = weighted mean: "+Object.entries(W).map(([k,v])=>(DN[k]||k)+" "+Math.round(v*100)+"%").join(", ")+".":"";const sm=analysisLanguage(score?.method||"");$("weightNote").textContent=[wn,sm,"Displayed scores round to tenths, with ties rounded up. Changes compare displayed scores across assessment days. Unchanged dimensions retain zero change when an earlier release rounded a tie down."].filter(Boolean).join(" ")}
 
 /* ---------- wires ---------- */
 /* Stored topic names stay stable for the collector and the worker; readers see the plain labels. "Diplomacy" is the old default and reads as Politics. */

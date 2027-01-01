@@ -116,5 +116,13 @@
     element.querySelectorAll("details").forEach((detail,index) => detail.open = Boolean(open[index]));
   }
 
-  globalThis.MenaDataHealth = {currentAssessment, sanctions, situation, deskClocks, render};
+  /** The newest accuracy check that counts (data/accuracy.json), as a sentence for the method page. */
+  function accuracy(doc, day) {
+    const check = (Array.isArray(doc?.checks) ? doc.checks : []).find(row => row?.trusted === true);
+    const {severity, label, grouping} = check?.agreed || {}, counts = [check?.right, severity, label, grouping];
+    if (!counts.every(n => Number.isInteger(n) && n >= 0 && n <= check.stories) || !Number.isFinite(Date.parse(check.at))) return "";
+    return `On ${day(check.at)} it agreed with the severity of ${severity}, the source label of ${label} and the grouping of ${grouping}, and with all three for ${check.right}.`;
+  }
+
+  globalThis.MenaDataHealth = {currentAssessment, sanctions, situation, deskClocks, accuracy, render};
 })();

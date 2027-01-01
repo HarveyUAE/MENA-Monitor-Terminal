@@ -8,7 +8,7 @@ from pathlib import Path
 from atomic_io import write_text
 
 DATA = Path(__file__).resolve().parents[1] / "data"
-MATCHES, SEVERITY = DATA / "story-matches.json", DATA / "story-severity.json"
+MATCHES, SEVERITY, CHECKS = DATA / "story-matches.json", DATA / "story-severity.json", DATA / "accuracy.json"
 # The rows of the severity table (docs/ACCURACY-CHECK.md), as the readers see them, each with its level.
 LEVELS = {"routine": 1, "words": 2, "business": 2, "comment": 2, "accident": 2, "step": 3, "disaster": 3, "violence": 3, "violence_10": 4,
           "violence_50": 5, "key_target": 4, "grave_step": 4, "critical": 5}
@@ -23,6 +23,14 @@ def matches(path=MATCHES):
 def kinds(path=SEVERITY):
     """{"<report>": {"first": a row of the table, "second": another or none}}"""
     return _load(path, lambda key, row: row["first"] in LEVELS and row.get("second") in (None, *LEVELS))
+
+
+def in_use(what, path=CHECKS):
+    """Whether the weekly check (self_check.py) still finds the readers' "matches" or "severity" worth applying. Until a check says no, yes."""
+    try:
+        return json.loads(Path(path).read_text(encoding="utf-8"))["checks"][0]["use"][what] is not False
+    except (OSError, ValueError, KeyError, IndexError, TypeError):
+        return True
 
 
 def _load(path, sound):

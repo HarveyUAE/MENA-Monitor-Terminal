@@ -390,6 +390,18 @@ def hours(name, default):
     return timedelta(hours=float(os.environ.get(name, default)))
 
 
+def accuracy_checks(data, now):
+    """The weekly accuracy check (self_check.py): what it found goes out for a day, and so does nothing else until it stops running."""
+    try:
+        found = [(parse_time(row["at"]), row) for row in json.loads((data / "accuracy.json").read_text(encoding="utf8"))["checks"] if row["trusted"]]
+    except (OSError, ValueError, KeyError, TypeError):
+        return []   # before its first run there is no file
+    found = [(at, row) for at, row in found if at]
+    if not found or now - found[0][0] > ACCURACY_MAX:
+        return [f"Accuracy check: none has counted since {found[0][0].date() if found else 'it started'} (limit {ACCURACY_MAX.days} days)"]
+    return [str(text) for text in found[0][1].get("alerts") or []] if now - found[0][0] < timedelta(days=1) else []
+
+
 def main(now=None):
     now = now or datetime.now(timezone.utc)
     feed_limit = timedelta(minutes=float(os.environ.get("FEED_MAX_MINUTES", "90")))
@@ -469,7 +481,7 @@ def main(now=None):
     briefs = lambda d: [body.get("date") for _, body in desk_rows(d, "briefs")]
     problem = check("data/desk.json briefs (daily brief)", data / "desk.json", (briefs,), hours("BRIEF_MAX_HOURS", "36"), now)
     problems += [problem] if problem else []
-    problems += consistency_checks(data, now)
+    problems += consistency_checks(data, now) + accuracy_checks(data, now)
     if os.environ.get("CHECK_WORKER"):
         found, notices = worker_checks(os.environ["CHECK_WORKER"].rstrip("/"), now)
         problems += found
@@ -483,7 +495,7 @@ def main(now=None):
     for notice in silent_feeds(data, now):
         print(f"::warning title=Silent news feed::{notice}")
     for problem in problems:
-        print(f"::error::{'' if problem.startswith(('figures disagree', 'Worker ', 'AI writing', 'Failing job')) else 'Stale data: '}{problem}")
+        print(f"::error::{'' if problem.startswith(('figures disagree', 'Worker ', 'AI writing', 'Failing job', 'Accuracy check')) else 'Stale data: '}{problem}")
     if not problems:
         print("All published data files are within their freshness limits.")
     report = os.environ.get("STALENESS_REPORT")
@@ -494,6 +506,7 @@ def main(now=None):
     return 1 if problems else 0
 
 
+ACCURACY_MAX = timedelta(days=9)           # it runs each week, and the days after when a run fails or doesn't count
 REMIND = timedelta(hours=23, minutes=30)   # an hourly run a little early still gives one reminder a day
 MARKER = re.compile(r"<!-- alerted (\{.*?\}) -->")
 

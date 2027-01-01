@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import {test} from "node:test";
 import "../data-health.js";
 
-const {currentAssessment, deskClocks, sanctions, situation, render} = globalThis.MenaDataHealth;
+const {accuracy, currentAssessment, deskClocks, sanctions, situation, render} = globalThis.MenaDataHealth;
 const now = Date.parse("2026-12-22T13:20:00Z");
 const current = "2026-12-22T13:15:00Z";
 const older = "2026-12-18T23:30:00Z";
@@ -64,4 +64,13 @@ test("missing, empty and inconsistent denominators do not render a meter", () =>
   assert.doesNotMatch(coverageHtml({sources:{configured:2, usable:3}}), /<meter/);
   assert.match(coverageHtml({sources:{configured:2, usable:0}}), /max="2" value="0"/);
   assert.match(coverageHtml({sources:{reachable:6}}), /Reachable feeds<\/th><td>6<\/td>/);
+});
+
+test("the method page quotes the newest accuracy check that counts, or nothing", () => {
+  const check = {at:"2027-01-04T05:41:00+00:00",trusted:true,stories:50,right:28,agreed:{severity:43,label:39,grouping:40}};
+  const say = (...checks) => accuracy({checks}, stamp => stamp.slice(0,10));
+  assert.equal(say({...check,trusted:false,right:3}, check, {...check,right:31}),
+    "On 2027-01-04 it agreed with the severity of 43, the source label of 39 and the grouping of 40, and with all three for 28.");
+  for (const broken of [undefined, {}, {...check,trusted:false}, {...check,agreed:null}, {...check,right:"<b>"}, {...check,right:51}, {...check,at:"soon"}]) assert.equal(say(broken), "");
+  for (const doc of [null, undefined, {}, {checks:3}]) assert.equal(accuracy(doc, String), "");
 });
