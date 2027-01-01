@@ -22,7 +22,7 @@ Separate cards are the default because a wrong merge misleads more than a repeat
 
 ## How serious is it?
 
-[The severity table](ACCURACY-CHECK.md) says what each level covers. The rules go by words, so talk of a strike can score as a strike. Each reader says which row of the table a ranked story belongs to, and the middle one of the three levels counts. A story stays at level 5 only when both readers put it there. Risk levels keep using the rules' severity of each report.
+[The severity table](ACCURACY-CHECK.md) says what each level covers. The rules go by words, so talk of a strike can score as a strike. Each reader says which row of the table a ranked story belongs to, and the middle one of the three levels counts. A story stays at level 5 only when both readers put it there. Risk levels keep using the rules' severity of each report. The reports of such a story carry the settled level as `storySeverity`, for the pages that list a story without an event.
 
 Words that three newsrooms report, such as a threat of new strikes, stay in the news at severity 2. They rank below the attacks.
 

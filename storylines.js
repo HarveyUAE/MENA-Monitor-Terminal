@@ -66,11 +66,12 @@
   const titleCase = (k) => k.replace(/\b\p{L}/gu, (c) => c.toUpperCase()).replace(/^(Irgc|Ukmto|Lng|Rsf|Idf|Gerd|Opec)\b/, (w) => w.toUpperCase());
   const assign = (event, storylines = STORYLINES) => explain(event, storylines).storyline;
 
-  /* The event's severity: the ranked event's when the collector scored it, else the highest item score. */
+  /* The event's severity: the ranked event's when the collector scored it, else the highest item score. An item has a storySeverity
+     when two AI readers settled another level for its story. */
   function severity(event) {
     const ranked = Number(event.ranked && event.ranked.severity);
     if (Number.isFinite(ranked) && ranked > 0) return ranked;
-    return Math.max(0, ...(event.items || []).map((x) => Number(x.severity) || 0));
+    return Math.max(0, ...(event.items || []).map((x) => Number(x.storySeverity ?? x.severity) || 0));
   }
 
   const isRelay = (x) => lower(x.label) === "aggregator";

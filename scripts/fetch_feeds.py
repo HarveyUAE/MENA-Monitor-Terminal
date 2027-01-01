@@ -3351,6 +3351,11 @@ def build_events(clusters, now, limit=MAX_EVENTS, candidates=(), previous_items=
             sev = min(sev, 2)
         read = (kinds or {}).get(report_key(lead)) or {}
         by_rules, sev = sev, settled.severity(sev, read)
+        # News goes by the reports of a story that the limit leaves out. Their own level stays the rules': the risk levels count it.
+        for row in members:
+            row.pop("storySeverity", None)
+            if by_rules != sev:
+                row["storySeverity"] = sev
         last = members[-1]["_ts"]
         age_h = max((now - last).total_seconds() / 3600, 0)
         best = min(("ABCDEF".find((m.get("grade") or "C3")[0]) if (m.get("grade") or "C")[0] in "ABCDEF" else 9) for m in carrying)
