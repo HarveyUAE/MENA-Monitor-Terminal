@@ -1,5 +1,6 @@
 """Article-level constraints and reporting independence for the regional digest."""
 from collections import defaultdict
+from difflib import SequenceMatcher
 from functools import lru_cache
 import re
 import unicodedata
@@ -140,11 +141,12 @@ NUMBER_NAMES = dict(zip("two three four five six seven eight nine ten eleven twe
 
 @lru_cache(maxsize=1024)
 def _copy_signature(title, summary):
-    head = frozenset(NUMBER_NAMES.get(w, w) for w in words(HEADLINE_FRAME.sub("", title)))
+    order = tuple(NUMBER_NAMES.get(w, w) for w in words(HEADLINE_FRAME.sub("", title)))
+    head = frozenset(order)
     lead = words(summary)[:60]
     # A boilerplate or headline-length excerpt must not disable title matching.
     body = frozenset(zip(lead, lead[1:], lead[2:])) if sum(w not in head for w in lead) >= 12 else frozenset()
-    return head, body, tuple(lead) if len(lead) >= 6 else ()
+    return head, body, tuple(lead) if len(lead) >= 6 else (), order
 
 
 FAMILIES = {"UN Press":"UN News", "AP News":"Associated Press", "BBC":"BBC News", "Reuters World":"Reuters",
@@ -158,23 +160,30 @@ def family(row):
     return FAMILIES.get(name, name)
 
 
-SAME_TEXT = 8       # a headline of this many different words is rarely written twice
+SAME_TEXT = 8       # words in the same order: a headline this long is rarely written twice
 
 
+@lru_cache(maxsize=4096)
 def reworded(left, right):
     """One agency's headline with a word changed or cut: "Israeli forces kill four in Gaza, including girl" and "Israeli forces kill 4 in
-    Gaza, including 11-year-old girl: civil defense". Two newsrooms that count the dead apart give other numbers."""
+    Gaza, including girl: civil defense". Two newsrooms that write their own put the words in another order or count other dead."""
     short, long = sorted((left, right), key=len)
-    return len(short) >= SAME_TEXT and len(short & long) >= .85 * len(short) and not any(w.isdigit() for w in short - long)
+    if len(short) < SAME_TEXT or any(w.isdigit() for w in set(short) - set(long)):
+        return False
+    same = sum(block.size for block in SequenceMatcher(None, left, right, False).get_matching_blocks())
+    return same >= max(SAME_TEXT, .75 * len(long))
 
 
 def copied(a, b):
     """Compare comparable text. A headline alone cannot demonstrate original reporting."""
-    left, first, excerpt = a
-    right, second, other = b
+    left, first, excerpt, told = a
+    right, second, other, heard = b
     if excerpt and excerpt == other:
         return True
-    if first and first == second or reworded(left, right):
+    if first and first == second or reworded(told, heard):
+        return True
+    # A text that is another outlet's headline: an agency's own, under a new one.
+    if reworded(told, other) or reworded(heard, excerpt):
         return True
     if any(x.isdigit() for x in left ^ right):
         return False
@@ -190,6 +199,17 @@ SECONDARY_CREDIT = re.compile(
 WIRE_REFERENCE = re.compile(
     r"\b(?:according to|citing|told|tells?|(?:witness(?:es)?|officials?|sources?) to) (?:the )?"
     r"(Reuters|AP|AFP|Associated Press)\b|\b(Reuters|AP|AFP|Associated Press) (?:reports?|reveals?|says|reported)\b", re.I)
+
+
+# "A security source told AFP" or "with an AFP journalist witnessing" stands in AFP's own text, whoever publishes it.
+AGENCY_TEXT = re.compile(r"\b(?:told|tells|to|with|by) (?:the |an? )?(Reuters|AFP|Agence France-Presse|AP|Associated Press)\b(?! (?:report|investigation|poll|survey|tally))")
+AGENCIES = {"AP": "Associated Press", "Agence France-Presse": "AFP"}
+
+
+def agency_text(row):
+    """The agency whose text an outlet carries without saying so at the top, or ""."""
+    match = AGENCY_TEXT.search((row.get("summary") or "")[:600])
+    return AGENCIES.get(match[1], match[1]) if match else ""
 
 
 def secondary_report(row):
@@ -209,13 +229,13 @@ def secondary_report(row):
 def independent_reports(rows):
     """One supporting report per distinct origin. Never join two wires through a host.
 
-    Resolve single-text families first. A publisher carrying both Reuters and AP
-    copy adds no third source, but an additional distinct report can count.
+    Resolve the agencies first, then single-text families. A publisher carrying both Reuters
+    and AP copy adds no third source, but an additional distinct report can count.
     Resolve ties consistently across timeline, evidence, ranking and alert order.
     """
     groups = defaultdict(list)
     for row in rows:
-        name = family(row)
+        name = not row.get("reportingOrigin") and agency_text(row) or family(row)
         if name:
             groups[name].append(row)
     if len(groups) < 2:
@@ -223,8 +243,8 @@ def independent_reports(rows):
     signatures = {name: {copy_signature(r) for r in group} for name, group in groups.items()}
 
     def priority(name):
-        explicit = any(r.get("reportingOrigin") for r in groups[name])
-        return len(signatures[name]), not explicit, name.casefold(), name
+        explicit = any(r.get("reportingOrigin") or agency_text(r) for r in groups[name])
+        return not explicit, len(signatures[name]), name.casefold(), name
 
     chosen, prior = {}, []
     for name in sorted(groups, key=priority):

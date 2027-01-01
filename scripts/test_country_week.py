@@ -73,7 +73,7 @@ def test_an_outlet_that_reported_something_else_does_not_vouch_for_a_headline():
     t = "2026-12-23T10:00:00Z"
     rows = [row("Two oil tankers hit mines near Khasab, east of Musandam in Oman", t, "Mehr News Agency", "a", "state"),
             row("Two oil tankers hit by projectiles off Khasab in Oman", "2026-12-23T12:00:00Z", "Arab News", "a"),
-            row("Oil tankers hit by projectiles near Khasab in Oman", "2026-12-23T13:00:00Z", "Reuters", "a")]
+            row("Projectiles hit two oil tankers near Khasab, Oman says", "2026-12-23T13:00:00Z", "Reuters", "a")]
     shown = week.build(dict(items=rows), NOW)["countries"]["OM"]["2026-12-23"]
     assert [(s["title"], s["outlets"]) for s in shown] == [("Two oil tankers hit by projectiles off Khasab in Oman", 2)]
 
@@ -104,12 +104,12 @@ def test_a_partisan_outlet_does_not_supply_the_headline():
 def test_a_serious_event_only_state_or_partisan_outlets_carried_is_shown_and_marked():
     t = "2026-12-21T10:00:00Z"
     title = "Tanker hit by unidentified projectile off Oman, crew safe"
-    side = [row(title, t, "Mehr News Agency", label="state"), row(title + ", UKMTO says", t, "Press TV", label="partisan")]
+    side = [row(title, t, "Mehr News Agency", label="state"), row("Unidentified projectile hits tanker off Oman and crew is safe", t, "Press TV", label="partisan")]
     shown = lambda rows: week.build(dict(items=rows), NOW)["countries"].get("OM", {})
     (story,), = shown(side).values()
     assert story["oneSided"] is True and story["outlets"] == 2
     assert not shown(side[:1])                                  # one agency alone is not enough
-    another = [dict(r, title=r["title"].replace("Tanker", "Drone boat").replace("projectile", "missile"), url=r["url"] + "b") for r in side]
+    another = [dict(r, title=r["title"].replace("Tanker", "Drone boat").replace("tanker", "drone boat").replace("projectile", "missile"), url=r["url"] + "b") for r in side]
     assert sum(map(len, shown(side + another).values())) == 1   # one a day
     told = shown([*side, row(title, t, "Reuters")])
     assert told and "oneSided" not in [*told.values()][0][0]    # a neutral outlet tells it, so no mark

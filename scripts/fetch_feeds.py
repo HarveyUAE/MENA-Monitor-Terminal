@@ -3772,7 +3772,8 @@ def refresh_headlines():
     items, guard, coverage_status = protect_digest(previous, candidate, healthy, checked, holds, health)
     try:
         events = enrich(items, now, previous_items=previous.get("items", []), dates=publisher_dates,
-                        matches=settled.matches() if settled.in_use("matches") else {}, kinds=settled.kinds() if settled.in_use("severity") else {})
+                        matches=settled.matches() if settled.in_use("matches") else {}, kinds=settled.kinds() if settled.in_use("severity") else {},
+                        tells=settled.sources())
     except Exception as e:
         print("enrich failed:", repr(e)[:120], file=sys.stderr)
         items, guard, coverage_status = protect_digest(previous, candidate, healthy, checked, holds, health, failed=True)
