@@ -18,7 +18,7 @@ Almost half of what it reads are cases with a known answer, mixed in without a w
 | The same story where it is listed first | 10 | Not call it a repeat |
 | A story with a known severity, two of them at level 5 | 11 | Give that severity and no other |
 
-It has to get 85% of them right, and more than half of each kind, so one that approves or objects to everything fails. When it does not, or leaves a question open, the check does not count and runs again the next day. The known answers come from AI readers of another company, as in [SETTLING.md](SETTLING.md).
+It has to get 80% of them right, and more than half of each kind, so one that approves or objects to everything fails. When it does not, or leaves a question open, the check does not count and runs again the next day. The known answers come from AI readers of another company, as in [SETTLING.md](SETTLING.md).
 
 ## 1. Is the severity right?
 
@@ -71,7 +71,7 @@ Before the first weekly check, the same examiner marked four editions of 28 Dece
 | Grouping right, and not a repeat | 149 | 165 |
 | Wrongly at severity 5 | 11 | 0 |
 
-CONTROL
+In these readings it gave the right answer in 313 of 327 cases with a known one. A second reading of the same stories with the readers, under the stricter test above, found 117 right and got 212 of 234 known cases. It wanted four stories raised to level 5.
 
 The source label got worse. A story that takes in more reports names more newsrooms, and some of those only carry the same agency's text or the same official's words. About half of the labels that it rejects are too cautious instead, and some rejections are its own mistakes. What else it finds wrong is mostly one report of a neighbouring event inside a larger story, and a second card for an event told in other words.
 

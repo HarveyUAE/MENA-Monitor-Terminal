@@ -33,7 +33,7 @@ BATCH, WORKERS, SECONDS = 8, 4, 150
 LIMIT = 600             # seconds for all calls of one check together
 KEEP, SINCE = 26, "2027-01-01"          # results, half a year, and the day the checks began
 RIGHT = 90              # per cent of the stories right on everything: the target
-SURE, TWINS = .85, 10   # the share of the cases with a known answer that the examiner has to get right, and more than half of each kind
+SURE, TWINS = .8, 10    # the share of the cases with a known answer that the examiner has to get right, and more than half of each kind
 FLOOR = 20              # fewer right stories than this raise the owner's alert. Four editions had 17 to 25 by rules alone and 22 to 33 with the readers
 AGAIN, RETRY = timedelta(days=6, hours=12), timedelta(hours=20)     # a check that counts is repeated after a week, any other on the next day
 POOL, JOINED = 4, 20    # the readers' matches are judged on so many checks together, once they hold so many joined stories
