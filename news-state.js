@@ -241,7 +241,7 @@
     if (!news.length) empty = "The wire fills at the next refresh. Stories appear here as soon as outlets publish.";
     else if (state.triage === "saved") { empty = "No saved stories match these filters."; emptyAction = nFilters || q ? { key: "saved", label: "Show all saved" } : null; }
     else if (signalOn && hiddenBySignal > 0) {
-      empty = `Signal hides ${stories(hiddenBySignal)} that match these filters.`;
+      empty = `Signal hides ${stories(hiddenBySignal)} of lower severity under these filters.`;
       emptyAction = { key: "triage-all", label: "Show them" };
     } else if (state.multi) { empty = "No stories carried by several independent outlets match."; emptyAction = { key: "clear", label: "Any evidence" }; }
     else if (state.primaryOnly) { empty = "No stories with a linked primary record match these filters."; emptyAction = { key: "clear", label: "Clear filters" }; }
