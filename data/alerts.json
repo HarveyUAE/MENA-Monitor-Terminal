@@ -1,6 +1,41 @@
 {
- "generated": "2027-01-01T22:46:14Z",
+ "generated": "2027-01-01T22:48:14Z",
  "alerts": [
+  {
+   "key": "0d241df170",
+   "eventId": "3c6364485b",
+   "title": "Burnham Holds Iran Meeting as UK Government Evacuates Diplomats",
+   "theatre": "iran",
+   "tag": "Politics",
+   "countries": [
+    "GB",
+    "IR",
+    "US"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Reuters",
+     "Ynetnews"
+    ],
+    "outlets": 4,
+    "origins": 1,
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 2 newsrooms"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2027-01-01T21:17:38Z",
+   "updated": "2027-01-01T22:46:28Z",
+   "url": "https://www.bloomberg.com/news/articles/2027-01-01/burnham-holds-iran-meeting-as-uk-government-evacuates-diplomats"
+  },
   {
    "key": "e32713d7cd",
    "eventId": "e32713d7cd",
@@ -43,7 +78,7 @@
     "IR",
     "SA"
    ],
-   "severity": 5,
+   "severity": 3,
    "evidence": {
     "status": "reported",
     "newsrooms": 1,
@@ -60,7 +95,7 @@
     "label": "One eligible newsroom"
    },
    "phase": "breaking",
-   "reason": "severity",
+   "reason": "breaking",
    "label": "",
    "first": "2027-01-01T22:39:00Z",
    "updated": "2027-01-01T22:39:00Z",
@@ -101,46 +136,42 @@
    "url": "https://bsky.app/profile/spectatorindexen.bsky.social/post/3n63bbrlw6w2n"
   },
   {
-   "key": "5d4f02ceaf",
-   "eventId": "5d4f02ceaf",
-   "title": "Iran's Rezaei threatens 'unprecedented global economic crisis' if attacked",
+   "key": "debe8cc48d",
+   "eventId": "debe8cc48d",
+   "title": "Did Iran supply Cuba with drones? What we know about US claims",
    "theatre": "iran",
-   "tag": "Conflict",
+   "tag": "Other",
    "countries": [
     "IR",
-    "US",
-    "IL",
-    "IQ",
-    "SY"
+    "US"
    ],
    "severity": 3,
    "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
+    "status": "claimed",
+    "newsrooms": 1,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "The Jerusalem Post",
-     "Reuters"
+     "Al Jazeera English"
     ],
-    "outlets": 2,
-    "origins": 1,
-    "independentCount": 2,
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
     "provenance": true,
     "contestChecked": true,
-    "label": "Corroborated by 2 newsrooms"
+    "label": "Claim, not confirmed"
    },
-   "phase": "developing",
-   "reason": "developing",
+   "phase": "breaking",
+   "reason": "breaking",
    "label": "",
-   "first": "2027-01-01T21:47:00Z",
-   "updated": "2027-01-01T22:33:36Z",
-   "url": "https://www.jpost.com/middle-east/iran-news/article-920065"
+   "first": "2027-01-01T22:32:50Z",
+   "updated": "2027-01-01T22:32:50Z",
+   "url": "https://www.aljazeera.com/news-analysis/2027/1/1/did-iran-supply-cuba-with-drones-what-we-know-about-us-claims?traffic_source=rss"
   },
   {
    "key": "853cfb99d3",
    "eventId": "853cfb99d3",
-   "title": "Three explosions reported in northeastern Iranian city of Mashhad - report",
+   "title": "Explosions rock Iran as blasts heard in Tehran and Mashhad, attempted assassination reported",
    "theatre": "iran",
    "tag": "Other",
    "countries": [
@@ -149,20 +180,20 @@
    "severity": 3,
    "evidence": {
     "status": "attributed",
-    "newsrooms": 2,
+    "newsrooms": 3,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Arab News",
-     "Ynetnews"
+     "The Jerusalem Post",
+     "Arab News"
     ],
     "outlets": 3,
     "origins": 0,
-    "speaker": "Three explosions",
-    "independentCount": 2,
+    "speaker": "attempted assassination",
+    "independentCount": 3,
     "provenance": true,
     "contestChecked": true,
-    "label": "Attributed to Three explosions, not independently confirmed"
+    "label": "Attributed to attempted assassination, not independently confirmed"
    },
    "phase": "developing",
    "reason": "developing",
@@ -205,7 +236,7 @@
    "url": "https://shafaq.com/en/Syria/Israel-intercepts-unidentified-drones-over-Syria-s-Quneitra"
   },
   {
-   "key": "4548a4d590",
+   "key": "d24a2eca77",
    "eventId": "e3acad39bb",
    "title": "Israeli strikes in Gaza kill at least 20 Palestinians",
    "theatre": "levant",
@@ -219,7 +250,7 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 24,
+    "newsrooms": 23,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
@@ -228,7 +259,7 @@
     ],
     "outlets": 28,
     "origins": 2,
-    "independentCount": 24,
+    "independentCount": 23,
     "provenance": true,
     "tolls": [
      {
@@ -258,14 +289,14 @@
      }
     ],
     "contestChecked": true,
-    "label": "Corroborated by 24 newsrooms"
+    "label": "Corroborated by 23 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2027-01-01T07:37:18Z",
+   "first": "2027-01-01T07:55:36Z",
    "updated": "2027-01-01T22:20:53Z",
-   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQMzBTUUpnN3BsVHNkM1IxaGZiYlhCeDFTYzBZYjdZRzRtZXNEc0J3c0l6V3lfSllsNlBKRWtKZzk5TFcxWkpSVFU2dnF1ZlJhN1M3aEtfYWNoamg2dU5pWUhxZ0dTdlF5RVk0Zkozc1pKZi1sR1lhWDVWSF9QdmE5N2MxMmdyZzgyZ3NyUUwzcXJLeFl3SzJsUHJmb2I4Zw?oc=5"
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPM09ZbzJpTUhEX3JTbWNsdVB0MVl2cTF1VUlyVTQycWRFclBhNWxfaURDQkRBbDRnaVkyYnRqSE9Wb0Iyd2dQTWJWby1XM1ZRYkFZOGtLeXpMYkNPUTBmdDVYMG5ieGRSVC1PS2VNNXBZOFBLTDljZ0dMT19IMUdVVGxSTmw0VVdvTmhQSDlvWVBNWmZMTjZBbXEydDZGZUItOUdxN20xSl9WVGRHMFhxVFJR?oc=5"
   },
   {
    "key": "15bc32adba",
