@@ -61,8 +61,8 @@ STATES = {
     "QA": ("Qatar", r"\b(?:Qataris?|Qatar|Doha|Ras Laffan|Al[- ]Udeid)\b"),
     "KW": ("Kuwait", r"\b(?:Kuwaitis?|Kuwait|Mina (?:al-|Al )?Ahmadi)\b"),
     "BH": ("Bahrain", r"\b(?:Bahrainis?|Bahrain|Manama)\b"),
-    "OM": ("Oman", r"(?<!Gulf of )\b(?:Omanis?|Oman)\b(?! Sea)|\b(?:Muscat|Khasab|Sohar|Duqm|Salalah)\b"),
-    "YE": ("Yemen", r"\b(?:Yemenis?|Yemen|Sana'?a|Taiz|Aden|Hodeidah?|Hudaydah|Saada|Ras Isa|Marib|Mocha)\b"),
+    "OM": ("Oman", r"(?:(?<!Gulf of )\b(?:Omanis?|Oman)\b(?! Sea)|\b(?:Muscat|Khasab|Sohar|Duqm|Salalah)\b)"),
+    "YE": ("Yemen", r"\b(?:Yemenis?|Yemen|Sana'?a|Taiz|(?<!Gulf of )Aden|Hodeidah?|Hudaydah|Saada|Ras Isa|Marib|Mocha)\b"),
 }
 STATE_IDS = tuple(STATES)
 # A ship attacked this close to a country's coast counts for that country. UKMTO measures from a town on the shore.
@@ -173,13 +173,13 @@ def theatres_of(row):
 
 
 SHIP_ATTACKED = re.compile(
-    r"(?=.*\b(?:tankers?|ships?|vessels?|(?<!aircraft )carriers?|freighters?|fleet)\b)"
-    r"(?=.*\b(?:hits?|struck|strikes? on|attack\w*|projectiles?|explo\w+|ablaze|damaged|incident)\b)", re.I)
+    r"(?=.*\b(?:(?:super)?tankers?|ships?|vessels?|(?<!aircraft )carriers?|freighters?|dhows?|(?<!Fifth )(?<!5th )fleet)\b)"
+    r"(?=.*\b(?:hits?|struck|strikes? on|attack\w*|projectiles?|explo\w+|ablaze|on fire|burn\w*|sunk|sinks?|seiz\w*|hijack\w*|boarded|targeted|damaged|incident)\b)", re.I)
 ONSHORE_SITE = r"(?:terminal|refinery|port|depot|airport|base|facility|plant|harbou?r|berth)s?\b"
 AT_A_SITE = re.compile(rf"\b{ONSHORE_SITE} (?:(?:was|is|were) )?(?:hit|struck|attacked|targeted|bombed)\b"
                        rf"|\b(?:on|at|in|inside) (?:(?!near\b|off\b)[\w'’-]+ ){{0,4}}{ONSHORE_SITE}", re.I)
 SEA_PLACE = r"(?:off|near|outside|(?:north|south)?(?:east|west)(?:ern)?|north(?:ern)?|south(?:ern)?|coast|waters)"
-DISTANCE = re.compile(r"(\d+(?:\.\d+)?)[ -]?(nm\b|nautical miles?\b|miles?\b|km\b|kilomet\w+)", re.I)
+DISTANCE = re.compile(r"(\d[\d,]*(?:\.\d+)?)[ -]?(nm\b|nautical miles?\b|miles?\b|km\b|kilomet\w+)", re.I)
 IN_NM = {"n": 1, "m": 0.869, "k": 0.54}
 NOTICE_KIND = re.compile(r"UKMTO #?[\d-]+ · (?:Attack|Hijack|Boarding|Seizure)\b", re.I)
 NOTICE_PLACE = re.compile(r"\bincident (?:(?P<far>\d+(?:\.\d+)?) ?NM [\w-]+ of|(?:with)?in|at) (?P<place>[^.]{3,60})", re.I)
@@ -187,11 +187,16 @@ NOTICE_PLACE = re.compile(r"\bincident (?:(?P<far>\d+(?:\.\d+)?) ?NM [\w-]+ of|(
 
 def near_coast(text):
     """False when the text puts the event further out than COAST_NM."""
-    return all(float(n) * IN_NM[unit[0].lower()] <= COAST_NM for n, unit in DISTANCE.findall(text))
+    return all(float(n.replace(",", "")) * IN_NM[unit[0].lower()] <= COAST_NM for n, unit in DISTANCE.findall(text))
 
 
 def off_coast(text, terms):
-    return re.search(rf"\b{SEA_PLACE}\b[^;:]{{0,30}}?{terms}", text, re.I)
+    return re.search(rf"\b{SEA_PLACE}\b[^;:]{{0,30}}?{terms}|{terms}(?:['’]s)? (?:\w+ )?(?:waters|coast|anchorage)\b", text, re.I)
+
+
+def in_port(text, terms):
+    """"Tanker hit at Jizan": the ship was in the place itself, not in its waters."""
+    return re.search(rf"\b(?:at|in|inside) (?:the )?(?:port of )?{terms}(?!(?:['’]s)? (?:\w+ )?(?:waters|coast|anchorage))", text, re.I)
 
 
 def states_named(title):
@@ -206,13 +211,15 @@ def states_named(title):
         else:
             clauses.append(part)
     for part in clauses:
-        at_sea = SHIP_ATTACKED.search(part) and not AT_A_SITE.search(part)
+        mixed = SHIP_ATTACKED.search(part)
         # "Tanker hit off Oman as drones strike Kuwait": the two halves are judged apart.
-        for piece in re.split(r"\s(?:as|while|amid|after|before)\s", part, flags=re.I) if at_sea else [part]:
+        pieces = re.split(r"\s(?:as|while|amid|after|before|and(?=(?: \S+){3}))\s", part, flags=re.I) if mixed else [part]
+        for piece in pieces:
+            at_sea = mixed and not AT_A_SITE.search(piece)
             for key, (_, terms) in STATES.items():
                 if not re.search(terms, piece, re.I):
                     continue
-                if not at_sea or VIOLENCE.search(piece) and not SHIP_ATTACKED.search(piece) and not off_coast(piece, terms):
+                if not at_sea or SHIP_ATTACKED.search(piece) and in_port(piece, terms) or VIOLENCE.search(piece) and not SHIP_ATTACKED.search(piece) and not off_coast(piece, terms):
                     out[key] = False   # on its soil, which outweighs a ship in another clause
                 elif (SHIP_ATTACKED.search(piece) or VIOLENCE.search(piece)) and off_coast(piece, terms) and near_coast(piece):
                     out.setdefault(key, True)

@@ -116,6 +116,11 @@ def test_which_countries_a_headline_puts_on_the_map():
     ("Tanker hit 60 nautical miles off Oman", {}), ("Tanker hit 20 nautical miles off Oman", {"OM": True}),
     ("Tanker hit at Saudi refinery by projectile", {"SA": False}), ("Two killed as tanker hit in Fujairah port", {"AE": False}),
     ("US aircraft carrier strikes Yemen's Hodeidah", {"YE": False}),
+    ("Iranian missiles hit US Fifth Fleet headquarters in Bahrain", {"BH": False}), ("Iranian missiles hit Kuwait and tankers in Gulf", {"KW": False}),
+    ("Tanker attacked in Omani waters", {"OM": True}), ("Tanker hit at Jizan as Houthis renew threat", {"SA": False}),
+    ("Tanker hit off Oman after strikes on Iranian ports", {"OM": True}), ("Iran seizes tanker off Oman coast", {"OM": True}),
+    ("Qatari tanker seized by Iran in Strait of Hormuz", {}), ("Supertanker on fire off Oman", {"OM": True}),
+    ("Tanker bound for Sohar struck in Red Sea", {}), ("Tanker hit 1,000 km off Oman", {}),
 ])
 def test_a_ship_counts_where_it_was_hit_not_where_it_is_from(title, found):
     assert levels.states_named(title) == found
@@ -152,7 +157,10 @@ def test_a_rise_needs_a_second_reading_that_agrees(monkeypatch):
     model.complete.side_effect = [answer(5), answer(5)]
     assert risk.state_levels(old, evidence, model, NOW, [], {}, {})["SA"]["level"] == 5
     model.complete.side_effect = [answer(5), answer(5, ["SA"])]
-    with pytest.raises(risk.DraftError, match="second reading"):
+    with pytest.raises(risk.NoSecondReading):
+        risk.state_levels(old, evidence, model, NOW, [], {}, {})
+    model.complete.side_effect = [answer(5), answer("4")]
+    with pytest.raises(risk.NoSecondReading):   # an answer that cannot be read is no answer
         risk.state_levels(old, evidence, model, NOW, [], {}, {})
     model.complete.side_effect = [answer(2)]
     assert risk.state_levels(old, evidence, model, NOW, [], {}, {})["OM"]["level"] == 2, "a low level is not read twice"
@@ -169,6 +177,34 @@ def test_on_a_new_scale_the_stronger_reading_sets_the_level(monkeypatch):
     assert {r["level"] for r in (*out["theatres"].values(), *out["states"].values())} == {5}
     out = risk.regional(dict(snap, levelsMethod=levels.METHOD), evidence, model, NOW, {})
     assert {r["level"] for r in out["states"].values()} == {4}, "afterwards it can only hold a rise back"
+    model.complete.side_effect = lambda prompt, **kw: (json.dumps(answer(None if kw["task"] == "second" else 4)), "test")
+    assert {r["level"] for r in risk.regional(snap, evidence, model, NOW, {})["theatres"].values()} == {4}, "with no second rating the first is the only one on the new scale"
+
+
+def test_old_ratings_are_not_reworded_under_new_rules():
+    snap = {"levelsMethod": levels.METHOD - 1, "chokepoints": {"hormuz": {"ladder": "Restricted"}}, "theatres": {"gulf": {"level": 3}},
+            "states": {"OM": {"level": 1, "line": levels.QUIET, "assessedAt": risk.iso(NOW)}}}
+    doc = {"cols": {"snapshot": [["latest", snap]]}}
+    before = json.dumps(doc)
+    risk.settle_strait(doc, {}, NOW)
+    assert json.dumps(doc) == before
+
+
+def test_a_rise_of_a_country_without_a_second_reading_stops_the_review(monkeypatch):
+    monkeypatch.setattr(risk, "check_lines", lambda *args: None)
+    evidence = {key: rows(key, 1 + 10 * n) for n, key in enumerate((*levels.THEATRE_IDS, *levels.STATE_IDS))}
+    reply = {key: {"level": 5, "criterion": "Strikes on most days", "refs": [r["id"] for r in bucket]} for key, bucket in evidence.items()}
+
+    def complete(prompt, **kw):
+        if kw["task"] == "second":
+            raise risk.NoReply("no time left")
+        return json.dumps({"theatres": reply}), "test"
+    fresh = {"5": risk.iso(NOW - timedelta(days=1))}
+    snap = {"updated": risk.iso(NOW), "levelsMethod": levels.METHOD, "theatres": {k: {"level": 5, "lastMet": fresh} for k in levels.THEATRE_IDS},
+            "states": {k: {"level": 2, "lastMet": {}} for k in levels.STATE_IDS}}
+    with pytest.raises(risk.NoSecondReading):
+        risk.regional(snap, evidence, Mock(complete=complete), NOW, {})
+
 
 
 def test_a_new_scale_waits_for_every_country(monkeypatch):

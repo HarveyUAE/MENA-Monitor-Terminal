@@ -751,26 +751,32 @@ def harmful(row):
     return (row.get("severity") or 0) >= 4 or row.get("severity") == 3 and bool(GRAVE.search(text) or alarm_level(text) > 1)
 
 
+class NoSecondReading(DraftError):
+    """A level would rise and nobody has checked it: the whole review waits for the next try."""
+
+
 def second_reading(priors, proposals, evidence, models, now, rescaled=False):
     """A level rises to 3 or more only when a stronger model, given the same reports and not told of the first answer, rates
     the place at least as high. One reading has raised a level on good news, and a level once raised stays for five days.
 
     Returns {key: level} for the rises that were put to it. On a new scale there is no level to rise from, so the stronger
-    reading takes the place of the first. Without an answer the whole review waits for the next try."""
+    reading takes the place of the first. Without an answer the whole review waits for the next try: NoSecondReading."""
     due = [key for key, proposal in proposals.items() if key in priors
            and levels.raises(priors[key], proposal, {row["id"]: row for row in evidence.get(key) or []}, now)]
     if not due:
         return {}
-    text, _ = models.complete(levels.build_prompt(evidence, due), max_tokens=24000, task="second",
-                              unlike=getattr(models, "writer", ""))
-    reply = levels.read_reply(text, due)
-    if missing := [key for key in due if not isinstance(reply.get(key), dict)]:
-        raise DraftError(f"No second reading of {', '.join(missing)}")
-    if rescaled:
-        proposals.update({key: reply[key] for key in due})
+    try:
+        text, _ = models.complete(levels.build_prompt(evidence, due), max_tokens=24000, task="second")
+        reply = levels.read_reply(text, due)
+    except DraftError as error:
+        raise NoSecondReading(f"No second reading: {error}") from error
+    found = {key: (reply.get(key) or {"level": 0}).get("level") for key in due}
+    if missing := [key for key, level in found.items() if level is not None and (type(level) is not int or not 1 <= level <= 5)]:
+        raise NoSecondReading(f"No second reading of {', '.join(missing)}")
+    if rescaled:   # where it finds nothing to rate, the first answer is the only one on this scale
+        proposals.update({key: reply[key] for key, level in found.items() if level})
         return {}
-    found = {key: reply[key].get("level") for key in due}
-    found = {key: level if type(level) is int and 1 <= level <= 5 else 1 for key, level in found.items()}   # null: nothing to rate
+    found = {key: level or 1 for key, level in found.items()}   # null: nothing to rate
     print("Second reading: " + ", ".join(f"{key} {proposals[key]['level']}>{level}" for key, level in found.items()))
     return found
 
@@ -878,7 +884,7 @@ def regional(snapshot, evidence, models, now, store=None):
         try:
             states = state_levels(states, evidence, models, now, used, store or {}, snapshot)
         except DraftError as error:   # the theatres stand on their own; the countries keep their last ratings
-            if rescaled:   # none of them is on the new scale, so the whole review is tried again
+            if rescaled or isinstance(error, NoSecondReading):   # none is on the new scale, or a rise waits unread: try the review again
                 raise
             print(f"::warning::Country levels kept: {str(error)[:160]}")
     check_lines(result, cited_rows, models, store or {})
@@ -1779,7 +1785,8 @@ def settle_strait(doc, data, now):
     snap = levels.snapshot_of(doc)
     states = snap.get("states") or {}
     before = deepcopy(states)
-    if not states or not levels.with_strait(states, snap, now, before):
+    # Ratings made on an older scale never looked off the coast, so their words must not say so.
+    if not states or snap.get("levelsMethod", levels.METHOD) != levels.METHOD or not levels.with_strait(states, snap, now, before):
         return
     gulf = (snap.get("theatres") or {}).get("gulf") or {}
     tops = {k: states[k]["level"] for k in levels.MEMBERS["gulf"] if k in states
