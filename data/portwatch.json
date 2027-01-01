@@ -1,5 +1,5 @@
 {
-  "checked": "2027-01-01T17:45:38+00:00",
+  "checked": "2027-01-01T18:45:39+00:00",
   "ok": true,
   "capacityComparison": {
     "through": "2026-12-31",
@@ -35,12 +35,12 @@
     "through": "2026-12-31",
     "prior": 162,
     "current": 207,
-    "checked": "2027-01-01T17:45:38+00:00",
+    "checked": "2027-01-01T18:45:39+00:00",
     "day": {
-      "total": 43,
-      "inbound": 21,
+      "total": 40,
+      "inbound": 18,
       "outbound": 22,
-      "to": "2027-01-01T17:31:16+00:00"
+      "to": "2027-01-01T18:31:24+00:00"
     }
   },
   "oilOut": {
@@ -242,8 +242,8 @@
   ],
   "strategy": {
     "version": 1,
-    "updated": "2027-01-01T17:31:12Z",
-    "built": "2027-01-01T17:45:40.318871+00:00",
+    "updated": "2027-01-01T18:42:58Z",
+    "built": "2027-01-01T18:45:42.208566+00:00",
     "fresh": true,
     "partial": true,
     "profiles": {
@@ -273,7 +273,7 @@
             "name": "Fleet disruption",
             "idea": "Persistent repair delays could restrict lift even as traffic recovers.",
             "test": "Check downtime and loaded volumes. A rapid return to service weakens this case.",
-            "leads": 4
+            "leads": 3
           },
           {
             "name": "Different vessel mix",
@@ -349,7 +349,7 @@
             "question": "Could a breakdown in talks affect transit?",
             "watch": "Compare dated policy changes with departures.",
             "incoming": false,
-            "leads": 9
+            "leads": 8
           }
         ],
         "posts": [
@@ -421,7 +421,7 @@
             "name": "Domestic dynamics",
             "idea": "Local alliances and resources could explain changes in fighting.",
             "test": "Compare changes in territorial control with local deals and external support.",
-            "leads": 1
+            "leads": 2
           }
         ],
         "links": [
@@ -430,7 +430,7 @@
             "question": "Could water diplomacy affect regional backing?",
             "watch": "Look for changes in documented agreements.",
             "incoming": true,
-            "leads": 2
+            "leads": 3
           },
           {
             "to": "redsea",
