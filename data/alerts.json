@@ -1,10 +1,178 @@
 {
- "generated": "2027-01-01T10:31:26Z",
+ "generated": "2027-01-01T10:46:01Z",
  "alerts": [
   {
-   "key": "c237f9a7d2",
+   "key": "6cad5d44d5",
+   "eventId": "6cad5d44d5",
+   "title": "Armed agents fill Iran's cemeteries a week before massacre anniversary",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "Partisan media only",
+    "contestChecked": true,
+    "label": "Unverified claim · Partisan media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2027-01-01T10:41:08Z",
+   "updated": "2027-01-01T10:41:08Z",
+   "url": "https://www.iranintl.com/en/202701018922"
+  },
+  {
+   "key": "6dad78e755",
+   "eventId": "e102df5a1d",
+   "title": "Israeli strikes kill nine in Gaza, Palestinian health officials say",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Reuters",
+     "The Times of Israel"
+    ],
+    "outlets": 4,
+    "origins": 2,
+    "speaker": "Palestinian health officials",
+    "independentCount": 3,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to Palestinian health officials, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2027-01-01T07:41:31Z",
+   "updated": "2027-01-01T10:39:00Z",
+   "url": "https://www.al-monitor.com/originals/2027/01/israeli-strikes-kill-nine-gaza-palestinian-health-officials-say"
+  },
+  {
+   "key": "7ddcd23944",
+   "eventId": "7ddcd23944",
+   "title": "Projectile hits tanker off Oman's Sohar, UKMTO says",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "GB",
+    "IQ",
+    "OM"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Shafaq News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "UKMTO",
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2027-01-01T10:37:07Z",
+   "updated": "2027-01-01T10:37:07Z",
+   "url": "https://shafaq.com/en/World/Projectile-hits-tanker-off-Oman-s-Sohar-UKMTO-says"
+  },
+  {
+   "key": "980425c013",
+   "eventId": "980425c013",
+   "title": "Tens of thousands join Gaza rally in Istanbul",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "PS",
+    "TR"
+   ],
+   "severity": 1,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Al-Monitor"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2027-01-01T10:30:25Z",
+   "updated": "2027-01-01T10:35:34Z",
+   "url": "https://www.al-monitor.com/originals/2027/01/tens-thousands-join-gaza-rally-istanbul"
+  },
+  {
+   "key": "33f1b3ade2",
+   "eventId": "33f1b3ade2",
+   "title": "Deadly attacks, deadlocked talks, a defiant regime: Why Trump is considering new strikes on Iran",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "IR",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Egypt Independent"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2027-01-01T10:27:33Z",
+   "updated": "2027-01-01T10:27:33Z",
+   "url": "https://www.egyptindependent.com/deadly-attacks-deadlocked-talks-a-defiant-regime-why-trump-is-considering-new-strikes-on-iran/"
+  },
+  {
+   "key": "91d13ef020",
    "eventId": "985f43f9bd",
-   "title": "Two more defiant tankers catch fire in Strait of Hormuz",
+   "title": "Six more violating tankers suffer explosions, catch fire in Strait of Hormuz",
    "theatre": "hormuz",
    "tag": "Shipping",
    "countries": [
@@ -28,9 +196,9 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-31T15:59:51Z",
+   "first": "2026-12-31T20:27:15Z",
    "updated": "2027-01-01T10:19:31Z",
-   "url": "https://en.irna.ir/news/86364729/Two-more-defiant-tankers-catch-fire-in-Strait-of-Hormuz"
+   "url": "https://en.irna.ir/news/86364921/Six-more-violating-tankers-suffer-explosions-catch-fire-in-Strait"
   },
   {
    "key": "ccb08bb11f",
@@ -303,139 +471,6 @@
    "url": "https://www.aljazeera.com/news/2027/1/1/israeli-attacks-in-gaza-kill-13-including-two-children?traffic_source=rss"
   },
   {
-   "key": "6dad78e755",
-   "eventId": "e102df5a1d",
-   "title": "Israeli strikes kill nine in Gaza, Palestinian health officials say",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters",
-     "The Times of Israel"
-    ],
-    "outlets": 3,
-    "origins": 1,
-    "speaker": "Palestinian health officials",
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to Palestinian health officials, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2027-01-01T07:41:31Z",
-   "updated": "2027-01-01T09:09:43Z",
-   "url": "https://www.al-monitor.com/originals/2027/01/israeli-strikes-kill-nine-gaza-palestinian-health-officials-say"
-  },
-  {
-   "key": "f907171cc9",
-   "eventId": "f907171cc9",
-   "title": "Iraq eyes reset in 2027 as Zaidi challenges militias, seeks US investment",
-   "theatre": "iraq",
-   "tag": "Conflict",
-   "countries": [
-    "IQ",
-    "US"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al-Monitor"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2027-01-01T08:45:18Z",
-   "updated": "2027-01-01T08:45:18Z",
-   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxORjBPSy1kUnQtRlRxcGxQMVhiUzVORTVIQnRUdDBpVVZ1ZjhWRlNBc3l5dGU1a2lNSEtzUFhRRVZ5SzNibTdxejFaalhVd3lwVFI0cnh1M0VnS2ZzWWltSnlEY2tqNk8wWVluQk9nYk1Zcm1NNDVVVUlxNGdRZ0hzT2FsU2gwNm1jaUVVVmR3R3p6eU56cEdobTlCYm10YjE1cWpLWVVrcnk5RllIcTNwRQ?oc=5"
-  },
-  {
-   "key": "47ce6cc39c",
-   "eventId": "47ce6cc39c",
-   "title": "Egyptian foreign minister: we are open to security coordination with Syria",
-   "theatre": "lebanon",
-   "tag": "Politics",
-   "countries": [
-    "EG",
-    "SY"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Arab News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "Egyptian foreign minister",
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2027-01-01T08:41:11Z",
-   "updated": "2027-01-01T08:41:11Z",
-   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPczBUd0hMVWVRc0RJMmtzNi1MZk1ON0FBV2hFV2RURVJ3ZGxQVVl2WF9pb3IzcnFlMlVkWXdET1NzTlR0TUdyQnRwT2xGUGZiVktZWnN3QmJqMm03WFdfZ2dxVjVfMGprM1Z4VmFhYVQzNFBld0w3OWJqVzVBcVpzR1VrV1Y5d1IwQVdzMHNCUzNUR1pCdWFvSERTT3gxUnMtTk1JYVBDdXQzOE4yWndrU3pSbXJJZXZwNlE?oc=5"
-  },
-  {
-   "key": "738f02e495",
-   "eventId": "738f02e495",
-   "title": "Iranian hardliner tells president to bury plea for protesters on death row",
-   "theatre": "iran",
-   "tag": "Politics",
-   "countries": [
-    "IR"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "Partisan media only",
-    "contestChecked": true,
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2027-01-01T08:39:00Z",
-   "updated": "2027-01-01T08:39:00Z",
-   "url": "https://www.iranintl.com/en/202701012703"
-  },
-  {
    "key": "c46e5f6761",
    "eventId": "c46e5f6761",
    "title": "Saudi Forces Accuse Houthis of Setting Mines Adrift in Red Sea",
@@ -483,17 +518,17 @@
    "severity": 4,
    "evidence": {
     "status": "attributed",
-    "newsrooms": 5,
+    "newsrooms": 4,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Gulf News",
      "Asharq Al-Awsat"
     ],
-    "outlets": 6,
+    "outlets": 5,
     "origins": 0,
     "speaker": "Saudi-led coalition",
-    "independentCount": 5,
+    "independentCount": 4,
     "provenance": true,
     "contestChecked": true,
     "label": "Attributed to Saudi-led coalition, not independently confirmed"
@@ -542,12 +577,10 @@
    "eventId": "995b37efc8",
    "title": "Trump accuses Iran of ‘misbehaving’ as Tehran copies his ‘locked and loaded’ warning",
    "theatre": "iran",
-   "tag": "Politics",
+   "tag": "Conflict",
    "countries": [
     "IR",
     "US",
-    "AE",
-    "IN",
     "OM"
    ],
    "severity": 4,
@@ -740,13 +773,14 @@
    "url": "https://www.newsofbahrain.com/en/article/23-killed-as-tour-bus-plunges-into-ravine-in-turkey"
   },
   {
-   "key": "0a7fe0258a",
-   "eventId": "0a7fe0258a",
-   "title": "Iran Says 13 Oil Tankers Caught Fire After Hitting Sea Mines",
-   "theatre": "iran",
+   "key": "0ced88f623",
+   "eventId": "0ced88f623",
+   "title": "Second Tanker Hit at Port of Jazan, Saudi Arabia",
+   "theatre": "redsea",
    "tag": "Shipping",
    "countries": [
-    "IR"
+    "SA",
+    "YE"
    ],
    "severity": 4,
    "evidence": {
@@ -755,11 +789,10 @@
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Jordan News"
+     "Maritime Executive"
     ],
     "outlets": 1,
     "origins": 0,
-    "speaker": "Iran",
     "independentCount": 1,
     "provenance": true,
     "contestChecked": true,
@@ -767,44 +800,10 @@
    },
    "phase": "sustained",
    "reason": "severity",
-   "label": "",
-   "first": "2026-12-31T10:46:52Z",
-   "updated": "2026-12-31T10:46:52Z",
-   "url": "https://www.jordannews.jo/Section-20/Middle%20East/Iran-Says-13-Oil-Tankers-Caught-Fire-After-Hitting-Sea-Mines-60683"
-  },
-  {
-   "key": "027ed96aa7",
-   "eventId": "6715ed0a2d",
-   "title": "Tanker hit at Saudi Arabian port",
-   "theatre": "gulf",
-   "tag": "Shipping",
-   "countries": [
-    "SA",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "France 24",
-     "Maritime Executive"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 2 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
    "label": "Shipping and energy",
-   "first": "2026-12-30T09:34:05Z",
+   "first": "2026-12-30T22:28:00Z",
    "updated": "2026-12-30T22:28:00Z",
-   "url": "https://www.france24.com/en/tanker-hit-at-saudi-arabian-port"
+   "url": "https://maritime-executive.com/article/second-tanker-hit-at-port-of-jazan-saudi-arabia"
   },
   {
    "key": "7a5afc010a",
