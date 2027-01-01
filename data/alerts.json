@@ -1,6 +1,142 @@
 {
- "generated": "2027-01-01T22:01:08Z",
+ "generated": "2027-01-01T22:16:15Z",
  "alerts": [
+  {
+   "key": "44c5d9cd1f",
+   "eventId": "44c5d9cd1f",
+   "title": "Iraqi report: Explosions heard in Iran",
+   "theatre": "iraq",
+   "tag": "Other",
+   "countries": [
+    "IQ",
+    "IR"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Ynetnews"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2027-01-01T22:07:22Z",
+   "updated": "2027-01-01T22:07:22Z",
+   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFB0ek1FMkh1aExQQjl4ZU80Q0ZxdGhNWnhGdWRSbHdPeHRMOXJ2SjdRWUotdnRLWmM0bWVTY0FtaG9fNDFTeTFNZGZHci12QlVjWkI4cw?oc=5"
+  },
+  {
+   "key": "8a7fe8b29e",
+   "eventId": "8a7fe8b29e",
+   "title": "UK pulls Iran embassy staff amid fears of US-Israeli attack",
+   "theatre": "iran",
+   "tag": "Politics",
+   "countries": [
+    "GB",
+    "IR",
+    "US",
+    "IL"
+   ],
+   "severity": 1,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The New Arab"
+    ],
+    "outlets": 3,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2027-01-01T20:28:34Z",
+   "updated": "2027-01-01T22:04:51Z",
+   "url": "https://www.newarab.com/news/uk-pulls-iran-embassy-staff-amid-fears-us-israeli-attack"
+  },
+  {
+   "key": "15bc32adba",
+   "eventId": "15bc32adba",
+   "title": "Reports of explosions in Syria and drone crash, 'possibly Iranian'",
+   "theatre": "iran",
+   "tag": "Other",
+   "countries": [
+    "IR",
+    "SY"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Ynetnews"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2027-01-01T21:54:51Z",
+   "updated": "2027-01-01T21:54:51Z",
+   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9GbXJCMlJZNG0tbXltX19hRVpDcUdaMjlUVnlNWjlRTVhfRE4xUHg4NW9uR2JJRWx0U2RoajB1YUNTRzBvT3pJVnZfM2dUeGdiSXNwbQ?oc=5"
+  },
+  {
+   "key": "0d241df170",
+   "eventId": "0d241df170",
+   "title": "Burnham Holds Iran Meeting as UK Government Evacuates Diplomats",
+   "theatre": "iran",
+   "tag": "Politics",
+   "countries": [
+    "GB",
+    "IR",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Bloomberg",
+     "Ynetnews"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 2 newsrooms"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2027-01-01T21:17:38Z",
+   "updated": "2027-01-01T21:52:12Z",
+   "url": "https://www.bloomberg.com/news/articles/2027-01-01/burnham-holds-iran-meeting-as-uk-government-evacuates-diplomats"
+  },
   {
    "key": "edd38a6d23",
    "eventId": "edd38a6d23",
@@ -102,6 +238,69 @@
    "url": "https://shafaq.com/en/Security/Fake-Iraqi-Colonel-arrested-in-Kirkuk"
   },
   {
+   "key": "e3acad39bb",
+   "eventId": "e3acad39bb",
+   "title": "Israeli strikes in Gaza kill at least 20 Palestinians",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "PS",
+    "IL",
+    "IR",
+    "GB"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 23,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "France 24",
+     "BBC News"
+    ],
+    "outlets": 27,
+    "origins": 2,
+    "independentCount": 23,
+    "provenance": true,
+    "tolls": [
+     {
+      "deaths": 20,
+      "by": [
+       "Haaretz",
+       "Reuters",
+       "The Times of Israel"
+      ],
+      "more": 4
+     },
+     {
+      "deaths": 18,
+      "by": [
+       "Al-Monitor",
+       "The National",
+       "AP News"
+      ],
+      "more": 6
+     },
+     {
+      "deaths": 15,
+      "by": [
+       "Gulf News",
+       "Shafaq News"
+      ]
+     }
+    ],
+    "contestChecked": true,
+    "label": "Corroborated by 23 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2027-01-01T07:34:53Z",
+   "updated": "2027-01-01T21:30:14Z",
+   "url": "https://www.theguardian.com/world/2027/jan/01/israel-gaza-strikes-west-bank"
+  },
+  {
    "key": "432ba13503",
    "eventId": "432ba13503",
    "title": "Trump decides to renew airstrikes on Iran with Rubio, Miller backing move – report",
@@ -132,40 +331,6 @@
    "first": "2027-01-01T21:19:10Z",
    "updated": "2027-01-01T21:19:10Z",
    "url": "https://www.jpost.com/middle-east/iran-news/article-920066"
-  },
-  {
-   "key": "0d241df170",
-   "eventId": "0d241df170",
-   "title": "Burnham Holds Iran Meeting as UK Government Evacuates Diplomats",
-   "theatre": "iran",
-   "tag": "Politics",
-   "countries": [
-    "GB",
-    "IR",
-    "US"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Bloomberg"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2027-01-01T21:17:38Z",
-   "updated": "2027-01-01T21:17:38Z",
-   "url": "https://www.bloomberg.com/news/articles/2027-01-01/burnham-holds-iran-meeting-as-uk-government-evacuates-diplomats"
   },
   {
    "key": "907f433311",
@@ -329,69 +494,6 @@
    "first": "2027-01-01T20:21:37Z",
    "updated": "2027-01-01T20:21:37Z",
    "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBzNkpmT05TSTJlUjM1QkhwWkxsNi1YQ3pLdnRPODdaQng5S3YtMG1neFljVi1XRmxSdWoyZDNtdlFVc1l2a1lpeksxN0c5TExvRXN0bjgwd3NIdjNVQ0t3aEcxRQ?oc=5"
-  },
-  {
-   "key": "e3acad39bb",
-   "eventId": "e3acad39bb",
-   "title": "Israeli strikes in Gaza kill at least 20 Palestinians",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "PS",
-    "IL",
-    "IR",
-    "GB"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 23,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "France 24",
-     "BBC News"
-    ],
-    "outlets": 27,
-    "origins": 2,
-    "independentCount": 23,
-    "provenance": true,
-    "tolls": [
-     {
-      "deaths": 20,
-      "by": [
-       "Haaretz",
-       "Reuters",
-       "The Times of Israel"
-      ],
-      "more": 4
-     },
-     {
-      "deaths": 18,
-      "by": [
-       "Al-Monitor",
-       "The National",
-       "AP News"
-      ],
-      "more": 6
-     },
-     {
-      "deaths": 15,
-      "by": [
-       "Gulf News",
-       "Shafaq News"
-      ]
-     }
-    ],
-    "contestChecked": true,
-    "label": "Corroborated by 23 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2027-01-01T07:34:53Z",
-   "updated": "2027-01-01T20:09:27Z",
-   "url": "https://www.theguardian.com/world/2027/jan/01/israel-gaza-strikes-west-bank"
   },
   {
    "key": "45a404da4f",
