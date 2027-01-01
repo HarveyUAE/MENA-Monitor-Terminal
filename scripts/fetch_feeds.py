@@ -2353,7 +2353,8 @@ COLON_CREDIT = (re.compile(r":\s*" + CREDIT + r"\s*$", re.I), re.compile(r"^(?!.
 LEADING_VERB = re.compile(r"^" + ATTRIBUTION_VERB + r"$", re.I)
 # "Gaza storm claims more lives" and "UK-led Delegation Report Urges" use the verb's letters for something else.
 NOT_ATTRIBUTION = re.compile(r"^claims?\s+(?:\S+\s+){0,2}li(?:ves|fe)\b|^report\b|^reports?\s+(?:urges?|finds?|shows?|calls?)\b"
-                             r"|^(?:said|reported|alleged|claimed)\s+(?:to|killed|dead|wounded|injured|missing)\b", re.I)     # "JPMorgan Said to Facilitate"
+                             r"|^(?:said|reported|alleged|claimed)\s+(?:to|(?:killed|dead|wounded|injured|missing)(?= (?:in|by|after|near|at|as|on|off)\b|\W*$))\b"
+                             r"|^reported\s+(?:in|near|at|across|off|over|from)\b", re.I)     # "JPMorgan Said to Facilitate"
 # "Tanker sinks, multiple casualties reported" reports a toll; nobody is quoted.
 CASUALTY_WORDS = re.compile(r"\b(?:casualt\w*|deaths?|dead|killed|injur\w*|wounded|missing|victims?|crew|survivors?)\b", re.I)
 # Nor in "Explosion reported near Basra" and "Blasts heard, attempted assassination reported": what happened does not speak.
@@ -2381,7 +2382,7 @@ SENTENCE = re.compile(r"\b(?:[Hh]as|[Hh]ave|[Hh]ad|[Ii]s|[Aa]re|[Ww]as|[Ww]ere|[
 def _speaker(text):
     text = re.sub(r"\s+", " ", (text or "").strip(" '\"‘’“”"))
     if not text or len(text) > 40 or re.search(r"\d", text) or re.search(r"\b" + ATTRIBUTION_VERB + r"\b", text, re.I) \
-            or REACTION.search(text) or CASUALTY_WORDS.search(text) or NO_SPEAKER.search(text) or NOT_A_NAME.match(text) or SENTENCE.search(text):
+            or REACTION.search(text) or CASUALTY_WORDS.search(text) or NOT_A_NAME.match(text) or SENTENCE.search(text):
         return ""
     return UNNAMED_SPEAKERS.get(text.casefold(), text)
 
@@ -2399,7 +2400,8 @@ def attributed_speaker(title):
     for pattern in (TRAILING_SAYS, TRAILING_SPEAKER):
         m = pattern.search(title)
         # A quoted tail ("..., says 'willing to work together'") is the statement, not the speaker.
-        if m and not re.match(r"['\"‘’“”]", m.group(1)) and (who := _speaker(re.sub(r" after .*", "", m.group(1)) if pattern is TRAILING_SAYS else m.group(1))):
+        named = m and (re.sub(r" after .*", "", m.group(1)) if pattern is TRAILING_SAYS else m.group(1)).strip()
+        if m and not re.match(r"['\"‘’“”]", m.group(1)) and not NO_SPEAKER.search(named) and (who := _speaker(named)):
             return who
     if m := STATEMENT_TAIL.match(title):
         if who := _speaker(m.group(1)):
@@ -2416,7 +2418,8 @@ def attributed_speaker(title):
             # Only a short proper-noun subject is a speaker: "Iran", "Yemen's armed forces", "US military".
             if subject and (all(w[:1].isupper() or w.casefold() in SPEAKER_JOINERS or re.match(r"^[\w.-]+['’]s$", w)
                                 for w in subject) or (len(subject) <= 3 and subject[0][:1].isupper())):
-                return _speaker(" ".join(subject))
+                subject = " ".join(subject)
+                return "" if NO_SPEAKER.search(subject) and not word.casefold().startswith("say") else _speaker(subject)
             break
     if m := ACCORDING_TO.search(title):
         return _speaker(m.group(1))

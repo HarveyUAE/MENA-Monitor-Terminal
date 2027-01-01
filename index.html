@@ -3285,7 +3285,7 @@ function evidenceText(ev){ev=MenaStoryCard.normalizeEvidence(ev);
   if(ev.partisanOnly||ev.status==="disputed"||ev.amendment)return MenaStoryCard.evidenceShort(ev).text;
   const who=(Array.isArray(ev.confirmers)?ev.confirmers:[]).filter(Boolean).slice(0,2);
   if(ev.ukmto)return "Reported by UKMTO, the UK's maritime office";
-  if(ev.status==="attributed")return (ev.speaker?possessiveName(ev.speaker)+" account":"A party's account")+" · independent confirmation pending";
+  if(ev.status==="attributed")return (ev.speaker?possessiveName(ev.speaker).replace(/^./,c=>c.toUpperCase())+" account":"A party's account")+" · independent confirmation pending";
   if(ev.status==="confirmed"){if(ev.official)return "Confirmed · official record";const word=who.length?"corroborated":"confirmed",what=ev.claim==="result"?"Result "+word:word[0].toUpperCase()+word.slice(1);return who.length?what+" by "+joinNames(who):what}
   if(ev.unverifiedFigures?.length)return "Incident reported · figures not corroborated";
   if(ev.status==="reported")return who[0]?"Reported by "+who[0]+" · not yet confirmed":"Reported · not yet confirmed";
