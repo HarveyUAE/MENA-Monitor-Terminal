@@ -22,8 +22,8 @@ ABOUT = "Which reports tell their story's headline news, where two AI readers we
 MOST = 10               # reports asked about in one story. With more than these behind it, a headline is well supported either way
 CLEAR = .7              # a report that repeats this share of the headline counts unasked: the readers overruled 4% of these
 SURE = .65              # the first reader's probability, either way, from which it takes the matter to the second
-QUESTIONS = 150         # new ones in one run
-DAILY_USD = .03
+QUESTIONS = 60          # new ones in one run
+DAILY_USD = .02
 NEWS = (
     "It does when its own news is the same occurrence, statement or decision, in any words and with any figures. It does not when its news is something "
     "else, such as a reaction, a consequence, a cause, another attack or statement, a later step or the wider subject, even if it mentions the "

@@ -119,3 +119,57 @@ def test_shared_reporting_does_not_issue_a_confirmation_alert():
     after = event(*now)
     prepare(now, [after], [first], [before], "2026-12-27T15:00:00Z")
     assert not any(c["kind"] == "confirmation" for c in after.get("changeLog", []))
+
+
+def origins(*titles, summaries=()):
+    return len(independent_sources([report(f"Outlet {n}", title, (list(summaries) + [""] * 9)[n]) for n, title in enumerate(titles)]))
+
+
+def test_one_agencys_headline_with_a_word_changed_or_cut_is_one_report():
+    for left, right in (("Israeli Forces Kill Four in Gaza, Including Girl", "Israeli forces kill 4 in Gaza, including girl: civil defense"),
+                        ("Sudan declares Ethiopia ‘aggressor state’ as thousands flee border fighting", "Sudan declares Ethiopia an aggressor state as thousands flee border clashes"),
+                        ("Turkey says its Russian S-400 defence systems have left the country", "Turkey says Russian S-400 defence systems have left country")):
+        assert origins(left, right) == 1, left
+
+
+def test_headlines_that_two_newsrooms_wrote_are_two_reports():
+    for left, right in (("Explosions in south Beirut caused by factory chemical reaction, Hezbollah says", "Hezbollah says chemical reaction caused explosions in south Beirut"),
+                        ("Houthi cruise missile, 2 drones and bomb boat intercepted: Saudi-led coalition", "Saudi-led coalition says it intercepted Houthi cruise missile, two drones and explosive boat"),
+                        ("Lebanon death toll from Israeli attacks since March reaches 4,397", "Lebanon death toll from Israeli attacks since March reaches 4,412"),
+                        ("Trump to meet Eisenkot", "Trump to meet Israel's Eisenkot")):      # too short to tell
+        assert origins(left, right) == 2, left
+
+
+def test_an_agencys_text_counts_once_whoever_carries_it():
+    saleh, analysts = "Saleh told AFP they were forced to flee early on Monday.", "But three Israeli analysts have told AFP that the strikes do not mean a new policy."
+    assert origins("Sudanese leave their elderly behind", "Families flee Gedaref without their parents", summaries=(saleh, saleh.replace("Saleh", "Her son"))) == 1
+    assert origins("Strikes go on under new PM", "Eisenkot keeps up the pressure", summaries=(analysts, "")) == 2
+    assert origins("Strikes go on under new PM", "Eisenkot keeps up the pressure", summaries=(analysts, "The prime minister told reporters that he would go on.")) == 2
+    # the excerpt of one is the headline of the other
+    assert origins("'Absolutely a lie': Tehran answers Washington", "Iran denies US claim it provided military aid to Cuba", summaries=("Iran denies US claim it provided military aid to Cuba",)) == 1
+
+
+def test_an_agency_keeps_its_own_report_when_its_copies_are_dropped():
+    from digest_quality import independent_reports
+    title = "UAE orders trial of flydubai co-pilot over crash plan in Israel"
+    kept = independent_reports([report("The New Arab", title), report("Reuters (via Google News)", title, reportingOrigin="Reuters")])
+    assert list(kept) == ["Reuters"] and kept["Reuters"]["source"] == "Reuters (via Google News)"
+
+
+def test_a_report_of_a_report_does_not_count():
+    from digest_quality import secondary_report
+    for title in ("Report: Hezbollah suspects Israeli sabotage behind blasts", "Air force review lists shortcomings in Iran war, report says",
+                  "Trump saw Israeli intelligence suggesting Cuba threat: Report"):
+        assert secondary_report({"title": title, "source": "Outlet"}), title
+    for title in ("UN report: Hunger grows in Sudan", "Iran reports a new launch", "Israel to publish report on the strike"):
+        assert not secondary_report({"title": title, "source": "Outlet"}), title
+
+
+def test_reports_that_all_give_one_party_as_the_source_are_its_account():
+    lead = report("Daily", "Debris from intercepted missile kills 2 women in Saudi capital", grade="A1")
+    says = [report("Weekly", "Saudi Arabia says Houthi missile debris killed 2 women in Riyadh"), report("Post", "Two women killed by missile debris in Riyadh, Saudi Arabia says")]
+    proof = event(lead, *says)["evidence"]
+    assert proof["independentCount"] == 3 and proof["status"] == "attributed" and proof["speaker"] == "Saudi Arabia"
+    own = [report("Wire", "Two women dead after missile debris falls on Riyadh homes"), report("Herald", "Missile debris kills two women at home in Riyadh")]
+    assert event(dict(lead), *map(dict, own))["evidence"]["status"] == "confirmed"
+    assert event(dict(lead), dict(says[0]), *map(dict, own))["evidence"]["status"] == "confirmed"       # one of four

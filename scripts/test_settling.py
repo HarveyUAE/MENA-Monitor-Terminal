@@ -1,6 +1,6 @@
 """The method in docs/SETTLING.md: rules first, two readers apart, and the careful default when they disagree."""
 import json
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 import pytest
 
@@ -8,6 +8,7 @@ import fetch_feeds as f
 import measure_settling
 import second_readers
 import settle_severity
+import settle_sources
 import settle_stories
 import settled
 from ai_drafts import DraftError
@@ -95,6 +96,22 @@ def test_the_collector_applies_both_kinds_of_answer():
     assert lead["severity"] > 2 == event["severity"] and event["severityByRules"] == lead["severity"] and event["leadKey"] == f.report_key(row(3, ""))
 
 
+def test_the_collector_counts_the_reports_that_the_readers_settled():
+    """"Britain evacuates embassy staff" tells of the diplomats, though it shares hardly a word with the headline, and the search doesn't tell of the two more."""
+    def edition(tells):
+        rows = [row(1, "UK withdraws diplomats from Iran", "Haaretz"), row(2, "Britain evacuates embassy staff from Tehran", "AFP"),
+                row(3, "UK diplomats in Iran told to leave as search for sailors goes on", "AP News")]
+        together = {key(1, 2): {"verdict": "same", "p": .9}, key(1, 3): {"verdict": "same", "p": .9}}
+        event, = f.enrich(rows, NOW, matches=together, tells=tells)
+        return event, {r["source"]: r.get("claimRole") for r in rows}
+    name = lambda n: f"{f.report_key(row(1, ''))}-{f.report_key(row(n, ''))}"
+    event, roles = edition({})
+    assert event["leadKey"] == f.report_key(row(1, "")) and roles == {"Haaretz": None, "AFP": "related", "AP News": None}
+    event, roles = edition({name(2): {"verdict": "tells"}, name(3): {"verdict": "other"}, name(1): {"verdict": "other"}})
+    assert roles == {"Haaretz": None, "AFP": None, "AP News": "related"} and event["evidence"]["independentCount"] == 2
+    assert edition({name(2): {"verdict": "open"}, name(3): {"verdict": "open"}})[1] == {"Haaretz": None, "AFP": "related", "AP News": None}
+
+
 def test_a_story_past_the_events_limit_keeps_its_settled_severity():
     """The News page goes by the reports of a story that has no event, so a settled "words" came back there as Critical on 1 January."""
     rows = [row(1, "Iran closes the Strait of Hormuz in AI-made video"), row(2, "Hormuz video: Iran closes the strait in AI-made clip", "AFP")]
@@ -124,12 +141,13 @@ def test_words_that_three_newsrooms_report_stay_in_the_news():
     assert wide["severity"] == 2 and "prominent" not in wide
 
 
-MATCH, KIND_ROW = {"verdict": "same", "p": .9}, {"first": "words", "second": None}
+MATCH, KIND_ROW, TELLS = {"verdict": "same", "p": .9}, {"first": "words", "second": None}, {"verdict": "tells", "p": .9}
 
 
 @pytest.mark.parametrize("read, key, good, bad", [
     (settled.matches, "a-b", MATCH, [{}, 3, None, KIND_ROW, {"verdict": "same"}, {**MATCH, "p": "high"}, {**MATCH, "p": None}, {**MATCH, "verdict": ["same"]},
                                      {**MATCH, "leaves": 4}, {**MATCH, "at": 5}]),
+    (settled.sources, "a-b", TELLS, [{}, 3, None, MATCH, {"verdict": ["tells"]}, {**TELLS, "at": 5}]),
     (settled.kinds, "a", KIND_ROW, [{}, 3, None, MATCH, {"first": ["words"]}, {"first": "words", "second": "no such row"}, {**KIND_ROW, "at": 5}])])
 def test_a_damaged_file_or_row_holds_no_answers(tmp_path, read, key, good, bad):
     path = tmp_path / "answers.json"
@@ -243,6 +261,33 @@ def test_severity_goes_on_where_it_stopped_and_then_rests():
     assert settle_severity.questions(feed(2), waiting) == []
 
 
+def labelled(*others, **event):
+    lead = row(1, "UK withdraws diplomats from Iran", "Haaretz") | {"eventKey": "k"}
+    return {"items": [lead, *(r | {"eventKey": "k"} for r in others)],
+            "events": [{"key": "k", "leadKey": f.report_key(lead), "title": lead["title"], "severity": 3, "score": 1, "evidence": {}, **event}]}
+
+
+def test_only_reports_that_could_count_are_asked_about():
+    far, near = row(2, "Britain evacuates embassy staff from Tehran", "AFP"), row(3, "UK withdraws its diplomats from Iran as talks fail", "AP News")
+    feed = labelled(far, near, row(4, "London pulls out envoys", "Haaretz"), row(5, "British spies flee", "IRNA", label="state"))
+    todo = settle_sources.questions(feed, {})
+    assert [(q["key"], q["rules"]) for q in todo] == [(f"{f.report_key(row(1, ''))}-{f.report_key(far)}", False)]     # the near one repeats the headline
+    assert todo[0]["text"].startswith("HEADLINE\nUK withdraws diplomats from Iran\n\nREPORT\nBritain evacuates") and "related" not in todo[0]["text"]
+    assert settle_sources.questions(feed, {todo[0]["key"]: {"verdict": "open"}}) == [] == settle_sources.questions(labelled(far, evidence={"official": True}), {})
+
+
+@pytest.mark.parametrize("rules, p, said, verdict", [
+    (False, .9, "yes", "tells"), (False, .9, "no", "open"), (False, .9, "unclear", "open"), (False, .6, None, "open"), (False, .1, None, "open"),
+    (True, .1, "no", "other"), (True, .1, "yes", "open"), (True, .1, "unclear", "open"), (True, .4, None, "open"), (True, .9, None, "open"),
+])
+def test_a_report_counts_differently_only_when_both_readers_say_so(rules, p, said, verdict):
+    readers = Fake([{"tells": p}], [said] if said else [])
+    assert settle_sources.ask([{"key": "a-b", "rules": rules, "text": "?"}], readers) == {"a-b": {"p": p, "verdict": verdict}} and not readers.words
+    assert settle_sources.ask([{"key": "a-b", "rules": rules, "text": "?"}], Fake([None])) == {}
+    if said:
+        assert settle_sources.ask([{"key": "a-b", "rules": rules, "text": "?"}], Fake([{"tells": p}], [None])) == {}       # asked again next time
+
+
 def test_every_row_of_the_table_has_a_level():
     assert list(settle_severity.ROWS) == list(settled.LEVELS)
 
@@ -326,6 +371,26 @@ def test_a_run_keeps_what_still_matters(tmp_path, monkeypatch):
 def test_without_a_key_or_budget_the_rules_decide(tmp_path, monkeypatch, key, daily):
     monkeypatch.setenv("AI_USAGE_DIR", str(tmp_path / "usage"))
     assert run(tmp_path / "answers.json", {}, key, daily) == {} and settled.matches(tmp_path / "answers.json") == {}
+
+
+def test_questions_wait_half_an_hour_for_company_unless_they_are_urgent(tmp_path, monkeypatch):
+    monkeypatch.setenv("AI_USAGE_DIR", str(tmp_path / "usage"))
+    ago = lambda minutes: {"a-b": {"verdict": "same", "p": .9, "at": (NOW - timedelta(minutes=minutes)).isoformat(timespec="seconds")}}
+    asked = lambda minutes, **more: bool(second_readers.update(tmp_path / "answers.json", "about", ago(minutes), ["q1"], {"a", "b"}, lambda *_: {"c-d": MATCH}, 1,
+                                                               "settle_stories", 1.0, NOW, "key", **more))
+    assert [asked(15), asked(30), asked(15, urgent=True)] == [False, True, True]
+    assert set(settled.matches(tmp_path / "answers.json")) == {"a-b", "c-d"}
+
+
+def test_a_days_money_is_spread_over_the_day():
+    at = lambda hour: second_readers.so_far(.04, NOW.replace(hour=hour))
+    assert at(0) == pytest.approx(.01) and at(12) == pytest.approx(.025) and at(6) < at(18) < .04
+
+
+def test_the_jobs_together_stay_within_what_the_page_says():
+    import settle_filter
+    daily = [job.DAILY_USD for job in (settle_stories, settle_severity, settle_sources, settle_filter)]
+    assert sum(daily) <= .13, "with the weekly check, two cents a day, docs/SETTLING.md promises at most 15"
 
 
 # ---------- what it achieves ----------

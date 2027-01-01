@@ -19,7 +19,7 @@ from settled import REPORTS, filter_open, reports
 ABOUT = "What two AI readers answered about reports that the news filter dropped, by a hash of the title. No person checks them. See docs/FILTER-TRIAL.md."
 SURE, UNLIKELY = .8, .2     # what the first reader has to reach before the second is asked
 QUESTIONS = 250             # new ones in one run
-DAILY_USD = .05
+DAILY_USD = .01
 ROOT = Path(__file__).resolve().parents[1]
 SCOPE = (ROOT / "docs/FILTER-TRIAL.md").read_text(encoding="utf-8").split("## What belongs on the wire")[1].split("\n## ")[0]
 SCOPE = "Keep:\n\n" + SCOPE.split("Keep:")[1].strip()
