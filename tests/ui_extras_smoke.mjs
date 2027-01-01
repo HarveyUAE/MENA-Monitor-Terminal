@@ -94,13 +94,13 @@ async function open(vp, mobile, hash = '') {
     const n = document.getElementById('mobileNav');
     return { shown: !!n && getComputedStyle(n).display !== 'none', items: n ? n.querySelectorAll('[data-mn]').length : 0 };
   });
-  check(nav.shown && nav.items === 6, 'phone: quick-navigation bar shows six items');
+  check(nav.shown && nav.items === 5, 'phone: quick-navigation bar shows five items');
   const hidden = await page.evaluate(() => ['openViews'].every(id => getComputedStyle(document.getElementById(id)).display === 'none'));
   check(hidden, 'phone: Views is hidden to keep the header clear');
   check(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'phone: no horizontal overflow');
-  await page.click('#mobileNav [data-mn="map"]');
-  await page.waitForFunction(() => location.hash==="#map" && document.querySelector('#mobileNav .on')?.dataset.mn === 'map', null, { timeout: 5000 }).catch(() => {});
-  check(await page.evaluate(() => location.hash==="#map" && document.querySelector('#mobileNav .on')?.dataset.mn === 'map'), 'phone: Map item navigates and highlights');
+  await page.click('#mobileNav [data-mn="wires"]');
+  await page.waitForFunction(() => location.hash==="#wires" && document.querySelector('#mobileNav .on')?.dataset.mn === 'wires', null, { timeout: 5000 }).catch(() => {});
+  check(await page.evaluate(() => location.hash==="#wires" && document.querySelector('#mobileNav .on')?.dataset.mn === 'wires'), 'phone: News item navigates and highlights');
   await page.click('#mobileNav [data-mn="search"]');
   check(await page.evaluate(() => document.getElementById('cmd').open), 'phone: Search item opens the command bar');
   check(!errors.length, `phone: no page errors ${errors.join(' | ')}`);

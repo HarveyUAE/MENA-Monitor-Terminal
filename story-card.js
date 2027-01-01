@@ -7,10 +7,10 @@
  *
  * model: {key, eventId, idx, title, url, href, theatre:{id,name}, topic, sev (0-5), summary:{text,by,kind}|null,
  *   evidence:{status,tip,official,newsrooms,outlets,independent,partisanOnly}|null, reports, outlets (names), independent,
- *   time (ISO), first (ISO), updated (bool), spark:[n...], chips:[{text,href,kind,title}], also:[outlet names], alsoMore,
+ *   time (ISO), first (ISO), updated (bool), context:{text,source,url}|null,
  *   read, isNew, saved, watch, watchWhy:[rule labels], mapHref, lead (label of the lead outlet), leadUrl}
  * opts: {variant: "lead" | "row" | "wire" | "compact", cls, attrs, tail, detail, titleClass, now (ms)}
- * Output: window.MenaStoryCard = {render, evidenceShort, severityLabel, sparkline, fmtAge}. Also exported for node tests. */
+ * Output: window.MenaStoryCard = {render, evidenceShort, severityLabel, fmtAge}. Also exported for node tests. */
 (function (root, factory) {
   const api = factory();
   if (typeof module === "object" && module.exports) module.exports = api;
@@ -79,27 +79,6 @@
     }
   }
 
-  /* A few bars: reports per time bucket from first to latest report. aria-hidden; the numbers are in the title. */
-  function sparkline(buckets, title) {
-    const b = (buckets || []).map((n) => Math.max(0, Number(n) || 0));
-    const max = Math.max(...b, 0);
-    if (b.length < 3 || max < 1 || b.reduce((a, c) => a + c, 0) < 3) return "";
-    const w = 4, gap = 1, h = 14;
-    if (b.filter((n) => n > 0).length < 2) return "";
-    const bars = b.map((n, i) => {
-      const bh = n ? Math.max(3, Math.round((n / max) * h)) : 1;
-      return `<rect${n ? "" : ' class="z"'} x="${i * (w + gap)}" y="${h - bh}" width="${w}" height="${bh}" rx="1"/>`;
-    }).join("");
-    return `<svg class="sc-spark" width="${b.length * (w + gap) - gap}" height="${h}" viewBox="0 0 ${b.length * (w + gap) - gap} ${h}" role="img" aria-label="${esc(title || "Reports over time")}"><title>${esc(title || "Reports over time")}</title>${bars}</svg>`;
-  }
-
-  function chipHtml(c) {
-    const cls = `sc-chip${c.kind ? " sc-" + esc(c.kind) : ""}`;
-    const href = link(c.href);
-    const title = c.title ? ` title="${esc(c.title)}"` : "";
-    return href ? `<a class="${cls}" href="${esc(href)}"${title}>${esc(c.text)}</a>` : `<span class="${cls}"${title}>${esc(c.text)}</span>`;
-  }
-
   // The label sits beside the title and opens the report that denies it.
   const disputeHtml = (m) => m.dispute && link(m.dispute.url) ? ` <a class="sc-dispute" href="${esc(m.dispute.url)}" target="_blank" rel="noopener" title="Another report disputes this: ${esc(m.dispute.title)} (${esc(m.dispute.source)})">Disputed</a>` : "";
   function titleHtml(m, o) { return linkedTitle(m, o) + disputeHtml(m); }
@@ -116,7 +95,7 @@
     const ev = normalizeEvidence(m.evidence);
     const suffix = sev >= 3 && ev && ev.status !== "confirmed" && !ev.ukmto ? " if confirmed" : "";
     const name = sev ? `Severity ${sev} of 5, ${SEV[sev]}${suffix}` : "Severity not rated";
-    const text = sev >= 3 ? `<span class="sc-sevtext" aria-hidden="true">${esc(SEV[sev] + suffix)}</span>` : "";
+    const text = sev >= 4 ? `<span class="sc-sevtext" aria-hidden="true">${esc(SEV[sev] + suffix)}</span>` : "";
     return `<span class="sc-sev" title="${esc(name + " · Potential consequences inferred from the headline. Evidence is assessed separately.")}"><span class="sr">${esc(name)}</span>${text}</span>`;
   }
 
@@ -141,19 +120,14 @@
     return `<span class="ev-chip sc-ev${e.status ? " ev-" + e.status : ""}" title="${esc(tip)}">${esc(e.text)}</span>`;
   }
 
-  function sourcesHtml(m) {
-    const n = (m.outlets || []).length;
-    if (!n) return "";
-    const ind = Number(m.independent) || 0, ev = m.evidence || {};
-    // The outlets matched to the headline itself. Most others react to it or cover another part of the story, but matching reads
-    // wording and can miss one, so the page does not say what each of them did.
-    const carry = Number(ev.outlets) || 0;
-    if (carry && carry < n)
-      return `<span class="sc-src" title="${esc((m.outlets || []).join(", "))}. The other ${n - carry} react to it, cover another part of the story or could not be matched to this headline.">${esc(`${carry} of ${n} outlets`)}<span class="sc-ind"> report this</span></span>`;
-    const text = n + (n === 1 ? " outlet" : " outlets");
-    // Newsrooms repeating one side's claim are not independent confirmation of it.
-    const more = ind > 1 && ind < n && !["claimed", "attributed"].includes(ev.status) ? `<span class="sc-ind">, ${ind} independent</span>` : "";
-    return `<span class="sc-src" title="${esc((m.outlets || []).join(", "))}">${esc(text)}${more}</span>`;
+  /* Who reports it, by name: "Reuters and 4 more". Outlets that only react to it or cover another part are not counted; the title says so. */
+  function outletsHtml(m) {
+    const names = m.outlets || [], ev = normalizeEvidence(m.evidence);
+    if (!names.length) return "";
+    const first = m.lead && names.includes(m.lead) ? m.lead : names[0];
+    const telling = ev && Number.isInteger(ev.outlets) && ev.outlets > 0 ? Math.min(ev.outlets, names.length) : names.length, rest = names.length - telling;
+    const tip = names.join(", ") + (rest ? `. ${telling} of ${names.length} report this; the other ${rest} react to it, cover another part of the story or could not be matched to this headline` : "");
+    return `<span class="sc-src" title="${esc(tip)}">${esc(first)}${telling > 1 ? ` and ${telling - 1} more` : ""}</span>`;
   }
 
   function actionsHtml(m) {
@@ -165,23 +139,25 @@
     return `<div class="sc-act">${orig}${map}${ask}${star}</div>`;
   }
 
+  /* A summary that only says the headline again is left out: under two words in five are its own. A denial or a doubt always counts. */
+  const stems = text => [...new Set(String(text || "").toLowerCase().normalize("NFKD").match(/[a-z]{4,}|\d+/g)?.map(w => w.slice(0, 5)) || [])];
+  const DOUBT = /\b(?:not|no|never|without|un(?:confirmed|verified)|den(?:y|ies|ied)|disput\w*|alleg\w*|claim\w*)\b|n['\u2019]t\b/i;
+  function repeats(title, text) {
+    const said = new Set(stems(title)), own = stems(text);
+    return own.length > 3 && !(DOUBT.test(text) && !DOUBT.test(title)) && own.filter(w => !said.has(w)).length / own.length < 0.4;
+  }
+
   function summaryHtml(m) {
     const s = m.summary;
     if (!s || !s.text) return "";
     const by = s.by ? `<span class="sc-by">${esc(s.by)}</span>` : "";
-    return `<p class="sc-sum" dir="auto"${s.claimId ? ` data-claim-id="${esc(s.claimId)}"` : ""}>${by}${by ? " " : ""}${esc(s.text)}</p>`;
+    return `<p class="sc-sum" dir="auto"${s.claimId ? ` data-claim-id="${esc(s.claimId)}"` : ""}>${by}${by ? " " : ""}${esc(s.text.replace(/^[A-Z][A-Z .,'-]{2,30}(?:\([^)]*\))?\s*[\u2014\u2013]\s+/, ""))}</p>`;
   }
 
-  function whyHtml(m, variant) {
-    if (!m.why || (variant !== "lead" && !(variant === "row" && Number(m.sev) >= 4))) return "";
-    return `<p class="sc-why" dir="auto" title="AI-drafted impact note grounded in this story&#39;s reports"><span>AI impact</span> ${esc(m.why)}</p>`;
-  }
-
-  function alsoHtml(m) {
-    const names = m.also || [];
-    if (!names.length) return "";
-    const more = Number(m.alsoMore) > 0 ? ` +${Number(m.alsoMore)}` : "";
-    return `<p class="sc-also"><span>Also</span> ${names.map(esc).join(", ")}${more}</p>`;
+  /* A figure or threshold the story's own reports do not give, with its source (scripts/story_context.py). Most stories have none. */
+  function contextHtml(m) {
+    const c = m.context, out = c && !c.url.startsWith("#");
+    return c ? `<p class="sc-context">${esc(c.text)} <a href="${esc(c.url)}"${out ? ' target="_blank" rel="noopener noreferrer"' : ""}>${esc(c.source)}</a></p>` : "";
   }
 
   function render(m, o = {}) {
@@ -190,8 +166,6 @@
     const sev = Math.max(0, Math.min(5, Number(m.sev) || 0));
     const cls = ["sc", "sc-" + variant, "sev" + sev, m.read ? "read" : "", m.isNew ? "new" : "", m.watch ? "hit" : "", o.cls || ""].filter(Boolean).join(" ");
     const attrs = `data-news-key="${esc(m.key)}"${m.eventId ? ` data-event-id="${esc(m.eventId)}"` : ""} data-sev="${sev}"${o.attrs ? " " + o.attrs : ""}`;
-    const gulfBadge = m.exposure === "gulf-direct" && sev >= 3 ? `<span class="sc-chip sc-gulf" title="Direct Gulf state or maritime chokepoint exposure">Gulf direct</span>` : "";
-    const chips = gulfBadge + (m.chips || []).map(chipHtml).join("");
     const newDot = m.changed && !m.read ? '<span class="sc-new sc-changed" title="New evidence since you read this story">Updated</span>' : m.isNew && !m.read ? `<span class="sc-new" title="Reported since your last visit">New</span>` : "";
     const why = Array.isArray(m.watchWhy) ? m.watchWhy.filter(Boolean) : [];
     const watchText = "Watchlist" + (why.length ? ": " + why.slice(0, 2).join(", ") + (why.length > 2 ? " +" + (why.length - 2) : "") : "");
@@ -201,19 +175,15 @@
       const meta = [timeHtml(m, now), outlet, m.theatre && (m.theatre.short || m.theatre.name) ? `<span class="sc-th">${esc(m.theatre.short || m.theatre.name)}</span>` : "", m.evidence ? evidenceHtml(m) : (m.reports > 1 ? `<span class="sc-src">${m.reports} reports</span>` : ""), watch].filter(Boolean).join("");
       return `<li class="${cls}" ${attrs}><span class="sc-h">${sevHtml(m)}${titleHtml(m, o)}</span><span class="sc-meta">${newDot}${meta}</span>${o.tail || ""}${o.detail || ""}</li>`;
     }
-    if (variant === "wire") {
-      const names = (m.outlets || []).slice(0, 3).map(esc).join(" \u00b7 ");
-      const rest = (m.outlets || []).length - 3;
-      const outlets = names ? `<span class="sc-src" title="${esc((m.outlets || []).join(", "))}">${names}${rest > 0 ? " +" + rest : ""}</span>` : "";
-      return `<li class="${cls}" ${attrs}><div class="sc-when">${newDot}${timeHtml(m, now, true)}</div><div class="sc-body"><h3 class="sc-h">${titleHtml(m, o)}</h3><div class="sc-foot"><div class="sc-meta">${outlets}${m.theatre && m.theatre.name ? `<span class="sc-th">${esc(m.theatre.name)}</span>` : ""}</div>${actionsHtml(m)}</div>${o.detail || ""}</div><div class="sc-side">${sevHtml(m)}${evidenceHtml(m)}</div></li>`;
-    }
-    return `<li class="${cls}" ${attrs}><div class="sc-body"><h3 class="sc-h">${titleHtml(m, o)}</h3>${summaryHtml(m)}${whyHtml(m, variant)}<div class="sc-foot"><div class="sc-chips">${watch}${chips}</div>${actionsHtml(m)}</div>${o.detail || ""}</div>` +
-      `<div class="sc-side"><span class="sc-top">${sevHtml(m)}<span class="sc-when">${newDot}${timeHtml(m, now)}</span></span>${evidenceHtml(m)}<span class="sc-src-row">${sourcesHtml(m)}${sparkline(m.spark, m.sparkTitle)}</span></div></li>`;
+    // One line under the headline: how serious, how sure, who says so, where. Everything else is one step away, in the story.
+    const place = m.theatre && m.theatre.name ? `<a class="sc-theatre" href="${esc(link("#wires?theatre=" + m.theatre.id))}" title="Show this theatre in News">${esc(m.theatre.short || m.theatre.name)}</a>` : "";
+    const meta = [sevHtml(m), evidenceHtml(m), outletsHtml(m), place, watch].filter(Boolean).join("");
+    return `<li class="${cls}" ${attrs}><div class="sc-when">${timeHtml(m, now, variant === "wire")}${newDot}</div><div class="sc-body"><h3 class="sc-h">${titleHtml(m, o)}</h3>${variant === "lead" ? (repeats(m.title, m.summary?.text) ? "" : summaryHtml(m)) + (o.context === false ? "" : contextHtml(m)) : ""}<div class="sc-foot"><div class="sc-meta">${meta}</div>${actionsHtml(m)}</div>${o.detail || ""}</div></li>`;
   }
 
   function publisherCredit(publisher, wire) {
     return wire && wire !== publisher ? wire + " via " + publisher : publisher;
   }
 
-  return { render, publisherCredit, normalizeEvidence, evidenceShort, severityLabel, sparkline, fmtAge, link };
+  return { render, publisherCredit, normalizeEvidence, evidenceShort, severityLabel, fmtAge, link };
 });

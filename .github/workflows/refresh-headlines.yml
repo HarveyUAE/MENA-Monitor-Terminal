@@ -20,7 +20,7 @@ on:
       - scripts/news_evidence.py
       - scripts/story_changes.py
       - scripts/story_summaries.py
-      - scripts/story_notes.py
+      - scripts/story_context.py
       - scripts/gulf_indices.py
       - scripts/brief_fallback.py
       - scripts/news_index.py
@@ -114,27 +114,6 @@ jobs:
         run: |
           python scripts/fetch_feeds.py --headlines-only
           python scripts/archive_briefings.py wire
-      - name: Draft why the leading stories matter (one line each)
-        # The publisher's own words say what happened. Cached in data/story-notes.json for at most nine hours.
-        # Re-attaches cached notes every run. A model failure never holds back the wire.
-        continue-on-error: true
-        timeout-minutes: 4
-        env:
-          AI_BUDGET_SECONDS: "190"  # below the time limit: a stopped step loses unsaved work
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-          OPENAI_ROUTINE_MODELS: ${{ vars.OPENAI_ROUTINE_MODELS }}
-          OPENAI_ANALYSIS_MODELS: ${{ vars.OPENAI_ANALYSIS_MODELS }}
-          OPENAI_JUDGMENT_MODELS: ${{ vars.OPENAI_JUDGMENT_MODELS }}
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-          AI_ROUTINE_MODELS: ${{ vars.AI_ROUTINE_MODELS }}
-          AI_STRONG_MODELS: ${{ vars.AI_STRONG_MODELS }}
-          AI_PROVIDERS: ${{ vars.AI_PROVIDERS }}
-          GEMINI_ROUTINE_MODELS: ${{ vars.GEMINI_ROUTINE_MODELS }}
-          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
-          GEMINI_MODELS: ${{ vars.GEMINI_MODELS }}
-          MENA_HELD_NEWS_URLS: ${{ secrets.MENA_HELD_NEWS_URLS }}
-        run: python scripts/story_notes.py
       - name: Apply editorial holds and archive older briefs
         # The Claude analysis branch is no longer read: every AI text on the site comes from the
         # Gemini jobs below and in ai-drafts.yml. This step only enforces holds and moves old briefs out.
@@ -190,6 +169,12 @@ jobs:
       - name: Keep the ship attack count, scenario price indicators and market ranges current (no model)
         continue-on-error: true
         run: python scripts/live_readings.py
+      - name: Give the ranked stories one line of context each
+        # Figures and thresholds from this site's own data files. No model is asked.
+        # After the scenarios and readings, so a line never disagrees with the page it cites.
+        continue-on-error: true
+        timeout-minutes: 2
+        run: python scripts/story_context.py
       - name: Label published texts that the news has overtaken
         continue-on-error: true
         env:
@@ -252,9 +237,9 @@ jobs:
           if [ -f data/hormuz-memory.json ]; then git add data/hormuz-memory.json; fi
           if [ -f data/ai-modes.json ]; then git add data/ai-modes.json; fi
           if [ -d data/ai-usage ]; then git add data/ai-usage; fi
+          git rm -q --ignore-unmatch data/story-notes.json   # the AI lines it cached are gone
           if [ -f data/news.json ]; then git add data/news.json; fi
           if [ -f data/summaries.json ]; then git add data/summaries.json; fi
-          if [ -f data/story-notes.json ]; then git add data/story-notes.json; fi
           if [ -f data/level-history.json ]; then git add data/level-history.json; fi
           if [ -f data/briefs-archive.json ]; then git add data/briefs-archive.json; fi
           if [ -f data/ai-brief.json ]; then git add data/ai-brief.json; fi

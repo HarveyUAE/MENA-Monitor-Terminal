@@ -77,17 +77,6 @@ test("a single report is not listed again under its own headline", () => {
   assert.match(SR.timelineHtml({ sources: [src(1, "2026-12-16T08:00:00Z"), src(2, "2026-12-16T09:00:00Z")] }, h), />Reports<\/h3>/);
 });
 
-test("the AI line loses only the part that repeats the summary", () => {
-  const said = "Iranian families will mark the anniversary of their relatives\u2019 deaths, with the regime apparently viewing their graveside gatherings as a national security threat. The Jerusalem Post says";
-  assert.equal(SR.addsOnly("Restrictions on mourning could deepen political tensions in Iran; The Jerusalem Post says the regime apparently views graveside gatherings as a national security threat.", said),
-    "Restrictions on mourning could deepen political tensions in Iran.");
-  const caveat = "The assessment may ease concerns about escalation; it does not establish that Iran poses no threat.";
-  assert.equal(SR.addsOnly(caveat, said), caveat, "a caveat that adds something stays");
-  const denial = "The strike could disrupt Gulf oil exports for several weeks. Iran has not claimed responsibility for the attack.";
-  assert.equal(SR.addsOnly(denial, "Iran has claimed responsibility for the attack on the terminal"), denial, "a denial is not a repeat");
-  assert.equal(SR.addsOnly("The regime apparently views graveside gatherings as a national security threat.", said), "The regime apparently views graveside gatherings as a national security threat.", "one sentence is never cut to nothing");
-});
-
 test("a name on many stories does not make two of them related", () => {
   const items = Array.from({length:12}, (_, i) => ({ eventKey:"k"+i, title:"T"+i, url:"https://e.test/"+i, t:"2026-12-16T10:00:00Z" }));
   const events = items.map((row, i) => ({ key:row.eventKey, title:row.title, entities:i < 2 ? ["Donald Trump", "Port of Jazan"] : ["Donald Trump"] }));
@@ -152,22 +141,14 @@ test("milestones retain date when an intermediate report starts the day", () => 
   assert.match(SR.timelineHtml({sources},h).split('data-kind="latest"')[1], /class="rd-d">12-16/);
 });
 
-test("AI notes must match exact report versions and be recent", () => {
-  const ref = {source:"Outlet", title:"Title", url:"https://e.test/1", t:"2026-12-16T12:00:00Z", sourceVersion:"v1"};
-  const row = {...ref, eventKey:"event"};
-  const note = {kind:"ai", why:"The shipping route could change.",
-    at:new Date(Date.now()-36e5).toISOString(), inputRevision:"f".repeat(64), refs:[ref]};
-  const event = {key:"event", last:ref.t, note};
-  const check = (e, r=row) => SR.supportedNote(e, [r], h.safeUrl);
-  assert.equal(check(event), note);
-  assert.equal(check(event, {...row,sourceVersion:"v2"}), null);
-  assert.equal(check(event, {...row,eventKey:"other"}), null);
-  const later = {...event,last:"2026-12-16T13:00:00Z"};
-  assert.equal(check(later), note);   // another outlet's report does not take it down
-  assert.equal(check({...event,note:{...note,at:new Date(Date.now()-13*36e5).toISOString()}}), null);
-  assert.equal(check({...event,note:{...note,inputRevision:null}}), null);
-  assert.equal(check({...event,note:{...note,refs:undefined}}), null);
-  assert.equal(check({...event,note:{...note,refs:[{...ref,url:"javascript:alert(1)"}]}}), null);
+test("a line of context is shown with its source, and a sentence a model wrote is not", () => {
+  const note = {kind:"context", id:"exposed-lng-QA", text:"About 93% of Qatar's LNG exports cross Hormuz, with no other route.", source:"IEA", url:"https://iea.test/x"};
+  const check = over => SR.contextNote({note:{...note,...over}}, h.safeUrl);
+  assert.deepEqual(check({}), {id:note.id, text:note.text, source:"IEA", url:note.url});
+  assert.equal(check({url:"#scenarios/iran"}).url, "#scenarios/iran");
+  for (const over of [{kind:"ai", why:"It could heighten shipping risk in the Gulf."}, {source:""}, {url:"javascript:alert(1)"}, {url:"#x/javascript:1"}, {text:"Too short."}, {text:"See <b>this</b> line of text for why it matters."}])
+    assert.equal(check(over), null, JSON.stringify(over));
+  assert.equal(SR.contextNote({}, h.safeUrl), null);
 });
 
 test("explicit topic links and shared entity tags connect separate stories only with a present lead", () => {

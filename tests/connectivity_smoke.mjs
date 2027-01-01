@@ -73,12 +73,10 @@ for (const width of [1440, 390]) {
     ok(name);
   }
 
-  // ---- The card: Map action, instrument chip, scenario chip, theatre chip, Watchlist chip naming the rule ----
+  // ---- The card: Map action, theatre link, Watchlist chip naming the rule ----
   assert.match(await card.locator("a.sc-map").getAttribute("href"), /^#map\/24h\/\w+\/[\d.-]+,[\d.-]+,[\d.]+\?event=/, "card Map action");
-  assert.match(await card.locator(".sc-chip.sc-market").getAttribute("href"), /^#markets\/chart\/[a-z-]+$/, "card instrument chip");
-  assert.match(await card.locator(".sc-chip.sc-scenario").getAttribute("href"), /^#scenarios\?set=[a-z-]+/, "card scenario chip");
-  assert.match(await card.locator(".sc-chip.sc-theatre").getAttribute("href"), /^#wires\?theatre=[a-z]+$/, "card theatre chip");
-  ok("card chips and Map action carry the story's routes");
+  assert.match(await card.locator(".sc-theatre").getAttribute("href"), /^#wires\?theatre=[a-z]+$/, "card theatre link");
+  ok("card theatre link and Map action carry the story's routes");
 
   // ---- Reader to News (theatre, country) ----
   await viaReader("reader theatre to filtered News", '.rd-explore a.rd-act[href^="#wires?theatre="]', /^#wires\?theatre=redsea$|^#wires\?theatre=/, async () => {

@@ -31,7 +31,6 @@ test("rolling windows exclude future and invalid dates, links retain fixed windo
   const fixed = {...state, start:now-6*hour};
   assert.equal(NS.matches(report(1),fixed,{...deps,now:now+hour*24}),true);
   assert.equal(NS.matches(report(0),fixed,deps),false);
-  assert.deepEqual(NS.theatreCountsByEvent([{matchCount:1,items:rows[0].items}],"all",()=>"redsea"),[["all",1],["redsea",1]]);
 });
 
 test("feed checks show a compact error reason before technical details",()=>{

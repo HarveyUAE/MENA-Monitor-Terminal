@@ -21,88 +21,7 @@
   --en-gold: #795015;
 }
 
-html.term [data-view="wires"] #feed {
-  background: var(--en-ground);
-}
-
-html.term [data-view="wires"] #feed .sl-head {
-  padding: 8px 16px;
-  background: var(--en-panel);
-  border-block: 1px solid var(--en-rule);
-}
-
-html.term [data-view="wires"] #feed .sl-head h3 {
-  color: var(--en-gold);
-  font: 600 16px/1.2 var(--en-serif);
-}
-
-html.term:not([data-density="compact"]) [data-view="wires"] #feed :is(.sc-row, .sc-wire) {
-  padding-block: 12px;
-  border-block-end-color: var(--en-rule);
-}
-
-html.term:not([data-density="compact"]) [data-view="wires"] #feed .sc .sc-title:not(.btn):not(.more) {
-  color: var(--en-ink);
-  font-size: 16px;
-  line-height: 1.35;
-  overflow-wrap: anywhere;
-  text-wrap: pretty;
-}
-
-html.term [data-view="wires"] #feed .sc-lead {
-  background: var(--en-panel);
-  border-color: var(--en-rule);
-}
-
-html.term [data-view="wires"] #feed.front-page .sc-lead:nth-child(2) {
-  background: var(--en-panel);
-  border-block-start: 2px solid var(--en-gold);
-  border-radius: 0;
-}
-
-html.term:not([data-density="compact"]) [data-view="wires"] #feed .sc-lead .sc-title:not(.btn):not(.more) {
-  font: 600 16px/1.35 var(--font-reading);
-  letter-spacing: 0;
-}
-
-html.term:not([data-density="compact"]) [data-view="wires"] #feed.front-page .sc-lead:nth-child(2) .sc-title:not(.btn):not(.more) {
-  font: 600 20px/1.2 var(--en-serif);
-}
-
-html.term:not([data-density="compact"]) [data-view="wires"] #feed .sc .sc-sum {
-  color: var(--en-muted);
-  line-height: 1.55;
-}
-
-html.term:not([data-density="compact"]) [data-view="wires"] #feed .sc-lead .sc-sum {
-  font-size: 14px;
-}
-
-[data-view="wires"] #feed :is(.sc-src, .sc-time, .sc-also) {
-  color: var(--en-muted);
-}
-
-[data-view="wires"] #feed .sc-by {
-  color: var(--en-gold);
-  font-weight: 600;
-}
-
-html.term [data-view="wires"] #feed .sc :is(.sc-title, .sc-act-btn):hover {
-  color: var(--en-teal);
-  text-decoration: underline;
-  text-underline-offset: .2em;
-}
-
-html.term [data-view="wires"] #feed .sc:focus-within {
-  background: color-mix(in srgb, var(--en-teal) 5%, var(--en-panel));
-}
-
-[data-view="wires"] #feed .sc-save[aria-pressed="true"] { color: var(--en-gold); }
-
 html.term [data-view="wires"] #newsModeNote { display: block; }
-html.term [data-view="wires"] .news-bar #nq { margin-inline-end: 0; }
-html.term [data-view="wires"] #newsPulse { gap: 4px 8px; padding-block: 8px; }
-[data-view="wires"] #newsPulse .pulse-chart { block-size: 38px; }
 
 html.term [data-view="signals"] .os-tools {
   gap: 6px;
@@ -289,41 +208,19 @@ html.term .story-panel .story-summary {
 }
 
 @media (max-width: 839px) {
-  html.term [data-view="wires"] .news-bar {
-    grid-template-columns: auto minmax(0, 1fr) auto;
-  }
-
-  [data-view="wires"] .news-bar #nfilToggle { grid-column: 3; }
-  [data-view="wires"] .news-bar #newsCount { grid-column: 2; }
-  [data-view="wires"] .news-bar #summarizePanel { grid-column: 2; }
-  [data-view="wires"] .news-bar #nMore { grid-area: 2 / 3; }
   [data-view="wires"] #nMore .news-more-panel {
     inline-size: min(380px, calc(100vw - 32px));
-  }
-
-  html.term:not([data-density="compact"]) [data-view="wires"] #feed .sc :is(.sc-title, .sc-sum) {
-    -webkit-line-clamp: unset;
-  }
-
-  html.term:not([data-density="compact"]) [data-view="wires"] #feed.front-page .sc-lead:nth-child(2) .sc-title:not(.btn):not(.more) {
-    font-size: 20px;
   }
 
   [data-view="reports"] #dossierForm label > :is(select, input) { max-inline-size: 100%; }
 }
 
 @media (pointer: coarse) {
-  [data-view="wires"] #feed .sc :is(.sc-save, .sc-act-btn),
   [data-view="reports"] #issueDossiers > summary {
     min-block-size: 44px;
   }
 }
 html.term[data-density="compact"] #mainc .news-head { padding-block:4px; margin-bottom:6px; }
-html.term[data-density="compact"] #feed .sl-head { padding:4px 12px; }
-@media(min-width:1200px){
-  html.term[data-density="compact"] #feed.front-page .sc-lead { padding:8px 12px; gap:4px; }
-  html.term[data-density="compact"] #feed.front-page .sc-row { padding-block:4px; }
-}
 
 /* Deep brief: reported fact first, then the desk's reading of it in a quieter voice. */
 [data-view="brief"] #bBody .b-why { margin: 4px 0 0; color: var(--en-muted); font: 400 14px/1.55 var(--font-reading); }

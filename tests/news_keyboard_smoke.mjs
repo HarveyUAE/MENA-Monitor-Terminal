@@ -181,7 +181,7 @@ for (const width of [1440, 390]) {
   await page.evaluate(() => localStorage.removeItem("menaRead"));
   await page.goto(new URL("#wires", base).href); await page.reload();
   await page.waitForSelector("#feed > .sc");
-  assert.ok(await page.locator("#wireRegions .rail-unread").count() > 0, "rail shows unread counts");
+  assert.match(await page.locator("#feed .sl-unread").first().innerText(), /unread/, "each block shows its unread count");
 
   // Saved search
   await page.goto(new URL("#wires?theatre=redsea", base).href);

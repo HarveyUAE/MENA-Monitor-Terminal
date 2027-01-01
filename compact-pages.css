@@ -12,8 +12,6 @@
   html.term[data-density="compact"] #mainc#mainc #rfeed > .item { padding-block: 4px; }
 
   /* News: the action row is as tall as its text */
-  html.term[data-density="compact"] #mainc#mainc #feed .sc-foot :is(.sc-act, .sc-save, .sc-chips) { min-block-size: 24px; block-size: 24px; padding-block: 0; }
-  html.term[data-density="compact"] #mainc#mainc #feed .sc-foot { margin-block: 0; }
 
   /* News sources: address and check time share a line */
   html.term[data-density="compact"] #mainc#mainc .os-source { padding-block: 4px; }
@@ -81,5 +79,4 @@
   html.term[data-density="compact"] #mainc#mainc #bBody .bt-key .bt-unit { display: none; }
 
   /* News: the impact line was cut to a few words here; the reader shows it in full */
-  html.term[data-density="compact"] #mainc#mainc #feed .sc-why { display: none; }
 }

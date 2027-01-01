@@ -2071,7 +2071,7 @@ def merge(new, old, now, reviews=None, blocked=(), *, arrivals=None, filtered_su
             src = src_base
         x = dict(raw)
         filtered_input = x.pop("_filteredSummary", None)
-        # An amended article can keep its URL. Only story_notes may restore
+        # An amended article can keep its URL. Only story_context may restore
         # model-derived text after checking the current report and cluster.
         if x.get("auto", True) and x.get("whyBy") in (None, "ai"):
             for key in ("why", "whyBy", "tagBy", "theatreBy", "aiOverrides"):

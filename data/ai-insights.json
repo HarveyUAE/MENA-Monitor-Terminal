@@ -1,88 +1,92 @@
 {
  "version": 1,
- "generatedAt": "2026-12-31T22:30:53Z",
- "expiresAt": "2027-01-01T01:30:53Z",
+ "generatedAt": "2027-01-01T06:30:34Z",
+ "expiresAt": "2027-01-01T09:30:34Z",
  "model": "openai/gpt-6-luna",
  "cards": {
   "watch": {
-   "headline": "Lebanon unrest puts road access and security response in focus",
+   "headline": "US-Iran rhetoric faces a diplomatic test",
    "what": {
-    "text": "On 31 Dec, Al Arabiya English reported clashes between Lebanese Army forces and Hezbollah supporters; separately, Anadolu reported roadblocks in Beirut’s southern suburbs that day.",
+    "text": "Mehr News reports an IRGC spokesman warned the US; Shafaq News reports Trump said there were no imminent US strikes on Iran.",
     "refs": [
-     2,
+     0,
      1
     ]
    },
    "why": {
-    "text": "If clashes and blockages continue, movement could be disrupted and pressure on the security response could rise; the reports do not establish that either will persist.",
+    "text": "If threats and restraint signals persist together, miscalculation remains possible; a regional ministerial channel could offer a way to manage escalation.",
     "refs": [
-     2,
+     0,
      1
     ]
    },
    "watch": {
-    "text": "Further reporting on road access or an army response would test whether disruption continues; neither is identified as scheduled.",
+    "text": "Anadolu Agency reports Iran is to host six foreign ministers for regional-security talks; whether the meeting convenes and its public readout will test that channel.",
     "refs": [
-     1,
      2
     ]
    }
   },
   "markets": {
-   "headline": "Hormuz vessel reports add to market focus on Iran risks",
+   "headline": "Hormuz shipping risk could weigh on trade sentiment",
    "what": {
-    "text": "Bloomberg reported stocks closed lower as oil jumped on Iran risks; separately, IRNA reported tanker explosions and fires in the Strait of Hormuz.",
+    "text": "Reuters reported Indian shares slipped as Middle East worries pushed oil above $90.",
     "refs": [
-     0,
-     3
+     4
     ]
    },
    "why": {
-    "text": "If tanker incidents persist, concern about Hormuz shipping could reinforce energy-price volatility and affect broader markets; the reports do not establish lasting disruption.",
-    "refs": [
-     3,
-     0
-    ]
-   },
-   "watch": {
-    "text": "Further vessel reports or an official incident update on Hormuz would test whether the reported tanker incidents are recurring.",
+    "text": "If tanker attacks near Hormuz recur, shipping and energy risks could weigh on trade and investor sentiment.",
     "refs": [
      3,
      4
+    ]
+   },
+   "watch": {
+    "text": "Further UKMTO notices or an update on the two missing seafarers would test whether the reported shipping risk is recurring or contained.",
+    "refs": [
+     3,
+     5
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://www.bloomberg.com/news/audio/2026-12-31/stocks-close-lower-on-inflation-fears-oil-jumps-on-iran-risks",
-   "title": "Stocks Close Lower on Inflation Fears, Oil Jumps on Iran Risks",
-   "publisher": "Bloomberg",
-   "publishedAt": "2026-12-31T22:06:08Z"
+   "url": "https://en.mehrnews.com/news/250512/This-time-we-will-end-the-game-IRGC-spox-to-US",
+   "title": "‘This time, we will end the game’: IRGC spox to US",
+   "publisher": "Mehr News",
+   "publishedAt": "2027-01-01T06:08:50Z"
   },
   {
-   "url": "https://www.aa.com.tr/en/middle-east/hezbollah-supporters-block-roads-in-beirut-s-southern-suburbs/4177549",
-   "title": "Hezbollah supporters block roads in Beirut’s southern suburbs",
-   "publisher": "Anadolu Agency",
-   "publishedAt": "2026-12-31T22:02:47Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPNnlLNkFwVTI2QkdNOUo2TS1VdldEWTF0OGUwNzBRNC00Tmg1bmwwSHJIVTN3MTl0dlhKamZFem5wUFFHRlB6UHFFazFBbTRUU3JudlBBSndDRmt1b19qQ1JJZF9pQ1NiVGR5V2FaV2pNNmh3alFSelB6Y2ZkRXhZVjQxQmhkWVBXLUJTWUg3VVhOZ0Fsd1lsUVNUU1p2UDR0OGhLVE5hOWNSdy1sa0l0T29LZUc4a1MyMk55OHBhQ2JHZDl3Ykk40gHMAUFVX3lxTE55cW93cEl3NXlmRVBXeE9GYXFOTENkVmp5Mk1EajV5VWVBZlBRMzN0MzFhdWk1VkNsUUxfYlZ0SEZMNDVPRHhDWEVLbDg4TVBBY1hRR21BcXNPU1F2dktwUEgzSzhJcG1SMFlIck4xQjJrWVNQdElEdHlQdGc3MnBmWHhaRGQ1d2ZCUEdhWVNmQUNRVEw0cE0taDUwMDRpWFdYQUNWUHQwY3J2Y2JQa0laWjJ0MXdFS25VTktiZXpiX2FtY1V1V2p6Q1FkZQ?oc=5",
-   "title": "Violent clashes erupt between Lebanese Army forces and Hezbollah supporters",
-   "publisher": "Al Arabiya English (via Google News)",
-   "publishedAt": "2026-12-31T21:52:45Z"
-  },
-  {
-   "url": "https://en.irna.ir/news/86364921/Six-more-violating-tankers-suffer-explosions-catch-fire-in-Strait",
-   "title": "Six more violating tankers suffer explosions, catch fire in Strait of Hormuz",
-   "publisher": "IRNA",
-   "publishedAt": "2026-12-31T20:27:15Z"
-  },
-  {
-   "url": "https://shafaq.com/en/Kurdistan/IRGC-claims-four-tankers-hit-Hormuz-mines",
-   "title": "IRGC claims four tankers hit Hormuz mines",
+   "url": "https://shafaq.com/en/World/Trump-No-imminent-US-strikes-on-Iran",
+   "title": "Trump: No imminent US strikes on Iran",
    "publisher": "Shafaq News",
-   "publishedAt": "2026-12-31T18:59:02Z"
+   "publishedAt": "2027-01-01T06:08:03Z"
+  },
+  {
+   "url": "https://www.aa.com.tr/en/middle-east/iran-to-host-6-nation-meeting-of-foreign-ministers-on-regional-security/4177635",
+   "title": "Iran to host 6-nation meeting of foreign ministers on regional security",
+   "publisher": "Anadolu Agency",
+   "publishedAt": "2027-01-01T05:24:36Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPd3IyMmdnX2NkTmJDVl84dXMyTzNteHR6U1JDTUhzYzNkVFpXOTR3VElSSDdTQWxMb3BrOE9VeDFYdTBTNlJlQV9QRUZaSXNuVlBPV1UwR1NrVWpMd3ZJZ3J2V0ViQXpzci1PWXFUcFk4SkFSVnRYNzU5UmpyWmF5cnI4S0xSVFIyTC1Bai12ZG9GRjhKd3pyNkZPY0k0V29sUkZlcnJqZ21hZzFpZzkxTFUwUkZsclYyeVFCd0VWQVdESXhLQ3NkSFp0MTM?oc=5",
+   "title": "2 Indian seafarers missing after Liberia-flagged tanker attacked near Strait of Hormuz",
+   "publisher": "Anadolu Agency (via Google News)",
+   "publishedAt": "2027-01-01T05:20:51Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQRERGX1U2UE5qZkpJWW0yQVRLTU93STBCcm9tcy0xQy1uMGhEa0JwT01yUVpfTWk4UlBISHNFWm1SakNiTTVjWTAybkNwcTVISHlVVGNRU1NCQVJORzhUU2dNXzB0SnRUNzFOa1hrcDhoOGY5V0RlMjdoMUx1ZjMxX3pEUndaZFIzczVidFh2Q3JlTmdsYy1CVEZZeFh0WWtwTmtWcnkxeWVUUQ?oc=5",
+   "title": "Indian shares slip as Middle East worries push oil above $90",
+   "publisher": "Reuters (via Google News)",
+   "publishedAt": "2027-01-01T04:24:05Z"
+  },
+  {
+   "url": "https://www.aa.com.tr/en/middle-east/tanker-hit-by-unidentified-projectile-off-oman-ukmto/4177618",
+   "title": "Tanker hit by unidentified projectile off Oman: UKMTO",
+   "publisher": "Anadolu Agency",
+   "publishedAt": "2027-01-01T02:40:21Z"
   }
  ]
 }

@@ -100,15 +100,6 @@ test("the Wire clusters duplicates into one row and orders stories by their late
   assert.equal(wire.groups, null, "the Wire has no storyline sections");
 });
 
-test("daily activity per theatre fills seven buckets, oldest first", () => {
-  const news = [rep("a", { t: iso(1) }), rep("b", { t: iso(2) }), rep("c", { t: iso(30) }), rep("d", { t: iso(24 * 9) })];
-  const out = NS.dailyByTheatre(news, now);
-  assert.equal(out.hormuz.length, 7);
-  assert.equal(out.hormuz[6], 2, "today");
-  assert.equal(out.hormuz[5], 1, "yesterday");
-  assert.equal(out.hormuz.reduce((a, b) => a + b, 0), 3, "older than a week is dropped");
-});
-
 test("Signal hides low-severity events, Everything shows them", () => {
   const low = [rep("Routine statement", { severity: 1 })];
   assert.equal(build(low, { triage: "signal" }).cl.length, 0);
@@ -240,8 +231,6 @@ test("the theatre filter uses the event theatre the card shows, and the rail cou
   assert.equal(model({ theatre: "horn" }).cl.length, 0, "report-level theatre no longer matches");
   const every = model({ theatre: "redsea" }).cl.every(s => d.eventTheatre(s) === "redsea");
   assert.ok(every);
-  const m = model({});
-  assert.deepEqual(NS.theatreCountsByEvent(m.theatreRows, "all", m.eventTheatre), [["all", 3], ["redsea", 2], ["gulf", 1]]);
 });
 
 test("Wire groups after sorting, preserves evidence per story and retains every report", () => {

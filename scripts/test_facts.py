@@ -121,17 +121,6 @@ def test_a_held_report_takes_its_label_with_it():
     assert line_of(doc) == TANKER
 
 
-def test_a_story_line_that_no_longer_fits_the_facts_comes_down():
-    feed = {"events": [{"key": "k1", "note": {"why": TANKER, "at": WRITTEN}}, {"key": "k2"}],
-            "items": [{"eventKey": "k1", "why": TANKER, "whyBy": "ai"}, {"eventKey": "k1", "why": "Reviewed", "whyBy": "desk"}]}
-    assert facts.published({}, feed) == [{"where": "story:k1", "key": "why", "t": TANKER, "at": WRITTEN}]
-    assert facts.mark_notes(feed, store(), NOW) == []
-    assert "note" in feed["events"][0]
-    assert facts.mark_notes(feed, store(conflict(where="story:k1", key="why")), NOW) == ["k1"]
-    assert "note" not in feed["events"][0]
-    assert feed["items"] == [{"eventKey": "k1"}, {"eventKey": "k1", "why": "Reviewed", "whyBy": "desk"}]
-
-
 def test_a_reversal_brings_the_next_review_forward():
     found = store(conflict(where="brief", key="keyJudgments.0"), conflict())
     current = {"generatedAt": WRITTEN, "brief": {"depth": "deep", "date": "2026-12-24"}}

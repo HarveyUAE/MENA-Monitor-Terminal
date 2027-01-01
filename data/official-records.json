@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-31T22:52:23Z",
+ "generatedAt": "2027-01-01T04:08:01Z",
  "sanctions": {
   "days": 45,
   "lists": {
@@ -9,7 +9,7 @@
     "name": "US sanctions list (SDN)",
     "url": "https://ofac.treasury.gov/recent-actions",
     "ok": true,
-    "checkedAt": "2026-12-31T22:52:23Z",
+    "checkedAt": "2027-01-01T04:08:01Z",
     "total": 19821,
     "regional": 6190,
     "publishedAt": "2026-12-18T00:00:00Z"
@@ -19,7 +19,7 @@
     "name": "US consolidated list (non-SDN)",
     "url": "https://ofac.treasury.gov/recent-actions",
     "ok": true,
-    "checkedAt": "2026-12-31T22:52:23Z",
+    "checkedAt": "2027-01-01T04:08:01Z",
     "total": 1068,
     "regional": 56,
     "publishedAt": "2026-11-04T00:00:00Z"
@@ -29,7 +29,7 @@
     "name": "UK sanctions list",
     "url": "https://www.gov.uk/government/publications/the-uk-sanctions-list",
     "ok": true,
-    "checkedAt": "2026-12-31T22:52:23Z",
+    "checkedAt": "2027-01-01T04:08:01Z",
     "total": 6478,
     "regional": 1668,
     "publishedAt": "2026-12-30T00:00:00Z"
@@ -39,10 +39,10 @@
     "name": "UN Security Council list",
     "url": "https://main.un.org/securitycouncil/en/content/un-sc-consolidated-list",
     "ok": true,
-    "checkedAt": "2026-12-31T22:52:23Z",
+    "checkedAt": "2027-01-01T04:08:01Z",
     "total": 1008,
     "regional": 442,
-    "publishedAt": "2026-12-31T00:00:03Z"
+    "publishedAt": "2027-01-01T00:00:07Z"
    },
    "eu-oj": {
     "by": "EU",
@@ -50,18 +50,8 @@
     "url": "https://www.sanctionsmap.eu/",
     "additionsOnly": true,
     "ok": false,
-    "checkedAt": "2026-12-31T22:52:23Z",
-    "laws": 21,
-    "unread": [
-     {
-      "celex": "32026R2836",
-      "title": "Council Implementing Regulation (EU) 2026/2836 of 18 December 2026 implementing Regulation (EU) 2024/287 concerning restrictive measures in view of the situation in Guatemala"
-     },
-     {
-      "celex": "32026R2841",
-      "title": "Council Implementing Regulation (EU) 2026/2841 of 18 December 2026 implementing Regulation (EU) 2024/2642 concerning restrictive measures in view of Russia’s destabilising activities"
-     }
-    ]
+    "checkedAt": "2027-01-01T02:45:36Z",
+    "error": "The operation was aborted due to timeout"
    }
   },
   "groups": [
@@ -923,29 +913,6 @@
       "type": "individual"
      }
     ]
-   },
-   {
-    "list": "uk-fcdo",
-    "date": "2026-11-17",
-    "op": "listed",
-    "subject": "Human rights",
-    "count": 2,
-    "types": {
-     "entity": 2
-    },
-    "countries": {
-     "IL": 2
-    },
-    "names": [
-     {
-      "name": "ARIEL RESIDENTIAL JUDEA AND SAMARIA LIMITED",
-      "type": "entity"
-     },
-     {
-      "name": "Z.F. BUILDING COMPANY LTD",
-      "type": "entity"
-     }
-    ]
    }
   ]
  },
@@ -953,7 +920,7 @@
   "name": "US National Geospatial-Intelligence Agency",
   "url": "https://msi.nga.mil/NavWarnings",
   "ok": true,
-  "checkedAt": "2026-12-31T22:52:23Z",
+  "checkedAt": "2027-01-01T04:08:01Z",
   "asOf": "2026-12-31T19:15:00Z",
   "read": 389,
   "items": [
@@ -1154,19 +1121,6 @@
     "text": "PERSIAN GULF.\nKUWAIT.\nSURVEY OPERATIONS IN PROGRESS UNTIL FURTHER NOTICE\nIN AREA BOUND BY\n29-03.09N 048-10.06E, 29-03.12N 048-11.59E,\n29-02.04N 048-11.62E, 29-02.01N 048-10.09E.\nWIDE BERTH REQUESTED."
    },
    {
-    "id": "HYDROLANT 2369/2026",
-    "area": "maghreb",
-    "areaName": "North African coast",
-    "kind": "hazard",
-    "issuedAt": "2026-11-24T16:33:00Z",
-    "until": "2027-01-01T00:01:00Z",
-    "at": [
-     35,
-     -5
-    ],
-    "text": "STRAIT OF GIBRALTAR.\nMOROCCO.\n1. SURVEY OPERATIONS IN PROGRESS UNTIL\n   31 DEC BY M/V ANGELES ALVARINO\n   IN AREA BOUND BY\n   36-00.00N 006-00.00W, 36-00.00N 005-00.00W,\n   35-00.00N 005-00.00W, 35-00.00N 006-00.00W.\n   WIDE BERTH REQUESTED.\n2. CANCEL THIS MSG 010001Z JAN 27."
-   },
-   {
     "id": "HYDROPAC 3410/2026",
     "area": "hormuz",
     "areaName": "Gulf and Hormuz",
@@ -1214,19 +1168,6 @@
      31.677
     ],
     "text": "EASTERN MEDITERRANEAN SEA.\n1. CABLE OPERATIONS IN PROGRESS UNTIL\n   FURTHER NOTICE BY M/V KOBI RUEGG\n   ALONG TRACKLINES JOINING:\n   A. 33-52.69N 031-40.64E, 33-53.25N 031-39.63E,\n      34-07.00N 031-26.26E, 34-15.76N 031-22.46E,\n      34-25.90N 031-14.97E, 34-38.63N 031-03.99E,\n      34-41.88N 030-57.11E, 34-43.23N 030-46.80E,\n      34-45.50N 030-09.43E, 34-49.61N 029-43.56E,\n      34-49.45N 029-35.24E, 34-46.10N 029-28.47E,\n      34-45.82N 029-14.53E, 34-46.98N 029-02.24E,\n      34-49.21N 028-45.52E, 34-42.70N 028-22.87E,\n      34-29.57N 027-52.13E, 34-17.90N 027-27.64E,\n      34-16.33N 027-03.89E, 34-11.53N 026-32.40E.\n   B. 33-48.39N 032-16.30E, 33-49.09N 032-15.77E,\n      34-06.10N 031-56.22E, 34-17.54N 031-52.27E,\n      34-27.23N 031-47.10E, 34-39.13N 031-38.51E,\n      34-53.39N 031-20.74E, 35-01.43N 030-53.91E,\n      35-05.66N 029-59.98E, 35-07.18N 029-36.03E,\n      35-09.06N 028-59.96E, 35-08.82N 028-58.02E,\n      35-07.46N 028-53.98E, 35-02.00N 028-44.86E,\n      35-01.04N 028-38.39E, 35-02.03N 028-34.33E,\n      35-01.54N 028-29.62E, 35-01.62N 028-21.96E,\n      34-56.80N 028-12.64E, 34-53.56N 028-07.78E,\n      34-48.39N 027-56.16E, 34-39.37N 027-32.66E,\n      34-39.39N 0..."
-   },
-   {
-    "id": "HYDROLANT 2112/2026",
-    "area": "med",
-    "areaName": "Eastern Mediterranean",
-    "kind": "hazard",
-    "issuedAt": "2026-10-23T15:57:00Z",
-    "until": "2027-01-01T00:59:00Z",
-    "at": [
-     36.028,
-     32.762
-    ],
-    "text": "EASTERN MEDITERRANEAN SEA.\nTURKEY.\n1. UNDERWATER OPERATIONS 26 OCT TO 31 DEC BY\n   M/V DENAR ECHO, M/V KIRICI, M/V DENAR EXPLORER,\n   M/V DENAR PATHFINDER IN AREA BOUND BY\n   36-01.65N 032-45.72E, 36-00.97N 032-48.22E,\n   36-04.41N 032-52.90E, 36-05.97N 032-57.70E,\n   35-49.44N 033-07.64E, 35-48.34N 033-04.13E,\n   35-29.77N 033-20.96E, 35-20.39N 033-30.58E,\n   35-19.87N 033-23.33E, 35-27.98N 033-17.81E,\n   35-47.12N 033-00.26E, 35-45.04N 032-53.67E.\n   WIDE BERTH REQUESTED.\n2. CANCEL THIS MSG 010059Z JAN 27."
    },
    {
     "id": "HYDROPAC 2717/2026",

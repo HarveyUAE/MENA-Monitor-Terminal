@@ -13,9 +13,7 @@ const model = (extra = {}) => ({
   summary: { text: "A tanker sank after being struck.", by: "gCaptain", kind: "publisher" },
   evidence: { status: "confirmed", newsrooms: 2, outlets: 6, independent: 5, tip: "Independent newsrooms confirm the event." },
   reports: 6, outlets: ["gCaptain", "Maritime Executive", "Gulf News"], independent: 5, time: iso(12), first: iso(130), updated: true,
-  spark: [1, 0, 2, 1, 3, 1, 0, 1], sparkTitle: "6 reports over 2 hours",
-  chips: [{ kind: "theatre", text: "Red Sea and the Houthis", href: "#wires?theatre=redsea" }, { kind: "market", text: "Brent", href: "#markets" }],
-  also: ["Maritime Executive", "Gulf News"], alsoMore: 3, read: false, isNew: true, saved: false, watch: false, lead: "gCaptain", ...extra,
+  read: false, isNew: true, saved: false, watch: false, lead: "gCaptain", ...extra,
 });
 const render = (m, o = {}) => SC.render(m, { now, ...o });
 
@@ -31,15 +29,15 @@ test("every variant renders a list item that carries the story key, severity and
   }
 });
 
-test("a story card shows the evidence chip in plain words, the sources and the impact chips", () => {
+test("a story card shows the evidence chip in plain words, the sources and the theatre on one line", () => {
   const html = render(model(), { variant: "row" });
   assert.match(html, /class="ev-chip sc-ev ev-confirmed" title="Independent newsrooms confirm the event\."[^>]*>Confirmed by 2</);
-  assert.match(html, /6 outlets|3 outlets/);
-  assert.match(html, /<a class="sc-chip sc-theatre" href="#wires\?theatre=redsea"/);
-  assert.match(html, /<a class="sc-chip sc-market" href="#markets"/);
-  assert.match(html, /<p class="sc-sum" dir="auto"><span class="sc-by">gCaptain<\/span> A tanker sank/);
+  assert.match(html, /class="sc-src" title="gCaptain, Maritime Executive, Gulf News">gCaptain and 2 more</);
+  assert.match(html, /<a class="sc-theatre" href="#wires\?theatre=redsea"/);
+  assert.doesNotMatch(html, /sc-sum|sc-chip/, "a row is a headline and one line; the story holds the rest");
+  assert.match(render(model(), { variant: "lead" }), /<p class="sc-sum" dir="auto"><span class="sc-by">gCaptain<\/span> A tanker sank/);
   assert.match(html, /Serious/, "severity 4 carries its word");
-  assert.match(html, /<svg class="sc-spark"/);
+  assert.doesNotMatch(render(model({ sev: 3 }), { variant: "row" }), /sc-sevtext/, "only serious stories carry a word for it");
 });
 
 test("evidence wording never invents verification", () => {
@@ -70,15 +68,15 @@ test("evidence wording never invents verification", () => {
 
 test("titles, summaries and chips are escaped", () => {
   const hostile = `<img src=x onerror=alert(1)> "quoted" & 'single'`;
-  const html = render(model({ title: hostile, summary: { text: hostile, by: hostile }, why: hostile, chips: [{ kind: "x", text: hostile, href: "#a" }], lead: hostile, outlets: [hostile] }), { variant: "lead" });
+  const html = render(model({ title: hostile, summary: { text: hostile, by: hostile }, context: { text: hostile, source: hostile, url: "#a/b" }, lead: hostile, outlets: [hostile] }), { variant: "lead" });
   assert.doesNotMatch(html, /<img/);
   assert.match(html, /&lt;img src=x onerror=alert\(1\)&gt;/);
   assert.match(html, /&quot;quoted&quot; &amp; &#39;single&#39;/);
-  assert.match(html, /class="sc-why"/);
+  assert.match(html, /class="sc-context"/);
 });
 
 test("only internal routes and https links are written as hrefs", () => {
-  const bad = render(model({ href: "javascript:alert(1)", url: "javascript:alert(1)", chips: [{ text: "x", href: "javascript:alert(1)" }] }), { variant: "row" });
+  const bad = render(model({ href: "javascript:alert(1)", url: "javascript:alert(1)" }), { variant: "row" });
   assert.doesNotMatch(bad, /href="javascript/i);
   assert.match(bad, /<button class="sc-title" type="button" data-rd="n:4"/, "without a story page the headline opens the quick read");
   assert.doesNotMatch(render(model({ url: "http://insecure.test/a" }), { variant: "row" }), /href="http:\/\/insecure/);
@@ -88,13 +86,13 @@ test("only internal routes and https links are written as hrefs", () => {
 });
 
 test("right-to-left titles take their own direction", () => {
-  const html = render(model({ title: "\u0627\u0644\u062d\u0648\u062b\u064a\u0648\u0646 \u064a\u0633\u062a\u0647\u062f\u0641\u0648\u0646 \u0646\u0627\u0642\u0644\u0629" }), { variant: "row" });
+  const html = render(model({ title: "\u0627\u0644\u062d\u0648\u062b\u064a\u0648\u0646 \u064a\u0633\u062a\u0647\u062f\u0641\u0648\u0646 \u0646\u0627\u0642\u0644\u0629" }), { variant: "lead" });
   assert.match(html, /dir="auto">\u0627\u0644\u062d\u0648\u062b\u064a\u0648\u0646/);
   assert.match(html, /<p class="sc-sum" dir="auto">/);
 });
 
 test("missing fields leave the card valid: no summary, evidence, theatre, time or sources", () => {
-  const bare = { key: "k2", title: "Headline only", idx: -1, url: "", href: "", sev: 0, reports: 1, outlets: [], chips: [] };
+  const bare = { key: "k2", title: "Headline only", idx: -1, url: "", href: "", sev: 0, reports: 1, outlets: [] };
   for (const variant of ["lead", "row", "wire", "compact"]) {
     const html = render(bare, { variant });
     assert.match(html, /Headline only/, variant);
@@ -121,16 +119,16 @@ test("read, new, saved and watchlist state show on the card", () => {
 test("the source count separates the outlets that report the headline from the rest of the story", () => {
   const outlets = ["A", "B", "C", "D", "E"];
   const text = (evidence, independent) => render(model({ evidence, independent, outlets }), { variant: "lead" }).replace(/<[^>]*>/g, "");
-  assert.match(text({ status: "confirmed", outlets: 3, independentCount: 2 }, 2), /3 of 5 outlets report this/);
-  assert.match(render(model({ evidence: { status: "confirmed", outlets: 3, independentCount: 2 }, outlets }), { variant: "lead" }), /The other 2 react to it, cover another part of the story or could not be matched to this headline/);
-  assert.match(text({ status: "confirmed", outlets: 5, independentCount: 3 }, 3), /5 outlets, 3 independent/);
+  assert.match(text({ status: "confirmed", outlets: 3, independentCount: 2 }, 2), /A and 2 more/);
+  assert.match(render(model({ evidence: { status: "confirmed", outlets: 3, independentCount: 2 }, outlets }), { variant: "lead" }), /3 of 5 report this; the other 2 react to it, cover another part of the story or could not be matched to this headline/);
+  assert.match(text({ status: "confirmed", outlets: 5, independentCount: 3 }, 3), /A and 4 more/);
   // Five newsrooms repeating one side's claim are not five independent confirmations.
   assert.doesNotMatch(text({ status: "claimed", outlets: 5, independentCount: 4 }, 4), /4 independent/);
 });
 
-test("the Wire row lists outlets inline and the compact row takes an event toggle and detail", () => {
+test("the Wire row names its outlets and the compact row takes an event toggle and detail", () => {
   const wire = render(model(), { variant: "wire" });
-  assert.match(wire, /gCaptain \u00b7 Maritime Executive \u00b7 Gulf News/);
+  assert.match(wire, />gCaptain and 2 more</);
   const compact = render(model(), { variant: "compact", cls: "ev", titleClass: "ev-title", tail: '<button class="ev-tg">6</button>', detail: '<div class="ev-detail"></div>', showOutlet: true });
   assert.match(compact, /class="sc sc-compact sev4 new ev"/);
   assert.match(compact, /class="sc-title ev-title"/);
@@ -145,13 +143,6 @@ test("ages read like the rest of the terminal", () => {
   assert.equal(SC.fmtAge(iso(180), now), "3h");
   assert.match(SC.fmtAge(iso(60 * 24 * 5), now), /^\d{1,2} \w{3}$/);
   assert.equal(SC.fmtAge("not a date", now), "");
-});
-
-test("the sparkline needs a real shape and says what it shows", () => {
-  assert.equal(SC.sparkline([0, 0, 1], "t"), "");
-  assert.equal(SC.sparkline([1, 1], "t"), "");
-  assert.match(SC.sparkline([1, 2, 0, 3], "4 reports"), /aria-label="4 reports"/);
-  assert.equal(SC.sparkline([4, 0, 0, 0, 0, 0, 0, 0]), "", "one busy bucket is not a trend");
 });
 
 test("a state-only tanker warning keeps its severity without asserting confirmation", () => {
@@ -169,14 +160,22 @@ test("a state-only tanker warning keeps its severity without asserting confirmat
   }
 });
 
-test("grounded impact note and Gulf direct micro-badge show on lead and high-severity rows", () => {
-  const html = render(model({ sev: 4, exposure: "gulf-direct", why: "Raises Gulf tanker war-risk premiums." }), { variant: "row" });
-  assert.match(html, /class="sc-why"/);
-  assert.match(html, /Raises Gulf tanker war-risk premiums\./);
-  assert.match(html, /class="sc-chip sc-gulf"/);
-  const low = render(model({ sev: 2, exposure: "gulf-direct", why: "Minor routine update." }), { variant: "row" });
-  assert.doesNotMatch(low, /class="sc-why"/);
-  assert.doesNotMatch(low, /class="sc-chip sc-gulf"/);
+test("a lead shows its line of context with the source, a row does not, and a second lead can leave out a repeated one", () => {
+  const context = { id: "x", text: "About 93% of Qatar's LNG exports cross Hormuz, with no other route.", source: "IEA", url: "https://iea.test/x" };
+  const html = o => render(model({ context }), o);
+  assert.match(html({ variant: "lead" }), /class="sc-context">About 93% of Qatar&#39;s LNG exports[^<]* <a href="https:\/\/iea\.test\/x" target="_blank" rel="noopener noreferrer">IEA<\/a>/);
+  assert.doesNotMatch(html({ variant: "row" }), /sc-context/);
+  assert.doesNotMatch(html({ variant: "lead", context: false }), /sc-context/);
+  assert.match(render(model({ context: { ...context, url: "#scenarios/iran" } }), { variant: "lead" }), /<a href="#scenarios\/iran">/);
+});
+
+test("a lead leaves out a summary that only says its headline again, never one that casts doubt on it", () => {
+  const lead = (title, text) => /sc-sum/.test(render(model({ title, summary: { text, by: "X" } }), { variant: "lead" }));
+  const title = "Saudi air defenses intercept Houthi cruise missile and drones launched toward Riyadh and western regions";
+  assert.equal(lead(title, "RIYADH \u2014 Saudi air defenses intercepted and destroyed on Thursday a cruise missile launched by the terrorist Houthi militia toward the Riyadh region."), false);
+  assert.equal(lead(title, "Saudi air defenses did not intercept the Houthi cruise missile launched toward Riyadh."), true);
+  assert.equal(lead(title, "Debris fell near a school in Al Kharj and injured two people, civil defence said."), true);
+  assert.match(render(model({ summary: { text: "RIYADH \u2014 Debris fell near a school in Al Kharj.", by: "X" } }), { variant: "lead" }), /<\/span> Debris fell/);
 });
 
 test("coverage from other sources cannot inflate the count displayed on a provenance card", () => {
