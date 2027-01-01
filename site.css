@@ -5562,14 +5562,14 @@ html.term #feed .sl-more .btn:hover { text-decoration: underline; text-underline
 }
 @media (hover: none) { .sc-foot .sc-act { opacity: 1; } }
 @media (prefers-reduced-motion: no-preference) { .news-lane { transition: opacity .16s; } }
-@media (max-width: 500px) {
+@media (max-width: 599px) {
   #feed .sc.sc-row { padding-block: 6px; row-gap: 0; }
   #feed .sc.sc-row .sc-foot .sc-meta { column-gap: 8px; }
   html.term .view #feed .sc.sc-row .sc-title.sc-title:not(.btn):not(.more) { line-height: 1.25; text-wrap: wrap; }
 }
-@media (max-width: 350px) {
+@media (max-width: 375px) {
   #feed .sc.sc-row { padding-block: 4px; }
   #feed .sc.sc-row .sc-foot { column-gap: 4px; }
   #feed .sc.sc-row .sc-foot .sc-meta { column-gap: 6px; }
-  html.term .view #feed .sc.sc-row .sc-title.sc-title:not(.btn):not(.more) { font-size: 15px; line-height: 1.2; }
+  html.term .view #feed .sc.sc-row .sc-title.sc-title:not(.btn):not(.more) { font-size: 14px; line-height: 1.2; }
 }
