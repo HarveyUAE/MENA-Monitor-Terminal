@@ -1,6 +1,77 @@
 {
- "generated": "2027-01-01T06:01:16Z",
+ "generated": "2027-01-01T06:16:10Z",
  "alerts": [
+  {
+   "key": "7bbf02505a",
+   "eventId": "3c6364485b",
+   "title": "Trump Says Nothing Imminent on Iran Amid Worries of New Strikes",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "US",
+    "AE",
+    "IL",
+    "IQ",
+    "OM"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 10,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Bloomberg",
+     "Financial Times"
+    ],
+    "outlets": 12,
+    "origins": 1,
+    "speaker": "Trump",
+    "independentCount": 10,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to Trump, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-31T09:28:00Z",
+   "updated": "2027-01-01T06:08:03Z",
+   "url": "https://www.bloomberg.com/news/articles/2027-01-01/trump-says-nothing-imminent-iran-worries-new-strikes-middle-east"
+  },
+  {
+   "key": "763dcae86a",
+   "eventId": "763dcae86a",
+   "title": "Europe fears cold winter of Iranian cyber attacks on energy networks",
+   "theatre": "iran",
+   "tag": "Energy",
+   "countries": [
+    "IR"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The National"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2027-01-01T06:00:01Z",
+   "updated": "2027-01-01T06:00:01Z",
+   "url": "https://www.thenationalnews.com/news/europe/2027/01/01/europe-faces-cold-winter-of-iranian-cyber-attacks/"
+  },
   {
    "key": "901093b0d2",
    "eventId": "901093b0d2",
@@ -33,43 +104,37 @@
    "url": "https://en.irna.ir/news/86364980/IRGC-spokesperson-warns-against-attempts-to-justify-attacks-on"
   },
   {
-   "key": "7bbf02505a",
-   "eventId": "3c6364485b",
-   "title": "Trump Says Nothing Imminent on Iran Amid Worries of New Strikes",
-   "theatre": "iran",
-   "tag": "Conflict",
+   "key": "5341dd8c65",
+   "eventId": "5341dd8c65",
+   "title": "Mubadala returns to top of global sovereign investment rankings on spending boost in 2026",
+   "theatre": "gulf",
+   "tag": "Markets",
    "countries": [
-    "IR",
-    "US",
     "AE",
-    "IL",
-    "IQ",
-    "OM"
+    "SA"
    ],
-   "severity": 4,
+   "severity": 2,
    "evidence": {
-    "status": "attributed",
-    "newsrooms": 9,
+    "status": "reported",
+    "newsrooms": 1,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Bloomberg",
-     "Financial Times"
+     "The National"
     ],
-    "outlets": 11,
-    "origins": 1,
-    "speaker": "Trump",
-    "independentCount": 9,
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
     "provenance": true,
     "contestChecked": true,
-    "label": "Attributed to Trump, not independently confirmed"
+    "label": "One eligible newsroom"
    },
-   "phase": "sustained",
-   "reason": "severity",
+   "phase": "breaking",
+   "reason": "breaking",
    "label": "",
-   "first": "2026-12-31T09:28:00Z",
-   "updated": "2027-01-01T05:56:23Z",
-   "url": "https://www.bloomberg.com/news/articles/2027-01-01/trump-says-nothing-imminent-iran-worries-new-strikes-middle-east"
+   "first": "2027-01-01T05:59:41Z",
+   "updated": "2027-01-01T05:59:41Z",
+   "url": "https://www.thenationalnews.com/business/economy/2027/01/01/mubadala-returns-to-top-of-global-sovereign-investment-rankings-on-spending-boost-in-2026/"
   },
   {
    "key": "624943d2d9",
@@ -137,14 +202,14 @@
    "url": "https://english.aawsat.com/node/5359098"
   },
   {
-   "key": "f1c07559a6",
+   "key": "6a92e7d39b",
    "eventId": "61433ceb60",
    "title": "Houthi cruise missile, 2 drones and bomb boat intercepted: Saudi-led coalition",
    "theatre": "redsea",
-   "tag": "Politics",
+   "tag": "Conflict",
    "countries": [
-    "YE",
-    "SA"
+    "SA",
+    "YE"
    ],
    "severity": 4,
    "evidence": {
@@ -166,8 +231,8 @@
    },
    "phase": "sustained",
    "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-31T03:47:00Z",
+   "label": "GCC security",
+   "first": "2026-12-31T10:05:33Z",
    "updated": "2027-01-01T05:34:30Z",
    "url": "https://gulfnews.com/world/gulf/saudi/houthi-cruise-missile-2-drones-and-bomb-boat-intercepted-saudi-led-coalition-1.500802130"
   },
@@ -303,70 +368,39 @@
    "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNTGFnd1NyNDNNcVo3eFRWNHdJTTBaMTd5QVRKRzVoVEtXSmk3Si1Nb3pDYjU2dXpPLWxTUnIyUjU5VEU0ck1uWlVYUUIyVTRLOFoxWFozOEhodTdOdnViUG44WHdRZ3NkaTZnTXRKZ3QtNzJmOE1pRnp0WEZIeGdodGpQeF9CTXcyQnNsaWFHcGtnZHg2REdaTGVvS1Qzdw?oc=5"
   },
   {
-   "key": "db03ac92f8",
-   "eventId": "db03ac92f8",
-   "title": "Israel Says It Carried Out 10,800 Strikes in Iran in 2026 War",
-   "theatre": "iran",
-   "tag": "Conflict",
+   "key": "c46e5f6761",
+   "eventId": "c46e5f6761",
+   "title": "Saudi-led coalition says Yemen's Houthis have begun laying naval mines in southern Red Sea",
+   "theatre": "redsea",
+   "tag": "Politics",
    "countries": [
-    "IL",
-    "IR"
+    "YE",
+    "SA"
    ],
-   "severity": 3,
+   "severity": 4,
    "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
+    "status": "attributed",
+    "newsrooms": 12,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "The Defense Post"
+     "Khaleej Times",
+     "The National"
     ],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "Israel",
-    "independentCount": 1,
+    "outlets": 16,
+    "origins": 1,
+    "speaker": "Saudi-led coalition",
+    "independentCount": 12,
     "provenance": true,
     "contestChecked": true,
-    "label": "One eligible newsroom"
+    "label": "Attributed to Saudi-led coalition, not independently confirmed"
    },
-   "phase": "breaking",
-   "reason": "breaking",
+   "phase": "sustained",
+   "reason": "severity",
    "label": "",
-   "first": "2027-01-01T04:14:02Z",
+   "first": "2026-12-31T03:46:53Z",
    "updated": "2027-01-01T04:14:02Z",
-   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNRGlLQW1lRVhZUklZcWxNQURudjlaeS1YaV82ZzhHT2R0b2J6MGx6TFk2LWRISXdRMkticElOREtIbVhscG1RZnRnMlAxOEg3MFhjTkp5YTdsc2xKd3U4em13TFMydlRkVjJLMVY3ZldwMFd4MWlHRms1TEdodnZ6SERwQzV3WVZ3amN4b0V3TXVZQUVBOExXYVpEelBIZXct?oc=5"
-  },
-  {
-   "key": "84540126f6",
-   "eventId": "84540126f6",
-   "title": "Turkey’s Bayraktar TB3 Naval Drone Fires TOLUN F Guided Munition for First Time",
-   "theatre": "turkey",
-   "tag": "Other",
-   "countries": [
-    "TR"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Defense Post"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2027-01-01T04:08:02Z",
-   "updated": "2027-01-01T04:08:02Z",
-   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQdTVfRDNpT0dLVllOWTRfZ3NhTVNDYzJONFVfWmtueW9zbzVpYnFud3pBQkg2dmJfamhxbURwN181dTN2bWZKVnVxb2xSbE0wUF9leXZ3QUFPVHFjWlVpNGhrNXBmTUNGMnFQd2VWa2VERVk1QzNtU2paSE53c1RFOEFYS0o3WTlaU1JMVXc5Rnd1SzVzN0JXZW1jTDB4UVRGRFI0WHpmTVdrVVlNcjJBdTk4bXg3bFIw?oc=5"
+   "url": "https://www.jpost.com/middle-east/article-919967"
   },
   {
    "key": "aaab7bb391",
@@ -405,10 +439,11 @@
    "eventId": "995b37efc8",
    "title": "Trump accuses Iran of ‘misbehaving’ as Tehran copies his ‘locked and loaded’ warning",
    "theatre": "iran",
-   "tag": "Conflict",
+   "tag": "Politics",
    "countries": [
     "IR",
     "US",
+    "GB",
     "OM"
    ],
    "severity": 4,
@@ -668,39 +703,6 @@
    "first": "2026-12-31T10:46:52Z",
    "updated": "2026-12-31T10:46:52Z",
    "url": "https://www.jordannews.jo/Section-20/Middle%20East/Iran-Says-13-Oil-Tankers-Caught-Fire-After-Hitting-Sea-Mines-60683"
-  },
-  {
-   "key": "e1f5738554",
-   "eventId": "3e7c6532fc",
-   "title": "Iran says 13 ships hit mines near Hormuz over past two nights",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "L'Orient Today"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "Iran",
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-31T08:19:11Z",
-   "updated": "2026-12-31T08:19:11Z",
-   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPbXMzUnhsaURnclB1Z0d6UGpoblNPWDlSM3QycUtFNXNfQlAtOFpSMVVaVy1uVWh6VnlrSHdwNDExMXVqTFVHWTVFNVFYMUdFcUV0ZkhSdmJSWlU2T2RfQUhjSEtjbE12M2R2dkhFNXd3OFVsQzZaUEpVRGRiOWJjdVJuN2FTOE92bmtHNVh4dDBuM1RGdklFeGhwS3BHcXZQdjZiaVAzX05zYjBVY2V6UWJqSmI?oc=5"
   },
   {
    "key": "6f3bcc0c81",
