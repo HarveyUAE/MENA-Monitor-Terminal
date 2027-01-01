@@ -1,6 +1,138 @@
 {
- "generated": "2027-01-01T20:31:30Z",
+ "generated": "2027-01-01T20:46:26Z",
  "alerts": [
+  {
+   "key": "907f433311",
+   "eventId": "907f433311",
+   "title": "Iran: 'The enemy must know that aggression will be met with offensive capabilities never before experienced'",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Ynetnews"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2027-01-01T20:40:40Z",
+   "updated": "2027-01-01T20:40:40Z",
+   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9VNUxjV1FqckZPS3FESVFzLXVkV094ZFhKUHRYS09iV2Q4Szh5Nm92WXJFWFdCRFdsYUh0cVRDaEJ3MThDbUM5T1dBSWFpOTRNV0loaQ?oc=5"
+  },
+  {
+   "key": "1fb1793e6a",
+   "eventId": "1fb1793e6a",
+   "title": "Somalia warns of humanitarian crisis after Trump bans US remittances to the country",
+   "theatre": "nile",
+   "tag": "Humanitarian",
+   "countries": [
+    "SO",
+    "US"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "Partisan media only",
+    "contestChecked": true,
+    "label": "Unverified claim · Partisan media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2027-01-01T20:39:04Z",
+   "updated": "2027-01-01T20:39:04Z",
+   "url": "https://www.middleeasteye.net/news/somalia-warns-humanitarian-crisis-after-trump-bans-us-remittances-country"
+  },
+  {
+   "key": "79730323f9",
+   "eventId": "79730323f9",
+   "title": "Burst of diplomatic activity on Iran as US reportedly mulling renewed strikes",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "GB",
+    "IL",
+    "IR",
+    "US"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Guardian"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2027-01-01T20:35:00Z",
+   "updated": "2027-01-01T20:35:00Z",
+   "url": "https://www.theguardian.com/world/2027/jan/01/iran-diplomacy-us-israel"
+  },
+  {
+   "key": "0e8e5d05fe",
+   "eventId": "0e8e5d05fe",
+   "title": "Assessment: If Trump Decides to Strike Iran, Confrontation Will Last Several Days",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Ynetnews"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2027-01-01T20:25:49Z",
+   "updated": "2027-01-01T20:25:49Z",
+   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1fLVhtSkFYUWJfVUFSckRlMEVOTEFodjZnZUJiV0RNaGNVLUtzbmhVY3ZpY2oyZnRGYm9Ndmg3YkZVa0M3eXlGbGxldm1IWmUtOGlxaA?oc=5"
+  },
   {
    "key": "e3acad39bb",
    "eventId": "e3acad39bb",
@@ -10,7 +142,8 @@
    "countries": [
     "PS",
     "IL",
-    "IR"
+    "IR",
+    "GB"
    ],
    "severity": 4,
    "evidence": {
@@ -22,7 +155,7 @@
      "France 24",
      "BBC News"
     ],
-    "outlets": 27,
+    "outlets": 26,
     "origins": 2,
     "independentCount": 23,
     "provenance": true,
@@ -32,9 +165,9 @@
       "by": [
        "Haaretz",
        "Reuters",
-       "France 24"
+       "The Times of Israel"
       ],
-      "more": 5
+      "more": 3
      },
      {
       "deaths": 18,
@@ -43,7 +176,7 @@
        "The National",
        "AP News"
       ],
-      "more": 5
+      "more": 6
      },
      {
       "deaths": 15,
@@ -84,7 +217,7 @@
      "Gulf News",
      "Shafaq News"
     ],
-    "outlets": 5,
+    "outlets": 6,
     "origins": 0,
     "speaker": "Tanker",
     "independentCount": 4,
@@ -424,12 +557,46 @@
     "contestChecked": true,
     "label": "Attributed to Yemen's Houthi-run Al Masirah TV, not independently confirmed"
    },
-   "phase": "developing",
+   "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
    "first": "2027-01-01T18:43:06Z",
    "updated": "2027-01-01T19:18:10Z",
    "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPZEdoN1o0VzVhVWRNbXg3eHhBQzExbGtqcGZ6bFBCZkRDWmZUNGM2YW9DamdIc0FsMDQ2b0NSUXFtVW0zbmVmZ2tESEE4UjYtVW03YjlrUVp6RFF2QXo3ejhtUy1PVWlhVlZCWVlwVk05THlXS1ViSjlIUm9PQkNTLWFYSXdVRjRyUUkwMVZEMDVHYndsMWFtbHlDUzNEajk4WmZnWU5tNDc1RU1jLU4tdzhnT1J4Qnp6NlVUc19IV0pXTm9YSmww?oc=5"
+  },
+  {
+   "key": "75accb647c",
+   "eventId": "75accb647c",
+   "title": "Two tanker incidents reported off Oman’s Sohar, UKMTO says",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "GB",
+    "OM"
+   ],
+   "severity": 1,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Arab News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "UKMTO",
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2027-01-01T19:08:58Z",
+   "updated": "2027-01-01T19:08:58Z",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNUEtpNHhzTGkxVkNqMXVRS1J0ckRHQ0NpWk1zdmstNERZNmdNdl9ReDBKNjQ5TVRlc2lKUEdQZlE1VVl1US1FWFROeHltREdYUUgtMXFyODM2bWRyVUthdUQ1dFpzMGxmdDNDLVlhcHR6cnd6OUp2N2pmdlNtdUFBa1YzWnllbHVDNXV2emMzUUtpb1B0WENpbWwxdGF6Y2NHdnl3?oc=5"
   },
   {
    "key": "6b4c245bca",
@@ -529,39 +696,6 @@
    "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQWmx0N2xkOU1BYVg2NWRKbk15NWJoSU8xeGY4dnVfTVdFRVFwUTRrQmlROHdHSkJhMldVSm9NaGpycmpFVk1XeGpuOV9MczJHZlI2MXpQbDg4OWk0WW5VOFUzVUxQY2hJYTVBSWZRNDhvZk9ZOTJoMTZVT013UDYxM3dSUTR5Zm4tdGJuYXVPcmhCUlRhandheU5ZM002MlR2Y0o0dnNPOHJrVUw5U1lTRFZZNkRRQ0F4ZVZLZkNOWGhNeEd1ZDFSQl9XSTFuUQ?oc=5"
   },
   {
-   "key": "6eb771fb34",
-   "eventId": "6eb771fb34",
-   "title": "Mike Waltz becomes White House press secretary as Trump weighs escalation in Cuba, Iran",
-   "theatre": "iran",
-   "tag": "Politics",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Associated Press"
-    ],
-    "outlets": 2,
-    "origins": 1,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2027-01-01T18:45:46Z",
-   "updated": "2027-01-01T18:57:33Z",
-   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNdkk1MUlLT3RkajZqOEtBWlFSb2VZUmdackJjVldrMEV2Ti1oM2c4Z2xKRnU0RDZXQVFudElWdXJQeUZQTkNFQUdQUVlNY0ZwNWM5amM0S1Q2X24xU0JEVEFtbXZfV0t6THoxdVNBOGZnQ2ZUa0pmaUloQ0Y5b1EtX1daMUVWd2FKRm04a3dwT0d6RGF0bUxvaQ?oc=5"
-  },
-  {
    "key": "afca6e4e5d",
    "eventId": "afca6e4e5d",
    "title": "UAE expresses solidarity with India after massive avalanche in Kashmir kills at least 72",
@@ -593,39 +727,6 @@
    "first": "2027-01-01T18:52:00Z",
    "updated": "2027-01-01T18:52:00Z",
    "url": "https://www.khaleejtimes.com/uae/solidarity-with-india-massive-avalanche-in-kashmir"
-  },
-  {
-   "key": "977303505c",
-   "eventId": "977303505c",
-   "title": "UKMTO #1 · Suspicious Activity · Gulf of Oman",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "GB",
-    "OM"
-   ],
-   "severity": 1,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 0,
-    "partisanOnly": false,
-    "official": true,
-    "confirmers": [
-     "UKMTO"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Official record"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2027-01-01T18:32:14Z",
-   "updated": "2027-01-01T18:32:14Z",
-   "url": "https://www.ukmto.org/recent-incidents?incident=92689a29-f379-4da5-9095-285a7d1f984a"
   },
   {
    "key": "d1777d7506",
@@ -929,72 +1030,6 @@
    "first": "2026-12-30T09:00:18Z",
    "updated": "2026-12-30T09:00:18Z",
    "url": "https://www.ukmto.org/recent-incidents?incident=925fe33c-41ff-46c9-b8c1-16503faf7006"
-  },
-  {
-   "key": "2552cd61ac",
-   "eventId": "2552cd61ac",
-   "title": "UKMTO #280 · Attack · Southern Red Sea",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "GB",
-    "SA"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 0,
-    "partisanOnly": false,
-    "official": true,
-    "confirmers": [
-     "UKMTO"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Official record"
-   },
-   "phase": "sustained",
-   "reason": "material",
-   "label": "GCC security",
-   "first": "2026-12-30T03:32:29Z",
-   "updated": "2026-12-30T03:32:29Z",
-   "url": "https://www.ukmto.org/recent-incidents?incident=da30f879-b416-421c-9d91-7b6b1043a2f4"
-  },
-  {
-   "key": "d35a34308b",
-   "eventId": "d35a34308b",
-   "title": "UKMTO #271 · Attack · Central Arabian Gulf",
-   "theatre": "hormuz",
-   "tag": "Conflict",
-   "countries": [
-    "GB",
-    "SA"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 0,
-    "partisanOnly": false,
-    "official": true,
-    "confirmers": [
-     "UKMTO"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Official record"
-   },
-   "phase": "sustained",
-   "reason": "material",
-   "label": "GCC security",
-   "first": "2026-12-27T07:34:29Z",
-   "updated": "2026-12-27T07:34:29Z",
-   "url": "https://www.ukmto.org/recent-incidents?incident=7e98ef35-acb3-4715-ae8b-86d542b52e73"
   }
  ]
 }
