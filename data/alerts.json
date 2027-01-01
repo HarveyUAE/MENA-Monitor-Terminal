@@ -1,6 +1,74 @@
 {
- "generated": "2027-01-01T23:31:20Z",
+ "generated": "2027-01-01T23:38:34Z",
  "alerts": [
+  {
+   "key": "6abc566150",
+   "eventId": "6abc566150",
+   "title": "Israeli military says missiles launched from Iran towards Israel",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "IR"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "Israeli military",
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "Partisan media only",
+    "contestChecked": true,
+    "label": "Unverified claim · Partisan media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2027-01-01T23:37:17Z",
+   "updated": "2027-01-01T23:37:17Z",
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/israeli-military-says-missiles-launched-iran-towards-israel"
+  },
+  {
+   "key": "06fffe3157",
+   "eventId": "06fffe3157",
+   "title": "US, Israel launch new strikes against Iran, explosions heard nationwide",
+   "theatre": "iran",
+   "tag": "Other",
+   "countries": [
+    "IR",
+    "IL",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 6,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Al-Monitor",
+     "Al Jazeera English"
+    ],
+    "outlets": 8,
+    "origins": 1,
+    "independentCount": 6,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 6 newsrooms"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2027-01-01T22:15:40Z",
+   "updated": "2027-01-01T23:36:00Z",
+   "url": "https://www.al-monitor.com/originals/2027/01/us-israel-launch-new-strikes-against-iran-explosions-heard-nationwide"
+  },
   {
    "key": "58031cc906",
    "eventId": "58031cc906",
@@ -15,25 +83,25 @@
    "severity": 3,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 6,
+    "newsrooms": 7,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Bloomberg",
      "The Jerusalem Post"
     ],
-    "outlets": 7,
+    "outlets": 9,
     "origins": 1,
-    "independentCount": 6,
+    "independentCount": 7,
     "provenance": true,
     "contestChecked": true,
-    "label": "Corroborated by 6 newsrooms"
+    "label": "Corroborated by 7 newsrooms"
    },
    "phase": "developing",
    "reason": "developing",
    "label": "",
    "first": "2027-01-01T22:04:51Z",
-   "updated": "2027-01-01T23:30:02Z",
+   "updated": "2027-01-01T23:31:29Z",
    "url": "https://www.bloomberg.com/news/live-blog/2027-01-01/us-israel-launch-strikes-against-iran"
   },
   {
@@ -107,6 +175,39 @@
    "url": "https://www.bloomberg.com/news/articles/2027-01-01/us-israel-launch-major-strikes-against-iran-axios"
   },
   {
+   "key": "bbbd1c698a",
+   "eventId": "bbbd1c698a",
+   "title": "Iraq bars aircraft from its airspace after strikes on Iran",
+   "theatre": "iraq",
+   "tag": "Conflict",
+   "countries": [
+    "IQ",
+    "IR"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Shafaq News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2027-01-01T23:28:26Z",
+   "updated": "2027-01-01T23:28:26Z",
+   "url": "https://shafaq.com/en/society/Iraq-bars-aircraft-from-its-airspace-after-strikes-on-Iran"
+  },
+  {
    "key": "da49ceb33f",
    "eventId": "da49ceb33f",
    "title": "Iraq's embassy on alert as strikes hit Iran",
@@ -138,42 +239,6 @@
    "first": "2027-01-01T23:24:18Z",
    "updated": "2027-01-01T23:24:18Z",
    "url": "https://shafaq.com/en/Security/Iraq-s-embassy-on-alert-as-strikes-hit-Iran"
-  },
-  {
-   "key": "06fffe3157",
-   "eventId": "06fffe3157",
-   "title": "Explosions heard in Tehran, Mashhad: Iranian media",
-   "theatre": "iran",
-   "tag": "Other",
-   "countries": [
-    "IR",
-    "IL",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 5,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Guardian",
-     "Arab News"
-    ],
-    "outlets": 6,
-    "origins": 1,
-    "speaker": "Iranian media",
-    "independentCount": 5,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to Iranian media, not independently confirmed"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2027-01-01T22:15:40Z",
-   "updated": "2027-01-01T23:20:20Z",
-   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNZEo2Zm5yRko2MklZQ0lJM19DZzIxeGhhdDd3MzBPUm50WWU2S3llWnk3d0g2SF92bkhuNVpWbHM0WUJlWi1tcDZPOVBtOElHT2lETFhYRFdJTW9MTllHZUJheFRwaThSaEJnYW1aaHhmSnFybTk2RGJfZFo1ZGRMejB3ZXAtaXYxazA2aWRWVW16dUNiSHBMVg?oc=5"
   },
   {
    "key": "0d60487a15",
@@ -240,39 +305,6 @@
    "first": "2027-01-01T23:11:45Z",
    "updated": "2027-01-01T23:11:45Z",
    "url": "https://libyareview.com/70699/libyas-prosecution-detains-four-syrians-over-migrant-smuggling-case-in-tripoli/"
-  },
-  {
-   "key": "02a490c7c1",
-   "eventId": "02a490c7c1",
-   "title": "US, Israeli regime launch attacks across Iran (+VIDEO)",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "IR",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "State media only",
-    "contestChecked": true,
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2027-01-01T22:58:10Z",
-   "updated": "2027-01-01T22:58:10Z",
-   "url": "https://en.mehrnews.com/live/250524/Explosions-heard-in-several-Iranian-cities"
   },
   {
    "key": "9b87e94439",
@@ -474,7 +506,7 @@
    "url": "https://shafaq.com/en/Syria/Israel-intercepts-unidentified-drones-over-Syria-s-Quneitra"
   },
   {
-   "key": "c0d55c4f25",
+   "key": "72d61eeaba",
    "eventId": "e3acad39bb",
    "title": "Israeli strikes in Gaza kill at least 20 Palestinians",
    "theatre": "levant",
@@ -488,16 +520,16 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 23,
+    "newsrooms": 22,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "France 24",
      "BBC News"
     ],
-    "outlets": 28,
+    "outlets": 27,
     "origins": 2,
-    "independentCount": 23,
+    "independentCount": 22,
     "provenance": true,
     "tolls": [
      {
@@ -527,12 +559,12 @@
      }
     ],
     "contestChecked": true,
-    "label": "Corroborated by 23 newsrooms"
+    "label": "Corroborated by 22 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2027-01-01T08:36:29Z",
+   "first": "2027-01-01T08:38:00Z",
    "updated": "2027-01-01T22:20:53Z",
    "url": "https://www.theguardian.com/world/2027/jan/01/israel-gaza-strikes-west-bank"
   },
@@ -600,38 +632,6 @@
    "first": "2027-01-01T21:48:00Z",
    "updated": "2027-01-01T21:48:00Z",
    "url": "https://www.iranintl.com/en/202701013113"
-  },
-  {
-   "key": "882589c847",
-   "eventId": "882589c847",
-   "title": "Fake Iraqi Colonel arrested in Kirkuk",
-   "theatre": "iraq",
-   "tag": "Markets",
-   "countries": [
-    "IQ"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Shafaq News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2027-01-01T21:37:44Z",
-   "updated": "2027-01-01T21:37:44Z",
-   "url": "https://shafaq.com/en/Security/Fake-Iraqi-Colonel-arrested-in-Kirkuk"
   },
   {
    "key": "45a404da4f",
@@ -908,10 +908,10 @@
    "url": "https://www.ukmto.org/recent-incidents?incident=b7882bde-0c42-4301-89b7-e451e0444d7d"
   },
   {
-   "key": "efba22cc7a",
+   "key": "027ed96aa7",
    "eventId": "efba22cc7a",
-   "title": "Second Tanker Hit at Port of Jazan, Saudi Arabia",
-   "theatre": "redsea",
+   "title": "Tanker hit at Saudi Arabian port",
+   "theatre": "gulf",
    "tag": "Shipping",
    "countries": [
     "SA",
@@ -919,26 +919,27 @@
    ],
    "severity": 4,
    "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
+    "status": "confirmed",
+    "newsrooms": 2,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
+     "France 24",
      "Maritime Executive"
     ],
-    "outlets": 1,
+    "outlets": 2,
     "origins": 0,
-    "independentCount": 1,
+    "independentCount": 2,
     "provenance": true,
     "contestChecked": true,
-    "label": "One eligible newsroom"
+    "label": "Corroborated by 2 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "Shipping and energy",
-   "first": "2026-12-30T22:28:00Z",
+   "first": "2026-12-30T09:34:05Z",
    "updated": "2026-12-30T22:28:00Z",
-   "url": "https://maritime-executive.com/article/second-tanker-hit-at-port-of-jazan-saudi-arabia"
+   "url": "https://www.france24.com/en/tanker-hit-at-saudi-arabian-port"
   },
   {
    "key": "7a5afc010a",
