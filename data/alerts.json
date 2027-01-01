@@ -1,6 +1,39 @@
 {
- "generated": "2027-01-01T02:31:00Z",
+ "generated": "2027-01-01T02:46:11Z",
  "alerts": [
+  {
+   "key": "d37485c561",
+   "eventId": "d37485c561",
+   "title": "Tanker hit by unidentified projectile off Oman: UKMTO",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "GB",
+    "OM"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "UKMTO",
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "State media only",
+    "contestChecked": true,
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2027-01-01T02:40:21Z",
+   "updated": "2027-01-01T02:40:21Z",
+   "url": "https://www.aa.com.tr/en/middle-east/tanker-hit-by-unidentified-projectile-off-oman-ukmto/4177618"
+  },
   {
    "key": "dc703293d0",
    "eventId": "dc703293d0",
@@ -100,7 +133,7 @@
    "url": "https://yemenonline.info/research-studies/15120"
   },
   {
-   "key": "6a92e7d39b",
+   "key": "f237d11fb6",
    "eventId": "614ba21723",
    "title": "Houthi cruise missile, 2 drones and bomb boat intercepted: Saudi-led coalition",
    "theatre": "redsea",
@@ -130,41 +163,9 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "Shipping and energy",
-   "first": "2026-12-31T10:05:33Z",
+   "first": "2026-12-31T03:47:00Z",
    "updated": "2027-01-01T01:15:00Z",
    "url": "https://gulfnews.com/world/gulf/saudi/houthi-cruise-missile-2-drones-and-bomb-boat-intercepted-saudi-led-coalition-1.500802130"
-  },
-  {
-   "key": "4f4a288520",
-   "eventId": "4f4a288520",
-   "title": "Iran denies reports of strikes on Bandar Abbas Airport, other areas in south",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "Iran",
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "State media only",
-    "contestChecked": true,
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2027-01-01T00:37:32Z",
-   "updated": "2027-01-01T00:37:32Z",
-   "url": "https://www.aa.com.tr/en/middle-east/iran-denies-reports-of-strikes-on-bandar-abbas-airport-other-areas-in-south/4177602"
   },
   {
    "key": "1e9923c51f",
