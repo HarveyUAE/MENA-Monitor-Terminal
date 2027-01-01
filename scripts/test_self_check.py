@@ -111,6 +111,11 @@ def test_a_wrong_level_5_fails_the_check_and_tells_the_owner(run):
     data["events"][4]["severity"] = 5
     result = run(data)
     assert result["right"] == 49 and not result["passed"] and result["wrongAtSeverity5"] == 1 and "severity 5" in result["alerts"][0]
+    # no alert when the readers have lowered it since the last edition, unless their severities are switched off
+    lowered = {data["events"][4]["leadKey"]: {"first": "step", "second": "step"}}
+    result = run(data, kinds=lowered)
+    assert result["right"] == 49 and result["wrongAtSeverity5"] == 0 and result["alerts"] == []
+    assert run(data, kinds=lowered, past=[counted(severity=False)])["wrongAtSeverity5"] == 1
 
 
 def counted(joined=(0, 0), **use):
