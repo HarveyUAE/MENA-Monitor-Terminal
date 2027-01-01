@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2027-01-01T01:30:36Z",
+ "generatedAt": "2027-01-01T05:28:26Z",
  "model": "openai/gpt-6.1-terra",
  "facts": [
   {
@@ -30,7 +30,7 @@
    "status": "disputed",
    "firm": true,
    "since": "2026-12-31T01:30:40Z",
-   "now": "On 30 December, Sudan told the UN drones had attacked from Ethiopia. On 27 December, Ethiopia denied an RSF attack had been launched from its territory. Sudan had closed the Galabat crossing by 28 December.",
+   "now": "On 30 December, Sudan told the UN drones had attacked from Ethiopia, Al Jazeera reported. On 27 December, Ethiopia denied an RSF attack had been launched from its territory. Sudan had closed the Galabat crossing by 28 December.",
    "before": "",
    "changedAt": "2026-12-30T21:48:32Z",
    "refs": [
@@ -58,40 +58,13 @@
    ]
   },
   {
-   "id": "aadf4b79",
-   "theatre": "sudan",
-   "topic": "Gedaref hotel drone strike",
-   "status": "confirmed",
-   "firm": true,
-   "since": "2026-12-31T17:30:39Z",
-   "now": "By 31 December, a drone strike had killed Al Jazeera cameraman Eltayib Hassan at a hotel in Gedaref, Sudan, Al Jazeera reported. Sudan said the drone was launched from Ethiopia, Asharq Al-Awsat reported.",
-   "before": "",
-   "changedAt": "2026-12-31T16:12:15Z",
-   "refs": [
-    {
-     "title": "Al Jazeera staff honour colleague killed in Sudan drone strike",
-     "url": "https://www.aljazeera.com/video/newsfeed/2026/12/31/31-12-clip-al-jazeera-cameraman-killed-sudan-drone-strike?traffic_source=rss",
-     "publisher": "Al Jazeera English",
-     "publishedAt": "2026-12-31T16:12:15Z",
-     "grade": "B3"
-    },
-    {
-     "title": "Sudan Says Drone Launched from Ethiopia Killed Al Jazeera Cameraman",
-     "url": "https://english.aawsat.com/node/5358854",
-     "publisher": "Asharq Al-Awsat",
-     "publishedAt": "2026-12-31T11:44:02Z",
-     "grade": "B3"
-    }
-   ]
-  },
-  {
    "id": "9661247b",
    "theatre": "turkey",
    "topic": "S-400 systems removed",
    "status": "confirmed",
    "firm": true,
    "since": "2026-12-31T13:30:37Z",
-   "now": "Turkey said on 30 December that its Russian-made S-400 systems had left the country. On 31 December, Ankara said it expected US sanctions and restrictions to be lifted and Turkey to return to the F-35 programme, Al Jazeera reported.",
+   "now": "Turkey said on 30 December that its Russian-made S-400 systems had left the country. On 31 December, Ankara said it expected US sanctions to be lifted and Turkey to return to the F-35 programme, Al Jazeera reported.",
    "before": "",
    "changedAt": "2026-12-31T11:29:04Z",
    "refs": [
@@ -132,53 +105,13 @@
    ]
   },
   {
-   "id": "36ade0a7",
-   "theatre": "hormuz",
-   "topic": "Hormuz mine claims",
-   "status": "claimed",
-   "firm": true,
-   "since": "2026-12-31T09:30:40Z",
-   "now": "On 31 December, L’Orient Today reported Iran’s claim that 13 ships had hit mines near Hormuz over the previous two nights.",
-   "before": "",
-   "changedAt": "2026-12-31T08:19:11Z",
-   "refs": [
-    {
-     "title": "Iran says 13 ships hit mines near Hormuz over past two nights",
-     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPbXMzUnhsaURnclB1Z0d6UGpoblNPWDlSM3QycUtFNXNfQlAtOFpSMVVaVy1uVWh6VnlrSHdwNDExMXVqTFVHWTVFNVFYMUdFcUV0ZkhSdmJSWlU2T2RfQUhjSEtjbE12M2R2dkhFNXd3OFVsQzZaUEpVRGRiOWJjdVJuN2FTOE92bmtHNVh4dDBuM1RGdklFeGhwS3BHcXZQdjZiaVAzX05zYjBVY2V6UWJqSmI?oc=5",
-     "publisher": "L'Orient Today (via Google News)",
-     "publishedAt": "2026-12-31T08:19:11Z",
-     "grade": "B3"
-    }
-   ]
-  },
-  {
-   "id": "2b60a24a",
-   "theatre": "redsea",
-   "topic": "Red Sea mine claim",
-   "status": "claimed",
-   "firm": true,
-   "since": "2026-12-31T17:30:39Z",
-   "now": "On 31 December, the Saudi-led coalition said the Houthis had begun positioning naval mines in the southern Red Sea and that 26 explosives had been found and removed, The National reported.",
-   "before": "",
-   "changedAt": "2026-12-31T15:21:28Z",
-   "refs": [
-    {
-     "title": "Saudi-led coalition says Houthis have positioned naval mines in Red Sea",
-     "url": "https://www.thenationalnews.com/news/mena/2026/12/31/saudi-led-coalition-says-houthis-have-positioned-naval-mines-in-red-sea/",
-     "publisher": "The National",
-     "publishedAt": "2026-12-31T15:21:28Z",
-     "grade": "B3"
-    }
-   ]
-  },
-  {
    "id": "10f57496",
    "theatre": "redsea",
    "topic": "Mocha strike death toll",
    "status": "disputed",
    "firm": true,
    "since": "2026-12-29T20:30:41Z",
-   "now": "By 29 December, the Houthis said a Saudi airstrike in Mocha, Yemen, killed 28 people, Al-Monitor reported. The Houthi-run health ministry had put the toll at 37, The Jerusalem Post reported on 28 December.",
+   "now": "By 29 December, the Houthis said a Saudi airstrike in Mocha, Yemen, killed 28 people, Al-Monitor reported. On 28 December, The Jerusalem Post cited a toll of 37 from the Houthi-run health ministry.",
    "before": "",
    "changedAt": "2026-12-29T11:46:28Z",
    "refs": [
@@ -199,14 +132,48 @@
    ]
   },
   {
+   "id": "3fc93c45",
+   "theatre": "lebanon",
+   "topic": "Tripoli bus strike",
+   "status": "confirmed",
+   "firm": true,
+   "since": "2026-12-31T13:30:37Z",
+   "now": "An Israeli drone strike hit a bus in Tripoli, northern Lebanon, by 30 December, Al-Monitor reported. Israel said it carried Hezbollah weapons; Al Jazeera called it the first Israeli attack in northern Lebanon since June.",
+   "before": "",
+   "changedAt": "2026-12-30T21:15:19Z",
+   "refs": [
+    {
+     "title": "Israeli drone strike hits bus in Tripoli, northern Lebanon",
+     "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQM1Ayc0NiMDFMT2QySVA3TWd3ZDJ6M1RkN29meW1KdEpmbjFnN1JrWHlWOEc1eUttLVdzbl9fV25WSk5yVFkwcm5naGh1V0ZzTmRYMldJT3ZESjhzb2E5b1laNE5QTXFZeUdvRXkxa1J6cXVSbVlJc3FNdFBKUzZJSHhiQm1yNWxid2NIZzVSdWhHQQ?oc=5",
+     "publisher": "Al-Monitor (via Google News)",
+     "publishedAt": "2026-12-30T21:15:19Z",
+     "grade": "B3"
+    },
+    {
+     "title": "Israeli strike in Tripoli marks first attack in northern Lebanon since June",
+     "url": "https://www.aljazeera.com/news/2026/12/30/israeli-strike-in-tripoli-marks-first-attack-in-northern-lebanon-since-june?traffic_source=rss",
+     "publisher": "Al Jazeera English",
+     "publishedAt": "2026-12-30T20:40:36Z",
+     "grade": "B3"
+    },
+    {
+     "title": "IDF says it struck bus carrying Hezbollah weapons in north Lebanon's Tripoli",
+     "url": "https://www.haaretz.com/middle-east-news/lebanonnews/2026-12-30/ty-article/.premium/idf-says-it-struck-bus-carrying-hezbollah-weapons-in-north-lebanons-tripoli/000001a2-c76d-daf2-affe-d7ed7ba30000",
+     "publisher": "Haaretz",
+     "publishedAt": "2026-12-30T14:58:00Z",
+     "grade": "B3"
+    }
+   ]
+  },
+  {
    "id": "9104f418",
    "theatre": "lebanon",
    "topic": "Beirut airport roadblocks",
    "status": "confirmed",
    "firm": true,
    "since": "2026-12-31T17:30:39Z",
-   "now": "On 29 December, L’Orient Today said Lebanon was seeking alternatives to the Beirut airport blockade. The National had reported renewed Hezbollah-supporter blockades in Beirut on 27 December.",
-   "before": "On 26 December, Al-Monitor reported that supporters planned to suspend the airport road blockade.",
+   "now": "On 29 December, L’Orient Today reported that Lebanon was seeking alternatives to the Beirut airport blockade. The National had reported renewed blockades in Beirut on 27 December.",
+   "before": "On 26 December, Al-Monitor reported that Hezbollah supporters would suspend the airport road blockade.",
    "changedAt": "2026-12-29T06:54:52Z",
    "refs": [
     {
@@ -253,102 +220,68 @@
    ]
   },
   {
-   "id": "fa69e7df",
-   "theatre": "libya",
-   "topic": "Libya unity talks",
-   "status": "confirmed",
+   "id": "2b60a24a",
+   "theatre": "redsea",
+   "topic": "Red Sea mine claim",
+   "status": "claimed",
    "firm": true,
-   "since": "2026-12-31T21:30:34Z",
-   "now": "On 29 December, Al Jazeera reported that unity talks in Libya were faltering as rival leaders manoeuvred for power.",
-   "before": "On 27 December, Boulos told Asharq Al-Awsat that an agreement to unify Libya’s institutions was within reach.",
-   "changedAt": "2026-12-29T16:15:34Z",
-   "refs": [
-    {
-     "title": "Rival leaders manoeuvre for power as Libya unity talks falter",
-     "url": "https://www.aljazeera.com/news-analysis/2026/12/29/rival-leaders-manoeuvre-for-power-as-libya-unity-talks-falter?traffic_source=rss",
-     "publisher": "Al Jazeera English",
-     "publishedAt": "2026-12-29T16:15:34Z",
-     "grade": "B3"
-    },
-    {
-     "title": "Boulos to Asharq Al-Awsat: Agreement to Unify Libya’s Institutions ‘Within Reach’",
-     "url": "https://english.aawsat.com/node/5357475",
-     "publisher": "Asharq Al-Awsat",
-     "publishedAt": "2026-12-27T18:27:58Z",
-     "grade": "B3"
-    }
-   ]
-  },
-  {
-   "id": "b8999eaa",
-   "theatre": "libya",
-   "topic": "Tripoli airport reopening",
-   "status": "confirmed",
-   "firm": true,
-   "since": "2027-01-01T01:30:36Z",
-   "now": "By 25 December, Libya had reopened Tripoli International Airport after 12 years of closure, Asharq Al-Awsat reported.",
+   "since": "2026-12-31T17:30:39Z",
+   "now": "On 31 December, the Saudi-led coalition said the Houthis had begun positioning naval mines in the southern Red Sea and that 26 explosives had been found and removed, The National reported.",
    "before": "",
-   "changedAt": "2026-12-25T09:14:05Z",
+   "changedAt": "2026-12-31T15:21:28Z",
    "refs": [
     {
-     "title": "Libyan Authorities Reopen Tripoli International Airport After 12 Years of Closure",
-     "url": "https://english.aawsat.com/node/5356759",
-     "publisher": "Asharq Al-Awsat",
-     "publishedAt": "2026-12-25T09:14:05Z",
+     "title": "Saudi-led coalition says Houthis have positioned naval mines in Red Sea",
+     "url": "https://www.thenationalnews.com/news/mena/2026/12/31/saudi-led-coalition-says-houthis-have-positioned-naval-mines-in-red-sea/",
+     "publisher": "The National",
+     "publishedAt": "2026-12-31T15:21:28Z",
      "grade": "B3"
     }
    ]
   },
   {
-   "id": "18393f0d",
-   "theatre": "nile",
-   "topic": "Somalia money transfer ban",
+   "id": "36ade0a7",
+   "theatre": "hormuz",
+   "topic": "Hormuz mine claims",
+   "status": "claimed",
+   "firm": true,
+   "since": "2026-12-31T09:30:40Z",
+   "now": "On 31 December, L’Orient Today reported Iran’s claim that 13 ships had hit mines near Hormuz over the previous two nights.",
+   "before": "",
+   "changedAt": "2026-12-31T08:19:11Z",
+   "refs": [
+    {
+     "title": "Iran says 13 ships hit mines near Hormuz over past two nights",
+     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPbXMzUnhsaURnclB1Z0d6UGpoblNPWDlSM3QycUtFNXNfQlAtOFpSMVVaVy1uVWh6VnlrSHdwNDExMXVqTFVHWTVFNVFYMUdFcUV0ZkhSdmJSWlU2T2RfQUhjSEtjbE12M2R2dkhFNXd3OFVsQzZaUEpVRGRiOWJjdVJuN2FTOE92bmtHNVh4dDBuM1RGdklFeGhwS3BHcXZQdjZiaVAzX05zYjBVY2V6UWJqSmI?oc=5",
+     "publisher": "L'Orient Today (via Google News)",
+     "publishedAt": "2026-12-31T08:19:11Z",
+     "grade": "B3"
+    }
+   ]
+  },
+  {
+   "id": "aadf4b79",
+   "theatre": "sudan",
+   "topic": "Gedaref hotel drone strike",
    "status": "confirmed",
    "firm": true,
    "since": "2026-12-31T17:30:39Z",
-   "now": "By 31 December, US President Trump had banned money transfers from the US to Somalia, Reuters reported.",
-   "before": "On 27 December, Bloomberg reported a planned ban on transfers of ‘looted’ welfare money to Somalia.",
-   "changedAt": "2026-12-31T04:30:44Z",
-   "refs": [
-    {
-     "title": "Trump bans money transfers from US to Somalia, threatening vital lifeline",
-     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOMjRoWGhuX1JyZ3ZpLTBPY2ttZGFMTUIwRmxCTko2OGYtMXU3cjc3MDVRUS12dlI3czNCWmsxRHZ3T2k2WERKZU1qYmRVZmFIQ0RZdE1iRGdVVlNBUzNiU2tzcHNEVjdHdTUwN0FDbFpnSEJWeVoyX2lKSVVxVGJGbjBzM2Q0bWlyM2JKM3BnTTZsUXRQbTEyb2VuNjUtOEZ6WjlveTIwU3FEMEJOS1dZ?oc=5",
-     "publisher": "Reuters (via Google News)",
-     "publishedAt": "2026-12-31T04:30:44Z",
-     "grade": "B3"
-    },
-    {
-     "title": "Trump Plans Ban on Transfer of ‘Looted’ Welfare Money to Somalia",
-     "url": "https://www.bloomberg.com/news/articles/2026-12-27/trump-plans-ban-on-transfer-of-looted-welfare-money-to-somalia",
-     "publisher": "Bloomberg",
-     "publishedAt": "2026-12-27T17:11:06Z",
-     "grade": "B2"
-    }
-   ]
-  },
-  {
-   "id": "98531795",
-   "theatre": "iraq",
-   "topic": "Kataib Hezbollah crisis talks",
-   "status": "confirmed",
-   "firm": true,
-   "since": "2027-01-01T01:30:36Z",
-   "now": "On 30 December, Iraq said crisis talks with Kataib Hezbollah had made progress, Asharq Al-Awsat reported. Earlier that day, the outlet reported a deal to integrate the group in exchange for guarantees for its leadership.",
+   "now": "By 31 December, a drone strike had killed Al Jazeera cameraman Eltayib Hassan at a hotel in Gedaref, Sudan, Al Jazeera reported. Sudan said the drone was launched from Ethiopia, Asharq Al-Awsat reported.",
    "before": "",
-   "changedAt": "2026-12-30T17:16:21Z",
+   "changedAt": "2026-12-31T16:12:15Z",
    "refs": [
     {
-     "title": "Iraq Says Progress Made at Prime Minister’s Crisis Talks with Kataib Hezbollah",
-     "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNVWtaSWdHQUFYVnFvaVBoSDhSTTFLeU94YWthSVlDTkZ3cXQwMzRaUHk1WS12U2x0TkxMNWxtVUJtXy1EMzlFazktRmU5OXBTaXBIYjRsc0p4akJ2WWtQbW1FOEcwaXZFRzIyVXllZmVxTmsxQW9VTjItdmt2SHZmc09ERmtmcVR0Z3J5Z1JZcE1NVC1VTmpRdVl5SGswU1ZmYkd4NVlSWElXLWJPYVh5WFozQkoyNFRqbE5EX19YdU8yZw?oc=5",
-     "publisher": "Asharq Al-Awsat (via Google News)",
-     "publishedAt": "2026-12-30T17:16:21Z",
+     "title": "Al Jazeera staff honour colleague killed in Sudan drone strike",
+     "url": "https://www.aljazeera.com/video/newsfeed/2026/12/31/31-12-clip-al-jazeera-cameraman-killed-sudan-drone-strike?traffic_source=rss",
+     "publisher": "Al Jazeera English",
+     "publishedAt": "2026-12-31T16:12:15Z",
      "grade": "B3"
     },
     {
-     "title": "Iraq: Deal to Integrate Kataib Hezbollah in Exchange for Guarantees for Its Leadership",
-     "url": "https://english.aawsat.com/node/5358507",
+     "title": "Sudan Says Drone Launched from Ethiopia Killed Al Jazeera Cameraman",
+     "url": "https://english.aawsat.com/node/5358854",
      "publisher": "Asharq Al-Awsat",
-     "publishedAt": "2026-12-30T13:38:05Z",
+     "publishedAt": "2026-12-31T11:44:02Z",
      "grade": "B3"
     }
    ]
@@ -374,6 +307,93 @@
    ]
   },
   {
+   "id": "b8999eaa",
+   "theatre": "libya",
+   "topic": "Tripoli airport reopening",
+   "status": "confirmed",
+   "firm": true,
+   "since": "2027-01-01T01:30:36Z",
+   "now": "By 25 December, Libyan authorities had reopened Tripoli International Airport after 12 years of closure, Asharq Al-Awsat reported.",
+   "before": "",
+   "changedAt": "2026-12-25T09:14:05Z",
+   "refs": [
+    {
+     "title": "Libyan Authorities Reopen Tripoli International Airport After 12 Years of Closure",
+     "url": "https://english.aawsat.com/node/5356759",
+     "publisher": "Asharq Al-Awsat",
+     "publishedAt": "2026-12-25T09:14:05Z",
+     "grade": "B3"
+    }
+   ]
+  },
+  {
+   "id": "fa69e7df",
+   "theatre": "libya",
+   "topic": "Libya unity talks",
+   "status": "confirmed",
+   "firm": true,
+   "since": "2026-12-31T21:30:34Z",
+   "now": "On 29 December, Al Jazeera reported that unity talks in Libya were faltering as rival leaders manoeuvred for power.",
+   "before": "On 27 December, Asharq Al-Awsat quoted Boulos saying an agreement to unify Libya’s institutions was within reach.",
+   "changedAt": "2026-12-29T16:15:34Z",
+   "refs": [
+    {
+     "title": "Rival leaders manoeuvre for power as Libya unity talks falter",
+     "url": "https://www.aljazeera.com/news-analysis/2026/12/29/rival-leaders-manoeuvre-for-power-as-libya-unity-talks-falter?traffic_source=rss",
+     "publisher": "Al Jazeera English",
+     "publishedAt": "2026-12-29T16:15:34Z",
+     "grade": "B3"
+    },
+    {
+     "title": "Boulos to Asharq Al-Awsat: Agreement to Unify Libya’s Institutions ‘Within Reach’",
+     "url": "https://english.aawsat.com/node/5357475",
+     "publisher": "Asharq Al-Awsat",
+     "publishedAt": "2026-12-27T18:27:58Z",
+     "grade": "B3"
+    }
+   ]
+  },
+  {
+   "id": "98531795",
+   "theatre": "iraq",
+   "topic": "Kataib Hezbollah crisis talks",
+   "status": "confirmed",
+   "firm": true,
+   "since": "2027-01-01T01:30:36Z",
+   "now": "On 30 December, Iraq said the prime minister’s crisis talks with Kataib Hezbollah had made progress, Asharq Al-Awsat reported.",
+   "before": "",
+   "changedAt": "2026-12-30T17:16:21Z",
+   "refs": [
+    {
+     "title": "Iraq Says Progress Made at Prime Minister’s Crisis Talks with Kataib Hezbollah",
+     "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNVWtaSWdHQUFYVnFvaVBoSDhSTTFLeU94YWthSVlDTkZ3cXQwMzRaUHk1WS12U2x0TkxMNWxtVUJtXy1EMzlFazktRmU5OXBTaXBIYjRsc0p4akJ2WWtQbW1FOEcwaXZFRzIyVXllZmVxTmsxQW9VTjItdmt2SHZmc09ERmtmcVR0Z3J5Z1JZcE1NVC1VTmpRdVl5SGswU1ZmYkd4NVlSWElXLWJPYVh5WFozQkoyNFRqbE5EX19YdU8yZw?oc=5",
+     "publisher": "Asharq Al-Awsat (via Google News)",
+     "publishedAt": "2026-12-30T17:16:21Z",
+     "grade": "B3"
+    }
+   ]
+  },
+  {
+   "id": "18393f0d",
+   "theatre": "nile",
+   "topic": "Somalia money transfer ban",
+   "status": "confirmed",
+   "firm": true,
+   "since": "2026-12-31T17:30:39Z",
+   "now": "By 31 December, US President Trump had banned money transfers from the US to Somalia, Reuters reported.",
+   "before": "",
+   "changedAt": "2026-12-31T04:30:44Z",
+   "refs": [
+    {
+     "title": "Trump bans money transfers from US to Somalia, threatening vital lifeline",
+     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOMjRoWGhuX1JyZ3ZpLTBPY2ttZGFMTUIwRmxCTko2OGYtMXU3cjc3MDVRUS12dlI3czNCWmsxRHZ3T2k2WERKZU1qYmRVZmFIQ0RZdE1iRGdVVlNBUzNiU2tzcHNEVjdHdTUwN0FDbFpnSEJWeVoyX2lKSVVxVGJGbjBzM2Q0bWlyM2JKM3BnTTZsUXRQbTEyb2VuNjUtOEZ6WjlveTIwU3FEMEJOS1dZ?oc=5",
+     "publisher": "Reuters (via Google News)",
+     "publishedAt": "2026-12-31T04:30:44Z",
+     "grade": "B3"
+    }
+   ]
+  },
+  {
    "id": "878e1139",
    "theatre": "redsea",
    "topic": "Taiz market deaths",
@@ -389,60 +409,6 @@
      "url": "https://www.thenationalnews.com/news/gulf/2026/12/28/houthis-and-yemen-government-forces-trade-blame-over-deadly-market-strike/",
      "publisher": "The National",
      "publishedAt": "2026-12-28T09:09:20Z",
-     "grade": "B3"
-    }
-   ]
-  },
-  {
-   "id": "3fc93c45",
-   "theatre": "lebanon",
-   "topic": "Tripoli bus strike",
-   "status": "confirmed",
-   "firm": true,
-   "since": "2026-12-31T13:30:37Z",
-   "now": "An Israeli drone strike hit a bus in Tripoli, northern Lebanon, on 30 December, Al-Monitor reported. Israel said it carried Hezbollah weapons; Al Jazeera called it the first Israeli attack in northern Lebanon since June.",
-   "before": "",
-   "changedAt": "2026-12-30T21:15:19Z",
-   "refs": [
-    {
-     "title": "Israeli drone strike hits bus in Tripoli, northern Lebanon",
-     "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQM1Ayc0NiMDFMT2QySVA3TWd3ZDJ6M1RkN29meW1KdEpmbjFnN1JrWHlWOEc1eUttLVdzbl9fV25WSk5yVFkwcm5naGh1V0ZzTmRYMldJT3ZESjhzb2E5b1laNE5QTXFZeUdvRXkxa1J6cXVSbVlJc3FNdFBKUzZJSHhiQm1yNWxid2NIZzVSdWhHQQ?oc=5",
-     "publisher": "Al-Monitor (via Google News)",
-     "publishedAt": "2026-12-30T21:15:19Z",
-     "grade": "B3"
-    },
-    {
-     "title": "Israeli strike in Tripoli marks first attack in northern Lebanon since June",
-     "url": "https://www.aljazeera.com/news/2026/12/30/israeli-strike-in-tripoli-marks-first-attack-in-northern-lebanon-since-june?traffic_source=rss",
-     "publisher": "Al Jazeera English",
-     "publishedAt": "2026-12-30T20:40:36Z",
-     "grade": "B3"
-    },
-    {
-     "title": "IDF says it struck bus carrying Hezbollah weapons in north Lebanon's Tripoli",
-     "url": "https://www.haaretz.com/middle-east-news/lebanonnews/2026-12-30/ty-article/.premium/idf-says-it-struck-bus-carrying-hezbollah-weapons-in-north-lebanons-tripoli/000001a2-c76d-daf2-affe-d7ed7ba30000",
-     "publisher": "Haaretz",
-     "publishedAt": "2026-12-30T14:58:00Z",
-     "grade": "B3"
-    }
-   ]
-  },
-  {
-   "id": "fe0381b8",
-   "theatre": "redsea",
-   "topic": "Ras Isa tanker strikes",
-   "status": "confirmed",
-   "firm": true,
-   "since": "2026-12-27T23:16:52Z",
-   "now": "By 27 December, Saudi forces had hit four more tankers at Ras Isa, Yemen, Maritime Executive reported.",
-   "before": "",
-   "changedAt": "2026-12-27T20:35:00Z",
-   "refs": [
-    {
-     "title": "Saudi Forces Hit Four More Tankers at Ras Isa",
-     "url": "https://maritime-executive.com/article/saudi-forces-hit-four-more-tankers-at-ras-isa",
-     "publisher": "Maritime Executive",
-     "publishedAt": "2026-12-27T20:35:00Z",
      "grade": "B3"
     }
    ]
@@ -468,6 +434,26 @@
    ]
   },
   {
+   "id": "fe0381b8",
+   "theatre": "redsea",
+   "topic": "Ras Isa tanker strikes",
+   "status": "confirmed",
+   "firm": true,
+   "since": "2026-12-27T23:16:52Z",
+   "now": "By 27 December, Saudi forces had hit four more tankers at Ras Isa, Yemen, Maritime Executive reported.",
+   "before": "",
+   "changedAt": "2026-12-27T20:35:00Z",
+   "refs": [
+    {
+     "title": "Saudi Forces Hit Four More Tankers at Ras Isa",
+     "url": "https://maritime-executive.com/article/saudi-forces-hit-four-more-tankers-at-ras-isa",
+     "publisher": "Maritime Executive",
+     "publishedAt": "2026-12-27T20:35:00Z",
+     "grade": "B3"
+    }
+   ]
+  },
+  {
    "id": "b3bfd706",
    "theatre": "hormuz",
    "topic": "Bu Samra gas carrier",
@@ -488,26 +474,6 @@
    ]
   },
   {
-   "id": "fd44ee90",
-   "theatre": "hormuz",
-   "topic": "Fujairah carrier fire",
-   "status": "confirmed",
-   "firm": true,
-   "since": "2026-12-30T17:30:41Z",
-   "now": "On 30 December, UKMTO said a third party reported that a vehicle carrier had been hit by an unknown projectile and caught fire five nautical miles east of Fujairah, UAE.",
-   "before": "",
-   "changedAt": "2026-12-30T09:00:18Z",
-   "refs": [
-    {
-     "title": "UKMTO #281 · Attack · Gulf of Oman",
-     "url": "https://www.ukmto.org/recent-incidents?incident=925fe33c-41ff-46c9-b8c1-16503faf7006",
-     "publisher": "UKMTO",
-     "publishedAt": "2026-12-30T09:00:18Z",
-     "grade": "A1"
-    }
-   ]
-  },
-  {
    "id": "f58e0557",
    "theatre": "hormuz",
    "topic": "Sohar tanker explosion",
@@ -523,6 +489,26 @@
      "url": "https://www.ukmto.org/recent-incidents?incident=b7882bde-0c42-4301-89b7-e451e0444d7d",
      "publisher": "UKMTO",
      "publishedAt": "2027-01-01T00:07:13Z",
+     "grade": "A1"
+    }
+   ]
+  },
+  {
+   "id": "fd44ee90",
+   "theatre": "hormuz",
+   "topic": "Fujairah carrier fire",
+   "status": "confirmed",
+   "firm": true,
+   "since": "2026-12-30T17:30:41Z",
+   "now": "On 30 December, UKMTO said a third party reported that a vehicle carrier had been hit by an unknown projectile and caught fire five nautical miles east of Fujairah, UAE.",
+   "before": "",
+   "changedAt": "2026-12-30T09:00:18Z",
+   "refs": [
+    {
+     "title": "UKMTO #281 · Attack · Gulf of Oman",
+     "url": "https://www.ukmto.org/recent-incidents?incident=925fe33c-41ff-46c9-b8c1-16503faf7006",
+     "publisher": "UKMTO",
+     "publishedAt": "2026-12-30T09:00:18Z",
      "grade": "A1"
     }
    ]
@@ -554,7 +540,7 @@
    "status": "claimed",
    "firm": true,
    "since": "2026-12-30T17:30:41Z",
-   "now": "On 30 December, Iranian state media accused Israel of assassinating a scientist near Tehran earlier in December, Asharq Al-Awsat reported.",
+   "now": "By 30 December, Iranian state media had accused Israel of assassinating a scientist near Tehran earlier in December, Asharq Al-Awsat and Haaretz reported.",
    "before": "",
    "changedAt": "2026-12-30T16:46:06Z",
    "refs": [
@@ -563,6 +549,13 @@
      "url": "https://english.aawsat.com/node/5358576",
      "publisher": "Asharq Al-Awsat",
      "publishedAt": "2026-12-30T16:46:06Z",
+     "grade": "B3"
+    },
+    {
+     "title": "Iran says Israel assassinated chemical weapons scientist earlier this month",
+     "url": "https://www.haaretz.com/middle-east-news/iran/2026-12-30/ty-article/iran-says-israel-responsible-for-strike-killing-chemical-weapons-scientist/000001a2-c6ca-da91-afeb-eedf620a0000",
+     "publisher": "Haaretz",
+     "publishedAt": "2026-12-30T11:51:21Z",
      "grade": "B3"
     }
    ]
