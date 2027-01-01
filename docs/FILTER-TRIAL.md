@@ -1,18 +1,16 @@
-# News filter trial
+# The news filter: trial, review and second look
 
-For one week, [filter_shadow.py](../scripts/filter_shadow.py) asks OpenAI's [Decisions API](https://developers.openai.com/api/docs/guides/decisions) (GPT-6 Luna) about reports that the relevance rules in [fetch_feeds.py](../scripts/fetch_feeds.py) kept and dropped. It answers two questions: do the rules lose stories that matter, and do they let noise through? The feed, ranking, risk scores and pages never read the results.
+Rules in [fetch_feeds.py](../scripts/fetch_feeds.py) decide which reports reach the wire. They go by words, so they lose some that matter. A one-week trial measures how many. Then a review, which no person has to attend, decides whether two AI readers may bring such reports back.
 
-## How it runs
-
-- Every four hours it reads the feeds with the collector's own code, and notes each verdict of the relevance rules. Reports that other checks remove first (expired, blocked outlets, features) are not covered.
-- It judges up to 250 dropped and 150 kept reports it has not seen, in an order set by a hash. Only the public headline, outlet and short summary are sent.
-- Each report gets a relevance probability, a kind and a seriousness from 0 to 4.
-- The first run also scores the model on the 90 labelled headlines in [news-relevance.json](../tests/fixtures/news-relevance.json). The rules were tuned on those, so their own score there proves nothing. If the model keeps fewer than 90% of the wanted headlines, or more than half of the unwanted ones, the trial holds there and judges no live reports. An incomplete check is repeated on the next run. To test again after changing the questions or the model, delete `data/filter-shadow.json`.
-- It stops seven days after the model passes that check, and on 10 January 2027 at the latest.
+| When | What happens |
+|---|---|
+| 30 December 2026 to 6 January 2027 | **The trial.** [filter_shadow.py](../scripts/filter_shadow.py) asks a model about reports that the rules kept and dropped. Nothing on the site reads the answers |
+| The first run after it ends, in the night to 7 January in Dubai | **The review.** [filter_review.py](../scripts/filter_review.py) decides by the test below and writes `data/filter-review.json` |
+| From then on, only if the review says yes | **The second look.** [settle_filter.py](../scripts/settle_filter.py) asks two readers about dropped reports after every headline run |
 
 ## What belongs on the wire
 
-The owner set this scope on 30 December 2026 and 1 January 2027. The review on 7 January judges the flags and samples against it. The live rules stay as they are until then.
+The owner set this scope on 30 December 2026 and 1 January 2027, and the last line of each list fills it in. Both readers and the examiner get these lists word for word.
 
 Keep:
 
@@ -21,24 +19,50 @@ Keep:
 - Security agreements that involve the region's states, such as the Qatar and Türkiye plan.
 - Disruption and recovery at the Gulf's main industrial and energy sites, such as the restart at Emirates Global Aluminium.
 - An economy story from any country that clearly affects the Gulf, energy, shipping or the conflict.
+- A new decision, event or official act in the region's politics, security, diplomacy, sanctions, energy, shipping or economy that an analyst would act on.
 
 Leave out:
 
 - Routine economic data from any country, such as a monthly inflation, trade or tourism figure. Türkiye's routine updates are the example given.
 - Opinion pieces.
+- Reviews of the year, lists, features and profiles, promotion and company publicity, sport, culture, tourism, consumer advice, local services, ordinary crime and accidents, and news with no bearing on the region.
 
-The model's questions were written before this scope, so a report it rates high can still fall outside, and the other way round. Where the two differ, the scope decides.
+## The second look
 
-## Limits
+It works as in [SETTLING.md](SETTLING.md). The rules come first. `gpt-6-luna` reads what they dropped for its wording (a low score, no place in the title, an excluded subject), and `gpt-6.1-terra` reads, apart, only what the first one rates 0.8 or higher. A report comes back when both want it, and stays out in every other case. The collector adds it on its next run. An answer is kept in `data/story-relevance.json` under a hash of the title.
 
-It spends at most about $0.25 a UTC day, and nothing once the site has used 75% of `AI_DAILY_USD`. Expected cost is well below that. Set the repository variable `FILTER_SHADOW_DISABLED` to `true` to stop it. Held stories are removed from `data/filter-shadow.json` by the job itself, so delete that file when you stop the job. Spending is in [filter_shadow.json](../data/ai-usage) with the other jobs.
+It only brings reports back. It never takes one off the wire that the rules kept.
 
-## Reading the results
+## The test that the review applies
 
-Open a run's summary in Actions, or `data/filter-shadow.json` for everything stored.
+The readers answer about every dropped report that the trial flagged or sampled. The examiner of [the weekly accuracy check](ACCURACY-CHECK.md), `gpt-6.2-sol`, then reads what they would bring back, mixed with the 90 headlines in [news-relevance.json](../tests/fixtures/news-relevance.json) whose answer is known. The second look starts only when all four hold:
 
-- `flags`: dropped reports the model rates 0.8 or higher, and kept ones it rates 0.2 or lower. A dropped report whose story already seems to be on the wire is counted as `covered` and carries that headline in `wire`. The match is by shared words, so check it before you dismiss the row.
-- `samples`: about one judged report in 40, whatever the verdict. Label these by hand to estimate how often the rules and the model are each wrong. Kept and dropped reports are sampled at different rates, so work out each group on its own. The flags alone cannot show that.
-- `totals`: counts for each rule. A disagreement is a report to read, not a proven error.
+1. The examiner is right on at least 80% of the known headlines.
+2. It agrees with at least 90% of what the readers would bring back.
+3. They would bring back at least 20 reports.
+4. At least 3 a day were not on the wire in any form.
 
-Change the live filter only if a person's reading of the flags and samples shows a clear gain.
+Otherwise the rules stay as they are. Either way the owner gets one alert with the result. A review that could not read everything decides nothing, and the next run tries again.
+
+RESULTS
+
+## What this cannot prove
+
+- No person judged any report. The known headlines were labelled before the scope was set, so a few of their labels differ from it.
+- The examiner comes from the same company as the two readers, though it is another model.
+- The trial asked about 250 dropped reports in a run and judged by headline, so the count a day is the least to expect.
+- The rules also keep reports that fall outside the scope. The review does not change that: they rank low, and a wrong removal would cost more.
+
+## The trial
+
+Every four hours it reads the feeds with the collector's own code and notes each verdict of the rules. It judges up to 250 dropped and 150 kept reports it has not seen, in an order set by a hash. Each gets a relevance probability, a kind and a seriousness from 0 to 4. Its questions were written before the scope, so a flag is a report to read and not an error. Reports that other checks remove first (expired, blocked outlets, features) are not covered.
+
+- `flags`: dropped reports rated 0.8 or higher, and kept ones rated 0.2 or lower. A dropped report whose story already seems to be on the wire carries that headline in `wire`.
+- `samples`: about one judged report in 40, whatever the verdict.
+- `totals`: counts for each rule.
+
+The first run also scored the model on the 90 known headlines: it kept 52 of the 53 wanted ones and 8 of the 37 others.
+
+## Cost and switches
+
+The trial spends at most about $0.25 a UTC day, and nothing once the site has used 75% of `AI_DAILY_USD`. The second look costs about three cents a day and can't pass five. Set the repository variable `FILTER_SHADOW_DISABLED` to `true` to stop the trial and its review, and `SETTLING_DISABLED` to stop the second look. To go back to rules alone, set `"on": false` in `data/filter-review.json`. To repeat the review, delete that file.

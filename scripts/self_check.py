@@ -60,7 +60,7 @@ def item_text(item):
     lines = [f"{n}. {shown(row)}" for n, row in enumerate(item["reports"], 1)]
     text = " ".join((item["reports"][0].get("summary") or "").split())[:300]
     return "\n".join([f"Label: {item['label']}", lines[0], *([f"   Text: {text}"] if text else []), *lines[1:],
-                      *([f"({hidden} more reports, from {item['newsrooms']} outlets in all, are not listed.)"] if hidden > 0 else [])])
+                      *([f"(Not listed: {hidden} more reports. Outlets in all: {item['newsrooms']}.)"] if hidden > 0 else [])])
 
 
 def leading(feed):
@@ -133,14 +133,16 @@ class Examiner:
     def __init__(self, key, send=post_json):
         self.key, self.send, self.failed = key, send, 0
 
-    def ask(self, rule, text, effort="medium"):
-        payload = {"model": EXAMINER, "messages": [{"role": "system", "content": rule}, {"role": "user", "content": text}], "reasoning_effort": effort,
+    def ask(self, rule, text):
+        payload = {"model": EXAMINER, "messages": [{"role": "system", "content": rule}, {"role": "user", "content": text}], "reasoning_effort": "medium",
                    "max_completion_tokens": 24_000, "response_format": {"type": "json_object"}}
         for _ in range(2):
             try:
                 data = self.send(OPENAI_URL, payload, {"Authorization": f"Bearer {self.key}"}, timeout=SECONDS)
                 ai_usage.record("self-check", f"openai/{EXAMINER}", "openai", data.get("usage"))
-                return json.loads(reply_text(data)[0])
+                said = json.loads(reply_text(data)[0])
+                if isinstance(said, dict):
+                    return said
             except (DraftError, ValueError, AttributeError, TypeError) as error:
                 print(f"  examiner: {str(error)[:160]}", file=sys.stderr)
         self.failed += 1
