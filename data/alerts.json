@@ -1,6 +1,143 @@
 {
- "generated": "2027-01-01T04:01:06Z",
+ "generated": "2027-01-01T04:16:07Z",
  "alerts": [
+  {
+   "key": "3c6364485b",
+   "eventId": "3c6364485b",
+   "title": "Trump says 'nothing imminent' on Iran strikes as Tehran seeks regional talks",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "US",
+    "IL",
+    "AE",
+    "GB",
+    "IQ"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 15,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "BBC News",
+     "Bloomberg"
+    ],
+    "outlets": 18,
+    "origins": 1,
+    "speaker": "Trump",
+    "independentCount": 15,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to Trump, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-31T08:15:16Z",
+   "updated": "2027-01-01T04:14:02Z",
+   "url": "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-january-1-2027"
+  },
+  {
+   "key": "db03ac92f8",
+   "eventId": "db03ac92f8",
+   "title": "Israel Says It Carried Out 10,800 Strikes in Iran in 2026 War",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "IR"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Defense Post"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "Israel",
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2027-01-01T04:14:02Z",
+   "updated": "2027-01-01T04:14:02Z",
+   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNRGlLQW1lRVhZUklZcWxNQURudjlaeS1YaV82ZzhHT2R0b2J6MGx6TFk2LWRISXdRMkticElOREtIbVhscG1RZnRnMlAxOEg3MFhjTkp5YTdsc2xKd3U4em13TFMydlRkVjJLMVY3ZldwMFd4MWlHRms1TEdodnZ6SERwQzV3WVZ3amN4b0V3TXVZQUVBOExXYVpEelBIZXct?oc=5"
+  },
+  {
+   "key": "84540126f6",
+   "eventId": "84540126f6",
+   "title": "Turkey’s Bayraktar TB3 Naval Drone Fires TOLUN F Guided Munition for First Time",
+   "theatre": "turkey",
+   "tag": "Other",
+   "countries": [
+    "TR"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Defense Post"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2027-01-01T04:08:02Z",
+   "updated": "2027-01-01T04:08:02Z",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQdTVfRDNpT0dLVllOWTRfZ3NhTVNDYzJONFVfWmtueW9zbzVpYnFud3pBQkg2dmJfamhxbURwN181dTN2bWZKVnVxb2xSbE0wUF9leXZ3QUFPVHFjWlVpNGhrNXBmTUNGMnFQd2VWa2VERVk1QzNtU2paSE53c1RFOEFYS0o3WTlaU1JMVXc5Rnd1SzVzN0JXZW1jTDB4UVRGRFI0WHpmTVdrVVlNcjJBdTk4bXg3bFIw?oc=5"
+  },
+  {
+   "key": "aaab7bb391",
+   "eventId": "aaab7bb391",
+   "title": "Egypt’s killer roads: Motorists and ministers trade blame over deadly accidents",
+   "theatre": "nile",
+   "tag": "Conflict",
+   "countries": [
+    "EG"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The National"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2027-01-01T04:00:00Z",
+   "updated": "2027-01-01T04:00:00Z",
+   "url": "https://www.thenationalnews.com/news/mena/2027/01/01/egypts-killer-roads-motorists-and-ministers-trade-blame-over-deadly-accidents/"
+  },
   {
    "key": "ff24458d84",
    "eventId": "ff24458d84",
@@ -102,40 +239,6 @@
    "url": "https://gulfnews.com/world/gulf/oman/tanker-reports-explosion-off-oman-as-uk-issues-maritime-warning-near-strait-of-hormuz-1.500802186"
   },
   {
-   "key": "995b37efc8",
-   "eventId": "995b37efc8",
-   "title": "Trump accuses Iran of ‘misbehaving’ as Tehran copies his ‘locked and loaded’ warning",
-   "theatre": "iran",
-   "tag": "Politics",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 1,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "speaker": "Trump",
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Claim, not confirmed"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2027-01-01T02:49:49Z",
-   "updated": "2027-01-01T03:23:00Z",
-   "url": "https://gulfnews.com/world/mena/trump-accuses-iran-of-misbehaving-as-tehran-copies-his-locked-and-loaded-warning-1.500802166"
-  },
-  {
    "key": "d37485c561",
    "eventId": "d37485c561",
    "title": "Tanker hit by unidentified projectile off Oman: UKMTO",
@@ -169,7 +272,7 @@
    "url": "https://www.aa.com.tr/en/middle-east/tanker-hit-by-unidentified-projectile-off-oman-ukmto/4177618"
   },
   {
-   "key": "6a92e7d39b",
+   "key": "763b810186",
    "eventId": "614ba21723",
    "title": "Houthi cruise missile, 2 drones and bomb boat intercepted: Saudi-led coalition",
    "theatre": "redsea",
@@ -181,17 +284,17 @@
    "severity": 4,
    "evidence": {
     "status": "attributed",
-    "newsrooms": 5,
+    "newsrooms": 6,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Gulf News",
-     "Yemen Online"
+     "Khaleej Times",
+     "Gulf News"
     ],
-    "outlets": 6,
+    "outlets": 7,
     "origins": 0,
     "speaker": "Saudi-led coalition",
-    "independentCount": 5,
+    "independentCount": 6,
     "provenance": true,
     "contestChecked": true,
     "label": "Attributed to Saudi-led coalition, not independently confirmed"
@@ -199,7 +302,7 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "Shipping and energy",
-   "first": "2026-12-31T10:05:33Z",
+   "first": "2026-12-31T03:46:53Z",
    "updated": "2027-01-01T01:15:00Z",
    "url": "https://gulfnews.com/world/gulf/saudi/houthi-cruise-missile-2-drones-and-bomb-boat-intercepted-saudi-led-coalition-1.500802130"
   },
