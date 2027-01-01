@@ -1,74 +1,82 @@
 {
  "version": 1,
- "generatedAt": "2027-01-01T06:30:34Z",
- "expiresAt": "2027-01-01T09:30:34Z",
+ "generatedAt": "2027-01-01T08:30:38Z",
+ "expiresAt": "2027-01-01T11:30:38Z",
  "model": "openai/gpt-6-luna",
  "cards": {
   "watch": {
-   "headline": "US-Iran rhetoric faces a diplomatic test",
+   "headline": "Iran outreach tests whether escalation can be contained",
    "what": {
-    "text": "Mehr News reports an IRGC spokesman warned the US; Shafaq News reports Trump said there were no imminent US strikes on Iran.",
+    "text": "Rudaw reports Iran confirmed a visit by five regional foreign ministers amid efforts to revive US talks; The National says Trump called renewed strikes not imminent.",
     "refs": [
-     0,
-     1
+     2,
+     0
     ]
    },
    "why": {
-    "text": "If threats and restraint signals persist together, miscalculation remains possible; a regional ministerial channel could offer a way to manage escalation.",
+    "text": "If regional outreach gains traction, it could offer a channel to reduce the risk of escalation, though uncertainty over US policy would remain.",
     "refs": [
-     0,
-     1
+     2,
+     0
     ]
    },
    "watch": {
-    "text": "Anadolu Agency reports Iran is to host six foreign ministers for regional-security talks; whether the meeting convenes and its public readout will test that channel.",
+    "text": "IRNA says Tehran is to host a ministerial meeting of six regional states; any meeting statement or reported progress on US talks would test whether outreach advances.",
     "refs": [
+     1,
      2
     ]
    }
   },
   "markets": {
-   "headline": "Hormuz shipping risk could weigh on trade sentiment",
+   "headline": "Hormuz tanker attack keeps energy-shipping exposure in focus",
    "what": {
-    "text": "Reuters reported Indian shares slipped as Middle East worries pushed oil above $90.",
+    "text": "Anadolu Agency reports two Indian seafarers missing after a tanker was attacked near the Strait of Hormuz; The National says Brent posted its biggest annual gain in five years as Iran looms over 2027.",
     "refs": [
-     4
+     4,
+     3
     ]
    },
    "why": {
-    "text": "If tanker attacks near Hormuz recur, shipping and energy risks could weigh on trade and investor sentiment.",
+    "text": "If tanker incidents or warnings persist, shipping disruption could add to energy-transport risk and keep market attention on regional tensions.",
     "refs": [
-     3,
-     4
+     4,
+     3
     ]
    },
    "watch": {
-    "text": "Further UKMTO notices or an update on the two missing seafarers would test whether the reported shipping risk is recurring or contained.",
+    "text": "Further tanker incident reports or maritime warnings near Hormuz would test whether the exposure persists; Gulf News reported a UK warning after an explosion off Oman.",
     "refs": [
-     3,
-     5
+     5,
+     4
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://en.mehrnews.com/news/250512/This-time-we-will-end-the-game-IRGC-spox-to-US",
-   "title": "‘This time, we will end the game’: IRGC spox to US",
-   "publisher": "Mehr News",
-   "publishedAt": "2027-01-01T06:08:50Z"
+   "url": "https://www.thenationalnews.com/news/mena/2027/01/01/nothing-imminent-trump-coy-about-renewed-strikes-on-misbehaving-iran/",
+   "title": "'Nothing imminent': Trump coy about renewed strikes on 'misbehaving' Iran",
+   "publisher": "The National",
+   "publishedAt": "2027-01-01T07:52:16Z"
   },
   {
-   "url": "https://shafaq.com/en/World/Trump-No-imminent-US-strikes-on-Iran",
-   "title": "Trump: No imminent US strikes on Iran",
-   "publisher": "Shafaq News",
-   "publishedAt": "2027-01-01T06:08:03Z"
+   "url": "https://en.irna.ir/news/86365059/Tehran-to-host-ministerial-meeting-of-six-regional-states-FM",
+   "title": "Tehran to host ministerial meeting of six regional states: FM spokesperson",
+   "publisher": "IRNA",
+   "publishedAt": "2027-01-01T07:47:26Z"
   },
   {
-   "url": "https://www.aa.com.tr/en/middle-east/iran-to-host-6-nation-meeting-of-foreign-ministers-on-regional-security/4177635",
-   "title": "Iran to host 6-nation meeting of foreign ministers on regional security",
-   "publisher": "Anadolu Agency",
-   "publishedAt": "2027-01-01T05:24:36Z"
+   "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9ZTTVFZVByLW9BMWttdUZaQlZvWEN4N2FxTDdWN3NabkhuRDhxbmxzYmRUZ1AzSno2NGlfRzBxOVEzbzV1UklvN0NqVmhMOHFPOHhoeTltYnRJMGxrMkF2c05zQQ?oc=5",
+   "title": "Iran confirms visit by five regional foreign ministers amid push to revive US talks",
+   "publisher": "Rudaw (via Google News)",
+   "publishedAt": "2027-01-01T07:41:11Z"
+  },
+  {
+   "url": "https://www.thenationalnews.com/business/energy/2027/01/01/brent-posts-biggest-annual-gain-in-five-years-as-iran-looms-over-2027/",
+   "title": "Brent posts biggest annual gain in five years as Iran looms over 2027",
+   "publisher": "The National",
+   "publishedAt": "2027-01-01T07:17:50Z"
   },
   {
    "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPd3IyMmdnX2NkTmJDVl84dXMyTzNteHR6U1JDTUhzYzNkVFpXOTR3VElSSDdTQWxMb3BrOE9VeDFYdTBTNlJlQV9QRUZaSXNuVlBPV1UwR1NrVWpMd3ZJZ3J2V0ViQXpzci1PWXFUcFk4SkFSVnRYNzU5UmpyWmF5cnI4S0xSVFIyTC1Bai12ZG9GRjhKd3pyNkZPY0k0V29sUkZlcnJqZ21hZzFpZzkxTFUwUkZsclYyeVFCd0VWQVdESXhLQ3NkSFp0MTM?oc=5",
@@ -77,16 +85,10 @@
    "publishedAt": "2027-01-01T05:20:51Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQRERGX1U2UE5qZkpJWW0yQVRLTU93STBCcm9tcy0xQy1uMGhEa0JwT01yUVpfTWk4UlBISHNFWm1SakNiTTVjWTAybkNwcTVISHlVVGNRU1NCQVJORzhUU2dNXzB0SnRUNzFOa1hrcDhoOGY5V0RlMjdoMUx1ZjMxX3pEUndaZFIzczVidFh2Q3JlTmdsYy1CVEZZeFh0WWtwTmtWcnkxeWVUUQ?oc=5",
-   "title": "Indian shares slip as Middle East worries push oil above $90",
-   "publisher": "Reuters (via Google News)",
-   "publishedAt": "2027-01-01T04:24:05Z"
-  },
-  {
-   "url": "https://www.aa.com.tr/en/middle-east/tanker-hit-by-unidentified-projectile-off-oman-ukmto/4177618",
-   "title": "Tanker hit by unidentified projectile off Oman: UKMTO",
-   "publisher": "Anadolu Agency",
-   "publishedAt": "2027-01-01T02:40:21Z"
+   "url": "https://gulfnews.com/world/gulf/oman/tanker-reports-explosion-off-oman-as-uk-issues-maritime-warning-near-strait-of-hormuz-1.500802186",
+   "title": "Tanker reports explosion off Oman as UK issues maritime warning near Strait of Hormuz",
+   "publisher": "Gulf News",
+   "publishedAt": "2027-01-01T03:25:18Z"
   }
  ]
 }
