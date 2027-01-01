@@ -321,6 +321,12 @@ def test_openrouter_still_has_its_turn_after_a_slow_openai_and_a_refusing_gemini
     assert asked == ["gpt-6.2-sol", "gemini-helium", "anthropic/claude-sonnet-5.6"]
 
 
+def test_the_model_that_rates_a_place_does_not_read_it_again(monkeypatch):
+    monkeypatch.setenv("OPENAI_API_KEY", "k")
+    models = ai_drafts.Models()
+    assert set(models._openai_models("second")) and not set(models._openai_models("second")) & set(models._openai_models("analysis"))
+
+
 def test_a_second_reading_goes_to_another_company_than_the_writer(monkeypatch):
     sent = answering(monkeypatch)
     models = ai_drafts.Models(DIRECT)

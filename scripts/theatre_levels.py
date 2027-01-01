@@ -172,7 +172,7 @@ def theatres_of(row):
     return home, named
 
 
-SHIP = r"\b(?:(?:super)?tankers?|ships?|vessels?|(?<!aircraft )carriers?|freighters?|dhows?|(?<!Fifth )(?<!5th )fleet)\b"
+SHIP = r"\b(?:(?:super)?tankers?|(?:war)?ships?|vessels?|(?<!aircraft )carriers?|freighters?|dhows?|(?<!Fifth )(?<!5th )fleet)\b"
 SHIP_ATTACKED = re.compile(
     rf"(?=.*{SHIP})"
     r"(?=.*\b(?:hits?|struck|strikes? on|attack\w*|projectiles?|explo\w+|ablaze|on fire|burn\w*|sunk|sinks?|seiz\w*|hijack\w*|boarded|targeted|damaged|incident)\b)", re.I)
@@ -207,14 +207,14 @@ def states_named(title):
     struck in Hormuz is no country's."""
     clauses, out = [], {}
     for part in re.split(r"[,;:]\s", title):   # "tankers hit off Iraq, UAE": a word or two, or a place, carries on the clause before it
-        if clauses and (len(part.split()) < 3 or re.match(SEA_PLACE + r"\b", part, re.I)):
+        if clauses and (len(part.split()) < 3 or re.match(SEA_PLACE + r"\b", part, re.I) or re.search(r"\bsays?$", part, re.I)):
             clauses[-1] += ", " + part
         else:
             clauses.append(part)
     for part in clauses:
         mixed = SHIP_ATTACKED.search(part)
         # "Tanker hit off Oman as drones strike Kuwait": the two halves are judged apart.
-        pieces = re.split(rf"\s(?:as|while|amid|after|before|and(?=.*{SHIP}|.*{VIOLENCE.pattern}))\s", part, flags=re.I) if mixed else [part]
+        pieces = re.split(rf"\s(?:as|while|amid|after|before|and(?=(?:(?!\s(?:as|while|amid|after|before)\s|,).)*?(?:{SHIP}|{VIOLENCE.pattern})))\s", part, flags=re.I) if mixed else [part]
         for piece in pieces:
             at_sea = mixed and not AT_A_SITE.search(piece)
             for key, (_, terms) in STATES.items():

@@ -350,7 +350,9 @@ class Models:
         return None
 
     def _openai_models(self, task):
-        return self.openai_routine if TASKS[task][0] == "routine" else self.openai_judgment if task in ("judgment", "second") else self.openai_analysis
+        if task == "second":   # the model that gave the first answer does not check it
+            return [m for m in self.openai_judgment if m not in self.openai_analysis] or self.openai_judgment
+        return self.openai_routine if TASKS[task][0] == "routine" else self.openai_judgment if task == "judgment" else self.openai_analysis
 
     def _openai(self, messages, max_tokens, errors, task):
         if self.no_openai:

@@ -259,6 +259,7 @@
     }
     return {
       at,
+      rules: cur.meta.levelsFrom,
       scen,
       scores: Object.fromEntries(Object.entries(cur.scores).map(([id, r]) => [id, { ...r }])),
       theatres: Object.fromEntries(Object.entries(cur.theatres).map(([id, t]) => [id, { level: t.level, trend: t.trend }])),
@@ -386,7 +387,7 @@
     }
 
     /* theatre levels */
-    const sameRules = seen && !(ts(seen.at) < ts(cur.meta.levelsFrom));   // a level on older rules is no measure of a change
+    const sameRules = seen && !(ts(seen.at) < ts(cur.meta.levelsFrom)) && (seen.rules ?? cur.meta.levelsFrom) === cur.meta.levelsFrom;   // a level on older rules is no measure of a change
     for (const [id, t] of Object.entries(cur.theatres)) {
       let before = null;
       if (sameRules) before = num(obj(obj(seen.theatres)[id]).level);

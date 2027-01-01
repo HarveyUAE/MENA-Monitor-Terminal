@@ -118,6 +118,8 @@ def test_which_countries_a_headline_puts_on_the_map():
     ("US aircraft carrier strikes Yemen's Hodeidah", {"YE": False}),
     ("Iranian missiles hit US Fifth Fleet headquarters in Bahrain", {"BH": False}), ("Iranian missiles hit Kuwait and tankers in Gulf", {"KW": False}),
     ("Several tankers hit off Iraq and UAE in latest Gulf escalation", {"AE": True}), ("Tanker hit off Oman and drones strike Kuwait", {"OM": True, "KW": False}),
+    ("Several tankers hit off Iraq and UAE as Iran steps up attacks", {"AE": True}), ("US warship struck off Oman", {"OM": True}),
+    ("Missiles hit Kuwait and Bahrain as tanker burns", {"KW": False, "BH": False}), ("Tanker struck in Hormuz, UAE officials say", {}),
     ("Tanker attacked in Omani waters", {"OM": True}), ("Tanker hit at Jizan as Houthis renew threat", {"SA": False}),
     ("Tanker hit off Oman after strikes on Iranian ports", {"OM": True}), ("Iran seizes tanker off Oman coast", {"OM": True}),
     ("Qatari tanker seized by Iran in Strait of Hormuz", {}), ("Supertanker on fire off Oman", {"OM": True}),
