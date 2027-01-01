@@ -200,6 +200,23 @@ def in_port(text, terms):
     return re.search(rf"\b(?:at|in|inside) (?:the )?(?:port of )?{terms}(?!(?:['’]s)? (?:\w+ )?(?:waters|coast|anchorage))", text, re.I)
 
 
+def attacks_in(clause):
+    """The parts of a clause that each tell of an attack of their own. "Tankers hit off Iraq and UAE" is one, and
+    "tanker hit off Oman and drones strike Kuwait" is two."""
+    out = []
+    for part in re.split(r"\s(?:as|while|amid|after|before)\s", clause, flags=re.I):
+        head, *rest = re.split(r"\sand\s", part, flags=re.I)
+        for tail in rest:
+            subject = re.split(r"\s(?:in|by|from|following|during)\s|,", tail, maxsplit=1, flags=re.I)[0]
+            if VIOLENCE.search(head) and (VIOLENCE.search(subject) or re.search(SHIP, subject, re.I)):
+                out.append(head)
+                head = tail
+            else:
+                head += " and " + tail
+        out.append(head)
+    return out
+
+
 def states_named(title):
     """{country: whether the report is of a ship attacked off its coast} for the countries a headline names.
 
@@ -214,7 +231,7 @@ def states_named(title):
     for part in clauses:
         mixed = SHIP_ATTACKED.search(part)
         # "Tanker hit off Oman as drones strike Kuwait": the two halves are judged apart.
-        pieces = re.split(rf"\s(?:as|while|amid|after|before|and(?=(?:(?!\s(?:as|while|amid|after|before|in|by|from|following|during)\s|,).)*?(?:{SHIP}|{VIOLENCE.pattern})))\s", part, flags=re.I) if mixed else [part]
+        pieces = attacks_in(part) if mixed else [part]
         for piece in pieces:
             at_sea = mixed and not AT_A_SITE.search(piece)
             for key, (_, terms) in STATES.items():
