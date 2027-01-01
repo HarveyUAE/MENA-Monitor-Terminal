@@ -115,6 +115,16 @@ def test_the_summary_slot_never_shows_a_condemnation_of_the_event():
     assert S.build(feed, {}, fetch=closed, now=NOW, limit=0)["stories"]["k"]["publisher"] == "The National"
 
 
+def test_what_happened_is_not_who_said_it():
+    for title in ("Explosions rock Iran as blasts heard in Tehran and Mashhad, attempted assassination reported", "Two ships struck by unknown projectiles in Strait of Hormuz, fires reported",
+                  "Explosion reported near oil tanker off Iraq’s Al-Faw peninsula", "Five said killed in strikes across Gaza on Wednesday", "JPMorgan Said to Facilitate Milestone Payment to Syria From Zain",
+                  "Israel strikes alleged Hezbollah facility in eastern Lebanon", "Wall Street gains, oil dips after US inflation report"):
+        assert not F.attributed_speaker(title), title
+    for title, who in (("No immediate plan for further military action in Iran, says Trump after Eisenkot meeting", "Trump"), ("Tanker reports explosion off Oman", "the tanker"),
+                       ("Yemen Says Top Commander Killed Leading Offensive to Break Taiz Siege", "Yemen"), ("Hezbollah exploited Assad’s downfall to rebuild military capabilities, NYT reports", "NYT")):
+        assert F.attributed_speaker(title) == who
+
+
 def test_credits_after_a_colon_name_the_speaker():
     for title, who in (("4 tankers on fire in Strait of Hormuz after explosions: Iran state media", "Iran state media"),
                        ("Coalition: Houthi drone attack targets gas company in Jeddah", "Coalition"),
