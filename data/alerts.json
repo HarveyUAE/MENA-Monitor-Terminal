@@ -1,6 +1,38 @@
 {
- "generated": "2027-01-01T12:31:22Z",
+ "generated": "2027-01-01T12:36:16Z",
  "alerts": [
+  {
+   "key": "05e77124ed",
+   "eventId": "44fd2d30ee",
+   "title": "23 killed as tour bus plunges into ravine in Turkey",
+   "theatre": "turkey",
+   "tag": "Conflict",
+   "countries": [
+    "TR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "News of Bahrain"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-31T13:56:49Z",
+   "updated": "2027-01-01T12:33:45Z",
+   "url": "https://www.newsofbahrain.com/en/article/23-killed-as-tour-bus-plunges-into-ravine-in-turkey"
+  },
   {
    "key": "fd5c42b997",
    "eventId": "fd5c42b997",
@@ -34,6 +66,41 @@
    "first": "2027-01-01T11:49:42Z",
    "updated": "2027-01-01T12:30:20Z",
    "url": "https://www.naharnet.com/stories/en/324769-eisenkot-keeps-military-pressure-on-gaza-lebanon-with-eye-on-diplomacy"
+  },
+  {
+   "key": "2e7a6aece7",
+   "eventId": "c46e5f6761",
+   "title": "Saudi-led coalition says Yemen's Houthis have begun laying naval mines in southern Red Sea",
+   "theatre": "redsea",
+   "tag": "Politics",
+   "countries": [
+    "YE",
+    "SA"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 11,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Khaleej Times",
+     "The National"
+    ],
+    "outlets": 15,
+    "origins": 1,
+    "speaker": "Saudi-led coalition",
+    "independentCount": 11,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to Saudi-led coalition, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-31T03:46:53Z",
+   "updated": "2027-01-01T12:29:52Z",
+   "url": "https://www.jpost.com/middle-east/article-919967"
   },
   {
    "key": "eb01d1484d",
@@ -868,41 +935,6 @@
    "url": "https://www.aljazeera.com/news/2027/1/1/israeli-attacks-in-gaza-kill-13-including-two-children?traffic_source=rss"
   },
   {
-   "key": "2e7a6aece7",
-   "eventId": "c46e5f6761",
-   "title": "Saudi Forces Accuse Houthis of Setting Mines Adrift in Red Sea",
-   "theatre": "redsea",
-   "tag": "Politics",
-   "countries": [
-    "YE",
-    "SA"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 9,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Khaleej Times",
-     "The National"
-    ],
-    "outlets": 13,
-    "origins": 1,
-    "speaker": "Saudi Forces",
-    "independentCount": 9,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Claim, not confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-31T03:46:53Z",
-   "updated": "2027-01-01T08:38:00Z",
-   "url": "https://maritime-executive.com/article/saudi-forces-accuse-houthis-of-setting-mines-adrift-in-red-sea"
-  },
-  {
    "key": "ec57f2ec78",
    "eventId": "61433ceb60",
    "title": "Houthi cruise missile, 2 drones and bomb boat intercepted: Saudi-led coalition",
@@ -968,41 +1000,6 @@
    "first": "2027-01-01T04:00:00Z",
    "updated": "2027-01-01T04:00:00Z",
    "url": "https://www.thenationalnews.com/news/mena/2027/01/01/egypts-killer-roads-motorists-and-ministers-trade-blame-over-deadly-accidents/"
-  },
-  {
-   "key": "995b37efc8",
-   "eventId": "995b37efc8",
-   "title": "Trump accuses Iran of ‘misbehaving’ as Tehran copies his ‘locked and loaded’ warning",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "US",
-    "OM"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "Trump",
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Claim, not confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2027-01-01T02:49:49Z",
-   "updated": "2027-01-01T03:50:28Z",
-   "url": "https://gulfnews.com/world/mena/trump-accuses-iran-of-misbehaving-as-tehran-copies-his-locked-and-loaded-warning-1.500802166"
   }
  ]
 }
