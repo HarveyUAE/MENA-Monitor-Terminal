@@ -1,22 +1,50 @@
 """Two AI readers for what the rules leave in doubt. Neither sees the rules' verdict or the other reader's answer.
 
-first()   OpenAI's small model, asked for probabilities. Each pair is read twice, once in each order, and the lower certainty counts.
+first()   OpenAI's small model, asked for probabilities.
 second()  a larger model, asked in words. It may say that the reports do not settle the question.
 
-Both bill a few cents a day. A call that fails answers None, and the caller leaves things as they are until the next run.
+They cost a few cents a day. A call that fails answers None, and the caller leaves things as they are until the next run.
 """
 import json
 import math
+import os
 import sys
+import threading
 from concurrent.futures import ThreadPoolExecutor
+from datetime import timedelta
+from pathlib import Path
 
 import ai_usage
 from ai_drafts import OPENAI_URL, DraftError, post_json, reply_text
+from settled import save
 
 FIRST, SECOND = "gpt-6-luna", "gpt-6.1-terra"
 DECISIONS_URL = "https://api.openai.com/v1/decisions"
 WORKERS, BATCH = 8, 8
-FIRST_SECONDS, SECOND_SECONDS = 30, 80
+FIRST_SECONDS, SECOND_SECONDS = 20, 60
+KEEP_DAYS = 2           # how long an answer stays after its report has left the feed
+USAGE = Path(__file__).resolve().parents[1] / "data/ai-usage"
+
+
+def update(path, about, answers, todo, live, ask, limit, job, daily_usd, now, key):
+    """Ask the readers ``ask(questions, readers)`` about the first ``limit`` questions when there is a key and money left, and write the file.
+    ``live`` holds the names of the reports in the feed: answers about others go after a while."""
+    since = (now - timedelta(days=KEEP_DAYS)).isoformat(timespec="seconds")
+    answers = {k: row for k, row in answers.items() if str(row.get("at")) >= since or live.issuperset(k.split("-"))}
+    folder, new = Path(os.environ.get("AI_USAGE_DIR", "").strip() or USAGE), {}
+    print(f"{len(todo)} questions, {len(answers)} answers kept")
+    if not key:
+        print("OPENAI_API_KEY is not set: the rules decide alone")
+    elif ai_usage.over_limit(now) or ai_usage.spent(folder, now.strftime("%Y-%m-%d"), {job}) >= daily_usd:
+        print("no budget left today: the rules decide alone")
+    elif todo:
+        readers = Readers(key)
+        new = {k: {"at": now.isoformat(timespec="seconds"), **row} for k, row in ask(todo[:limit], readers).items()}
+        print(f"asked {min(len(todo), limit)}, settled {len(new)}")
+        if readers.why.failed:
+            print(f"::warning::{readers.why.failed} readings failed ({readers.why.last}). The rules decide until the next run.")
+    save(path, about, {**answers, **new})
+    return new
 
 
 class Readers:
@@ -73,7 +101,6 @@ class Trouble:
     LIMIT = 6
 
     def __init__(self):
-        import threading
         self.lock, self.failed, self.last = threading.Lock(), 0, ""
 
     def note(self, why):

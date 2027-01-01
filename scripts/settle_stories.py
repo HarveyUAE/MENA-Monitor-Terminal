@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Settle the story matches that the grouping rules leave in doubt. No person is asked. docs/STORY-MATCHING.md describes the method.
+"""Settle the story matches that the grouping rules leave in doubt. No person is asked. docs/SETTLING.md describes the method.
 
 The rules (same_event.py) score every two stories. Far from the line they decide alone. Near it, two AI readers look at both stories apart:
 
@@ -13,24 +13,22 @@ next run on. Without answers the collector groups by rules alone.
 import json
 import os
 from collections import Counter
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timezone
 from pathlib import Path
 
-import ai_usage
 import fetch_feeds as wire
 import same_event
-from atomic_io import write_json
-from second_readers import Readers
-from story_matches import FILE, load
+from second_readers import update
+from settled import MATCHES, load
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT / "data"
+ABOUT = "What two AI readers answered about story matches that the rules leave in doubt. No person checks them. See docs/SETTLING.md."
 NEAR = -3.0             # two stories scoring between this and the line are in doubt
 LOOSE = 1.0             # so is a report that matches the rest of its story by less than this
 LIKELY = .5             # what the first reader has to reach, whichever story it reads first
+UNLIKELY = .2           # below this it tells the two stories apart, so that no third one links them
 QUESTIONS = 90          # new ones in one run
-KEEP_DAYS = 6
-DAILY_USD = .15
+DAILY_USD = .08
 
 EVENT = (
     "An event is one occurrence: one attack or one wave of attacks, one statement or decision, one meeting, one vote, one arrest, one price move. "
@@ -120,19 +118,27 @@ def doubts(rows, answers):
 
 
 def ask(questions, readers):
-    """{key: answer} for the questions that both readers settled one way or the other."""
-    first = readers.first([pair(q["a"], q["b"]) for q in questions], [SAME, RELATED], "match")
-    other = readers.first([pair(q["b"], q["a"]) for q in questions], [SAME], "match")
-    found, again = {}, []
-    for q, one, two in zip(questions, first, other):
-        if not one or not two:
+    """{key: answer} for the questions that were settled, one way or the other. Each step asks only what the one before left open: the first
+    reader, the first reader with the stories in the other order, the second reader."""
+    found, turned, again = {}, [], []
+    for kind, asked in (("join", [SAME]), ("leave", [SAME, RELATED])):
+        batch = [q for q in questions if q["ask"] == kind]
+        for q, said in zip(batch, readers.first([pair(q["a"], q["b"]) for q in batch], asked, "match")):
+            if not said:
+                continue
+            answer = {"asked": kind, "p": round(said["same"], 3)}
+            if kind == "join" and said["same"] > LIKELY or kind == "leave" and said["same"] < LIKELY and said["relation"] not in ("reaction", "consequence"):
+                turned.append((q, answer))
+            else:
+                found[q["key"]] = {**answer, "verdict": "different" if said["same"] < UNLIKELY else "open"}
+    for (q, answer), said in zip(turned, readers.first([pair(q["b"], q["a"]) for q, _ in turned], [SAME], "match")):
+        if not said:
             continue
-        low, high = sorted((one["same"], two["same"]))
-        answer = {"asked": q["ask"], "p": round(low if q["ask"] == "join" else high, 3), "relation": one["relation"]}
-        if q["ask"] == "join" and low > LIKELY or q["ask"] == "leave" and high < LIKELY and one["relation"] not in ("reaction", "consequence"):
-            again.append((q, answer))       # it would change a story, so a second reader has to agree
+        answer["p"] = round((min if q["ask"] == "join" else max)(answer["p"], said["same"]), 3)
+        if (answer["p"] > LIKELY) is (q["ask"] == "join"):
+            again.append((q, answer))       # it would change a story, so the second reader has to agree
         else:
-            found[q["key"]] = {**answer, "verdict": "different" if q["ask"] == "join" and high < LIKELY else "open"}
+            found[q["key"]] = {**answer, "verdict": "open"}
     for (q, answer), said in zip(again, readers.second([pair(q["a"], q["b"]) for q, _ in again], RULE, ("same", "different", "unclear"), "match")):
         if said is None:
             continue
@@ -144,35 +150,13 @@ def ask(questions, readers):
     return found
 
 
-def allowance(folder, now):
-    """Dollars left for this job today: its own small limit, within what the site's frequent jobs may spend together."""
-    if ai_usage.over_limit(now):
-        return 0
-    return DAILY_USD - ai_usage.spent(folder, now.strftime("%Y-%m-%d"), {"settle_stories"})
-
-
-def main(now=None, key=None, path=None, feed=None):
-    now, path = now or datetime.now(timezone.utc), Path(path or FILE)
-    key = os.environ.get("OPENAI_API_KEY", "").strip() if key is None else key
-    rows = (feed or json.loads((DATA / "feed.json").read_text(encoding="utf-8")))["items"]
-    answers, since = load(path), (now - timedelta(days=KEEP_DAYS)).isoformat(timespec="seconds")
-    answers = {k: a for k, a in answers.items() if a.get("at", "") >= since}
-    questions = doubts(rows, answers)
-    print(f"{len(questions)} story matches in doubt, {len(answers)} answers kept")
-    if not key:
-        print("OPENAI_API_KEY is not set: the rules decide alone")
-    elif allowance(Path(os.environ.get("AI_USAGE_DIR", "").strip() or DATA / "ai-usage"), now) <= 0:
-        print("no budget left today: the rules decide alone")
-    elif questions:
-        readers = Readers(key)
-        new = ask(questions[:QUESTIONS], readers)
-        answers.update({k: {"at": now.isoformat(timespec="seconds"), **a} for k, a in new.items()})
-        print(f"asked {len(questions[:QUESTIONS])}: " + ", ".join(f"{n} {what}" for what, n in Counter(
-            "joined" if a["verdict"] == "same" else "taken out" if a.get("leaves") else "kept apart" if a["asked"] == "join" else "left in" for a in new.values()).items()))
-        if readers.why.failed:
-            print(f"::warning::{readers.why.failed} readings failed ({readers.why.last}). The rules decide until the next run.")
-    write_json(path, {"version": 1, "about": "Answers of two AI readers about story matches that the rules leave in doubt. See docs/STORY-MATCHING.md.",
-                      "answers": dict(sorted(answers.items()))}, indent=1)
+def main():
+    rows = json.loads((ROOT / "data/feed.json").read_text(encoding="utf-8"))["items"]
+    answers = load(MATCHES)
+    new = update(MATCHES, ABOUT, answers, doubts(rows, answers), set(map(wire.report_key, rows)), ask, QUESTIONS, "settle_stories", DAILY_USD, datetime.now(timezone.utc),
+                 os.environ.get("OPENAI_API_KEY", "").strip())
+    print(", ".join(f"{n} {what}" for what, n in Counter(
+        "joined" if a["verdict"] == "same" else "taken out" if a.get("leaves") else "kept apart" if a["asked"] == "join" else "left in" for a in new.values()).items()))
 
 
 if __name__ == "__main__":

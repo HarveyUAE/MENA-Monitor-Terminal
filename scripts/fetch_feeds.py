@@ -24,8 +24,8 @@ import death_tolls  # noqa: E402
 import key_events  # noqa: E402
 import news_index  # noqa: E402
 import same_event  # noqa: E402
+import settled  # noqa: E402
 import source_recovery as recovery  # noqa: E402
-import story_matches  # noqa: E402
 from theatre_merge import retire  # noqa: E402
 from safe_http import (MAX_BODY_BYTES, MAX_DECOMPRESSED_BYTES, FetchError, SafeRedirect, UnsafeURL,  # noqa: E402,F401
                        _public_host, bounded_decompress, build_opener, fetch_bytes, open_url, read_capped)
@@ -2356,10 +2356,14 @@ def _names_a_source(text):
     return not (claims.ideas(text)[0] & DOES_SOMETHING or re.search(r"\bto\b", text) or any(re.match(r"[a-z]+[^s'’]s$", w) for w in text.split()[1:-1]))
 
 
+# "..., says escalation has failed to resolve crisis": what follows "says" is the statement, not a name.
+SENTENCE = re.compile(r"\b(?:[Hh]as|[Hh]ave|[Hh]ad|[Ii]s|[Aa]re|[Ww]as|[Ww]ere|[Ww]ould|[Cc]ould|[Cc]an|[Cc]annot|[Mm]ust|[Ss]hould|will|may|might)\b")
+
+
 def _speaker(text):
     text = re.sub(r"\s+", " ", (text or "").strip(" '\"‘’“”"))
     if not text or len(text) > 40 or re.search(r"\d", text) or re.search(r"\b" + ATTRIBUTION_VERB + r"\b", text, re.I) \
-            or REACTION.search(text) or CASUALTY_WORDS.search(text) or NOT_A_NAME.match(text):
+            or REACTION.search(text) or CASUALTY_WORDS.search(text) or NOT_A_NAME.match(text) or SENTENCE.search(text):
         return ""
     return UNNAMED_SPEAKERS.get(text.casefold(), text)
 
@@ -3030,7 +3034,7 @@ def cluster_events(items, window_hours=30, matches=None):
 
     Reports that the collector can already tell apart never share a key: another place, target, outcome or ship notice. Reports of one
     tracked decision (a vote, a rate) start as one story, and plain reports of its outcome from the same country may join it.
-    ``matches`` holds what the AI readers answered about the matches in doubt (``settle_stories``)."""
+    ``matches`` holds what two AI readers answered about the matches in doubt (``settle_stories``)."""
     for x in items:
         x["_toks"] = event_tokens(x.get("title", ""))
         x["_ts"] = to_utc(x.get("t")) or datetime.now(timezone.utc)
@@ -3055,7 +3059,7 @@ def cluster_events(items, window_hours=30, matches=None):
 
     stories = same_event.groups(edition_of(rows), apart, tracked)
     if matches:
-        stories = story_matches.settle(stories, [report_key(x) for x in rows], matches, apart)
+        stories = settled.stories(stories, [report_key(x) for x in rows], matches, apart)
     clusters = [{"members": [rows[n] for n in story], "identity": next((decided[n] for n in story if decided[n]), None)}
                 for story in stories] + bulletins
     for c in clusters:
@@ -3271,7 +3275,7 @@ def claim_contests(rows, previous_items):
     return contests
 
 
-def build_events(clusters, now, limit=MAX_EVENTS, candidates=(), previous_items=()):
+def build_events(clusters, now, limit=MAX_EVENTS, candidates=(), previous_items=(), kinds=None):
     """Top clusters by rank = severity x source diversity x freshness of last development x best grade."""
     gn = " (via Google News)"
     events = []
@@ -3344,6 +3348,7 @@ def build_events(clusters, now, limit=MAX_EVENTS, candidates=(), previous_items=
             sev = min(sev, 2)
         elif ROUNDUP_TITLE.search(lead.get("title", "")) and len(members) == 1:
             sev = min(sev, 2)
+        by_rules, sev = sev, settled.severity(sev, (kinds or {}).get(report_key(lead)), death_tolls.deaths(lead.get("title")))
         last = members[-1]["_ts"]
         age_h = max((now - last).total_seconds() / 3600, 0)
         best = min(("ABCDEF".find((m.get("grade") or "C3")[0]) if (m.get("grade") or "C")[0] in "ABCDEF" else 9) for m in carrying)
@@ -3428,6 +3433,7 @@ def build_events(clusters, now, limit=MAX_EVENTS, candidates=(), previous_items=
             "countries": countries,
             "entities": entities,
             "severity": sev,
+            **({"severityByRules": by_rules} if by_rules != sev else {}),       # settled by two AI readers (settled.py)
             "first": members[0]["t"],
             "last": members[-1]["t"],
             "newFactAt": step["t"],
@@ -3499,7 +3505,7 @@ def build_events(clusters, now, limit=MAX_EVENTS, candidates=(), previous_items=
     return events
 
 
-def enrich(items, now, gaz=None, previous_items=(), dates=None, matches=None):
+def enrich(items, now, gaz=None, previous_items=(), dates=None, matches=None, kinds=None):
     """Add countries, entities, severity, sourceType and eventKey to every item, and return the top events[].
     Every field is optional for readers, and nothing already on an item is removed."""
     gaz = gaz or load_gazetteer()
@@ -3525,7 +3531,7 @@ def enrich(items, now, gaz=None, previous_items=(), dates=None, matches=None):
     if dates is not None:
         from publisher_dates import mark_undated
         mark_undated([cluster["members"] for cluster in clusters], dates, family)
-    events = build_events(clusters, now, candidates=items, previous_items=previous_items)
+    events = build_events(clusters, now, candidates=items, previous_items=previous_items, kinds=kinds)
     for x in items:
         x.pop("_toks", None)
         x.pop("_ts", None)
@@ -3720,7 +3726,7 @@ def refresh_headlines():
                                                    arrivals=arrivals, filtered_summaries=filtered_summaries))) if reachable else []
     items, guard, coverage_status = protect_digest(previous, candidate, healthy, checked, holds, health)
     try:
-        events = enrich(items, now, previous_items=previous.get("items", []), dates=publisher_dates, matches=story_matches.load())
+        events = enrich(items, now, previous_items=previous.get("items", []), dates=publisher_dates, matches=settled.load(settled.MATCHES), kinds=settled.load(settled.SEVERITY))
     except Exception as e:
         print("enrich failed:", repr(e)[:120], file=sys.stderr)
         items, guard, coverage_status = protect_digest(previous, candidate, healthy, checked, holds, health, failed=True)
