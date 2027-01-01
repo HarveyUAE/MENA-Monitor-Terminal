@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2027-01-01T20:45:48Z",
+ "generatedAt": "2027-01-01T22:56:19Z",
  "sanctions": {
   "days": 45,
   "lists": {
@@ -9,7 +9,7 @@
     "name": "US sanctions list (SDN)",
     "url": "https://ofac.treasury.gov/recent-actions",
     "ok": true,
-    "checkedAt": "2027-01-01T20:45:48Z",
+    "checkedAt": "2027-01-01T22:56:19Z",
     "total": 19821,
     "regional": 6190,
     "publishedAt": "2026-12-18T00:00:00Z"
@@ -19,7 +19,7 @@
     "name": "US consolidated list (non-SDN)",
     "url": "https://ofac.treasury.gov/recent-actions",
     "ok": true,
-    "checkedAt": "2027-01-01T20:45:48Z",
+    "checkedAt": "2027-01-01T22:56:19Z",
     "total": 1068,
     "regional": 56,
     "publishedAt": "2026-11-04T00:00:00Z"
@@ -29,7 +29,7 @@
     "name": "UK sanctions list",
     "url": "https://www.gov.uk/government/publications/the-uk-sanctions-list",
     "ok": true,
-    "checkedAt": "2027-01-01T20:45:48Z",
+    "checkedAt": "2027-01-01T22:56:19Z",
     "total": 6478,
     "regional": 1668,
     "publishedAt": "2026-12-30T00:00:00Z"
@@ -39,7 +39,7 @@
     "name": "UN Security Council list",
     "url": "https://main.un.org/securitycouncil/en/content/un-sc-consolidated-list",
     "ok": true,
-    "checkedAt": "2027-01-01T20:45:48Z",
+    "checkedAt": "2027-01-01T22:56:19Z",
     "total": 1008,
     "regional": 442,
     "publishedAt": "2027-01-01T00:00:07Z"
@@ -49,9 +49,19 @@
     "name": "EU sanctions laws (Official Journal)",
     "url": "https://www.sanctionsmap.eu/",
     "additionsOnly": true,
-    "ok": true,
-    "checkedAt": "2027-01-01T20:45:48Z",
-    "laws": 19
+    "ok": false,
+    "checkedAt": "2027-01-01T22:56:19Z",
+    "laws": 20,
+    "unread": [
+     {
+      "celex": "32026R2836",
+      "title": "Council Implementing Regulation (EU) 2026/2836 of 18 December 2026 implementing Regulation (EU) 2024/287 concerning restrictive measures in view of the situation in Guatemala"
+     },
+     {
+      "celex": "32026R2841",
+      "title": "Council Implementing Regulation (EU) 2026/2841 of 18 December 2026 implementing Regulation (EU) 2024/2642 concerning restrictive measures in view of Russia’s destabilising activities"
+     }
+    ]
    }
   },
   "groups": [
@@ -920,7 +930,7 @@
   "name": "US National Geospatial-Intelligence Agency",
   "url": "https://msi.nga.mil/NavWarnings",
   "ok": true,
-  "checkedAt": "2027-01-01T20:45:48Z",
+  "checkedAt": "2027-01-01T22:56:19Z",
   "asOf": "2026-12-31T19:15:00Z",
   "read": 389,
   "items": [
