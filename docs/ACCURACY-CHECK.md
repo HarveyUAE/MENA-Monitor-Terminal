@@ -73,7 +73,7 @@ Before the first weekly check, the same examiner marked four editions of 28 Dece
 
 In these readings it gave the right answer in 313 of 327 cases with a known one. A second reading of the same stories with the readers, under the stricter test above, found 117 right and got 212 of 234 known cases. It wanted four stories raised to level 5.
 
-The source label got worse. A story that takes in more reports names more newsrooms, and some of those only carry the same agency's text or the same official's words. About half of the labels that it rejects are too cautious instead, and some rejections are its own mistakes. What else it finds wrong is mostly one report of a neighbouring event inside a larger story, and a second card for an event told in other words.
+The source label got worse. A story that takes in more reports names more newsrooms, and some of those only carry the same agency's text or the same official's words. A third to a half of the labels that it rejects are too cautious instead, and some rejections are its own mistakes. What else it finds wrong is mostly one report of a neighbouring event inside a larger story, and a second card for an event told in other words.
 
 ## What follows from it
 
@@ -87,5 +87,5 @@ No one has to read the result for something to happen.
 
 - The examiner reads headlines. It cannot tell whether a report is true, or whether the site missed a story.
 - It is a model too, from the same company as the two readers, though not the same one. The planted cases show how often it is wrong, not why.
-- It marks 50 stories of one moment in the week. Two readings of one edition differed on 4 to 10 stories, so a small change means nothing.
+- It marks 50 stories of one moment in the week. Two readings of one edition differed on 4 to 11 stories, so a small change means nothing.
 - A label counts as wrong when several newsrooms only repeat one statement, which headlines do not always show.

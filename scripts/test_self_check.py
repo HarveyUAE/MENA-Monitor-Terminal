@@ -186,8 +186,10 @@ def test_the_examiners_replies_are_checked_before_they_count(monkeypatch):
 
 def test_an_unusable_answer_gets_a_second_try_and_time_runs_out(monkeypatch):
     examiner, asked = check.Examiner("key"), []
-    monkeypatch.setattr(examiner, "mark", lambda items: asked.append(list(items)) or [None if item == "b" and len(asked) == 1 else item.upper() for item in items])
-    assert examiner.mark_all(["a", "b", "c"]) == ["A", "B", "C"] and asked[1] == ["b"]
+    monkeypatch.setattr(examiner, "mark", lambda items: asked.append(list(items)) or setattr(examiner, "failed", len(asked) == 1) or [
+        None if item == "b" and len(asked) == 1 else item.upper() for item in items])
+    examiner.failed = 0
+    assert examiner.mark_all(["a", "b", "c"]) == ["A", "B", "C"] and asked[1] == ["b"] and examiner.failed == 0
     late = check.Examiner("key", None)
     late.end = 0
     assert late.repeats([report("One")]) == {} and late.failed == 1

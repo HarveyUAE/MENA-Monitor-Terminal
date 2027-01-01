@@ -140,11 +140,13 @@ def sound(answer, item):
 
 class Examiner:
     def __init__(self, key, send=post_json):
-        self.key, self.send, self.failed, self.lock, self.end = key, send, 0, threading.Lock(), time.monotonic() + LIMIT
+        self.key, self.send, self.failed, self.lock, self.end = key, send, 0, threading.Lock(), None
 
     def ask(self, rule, text):
         payload = {"model": EXAMINER, "messages": [{"role": "system", "content": rule}, {"role": "user", "content": text}], "reasoning_effort": "medium",
                    "max_completion_tokens": 24_000, "response_format": {"type": "json_object"}}
+        with self.lock:
+            self.end = self.end if self.end is not None else time.monotonic() + LIMIT       # from the first question on
         for _ in range(2):
             left = self.end - time.monotonic()
             if left < 5:
@@ -174,10 +176,12 @@ class Examiner:
 
     def mark_all(self, items):
         """Every item marked, with a second try for an answer that could not be used."""
-        answers = self.mark(items)
+        failed, answers = self.failed, self.mark(items)
         if missing := [n for n, answer in enumerate(answers) if answer is None]:
             for n, answer in zip(missing, self.mark([items[n] for n in missing])):
                 answers[n] = answer
+            if None not in answers:
+                self.failed = failed
         return answers
 
     def repeats(self, leads):
@@ -247,9 +251,9 @@ def check(feed, examiner, now, matches=None, kinds=None, past=()):
 def alerts(good, wrong_five, used, use):
     """What the owner has to hear about. check_staleness.py adds it to the alert for a day."""
     return [text for text, wanted in (
-        (f"Accuracy check: the AI examiner found nothing wrong with only {good} of the {STORIES} leading stories. Fewer than {FLOOR} raises this alert", good < FLOOR),
+        (f"Accuracy check: the AI examiner found nothing wrong with only {good} of the {STORIES} leading stories. The target is 45, and fewer than {FLOOR} raises this alert", good < FLOOR),
         (f"Accuracy check: the AI examiner disagrees with severity 5 for {wrong_five} of the leading stories", wrong_five),
-        ("Accuracy check: the AI readers were right about severity less often than the rules, so the rules decide alone for now", used["severity"] and not use["severity"]),
+        ("Accuracy check: the AI examiner agreed with the readers' severities less often than with the rules', so the rules decide alone for now", used["severity"] and not use["severity"]),
         ("Accuracy check: too many of the stories that the AI readers joined are mixed, so the rules group alone for some weeks", used["matches"] and not use["matches"]),
     ) if wanted]
 
