@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2027-01-01T05:28:26Z",
+ "generatedAt": "2027-01-01T09:30:35Z",
  "model": "openai/gpt-6.1-terra",
  "facts": [
   {
@@ -10,7 +10,7 @@
    "status": "confirmed",
    "firm": true,
    "since": "2026-12-29T16:30:41Z",
-   "now": "By 29 December, Gaza’s Health Ministry said the war death toll in Gaza had passed 75,000, The Washington Post reported.",
+   "now": "By 29 December, Gaza’s Health Ministry said the war death toll had passed 75,000, The Washington Post reported.",
    "before": "",
    "changedAt": "2026-12-29T15:15:56Z",
    "refs": [
@@ -24,13 +24,47 @@
    ]
   },
   {
+   "id": "0c143f0e",
+   "theatre": "levant",
+   "topic": "Gaza strike death counts",
+   "status": "disputed",
+   "firm": true,
+   "since": "2027-01-01T09:30:35Z",
+   "now": "On 1 January, outlets gave different Gaza strike tolls: Al Jazeera reported 13 killed, Arab News 10, and Reuters cited Palestinian health officials saying nine. The tallies may cover different incidents.",
+   "before": "",
+   "changedAt": "2027-01-01T08:46:27Z",
+   "refs": [
+    {
+     "title": "Israeli strikes kill nine in Gaza, Palestinian health officials say",
+     "url": "https://www.al-monitor.com/originals/2027/01/israeli-strikes-kill-nine-gaza-palestinian-health-officials-say",
+     "publisher": "Al-Monitor",
+     "publishedAt": "2027-01-01T08:46:27Z",
+     "grade": "B3"
+    },
+    {
+     "title": "Israeli attacks in Gaza kill 13, including two children",
+     "url": "https://www.aljazeera.com/news/2027/1/1/israeli-attacks-in-gaza-kill-13-including-two-children?traffic_source=rss",
+     "publisher": "Al Jazeera English",
+     "publishedAt": "2027-01-01T08:36:29Z",
+     "grade": "B3"
+    },
+    {
+     "title": "Israeli strikes in Gaza kill 10 including two children",
+     "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOWlh5Ri0xWkdJZUpzVko4MGUwNzJ1ZjdtTER1dTl6X0hvZjhNbDBDUnlhM285cnZra2lwbnNIRUtacE5fc1hnSjg3ODZ3VUpPQ3duaFNvelNTcjdEX1hsc0VJUVo1SWlmeHRMLUlDSWN2NnJieUx3VVU5NkFMdTYzMmkybVdDS2h0YmdmdGt3LWdYOEY0QjQxYTY2bkpjYTA1?oc=5",
+     "publisher": "Arab News (via Google News)",
+     "publishedAt": "2027-01-01T07:47:06Z",
+     "grade": "B3"
+    }
+   ]
+  },
+  {
    "id": "796ba654",
    "theatre": "sudan",
    "topic": "Sudan Ethiopia border",
    "status": "disputed",
    "firm": true,
    "since": "2026-12-31T01:30:40Z",
-   "now": "On 30 December, Sudan told the UN drones had attacked from Ethiopia, Al Jazeera reported. On 27 December, Ethiopia denied an RSF attack had been launched from its territory. Sudan had closed the Galabat crossing by 28 December.",
+   "now": "On 30 December, Sudan told the UN drones had attacked from Ethiopia, Al Jazeera reported. Ethiopia had denied an RSF attack came from its territory. Sudan had closed the Galabat crossing by 28 December, Radio Dabanga reported.",
    "before": "",
    "changedAt": "2026-12-30T21:48:32Z",
    "refs": [
@@ -58,33 +92,6 @@
    ]
   },
   {
-   "id": "9661247b",
-   "theatre": "turkey",
-   "topic": "S-400 systems removed",
-   "status": "confirmed",
-   "firm": true,
-   "since": "2026-12-31T13:30:37Z",
-   "now": "Turkey said on 30 December that its Russian-made S-400 systems had left the country. On 31 December, Ankara said it expected US sanctions to be lifted and Turkey to return to the F-35 programme, Al Jazeera reported.",
-   "before": "",
-   "changedAt": "2026-12-31T11:29:04Z",
-   "refs": [
-    {
-     "title": "Turkiye expects return to F-35 programme after removal of S-400s",
-     "url": "https://www.aljazeera.com/news/2026/12/31/turkiye-expects-return-to-f-35-programme-after-removal-of-s-400s?traffic_source=rss",
-     "publisher": "Al Jazeera English",
-     "publishedAt": "2026-12-31T11:29:04Z",
-     "grade": "B3"
-    },
-    {
-     "title": "Turkiye says Russian-made S-400 missile systems have left the country",
-     "url": "https://www.aljazeera.com/news/2026/12/30/turkiye-says-russian-made-s-400-missile-systems-leave-the-country?traffic_source=rss",
-     "publisher": "Al Jazeera English",
-     "publishedAt": "2026-12-30T08:06:36Z",
-     "grade": "B3"
-    }
-   ]
-  },
-  {
    "id": "d90adf85",
    "theatre": "iran",
    "topic": "Conditions for US talks",
@@ -105,13 +112,47 @@
    ]
   },
   {
+   "id": "9661247b",
+   "theatre": "turkey",
+   "topic": "S-400 systems removed",
+   "status": "confirmed",
+   "firm": true,
+   "since": "2026-12-31T13:30:37Z",
+   "now": "Turkey said on 30 December that its Russian-made S-400 systems had left the country. On 31 December, Ankara said it expected US sanctions to be lifted and Turkey to return to the F-35 programme, Al Jazeera reported.",
+   "before": "",
+   "changedAt": "2026-12-31T11:29:04Z",
+   "refs": [
+    {
+     "title": "Turkiye expects return to F-35 programme after removal of S-400s",
+     "url": "https://www.aljazeera.com/news/2026/12/31/turkiye-expects-return-to-f-35-programme-after-removal-of-s-400s?traffic_source=rss",
+     "publisher": "Al Jazeera English",
+     "publishedAt": "2026-12-31T11:29:04Z",
+     "grade": "B3"
+    },
+    {
+     "title": "Turkey expects US to start lifting sanctions, restrictions as Russian-made S-400s removed",
+     "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNQ3pzcnhVYWh0QWFrMkd1eURKUk9qdFNiSVBCekpCN3FrRURQZWVuZXZadHJYbFpZWllBamNYWTl1eFFCWk5vWWkweDBjMXkwSjJPeGRnZzBYTENleDJkNXFkLURjVGNKTW5BLVZMTUh4cy0xRjRvMlBaLUtkbEFGcEx5eWtRZUlSMDNTdGJkVWpLTDZ0VmhNTkxsY0FlYnJVdm1JNk9JYThIUlFraEpHLVo3bUVfV01SbkpuNVZRNjNzUzNwUDJWQ0l6dDE5anJtRnJ0aA?oc=5",
+     "publisher": "Reuters (via Google News)",
+     "publishedAt": "2026-12-31T10:46:36Z",
+     "grade": "B3"
+    },
+    {
+     "title": "Turkiye says Russian-made S-400 missile systems have left the country",
+     "url": "https://www.aljazeera.com/news/2026/12/30/turkiye-says-russian-made-s-400-missile-systems-leave-the-country?traffic_source=rss",
+     "publisher": "Al Jazeera English",
+     "publishedAt": "2026-12-30T08:06:36Z",
+     "grade": "B3"
+    }
+   ]
+  },
+  {
    "id": "10f57496",
    "theatre": "redsea",
    "topic": "Mocha strike death toll",
    "status": "disputed",
    "firm": true,
    "since": "2026-12-29T20:30:41Z",
-   "now": "By 29 December, the Houthis said a Saudi airstrike in Mocha, Yemen, killed 28 people, Al-Monitor reported. On 28 December, The Jerusalem Post cited a toll of 37 from the Houthi-run health ministry.",
+   "now": "By 29 December, Al-Monitor reported that the Houthis said a Saudi airstrike killed 28 in Mocha, Yemen. The Jerusalem Post had cited the Houthi-run health ministry putting the toll at 37.",
    "before": "",
    "changedAt": "2026-12-29T11:46:28Z",
    "refs": [
@@ -132,13 +173,60 @@
    ]
   },
   {
+   "id": "2b60a24a",
+   "theatre": "redsea",
+   "topic": "Red Sea mine claim",
+   "status": "claimed",
+   "firm": true,
+   "since": "2026-12-31T17:30:39Z",
+   "now": "On 31 December, the Saudi-led coalition said the Houthis had begun positioning naval mines in the southern Red Sea and that 26 explosives had been found and removed, The National reported.",
+   "before": "",
+   "changedAt": "2026-12-31T16:21:37Z",
+   "refs": [
+    {
+     "title": "Coalition: Houthis Begin Deploying Naval Mines Indiscriminately in Southern Red Sea",
+     "url": "https://english.aawsat.com/node/5358963",
+     "publisher": "Asharq Al-Awsat",
+     "publishedAt": "2026-12-31T16:21:37Z",
+     "grade": "B3"
+    },
+    {
+     "title": "Saudi-led coalition says Houthis have positioned naval mines in Red Sea",
+     "url": "https://www.thenationalnews.com/news/mena/2026/12/31/saudi-led-coalition-says-houthis-have-positioned-naval-mines-in-red-sea/",
+     "publisher": "The National",
+     "publishedAt": "2026-12-31T15:21:28Z",
+     "grade": "B3"
+    }
+   ]
+  },
+  {
+   "id": "36ade0a7",
+   "theatre": "hormuz",
+   "topic": "Hormuz mine claim",
+   "status": "claimed",
+   "firm": true,
+   "since": "2026-12-31T09:30:40Z",
+   "now": "On 31 December, L’Orient Today reported Iran’s claim that 13 ships had hit mines near Hormuz over the previous two nights.",
+   "before": "",
+   "changedAt": "2026-12-31T08:19:11Z",
+   "refs": [
+    {
+     "title": "Iran says 13 ships hit mines near Hormuz over past two nights",
+     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPbXMzUnhsaURnclB1Z0d6UGpoblNPWDlSM3QycUtFNXNfQlAtOFpSMVVaVy1uVWh6VnlrSHdwNDExMXVqTFVHWTVFNVFYMUdFcUV0ZkhSdmJSWlU2T2RfQUhjSEtjbE12M2R2dkhFNXd3OFVsQzZaUEpVRGRiOWJjdVJuN2FTOE92bmtHNVh4dDBuM1RGdklFeGhwS3BHcXZQdjZiaVAzX05zYjBVY2V6UWJqSmI?oc=5",
+     "publisher": "L'Orient Today (via Google News)",
+     "publishedAt": "2026-12-31T08:19:11Z",
+     "grade": "B3"
+    }
+   ]
+  },
+  {
    "id": "3fc93c45",
    "theatre": "lebanon",
    "topic": "Tripoli bus strike",
    "status": "confirmed",
    "firm": true,
    "since": "2026-12-31T13:30:37Z",
-   "now": "An Israeli drone strike hit a bus in Tripoli, northern Lebanon, by 30 December, Al-Monitor reported. Israel said it carried Hezbollah weapons; Al Jazeera called it the first Israeli attack in northern Lebanon since June.",
+   "now": "By 30 December, an Israeli drone strike had hit a bus in Tripoli, northern Lebanon, Al-Monitor reported. Israel said the bus carried Hezbollah weapons; Al Jazeera called it the first Israeli attack in northern Lebanon since June.",
    "before": "",
    "changedAt": "2026-12-30T21:15:19Z",
    "refs": [
@@ -173,7 +261,7 @@
    "firm": true,
    "since": "2026-12-31T17:30:39Z",
    "now": "On 29 December, L’Orient Today reported that Lebanon was seeking alternatives to the Beirut airport blockade. The National had reported renewed blockades in Beirut on 27 December.",
-   "before": "On 26 December, Al-Monitor reported that Hezbollah supporters would suspend the airport road blockade.",
+   "before": "On 26 December, Al-Monitor reported that supporters would suspend the airport road blockade.",
    "changedAt": "2026-12-29T06:54:52Z",
    "refs": [
     {
@@ -205,56 +293,23 @@
    "topic": "Beirut protest roadblocks",
    "status": "confirmed",
    "firm": true,
-   "since": "2026-12-31T21:30:34Z",
-   "now": "On 31 December, The National reported that Hezbollah protests had blocked major roads in Beirut, nearly a month after Hezbollah-backed protests began disrupting the city.",
+   "since": "2027-01-01T09:30:35Z",
+   "now": "On 31 December, Hezbollah supporters blocked major roads in Beirut and its southern suburbs during protests against disarmament, Al Jazeera reported.",
    "before": "",
-   "changedAt": "2026-12-31T12:26:52Z",
+   "changedAt": "2027-01-01T06:48:22Z",
    "refs": [
+    {
+     "title": "Hezbollah supporters protest disarmament on New Year’s Eve in Beirut",
+     "url": "https://www.aljazeera.com/video/newsfeed/2027/1/1/hezbollah-supporters-protest-disarmament-on-new-years-eve-in-beirut?traffic_source=rss",
+     "publisher": "Al Jazeera English",
+     "publishedAt": "2027-01-01T06:48:22Z",
+     "grade": "B3"
+    },
     {
      "title": "Hezbollah protests block major roads in Beirut on New Year’s Eve",
      "url": "https://www.thenationalnews.com/news/mena/2026/12/31/tense-beirut-keeps-roads-open-on-new-years-eve-despite-sporadic-hezbollah-sit-ins/",
      "publisher": "The National",
      "publishedAt": "2026-12-31T12:26:52Z",
-     "grade": "B3"
-    }
-   ]
-  },
-  {
-   "id": "2b60a24a",
-   "theatre": "redsea",
-   "topic": "Red Sea mine claim",
-   "status": "claimed",
-   "firm": true,
-   "since": "2026-12-31T17:30:39Z",
-   "now": "On 31 December, the Saudi-led coalition said the Houthis had begun positioning naval mines in the southern Red Sea and that 26 explosives had been found and removed, The National reported.",
-   "before": "",
-   "changedAt": "2026-12-31T15:21:28Z",
-   "refs": [
-    {
-     "title": "Saudi-led coalition says Houthis have positioned naval mines in Red Sea",
-     "url": "https://www.thenationalnews.com/news/mena/2026/12/31/saudi-led-coalition-says-houthis-have-positioned-naval-mines-in-red-sea/",
-     "publisher": "The National",
-     "publishedAt": "2026-12-31T15:21:28Z",
-     "grade": "B3"
-    }
-   ]
-  },
-  {
-   "id": "36ade0a7",
-   "theatre": "hormuz",
-   "topic": "Hormuz mine claims",
-   "status": "claimed",
-   "firm": true,
-   "since": "2026-12-31T09:30:40Z",
-   "now": "On 31 December, L’Orient Today reported Iran’s claim that 13 ships had hit mines near Hormuz over the previous two nights.",
-   "before": "",
-   "changedAt": "2026-12-31T08:19:11Z",
-   "refs": [
-    {
-     "title": "Iran says 13 ships hit mines near Hormuz over past two nights",
-     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPbXMzUnhsaURnclB1Z0d6UGpoblNPWDlSM3QycUtFNXNfQlAtOFpSMVVaVy1uVWh6VnlrSHdwNDExMXVqTFVHWTVFNVFYMUdFcUV0ZkhSdmJSWlU2T2RfQUhjSEtjbE12M2R2dkhFNXd3OFVsQzZaUEpVRGRiOWJjdVJuN2FTOE92bmtHNVh4dDBuM1RGdklFeGhwS3BHcXZQdjZiaVAzX05zYjBVY2V6UWJqSmI?oc=5",
-     "publisher": "L'Orient Today (via Google News)",
-     "publishedAt": "2026-12-31T08:19:11Z",
      "grade": "B3"
     }
    ]
@@ -307,34 +362,14 @@
    ]
   },
   {
-   "id": "b8999eaa",
-   "theatre": "libya",
-   "topic": "Tripoli airport reopening",
-   "status": "confirmed",
-   "firm": true,
-   "since": "2027-01-01T01:30:36Z",
-   "now": "By 25 December, Libyan authorities had reopened Tripoli International Airport after 12 years of closure, Asharq Al-Awsat reported.",
-   "before": "",
-   "changedAt": "2026-12-25T09:14:05Z",
-   "refs": [
-    {
-     "title": "Libyan Authorities Reopen Tripoli International Airport After 12 Years of Closure",
-     "url": "https://english.aawsat.com/node/5356759",
-     "publisher": "Asharq Al-Awsat",
-     "publishedAt": "2026-12-25T09:14:05Z",
-     "grade": "B3"
-    }
-   ]
-  },
-  {
    "id": "fa69e7df",
    "theatre": "libya",
    "topic": "Libya unity talks",
    "status": "confirmed",
    "firm": true,
    "since": "2026-12-31T21:30:34Z",
-   "now": "On 29 December, Al Jazeera reported that unity talks in Libya were faltering as rival leaders manoeuvred for power.",
-   "before": "On 27 December, Asharq Al-Awsat quoted Boulos saying an agreement to unify Libya’s institutions was within reach.",
+   "now": "On 29 December, Al Jazeera reported that Libya’s unity talks were faltering. Boulos had told Asharq Al-Awsat on 27 December that an agreement to unify institutions was ‘within reach’.",
+   "before": "",
    "changedAt": "2026-12-29T16:15:34Z",
    "refs": [
     {
@@ -354,61 +389,21 @@
    ]
   },
   {
-   "id": "98531795",
-   "theatre": "iraq",
-   "topic": "Kataib Hezbollah crisis talks",
+   "id": "966bc142",
+   "theatre": "libya",
+   "topic": "Eastern Libya military commander",
    "status": "confirmed",
    "firm": true,
-   "since": "2027-01-01T01:30:36Z",
-   "now": "On 30 December, Iraq said the prime minister’s crisis talks with Kataib Hezbollah had made progress, Asharq Al-Awsat reported.",
+   "since": "2027-01-01T09:30:35Z",
+   "now": "By 29 December, Saddam Haftar had taken the oath as eastern Libya’s new military commander, Al Jazeera reported.",
    "before": "",
-   "changedAt": "2026-12-30T17:16:21Z",
+   "changedAt": "2026-12-29T01:57:06Z",
    "refs": [
     {
-     "title": "Iraq Says Progress Made at Prime Minister’s Crisis Talks with Kataib Hezbollah",
-     "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNVWtaSWdHQUFYVnFvaVBoSDhSTTFLeU94YWthSVlDTkZ3cXQwMzRaUHk1WS12U2x0TkxMNWxtVUJtXy1EMzlFazktRmU5OXBTaXBIYjRsc0p4akJ2WWtQbW1FOEcwaXZFRzIyVXllZmVxTmsxQW9VTjItdmt2SHZmc09ERmtmcVR0Z3J5Z1JZcE1NVC1VTmpRdVl5SGswU1ZmYkd4NVlSWElXLWJPYVh5WFozQkoyNFRqbE5EX19YdU8yZw?oc=5",
-     "publisher": "Asharq Al-Awsat (via Google News)",
-     "publishedAt": "2026-12-30T17:16:21Z",
-     "grade": "B3"
-    }
-   ]
-  },
-  {
-   "id": "18393f0d",
-   "theatre": "nile",
-   "topic": "Somalia money transfer ban",
-   "status": "confirmed",
-   "firm": true,
-   "since": "2026-12-31T17:30:39Z",
-   "now": "By 31 December, US President Trump had banned money transfers from the US to Somalia, Reuters reported.",
-   "before": "",
-   "changedAt": "2026-12-31T04:30:44Z",
-   "refs": [
-    {
-     "title": "Trump bans money transfers from US to Somalia, threatening vital lifeline",
-     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOMjRoWGhuX1JyZ3ZpLTBPY2ttZGFMTUIwRmxCTko2OGYtMXU3cjc3MDVRUS12dlI3czNCWmsxRHZ3T2k2WERKZU1qYmRVZmFIQ0RZdE1iRGdVVlNBUzNiU2tzcHNEVjdHdTUwN0FDbFpnSEJWeVoyX2lKSVVxVGJGbjBzM2Q0bWlyM2JKM3BnTTZsUXRQbTEyb2VuNjUtOEZ6WjlveTIwU3FEMEJOS1dZ?oc=5",
-     "publisher": "Reuters (via Google News)",
-     "publishedAt": "2026-12-31T04:30:44Z",
-     "grade": "B3"
-    }
-   ]
-  },
-  {
-   "id": "878e1139",
-   "theatre": "redsea",
-   "topic": "Taiz market deaths",
-   "status": "claimed",
-   "firm": true,
-   "since": "2026-12-28T11:30:38Z",
-   "now": "By 28 December, Yemen’s government said a Houthi missile had killed 18 people at a market in Taiz, The National reported.",
-   "before": "",
-   "changedAt": "2026-12-28T09:09:20Z",
-   "refs": [
-    {
-     "title": "Yemeni government says Houthi missile killed 18 people in Taiz market",
-     "url": "https://www.thenationalnews.com/news/gulf/2026/12/28/houthis-and-yemen-government-forces-trade-blame-over-deadly-market-strike/",
-     "publisher": "The National",
-     "publishedAt": "2026-12-28T09:09:20Z",
+     "title": "Eastern Libya’s new military commander Saddam Haftar takes oath",
+     "url": "https://www.aljazeera.com/video/newsfeed/2026/12/29/eastern-libyas-new-military-commander-saddam-haftar-takes-oath?traffic_source=rss",
+     "publisher": "Al Jazeera English",
+     "publishedAt": "2026-12-29T01:57:06Z",
      "grade": "B3"
     }
    ]
@@ -420,7 +415,7 @@
    "status": "confirmed",
    "firm": true,
    "since": "2026-12-31T01:30:40Z",
-   "now": "By 30 December, a second tanker had been hit at Jazan port on Saudi Arabia’s Red Sea coast, Maritime Executive reported.",
+   "now": "On 30 December, a second tanker was hit near the refinery at Jazan, Saudi Arabia, Maritime Executive reported.",
    "before": "",
    "changedAt": "2026-12-30T22:28:00Z",
    "refs": [
@@ -449,26 +444,6 @@
      "url": "https://maritime-executive.com/article/saudi-forces-hit-four-more-tankers-at-ras-isa",
      "publisher": "Maritime Executive",
      "publishedAt": "2026-12-27T20:35:00Z",
-     "grade": "B3"
-    }
-   ]
-  },
-  {
-   "id": "b3bfd706",
-   "theatre": "hormuz",
-   "topic": "Bu Samra gas carrier",
-   "status": "confirmed",
-   "firm": true,
-   "since": "2026-12-29T09:30:39Z",
-   "now": "Nakilat said its gas carrier Bu Samra was hit by unidentified objects in the Strait of Hormuz on 28 December, with no crew injuries, Doha News reported.",
-   "before": "",
-   "changedAt": "2026-12-29T08:45:55Z",
-   "refs": [
-    {
-     "title": "Qatari LNG carrier hit in Hormuz days after Qatar’s UN letters over Al Shamal",
-     "url": "https://dohanews.co/qatari-lng-carrier-hit-in-hormuz-days-after-qatars-un-letters-over-al-shamal/",
-     "publisher": "Doha News",
-     "publishedAt": "2026-12-29T08:45:55Z",
      "grade": "B3"
     }
    ]
@@ -514,6 +489,73 @@
    ]
   },
   {
+   "id": "b3bfd706",
+   "theatre": "hormuz",
+   "topic": "Qatari LNG carrier",
+   "status": "confirmed",
+   "firm": true,
+   "since": "2026-12-29T09:30:39Z",
+   "now": "By 29 December, a Qatari LNG carrier had been hit in the Strait of Hormuz, Doha News reported.",
+   "before": "",
+   "changedAt": "2026-12-29T08:45:55Z",
+   "refs": [
+    {
+     "title": "Qatari LNG carrier hit in Hormuz days after Qatar’s UN letters over Al Shamal",
+     "url": "https://dohanews.co/qatari-lng-carrier-hit-in-hormuz-days-after-qatars-un-letters-over-al-shamal/",
+     "publisher": "Doha News",
+     "publishedAt": "2026-12-29T08:45:55Z",
+     "grade": "B3"
+    }
+   ]
+  },
+  {
+   "id": "878e1139",
+   "theatre": "redsea",
+   "topic": "Taiz market deaths",
+   "status": "claimed",
+   "firm": true,
+   "since": "2026-12-28T11:30:38Z",
+   "now": "By 28 December, Yemen’s government said a Houthi missile had killed 18 people at a market in Taiz, The National reported.",
+   "before": "",
+   "changedAt": "2026-12-28T09:09:20Z",
+   "refs": [
+    {
+     "title": "Yemeni government says Houthi missile killed 18 people in Taiz market",
+     "url": "https://www.thenationalnews.com/news/gulf/2026/12/28/houthis-and-yemen-government-forces-trade-blame-over-deadly-market-strike/",
+     "publisher": "The National",
+     "publishedAt": "2026-12-28T09:09:20Z",
+     "grade": "B3"
+    }
+   ]
+  },
+  {
+   "id": "3f4de18a",
+   "theatre": "iran",
+   "topic": "Scientist assassination accusation",
+   "status": "claimed",
+   "firm": true,
+   "since": "2026-12-30T17:30:41Z",
+   "now": "By 30 December, Iranian state media had accused Israel of assassinating a scientist near Tehran, Asharq Al-Awsat reported.",
+   "before": "",
+   "changedAt": "2026-12-30T16:46:06Z",
+   "refs": [
+    {
+     "title": "Israel Behind Assassination of Scientist Near Tehran, Says Iran State Media",
+     "url": "https://english.aawsat.com/node/5358576",
+     "publisher": "Asharq Al-Awsat",
+     "publishedAt": "2026-12-30T16:46:06Z",
+     "grade": "B3"
+    },
+    {
+     "title": "Iranian scientist was assassinated by Israel, Tasnim news agency reports",
+     "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPaEV1RkM3YWN3bExZWHBacWJJdTdleThWaWc3dUlmYUQ2Q0dLaUd5ZVA1clhqeE1iRjF5SjRjb0NCUklZRG1Za0hvV0lrd3VwUjktRllucHFtOFl6dW9EWE12U0RkbGtEX0RoMXZFWEZzTlhpTUwzUmhoanBXTzR5SWQycGJkMzROSmdCVGlmXzF1TWh2cmE0Vi1mN2trS0t1LWVnZHJ2TUppZFlqdGt0dGtxWmpkaFpTRGUtWWtUaWg1Zms?oc=5",
+     "publisher": "Reuters (via Google News)",
+     "publishedAt": "2026-12-30T11:51:31Z",
+     "grade": "B3"
+    }
+   ]
+  },
+  {
    "id": "9710356b",
    "theatre": "gulf",
    "topic": "Riyadh missile debris",
@@ -534,28 +576,21 @@
    ]
   },
   {
-   "id": "3f4de18a",
-   "theatre": "iran",
-   "topic": "Scientist assassination accusation",
+   "id": "f1add8fa",
+   "theatre": "gulf",
+   "topic": "Kuwait base attack claim",
    "status": "claimed",
    "firm": true,
-   "since": "2026-12-30T17:30:41Z",
-   "now": "By 30 December, Iranian state media had accused Israel of assassinating a scientist near Tehran earlier in December, Asharq Al-Awsat and Haaretz reported.",
+   "since": "2027-01-01T09:30:35Z",
+   "now": "By 25 December, Kataib Hezbollah had said it attacked a US base in Kuwait over what it called aggression against Iraq, The Jerusalem Post reported.",
    "before": "",
-   "changedAt": "2026-12-30T16:46:06Z",
+   "changedAt": "2026-12-25T20:38:34Z",
    "refs": [
     {
-     "title": "Israel Behind Assassination of Scientist Near Tehran, Says Iran State Media",
-     "url": "https://english.aawsat.com/node/5358576",
-     "publisher": "Asharq Al-Awsat",
-     "publishedAt": "2026-12-30T16:46:06Z",
-     "grade": "B3"
-    },
-    {
-     "title": "Iran says Israel assassinated chemical weapons scientist earlier this month",
-     "url": "https://www.haaretz.com/middle-east-news/iran/2026-12-30/ty-article/iran-says-israel-responsible-for-strike-killing-chemical-weapons-scientist/000001a2-c6ca-da91-afeb-eedf620a0000",
-     "publisher": "Haaretz",
-     "publishedAt": "2026-12-30T11:51:21Z",
+     "title": "Iran-backed Kataib Hezbollah says it attacked US base in Kuwait over 'aggression against Iraq'",
+     "url": "https://www.jpost.com/middle-east/article-919377",
+     "publisher": "The Jerusalem Post",
+     "publishedAt": "2026-12-25T20:38:34Z",
      "grade": "B3"
     }
    ]
