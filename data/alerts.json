@@ -1,6 +1,40 @@
 {
- "generated": "2027-01-01T11:01:16Z",
+ "generated": "2027-01-01T11:16:12Z",
  "alerts": [
+  {
+   "key": "0ab8303f59",
+   "eventId": "6970dee53a",
+   "title": "Israeli attacks in Gaza kill 15, including two children",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 12,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Al Jazeera English",
+     "Reuters"
+    ],
+    "outlets": 15,
+    "origins": 2,
+    "independentCount": 12,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 12 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2027-01-01T07:05:50Z",
+   "updated": "2027-01-01T11:10:21Z",
+   "url": "https://www.aljazeera.com/news/2027/1/1/israeli-attacks-in-gaza-kill-13-including-two-children?traffic_source=rss"
+  },
   {
    "key": "980425c013",
    "eventId": "980425c013",
@@ -36,43 +70,6 @@
    "url": "https://www.al-monitor.com/originals/2027/01/tens-thousands-join-gaza-rally-istanbul"
   },
   {
-   "key": "0ab8303f59",
-   "eventId": "6970dee53a",
-   "title": "Israeli attacks in Gaza kill 14, including two children",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 7,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al Jazeera English",
-     "The National"
-    ],
-    "outlets": 9,
-    "origins": 0,
-    "independentCount": 7,
-    "provenance": true,
-    "unverifiedFigures": [
-     "deaths"
-    ],
-    "contestChecked": true,
-    "label": "Reported incident · figures not corroborated"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2027-01-01T07:05:50Z",
-   "updated": "2027-01-01T10:45:36Z",
-   "url": "https://www.aljazeera.com/news/2027/1/1/israeli-attacks-in-gaza-kill-13-including-two-children?traffic_source=rss"
-  },
-  {
    "key": "6cad5d44d5",
    "eventId": "6cad5d44d5",
    "title": "Armed agents fill Iran's cemeteries a week before massacre anniversary",
@@ -102,41 +99,6 @@
    "first": "2027-01-01T10:41:08Z",
    "updated": "2027-01-01T10:41:08Z",
    "url": "https://www.iranintl.com/en/202701018922"
-  },
-  {
-   "key": "6dad78e755",
-   "eventId": "e102df5a1d",
-   "title": "Israeli strikes kill nine in Gaza, Palestinian health officials say",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 3,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters",
-     "The Times of Israel"
-    ],
-    "outlets": 4,
-    "origins": 2,
-    "speaker": "Palestinian health officials",
-    "independentCount": 3,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to Palestinian health officials, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2027-01-01T07:41:31Z",
-   "updated": "2027-01-01T10:39:00Z",
-   "url": "https://www.al-monitor.com/originals/2027/01/israeli-strikes-kill-nine-gaza-palestinian-health-officials-say"
   },
   {
    "key": "7ddcd23944",
@@ -578,12 +540,10 @@
    "eventId": "995b37efc8",
    "title": "Trump accuses Iran of ‘misbehaving’ as Tehran copies his ‘locked and loaded’ warning",
    "theatre": "iran",
-   "tag": "Politics",
+   "tag": "Conflict",
    "countries": [
     "IR",
     "US",
-    "AE",
-    "IN",
     "OM"
    ],
    "severity": 4,
