@@ -331,11 +331,8 @@
       if (state.triage === "signal" && !headline && c.ranked) {
         const why = window.MenaStorylines?.editorial?.(c);
         const disputed = /disputed|contested|conflicting/.test(c.ranked.evidence?.status || "");
-        if (disputed) html += '<small class="mute">Accounts differ. Check the original reports.</small>';
-        if (why && !disputed) html += '<small class="mute">' + esc(why) + '</small>';
-        const terms = (c.lead.title || "").match(/[\p{L}]{4,}/gu)?.filter(t => !/^(says|said|after|with|from|into|over|that|amid|their|report|more|reports|against|while|under|about)$/i.test(t)).slice(0,3).join(" ");
-        if (variant === "lead" && terms && terms.length < 101 && env.askWorker() && !env.getFeed()?.curatedOnly)
-          html += '<button type="button" class="btn sm" data-archive-query="' + esc(terms) + '" title="Search seven days for ' + esc(terms) + '">Earlier coverage</button>';
+        if (disputed) html += '<span class="mute" style="font-size:14px">Accounts differ. Check the original reports.</span>';
+        if (variant === "lead" && why && !disputed) html += '<span class="mute" style="font-size:14px">' + esc(why) + '</span>';
       }
       return html;
     }
@@ -385,7 +382,13 @@
       let body;
       if (groups) {
         const more = nextRows.length ? '<li class="sl-head"><h3>Also developing</h3></li>' + nextRows.map(c => card(c, "row")).join("") : "";
-        body = lead + more + groups.map(slBody).join("") + publicRow;
+        const queries = leadRows.map(c => {
+          const terms = (c.lead.title || "").match(/[\p{L}]{4,}/gu)?.filter(t => !/^(says|said|after|with|from|into|over|that|amid|their|report|more|reports|against|while|under|about)$/i.test(t)).slice(0,3).join(" ");
+          return terms && terms.length <= 100 ? '<button type="button" class="sc-act-btn" data-archive-query="' + esc(terms) + '">'+esc(terms)+'</button>' : "";
+        }).join(" ");
+        const history = queries && env.askWorker() && !env.getFeed()?.curatedOnly
+          ? '<li class="sl-more"><details class="related-reports"><summary>Earlier coverage · Search seven days</summary><p>Search by headline keywords. Results may include other events.</p>' + queries + '</details></li>' : "";
+        body = lead + history + more + groups.map(slBody).join("") + publicRow;
       }
       else if (saved) {
         const first = shown.findIndex(c => c.kept);
