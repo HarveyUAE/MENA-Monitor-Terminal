@@ -115,7 +115,9 @@ def test_a_wrong_level_5_fails_the_check_and_tells_the_owner(run):
     lowered = {data["events"][4]["leadKey"]: {"first": "step", "second": "step"}}
     result = run(data, kinds=lowered)
     assert result["right"] == 49 and result["wrongAtSeverity5"] == 0 and result["alerts"] == []
-    assert run(data, kinds=lowered, past=[counted(severity=False)])["wrongAtSeverity5"] == 1
+    off = run(feed(50) | {"events": [event | {"severity": 5 if n == 4 else 3} for n, event in enumerate(data["events"])]},
+              kinds=lowered | {event["leadKey"]: {"first": "words", "second": "words"} for event in data["events"][5:]})
+    assert off["use"]["severity"] is False and off["wrongAtSeverity5"] == 1 and not off["passed"]
 
 
 def counted(joined=(0, 0), **use):

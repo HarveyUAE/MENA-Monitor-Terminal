@@ -79,7 +79,7 @@ The source label got worse. A story that takes in more reports names more newsro
 
 No one has to read the result for something to happen.
 
-- **The owner's alert** opens for a day when fewer than 20 stories are right or the examiner disagrees with a severity 5. It opens too when no check has counted for nine days, and stays until one does.
+- **The owner's alert** opens for a day when fewer than 20 stories are right or the examiner disagrees with a severity 5. A severity 5 that the readers have lowered since the last edition doesn't count while their severities are in use, because the next edition corrects it. The alert opens too when no check has counted for nine days, and stays until one does.
 - **Severity goes back to the rules** while the two readers that correct it are right less often than the rules, and returns when they are not.
 - **Grouping goes back to the rules** when more than a third of the stories that the readers joined hold a wrong report of theirs. One check has only about eight joined stories, so the last four count together. The readers get another try once the bad checks are older than that.
 
