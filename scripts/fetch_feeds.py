@@ -3135,7 +3135,8 @@ def lead_report(members, first=None):
 def headline_kind(row):
     """2: a round-up or live page. 1: a reaction ("Arab Parliament condemns..."). 0: the event itself."""
     title = row.get("title", "")
-    if ROUNDUP_TITLE.search(title) or LIVE_PAGE_TITLE.search(title):
+    # A news podcast lists the day's stories: "NYC Rings in 2027, CA Storms, Trump: 'Nothing Imminent' on Iran".
+    if ROUNDUP_TITLE.search(title) or LIVE_PAGE_TITLE.search(title) or "/news/audio/" in (row.get("url") or ""):
         return 2
     return int(bool(STATEMENT_ONLY.search(title) or claims.reacts(title)))
 
