@@ -3,12 +3,15 @@
 settle_stories.py and settle_severity.py ask the readers and write the two files. Without them, or without an answer, the rules stand.
 """
 import json
+from functools import lru_cache
 from pathlib import Path
 
 from atomic_io import write_text
 
 DATA = Path(__file__).resolve().parents[1] / "data"
 MATCHES, SEVERITY, CHECKS = DATA / "story-matches.json", DATA / "story-severity.json", DATA / "accuracy.json"
+SOURCES = DATA / "story-sources.json"
+REPORTS, REVIEW = DATA / "story-relevance.json", DATA / "filter-review.json"
 # The rows of the severity table (docs/ACCURACY-CHECK.md), as the readers see them, each with its level.
 LEVELS = {"routine": 1, "words": 2, "business": 2, "comment": 2, "accident": 2, "step": 3, "disaster": 3, "violence": 3, "violence_10": 4,
           "violence_50": 5, "key_target": 4, "grave_step": 4, "critical": 5}
@@ -23,6 +26,30 @@ def matches(path=MATCHES):
 def kinds(path=SEVERITY):
     """{"<report>": {"first": a row of the table, "second": another or none}}"""
     return _load(path, lambda key, row: row["first"] in LEVELS and row.get("second") in (None, *LEVELS))
+
+
+def sources(path=SOURCES):
+    """{"<leading report>-<report>": {"p": ..., "verdict": "tells", "other" or "open"}}"""
+    return _load(path, lambda key, row: key.count("-") == 1 and row["verdict"] in ("tells", "other", "open"))
+
+
+def reports(path=REPORTS):
+    """{"<title key>": {"p": ..., "second": ..., "verdict": "keep" or "open"}} for reports that the news filter dropped"""
+    return _load(path, lambda key, row: row["verdict"] in ("keep", "open"))
+
+
+def filter_open(path=REVIEW):
+    """Whether the review of the news filter trial (filter_review.py) lets the readers bring reports back. Until it says yes, no."""
+    try:
+        return json.loads(Path(path).read_text(encoding="utf-8"))["on"] is True
+    except (OSError, ValueError, KeyError, TypeError):
+        return False
+
+
+@lru_cache(maxsize=1)
+def brought_back():
+    """The title keys of dropped reports that both readers want on the wire. Read once in a run."""
+    return frozenset(key for key, row in reports().items() if row["verdict"] == "keep") if filter_open() else frozenset()
 
 
 def in_use(what, path=CHECKS):

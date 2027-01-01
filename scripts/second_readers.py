@@ -51,13 +51,14 @@ def update(path, about, answers, todo, live, ask, limit, job, daily_usd, now, ke
 
 class Readers:
     def __init__(self, key, send=post_json):
-        self.headers, self.send, self.why = {"Authorization": f"Bearer {key}"}, send, Trouble()
+        self.headers, self.send, self.why, self.late = {"Authorization": f"Bearer {key}"}, send, Trouble(), False
         self.deadline = time.monotonic() + float(os.environ.get("AI_BUDGET_SECONDS", "").strip() or SECONDS)
 
     def _ask(self, url, payload, seconds, task, model, tier):
         """The reply, or None. Every billed reply is recorded before anything in it can be wrong."""
         left = self.deadline - time.monotonic()
         if self.why.stop or left < 2:       # what was answered so far is kept, and the rest waits for the next run
+            self.late = True
             return None
         try:
             data = self.send(url, payload, self.headers, timeout=min(seconds, left))

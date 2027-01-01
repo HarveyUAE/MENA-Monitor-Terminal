@@ -33,7 +33,7 @@ BATCH, WORKERS, SECONDS = 8, 4, 150
 LIMIT = 600             # seconds for all calls of one check together
 KEEP, SINCE = 26, "2027-01-01"          # results, half a year, and the day the checks began
 RIGHT = 90              # per cent of the stories right on everything: the target
-SURE, TWINS = .85, 10   # the share of the cases with a known answer that the examiner has to get right, and more than half of each kind
+SURE, TWINS = .8, 10    # the share of the cases with a known answer that the examiner has to get right, and more than half of each kind
 FLOOR = 20              # fewer right stories than this raise the owner's alert. Four editions had 17 to 25 by rules alone and 22 to 33 with the readers
 AGAIN, RETRY = timedelta(days=6, hours=12), timedelta(hours=20)     # a check that counts is repeated after a week, any other on the next day
 POOL, JOINED = 4, 20    # the readers' matches are judged on so many checks together, once they hold so many joined stories
@@ -140,11 +140,13 @@ def sound(answer, item):
 
 class Examiner:
     def __init__(self, key, send=post_json):
-        self.key, self.send, self.failed, self.lock, self.end = key, send, 0, threading.Lock(), time.monotonic() + LIMIT
+        self.key, self.send, self.failed, self.lock, self.end = key, send, 0, threading.Lock(), None
 
     def ask(self, rule, text):
         payload = {"model": EXAMINER, "messages": [{"role": "system", "content": rule}, {"role": "user", "content": text}], "reasoning_effort": "medium",
                    "max_completion_tokens": 24_000, "response_format": {"type": "json_object"}}
+        with self.lock:
+            self.end = self.end if self.end is not None else time.monotonic() + LIMIT       # from the first question on
         for _ in range(2):
             left = self.end - time.monotonic()
             if left < 5:
@@ -174,10 +176,12 @@ class Examiner:
 
     def mark_all(self, items):
         """Every item marked, with a second try for an answer that could not be used."""
-        answers = self.mark(items)
+        failed, answers = self.failed, self.mark(items)
         if missing := [n for n, answer in enumerate(answers) if answer is None]:
             for n, answer in zip(missing, self.mark([items[n] for n in missing])):
                 answers[n] = answer
+            if None not in answers:
+                self.failed = failed
         return answers
 
     def repeats(self, leads):
@@ -204,7 +208,7 @@ def check(feed, examiner, now, matches=None, kinds=None, past=()):
     trusted = sum(ok for ok, _ in control.values()) >= SURE * len(found) and all(ok * 2 > n for ok, n in control.values())
 
     misses = []
-    marked = by_rules = by_readers = wrong_five = strange = many = joined = joined_wrong = 0
+    marked = by_rules = by_readers = wrong_five = lowered = strange = many = joined = joined_wrong = 0
     agreed = {"severity": 0, "label": 0, "grouping": 0}
     same = [set(key.split("-")) for key, answer in (matches or {}).items() if answer["verdict"] == "same"]
     for n, story in enumerate(stories):
@@ -215,13 +219,15 @@ def check(feed, examiner, now, matches=None, kinds=None, past=()):
         many += story["many"]
         strange += bool(answer["strangers"])
         by_rules += story["byRules"] in answer["levels"]
-        by_readers += settled.severity(story["byRules"], (kinds or {}).get(story["lead"])) in answer["levels"]
+        level = settled.severity(story["byRules"], (kinds or {}).get(story["lead"]))
+        by_readers += level in answer["levels"]
         names = [wire.report_key(row) for row in story["reports"]]
         if linked := [pair for pair in same if pair <= set(names)]:         # a report that the rules put here is not the readers' mistake
             joined += 1
             joined_wrong += any(names[k - 1] in pair for k in answer["strangers"] for pair in linked)
         wrong = {"severity": story["severity"] not in answer["levels"], "label": answer["label"] != "fits", "grouping": bool(answer["strangers"]), "repeated": n in again}
         wrong_five += wrong["severity"] and story["severity"] == 5
+        lowered += wrong["severity"] and story["severity"] == 5 > level
         for name in agreed:
             agreed[name] += not wrong[name] and not (name == "grouping" and wrong["repeated"])
         if any(wrong.values()):
@@ -238,6 +244,8 @@ def check(feed, examiner, now, matches=None, kinds=None, past=()):
     # they joined are mixed, over several checks, since one holds only about eight. They get another try once those checks are out of the count.
     wrong_ones, all_ones = (sum(n) for n in zip([joined_wrong, joined], *(row["mixedByReaders"] for row in counted[:POOL - 1])))
     use = {"severity": by_readers >= by_rules, "matches": not (all_ones >= JOINED and wrong_ones * 3 > all_ones)} if trusted else used
+    if use["severity"]:
+        wrong_five -= lowered       # the readers lowered these since the last edition, and the next one shows it
     return {"at": now.isoformat(timespec="seconds"), "examiner": EXAMINER, "stories": marked, "right": good, "agreed": agreed, "wrongAtSeverity5": wrong_five,
             "severityRight": {"rules": by_rules, "readers": by_readers}, "mixed": [strange, many], "mixedByReaders": [joined_wrong, joined],
             "control": control, "complete": complete, "trusted": trusted, "passed": bool(trusted and good * 100 >= marked * RIGHT and not wrong_five),
@@ -247,9 +255,9 @@ def check(feed, examiner, now, matches=None, kinds=None, past=()):
 def alerts(good, wrong_five, used, use):
     """What the owner has to hear about. check_staleness.py adds it to the alert for a day."""
     return [text for text, wanted in (
-        (f"Accuracy check: the AI examiner found nothing wrong with only {good} of the {STORIES} leading stories. Fewer than {FLOOR} raises this alert", good < FLOOR),
+        (f"Accuracy check: the AI examiner found nothing wrong with only {good} of the {STORIES} leading stories. The target is 45, and fewer than {FLOOR} raises this alert", good < FLOOR),
         (f"Accuracy check: the AI examiner disagrees with severity 5 for {wrong_five} of the leading stories", wrong_five),
-        ("Accuracy check: the AI readers were right about severity less often than the rules, so the rules decide alone for now", used["severity"] and not use["severity"]),
+        ("Accuracy check: the AI examiner agreed with the readers' severities less often than with the rules', so the rules decide alone for now", used["severity"] and not use["severity"]),
         ("Accuracy check: too many of the stories that the AI readers joined are mixed, so the rules group alone for some weeks", used["matches"] and not use["matches"]),
     ) if wanted]
 

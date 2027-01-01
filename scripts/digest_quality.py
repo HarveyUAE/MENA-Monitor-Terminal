@@ -135,9 +135,12 @@ HEADLINE_FRAME = re.compile(r"^(?:mideast stocks|markets|exclusive|breaking|upda
                             r"|\s+[-|–—]\s+[^-|–—]{2,40}$", re.I)
 
 
+NUMBER_NAMES = dict(zip("two three four five six seven eight nine ten eleven twelve".split(), map(str, range(2, 13))))
+
+
 @lru_cache(maxsize=1024)
 def _copy_signature(title, summary):
-    head = frozenset(words(HEADLINE_FRAME.sub("", title)))
+    head = frozenset(NUMBER_NAMES.get(w, w) for w in words(HEADLINE_FRAME.sub("", title)))
     lead = words(summary)[:60]
     # A boilerplate or headline-length excerpt must not disable title matching.
     body = frozenset(zip(lead, lead[1:], lead[2:])) if sum(w not in head for w in lead) >= 12 else frozenset()
@@ -155,13 +158,23 @@ def family(row):
     return FAMILIES.get(name, name)
 
 
+SAME_TEXT = 8       # a headline of this many different words is rarely written twice
+
+
+def reworded(left, right):
+    """One agency's headline with a word changed or cut: "Israeli forces kill four in Gaza, including girl" and "Israeli forces kill 4 in
+    Gaza, including 11-year-old girl: civil defense". Two newsrooms that count the dead apart give other numbers."""
+    short, long = sorted((left, right), key=len)
+    return len(short) >= SAME_TEXT and len(short & long) >= .85 * len(short) and not any(w.isdigit() for w in short - long)
+
+
 def copied(a, b):
     """Compare comparable text. A headline alone cannot demonstrate original reporting."""
     left, first, excerpt = a
     right, second, other = b
     if excerpt and excerpt == other:
         return True
-    if first and first == second:
+    if first and first == second or reworded(left, right):
         return True
     if any(x.isdigit() for x in left ^ right):
         return False
@@ -172,7 +185,7 @@ def copied(a, b):
 
 # A report credited only to other coverage cannot independently verify it.
 SECONDARY_CREDIT = re.compile(
-    r"\s[-–—]\s*(?:media )?reports?\s*$|\b(?:according to|citing) (?:a |an |the )?"
+    r"(?:\s[-–—]|:)\s*(?:media )?reports?\s*$|^(?:media )?reports?:\s|, (?:media )?reports? says?$|\b(?:according to|citing) (?:a |an |the )?"
     r"(?:media reports?|news reports?|report (?:by|in))\b", re.I)
 WIRE_REFERENCE = re.compile(
     r"\b(?:according to|citing|told|tells?|(?:witness(?:es)?|officials?|sources?) to) (?:the )?"

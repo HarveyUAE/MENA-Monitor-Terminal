@@ -786,7 +786,19 @@ def _path_denied(url):
         return False
 
 
+FILTER_DOUBTS = {"score", "no_title_anchor", "hard_exclude"}       # the rules that drop reports an analyst may want (docs/FILTER-TRIAL.md)
+DROPPED = []            # what those rules dropped in this run, for settle_filter.py
+
+
 def relevance_decision(title, source="", url="", summary="", label=""):
+    """(keep, reason) by the rules, or "readers" for a report that the rules drop and two AI readers brought back (settled.py)."""
+    keep, reason = relevance_rules(title, source, url, summary, label)
+    if not keep and reason.split("=")[0] in FILTER_DOUBTS and title_key(title) in settled.brought_back():
+        return True, "readers"
+    return keep, reason
+
+
+def relevance_rules(title, source="", url="", summary="", label=""):
     """Return (keep, reason). Rules, in order: generic recap, accident, hard exclusion, URL-path deny, title anchor,
     then a topic score against the source's threshold (3, or 4 for STRICTEST outlets)."""
     base = norm_src((source or "").replace(" (via Google News)", ""))
@@ -1584,6 +1596,8 @@ def collect(now, health, background=None):
                 keep_report, reason = relevance_decision(title, src, it.get("link", ""), desc, lab)
                 if not keep_report:
                     excluded["lowScore" if reason.startswith("score=") else reason] += 1
+                    if reason.split("=")[0] in FILTER_DOUBTS:
+                        DROPPED.append({"title": title, "source": src, "url": it.get("link", ""), "summary": desc, "t": iso(d)})
                     continue
                 tg = report_tag(title, desc)
                 th = classify_theatre(title, desc)
@@ -2438,6 +2452,20 @@ def account_of(row):
     return _speaker(named[1]) if named else ""
 
 
+PARTY_FRAME = re.compile(r"^(?:the )?(?:[\w.-]+['’]s? )?(?:saudi-led )?", re.I)
+
+
+def one_account(rows):
+    """The party that at least half of the counted reports, and two of them, give as the source of the news, though the headline does not
+    name it: "Saudi-led coalition says Houthis targeted Jeddah" and "Coalition: Houthis attack Jeddah station"."""
+    named = defaultdict(list)
+    for row in rows:
+        if who := account_of(row):
+            named[PARTY_FRAME.sub("", who).casefold()].append(who)
+    most = max(named.values(), key=len, default=[])
+    return max(most, key=len) if len(most) >= 2 and len(most) * 2 >= len(rows) else ""
+
+
 def mark_provenance(members, carrying):
     """Pick one auditable representative per supporting family, retaining all reports."""
     eligible = sorted((r for r in carrying if independent_report(r)), key=grade_rank)
@@ -2499,7 +2527,7 @@ def evidence_of(members, lead, newsrooms):
     official = any(news_index.direct_official(m) for m in members)
     reliable = any(str(m.get("grade") or "")[:1] in {"A", "B"} for m in credible
                    if news_index.confirmation_eligible(m))
-    speaker = "" if official else account_of(lead)
+    speaker = "" if official else account_of(lead) or one_account([m for m in members if m.get("evidenceRole") == "counted"])
     def newsroom(row):
         name = (row.get("source") or "").replace(gn, "")
         return row.get("reportingOrigin") or reporting_origin(row.get("source") or "", row.get("summary", "")) or name
@@ -3135,7 +3163,8 @@ def lead_report(members, first=None):
 def headline_kind(row):
     """2: a round-up or live page. 1: a reaction ("Arab Parliament condemns..."). 0: the event itself."""
     title = row.get("title", "")
-    if ROUNDUP_TITLE.search(title) or LIVE_PAGE_TITLE.search(title):
+    # A news podcast lists the day's stories: "NYC Rings in 2027, CA Storms, Trump: 'Nothing Imminent' on Iran".
+    if ROUNDUP_TITLE.search(title) or LIVE_PAGE_TITLE.search(title) or "/news/audio/" in (row.get("url") or ""):
         return 2
     return int(bool(STATEMENT_ONLY.search(title) or claims.reacts(title)))
 
@@ -3197,15 +3226,21 @@ def earlier_tolls(lead, members):
     return [row for n, rows in death_tolls.told(lead, members).items() if n != death_tolls.deaths(lead.get("title")) for row in rows]
 
 
-def mark_roles(lead, members, earlier=()):
+def mark_roles(lead, members, earlier=(), tells=None):
     """Mark each report that does not carry the lead's claim: claimRole "reacts" or "related". Returns the ones that carry it.
-    Reports of one tracked decision (a vote, a rate) carry it whatever their wording, and so do those of the same event's ``earlier`` toll."""
+    Reports of one tracked decision (a vote, a rate) carry it whatever their wording, and so do those of the same event's ``earlier`` toll.
+    ``tells`` holds what two AI readers settled (settle_sources.py)."""
     tracked, earlier = lead.get("development"), {id(row) for row in earlier}
     same = lambda m: tracked and (m.get("development") or {}).get("stage") == tracked["stage"]
     carrying = []
     for m in members:
         m.pop("claimRole", None)
         found = "carries" if m is lead or same(m) or id(m) in earlier else claims.role(lead.get("title", ""), m.get("title", ""))
+        settled_as = ((tells or {}).get(f"{report_key(lead)}-{report_key(m)}") or {}).get("verdict") if m is not lead and not same(m) else None
+        if settled_as == "tells":
+            found = "carries"
+        elif settled_as == "other" and found == "carries":
+            found = "related"
         if found == "carries":
             carrying.append(m)
         else:
@@ -3275,7 +3310,7 @@ def claim_contests(rows, previous_items):
     return contests
 
 
-def build_events(clusters, now, limit=MAX_EVENTS, candidates=(), previous_items=(), kinds=None):
+def build_events(clusters, now, limit=MAX_EVENTS, candidates=(), previous_items=(), kinds=None, tells=None):
     """Top clusters by rank = severity x source diversity x freshness of last development x best grade."""
     gn = " (via Google News)"
     events = []
@@ -3304,7 +3339,7 @@ def build_events(clusters, now, limit=MAX_EVENTS, candidates=(), previous_items=
                 lead = tracked
             profile = lead.get("development")
         # Every report stays in the story, but only those that carry its headline's claim can corroborate it.
-        carrying = mark_roles(lead, members, () if lead is first else earlier_tolls(lead, members))
+        carrying = mark_roles(lead, members, () if lead is first else earlier_tolls(lead, members), tells)
         contest = contests.get(lead.get("url"))
         # A paraphrase outside the templates may win the lead. Do not
         # use a known disputed report to certify that new headline.
@@ -3350,6 +3385,11 @@ def build_events(clusters, now, limit=MAX_EVENTS, candidates=(), previous_items=
             sev = min(sev, 2)
         read = (kinds or {}).get(report_key(lead)) or {}
         by_rules, sev = sev, settled.severity(sev, read)
+        # News goes by the reports of a story that the limit leaves out. Their own level stays the rules': the risk levels count it.
+        for row in members:
+            row.pop("storySeverity", None)
+            if by_rules != sev:
+                row["storySeverity"] = sev
         last = members[-1]["_ts"]
         age_h = max((now - last).total_seconds() / 3600, 0)
         best = min(("ABCDEF".find((m.get("grade") or "C3")[0]) if (m.get("grade") or "C")[0] in "ABCDEF" else 9) for m in carrying)
@@ -3510,7 +3550,7 @@ def build_events(clusters, now, limit=MAX_EVENTS, candidates=(), previous_items=
     return events
 
 
-def enrich(items, now, gaz=None, previous_items=(), dates=None, matches=None, kinds=None):
+def enrich(items, now, gaz=None, previous_items=(), dates=None, matches=None, kinds=None, tells=None):
     """Add countries, entities, severity, sourceType and eventKey to every item, and return the top events[].
     Every field is optional for readers, and nothing already on an item is removed."""
     gaz = gaz or load_gazetteer()
@@ -3536,7 +3576,7 @@ def enrich(items, now, gaz=None, previous_items=(), dates=None, matches=None, ki
     if dates is not None:
         from publisher_dates import mark_undated
         mark_undated([cluster["members"] for cluster in clusters], dates, family)
-    events = build_events(clusters, now, candidates=items, previous_items=previous_items, kinds=kinds)
+    events = build_events(clusters, now, candidates=items, previous_items=previous_items, kinds=kinds, tells=tells)
     for x in items:
         x.pop("_toks", None)
         x.pop("_ts", None)
@@ -3737,6 +3777,8 @@ def refresh_headlines():
         print("enrich failed:", repr(e)[:120], file=sys.stderr)
         items, guard, coverage_status = protect_digest(previous, candidate, healthy, checked, holds, health, failed=True)
         events = [dict(event) for event in previous.get("events", [])] if items else []
+    if os.environ.get("DROPPED_REPORTS"):      # for settle_filter.py, in the same run
+        write_json(Path(os.environ["DROPPED_REPORTS"]), DROPPED)
     healthy = coverage_status["state"] == "fresh"
     deferred = sum(h.get("deferredAt") == iso(now) and h.get("status") == "deferred" for h in health.values())
     # Freshness and provider availability are independent. Report both and

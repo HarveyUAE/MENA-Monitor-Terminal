@@ -95,6 +95,18 @@ def test_the_collector_applies_both_kinds_of_answer():
     assert lead["severity"] > 2 == event["severity"] and event["severityByRules"] == lead["severity"] and event["leadKey"] == f.report_key(row(3, ""))
 
 
+def test_a_story_past_the_events_limit_keeps_its_settled_severity():
+    """The News page goes by the reports of a story that has no event, so a settled "words" came back there as Critical on 1 January."""
+    rows = [row(1, "Iran closes the Strait of Hormuz in AI-made video"), row(2, "Hormuz video: Iran closes the strait in AI-made clip", "AFP")]
+    plain = [dict(r) for r in rows]
+    f.enrich(plain, NOW, matches={key(1, 2): {"verdict": "same", "p": .9}})
+    event, = f.enrich(rows, NOW, matches={key(1, 2): {"verdict": "same", "p": .9}},
+                      kinds={f.report_key(r): {"first": "words", "second": "words"} for r in rows})
+    assert max(r["severity"] for r in plain) >= 4 and not any("storySeverity" in r for r in plain)
+    assert event["severity"] == 2 and [r["storySeverity"] for r in rows] == [2, 2]
+    assert [r["severity"] for r in rows] == [r["severity"] for r in plain], "the risk levels go by each report's own level"
+
+
 def test_words_that_three_newsrooms_report_stay_in_the_news():
     rows = [row(1, "Trump weighs new strikes on Iran", "Reuters", 3), row(2, "Trump is weighing fresh strikes on Iran", "Bloomberg", 4),
             row(3, "US President Trump weighs resuming strikes on Iran", "AP News", 5)]

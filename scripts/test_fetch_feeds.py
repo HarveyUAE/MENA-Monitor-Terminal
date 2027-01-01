@@ -317,6 +317,12 @@ class CardQuality(unittest.TestCase):
         rows.append(self.report(4, "Kuwait says air defences responding to missile and drone attack", 4))
         self.assertIs(F.lead_report(rows), rows[3], "the event leads over reactions to it")
 
+    def test_a_news_podcast_gives_way_to_a_report_of_the_event(self):
+        rows = [dict(self.report(1, "NYC Rings in 2027, CA Storms, Trump: 'Nothing Imminent' on Iran", 1), url="https://www.bloomberg.com/news/audio/2027-01-01/nyc-rings-in-2027", grade="A2"),
+                dict(self.report(2, "Trump says nothing imminent on Iran amid worries of new strikes", 2), grade="B2")]
+        self.assertIs(F.lead_report(rows), rows[1])
+        self.assertIs(F.lead_report(rows[:1]), rows[0], "with nobody else, the podcast still leads")
+
     def test_an_independent_headline_leads_over_a_state_agency_and_an_updates_page(self):
         rows = [dict(self.report(1, "Two violating tankers explode in west Hormuz after mines hit", 1, "Text"), label="state"),
                 self.report(2, "Middle East war: from Kuwait to Hormuz, the latest updates for residents", 2, "Text"),

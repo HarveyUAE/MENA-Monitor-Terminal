@@ -111,6 +111,13 @@ def test_a_wrong_level_5_fails_the_check_and_tells_the_owner(run):
     data["events"][4]["severity"] = 5
     result = run(data)
     assert result["right"] == 49 and not result["passed"] and result["wrongAtSeverity5"] == 1 and "severity 5" in result["alerts"][0]
+    # no alert when the readers have lowered it since the last edition, unless their severities are switched off
+    lowered = {data["events"][4]["leadKey"]: {"first": "step", "second": "step"}}
+    result = run(data, kinds=lowered)
+    assert result["right"] == 49 and result["wrongAtSeverity5"] == 0 and result["alerts"] == []
+    off = run(feed(50) | {"events": [event | {"severity": 5 if n == 4 else 3} for n, event in enumerate(data["events"])]},
+              kinds=lowered | {event["leadKey"]: {"first": "words", "second": "words"} for event in data["events"][5:]})
+    assert off["use"]["severity"] is False and off["wrongAtSeverity5"] == 1 and not off["passed"]
 
 
 def counted(joined=(0, 0), **use):
@@ -186,8 +193,10 @@ def test_the_examiners_replies_are_checked_before_they_count(monkeypatch):
 
 def test_an_unusable_answer_gets_a_second_try_and_time_runs_out(monkeypatch):
     examiner, asked = check.Examiner("key"), []
-    monkeypatch.setattr(examiner, "mark", lambda items: asked.append(list(items)) or [None if item == "b" and len(asked) == 1 else item.upper() for item in items])
-    assert examiner.mark_all(["a", "b", "c"]) == ["A", "B", "C"] and asked[1] == ["b"]
+    monkeypatch.setattr(examiner, "mark", lambda items: asked.append(list(items)) or setattr(examiner, "failed", len(asked) == 1) or [
+        None if item == "b" and len(asked) == 1 else item.upper() for item in items])
+    examiner.failed = 0
+    assert examiner.mark_all(["a", "b", "c"]) == ["A", "B", "C"] and asked[1] == ["b"] and examiner.failed == 0
     late = check.Examiner("key", None)
     late.end = 0
     assert late.repeats([report("One")]) == {} and late.failed == 1
