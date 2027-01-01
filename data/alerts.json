@@ -1,10 +1,79 @@
 {
- "generated": "2027-01-01T23:16:05Z",
+ "generated": "2027-01-01T23:31:20Z",
  "alerts": [
   {
-   "key": "198d857efa",
-   "eventId": "198d857efa",
-   "title": "US, Israel launch fresh strikes on Iran, Axios reporter says",
+   "key": "58031cc906",
+   "eventId": "58031cc906",
+   "title": "Live Updats: US, Israel Launch New Strikes Against Iran",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "IL",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 6,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Bloomberg",
+     "The Jerusalem Post"
+    ],
+    "outlets": 7,
+    "origins": 1,
+    "independentCount": 6,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 6 newsrooms"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2027-01-01T22:04:51Z",
+   "updated": "2027-01-01T23:30:02Z",
+   "url": "https://www.bloomberg.com/news/live-blog/2027-01-01/us-israel-launch-strikes-against-iran"
+  },
+  {
+   "key": "4ac6d2ec55",
+   "eventId": "4ac6d2ec55",
+   "title": "Iran targets Israel in retaliation for renewed attacks",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "IR",
+    "PS",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "State media only",
+    "contestChecked": true,
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2027-01-01T23:29:17Z",
+   "updated": "2027-01-01T23:29:17Z",
+   "url": "https://en.mehrnews.com/news/250526/Iran-targets-Israel-in-retaliation-for-renewed-attacks"
+  },
+  {
+   "key": "aaa999f5e4",
+   "eventId": "aaa999f5e4",
+   "title": "US Launches Missile and Drone Strikes in Iran, Trump Says",
    "theatre": "iran",
    "tag": "Conflict",
    "countries": [
@@ -15,27 +84,129 @@
    "severity": 3,
    "evidence": {
     "status": "attributed",
-    "newsrooms": 3,
+    "newsrooms": 2,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Bloomberg",
-     "Reuters"
+     "The Guardian"
     ],
-    "outlets": 4,
-    "origins": 1,
-    "speaker": "Axios reporter",
-    "independentCount": 3,
+    "outlets": 2,
+    "origins": 0,
+    "speaker": "Trump",
+    "independentCount": 2,
     "provenance": true,
     "contestChecked": true,
-    "label": "Attributed to Axios reporter, not independently confirmed"
+    "label": "Attributed to Trump, not independently confirmed"
    },
    "phase": "developing",
    "reason": "developing",
    "label": "",
-   "first": "2027-01-01T22:48:41Z",
-   "updated": "2027-01-01T23:14:13Z",
-   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOSUZ1d09FUDZCTFVfNzUyaTFoTkZNeWVoQ0Rhd1pjVE1Gc2dLbXBlOWlmb0VwcU9ic254TXkzaWpvTUJHYURNYzF5ZUtSbUlzVnZ0Y0N2bk1kRG5oajJtMlNnUk1xSnFYLTdhc0Y2RVdKMnlVcEhzdXVLdC1yS21DLWRQWEpISkdEZkNrU2w5cGs0eEt3Ym85TTRGa0k3djNVeHlmcnpiUy1rbS1HSXc?oc=5"
+   "first": "2027-01-01T22:49:36Z",
+   "updated": "2027-01-01T23:28:45Z",
+   "url": "https://www.bloomberg.com/news/articles/2027-01-01/us-israel-launch-major-strikes-against-iran-axios"
+  },
+  {
+   "key": "da49ceb33f",
+   "eventId": "da49ceb33f",
+   "title": "Iraq's embassy on alert as strikes hit Iran",
+   "theatre": "iraq",
+   "tag": "Politics",
+   "countries": [
+    "IQ",
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Shafaq News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2027-01-01T23:24:18Z",
+   "updated": "2027-01-01T23:24:18Z",
+   "url": "https://shafaq.com/en/Security/Iraq-s-embassy-on-alert-as-strikes-hit-Iran"
+  },
+  {
+   "key": "06fffe3157",
+   "eventId": "06fffe3157",
+   "title": "Explosions heard in Tehran, Mashhad: Iranian media",
+   "theatre": "iran",
+   "tag": "Other",
+   "countries": [
+    "IR",
+    "IL",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 5,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Guardian",
+     "Arab News"
+    ],
+    "outlets": 6,
+    "origins": 1,
+    "speaker": "Iranian media",
+    "independentCount": 5,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to Iranian media, not independently confirmed"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2027-01-01T22:15:40Z",
+   "updated": "2027-01-01T23:20:20Z",
+   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNZEo2Zm5yRko2MklZQ0lJM19DZzIxeGhhdDd3MzBPUm50WWU2S3llWnk3d0g2SF92bkhuNVpWbHM0WUJlWi1tcDZPOVBtOElHT2lETFhYRFdJTW9MTllHZUJheFRwaThSaEJnYW1aaHhmSnFybTk2RGJfZFo1ZGRMejB3ZXAtaXYxazA2aWRWVW16dUNiSHBMVg?oc=5"
+  },
+  {
+   "key": "0d60487a15",
+   "eventId": "0d60487a15",
+   "title": "Advance Alerts Across the Country: IDF Detected Missile Launch from Iran",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "IR"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Ynetnews"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2027-01-01T23:20:16Z",
+   "updated": "2027-01-01T23:20:16Z",
+   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBUcDJKTUJjTTlNQ3p1ejhhMzE1Zjc5WkhUOGdGa3BKZXpkVkpHODdFVnZ4cW41RnE3N3VWTkplTmctck1PSm5CNnlnajFGODVMb2JpRA?oc=5"
   },
   {
    "key": "5b19dcfa0c",
@@ -47,7 +218,7 @@
     "LY",
     "SY"
    ],
-   "severity": 2,
+   "severity": 3,
    "evidence": {
     "status": "reported",
     "newsrooms": 1,
@@ -71,48 +242,47 @@
    "url": "https://libyareview.com/70699/libyas-prosecution-detains-four-syrians-over-migrant-smuggling-case-in-tripoli/"
   },
   {
-   "key": "06fffe3157",
-   "eventId": "06fffe3157",
-   "title": "US, Israel launch joint airstrikes on Iran as explosions rock Tehran, Mashhad",
-   "theatre": "iran",
-   "tag": "Other",
-   "countries": [
-    "IR",
-    "US",
-    "IL"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 6,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Jerusalem Post",
-     "The Guardian"
-    ],
-    "outlets": 7,
-    "origins": 1,
-    "independentCount": 6,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 6 newsrooms"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2027-01-01T22:15:40Z",
-   "updated": "2027-01-01T23:05:51Z",
-   "url": "https://www.jpost.com/middle-east/iran-news/article-920067"
-  },
-  {
-   "key": "b7e0c267fe",
-   "eventId": "b7e0c267fe",
-   "title": "Reports of strikes in additional Iranian cities",
+   "key": "02a490c7c1",
+   "eventId": "02a490c7c1",
+   "title": "US, Israeli regime launch attacks across Iran (+VIDEO)",
    "theatre": "iran",
    "tag": "Conflict",
    "countries": [
-    "IR"
+    "IL",
+    "IR",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "State media only",
+    "contestChecked": true,
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2027-01-01T22:58:10Z",
+   "updated": "2027-01-01T22:58:10Z",
+   "url": "https://en.mehrnews.com/live/250524/Explosions-heard-in-several-Iranian-cities"
+  },
+  {
+   "key": "9b87e94439",
+   "eventId": "9b87e94439",
+   "title": "Blasts hit across Iran in apparent resumption of US strikes",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "US"
    ],
    "severity": 3,
    "evidence": {
@@ -121,10 +291,10 @@
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Ynetnews"
+     "Reuters"
     ],
     "outlets": 1,
-    "origins": 0,
+    "origins": 1,
     "independentCount": 1,
     "provenance": true,
     "contestChecked": true,
@@ -133,44 +303,9 @@
    "phase": "breaking",
    "reason": "breaking",
    "label": "",
-   "first": "2027-01-01T22:56:38Z",
-   "updated": "2027-01-01T22:56:38Z",
-   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5QMW9jeVhTUThfempkcVFFMkFJLU9fbHVJTlJTd2lJeUxjNHpqNG9CTW9QUVJfQWhvc0phdXpoV2ZxQ2VkMzlZZUd4ZDJBRW5WTkhFVQ?oc=5"
-  },
-  {
-   "key": "0d241df170",
-   "eventId": "3c6364485b",
-   "title": "Burnham Holds Iran Meeting as UK Government Evacuates Diplomats",
-   "theatre": "iran",
-   "tag": "Politics",
-   "countries": [
-    "GB",
-    "IR",
-    "US"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters",
-     "Ynetnews"
-    ],
-    "outlets": 4,
-    "origins": 1,
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 2 newsrooms"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2027-01-01T21:17:38Z",
-   "updated": "2027-01-01T22:46:28Z",
-   "url": "https://www.bloomberg.com/news/articles/2027-01-01/burnham-holds-iran-meeting-as-uk-government-evacuates-diplomats"
+   "first": "2027-01-01T22:45:42Z",
+   "updated": "2027-01-01T22:45:42Z",
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOZV9BSjkwOG1SWG8zZVExRVg0U0N1Mk1TSGN5cGJGREFnWFBWQzlqclNOUFR0YXNQTUVIQWMtYnBSckJ3a2VqOHNaOEFDN0dEb2J6bFIyMUhWclk0NEl0V3p2bDVxNXhseTFqNTRWSkxRUndtaTg5VVlFVFRQc2VzSDlLN0ZPQjhoZHh0c0lTT0dWSVRVQkd4b0xJMmlYREMxZlpIR2d4OXJXNUE?oc=5"
   },
   {
    "key": "e32713d7cd",
@@ -247,7 +382,7 @@
     "IR",
     "US"
    ],
-   "severity": 3,
+   "severity": 2,
    "evidence": {
     "status": "claimed",
     "newsrooms": 1,
@@ -402,40 +537,6 @@
    "url": "https://www.theguardian.com/world/2027/jan/01/israel-gaza-strikes-west-bank"
   },
   {
-   "key": "8fcf2559c8",
-   "eventId": "8fcf2559c8",
-   "title": "US, Israel relaunch war on Iran with large-scale strikes",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "IR",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The New Arab"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2027-01-01T22:04:51Z",
-   "updated": "2027-01-01T22:04:51Z",
-   "url": "https://www.newarab.com/news/us-israel-relaunch-war-iran-large-scale-strikes"
-  },
-  {
    "key": "15bc32adba",
    "eventId": "15bc32adba",
    "title": "Reports of explosions in Syria and drone crash, 'possibly Iranian'",
@@ -531,38 +632,6 @@
    "first": "2027-01-01T21:37:44Z",
    "updated": "2027-01-01T21:37:44Z",
    "url": "https://shafaq.com/en/Security/Fake-Iraqi-Colonel-arrested-in-Kirkuk"
-  },
-  {
-   "key": "432ba13503",
-   "eventId": "432ba13503",
-   "title": "Trump decides to renew airstrikes on Iran with Rubio, Miller backing move – report",
-   "theatre": "iran",
-   "tag": "Politics",
-   "countries": [
-    "IL",
-    "IR",
-    "US"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 0,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "No independent reporting"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2027-01-01T21:19:10Z",
-   "updated": "2027-01-01T21:19:10Z",
-   "url": "https://www.jpost.com/middle-east/iran-news/article-920066"
   },
   {
    "key": "45a404da4f",
@@ -666,43 +735,9 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2027-01-01T18:43:06Z",
+   "first": "2027-01-01T19:01:02Z",
    "updated": "2027-01-01T19:18:10Z",
    "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPZEdoN1o0VzVhVWRNbXg3eHhBQzExbGtqcGZ6bFBCZkRDWmZUNGM2YW9DamdIc0FsMDQ2b0NSUXFtVW0zbmVmZ2tESEE4UjYtVW03YjlrUVp6RFF2QXo3ejhtUy1PVWlhVlZCWVlwVk05THlXS1ViSjlIUm9PQkNTLWFYSXdVRjRyUUkwMVZEMDVHYndsMWFtbHlDUzNEajk4WmZnWU5tNDc1RU1jLU4tdzhnT1J4Qnp6NlVUc19IV0pXTm9YSmww?oc=5"
-  },
-  {
-   "key": "4e8a1440c4",
-   "eventId": "4e8a1440c4",
-   "title": "CENTCOM outlines US naval presence in Middle East as Trump weighs renewed Iran strikes",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Jerusalem Post",
-     "Shafaq News"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 2 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2027-01-01T14:41:16Z",
-   "updated": "2027-01-01T16:09:31Z",
-   "url": "https://www.jpost.com/middle-east/article-920054"
   },
   {
    "key": "d1777d7506",
@@ -806,7 +841,7 @@
    "url": "https://www.aljazeera.com/video/newsfeed/2027/1/1/new-year-attacks-kill-seven-relatives-of-al-jazeera-reporter-in-gaza?traffic_source=rss"
   },
   {
-   "key": "da6aadf8d6",
+   "key": "5b275d7e67",
    "eventId": "985f43f9bd",
    "title": "Iran reports supertanker explosions near Hormuz",
    "theatre": "hormuz",
@@ -824,7 +859,7 @@
      "Shafaq News",
      "The Peninsula"
     ],
-    "outlets": 3,
+    "outlets": 2,
     "origins": 0,
     "speaker": "Iran",
     "independentCount": 2,
@@ -835,7 +870,7 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2027-01-01T10:19:31Z",
+   "first": "2027-01-01T12:18:15Z",
    "updated": "2027-01-01T12:45:08Z",
    "url": "https://shafaq.com/en/World/Iran-reports-supertanker-explosions-near-Hormuz"
   },
@@ -1006,39 +1041,6 @@
    "first": "2026-12-30T09:00:18Z",
    "updated": "2026-12-30T09:00:18Z",
    "url": "https://www.ukmto.org/recent-incidents?incident=925fe33c-41ff-46c9-b8c1-16503faf7006"
-  },
-  {
-   "key": "2552cd61ac",
-   "eventId": "2552cd61ac",
-   "title": "UKMTO #280 · Attack · Southern Red Sea",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "GB",
-    "SA"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 0,
-    "partisanOnly": false,
-    "official": true,
-    "confirmers": [
-     "UKMTO"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Official record"
-   },
-   "phase": "sustained",
-   "reason": "material",
-   "label": "GCC security",
-   "first": "2026-12-30T03:32:29Z",
-   "updated": "2026-12-30T03:32:29Z",
-   "url": "https://www.ukmto.org/recent-incidents?incident=da30f879-b416-421c-9d91-7b6b1043a2f4"
   }
  ]
 }
