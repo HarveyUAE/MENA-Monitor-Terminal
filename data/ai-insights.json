@@ -1,94 +1,80 @@
 {
  "version": 1,
- "generatedAt": "2027-01-01T08:30:38Z",
- "expiresAt": "2027-01-01T11:30:38Z",
+ "generatedAt": "2027-01-01T10:30:34Z",
+ "expiresAt": "2027-01-01T13:30:34Z",
  "model": "openai/gpt-6-luna",
  "cards": {
   "watch": {
-   "headline": "Iran outreach tests whether escalation can be contained",
+   "headline": "Iran’s regional meeting faces a test from rising security pressure",
    "what": {
-    "text": "Rudaw reports Iran confirmed a visit by five regional foreign ministers amid efforts to revive US talks; The National says Trump called renewed strikes not imminent.",
+    "text": "Kurdistan24 says Iran will host regional foreign ministers next week amid renewed US strike concerns; Shafaq News reports Washington renewed calls to dismantle Iraqi militias.",
     "refs": [
-     2,
+     1,
      0
     ]
    },
    "why": {
-    "text": "If regional outreach gains traction, it could offer a channel to reduce the risk of escalation, though uncertainty over US policy would remain.",
+    "text": "If the meeting engages regional security concerns, it could offer a channel to contain escalation; US pressure on Iraqi militias may complicate that diplomacy.",
     "refs": [
-     2,
+     1,
      0
     ]
    },
    "watch": {
-    "text": "IRNA says Tehran is to host a ministerial meeting of six regional states; any meeting statement or reported progress on US talks would test whether outreach advances.",
+    "text": "The meeting’s attendance, agenda or any joint statement would test whether it addresses the security pressures; Kurdistan24 reports it is expected next week.",
     "refs": [
-     1,
-     2
+     1
     ]
    }
   },
   "markets": {
-   "headline": "Hormuz tanker attack keeps energy-shipping exposure in focus",
+   "headline": "Hormuz mine report raises a shipping-risk question for energy markets",
    "what": {
-    "text": "Anadolu Agency reports two Indian seafarers missing after a tanker was attacked near the Strait of Hormuz; The National says Brent posted its biggest annual gain in five years as Iran looms over 2027.",
+    "text": "Anadolu reports Iran said two oil tankers caught fire after striking a Hormuz mine; Mehr reports oil prices rose 7% on 2027’s first day.",
     "refs": [
-     4,
-     3
+     3,
+     2
     ]
    },
    "why": {
-    "text": "If tanker incidents or warnings persist, shipping disruption could add to energy-transport risk and keep market attention on regional tensions.",
+    "text": "If the mine account is corroborated and shipping is disrupted, tanker risk could add pressure to energy costs; the reported price rise alone does not show the cause.",
     "refs": [
-     4,
-     3
+     3,
+     2
     ]
    },
    "watch": {
-    "text": "Further tanker incident reports or maritime warnings near Hormuz would test whether the exposure persists; Gulf News reported a UK warning after an explosion off Oman.",
+    "text": "Any follow-up from Iranian authorities on the mine claim would test whether the tanker account is being substantiated; Anadolu attributes the claim to Iran.",
     "refs": [
-     5,
-     4
+     3
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://www.thenationalnews.com/news/mena/2027/01/01/nothing-imminent-trump-coy-about-renewed-strikes-on-misbehaving-iran/",
-   "title": "'Nothing imminent': Trump coy about renewed strikes on 'misbehaving' Iran",
-   "publisher": "The National",
-   "publishedAt": "2027-01-01T07:52:16Z"
+   "url": "https://shafaq.com/en/Iraq/US-renews-calls-to-dismantle-terrorist-militias-in-Iraq",
+   "title": "US renews calls to dismantle \"terrorist militias\" in Iraq",
+   "publisher": "Shafaq News",
+   "publishedAt": "2027-01-01T09:50:20Z"
   },
   {
-   "url": "https://en.irna.ir/news/86365059/Tehran-to-host-ministerial-meeting-of-six-regional-states-FM",
-   "title": "Tehran to host ministerial meeting of six regional states: FM spokesperson",
-   "publisher": "IRNA",
-   "publishedAt": "2027-01-01T07:47:26Z"
+   "url": "https://www.kurdistan24.net/en/story/964296/iran-to-host-regional-foreign-ministers-meeting-next-week-amid-renewed-us-strike-concerns",
+   "title": "Iran to Host Regional Foreign Ministers’ Meeting Next Week Amid Renewed US Strike Concerns",
+   "publisher": "Kurdistan24",
+   "publishedAt": "2027-01-01T09:40:00Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9ZTTVFZVByLW9BMWttdUZaQlZvWEN4N2FxTDdWN3NabkhuRDhxbmxzYmRUZ1AzSno2NGlfRzBxOVEzbzV1UklvN0NqVmhMOHFPOHhoeTltYnRJMGxrMkF2c05zQQ?oc=5",
-   "title": "Iran confirms visit by five regional foreign ministers amid push to revive US talks",
-   "publisher": "Rudaw (via Google News)",
-   "publishedAt": "2027-01-01T07:41:11Z"
+   "url": "https://en.mehrnews.com/news/250515/Oil-prices-rise-7-on-the-first-day-of-2027",
+   "title": "Oil prices rise 7% on the first day of 2027",
+   "publisher": "Mehr News",
+   "publishedAt": "2027-01-01T09:24:20Z"
   },
   {
-   "url": "https://www.thenationalnews.com/business/energy/2027/01/01/brent-posts-biggest-annual-gain-in-five-years-as-iran-looms-over-2027/",
-   "title": "Brent posts biggest annual gain in five years as Iran looms over 2027",
-   "publisher": "The National",
-   "publishedAt": "2027-01-01T07:17:50Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPd3IyMmdnX2NkTmJDVl84dXMyTzNteHR6U1JDTUhzYzNkVFpXOTR3VElSSDdTQWxMb3BrOE9VeDFYdTBTNlJlQV9QRUZaSXNuVlBPV1UwR1NrVWpMd3ZJZ3J2V0ViQXpzci1PWXFUcFk4SkFSVnRYNzU5UmpyWmF5cnI4S0xSVFIyTC1Bai12ZG9GRjhKd3pyNkZPY0k0V29sUkZlcnJqZ21hZzFpZzkxTFUwUkZsclYyeVFCd0VWQVdESXhLQ3NkSFp0MTM?oc=5",
-   "title": "2 Indian seafarers missing after Liberia-flagged tanker attacked near Strait of Hormuz",
-   "publisher": "Anadolu Agency (via Google News)",
-   "publishedAt": "2027-01-01T05:20:51Z"
-  },
-  {
-   "url": "https://gulfnews.com/world/gulf/oman/tanker-reports-explosion-off-oman-as-uk-issues-maritime-warning-near-strait-of-hormuz-1.500802186",
-   "title": "Tanker reports explosion off Oman as UK issues maritime warning near Strait of Hormuz",
-   "publisher": "Gulf News",
-   "publishedAt": "2027-01-01T03:25:18Z"
+   "url": "https://www.aa.com.tr/en/middle-east/iran-says-2-oil-tankers-caught-fire-after-striking-naval-mine-in-strait-of-hormuz/4177853",
+   "title": "Iran says 2 oil tankers caught fire after striking naval mine in Strait of Hormuz",
+   "publisher": "Anadolu Agency",
+   "publishedAt": "2027-01-01T09:22:41Z"
   }
  ]
 }
