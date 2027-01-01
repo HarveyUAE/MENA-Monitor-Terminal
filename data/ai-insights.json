@@ -1,87 +1,87 @@
 {
  "version": 1,
- "generatedAt": "2027-01-01T14:30:50Z",
- "expiresAt": "2027-01-01T17:30:50Z",
+ "generatedAt": "2027-01-01T16:31:46Z",
+ "expiresAt": "2027-01-01T19:31:46Z",
  "model": "openai/gpt-6-luna",
  "cards": {
   "watch": {
-   "headline": "Iran-Egypt contacts put regional diplomacy in focus",
+   "headline": "Iran strike talk and Lebanon peacekeeper drawdown",
    "what": {
-    "text": "IRNA reported that Egypt’s foreign minister would visit Tehran to discuss bilateral ties and regional issues; Arab News reported Israeli strikes in Gaza.",
+    "text": "Bloomberg says Trump is weighing Iran strikes; separately, Anadolu reports the UN peacekeeping force in southern Lebanon has begun a troop drawdown and withdrawal.",
     "refs": [
      0,
-     1
+     3
     ]
    },
    "why": {
-    "text": "If the Tehran discussions include Gaza, they could offer a channel for regional coordination; without a public agenda, their practical effect is unclear.",
+    "text": "If strike talk sharpens while the drawdown proceeds, regional crisis management could face added pressure; the reports do not establish a link.",
     "refs": [
      0,
-     1
+     3
     ]
    },
    "watch": {
-    "text": "An agenda or readout from the foreign minister’s Tehran visit would show whether Gaza or wider de-escalation was discussed.",
+    "text": "Whether the security talks Iran says it will host with five regional foreign ministers take place would test whether a diplomatic channel is active.",
     "refs": [
-     0
+     1
     ]
    }
   },
   "markets": {
-   "headline": "Hormuz shipping reports keep trade disruption in view",
+   "headline": "Hormuz traffic and tanker incident keep shipping disruption in focus",
    "what": {
-    "text": "IRNA reported explosions involving two supertankers east of Hormuz; Gulf News said shipping traffic through the strait remained below pre-conflict levels.",
+    "text": "Gulf News says Hormuz traffic remains 75% below pre-conflict levels; separately, Yemen Online reports a tanker explosion off Sohar, citing a British authority.",
     "refs": [
-     3,
+     4,
      2
     ]
    },
    "why": {
-    "text": "If the reported incidents deter further transits, energy cargo movements and shipping risk could remain constrained; the reports do not establish a lasting supply impact.",
+    "text": "If reduced Hormuz traffic and further vessel incidents persist, shipping disruption could complicate delivery schedules and raise trade costs.",
     "refs": [
-     3,
+     4,
      2
     ]
    },
    "watch": {
-    "text": "Further UKMTO incident notices and Gulf News updates on Hormuz traffic would test whether disruption is continuing.",
+    "text": "Any further British-authority incident notices and subsequent Hormuz traffic reports would test whether the shipping disruption is persisting.",
     "refs": [
-     4,
-     2
+     2,
+     4
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://en.irna.ir/news/86365314/Egyptian-FM-to-visit-Tehran-to-discuss-bilateral-ties-regional",
-   "title": "Egyptian FM to visit Tehran to discuss bilateral ties, regional issues",
-   "publisher": "IRNA",
-   "publishedAt": "2027-01-01T13:52:07Z"
+   "url": "https://www.bloomberg.com/news/audio/2027-01-01/intel-agencies-brief-congress-on-cuba-trump-weighs-iran-strikes",
+   "title": "Intel Agencies Brief Congress on Cuba, Trump Weighs Iran Strikes",
+   "publisher": "Bloomberg",
+   "publishedAt": "2027-01-01T16:13:49Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPZ3ByYnRZQ0lHYVptMGdIWDFQRHZkWnFLYnpXc1V5VnNnZl9PWEM0WlVfdlJ1eHlDN2F4Qmp5SENJZmlSUC1EZ1V1cW1yV2lITVpoYzB3OHozUzlpUzZXdVFBNDhEUDhYU2JOcEVDaDdOWFFsNlU3eDlaY0xFcWktMTFXazQ4dlozVzR4cjFHQk9KbGVVdV9qTXZxVUtQXzhsRk1BbVBvNUFWbXFmOWhHN3VMRE05U0hRZ0tJ?oc=5",
-   "title": "Israeli strikes kill at least 18 in Gaza, highest daily toll under Eisenkot",
-   "publisher": "Arab News (via Google News)",
-   "publishedAt": "2027-01-01T13:41:36Z"
+   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1VdEpieXBTcVlsN2dxSkNoNlRrV2hOUWl5WUxQVWdqR2JoZ0puN2d4dGlSWFJPNzFlYWV0QlpaUW1qcWU5ZWVpRGF4d2ZuZExVNEI5YWw4eDNtcTUtQTBpLWUzN0FWYjNhZHpzUVppV3A4UXRQT3c?oc=5",
+   "title": "Iran Says It Will Host Five Regional Foreign Ministers for Security Talks",
+   "publisher": "The Defense Post (via Google News)",
+   "publishedAt": "2027-01-01T16:04:18Z"
+  },
+  {
+   "url": "https://yemenonline.info/gulf-news/15121",
+   "title": "British Authority: Tanker Reports Explosion off Sohar, Oman",
+   "publisher": "Yemen Online",
+   "publishedAt": "2027-01-01T15:54:31Z"
+  },
+  {
+   "url": "https://www.aa.com.tr/en/middle-east/un-peacekeeping-force-in-southern-lebanon-begins-troop-drawdown-withdrawal-/4178175",
+   "title": "UN peacekeeping force in southern Lebanon begins troop drawdown, withdrawal",
+   "publisher": "Anadolu Agency",
+   "publishedAt": "2027-01-01T15:47:41Z"
   },
   {
    "url": "https://gulfnews.com/world/mena/strait-of-hormuz-shipping-traffic-remains-75-below-pre-conflict-levels-1.500802656",
    "title": "Strait of Hormuz shipping traffic remains 75% below pre-conflict levels",
    "publisher": "Gulf News",
    "publishedAt": "2027-01-01T13:17:16Z"
-  },
-  {
-   "url": "https://en.irna.ir/news/86365279/Two-supertankers-explode-east-of-the-Hormuz-Strait-north-of",
-   "title": "Two supertankers explode east of the Hormuz Strait, north of Ghanam Island",
-   "publisher": "IRNA",
-   "publishedAt": "2027-01-01T12:29:52Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNSG5nMHRzR2lBcE80eEhRemJsOC00OWhSRmVKNXVmTFZJN012ZEo3SENZbUdYSW52UFZCejE5anJ1WUE5QzZjbkVMdzhKamxSQXdJUVZ0TjczRVIyX0JTMUlncHl0SjhsWVhTSTdibno2eXoxckVSckx5cVBSTDJqWDhKZl9HblBkTjBXS1JVMDhoVlhTVXhjN0lubjJFYW5QQ2NwaUxB?oc=5",
-   "title": "Projectile Causes Explosion on Tanker off Oman’s Sohar, UKMTO Says",
-   "publisher": "The Defense Post (via Google News)",
-   "publishedAt": "2027-01-01T11:35:02Z"
   }
  ]
 }
