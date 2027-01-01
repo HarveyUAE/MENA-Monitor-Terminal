@@ -371,7 +371,7 @@ def strait_floor(state, snapshot):
     return max(chokepoint_floor("hormuz", snapshot) - 1, 0) if state in MEMBERS["gulf"] else 0
 
 
-QUIET = "No material incident on its soil in this week's reports."
+QUIET = "No material incident on its soil or off its coast in this week's reports."
 KEPT = "Kept from the last review that rated it."   # the newest review gave no answer, so nothing is said of this week's reports
 
 

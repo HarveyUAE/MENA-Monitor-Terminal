@@ -40,5 +40,6 @@ test('of two equally relevant dates, Coming up takes the one on the Gulf first',
 test('reasonText says how a level was set in plain words and leaves unknown notes alone', () => {
   assert.equal(pure.reasonText(['held at 5: criterion last met 2026-12-26, hold until 2026-12-31']), 'Stays at 5 until at least 31 Dec. The last event this serious was on 26 Dec.');
   assert.equal(pure.reasonText(['highest of its countries: SA, KW', 'criterion 4 met']), "Set by its highest country: Saudi Arabia, Kuwait. This week's reports meet level 4.");
+  assert.equal(pure.reasonText(['criterion 4 met', 'second reading: 5 not confirmed']), "This week's reports meet level 4. A second reading of the reports did not support level 5.");
   assert.equal(pure.reasonText(['A new note']), 'A new note');
 });
