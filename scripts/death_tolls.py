@@ -20,7 +20,7 @@ _OTHER_COUNT = re.compile(rf";|\band other (?:\w+ )?news\b|\b(?:latest|live)\s*:
                           r"|\b(?:dead|killed)(?: or | and | & |/)(?:injured|wounded|hurt)\b|\b(?:dead|killed), (?:injured|wounded|hurt)(?= (?:in|after|as|by|from|when)\b|$)", re.I)
 _ATTACK = r"(?:air ?strike|strike|attack|raid|bombing|shelling|blast|explosion)"
 _ONE = re.compile(rf"\b(?:{_ATTACK}|hits?)\b", re.I)
-_TOLL = re.compile(r"\bdeath toll\b", re.I)
+_NAMED = re.compile(rf"\b(?:{_ATTACK}|hits?|missiles?|drones?|rockets?|gunm[ae]n|shooting|death toll)\b", re.I)
 _MANY = re.compile(rf"\b(?:across|throughout|{_ATTACK}s)\b", re.I)
 _AGAIN = re.compile(rf"\b(?:another|new|fresh|separate|latest|further|renewed) (?:[\w-]+ ){{0,2}}{_ATTACK}", re.I)
 # A headline about the dead and not about the attack: "strike that killed 19", "mourners bury 19".
@@ -94,6 +94,7 @@ def newest(lead, members, standing, newsrooms, leads=lambda row: True):
         later = {outlet(row) for m, rows in counts.items() if m * OUTVOTED < n for row in rows if row["_ts"] > counts[n][-1]["_ts"]}
         return len(later) > max(1, len(outlets(counts[n])))
 
+    attack = any(_NAMED.search(row["title"]) for row in [lead, *counts.get(ours, [])])
     later, grown = {}, [(ours, lead["_ts"])]  # a toll grows step by step: the counts that fit, and when each was first given
     for n, every in sorted(counts.items()):
         rows = [row for row in every if row["_ts"] > lead["_ts"] and leads(row) and not _AFTER.search(row["title"])
@@ -101,10 +102,11 @@ def newest(lead, members, standing, newsrooms, leads=lambda row: True):
         if not rows or n == ours or not supported(every, lead, standing, newsrooms) or outvoted(n):
             continue
         if n > ours:
-            near = [row for m, same in counts.items() if m < OUTVOTED * n and n < OUTVOTED * m for row in same]
-            # Beside one attack, "Israel kills 21 in Gaza" may be the whole day's dead: one of the two must name an attack or its toll.
-            named = not _ONE.search(lead["title"]) or any(_ONE.search(row["title"]) or _TOLL.search(row["title"]) for row in near)
-            fits = n <= LEAP * max(m for m, first in grown if first < rows[0]["_ts"]) or named and newsrooms(near) > 1
+            # "30 killed" backs "at least 12 killed". Beside one attack, "Israel kills 31 in Gaza" may be the whole day's dead, so a much
+            # higher count needs a report that names an attack or its toll.
+            backed = [row for m, same in counts.items() if n < OUTVOTED * m for row in same]
+            named = n <= OUTVOTED * ours or not attack or any(_NAMED.search(row["title"]) for row in backed)
+            fits = named and (n <= LEAP * max(m for m, first in grown if first < rows[0]["_ts"]) or newsrooms(backed) > 1)
             grown += [(n, rows[0]["_ts"])] if fits else []
         else:
             fits = ours not in counts and (len(outlets(every)) > 1 or any(news_index.CORRECTION.search(row["title"]) for row in rows))

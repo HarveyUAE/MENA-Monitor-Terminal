@@ -128,6 +128,17 @@ def test_a_leap_needs_only_one_of_its_newsrooms_to_name_the_attack():
     assert "18" in event["title"]
 
 
+def test_one_report_of_a_days_dead_does_not_raise_the_toll_of_one_strike():
+    strike = "Israeli airstrike kills 15 in Gaza City"
+    event, _ = story(b3(0, "Reuters", strike), b3(1, "AFP", strike), b3(4, "Al Jazeera", "Israel kills 31 in Gaza"))
+    assert "15" in event["title"]
+
+
+def test_a_higher_count_backs_a_lower_one():
+    event, _ = story(b3(0, "AFP", STRIKE.format(3)), b3(2, "Al Jazeera", STRIKE.format(12)), b3(4, "Reuters", STRIKE.format(30)))
+    assert "30" in event["title"]
+
+
 def test_a_toll_may_grow_step_by_step():
     event, _ = story(*(b3(hour, source, STRIKE.format(n)) for hour, source, n in ((0, "Haaretz", 3), (2, "Al-Monitor", 8), (4, "Reuters", 15), (8, "AFP", 28))))
     assert "28" in event["title"]
