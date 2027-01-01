@@ -1,6 +1,38 @@
 {
- "generated": "2027-01-01T12:16:32Z",
+ "generated": "2027-01-01T12:30:22Z",
  "alerts": [
+  {
+   "key": "eb01d1484d",
+   "eventId": "eb01d1484d",
+   "title": "Lebanese army says 24 security personnel injured during protests in Beirut",
+   "theatre": "lebanon",
+   "tag": "Politics",
+   "countries": [
+    "LB"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "Lebanese army",
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "State media only",
+    "contestChecked": true,
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2027-01-01T12:24:49Z",
+   "updated": "2027-01-01T12:24:49Z",
+   "url": "https://www.aa.com.tr/en/middle-east/lebanese-army-says-24-security-personnel-injured-during-protests-in-beirut/4178020"
+  },
   {
    "key": "2dd874e56a",
    "eventId": "2dd874e56a",
@@ -664,9 +696,9 @@
    "url": "https://www.haaretz.com/middle-east-news/iran/2027-01-01/ty-article/.premium/iran-linked-hackers-publish-footage-claimed-to-be-from-idf-drone-workshop/000001a2-d08d-d304-a5e7-f9efd7bc0000"
   },
   {
-   "key": "6970dee53a",
-   "eventId": "6970dee53a",
-   "title": "Israeli attacks in Gaza kill 15, including two children",
+   "key": "a7df3a1300",
+   "eventId": "a7df3a1300",
+   "title": "Israeli strikes kill nine in Gaza, Palestinian health officials say",
    "theatre": "levant",
    "tag": "Conflict",
    "countries": [
@@ -675,27 +707,28 @@
    ],
    "severity": 4,
    "evidence": {
-    "status": "confirmed",
-    "newsrooms": 11,
+    "status": "attributed",
+    "newsrooms": 7,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Al Jazeera English",
-     "Reuters"
+     "Reuters",
+     "The National"
     ],
-    "outlets": 14,
+    "outlets": 9,
     "origins": 2,
-    "independentCount": 11,
+    "speaker": "Palestinian health officials",
+    "independentCount": 7,
     "provenance": true,
     "contestChecked": true,
-    "label": "Corroborated by 11 newsrooms"
+    "label": "Attributed to Palestinian health officials, not independently confirmed"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2027-01-01T07:05:50Z",
+   "first": "2027-01-01T07:34:53Z",
    "updated": "2027-01-01T11:03:29Z",
-   "url": "https://www.aljazeera.com/news/2027/1/1/israeli-attacks-in-gaza-kill-13-including-two-children?traffic_source=rss"
+   "url": "https://www.al-monitor.com/originals/2027/01/israeli-strikes-kill-nine-gaza-palestinian-health-officials-say"
   },
   {
    "key": "6cad5d44d5",
@@ -727,71 +760,6 @@
    "first": "2027-01-01T10:41:08Z",
    "updated": "2027-01-01T10:41:08Z",
    "url": "https://www.iranintl.com/en/202701018922"
-  },
-  {
-   "key": "33f1b3ade2",
-   "eventId": "33f1b3ade2",
-   "title": "Deadly attacks, deadlocked talks, a defiant regime: Why Trump is considering new strikes on Iran",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "IR",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Egypt Independent"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2027-01-01T10:27:33Z",
-   "updated": "2027-01-01T10:27:33Z",
-   "url": "https://www.egyptindependent.com/deadly-attacks-deadlocked-talks-a-defiant-regime-why-trump-is-considering-new-strikes-on-iran/"
-  },
-  {
-   "key": "91d13ef020",
-   "eventId": "985f43f9bd",
-   "title": "Six more violating tankers suffer explosions, catch fire in Strait of Hormuz",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 3,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "State media only",
-    "contestChecked": true,
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-31T20:27:15Z",
-   "updated": "2027-01-01T10:19:31Z",
-   "url": "https://en.irna.ir/news/86364921/Six-more-violating-tankers-suffer-explosions-catch-fire-in-Strait"
   },
   {
    "key": "53fbe57cad",
@@ -861,6 +829,43 @@
    "first": "2026-12-31T20:18:14Z",
    "updated": "2027-01-01T09:21:00Z",
    "url": "https://www.bloomberg.com/news/audio/2027-01-01/us-to-boost-canada-auto-tariffs-trump-nothing-imminent-on-iran"
+  },
+  {
+   "key": "80027ffcf2",
+   "eventId": "6970dee53a",
+   "title": "Israeli attacks in Gaza kill 15, including two children",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 4,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Al Jazeera English",
+     "Haaretz"
+    ],
+    "outlets": 4,
+    "origins": 0,
+    "independentCount": 4,
+    "provenance": true,
+    "unverifiedFigures": [
+     "deaths"
+    ],
+    "contestChecked": true,
+    "label": "Reported incident · figures not corroborated"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2027-01-01T07:47:06Z",
+   "updated": "2027-01-01T09:15:03Z",
+   "url": "https://www.aljazeera.com/news/2027/1/1/israeli-attacks-in-gaza-kill-13-including-two-children?traffic_source=rss"
   },
   {
    "key": "2e7a6aece7",
