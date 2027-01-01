@@ -1,80 +1,80 @@
 {
  "version": 1,
- "generatedAt": "2027-01-01T10:30:34Z",
- "expiresAt": "2027-01-01T13:30:34Z",
+ "generatedAt": "2027-01-01T12:30:35Z",
+ "expiresAt": "2027-01-01T15:30:35Z",
  "model": "openai/gpt-6-luna",
  "cards": {
   "watch": {
-   "headline": "Iran’s regional meeting faces a test from rising security pressure",
+   "headline": "Gaza strikes test regional de-escalation efforts",
    "what": {
-    "text": "Kurdistan24 says Iran will host regional foreign ministers next week amid renewed US strike concerns; Shafaq News reports Washington renewed calls to dismantle Iraqi militias.",
+    "text": "France 24 reported 14 killed in Israeli strikes on Gaza; Jordan News said Jordanian and Syrian foreign ministers discussed regional de-escalation.",
     "refs": [
-     1,
-     0
+     0,
+     2
     ]
    },
    "why": {
-    "text": "If the meeting engages regional security concerns, it could offer a channel to contain escalation; US pressure on Iraqi militias may complicate that diplomacy.",
+    "text": "If strikes continue, they could complicate efforts to sustain regional de-escalation discussions.",
     "refs": [
-     1,
-     0
+     0,
+     2
     ]
    },
    "watch": {
-    "text": "The meeting’s attendance, agenda or any joint statement would test whether it addresses the security pressures; Kurdistan24 reports it is expected next week.",
+    "text": "Watch for a further public diplomatic statement or step from Jordan or Syria that indicates whether those discussions continue.",
     "refs": [
-     1
+     2
     ]
    }
   },
   "markets": {
-   "headline": "Hormuz mine report raises a shipping-risk question for energy markets",
+   "headline": "Tanker blast off Oman keeps shipping risks in focus",
    "what": {
-    "text": "Anadolu reports Iran said two oil tankers caught fire after striking a Hormuz mine; Mehr reports oil prices rose 7% on 2027’s first day.",
+    "text": "The Defense Post reported that UKMTO said a projectile caused an explosion on a tanker off Sohar; The National said India’s Dubai consulate was focused on sailors’ safety after a Hormuz tanker attack.",
     "refs": [
-     3,
-     2
+     1,
+     3
     ]
    },
    "why": {
-    "text": "If the mine account is corroborated and shipping is disrupted, tanker risk could add pressure to energy costs; the reported price rise alone does not show the cause.",
+    "text": "If further incidents heighten concern for crews, operators could face pressure to take extra safety measures, potentially affecting shipping and trade.",
     "refs": [
-     3,
-     2
+     1,
+     3
     ]
    },
    "watch": {
-    "text": "Any follow-up from Iranian authorities on the mine claim would test whether the tanker account is being substantiated; Anadolu attributes the claim to Iran.",
+    "text": "Watch for the next UKMTO notice on shipping incidents off Oman or in nearby waters to test whether the reported risk persists.",
     "refs": [
-     3
+     1
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://shafaq.com/en/Iraq/US-renews-calls-to-dismantle-terrorist-militias-in-Iraq",
-   "title": "US renews calls to dismantle \"terrorist militias\" in Iraq",
-   "publisher": "Shafaq News",
-   "publishedAt": "2027-01-01T09:50:20Z"
+   "url": "https://www.france24.com/en/14-killed-in-israeli-strikes-on-gaza",
+   "title": "14 killed in Israeli strikes on Gaza",
+   "publisher": "France 24",
+   "publishedAt": "2027-01-01T11:43:12Z"
   },
   {
-   "url": "https://www.kurdistan24.net/en/story/964296/iran-to-host-regional-foreign-ministers-meeting-next-week-amid-renewed-us-strike-concerns",
-   "title": "Iran to Host Regional Foreign Ministers’ Meeting Next Week Amid Renewed US Strike Concerns",
-   "publisher": "Kurdistan24",
-   "publishedAt": "2027-01-01T09:40:00Z"
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNSG5nMHRzR2lBcE80eEhRemJsOC00OWhSRmVKNXVmTFZJN012ZEo3SENZbUdYSW52UFZCejE5anJ1WUE5QzZjbkVMdzhKamxSQXdJUVZ0TjczRVIyX0JTMUlncHl0SjhsWVhTSTdibno2eXoxckVSckx5cVBSTDJqWDhKZl9HblBkTjBXS1JVMDhoVlhTVXhjN0lubjJFYW5QQ2NwaUxB?oc=5",
+   "title": "Projectile Causes Explosion on Tanker off Oman’s Sohar, UKMTO Says",
+   "publisher": "The Defense Post (via Google News)",
+   "publishedAt": "2027-01-01T11:35:02Z"
   },
   {
-   "url": "https://en.mehrnews.com/news/250515/Oil-prices-rise-7-on-the-first-day-of-2027",
-   "title": "Oil prices rise 7% on the first day of 2027",
-   "publisher": "Mehr News",
-   "publishedAt": "2027-01-01T09:24:20Z"
+   "url": "https://www.jordannews.jo/Section-109/News/Jordanian-and-Syrian-Foreign-Ministers-Discuss-Regional-De-escalation-60701",
+   "title": "Jordanian and Syrian Foreign Ministers Discuss Regional De-escalation",
+   "publisher": "Jordan News",
+   "publishedAt": "2027-01-01T11:25:47Z"
   },
   {
-   "url": "https://www.aa.com.tr/en/middle-east/iran-says-2-oil-tankers-caught-fire-after-striking-naval-mine-in-strait-of-hormuz/4177853",
-   "title": "Iran says 2 oil tankers caught fire after striking naval mine in Strait of Hormuz",
-   "publisher": "Anadolu Agency",
-   "publishedAt": "2027-01-01T09:22:41Z"
+   "url": "https://www.thenationalnews.com/news/uae/2027/01/01/indian-consulate-in-dubai-focuses-on-safety-of-sailors-after-tanker-attack-in-strait-of-hormuz/",
+   "title": "Indian consulate in Dubai focuses on safety of sailors after tanker attack in Strait of Hormuz",
+   "publisher": "The National",
+   "publishedAt": "2027-01-01T11:16:27Z"
   }
  ]
 }
