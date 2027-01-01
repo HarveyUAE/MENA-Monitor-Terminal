@@ -1,6 +1,136 @@
 {
- "generated": "2027-01-01T18:16:20Z",
+ "generated": "2027-01-01T18:31:13Z",
  "alerts": [
+  {
+   "key": "6e2ad4156b",
+   "eventId": "6e2ad4156b",
+   "title": "Palestinian American held at notorious Ofer prison begins hunger strike",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "Partisan media only",
+    "contestChecked": true,
+    "label": "Unverified claim · Partisan media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2027-01-01T18:24:17Z",
+   "updated": "2027-01-01T18:24:17Z",
+   "url": "https://www.middleeasteye.net/news/palestinian-american-held-notorious-ofer-prison-begins-hunger-strike"
+  },
+  {
+   "key": "04a2f5dd38",
+   "eventId": "15951f4797",
+   "title": "Joint List says new government’s Gaza strikes belie its ‘repair and change’ pledge",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "PS",
+    "IL"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Times of Israel"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "Joint List",
+    "independentCount": 1,
+    "provenance": true,
+    "reactions": 2,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2027-01-01T17:11:39Z",
+   "updated": "2027-01-01T18:23:33Z",
+   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPRDJJd3VVb2NidXBFbEFCVzgzaVRUdkRhMzBZVFdjeXlzSVctWDNwXzVMOXlMZHc4VDlXTlR2M2hINGhZLUlfMjhZY3RmWktfcW9VNFlYS2VKZFFXcW5fX2RFOXhRbGZWYzZXMU16R25nbmRyX052Q0NfN3E0c2Y5QnQtbDV2VVRYWGNPdW04UTBNTmlsNm5HMmd5R1IxOUF4dlJRMFI5dGtTR1pib3M2UzFyUlJTOU8wbVVJMWlSdkR2ck0?oc=5"
+  },
+  {
+   "key": "e3acad39bb",
+   "eventId": "e3acad39bb",
+   "title": "Death toll from day’s Gaza strikes climbs to 20",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "PS",
+    "IL"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 24,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "France 24",
+     "BBC News"
+    ],
+    "outlets": 27,
+    "origins": 2,
+    "independentCount": 24,
+    "provenance": true,
+    "tolls": [
+     {
+      "deaths": 20,
+      "by": [
+       "Haaretz",
+       "Reuters",
+       "Arab News"
+      ],
+      "more": 1
+     },
+     {
+      "deaths": 18,
+      "by": [
+       "Al-Monitor",
+       "The National",
+       "AP News"
+      ],
+      "more": 5
+     },
+     {
+      "deaths": 15,
+      "by": [
+       "France 24",
+       "Gulf News",
+       "Shafaq News"
+      ]
+     }
+    ],
+    "contestChecked": true,
+    "label": "Corroborated by 24 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2027-01-01T07:34:53Z",
+   "updated": "2027-01-01T18:21:27Z",
+   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxONmhQcnl3ODlIRlNXUHh4Z0xZa2wtYXJXR3dJbDRuU1J6Z2VRbFlLeGJkVGpRMzVncU9UMG1LUlVGdFhmY1dhdlFvOExBMUY1Smhhc0YzSllKbDdfWm5ybnljOW1CV2NVbk1DS2pITEttY1hFVDd0alIzcDBxNlhXek9QQVU3NEthTXA4REVNSTZ2RHFrdGZj?oc=5"
+  },
   {
    "key": "e3c7ca2a39",
    "eventId": "e3c7ca2a39",
@@ -70,41 +200,6 @@
    "url": "https://www.newarab.com/news/pro-palestine-protests-hit-dozens-cities-morocco"
   },
   {
-   "key": "24bff1e36d",
-   "eventId": "24bff1e36d",
-   "title": "Tensions peak: British Foreign Office evacuates embassy staff from Iran",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "GB",
-    "IR",
-    "IL",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Ynetnews"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2027-01-01T17:31:06Z",
-   "updated": "2027-01-01T17:48:09Z",
-   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE11SWk4NjZ3MHlVWk9zUVpDMUdPRmtsb2JPY0FZaGJwWElpMVRLeWdwUTVBbzBHdWpCUmR3dV9oaV9CTEVab2JhRnotZERWX29BOFNLMw?oc=5"
-  },
-  {
    "key": "7ad38dff45",
    "eventId": "7ad38dff45",
    "title": "Iraq captures three 'ISIS leaders' after tracking them across Middle East",
@@ -114,7 +209,7 @@
     "IQ",
     "SY"
    ],
-   "severity": 1,
+   "severity": 3,
    "evidence": {
     "status": "confirmed",
     "newsrooms": 2,
@@ -139,66 +234,40 @@
    "url": "https://www.thenationalnews.com/news/mena/2027/01/01/iraq-captures-three-isis-leaders-after-tracking-them-across-middle-east/"
   },
   {
-   "key": "e3acad39bb",
-   "eventId": "e3acad39bb",
-   "title": "Death toll from day’s Gaza strikes climbs to 20",
-   "theatre": "levant",
-   "tag": "Conflict",
+   "key": "520852515e",
+   "eventId": "24bff1e36d",
+   "title": "U.K. says it evacuated diplomatic staff from Iran over 'security situation'",
+   "theatre": "iran",
+   "tag": "Politics",
    "countries": [
-    "PS",
-    "IL"
+    "GB",
+    "IR",
+    "IL",
+    "US"
    ],
-   "severity": 4,
+   "severity": 3,
    "evidence": {
-    "status": "confirmed",
-    "newsrooms": 24,
+    "status": "reported",
+    "newsrooms": 1,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "France 24",
-     "BBC News"
+     "Haaretz"
     ],
-    "outlets": 27,
-    "origins": 2,
-    "independentCount": 24,
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "U.K.",
+    "independentCount": 1,
     "provenance": true,
-    "tolls": [
-     {
-      "deaths": 20,
-      "by": [
-       "Haaretz",
-       "Reuters",
-       "Arab News"
-      ],
-      "more": 1
-     },
-     {
-      "deaths": 18,
-      "by": [
-       "Al-Monitor",
-       "The National",
-       "AP News"
-      ],
-      "more": 5
-     },
-     {
-      "deaths": 15,
-      "by": [
-       "France 24",
-       "Gulf News",
-       "Shafaq News"
-      ]
-     }
-    ],
     "contestChecked": true,
-    "label": "Corroborated by 24 newsrooms"
+    "label": "One eligible newsroom"
    },
-   "phase": "sustained",
-   "reason": "severity",
+   "phase": "developing",
+   "reason": "developing",
    "label": "",
-   "first": "2027-01-01T07:34:53Z",
-   "updated": "2027-01-01T17:39:13Z",
-   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxONmhQcnl3ODlIRlNXUHh4Z0xZa2wtYXJXR3dJbDRuU1J6Z2VRbFlLeGJkVGpRMzVncU9UMG1LUlVGdFhmY1dhdlFvOExBMUY1Smhhc0YzSllKbDdfWm5ybnljOW1CV2NVbk1DS2pITEttY1hFVDd0alIzcDBxNlhXek9QQVU3NEthTXA4REVNSTZ2RHFrdGZj?oc=5"
+   "first": "2027-01-01T17:23:03Z",
+   "updated": "2027-01-01T17:48:00Z",
+   "url": "https://www.haaretz.com/middle-east-news/iran/2027-01-01/ty-article/u-k-says-it-evacuated-diplomatic-staff-from-iran-over-security-situation/000001a2-d246-dc56-a5ef-d777c5540000"
   },
   {
    "key": "85de9d47f1",
@@ -233,142 +302,6 @@
    "first": "2027-01-01T17:31:45Z",
    "updated": "2027-01-01T17:31:45Z",
    "url": "https://www.newarab.com/news/wife-us-citizen-hatem-mohtaseb-detained-israel-speaks-out"
-  },
-  {
-   "key": "73e28d3713",
-   "eventId": "73e28d3713",
-   "title": "flydubai resumes daily flights between Dubai and Riyadh",
-   "theatre": "gulf",
-   "tag": "Other",
-   "countries": [
-    "AE",
-    "SA"
-   ],
-   "severity": 1,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News",
-     "Khaleej Times"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 2 newsrooms"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2027-01-01T16:24:01Z",
-   "updated": "2027-01-01T17:31:26Z",
-   "url": "https://gulfnews.com/business/aviation/flydubai-resumes-daily-flights-between-dubai-and-riyadh-1.500802781"
-  },
-  {
-   "key": "945907b458",
-   "eventId": "945907b458",
-   "title": "Iraq Repatriates 421 Migrants from Libya in 2026",
-   "theatre": "iraq",
-   "tag": "Politics",
-   "countries": [
-    "IQ",
-    "LY"
-   ],
-   "severity": 1,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Libya Review",
-     "Kurdistan24"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Reported by 2 newsrooms · unconfirmed"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2027-01-01T16:26:26Z",
-   "updated": "2027-01-01T17:30:42Z",
-   "url": "https://libyareview.com/70688/iraq-repatriates-421-migrants-from-libya-in-2026/"
-  },
-  {
-   "key": "0e95d68a32",
-   "eventId": "0e95d68a32",
-   "title": "U.K. says it evacuated diplomatic staff from Iran over 'security situation'",
-   "theatre": "iran",
-   "tag": "Politics",
-   "countries": [
-    "GB",
-    "IR"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Haaretz"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "U.K.",
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2027-01-01T17:23:03Z",
-   "updated": "2027-01-01T17:23:03Z",
-   "url": "https://www.haaretz.com/middle-east-news/iran/2027-01-01/ty-article/u-k-says-it-evacuated-diplomatic-staff-from-iran-over-security-situation/000001a2-d246-dc56-a5ef-d777c5540000"
-  },
-  {
-   "key": "04a2f5dd38",
-   "eventId": "15951f4797",
-   "title": "Joint List says new government’s Gaza strikes belie its ‘repair and change’ pledge",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "PS"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Times of Israel"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "Joint List",
-    "independentCount": 1,
-    "provenance": true,
-    "reactions": 1,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2027-01-01T17:11:39Z",
-   "updated": "2027-01-01T17:15:41Z",
-   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPRDJJd3VVb2NidXBFbEFCVzgzaVRUdkRhMzBZVFdjeXlzSVctWDNwXzVMOXlMZHc4VDlXTlR2M2hINGhZLUlfMjhZY3RmWktfcW9VNFlYS2VKZFFXcW5fX2RFOXhRbGZWYzZXMU16R25nbmRyX052Q0NfN3E0c2Y5QnQtbDV2VVRYWGNPdW04UTBNTmlsNm5HMmd5R1IxOUF4dlJRMFI5dGtTR1pib3M2UzFyUlJTOU8wbVVJMWlSdkR2ck0?oc=5"
   },
   {
    "key": "d1777d7506",
@@ -503,39 +436,6 @@
    "url": "https://www.aljazeera.com/news/2027/1/1/two-palestinian-children-injured-during-israeli-settler-attack-in-west-bank?traffic_source=rss"
   },
   {
-   "key": "bf8cf0ca4b",
-   "eventId": "bf8cf0ca4b",
-   "title": "Iranian media airs AI-generated video depicting assassination of Donald Trump",
-   "theatre": "iran",
-   "tag": "Other",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Arab News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "severity",
-   "label": "",
-   "first": "2027-01-01T16:43:05Z",
-   "updated": "2027-01-01T16:43:05Z",
-   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNODRpd21zSzBmdGIxWTFXbjRTVjlNZWcxVW9PbWFWRG1HTlFKSHFhb2ZCLVc0TjRIOEhNNlB6blFMOUR6YWZpdHpoakt1RXI2ZVd0UXJHWWJ6b19oZ2J5R2lIYkFZQm5xQ0FUQVhSdmNvVTdHY3o0TDNjNEZteTVtcnQtUnQyRzJiWVdzUUctT0pYZ0h4alpnUXVvZHVmaXFEWGVISHZMSXNub1djWERiWGRxODJtNzg?oc=5"
-  },
-  {
    "key": "f7d64d9897",
    "eventId": "51101f4413",
    "title": "Yemeni forces launch 2.1K+ attacks on Houthis",
@@ -566,73 +466,6 @@
    "first": "2027-01-01T16:35:24Z",
    "updated": "2027-01-01T16:35:24Z",
    "url": "https://shafaq.com/en/Middle-East/Yemeni-forces-launch-2-1K-attacks-on-Houthis"
-  },
-  {
-   "key": "6bcbe59509",
-   "eventId": "6bcbe59509",
-   "title": "Houthi Offensive on Taiz Meets Fierce Resistance and Counterstrikes",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "YE"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Asharq Al-Awsat"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2027-01-01T16:27:41Z",
-   "updated": "2027-01-01T16:27:41Z",
-   "url": "https://english.aawsat.com/node/5359257"
-  },
-  {
-   "key": "22b5f21dfb",
-   "eventId": "22b5f21dfb",
-   "title": "Kushner hails first year without Gaza rockets crossing into Israel in over 25 years",
-   "theatre": "levant",
-   "tag": "Politics",
-   "countries": [
-    "AE",
-    "IL",
-    "PS",
-    "US"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Jerusalem Post"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2027-01-01T16:23:41Z",
-   "updated": "2027-01-01T16:23:41Z",
-   "url": "https://www.jpost.com/middle-east/article-920056"
   },
   {
    "key": "d6c928f576",
@@ -805,39 +638,6 @@
    "first": "2027-01-01T10:19:31Z",
    "updated": "2027-01-01T12:45:08Z",
    "url": "https://shafaq.com/en/World/Iran-reports-supertanker-explosions-near-Hormuz"
-  },
-  {
-   "key": "05e77124ed",
-   "eventId": "44fd2d30ee",
-   "title": "23 killed as tour bus plunges into ravine in Turkey",
-   "theatre": "turkey",
-   "tag": "Conflict",
-   "countries": [
-    "TR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "News of Bahrain",
-     "Gulf Daily News (Bahrain)"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Reported by 2 newsrooms · unconfirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-31T13:56:49Z",
-   "updated": "2027-01-01T12:34:36Z",
-   "url": "https://www.newsofbahrain.com/en/article/23-killed-as-tour-bus-plunges-into-ravine-in-turkey"
   },
   {
    "key": "2e7a6aece7",
@@ -1040,6 +840,72 @@
    "first": "2026-12-30T09:00:18Z",
    "updated": "2026-12-30T09:00:18Z",
    "url": "https://www.ukmto.org/recent-incidents?incident=925fe33c-41ff-46c9-b8c1-16503faf7006"
+  },
+  {
+   "key": "2552cd61ac",
+   "eventId": "2552cd61ac",
+   "title": "UKMTO #280 · Attack · Southern Red Sea",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "GB",
+    "SA"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 0,
+    "partisanOnly": false,
+    "official": true,
+    "confirmers": [
+     "UKMTO"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Official record"
+   },
+   "phase": "sustained",
+   "reason": "material",
+   "label": "GCC security",
+   "first": "2026-12-30T03:32:29Z",
+   "updated": "2026-12-30T03:32:29Z",
+   "url": "https://www.ukmto.org/recent-incidents?incident=da30f879-b416-421c-9d91-7b6b1043a2f4"
+  },
+  {
+   "key": "d35a34308b",
+   "eventId": "d35a34308b",
+   "title": "UKMTO #271 · Attack · Central Arabian Gulf",
+   "theatre": "hormuz",
+   "tag": "Conflict",
+   "countries": [
+    "GB",
+    "SA"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 0,
+    "partisanOnly": false,
+    "official": true,
+    "confirmers": [
+     "UKMTO"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Official record"
+   },
+   "phase": "sustained",
+   "reason": "material",
+   "label": "GCC security",
+   "first": "2026-12-27T07:34:29Z",
+   "updated": "2026-12-27T07:34:29Z",
+   "url": "https://www.ukmto.org/recent-incidents?incident=7e98ef35-acb3-4715-ae8b-86d542b52e73"
   }
  ]
 }
