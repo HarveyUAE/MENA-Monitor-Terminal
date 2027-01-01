@@ -1,5 +1,5 @@
 {
-  "checked": "2027-01-01T10:45:53+00:00",
+  "checked": "2027-01-01T11:23:24+00:00",
   "ok": true,
   "capacityComparison": {
     "through": "2026-12-31",
@@ -35,12 +35,12 @@
     "through": "2026-12-31",
     "prior": 162,
     "current": 207,
-    "checked": "2027-01-01T10:45:53+00:00",
+    "checked": "2027-01-01T11:23:24+00:00",
     "day": {
-      "total": 61,
-      "inbound": 43,
+      "total": 62,
+      "inbound": 44,
       "outbound": 18,
-      "to": "2027-01-01T10:31:24+00:00"
+      "to": "2027-01-01T11:01:23+00:00"
     }
   },
   "oilOut": {
@@ -242,8 +242,8 @@
   ],
   "strategy": {
     "version": 1,
-    "updated": "2027-01-01T10:31:26Z",
-    "built": "2027-01-01T10:45:55.338050+00:00",
+    "updated": "2027-01-01T11:16:12Z",
+    "built": "2027-01-01T11:23:27.466056+00:00",
     "fresh": true,
     "partial": true,
     "profiles": {
@@ -273,7 +273,7 @@
             "name": "Fleet disruption",
             "idea": "Persistent repair delays could restrict lift even as traffic recovers.",
             "test": "Check downtime and loaded volumes. A rapid return to service weakens this case.",
-            "leads": 4
+            "leads": 5
           },
           {
             "name": "Different vessel mix",
@@ -294,7 +294,7 @@
             "question": "Could a breakdown in talks affect transit?",
             "watch": "Compare dated policy changes with departures.",
             "incoming": true,
-            "leads": 4
+            "leads": 3
           },
           {
             "to": "gulf",
@@ -349,7 +349,7 @@
             "question": "Could a breakdown in talks affect transit?",
             "watch": "Compare dated policy changes with departures.",
             "incoming": false,
-            "leads": 14
+            "leads": 15
           }
         ],
         "posts": [
@@ -451,8 +451,7 @@
     "record": {
       "url": "https://www.ukmto.org/-/media/ukmto/products/update-127-jmic-advisory-31-dec.pdf?rev=b0f6f546dbb547918393696e5a1ca8dc",
       "credits": {
-        "The Defense Post": true,
-        "Middle East Eye": false
+        "The Defense Post": true
       }
     }
   }
