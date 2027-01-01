@@ -1,6 +1,45 @@
 {
- "generated": "2027-01-01T04:31:04Z",
+ "generated": "2027-01-01T04:45:58Z",
  "alerts": [
+  {
+   "key": "3c6364485b",
+   "eventId": "3c6364485b",
+   "title": "Trump says 'nothing imminent' on Iran strikes as Tehran seeks regional talks",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "US",
+    "AE",
+    "GB",
+    "IL",
+    "IQ"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 15,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "BBC News",
+     "Bloomberg"
+    ],
+    "outlets": 19,
+    "origins": 1,
+    "speaker": "Trump",
+    "independentCount": 15,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to Trump, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-31T08:15:16Z",
+   "updated": "2027-01-01T04:39:31Z",
+   "url": "https://www.al-monitor.com/originals/2026/12/trump-says-nothing-imminent-iran-strikes-tehran-seeks-regional-talks"
+  },
   {
    "key": "bfaece65d4",
    "eventId": "bfaece65d4",
@@ -32,45 +71,6 @@
    "first": "2027-01-01T04:26:02Z",
    "updated": "2027-01-01T04:26:02Z",
    "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNTGFnd1NyNDNNcVo3eFRWNHdJTTBaMTd5QVRKRzVoVEtXSmk3Si1Nb3pDYjU2dXpPLWxTUnIyUjU5VEU0ck1uWlVYUUIyVTRLOFoxWFozOEhodTdOdnViUG44WHdRZ3NkaTZnTXRKZ3QtNzJmOE1pRnp0WEZIeGdodGpQeF9CTXcyQnNsaWFHcGtnZHg2REdaTGVvS1Qzdw?oc=5"
-  },
-  {
-   "key": "3c6364485b",
-   "eventId": "3c6364485b",
-   "title": "Trump says 'nothing imminent' on Iran strikes as Tehran seeks regional talks",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "US",
-    "AE",
-    "GB",
-    "IL",
-    "IQ"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 14,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "BBC News",
-     "Bloomberg"
-    ],
-    "outlets": 18,
-    "origins": 1,
-    "speaker": "Trump",
-    "independentCount": 14,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to Trump, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-31T08:15:16Z",
-   "updated": "2027-01-01T04:14:02Z",
-   "url": "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-january-1-2027"
   },
   {
    "key": "61433ceb60",
@@ -331,7 +331,7 @@
     "contestChecked": true,
     "label": "Unverified claim · State media only"
    },
-   "phase": "breaking",
+   "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2027-01-01T02:40:21Z",
