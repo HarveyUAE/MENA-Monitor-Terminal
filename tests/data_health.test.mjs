@@ -70,7 +70,7 @@ test("the method page quotes the newest accuracy check that counts, or nothing",
   const check = {at:"2027-01-04T05:41:00+00:00",trusted:true,stories:50,right:28,agreed:{severity:43,label:39,grouping:40}};
   const say = (...checks) => accuracy({checks}, stamp => stamp.slice(0,10));
   assert.equal(say({...check,trusted:false,right:3}, check, {...check,right:31}),
-    "On 2027-01-04 it agreed with the severity of 43, the source label of 39 and the grouping of 40, and with all three for 28.");
+    "On 2027-01-04 it agreed with the severity of 43, the source label of 39 and the grouping of reports in 40. It agreed on all three for 28. The target is 45.");
   for (const broken of [undefined, {}, {...check,trusted:false}, {...check,agreed:null}, {...check,right:"<b>"}, {...check,right:51}, {...check,at:"soon"}]) assert.equal(say(broken), "");
   for (const doc of [null, undefined, {}, {checks:3}]) assert.equal(accuracy(doc, String), "");
 });

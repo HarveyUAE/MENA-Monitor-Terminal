@@ -2,21 +2,23 @@
 
 MENA Monitor groups news reports into stories by computer. Each story gets a severity from 1 to 5 and a label that says who reported it. No person checks them. Once a week an AI examiner marks the 50 leading stories instead, and [`scripts/self_check.py`](../scripts/self_check.py) publishes the result in `data/accuracy.json` and on the method page.
 
-The examiner, `gpt-6.2-sol`, settles nothing on the site. It reads up to 12 headlines of each story and the source label, and is not told the severity that the site shows. Ship notices from UKMTO are left out: each is one record in its issuer's words. It answers the three questions below, and then looks for stories that tell one event twice.
+The examiner, `gpt-6.2-sol`, settles nothing on the site. It reads up to 12 headlines of each story, the opening text of the first report and the source label, and is not told the severity that the site shows. Ship notices from UKMTO are left out: each is one record in its issuer's words. It answers the three questions below, and then looks for stories that tell one event twice.
 
 ## Who checks the examiner
 
-About a third of what it reads are cases with a known answer, mixed in without a word about them, and other ones each week:
+Almost half of what it reads are cases with a known answer, mixed in without a word about them, and other ones each week:
 
 | Planted | How many | What it has to do |
 |---|---|---|
 | A report moved into another event's story | up to 7 | Name that report |
 | A story left whole | 7 | Name no report |
 | One report labelled "Corroborated by 5 newsrooms" | 7 | Call the label too strong |
+| One report labelled "One eligible newsroom" | 7 | Find that the label fits |
 | A story listed again under another headline | 10 | Find the repeat |
-| A story with a known severity | 10 | Give that severity |
+| The same story where it is listed first | 10 | Not call it a repeat |
+| A story with a known severity, two of them at level 5 | 11 | Give that severity and no other |
 
-It has to get 85% of them right, and more than half of each kind. When it does not, the check does not count and runs again the next day. The known answers come from AI readers of another company, as in [SETTLING.md](SETTLING.md).
+It has to get 85% of them right, and more than half of each kind, so one that approves or objects to everything fails. When it does not, or leaves a question open, the check does not count and runs again the next day. The known answers come from AI readers of another company, as in [SETTLING.md](SETTLING.md).
 
 ## 1. Is the severity right?
 
@@ -69,21 +71,21 @@ Before the first weekly check, the same examiner marked four editions of 28 Dece
 | Grouping right, and not a repeat | 149 | 165 |
 | Wrongly at severity 5 | 11 | 0 |
 
-It gave the right answer in 313 of 327 cases with a known one.
+CONTROL
 
-The source label got worse. A story that takes in more reports names more newsrooms, and some of those only carry the same agency's text or the same official's words. What else it finds wrong is mostly one report of a neighbouring event inside a larger story, and a second card for an event told in other words.
+The source label got worse. A story that takes in more reports names more newsrooms, and some of those only carry the same agency's text or the same official's words. About half of the labels that it rejects are too cautious instead, and some rejections are its own mistakes. What else it finds wrong is mostly one report of a neighbouring event inside a larger story, and a second card for an event told in other words.
 
 ## What follows from it
 
 No one has to read the result for something to happen.
 
-- **The owner's alert** opens for a day when fewer than 20 stories are right or a leading story should not be at severity 5, and when no check has counted for nine days.
+- **The owner's alert** opens for a day when fewer than 20 stories are right or the examiner disagrees with a severity 5. It opens too when no check has counted for nine days, and stays until one does.
 - **Severity goes back to the rules** while the two readers that correct it are right less often than the rules, and returns when they are not.
-- **Grouping goes back to the rules** when more than a third of the stories that the readers joined are mixed. That stays until the code changes.
+- **Grouping goes back to the rules** when more than a third of the stories that the readers joined hold a wrong report of theirs. One check has only about eight joined stories, so the last four count together. The readers get another try once the bad checks are older than that.
 
 ## What this cannot prove
 
 - The examiner reads headlines. It cannot tell whether a report is true, or whether the site missed a story.
 - It is a model too, from the same company as the two readers, though not the same one. The planted cases show how often it is wrong, not why.
-- It marks 50 stories of one moment in the week. Two readings of the same 50 differed on 4, so a change of a few stories means nothing.
+- It marks 50 stories of one moment in the week. Two readings of one edition differed on 4 to 10 stories, so a small change means nothing.
 - A label counts as wrong when several newsrooms only repeat one statement, which headlines do not always show.

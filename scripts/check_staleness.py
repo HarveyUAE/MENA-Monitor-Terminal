@@ -391,18 +391,15 @@ def hours(name, default):
 
 
 def accuracy_checks(data, now):
-    """The weekly accuracy check (self_check.py): what it found goes out for a day, and so does nothing else until it stops running."""
+    """The weekly accuracy check (self_check.py). What it found goes out once, and that none has counted for too long until one does."""
     try:
-        rows = json.loads((data / "accuracy.json").read_text(encoding="utf8"))["checks"]
-        found = [(parse_time(row["at"]), row) for row in rows if row["trusted"]]
+        doc = json.loads((data / "accuracy.json").read_text(encoding="utf8"))
+        found = [(at, row) for row in doc["checks"] if row["trusted"] and (at := parse_time(row["at"]))]
+        last = found[0][0] if found else parse_time(doc["since"] + "T00:00:00+00:00")
+        alerts = [str(text) for text in found[0][1].get("alerts") or []] if found and now - last < ONCE else []
     except (OSError, ValueError, KeyError, TypeError):
         return []
-    if not rows:
-        return []   # before its first run
-    found = [(at, row) for at, row in found if at]
-    if not found or now - found[0][0] > ACCURACY_MAX:
-        return [f"Accuracy check: none has counted since {found[0][0].date() if found else 'it started'} (limit {ACCURACY_MAX.days} days)"]
-    return [str(text) for text in found[0][1].get("alerts") or []] if now - found[0][0] < timedelta(days=1) else []
+    return [f"Accuracy check: none has counted since {last.date()} (limit {ACCURACY_MAX.days} days)"] if last and now - last > ACCURACY_MAX else alerts
 
 
 def main(now=None):
@@ -510,6 +507,7 @@ def main(now=None):
 
 
 ACCURACY_MAX = timedelta(days=9)           # it runs each week, and the days after when a run fails or doesn't count
+ONCE = timedelta(hours=23)                 # shorter than REMIND, so that what one check found sends one email
 REMIND = timedelta(hours=23, minutes=30)   # an hourly run a little early still gives one reminder a day
 MARKER = re.compile(r"<!-- alerted (\{.*?\}) -->")
 

@@ -121,7 +121,7 @@
     const check = (Array.isArray(doc?.checks) ? doc.checks : []).find(row => row?.trusted === true);
     const {severity, label, grouping} = check?.agreed || {}, counts = [check?.right, severity, label, grouping];
     if (!counts.every(n => Number.isInteger(n) && n >= 0 && n <= check.stories) || !Number.isFinite(Date.parse(check.at))) return "";
-    return `On ${day(check.at)} it agreed with the severity of ${severity}, the source label of ${label} and the grouping of ${grouping}, and with all three for ${check.right}.`;
+    return `On ${day(check.at)} it agreed with the severity of ${severity}, the source label of ${label} and the grouping of reports in ${grouping}. It agreed on all three for ${check.right}. The target is 45.`;
   }
 
   globalThis.MenaDataHealth = {currentAssessment, sanctions, situation, deskClocks, accuracy, render};

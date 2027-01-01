@@ -37,6 +37,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Mark the 50 leading stories
+        timeout-minutes: 15
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: python scripts/self_check.py ${{ inputs.now && '--now' || '' }}
