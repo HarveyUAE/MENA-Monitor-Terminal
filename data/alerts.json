@@ -1,40 +1,204 @@
 {
- "generated": "2027-01-01T19:31:23Z",
+ "generated": "2027-01-01T19:46:18Z",
  "alerts": [
   {
-   "key": "75932e47c7",
-   "eventId": "75932e47c7",
-   "title": "Trump, Eisenkot Discuss Iran As US Weighs Renewed Strikes",
-   "theatre": "iran",
-   "tag": "Conflict",
+   "key": "0da90a7dbf",
+   "eventId": "0da90a7dbf",
+   "title": "UKMTO #2 · Attack · Strait of Hormuz",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "GB"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 0,
+    "partisanOnly": false,
+    "official": true,
+    "confirmers": [
+     "UKMTO"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Official record"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2027-01-01T19:44:09Z",
+   "updated": "2027-01-01T19:44:09Z",
+   "url": "https://www.ukmto.org/recent-incidents?incident=a536892e-897b-4c81-b10c-9f8317a5f540"
+  },
+  {
+   "key": "965e7ef032",
+   "eventId": "965e7ef032",
+   "title": "OIC condemns escalating Israeli crimes in Gaza",
+   "theatre": "levant",
+   "tag": "Other",
    "countries": [
     "IL",
-    "IR",
-    "US"
+    "PS",
+    "SA"
    ],
    "severity": 2,
    "evidence": {
     "status": "reported",
-    "newsrooms": 2,
+    "newsrooms": 1,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Kurdistan24",
-     "Ynetnews"
+     "The Peninsula"
     ],
-    "outlets": 3,
+    "outlets": 1,
     "origins": 0,
-    "independentCount": 2,
+    "independentCount": 1,
     "provenance": true,
     "contestChecked": true,
-    "label": "Reported by 2 newsrooms · unconfirmed"
+    "label": "One eligible newsroom"
    },
-   "phase": "developing",
-   "reason": "developing",
+   "phase": "breaking",
+   "reason": "breaking",
    "label": "",
-   "first": "2027-01-01T17:35:45Z",
-   "updated": "2027-01-01T19:27:21Z",
-   "url": "https://www.kurdistan24.net/en/story/964372/trump-eisenkot-discuss-iran-as-us-weighs-renewed-strikes"
+   "first": "2027-01-01T19:43:59Z",
+   "updated": "2027-01-01T19:43:59Z",
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQV1FPRnlFb0JBNW5rcmZxOWNKWm9qVGhLVHJtaUdubUlRMm5EdWxENUVqTHBQb1JfYlZHVTg1aGV1VHBiU0tpbG9pX205c3JOU3hzUXdJUW51dk9hMkdRU1RDTkM3cW1fdE9Fc2Fkb0c4NkFBWGFvalJqUUYzR25hdklfczkzMm5rX3dydzlpa0hmSHFPRTV4Zk9QVQ?oc=5"
+  },
+  {
+   "key": "45a404da4f",
+   "eventId": "7ddcd23944",
+   "title": "Tanker reports explosion off Oman as UK issues maritime warning near Strait of Hormuz",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "GB",
+    "OM",
+    "IQ"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 4,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News",
+     "Shafaq News"
+    ],
+    "outlets": 6,
+    "origins": 0,
+    "speaker": "Tanker",
+    "independentCount": 4,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to Tanker, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2027-01-01T03:25:18Z",
+   "updated": "2027-01-01T19:42:08Z",
+   "url": "https://gulfnews.com/world/gulf/oman/tanker-reports-explosion-off-oman-as-uk-issues-maritime-warning-near-strait-of-hormuz-1.500802186"
+  },
+  {
+   "key": "88b9602023",
+   "eventId": "88b9602023",
+   "title": "Syria says it foiled New Year attack plot by cell linked to Assad regime remnants",
+   "theatre": "lebanon",
+   "tag": "Conflict",
+   "countries": [
+    "SY"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "Syria",
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "State media only",
+    "contestChecked": true,
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2027-01-01T19:39:20Z",
+   "updated": "2027-01-01T19:39:20Z",
+   "url": "https://www.aa.com.tr/en/middle-east/syria-says-it-foiled-new-year-attack-plot-by-cell-linked-to-assad-regime-remnants/4178294"
+  },
+  {
+   "key": "b295b710e9",
+   "eventId": "b295b710e9",
+   "title": "'Tension in the room': IAF officers discuss mission to assassinate Hezbollah chief of staff",
+   "theatre": "lebanon",
+   "tag": "Politics",
+   "countries": [
+    "IL",
+    "LB"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Jerusalem Post"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2027-01-01T19:37:32Z",
+   "updated": "2027-01-01T19:37:32Z",
+   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5pQ2RxVXN5djZYT0hJSjBIOGJJMFVCMXdWNGE0X3NQTUVNX1VCX3I3T1g5YUwwTzEzNk11eG9CUWw5NkV3OW1JVE1jbFkwSi1XcWstQlRfTjJGdU9tbXNHRW52Qjl5Mmt6dHllRjRR?oc=5"
+  },
+  {
+   "key": "8f6449d549",
+   "eventId": "8f6449d549",
+   "title": "Al-Sharaa discusses ‘Damascus Gate’ reconstruction project with ministers",
+   "theatre": "lebanon",
+   "tag": "Politics",
+   "countries": [
+    "SY"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Arab News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2027-01-01T19:34:21Z",
+   "updated": "2027-01-01T19:34:21Z",
+   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNdzVXd0lSSXMxZlpNRDRNSlRuWU1TQ1l1eWk3RFFSUlJsR2V4bFNKSlRLckJCWmdPNjNlVHE1QUQzcEd0RklEUW9XWU1HLWh2aGNmUV9TVHRMNVJZVHVvUUwzYlduZ0l1YlRHamJDSWNCZGhEclJ6QTZlc1d2VHc0ZTdTR25RdmN4blhuUk45UWlFYU9DR2RpQlp5b2RLUHVvWXRnVlNxemQ3dGJlUTM4SVRfbDRrNjA?oc=5"
   },
   {
    "key": "d45e63f56b",
@@ -234,37 +398,6 @@
    "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNdkk1MUlLT3RkajZqOEtBWlFSb2VZUmdackJjVldrMEV2Ti1oM2c4Z2xKRnU0RDZXQVFudElWdXJQeUZQTkNFQUdQUVlNY0ZwNWM5amM0S1Q2X24xU0JEVEFtbXZfV0t6THoxdVNBOGZnQ2ZUa0pmaUloQ0Y5b1EtX1daMUVWd2FKRm04a3dwT0d6RGF0bUxvaQ?oc=5"
   },
   {
-   "key": "3df6b32386",
-   "eventId": "3df6b32386",
-   "title": "Police helicopter with 3 crew aboard goes missing in central Iran",
-   "theatre": "iran",
-   "tag": "Humanitarian",
-   "countries": [
-    "IR"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "State media only",
-    "contestChecked": true,
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2027-01-01T17:34:42Z",
-   "updated": "2027-01-01T18:53:49Z",
-   "url": "https://www.aa.com.tr/en/middle-east/police-helicopter-with-3-crew-aboard-goes-missing-in-central-iran/4178239"
-  },
-  {
    "key": "afca6e4e5d",
    "eventId": "afca6e4e5d",
    "title": "UAE expresses solidarity with India after massive avalanche in Kashmir kills at least 72",
@@ -296,42 +429,6 @@
    "first": "2027-01-01T18:52:00Z",
    "updated": "2027-01-01T18:52:00Z",
    "url": "https://www.khaleejtimes.com/uae/solidarity-with-india-massive-avalanche-in-kashmir"
-  },
-  {
-   "key": "45a404da4f",
-   "eventId": "7ddcd23944",
-   "title": "Tanker reports explosion off Oman as UK issues maritime warning near Strait of Hormuz",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "GB",
-    "OM",
-    "IQ"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 4,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News",
-     "Shafaq News"
-    ],
-    "outlets": 5,
-    "origins": 0,
-    "speaker": "Tanker",
-    "independentCount": 4,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to Tanker, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2027-01-01T03:25:18Z",
-   "updated": "2027-01-01T18:50:28Z",
-   "url": "https://gulfnews.com/world/gulf/oman/tanker-reports-explosion-off-oman-as-uk-issues-maritime-warning-near-strait-of-hormuz-1.500802186"
   },
   {
    "key": "6cecdea4cc",
@@ -406,14 +503,13 @@
        "The National",
        "AP News"
       ],
-      "more": 5
+      "more": 6
      },
      {
-      "deaths": 14,
+      "deaths": 15,
       "by": [
-       "Asharq Al-Awsat",
-       "The New York Times",
-       "DW"
+       "Gulf News",
+       "Shafaq News"
       ]
      }
     ],
@@ -561,74 +657,6 @@
    "url": "https://english.enabbaladi.net/archives/2027/01/syrias-housing-strategy-faces-funding-and-delivery-hurdles/"
   },
   {
-   "key": "85de9d47f1",
-   "eventId": "85de9d47f1",
-   "title": "Wife of US citizen Hatem Mohtaseb detained in Israel speaks out",
-   "theatre": "levant",
-   "tag": "Other",
-   "countries": [
-    "IL",
-    "PS",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The New Arab"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2027-01-01T17:31:45Z",
-   "updated": "2027-01-01T17:31:45Z",
-   "url": "https://www.newarab.com/news/wife-us-citizen-hatem-mohtaseb-detained-israel-speaks-out"
-  },
-  {
-   "key": "32c644c677",
-   "eventId": "d1777d7506",
-   "title": "CENTCOM Reports Redirecting 323 Vessels In Iran Blockade",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Kurdistan24"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "speaker": "CENTCOM",
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2027-01-01T03:50:28Z",
-   "updated": "2027-01-01T17:15:29Z",
-   "url": "https://www.kurdistan24.net/en/story/964331/centcom-reports-redirecting-323-vessels-in-iran-blockade"
-  },
-  {
    "key": "d6c928f576",
    "eventId": "61433ceb60",
    "title": "Houthi cruise missile, 2 drones and bomb boat intercepted: Saudi-led coalition",
@@ -662,6 +690,40 @@
    "first": "2026-12-31T21:58:05Z",
    "updated": "2027-01-01T16:00:00Z",
    "url": "https://gulfnews.com/world/gulf/saudi/houthi-cruise-missile-2-drones-and-bomb-boat-intercepted-saudi-led-coalition-1.500802130"
+  },
+  {
+   "key": "d1777d7506",
+   "eventId": "d1777d7506",
+   "title": "CENTCOM Reports Redirecting 323 Vessels In Iran Blockade",
+   "theatre": "iran",
+   "tag": "Shipping",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Kurdistan24"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "CENTCOM",
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2027-01-01T14:03:10Z",
+   "updated": "2027-01-01T14:03:10Z",
+   "url": "https://www.kurdistan24.net/en/story/964331/centcom-reports-redirecting-323-vessels-in-iran-blockade"
   },
   {
    "key": "a8ccc77ba4",
@@ -965,72 +1027,6 @@
    "first": "2026-12-30T09:00:18Z",
    "updated": "2026-12-30T09:00:18Z",
    "url": "https://www.ukmto.org/recent-incidents?incident=925fe33c-41ff-46c9-b8c1-16503faf7006"
-  },
-  {
-   "key": "2552cd61ac",
-   "eventId": "2552cd61ac",
-   "title": "UKMTO #280 · Attack · Southern Red Sea",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "GB",
-    "SA"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 0,
-    "partisanOnly": false,
-    "official": true,
-    "confirmers": [
-     "UKMTO"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Official record"
-   },
-   "phase": "sustained",
-   "reason": "material",
-   "label": "GCC security",
-   "first": "2026-12-30T03:32:29Z",
-   "updated": "2026-12-30T03:32:29Z",
-   "url": "https://www.ukmto.org/recent-incidents?incident=da30f879-b416-421c-9d91-7b6b1043a2f4"
-  },
-  {
-   "key": "d35a34308b",
-   "eventId": "d35a34308b",
-   "title": "UKMTO #271 · Attack · Central Arabian Gulf",
-   "theatre": "hormuz",
-   "tag": "Conflict",
-   "countries": [
-    "GB",
-    "SA"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 0,
-    "partisanOnly": false,
-    "official": true,
-    "confirmers": [
-     "UKMTO"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Official record"
-   },
-   "phase": "sustained",
-   "reason": "material",
-   "label": "GCC security",
-   "first": "2026-12-27T07:34:29Z",
-   "updated": "2026-12-27T07:34:29Z",
-   "url": "https://www.ukmto.org/recent-incidents?incident=7e98ef35-acb3-4715-ae8b-86d542b52e73"
   }
  ]
 }
