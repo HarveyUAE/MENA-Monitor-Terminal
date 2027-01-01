@@ -1,53 +1,51 @@
 {
  "version": 1,
- "generatedAt": "2027-01-01T20:31:18Z",
- "expiresAt": "2027-01-01T23:31:18Z",
+ "generatedAt": "2027-01-01T22:30:37Z",
+ "expiresAt": "2027-01-02T01:30:37Z",
  "model": "openai/gpt-6-luna",
  "cards": {
   "watch": {
-   "headline": "Gaza attacks and Red Sea operations raise de-escalation stakes",
+   "headline": "Iran tensions rise, but US signals remain mixed",
    "what": {
-    "text": "BBC reported medics and witnesses said Israeli attacks killed 18 Palestinians in Gaza; Anadolu reported the Saudi-led coalition said it destroyed an explosives-laden boat in the southern Red Sea.",
+    "text": "The New Arab reports the UK withdrew diplomatic staff from Iran amid fears of renewed US-Israeli strikes; Bloomberg reports Trump said nothing was imminent.",
     "refs": [
      0,
-     2
+     1
     ]
    },
    "why": {
-    "text": "If Gaza attacks continue alongside Red Sea security operations, regional de-escalation could become harder and maritime security could remain a policy concern.",
+    "text": "If the withdrawal and strike fears persist despite Trump’s reassurance, regional governments could face greater pressure to clarify their posture and keep crisis channels open.",
     "refs": [
      0,
-     2
+     1
     ]
    },
    "watch": {
-    "text": "A further UKMTO notice or coalition update on Red Sea activity would test whether maritime security pressure persists.",
+    "text": "Any further UK embassy-staff notice or US statement on Iran would test whether concern is sustained or the withdrawal remains a precaution.",
     "refs": [
-     2,
-     3
+     0,
+     1
     ]
    }
   },
   "markets": {
-   "headline": "Gulf maritime alerts could affect shipping decisions",
+   "headline": "Tanker reports off Oman put Gulf of Oman shipping in focus",
    "what": {
-    "text": "Shafaq reported an unidentified projectile fell near a tanker off Oman; UKMTO issued an attack alert for the Strait of Hormuz.",
+    "text": "Arab News reports that UKMTO reported two tanker incidents off Oman’s Sohar.",
     "refs": [
-     1,
      3
     ]
    },
    "why": {
-    "text": "If alerts persist, ship operators could reassess Gulf transit and insurance exposure, potentially adding friction to energy and trade movements.",
+    "text": "If further notices confirm disruption near Sohar, operators could become more cautious about Gulf of Oman transits, adding friction to shipping activity.",
     "refs": [
-     1,
      3
     ]
    },
    "watch": {
-    "text": "A further UKMTO notice for the Gulf of Oman or Strait of Hormuz would test whether reported maritime risk continues.",
+    "text": "Further UKMTO incident notices or updates on the tanker reports would test whether the events are isolated or continuing.",
     "refs": [
-     3,
+     2,
      4
     ]
    }
@@ -55,28 +53,28 @@
  },
  "sources": [
   {
-   "url": "https://www.bbc.co.uk/news/articles/cmzxx0gyj8k0o",
-   "title": "Israeli attacks kill 18 Palestinians in Gaza, medics and witnesses say",
-   "publisher": "BBC News",
-   "publishedAt": "2027-01-01T20:09:27Z"
+   "url": "https://www.newarab.com/news/uk-pulls-iran-embassy-staff-amid-fears-us-israeli-attack",
+   "title": "UK pulls Iran embassy staff amid fears of US-Israeli attack",
+   "publisher": "The New Arab",
+   "publishedAt": "2027-01-01T22:04:51Z"
   },
   {
-   "url": "https://shafaq.com/en/World/Unidentified-projectile-falls-near-tanker-off-Oman-coast",
-   "title": "Unidentified projectile falls near tanker off Oman coast",
-   "publisher": "Shafaq News",
-   "publishedAt": "2027-01-01T19:57:14Z"
-  },
-  {
-   "url": "https://www.aa.com.tr/en/middle-east/saudi-led-coalition-says-it-destroyed-houthi-explosives-laden-boat-in-southern-red-sea/4178309",
-   "title": "Saudi-led coalition says it destroyed Houthi explosives-laden boat in southern Red Sea",
-   "publisher": "Anadolu Agency",
-   "publishedAt": "2027-01-01T19:54:59Z"
+   "url": "https://www.bloomberg.com/news/audio/2027-01-01/trump-nothing-imminent-on-iran-uk-evacuates-diplomats-more",
+   "title": "Trump: Nothing Imminent on Iran, UK Evacuates Diplomats, More",
+   "publisher": "Bloomberg",
+   "publishedAt": "2027-01-01T22:01:52Z"
   },
   {
    "url": "https://www.ukmto.org/recent-incidents?incident=a536892e-897b-4c81-b10c-9f8317a5f540",
    "title": "UKMTO #2 · Attack · Strait of Hormuz",
    "publisher": "UKMTO",
    "publishedAt": "2027-01-01T19:44:09Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNUEtpNHhzTGkxVkNqMXVRS1J0ckRHQ0NpWk1zdmstNERZNmdNdl9ReDBKNjQ5TVRlc2lKUEdQZlE1VVl1US1FWFROeHltREdYUUgtMXFyODM2bWRyVUthdUQ1dFpzMGxmdDNDLVlhcHR6cnd6OUp2N2pmdlNtdUFBa1YzWnllbHVDNXV2emMzUUtpb1B0WENpbWwxdGF6Y2NHdnl3?oc=5",
+   "title": "Two tanker incidents reported off Oman’s Sohar, UKMTO says",
+   "publisher": "Arab News (via Google News)",
+   "publishedAt": "2027-01-01T19:08:58Z"
   },
   {
    "url": "https://www.ukmto.org/recent-incidents?incident=92689a29-f379-4da5-9095-285a7d1f984a",
