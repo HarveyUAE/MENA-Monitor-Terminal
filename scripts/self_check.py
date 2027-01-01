@@ -31,7 +31,7 @@ BATCH, WORKERS, SECONDS = 8, 4, 240
 KEEP = 26               # results, half a year
 RIGHT = 90              # per cent of the stories right on everything: the target
 SURE, TWINS = .85, 10   # the share of the cases with a known answer that the examiner has to get right, and more than half of each kind
-FLOOR = 22              # fewer right stories than this raise the owner's alert. Before the readers it was 16 to 22 of 50, and 24 to 31 with them
+FLOOR = 20              # fewer right stories than this raise the owner's alert. Four editions had 17 to 25 by rules alone and 22 to 33 with the readers
 AGAIN = timedelta(days=6, hours=12)     # a check that counts is repeated after a week, one that doesn't on the next day
 TABLE = (ROOT / "docs/ACCURACY-CHECK.md").read_text(encoding="utf-8").split("## 1.")[1].split("## 2.")[0].split("\n\n", 1)[1]
 LABELS = (ROOT / "docs/ACCURACY-CHECK.md").read_text(encoding="utf-8").split("## 2.")[1].split("## 3.")[0].split("\n\n", 1)[1]

@@ -193,7 +193,7 @@ def test_the_owner_hears_of_a_poor_check_for_a_day_and_of_a_missing_one_until_it
     def found(*checks):
         (tmp_path / "accuracy.json").write_text(json.dumps({"checks": [{"at": (NOW - timedelta(hours=hours)).isoformat(), "trusted": trusted, "alerts": alerts} for hours, trusted, alerts in checks]}))
         return check_staleness.accuracy_checks(tmp_path, NOW)
-    assert check_staleness.accuracy_checks(tmp_path, NOW) == []
+    assert check_staleness.accuracy_checks(tmp_path, NOW) == [] == found()
     assert found((2, True, ["Accuracy check: poor"])) == ["Accuracy check: poor"] and found((25, True, ["Accuracy check: poor"])) == []
     assert found((1, False, []), (5, True, ["Accuracy check: poor"])) == ["Accuracy check: poor"]
     assert re.fullmatch(r"Accuracy check: none has counted since 2026-12-25 \(limit 9 days\)", found((1, False, []), (24 * 10, True, []))[0])

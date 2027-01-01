@@ -57,15 +57,27 @@ A story that tells the same event as an earlier one on the list is marked as rep
 
 ## The result
 
-A story is right when nothing is wrong with its severity, its label or its grouping. The target is 45 of 50, with no story wrongly at severity 5. The site has not met it yet.
+A story is right when nothing is wrong with its severity, its label or its grouping. The target is 45 of 50, with no story wrongly at severity 5. The site is well short of it.
 
-RESULTS
+Before the first weekly check, the same examiner marked four editions of 28 December to 1 January twice: as the rules alone make them, and with the two AI readers that settle doubtful stories. Of 200 stories:
+
+| | Rules alone | With the readers |
+|---|---|---|
+| Right on everything | 76 | 110 |
+| Severity right | 121 | 171 |
+| Source label fits | 168 | 154 |
+| Grouping right, and not a repeat | 149 | 165 |
+| Wrongly at severity 5 | 11 | 0 |
+
+It gave the right answer in 313 of 327 cases with a known one.
+
+The source label got worse. A story that takes in more reports names more newsrooms, and some of those only carry the same agency's text or the same official's words. What else it finds wrong is mostly one report of a neighbouring event inside a larger story, and a second card for an event told in other words.
 
 ## What follows from it
 
 No one has to read the result for something to happen.
 
-- **The owner's alert** opens for a day when fewer than 22 stories are right or a leading story should not be at severity 5, and when no check has counted for nine days.
+- **The owner's alert** opens for a day when fewer than 20 stories are right or a leading story should not be at severity 5, and when no check has counted for nine days.
 - **Severity goes back to the rules** while the two readers that correct it are right less often than the rules, and returns when they are not.
 - **Grouping goes back to the rules** when more than a third of the stories that the readers joined are mixed. That stays until the code changes.
 

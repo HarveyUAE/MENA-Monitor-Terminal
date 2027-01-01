@@ -393,9 +393,12 @@ def hours(name, default):
 def accuracy_checks(data, now):
     """The weekly accuracy check (self_check.py): what it found goes out for a day, and so does nothing else until it stops running."""
     try:
-        found = [(parse_time(row["at"]), row) for row in json.loads((data / "accuracy.json").read_text(encoding="utf8"))["checks"] if row["trusted"]]
+        rows = json.loads((data / "accuracy.json").read_text(encoding="utf8"))["checks"]
+        found = [(parse_time(row["at"]), row) for row in rows if row["trusted"]]
     except (OSError, ValueError, KeyError, TypeError):
-        return []   # before its first run there is no file
+        return []
+    if not rows:
+        return []   # before its first run
     found = [(at, row) for at, row in found if at]
     if not found or now - found[0][0] > ACCURACY_MAX:
         return [f"Accuracy check: none has counted since {found[0][0].date() if found else 'it started'} (limit {ACCURACY_MAX.days} days)"]
