@@ -1,23 +1,59 @@
 {
- "generated": "2027-01-01T21:46:18Z",
+ "generated": "2027-01-01T22:01:08Z",
  "alerts": [
   {
-   "key": "1999d07949",
-   "eventId": "1999d07949",
-   "title": "Reports in Lebanon of strikes in the country's south",
-   "theatre": "lebanon",
-   "tag": "Conflict",
+   "key": "edd38a6d23",
+   "eventId": "edd38a6d23",
+   "title": "Iran jails French-Iranian dual national over January protests - rights group",
+   "theatre": "iran",
+   "tag": "Politics",
    "countries": [
-    "LB"
+    "FR",
+    "IR"
    ],
    "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "Partisan media only",
+    "contestChecked": true,
+    "label": "Unverified claim · Partisan media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2027-01-01T21:48:00Z",
+   "updated": "2027-01-01T21:48:00Z",
+   "url": "https://www.iranintl.com/en/202701013113"
+  },
+  {
+   "key": "5d4f02ceaf",
+   "eventId": "5d4f02ceaf",
+   "title": "Iran's Rezaei threatens 'unprecedented global economic crisis' if attacked",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "IQ",
+    "IR",
+    "SY",
+    "US"
+   ],
+   "severity": 2,
    "evidence": {
     "status": "reported",
     "newsrooms": 1,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Ynetnews"
+     "The Jerusalem Post"
     ],
     "outlets": 1,
     "origins": 0,
@@ -29,9 +65,9 @@
    "phase": "breaking",
    "reason": "breaking",
    "label": "",
-   "first": "2027-01-01T21:39:24Z",
-   "updated": "2027-01-01T21:39:24Z",
-   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE84N2hKZWR0VkR6MHNwb1l2Ykx1ZWd2UTlFRm1qTldRTjV2Tm5iM3lkRVpWb09XZVBFRnFwcnVxMnEzR0dwSTNLZjZrMDNfQ0FjUHExbg?oc=5"
+   "first": "2027-01-01T21:47:00Z",
+   "updated": "2027-01-01T21:47:00Z",
+   "url": "https://www.jpost.com/middle-east/iran-news/article-920065"
   },
   {
    "key": "882589c847",
@@ -406,17 +442,17 @@
    "severity": 4,
    "evidence": {
     "status": "attributed",
-    "newsrooms": 9,
+    "newsrooms": 10,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Khaleej Times",
      "The National"
     ],
-    "outlets": 14,
+    "outlets": 15,
     "origins": 1,
     "speaker": "Saudi-led coalition",
-    "independentCount": 9,
+    "independentCount": 10,
     "provenance": true,
     "contestChecked": true,
     "label": "Attributed to Saudi-led coalition, not independently confirmed"
@@ -427,39 +463,6 @@
    "first": "2026-12-31T03:46:53Z",
    "updated": "2027-01-01T19:54:59Z",
    "url": "https://www.jpost.com/middle-east/article-919967"
-  },
-  {
-   "key": "716a81e432",
-   "eventId": "716a81e432",
-   "title": "A $300 million loss: Dramatic footage emerges of Iran's strike on America's 'eyes' in the Gulf",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Ynetnews"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2027-01-01T19:53:29Z",
-   "updated": "2027-01-01T19:53:29Z",
-   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5hRGlUU292Vmw4Qm52YWtrWmpFMFY5Sy0taTlCdXQwOEN2UjVFcWhLenpkMzdfaEZqMi13MURPWWtsNUdTSzNCN2xia3phRndjYTBSTWxn?oc=5"
   },
   {
    "key": "236410d8ac",
@@ -665,41 +668,6 @@
    "url": "https://www.ukmto.org/recent-incidents?incident=b7882bde-0c42-4301-89b7-e451e0444d7d"
   },
   {
-   "key": "1f6de328e9",
-   "eventId": "1e63e447e0",
-   "title": "Vehicle Carrier Ablaze After Attack Off UAE Coast",
-   "theatre": "hormuz",
-   "tag": "Conflict",
-   "countries": [
-    "AE",
-    "GB",
-    "OM"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 3,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "gCaptain",
-     "Jordan News"
-    ],
-    "outlets": 3,
-    "origins": 0,
-    "independentCount": 3,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 3 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-30T15:00:01Z",
-   "updated": "2026-12-31T15:14:25Z",
-   "url": "https://gcaptain.com/vehicle-carrier-ablaze-after-attack-off-uae-coast/"
-  },
-  {
    "key": "efba22cc7a",
    "eventId": "efba22cc7a",
    "title": "Second Tanker Hit at Port of Jazan, Saudi Arabia",
@@ -765,6 +733,41 @@
    "first": "2026-12-30T18:59:23Z",
    "updated": "2026-12-30T18:59:23Z",
    "url": "https://maritime-executive.com/article/indian-crew-refuses-to-rejoin-sanctioned-tanker-in-yemen-after-saudi-attack"
+  },
+  {
+   "key": "1f6de328e9",
+   "eventId": "1e63e447e0",
+   "title": "Vehicle Carrier Ablaze After Attack Off UAE Coast",
+   "theatre": "hormuz",
+   "tag": "Conflict",
+   "countries": [
+    "AE",
+    "GB",
+    "OM"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "gCaptain",
+     "Jordan News"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 2 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-30T15:00:01Z",
+   "updated": "2026-12-30T15:41:39Z",
+   "url": "https://gcaptain.com/vehicle-carrier-ablaze-after-attack-off-uae-coast/"
   },
   {
    "key": "6f3bcc0c81",
