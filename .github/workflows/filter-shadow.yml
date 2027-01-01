@@ -1,9 +1,9 @@
 name: News filter trial
-# One week, then it stops by itself. Read-only for the site: see docs/FILTER-TRIAL.md.
+# One week, read-only for the site. The first run after it reviews the trial, once, and then there is nothing left to do: see docs/FILTER-TRIAL.md.
 on:
   push:
     branches: [main]
-    paths: ['.github/workflows/filter-shadow.yml', 'scripts/filter_shadow.py']
+    paths: ['.github/workflows/filter-shadow.yml', 'scripts/filter_shadow.py', 'scripts/filter_review.py']
   schedule:
     - cron: '52 */4 * * *'
   workflow_dispatch:
@@ -34,10 +34,16 @@ jobs:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           MENA_HELD_NEWS_URLS: ${{ secrets.MENA_HELD_NEWS_URLS }}
         run: python scripts/filter_shadow.py
+      - name: Review the trial once it has ended
+        env:
+          AI_BUDGET_SECONDS: "300"
+          AI_USAGE_DIR: data/ai-usage
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: python scripts/filter_review.py
       - name: Save the comparison
         if: always()
         run: |
-          for file in data/ai-usage/filter_shadow.json data/filter-shadow.json; do
+          for file in data/ai-usage/filter_shadow.json data/ai-usage/filter_review.json data/filter-shadow.json data/filter-review.json; do
             if test -f "$file"; then git add "$file"; fi
           done
           if git diff --cached --quiet; then echo "Nothing to save."; exit 0; fi
