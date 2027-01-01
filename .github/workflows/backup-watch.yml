@@ -26,7 +26,7 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-        continue-on-error: true   # without the files the next step starts the backup, which asks for itself
+        continue-on-error: true   # without the files the next step starts the backup, which asks the Worker as well
         with:
           ref: main
       - name: Start the backup unless the Worker started the next run

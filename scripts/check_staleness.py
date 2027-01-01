@@ -345,8 +345,8 @@ def watch_checks(path, now):
     problems = []
     if created and now - created > timedelta(minutes=90):
         problems.append(f"Backup watch last ran at {runs[0]['created_at']} (limit 90 minutes), so the backup could take hours to start")
-    elif held is not None and held < ONE_START:
-        problems.append("Backup watch did not wait, so it cannot start the backup: set a wait timer of 17 minutes on the backup-watch environment")
+    elif held is not None and not ONE_START <= held <= timedelta(minutes=30):
+        problems.append(f"Backup watch waited {held // timedelta(minutes=1)} minutes, so it cannot start the backup in time: set a wait timer of 17 minutes on the backup-watch environment")
     return problems, [] if runs else ["Backup watch has not run yet"]
 
 

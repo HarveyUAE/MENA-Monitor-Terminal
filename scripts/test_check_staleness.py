@@ -309,8 +309,9 @@ def test_the_watch_is_checked_for_its_wait_timer(tmp_path, monkeypatch, capsys):
         path.write_text(json.dumps(runs))
         return cs.watch_checks(path, NOW)
     assert found(run(2), run(17), run(32, 17.5)) == ([], [])           # two waiting, one that waited
-    assert "did not wait" in found(run(2, 0.5))[0][0]                  # no timer, so it ended at once
-    assert "did not wait" in found(run(2), run(17, 0.5), run(32, 17.5))[0][0]
+    assert "waited 0 minutes" in found(run(2, 0.5))[0][0]              # no timer, so it ended at once
+    assert "waited 0 minutes" in found(run(2), run(17, 0.5), run(32, 17.5))[0][0]
+    assert "waited 170 minutes" in found(run(2), run(180, 170.5))[0][0]
     assert "limit 90 minutes" in found(run(95, 17.5))[0][0]
     assert found(run(2)) == ([], [])
     assert found() == ([], ["Backup watch has not run yet"])

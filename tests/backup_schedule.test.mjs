@@ -85,8 +85,14 @@ test("the backup asks for its next turn before it waits, and again after the wai
 
 test("the watch is left behind when a headline run is asked for, and its environment holds it", () => {
   const text = read(".github/workflows/backup-watch.yml");
-  for (const line of ["    types: [requested]", "    if: github.event.workflow_run.event == 'workflow_dispatch'", "      name: backup-watch", "  actions: write"])
+  for (const line of ["    workflows: [Refresh headlines]", "    types: [requested]", "    if: github.event.workflow_run.event == 'workflow_dispatch'", "      name: backup-watch", "  actions: write"])
     assert.ok(text.split("\n").includes(line), line);
+  // One turn runs and one waits: with no group the next turn would not wait, and cancelling would end the turn that stands in.
+  const turns = read(".github/workflows/backup-schedule.yml").split("\n");
+  for (const line of ["      group: backup-schedule", "      cancel-in-progress: false"]) assert.ok(turns.includes(line), line);
+  const staleness = read(".github/workflows/staleness.yml");
+  for (const part of ["CHECK_WATCH: ${{", "backup-watch.yml/runs?", 'select(.conclusion != "skipped")', "{created_at, updated_at, conclusion}"])
+    assert.ok(staleness.includes(part), part);
 });
 
 // What the watch and the backup ask, against a Worker of our own.
