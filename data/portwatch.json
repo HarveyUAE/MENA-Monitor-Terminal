@@ -1,5 +1,5 @@
 {
-  "checked": "2027-01-01T18:45:39+00:00",
+  "checked": "2027-01-01T19:45:38+00:00",
   "ok": true,
   "capacityComparison": {
     "through": "2026-12-31",
@@ -7,8 +7,8 @@
     "rows": [
       {
         "before": 162,
-        "after": 207,
-        "change": 27.8
+        "after": 208,
+        "change": 28.4
       },
       {
         "before": 12,
@@ -26,7 +26,7 @@
         "change": -23.9
       }
     ],
-    "gap": 39.0,
+    "gap": 39.6,
     "oilDays": 12
   },
   "crossings": {
@@ -34,13 +34,13 @@
     "url": "https://hormuz.data-tracking.net/",
     "through": "2026-12-31",
     "prior": 162,
-    "current": 207,
-    "checked": "2027-01-01T18:45:39+00:00",
+    "current": 208,
+    "checked": "2027-01-01T19:45:38+00:00",
     "day": {
-      "total": 40,
-      "inbound": 18,
-      "outbound": 22,
-      "to": "2027-01-01T18:31:24+00:00"
+      "total": 44,
+      "inbound": 17,
+      "outbound": 27,
+      "to": "2027-01-01T19:31:23+00:00"
     }
   },
   "oilOut": {
@@ -55,7 +55,7 @@
   },
   "dryCargo": {
     "through": "2026-12-31",
-    "current": 82,
+    "current": 83,
     "tonsIn": 784778,
     "tonsOut": 962902
   },
@@ -242,8 +242,8 @@
   ],
   "strategy": {
     "version": 1,
-    "updated": "2027-01-01T18:42:58Z",
-    "built": "2027-01-01T18:45:42.208566+00:00",
+    "updated": "2027-01-01T19:31:23Z",
+    "built": "2027-01-01T19:45:40.160836+00:00",
     "fresh": true,
     "partial": true,
     "profiles": {
@@ -349,7 +349,7 @@
             "question": "Could a breakdown in talks affect transit?",
             "watch": "Compare dated policy changes with departures.",
             "incoming": false,
-            "leads": 8
+            "leads": 7
           }
         ],
         "posts": [
