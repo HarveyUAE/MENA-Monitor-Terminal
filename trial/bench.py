@@ -1,19 +1,21 @@
-"""Trial only, never merged: the readers' answers for four fresh editions, in the order the site asks: matches, then source labels and severities."""
-import json, os, sys
+"""Trial only, never merged: the examiner on the leading stories of four days, labels as they were and as they would be. It isn't told which is which."""
+import json, os, random, sys
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "scripts"))
-os.environ["AI_USAGE_DIR"] = str(HERE / "usage32"); (HERE / "usage32").mkdir(exist_ok=True); os.environ["AI_BUDGET_SECONDS"] = "400"
-import fetch_feeds as f, settle_severity as V, settle_sources as S, settle_stories as M
+os.environ["AI_USAGE_DIR"] = str(HERE / "usage33"); (HERE / "usage33").mkdir(exist_ok=True); os.environ["AI_BUDGET_SECONDS"] = "300"
+import self_check as C, settle_severity as V
 from second_readers import Readers
-out = {}
-for day in json.loads((HERE / "plan.json").read_text())["days"]:
-    d = json.loads((HERE / f"day_{day}.json").read_text()); at, r = f.to_utc(d["updated"]), Readers(os.environ["OPENAI_API_KEY"].strip())
-    matches = {}
-    for _ in range(2):
-        d["events"] = f.enrich(d["items"], at, matches=matches); matches |= M.ask(M.doubts(d["items"], matches, {e["key"] for e in d["events"]}), r)
-    d["events"] = f.enrich(d["items"], at, matches=matches)
-    kinds = V.ask(V.questions(d, {})[:65], r); d["events"] = f.enrich(d["items"], at, matches=matches, kinds=kinds)
-    tells = S.ask(S.questions(d, {}), r); out[day] = {"matches": matches, "kinds": kinds, "tells": tells}
-    print(day, len(matches), len(kinds), len(tells), r.why.failed, r.late, flush=True)
-(HERE / "round32.json").write_text(json.dumps(out)); print((HERE / "usage32/bench.json").read_text())
+C.LIMIT = 1500
+key = os.environ["OPENAI_API_KEY"].strip(); plan, out = json.loads((HERE / "plan.json").read_text()), {}
+items = [(day, n, v["item"]) for day, p in plan.items() for n, v in enumerate(p["variants"]) for _ in range(v["times"])]
+random.Random(7).shuffle(items)
+examiner = C.Examiner(key); marks = examiner.mark_all([item for _, _, item in items])
+for day, p in plan.items():
+    got = {}
+    for (d, n, _), mark in zip(items, marks):
+        if d == day: got.setdefault(n, []).append(mark)
+    repeats = {side: {str(a): b for a, b in examiner.repeats([p["variants"][n]["item"]["reports"][0] for n in ids]).items()} for side, ids in p["lists"].items()}
+    out[day] = {"marks": got, "repeats": repeats, "kinds": V.ask(p["severity"], Readers(key))}
+    print(day, len(got), sum(m is None for ms in got.values() for m in ms), {s: len(r) for s, r in repeats.items()}, len(out[day]["kinds"]), flush=True)
+(HERE / "round33.json").write_text(json.dumps(out)); print((HERE / "usage33/bench.json").read_text(), examiner.failed)
