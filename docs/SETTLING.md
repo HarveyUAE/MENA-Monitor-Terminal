@@ -32,7 +32,7 @@ Words that three newsrooms report, such as a threat of new strikes, stay in the 
 
 ## What it achieves
 
-Measured on 1 January 2027 on news that was not read while the questions were written: four editions of 580 reports for the matches, and 76 leading stories for the severities. Two AI readers of another company had marked the right answers from the wording alone.
+Measured on 1 January 2027 on four editions of 580 reports for the matches and 76 leading stories for the severities, none of them looked at while the questions were written. About a fifth of the reports in those editions also stand in one that was. Two AI readers of another company had marked the right answers from the wording alone.
 
 | | Rules alone | With the readers |
 |---|---|---|
@@ -43,7 +43,7 @@ Measured on 1 January 2027 on news that was not read while the questions were wr
 | Leading stories with the right severity, of 76 | 39 | 69 |
 | Wrongly at severity 5 | 6 | 0 |
 
-On the five editions that were read, reports in the wrong story went from 37 to 47 while events on several cards fell from 156 to 111 of 326. So the gain is in fewer repeats, not in fewer wrong merges.
+On the five editions that were looked at, reports in the wrong story went from 37 to 47 while events on several cards fell from 156 to 111 of 326. So the gain is in fewer repeats, not in fewer wrong merges.
 
 It costs about ten cents a day and can't pass twelve: each job has a limit of its own, 8 and 4 cents, within the site's shared one. On a day that reaches it, later doubts wait for the next. The repository variable `SETTLING_DISABLED=true` stops the questions. The collector still applies the answers in the two files, so delete those as well to go back to rules alone.
 

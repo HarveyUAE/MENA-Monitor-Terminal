@@ -19,7 +19,7 @@ from pathlib import Path
 import fetch_feeds as wire
 import same_event
 from second_readers import update
-from settled import MATCHES, load
+from settled import MATCHES, matches
 
 ROOT = Path(__file__).resolve().parents[1]
 ABOUT = "What two AI readers answered about story matches that the rules leave in doubt. No person checks them. See docs/SETTLING.md."
@@ -152,7 +152,7 @@ def ask(questions, readers):
 
 
 def main():
-    feed, answers = json.loads((ROOT / "data/feed.json").read_text(encoding="utf-8")), load(MATCHES)
+    feed, answers = json.loads((ROOT / "data/feed.json").read_text(encoding="utf-8")), matches()
     rows = feed["items"]
     new = update(MATCHES, ABOUT, answers, doubts(rows, answers, {event["key"] for event in feed["events"]}), set(map(wire.report_key, rows)), ask, QUESTIONS, "settle_stories", DAILY_USD, datetime.now(timezone.utc),
                  os.environ.get("OPENAI_API_KEY", "").strip())

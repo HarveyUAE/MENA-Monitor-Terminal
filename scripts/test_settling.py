@@ -108,21 +108,35 @@ def test_words_that_three_newsrooms_report_stay_in_the_news():
     crash = [row(n, title, source, n) for n, (title, source) in enumerate((("Bus crash kills 23 in Oman", "Reuters"), ("23 die as bus overturns in Oman", "AFP"),
                                                                             ("Oman bus crash leaves 23 dead", "AP News")), 4)]
     assert all("prominent" not in event for event in f.enrich(crash, NOW))
+    wide, = f.enrich([dict(r) for r in rows], NOW, kinds={name: {"first": "accident", "second": "accident"} for name in words})
+    assert wide["severity"] == 2 and "prominent" not in wide
 
 
-def test_a_damaged_answer_file_holds_no_answers(tmp_path):
+MATCH, KIND_ROW = {"verdict": "same", "p": .9}, {"first": "words", "second": None}
+
+
+@pytest.mark.parametrize("read, key, good, bad", [
+    (settled.matches, "a-b", MATCH, [{}, 3, None, KIND_ROW, {"verdict": "same"}, {**MATCH, "p": "high"}, {**MATCH, "p": None}, {**MATCH, "verdict": ["same"]},
+                                     {**MATCH, "leaves": 4}, {**MATCH, "at": 5}]),
+    (settled.kinds, "a", KIND_ROW, [{}, 3, None, MATCH, {"first": ["words"]}, {"first": "words", "second": "no such row"}, {**KIND_ROW, "at": 5}])])
+def test_a_damaged_file_or_row_holds_no_answers(tmp_path, read, key, good, bad):
     path = tmp_path / "answers.json"
-    assert settled.load(path) == {}
-    for text in ("{", "[]", '{"answers": [1]}', '{"answers": {"a-b": 3}}', '{"answers": {"a-b": {}}}', '{"answers": {"a": {"verdict": "same", "p": 1}}}',
-                 '{"answers": {"a-b": {"verdict": "same", "p": "high"}}}', '{"answers": {"a-b": {"verdict": "same", "p": null}}}',
-                 '{"answers": {"a": {"first": ["words"]}}}', '{"answers": {"a": {"first": "words", "second": "no such row"}}}'):
+    assert read(path) == {}
+    for text in ("{", "[]", '{"answers": [1]}', "3"):
         path.write_text(text)
-        assert settled.load(path) == {}
-    both = {"a-b": {"verdict": "same", "p": .9}, "c": {"first": "words", "second": None}}
-    settled.save(path, "about", both)
-    assert settled.load(path) == both and json.loads(path.read_text())["about"] == "about"
+        assert read(path) == {}
+    for row_ in bad:
+        settled.save(path, "about", {key: row_, key + key: good} if read is settled.kinds else {key: row_, "c-d": good})
+        assert list(read(path).values()) == [good]
+    settled.save(path, "about", {key: good})
+    assert read(path) == {key: good} and json.loads(path.read_text())["about"] == "about"
     settled.save(path, "about", {})
-    assert settled.load(path) == {}
+    assert read(path) == {}
+
+
+def test_a_match_needs_two_reports(tmp_path):
+    settled.save(tmp_path / "answers.json", "about", {"a": MATCH, "a-b-c": MATCH})
+    assert settled.matches(tmp_path / "answers.json") == {}
 
 
 # ---------- asking ----------
@@ -293,13 +307,13 @@ def test_a_run_keeps_what_still_matters(tmp_path, monkeypatch):
     path = tmp_path / "answers.json"
     old = {"at": "2026-12-20T00:00:00+00:00", "verdict": "same", "p": .9}
     assert run(path, {"a-b": old, "a-c": old, "d-e": {**old, "at": "2027-01-01T00:00:00+00:00"}}, live={"a", "b"})
-    assert set(settled.load(path)) == {"a-b", "d-e", "new-one"} and settled.load(path)["new-one"]["at"] == "2027-01-01T12:00:00+00:00"
+    assert set(settled.matches(path)) == {"a-b", "d-e", "new-one"} and settled.matches(path)["new-one"]["at"] == "2027-01-01T12:00:00+00:00"
 
 
 @pytest.mark.parametrize("key, daily", [("", 1.0), ("key", 0)])
 def test_without_a_key_or_budget_the_rules_decide(tmp_path, monkeypatch, key, daily):
     monkeypatch.setenv("AI_USAGE_DIR", str(tmp_path / "usage"))
-    assert run(tmp_path / "answers.json", {}, key, daily) == {} and settled.load(tmp_path / "answers.json") == {}
+    assert run(tmp_path / "answers.json", {}, key, daily) == {} and settled.matches(tmp_path / "answers.json") == {}
 
 
 # ---------- what it achieves ----------
