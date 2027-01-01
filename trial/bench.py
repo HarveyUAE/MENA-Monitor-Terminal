@@ -17,7 +17,7 @@ else:
         matches.update(S.ask(a, r)); kinds.update(V.ask(b, r)); print(turn, len(a), len(b), r.why.failed, r.why.last, flush=True)
     (HERE / "settled6.json").write_text(json.dumps([matches, kinds]))
 out = {}
-for name, m, k in (("before", {}, {}), ("after", matches, kinds)):
+for name, m, k in (("before", {}, {}), ("after", matches, kinds), ("again", matches, kinds)):
     if name == "before" and not json.loads((HERE / "plan.json").read_text()).get("before"): continue
     feed["events"] = f.enrich(feed["items"], now, matches=m, kinds=k)
     x = C.Examiner(key); out[name] = C.check(feed, x, datetime.now(timezone.utc)); print(name, x.failed, json.dumps({k: v for k, v in out[name].items() if k != "misses"}), flush=True)

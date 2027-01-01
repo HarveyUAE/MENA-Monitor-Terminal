@@ -51,9 +51,11 @@ def shown(row):
 
 
 def item_text(item):
+    hidden = item.get("total", 0) - len(item["reports"])
     lines = [f"{n}. {shown(row)}" for n, row in enumerate(item["reports"], 1)]
     text = " ".join((item["reports"][0].get("summary") or "").split())[:300]
-    return f"Label: {item['label']}\n" + lines[0] + (f"\n   Text: {text}" if text else "") + "".join("\n" + line for line in lines[1:])
+    return "\n".join([f"Label: {item['label']}", lines[0], *([f"   Text: {text}"] if text else []), *lines[1:],
+                      *([f"({hidden} more reports, from {item['newsrooms']} outlets in all, are not listed.)"] if hidden > 0 else [])])
 
 
 def leading(feed):
@@ -69,7 +71,8 @@ def leading(feed):
             continue
         joined = len(members) > 1
         found.append({"id": str(event.get("eventId") or event["key"]), "title": event["title"], "reports": (lead + rest)[:MOST], "severity": event["severity"],
-                      "byRules": event.get("severityByRules") or event["severity"], "label": (event.get("evidence") or {}).get("label") or "", "many": joined})
+                      "byRules": event.get("severityByRules") or event["severity"], "label": (event.get("evidence") or {}).get("label") or "", "many": joined,
+                      "total": len(members), "newsrooms": len({row["source"].replace(" (via Google News)", "") for row in members})})
     return found
 
 
@@ -183,7 +186,9 @@ def check(feed, examiner, now):
             tally[name] += is_wrong
         if any(wrong.values()):
             misses.append({"story": story["id"], "wrong": [name for name, is_wrong in wrong.items() if is_wrong],
-                           **({"severity": [story["severity"], answer["levels"]]} if wrong["severity"] else {})})
+                           **({"severity": [story["severity"], answer["levels"]]} if wrong["severity"] else {}), **({"label": answer["label"]} if wrong["label"] else {}),
+                           **({"strangers": [wire.report_key(story["reports"][k - 1]) for k in answer["strangers"]]} if wrong["grouping"] else {}),
+                           **({"same": stories[again[n]]["id"]} if n in again else {})})
     good = marked - len(misses)
     result = {"at": now.isoformat(timespec="seconds"), "examiner": EXAMINER, "stories": marked, "right": good, "wrong": tally, "wrongAtSeverity5": wrong_five,
               "severityRight": {"rules": by_rules, "readers": settled_right}, "mixed": [strange, many], "control": control, "trusted": trusted,

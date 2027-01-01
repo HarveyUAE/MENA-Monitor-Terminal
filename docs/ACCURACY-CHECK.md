@@ -12,7 +12,7 @@ Severity is how serious the event is for the region's security, politics and tra
 |---|---|---|
 | 1 | Routine | Everyday news with no effect on security, politics or trade |
 | 2 | Notable | Words without action: statements, threats, fears, denials, visits and talks. Also business news, comment, and accidents such as a bus crash, however many die |
-| 3 | Significant | Sanctions, bans, arrests, kidnappings, protests, votes, interest rate and credit rating decisions, and orders to leave or take shelter. Floods and earthquakes, however many die. Violence that kills fewer than ten |
+| 3 | Significant | Sanctions, bans, arrests, kidnappings, protests, votes, interest rate and credit rating decisions, a force majeure, and orders to leave or take shelter. Floods and earthquakes, however many die. Violence that kills fewer than ten |
 | 4 | Serious | Violence that kills 10 to 49. An attack on a ship, on an energy site, port, airport, base, embassy or hospital, or on Saudi Arabia, the UAE, Qatar, Kuwait, Bahrain or Oman, even if it was intercepted. Sea mines, a seized ship, an execution, a blockade, a state of emergency, a closed port, airspace or border, a ceasefire violation or a currency devaluation |
 | 5 | Critical | War declared, an invasion, a coup, a leader assassinated, the end of a ceasefire, Hormuz closed, or violence that kills 50 or more |
 
