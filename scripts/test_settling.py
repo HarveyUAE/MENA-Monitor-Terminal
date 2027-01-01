@@ -97,6 +97,18 @@ def test_the_collector_applies_both_kinds_of_answer():
     assert event["severity"] == 2 and (event["severityByRules"] == lead["severity"] if lead["severity"] != 2 else "severityByRules" not in event)
 
 
+def test_words_that_three_newsrooms_report_stay_in_the_news():
+    rows = [row(1, "Trump weighs new strikes on Iran", "Reuters", 3), row(2, "Trump is weighing fresh strikes on Iran", "Bloomberg", 4),
+            row(3, "US President Trump weighs resuming strikes on Iran", "AP News", 5)]
+    words = {f.report_key(r): {"first": "words", "second": "words"} for r in rows}
+    wide, = f.enrich([dict(r) for r in rows], NOW, kinds=words)
+    one, = f.enrich([dict(rows[0])], NOW, kinds=words)
+    plain, = f.enrich([dict(r) for r in rows], NOW)
+    assert plain["severity"] >= 3 and "prominent" not in plain
+    assert wide["severity"] == one["severity"] == 2 and wide["prominent"] is True and "prominent" not in one
+    assert one["score"] < wide["score"] <= plain["score"]
+
+
 def test_a_damaged_answer_file_holds_no_answers(tmp_path):
     path = tmp_path / "answers.json"
     assert settled.load(path) == {}
@@ -167,6 +179,7 @@ def test_only_matches_near_the_line_are_in_doubt_and_each_once():
     for doubt in found:
         assert not {"Central Bank of Egypt holds interest rates", "UKMTO #290 · Attack · Gulf of Oman"} & {r["title"] for r in doubt["a"] + doubt["b"]}
     assert settle_stories.doubts(rows, {doubt["key"]: {"verdict": "open"} for doubt in found}) == []
+    assert settle_stories.doubts(rows, {}, {rows[0]["eventKey"]}) == found and settle_stories.doubts(rows, {}, {"another"}) == []     # not ranked, not asked
 
 
 def test_what_the_readers_see_holds_no_verdict_of_the_rules():
@@ -283,4 +296,4 @@ def test_the_recorded_answers_mend_days_the_method_had_not_seen():
     before, after = (measure_settling.fit_same_event.agreement(day, answers) for answers in (None, store["matches"][day["day"]]))
     assert after["split"] <= .7 * before["split"] and after["mixed"] <= before["mixed"]
     found = measure_settling.severity(store["severity"])["check"]
-    assert found["settled"] >= 85 > 70 > found["rules"] and found["settledWrongAt5"] == 0
+    assert found["settled"] >= 85 > 60 > found["rules"] and found["settledWrongAt5"] == 0

@@ -10,6 +10,7 @@ import math
 import os
 import sys
 import threading
+import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import timedelta
 from pathlib import Path
@@ -22,6 +23,7 @@ FIRST, SECOND = "gpt-6-luna", "gpt-6.1-terra"
 DECISIONS_URL = "https://api.openai.com/v1/decisions"
 WORKERS, BATCH = 8, 8
 FIRST_SECONDS, SECOND_SECONDS = 20, 60
+SECONDS = 100           # for all calls of one run together, unless AI_BUDGET_SECONDS says otherwise
 KEEP_DAYS = 2           # how long an answer stays after its report has left the feed
 USAGE = Path(__file__).resolve().parents[1] / "data/ai-usage"
 
@@ -50,13 +52,15 @@ def update(path, about, answers, todo, live, ask, limit, job, daily_usd, now, ke
 class Readers:
     def __init__(self, key, send=post_json):
         self.headers, self.send, self.why = {"Authorization": f"Bearer {key}"}, send, Trouble()
+        self.deadline = time.monotonic() + float(os.environ.get("AI_BUDGET_SECONDS", "").strip() or SECONDS)
 
     def _ask(self, url, payload, seconds, task, model, tier):
         """The reply, or None. Every billed reply is recorded before anything in it can be wrong."""
-        if self.why.stop:
+        left = self.deadline - time.monotonic()
+        if self.why.stop or left < 2:       # what was answered so far is kept, and the rest waits for the next run
             return None
         try:
-            data = self.send(url, payload, self.headers, timeout=seconds)
+            data = self.send(url, payload, self.headers, timeout=min(seconds, left))
             used = data.get("usage") or {}
             if "input_tokens" in used:      # the Decisions API bills what it reads and nothing that it writes
                 used = {"prompt_tokens": used["input_tokens"], "total_tokens": used["input_tokens"]}
@@ -75,7 +79,9 @@ class Readers:
                 found = {answer["name"]: answer for answer in data["answers"]}
                 return {q["name"]: number(found[q["name"]]["probability"]) if q["type"] == "predicate" else known(q, found[q["name"]]["choice"])
                         for q in questions}
-            except (KeyError, TypeError, ValueError):       # a refusal has no answer
+            except (KeyError, TypeError, ValueError) as error:
+                if data is not None and "refusal" not in str(data.get("answers"))[:2000]:
+                    self.why.note(f"unusable reply: {type(error).__name__}")
                 return None
         with ThreadPoolExecutor(WORKERS) as pool:
             return list(pool.map(one, texts))
@@ -90,7 +96,9 @@ class Readers:
             try:
                 said = json.loads(reply_text(data)[0])["answers"]
                 return [said.get(str(n)) if said.get(str(n)) in answers else None for n in range(1, len(batch) + 1)]
-            except (DraftError, KeyError, TypeError, ValueError, AttributeError):
+            except (DraftError, KeyError, TypeError, ValueError, AttributeError) as error:
+                if data is not None:
+                    self.why.note(f"unusable reply: {type(error).__name__}")
                 return [None] * len(batch)
         with ThreadPoolExecutor(WORKERS) as pool:
             return [answer for batch in pool.map(few, [texts[i:i + BATCH] for i in range(0, len(texts), BATCH)]) for answer in batch]
@@ -98,7 +106,7 @@ class Readers:
 
 class Trouble:
     """Counts failed calls, so that a refused account or an outage ends the run early."""
-    LIMIT = 6
+    LIMIT = 8
 
     def __init__(self):
         self.lock, self.failed, self.last = threading.Lock(), 0, ""

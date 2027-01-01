@@ -84,8 +84,9 @@ def pair(a, b):
     return f"STORY A\n{told(a)}\n\nSTORY B\n{told(b)}"
 
 
-def doubts(rows, answers):
-    """What to ask next, the nearest to the line first. Two stories are asked about once, whichever of their reports the answer names."""
+def doubts(rows, answers, shown=None):
+    """What to ask next, the nearest to the line first. Two stories are asked about once, whichever of their reports the answer names, and
+    only when at least one of them is among ``shown``, the stories that the site ranks."""
     rows = [row for row in rows if not row.get("bulletinKey") and not row["title"].startswith("UKMTO #")]     # notices follow their own numbering
     _, apart = wire.story_rules(rows)
     pairs, stories, at = wire.edition_of(rows).pairs(), {}, {}
@@ -100,11 +101,11 @@ def doubts(rows, answers):
     asked = {frozenset(at[where[name]] for name in key.split("-")) for key in answers if all(name in where for name in key.split("-"))}
     found = []
     for (a, b), (score, i, j) in near.items():
-        if frozenset((a, b)) not in asked and not apart(stories[a], stories[b]):
+        if frozenset((a, b)) not in asked and (shown is None or a in shown or b in shown) and not apart(stories[a], stories[b]):
             found.append({"ask": "join", "key": key_of(rows[i], rows[j]), "gap": same_event.JOIN - score,
                           "a": telling([rows[n] for n in stories[a]], rows[i]), "b": telling([rows[n] for n in stories[b]], rows[j])})
-    for story in stories.values():
-        for n in story if len(story) > 1 else ():
+    for name, story in stories.items():
+        for n in story if len(story) > 1 and (shown is None or name in shown) else ():
             others = sorted(((pairs.get((n, m), same_event.UNLIKE), -m) for m in story if m != n), reverse=True)
             closest, m = others[0][0], -others[0][1]
             match = same_event.CLOSEST * closest + (1 - same_event.CLOSEST) * sum(score for score, _ in others) / len(others)
@@ -151,9 +152,9 @@ def ask(questions, readers):
 
 
 def main():
-    rows = json.loads((ROOT / "data/feed.json").read_text(encoding="utf-8"))["items"]
-    answers = load(MATCHES)
-    new = update(MATCHES, ABOUT, answers, doubts(rows, answers), set(map(wire.report_key, rows)), ask, QUESTIONS, "settle_stories", DAILY_USD, datetime.now(timezone.utc),
+    feed, answers = json.loads((ROOT / "data/feed.json").read_text(encoding="utf-8")), load(MATCHES)
+    rows = feed["items"]
+    new = update(MATCHES, ABOUT, answers, doubts(rows, answers, {event["key"] for event in feed["events"]}), set(map(wire.report_key, rows)), ask, QUESTIONS, "settle_stories", DAILY_USD, datetime.now(timezone.utc),
                  os.environ.get("OPENAI_API_KEY", "").strip())
     print(", ".join(f"{n} {what}" for what, n in Counter(
         "joined" if a["verdict"] == "same" else "taken out" if a.get("leaves") else "kept apart" if a["asked"] == "join" else "left in" for a in new.values()).items()))

@@ -2357,7 +2357,7 @@ def _names_a_source(text):
 
 
 # "..., says escalation has failed to resolve crisis": what follows "says" is the statement, not a name.
-SENTENCE = re.compile(r"\b(?:[Hh]as|[Hh]ave|[Hh]ad|[Ii]s|[Aa]re|[Ww]as|[Ww]ere|[Ww]ould|[Cc]ould|[Cc]an|[Cc]annot|[Mm]ust|[Ss]hould|will|may|might)\b")
+SENTENCE = re.compile(r"\b(?:[Hh]as|[Hh]ave|[Hh]ad|[Ii]s|[Aa]re|[Ww]as|[Ww]ere|[Ww]ould|[Cc]ould|can|[Cc]annot|[Mm]ust|[Ss]hould|will|may|might)\b")
 
 
 def _speaker(text):
@@ -3348,7 +3348,7 @@ def build_events(clusters, now, limit=MAX_EVENTS, candidates=(), previous_items=
             sev = min(sev, 2)
         elif ROUNDUP_TITLE.search(lead.get("title", "")) and len(members) == 1:
             sev = min(sev, 2)
-        by_rules, sev = sev, settled.severity(sev, (kinds or {}).get(report_key(lead)), death_tolls.deaths(lead.get("title")))
+        by_rules, sev = sev, settled.severity(sev, (kinds or {}).get(report_key(lead)))
         last = members[-1]["_ts"]
         age_h = max((now - last).total_seconds() / 3600, 0)
         best = min(("ABCDEF".find((m.get("grade") or "C3")[0]) if (m.get("grade") or "C")[0] in "ABCDEF" else 9) for m in carrying)
@@ -3370,7 +3370,9 @@ def build_events(clusters, now, limit=MAX_EVENTS, candidates=(), previous_items=
                 row["contested"] = True
         if contest or uncertain:
             diversity = min(1, diversity)
-        weight = sev
+        # What three newsrooms report stays in the news even when it is only words ("Trump weighs new strikes"), though below the attacks.
+        prominent = sev == 2 and len(independent) >= 3 and not non_attack_accident
+        weight = max(sev, min(by_rules, 3)) if prominent else sev
         # Reports can add corroboration without moving the event clock. A correction,
         # denial or new consequence advances it through the same detector as the timeline.
         step = struck_again(last_step(members, lead.get("title", "")), members, notices)
@@ -3434,6 +3436,8 @@ def build_events(clusters, now, limit=MAX_EVENTS, candidates=(), previous_items=
             "entities": entities,
             "severity": sev,
             **({"severityByRules": by_rules} if by_rules != sev else {}),       # settled by two AI readers (settled.py)
+            **({"prominent": True} if prominent else {}),
+            "leadKey": report_key(lead),        # the report that the readers' answer about the severity belongs to
             "first": members[0]["t"],
             "last": members[-1]["t"],
             "newFactAt": step["t"],

@@ -13,16 +13,15 @@ import os
 from datetime import datetime, timezone
 from pathlib import Path
 
-import death_tolls
 import fetch_feeds as wire
 from second_readers import update
 from settle_stories import telling, told
-from settled import LEVELS, SEVERITY, level, load
+from settled import LEVELS, SEVERITY, load
 
 ROOT = Path(__file__).resolve().parents[1]
 ABOUT = "Which row of the severity table two AI readers chose for each story. No person checks them. See docs/SETTLING.md."
 QUESTIONS = 60          # new ones in one run
-DAILY_USD = .08
+DAILY_USD = .04
 ROWS = {
     "routine": "Everyday news with no effect on security, politics or trade: culture, sport, weather, tourism, local services, an ordinary court case.",
     "words": "Words without action: a statement, accusation, threat, warning, fear, forecast, denial, appeal, condemnation, finding of an inquiry, plan "
@@ -32,7 +31,8 @@ ROWS = {
     "comment": "Comment, analysis, interview, feature, podcast, look back, anniversary, or a round-up of several subjects.",
     "accident": "An accident or ordinary crime, such as a bus crash, a fire or a murder, however many die.",
     "step": "One of these, when it took place: sanctions, a ban or suspension, an arrest or detention, a kidnapping, a protest, a strike by workers, a vote, "
-            "a deployment of troops, an interest rate or credit rating decision, an order to leave or to take shelter. Any other step is words or business.",
+            "a deployment of troops, an interest rate or credit rating decision, a force majeure, an order to leave or to take shelter. Any other step is "
+            "words or business.",
     "disaster": "A flood, earthquake, storm or epidemic, however many die.",
     "violence": "An attack, strike, clash or shooting that took place and killed fewer than ten people, or for which no number of dead is given, and that "
                 "fits no row below. Also a running total of the dead since a war or a government began, however high.",
@@ -60,19 +60,19 @@ def questions(feed, answers):
         stories.setdefault(row.get("eventKey"), []).append(row)
     for event in sorted(feed["events"], key=lambda event: event.get("score") or 0, reverse=True):
         members = stories.get(event["key"], [])
-        lead = next((row for row in members if row["title"] == event["title"]), None)
+        key = event.get("leadKey")
+        lead = next((row for row in members if wire.report_key(row) == key), None)
         if lead is None or lead["title"].startswith("UKMTO #"):     # the notice says itself what kind it is
             continue
-        rules, dead = event.get("severityByRules") or event["severity"], death_tolls.deaths(lead["title"])
-        key, answer = wire.report_key(lead), answers.get(wire.report_key(lead)) or {}
-        if "first" not in answer or "second" not in answer and disputed(rules, answer["first"], dead):
-            found.setdefault(key, {"key": key, "rules": rules, "dead": dead, "text": told(telling(members, lead, 4)), "first": answer.get("first")})
+        rules, answer = event.get("severityByRules") or event["severity"], answers.get(key) or {}
+        if "first" not in answer or "second" not in answer and disputed(rules, answer["first"]):
+            found.setdefault(key, {"key": key, "rules": rules, "text": told(telling(members, lead, 4)), "first": answer.get("first")})
     return list(found.values())
 
 
-def disputed(rules, first, dead):
+def disputed(rules, first):
     """Whether the second reader's answer can change the level."""
-    return level(first, dead) != rules or rules == 5
+    return LEVELS[first] != rules or rules == 5
 
 
 def ask(todo, readers):
@@ -80,7 +80,7 @@ def ask(todo, readers):
     for q, said in zip(fresh, readers.first([q["text"] for q in fresh], [KIND], "severity")):
         q["first"] = (said or {}).get("kind")
     found = {q["key"]: {"first": q["first"]} for q in todo if q["first"]}
-    again = [q for q in todo if q["first"] and disputed(q["rules"], q["first"], q["dead"])]
+    again = [q for q in todo if q["first"] and disputed(q["rules"], q["first"])]
     for q, said in zip(again, readers.second([q["text"] for q in again], RULE, LEVELS, "severity")):
         if said:
             found[q["key"]]["second"] = said
