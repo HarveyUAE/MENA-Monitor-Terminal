@@ -1,6 +1,73 @@
 {
- "generated": "2027-01-01T07:31:23Z",
+ "generated": "2027-01-01T07:46:50Z",
  "alerts": [
+  {
+   "key": "f290e602cd",
+   "eventId": "f290e602cd",
+   "title": "Iran confirms visit by five regional foreign ministers amid push to revive US talks",
+   "theatre": "iran",
+   "tag": "Negotiations",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Rudaw"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "Iran",
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2027-01-01T07:41:11Z",
+   "updated": "2027-01-01T07:41:11Z",
+   "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9ZTTVFZVByLW9BMWttdUZaQlZvWEN4N2FxTDdWN3NabkhuRDhxbmxzYmRUZ1AzSno2NGlfRzBxOVEzbzV1UklvN0NqVmhMOHFPOHhoeTltYnRJMGxrMkF2c05zQQ?oc=5"
+  },
+  {
+   "key": "0ab8303f59",
+   "eventId": "6970dee53a",
+   "title": "Israeli Strikes in Gaza Kill 10 Including Two Children",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Asharq Al-Awsat"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "developing",
+   "reason": "severity",
+   "label": "",
+   "first": "2027-01-01T07:05:50Z",
+   "updated": "2027-01-01T07:34:53Z",
+   "url": "https://english.aawsat.com/node/5359120"
+  },
   {
    "key": "84c5f706c3",
    "eventId": "84c5f706c3",
@@ -45,7 +112,6 @@
     "US",
     "AE",
     "IL",
-    "IQ",
     "OM"
    ],
    "severity": 4,
@@ -58,7 +124,7 @@
      "Bloomberg",
      "Financial Times"
     ],
-    "outlets": 13,
+    "outlets": 14,
     "origins": 1,
     "speaker": "Trump",
     "independentCount": 11,
@@ -72,38 +138,6 @@
    "first": "2026-12-31T10:49:32Z",
    "updated": "2027-01-01T07:15:00Z",
    "url": "https://www.bloomberg.com/news/articles/2027-01-01/trump-says-nothing-imminent-iran-worries-new-strikes-middle-east"
-  },
-  {
-   "key": "6970dee53a",
-   "eventId": "6970dee53a",
-   "title": "Israeli attacks kill 9 Palestinians, including 2 children, in Gaza on New Year’s Day",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "State media only",
-    "contestChecked": true,
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2027-01-01T07:05:50Z",
-   "updated": "2027-01-01T07:05:50Z",
-   "url": "https://www.aa.com.tr/en/middle-east/israeli-attacks-kill-9-palestinians-including-2-children-in-gaza-on-new-year-s-day/4177687"
   },
   {
    "key": "9f3473dedc",
@@ -168,39 +202,6 @@
    "first": "2027-01-01T06:50:05Z",
    "updated": "2027-01-01T06:50:05Z",
    "url": "https://www.thenationalnews.com/business/economy/2027/01/01/uae-sierra-leone-trade-deal-comes-into-force-as-bilateral-trade-nears-153m/"
-  },
-  {
-   "key": "65e29f21c2",
-   "eventId": "65e29f21c2",
-   "title": "Türkiye cuts tariffs on Ukrainian goods under trade pact",
-   "theatre": "turkey",
-   "tag": "Markets",
-   "countries": [
-    "TR",
-    "UA"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Hurriyet Daily News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2027-01-01T06:40:04Z",
-   "updated": "2027-01-01T06:40:04Z",
-   "url": "https://www.hurriyetdailynews.com/turkiye-cuts-tariffs-on-ukrainian-goods-under-trade-pact-231271"
   },
   {
    "key": "763dcae86a",
@@ -331,39 +332,6 @@
    "url": "https://shafaq.com/en/Report/Iraq-s-economy-in-2026-Oil-exports-recovered-state-finances-did-not"
   },
   {
-   "key": "9f71f1f337",
-   "eventId": "9f71f1f337",
-   "title": "Saudi Chief of Staff, Yemeni Defense Minister Discuss Developments in Yemen",
-   "theatre": "redsea",
-   "tag": "Politics",
-   "countries": [
-    "SA",
-    "YE"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Asharq Al-Awsat"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2027-01-01T05:40:48Z",
-   "updated": "2027-01-01T05:40:48Z",
-   "url": "https://english.aawsat.com/node/5359098"
-  },
-  {
    "key": "6a92e7d39b",
    "eventId": "61433ceb60",
    "title": "Houthi cruise missile, 2 drones and bomb boat intercepted: Saudi-led coalition",
@@ -397,38 +365,6 @@
    "first": "2026-12-31T10:05:33Z",
    "updated": "2027-01-01T05:34:30Z",
    "url": "https://gulfnews.com/world/gulf/saudi/houthi-cruise-missile-2-drones-and-bomb-boat-intercepted-saudi-led-coalition-1.500802130"
-  },
-  {
-   "key": "b1d6dd0dbb",
-   "eventId": "b1d6dd0dbb",
-   "title": "Egyptian FM to visit Tehran on Saturday",
-   "theatre": "iran",
-   "tag": "Politics",
-   "countries": [
-    "EG",
-    "IR"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "State media only",
-    "contestChecked": true,
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2027-01-01T05:33:39Z",
-   "updated": "2027-01-01T05:33:39Z",
-   "url": "https://en.mehrnews.com/news/250511/Egyptian-FMr-to-visit-Tehran-on-Saturday"
   },
   {
    "key": "78f0c2a232",
@@ -995,6 +931,39 @@
    "first": "2026-12-27T07:34:29Z",
    "updated": "2026-12-27T07:34:29Z",
    "url": "https://www.ukmto.org/recent-incidents?incident=7e98ef35-acb3-4715-ae8b-86d542b52e73"
+  },
+  {
+   "key": "3d77aac145",
+   "eventId": "3d77aac145",
+   "title": "UKMTO #270 · Attack · Northern Arabian Gulf",
+   "theatre": "hormuz",
+   "tag": "Conflict",
+   "countries": [
+    "GB",
+    "SA"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 0,
+    "partisanOnly": false,
+    "official": true,
+    "confirmers": [
+     "UKMTO"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Official record"
+   },
+   "phase": "sustained",
+   "reason": "material",
+   "label": "GCC security",
+   "first": "2026-12-25T15:02:24Z",
+   "updated": "2026-12-25T15:02:24Z",
+   "url": "https://www.ukmto.org/recent-incidents?incident=6d457f0b-fc9c-42bd-a350-aaab1592e709"
   }
  ]
 }
