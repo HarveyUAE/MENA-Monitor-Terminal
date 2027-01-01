@@ -131,6 +131,25 @@ def ideas(text):
 EXPLOSION = re.compile(r"\b(?:explo|blast|detonat)", re.I)
 
 
+# "US, Israel launch joint airstrikes on Iran": who struck is the news. A report that explosions were heard does not tell that.
+# In "Tanker struck off Oman" and "Three dead in car bomb" nobody is named for it.
+STRIKER = re.compile(r"^[^:;]{2,60}?\b(?:launch\w*|(?:strikes?|struck|attack(?:s|ed)?|(?<!car )(?<!truck )bomb(?:s|ed)?|hits?|pound(?:s|ed)?|raid(?:s|ed)?"
+                     r"|shell(?:s|ed)|target(?:s|ed)?|carr(?:y|ies|ied) out|conduct(?:s|ed)?)\b(?!\s+(?:by|in|off|near|at|with|on|amid|(?:a )?mines?)\b))", re.I)
+PARTIES = {"houthi", "militia", "coalition", "guards", "hezbollah", "hamas", "rsf"}
+STRUCK = re.compile(r"\b(?:attack\w*|(?:air)?strik\w*|struck|bomb\w*|raid\w*|shell(?:s|ed|ing)|missiles?|rockets?|drones?|projectiles?|launch\w*|(?<!blasts )(?<!explosions )hit|target\w*|jets"
+                    r"|warplanes|operation|offensive|campaign|retaliat\w*|responsib\w+|blam\w+|behind)\b", re.I)
+NOT_YET = re.compile(r"\b(?:fears?|threat\w*|warn\w*|weigh\w*|tensions?|ahead of|possible|looms?|expected)\b", re.I)
+
+
+def only_heard(headline, text):
+    """The headline says who struck, and the text only that something exploded."""
+    claim, who = main_clause(headline), STRIKER.match(main_clause(headline))
+    if not who or not EXPLOSION.search(text) or EXPLOSION.search(claim) or STRUCK.search(text) and not NOT_YET.search(text):
+        return False
+    named = lambda words: {"iran" if name == "guards" else name for name in ideas(words)[2] | ideas(words)[0] & PARTIES}
+    return bool(named(who[0])) and not named(who[0]) & named(main_clause(text))
+
+
 def coverage(headline, text):
     """Share of the headline's own claim that a text also reports, 0 to 1. A country counts half."""
     return _share(ideas(main_clause(headline)), text)
@@ -462,7 +481,7 @@ def role(lead, title):
     # tanker attacks does not tell that "Iraq sends a delegation after tanker attacks": it has none of the headline's first half.
     if AFTERMATH.search(lead) and ideas(main_clause(lead))[0] & ideas(title)[0] and _share(ideas(OPENING.sub("", lead)), title) >= WHOLE:
         share = max(share, SAME)
-    if elsewhere(lead, title) or only_stopped(lead, title):
+    if elsewhere(lead, title) or only_stopped(lead, title) or only_heard(lead, title):
         return "related"
     # A toll grows, so a detailed headline matched almost in full keeps its claim. "Strike kills two in Gaza" has no such detail.
     what, sites, _ = ideas(main_clause(lead))

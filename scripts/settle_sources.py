@@ -23,6 +23,7 @@ MOST = 10               # reports asked about in one story. With more than these
 CLEAR = .7              # a report that repeats this share of the headline counts unasked: the readers overruled 4% of these
 SURE = .65              # the first reader's probability, either way, from which it takes the matter to the second
 QUESTIONS = 60          # new ones in one run
+TOP = 10                # a question about one of so many leading stories does not wait for the next round
 DAILY_USD = .02
 NEWS = (
     "It does when its own news is the same occurrence, statement or decision, in any words and with any figures. It does not when its news is something "
@@ -48,7 +49,7 @@ def questions(feed, answers):
     stories, found = {}, {}
     for row in feed["items"]:
         stories.setdefault(row.get("eventKey"), []).append(row)
-    for event in sorted(feed["events"], key=lambda event: event.get("score") or 0, reverse=True):
+    for rank, event in enumerate(sorted(feed["events"], key=lambda event: event.get("score") or 0, reverse=True)):
         members = stories.get(event["key"], [])
         lead = next((row for row in members if wire.report_key(row) == event.get("leadKey")), None)
         if lead is None or lead.get("development") or event["evidence"].get("official"):
@@ -57,7 +58,7 @@ def questions(feed, answers):
         for row in others[:MOST]:
             rules, key = wire.claims.role(lead["title"], row["title"]) == "carries", key_of(lead, row)
             if key not in answers and not (rules and wire.claims.coverage(lead["title"], row["title"]) >= CLEAR):
-                found.setdefault(key, {"key": key, "rules": rules, "text": text(lead, row)})
+                found.setdefault(key, {"key": key, "rules": rules, "top": rank < TOP, "text": text(lead, row)})
     return list(found.values())
 
 
@@ -78,8 +79,9 @@ def ask(todo, readers):
 
 def main():
     feed, answers = json.loads((ROOT / "data/feed.json").read_text(encoding="utf-8")), sources()
-    update(SOURCES, ABOUT, answers, questions(feed, answers), set(map(wire.report_key, feed["items"])), ask, QUESTIONS, "settle_sources", DAILY_USD,
-           datetime.now(timezone.utc), os.environ.get("OPENAI_API_KEY", "").strip())
+    todo = questions(feed, answers)
+    update(SOURCES, ABOUT, answers, todo, set(map(wire.report_key, feed["items"])), ask, QUESTIONS, "settle_sources", DAILY_USD,
+           datetime.now(timezone.utc), os.environ.get("OPENAI_API_KEY", "").strip(), urgent=[q for q in todo if q["top"]])
 
 
 if __name__ == "__main__":

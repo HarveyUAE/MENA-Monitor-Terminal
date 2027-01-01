@@ -115,6 +115,23 @@ def test_the_summary_slot_never_shows_a_condemnation_of_the_event():
     assert S.build(feed, {}, fetch=closed, now=NOW, limit=0)["stories"]["k"]["publisher"] == "The National"
 
 
+def test_an_explosion_does_not_tell_who_struck():
+    """On 2 January five reports of explosions in Iran counted as confirming that the US and Israel had struck it."""
+    lead = "US, Israel launch joint airstrikes on Iran as explosions rock Tehran, Mashhad"
+    for title in ("Blasts hit several Iranian cities, including Tehran", "Explosions reported in Iranian cities after Trump meets with security aides", "Report: Explosions heard in Iran",
+                  "Iranian state media reports explosions in Tehran and other cities as US-Iran tensions ratchet up", "Explosions heard in Iran as Trump weighs strikes"):
+        assert C.role(lead, title) == "related", title
+    for title in ("US, Israel launch fresh strikes on Iran, Axios reporter says", "US-Israel launch fresh strikes on Iran",
+                  "Explosions heard across Iran after US and Israel launch airstrikes", "Explosions rock Tehran and Mashhad as Israel says it has begun attacking Iran"):
+        assert C.role(lead, title) == "carries", title
+    assert C.role("IRGC launches missiles at base in Erbil", "Iran claims responsibility for blasts near Erbil base") == "carries"
+    assert C.role("Explosions rock Tehran and Mashhad", "Explosions heard in Tehran, Mashhad: Iranian media") == "carries"
+    for lead, title in (("Tanker hit by missile off Oman coast near Sohar", "Explosion on tanker off Oman near Sohar"), ("Iranian tanker struck off Oman coast near Sohar", "Explosion on tanker off Oman near Sohar"),
+                        ("Iran Says 3 Oil Tankers Struck Mines in Strait of Hormuz", "Three oil tankers explode west of Strait of Hormuz, North of Khasab"),
+                        ("Three Dead in Damascus Car Bomb", "Syrian interior ministry says car explosion kills 3 in Damascus")):
+        assert C.role(lead, title) == "carries", title             # the first says who was hit, and nobody says who did it
+
+
 def test_what_happened_is_not_who_said_it():
     for title in ("Explosions rock Iran as blasts heard in Tehran and Mashhad, attempted assassination reported", "Two ships struck by unknown projectiles in Strait of Hormuz, fires reported",
                   "Explosion reported near oil tanker off Iraq’s Al-Faw peninsula", "Five said killed in strikes across Gaza on Wednesday", "JPMorgan Said to Facilitate Milestone Payment to Syria From Zain",

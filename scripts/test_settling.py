@@ -273,6 +273,7 @@ def test_only_reports_that_could_count_are_asked_about():
     todo = settle_sources.questions(feed, {})
     assert [(q["key"], q["rules"]) for q in todo] == [(f"{f.report_key(row(1, ''))}-{f.report_key(far)}", False)]     # the near one repeats the headline
     assert todo[0]["text"].startswith("HEADLINE\nUK withdraws diplomats from Iran\n\nREPORT\nBritain evacuates") and "related" not in todo[0]["text"]
+    assert todo[0]["top"] and not any(q["top"] for q in settle_sources.questions({**feed, "events": [{"key": str(n), "score": 9} for n in range(10)] + feed["events"]}, {}))
     assert settle_sources.questions(feed, {todo[0]["key"]: {"verdict": "open"}}) == [] == settle_sources.questions(labelled(far, evidence={"official": True}), {})
 
 
@@ -378,13 +379,26 @@ def test_questions_wait_half_an_hour_for_company_unless_they_are_urgent(tmp_path
     ago = lambda minutes: {"a-b": {"verdict": "same", "p": .9, "at": (NOW - timedelta(minutes=minutes)).isoformat(timespec="seconds")}}
     asked = lambda minutes, **more: bool(second_readers.update(tmp_path / "answers.json", "about", ago(minutes), ["q1"], {"a", "b"}, lambda *_: {"c-d": MATCH}, 1,
                                                                "settle_stories", 1.0, NOW, "key", **more))
-    assert [asked(15), asked(30), asked(15, urgent=True)] == [False, True, True]
+    assert [asked(15), asked(27), asked(15, urgent=["q1"])] == [False, True, True]
     assert set(settled.matches(tmp_path / "answers.json")) == {"a-b", "c-d"}
 
 
 def test_a_days_money_is_spread_over_the_day():
     at = lambda hour: second_readers.so_far(.04, NOW.replace(hour=hour))
     assert at(0) == pytest.approx(.01) and at(12) == pytest.approx(.025) and at(6) < at(18) < .04
+
+
+def test_only_urgent_questions_may_use_the_rest_of_the_days_money(tmp_path, monkeypatch):
+    monkeypatch.setenv("AI_USAGE_DIR", str(tmp_path / "usage"))
+
+    def asked(spent, urgent):
+        seen = []
+        monkeypatch.setattr(second_readers.ai_usage, "spent", lambda *_: spent)
+        second_readers.update(tmp_path / "answers.json", "about", {}, ["q1", "q2"], set(), lambda todo, _: seen.extend(todo) or {}, 9, "settle_sources", .04, NOW, "key", urgent=urgent)
+        return seen
+    assert asked(.02, ["q2"]) == ["q1", "q2"]                               # at noon .025 of the .04 may be gone
+    assert asked(.03, ["q2"]) == ["q2"] and asked(.03, []) == []
+    assert asked(.04, ["q2"]) == []
 
 
 def test_the_jobs_together_stay_within_what_the_page_says():

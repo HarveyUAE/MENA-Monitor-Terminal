@@ -27,25 +27,29 @@ WORKERS, BATCH = 8, 8
 FIRST_SECONDS, SECOND_SECONDS = 20, 60
 SECONDS = 100           # for all calls of one run together, unless AI_BUDGET_SECONDS says otherwise
 KEEP_DAYS = 2           # how long an answer stays after its report has left the feed
-PAUSE = timedelta(minutes=28)   # between two rounds of questions of one job: every second refresh
+PAUSE = timedelta(minutes=24)   # between two rounds of questions of one job: every second refresh, a few minutes early or late
 AT_ONCE = .25           # the share of a day's money that is there at midnight UTC. The rest comes evenly over the day
 USAGE = Path(__file__).resolve().parents[1] / "data/ai-usage"
 
 
-def update(path, about, answers, todo, live, ask, limit, job, daily_usd, now, key, urgent=False):
+def update(path, about, answers, todo, live, ask, limit, job, daily_usd, now, key, urgent=()):
     """Ask the readers ``ask(questions, readers)`` about the first ``limit`` questions when there is a key and money left, and write the file.
-    ``live`` holds the names of the reports in the feed: answers about others go after a while. ``urgent`` questions don't wait for the pause."""
+    ``live`` holds the names of the reports in the feed: answers about others go after a while. With ``urgent`` ones
+    among them a round doesn't wait for the pause. They alone may use what is left of the day's money."""
     since = (now - timedelta(days=KEEP_DAYS)).isoformat(timespec="seconds")
     answers = {k: row for k, row in answers.items() if str(row.get("at")) >= since or live.issuperset(k.split("-"))}
     folder, new = Path(os.environ.get("AI_USAGE_DIR", "").strip() or USAGE), {}
+    spent = ai_usage.spent(folder, now.strftime("%Y-%m-%d"), {job})
     print(f"{len(todo)} questions, {len(answers)} answers kept")
+    if spent >= so_far(daily_usd, now):
+        todo = list(urgent)
     if not key:
         print("OPENAI_API_KEY is not set: the rules decide alone")
-    elif ai_usage.over_limit(now) or ai_usage.spent(folder, now.strftime("%Y-%m-%d"), {job}) >= so_far(daily_usd, now):
-        print("no budget left for now: the rules decide alone")
+    elif not todo or ai_usage.over_limit(now) or spent >= daily_usd:
+        print("no questions, or no budget left for now: the rules decide alone")
     elif not urgent and max((row.get("at") or "" for row in answers.values()), default="") > (now - PAUSE).isoformat(timespec="seconds"):
         print("asked a moment ago: these wait for the next round")
-    elif todo:
+    else:
         readers = Readers(key)
         new = {k: {"at": now.isoformat(timespec="seconds"), **row} for k, row in ask(todo[:limit], readers).items()}
         print(f"asked {min(len(todo), limit)}, settled {len(new)}")

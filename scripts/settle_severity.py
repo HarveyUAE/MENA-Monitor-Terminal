@@ -91,7 +91,7 @@ def main():
     feed, answers = json.loads((ROOT / "data/feed.json").read_text(encoding="utf-8")), kinds()
     todo = questions(feed, answers)
     update(SEVERITY, ABOUT, answers, todo, set(map(wire.report_key, feed["items"])), ask, QUESTIONS, "settle_severity", DAILY_USD, datetime.now(timezone.utc),
-           os.environ.get("OPENAI_API_KEY", "").strip(), urgent=any(q["rules"] == 5 for q in todo))     # a story shown as critical isn't left unread
+           os.environ.get("OPENAI_API_KEY", "").strip(), urgent=[q for q in todo if q["rules"] == 5])     # a story shown as critical isn't left unread
 
 
 if __name__ == "__main__":
