@@ -1,13 +1,13 @@
 # How doubtful stories are settled
 
-Nobody marks or approves stories on this site. Rules do what they can, two AI readers settle what the rules leave in doubt, and what stays in doubt is shown the careful way. This page is the method. [`scripts/settled.py`](../scripts/settled.py) applies the answers, [`settle_stories.py`](../scripts/settle_stories.py) and [`settle_severity.py`](../scripts/settle_severity.py) ask for them after every headline run, and [`measure_settling.py`](../scripts/measure_settling.py) repeats the measurements below.
+Nobody marks or approves stories on this site. Rules do what they can, two AI readers settle what the rules leave in doubt, and what stays in doubt is shown the careful way. This page is the method. [`scripts/settled.py`](../scripts/settled.py) applies the answers, [`settle_stories.py`](../scripts/settle_stories.py), [`settle_severity.py`](../scripts/settle_severity.py) and [`settle_sources.py`](../scripts/settle_sources.py) ask for them after a headline run, about every half hour, and [`measure_settling.py`](../scripts/measure_settling.py) repeats the measurements below.
 
 ## The four steps
 
 1. **Rules first.** They are free and always give the same answer. Most matches are clear and never reach a reader.
 2. **Two readers, apart.** `gpt-6-luna` reads first. `gpt-6.1-terra` reads second, and only where its answer can change something. Each sees only the reports: not the rules' verdict, and not the other's answer.
-3. **A set default.** Two stories join only when both readers say so. For severity, the middle one of three levels counts.
-4. **Answers are kept** with the reports they were given for, in `data/story-matches.json` and `data/story-severity.json`, so a story does not change back and forth. Without an answer, a key or any budget left, the rules stand.
+3. **A set default.** Two stories join only when both readers say so, and only both can change which reports count for a label. For severity, the middle one of three levels counts.
+4. **Answers are kept** with the reports they were given for, in `data/story-matches.json`, `data/story-severity.json` and `data/story-sources.json`, so a story does not change back and forth. Without an answer, a key or any budget left, the rules stand.
 
 ## Do two stories report one event?
 
@@ -25,6 +25,14 @@ Separate cards are the default because a wrong merge misleads more than a repeat
 [The severity table](ACCURACY-CHECK.md) says what each level covers. The rules go by words, so talk of a strike can score as a strike. Each reader says which row of the table a ranked story belongs to, and the middle one of the three levels counts. A story stays at level 5 only when both readers put it there. Risk levels keep using the rules' severity of each report. The reports of such a story carry the settled level as `storySeverity`, for the pages that list a story without an event.
 
 Words that three newsrooms report, such as a threat of new strikes, stay in the news at severity 2. They rank below the attacks.
+
+## How many newsrooms report it?
+
+The source label counts the newsrooms that report the headline's own news, in three steps.
+
+1. **Which reports tell that news?** A story also holds reactions, consequences and neighbouring news. The rules compare the words of two headlines, so "Britain evacuates embassy staff" did not count for "UK withdraws diplomats", and a search for sailors did count for "Two more crew members missing". Where a report does not plainly repeat the headline, both readers are asked. Only both of them together can overrule the rules. At most ten reports of a story are asked about: with more, it is well supported either way.
+2. **Which of these are one text?** Rules decide, without AI. An agency's report counts once, whoever carries it: under the same words, under the agency's headline with a word changed or cut, or when the text says "told AFP". A report of someone else's report does not count.
+3. **Is there a second source at all?** When at least half of the counted reports, and two or more, give the same party as their source, the label says "Attributed to" that party.
 
 ## Which death toll?
 
@@ -45,7 +53,20 @@ Measured on 1 January 2027 on four editions of 580 reports for the matches and 7
 
 On the five editions that were looked at, reports in the wrong story went from 37 to 47 while events on several cards fell from 156 to 111 of 326. So the gain is in fewer repeats, not in fewer wrong merges.
 
-It costs about ten cents a day and can't pass twelve: each job has a limit of its own, 8 and 4 cents, within the site's shared one. On a day that reaches it, later doubts wait for the next. The repository variable `SETTLING_DISABLED=true` stops the questions. The collector still applies the answers in the two files, so delete those as well to go back to rules alone.
+For the source labels, 200 leading stories of 19, 20, 22 and 25 December, which the change had not seen. The examiner of the [weekly check](ACCURACY-CHECK.md) marked the labels before and after without being told which was which:
+
+| | Before | After |
+|---|---|---|
+| Labels that fit | 170 | 182 |
+| Too strong | 18 | 8 |
+| Too cautious | 12 | 10 |
+| Right on everything, with settled severities | 121 | 129 |
+
+An AI reader of another company compared the 22 labels that had changed in kind or number. It preferred the new one 15 times and the old one 4 times. No story changed its reports or its settled severity.
+
+## What it costs
+
+About 12 cents a day, and with the weekly check at most 15. Each job has a limit of its own: 5 cents for the matches, 5 for the severities, 2 for the source labels and 1 for [the filter's second look](FILTER-TRIAL.md). Much of the price is the fixed text of each call, so a job collects its questions for half an hour. Only a story that the rules put at level 5 is read at once. A quarter of the money is there at midnight UTC and the rest comes evenly over the day. Replaying two full days showed that the severities would otherwise run out of money by the afternoon. On a busy day the least urgent questions still wait, those about the lowest-ranked stories and the least likely matches. The repository variable `SETTLING_DISABLED=true` stops the questions. The collector still applies the answers in the three files, so delete those as well to go back to rules alone.
 
 ## What this cannot prove
 
@@ -54,6 +75,7 @@ It costs about ten cents a day and can't pass twelve: each job has a limit of it
 - The readers see headlines and the start of the text, as a visitor does. They do not check whether a report is true.
 - None of the 76 stories was clearly at level 5, so the test says little about a level 5 that is missed.
 - About three events in ten still take more than one card, most often when a headline leaves out the place or the day, or when a report is mainly a reaction.
+- A newsroom that rewrites an agency's story in its own words, without naming it, still counts as a second one.
 - When A matches B and B matches C, all three share a card, even if the readers were unsure about A and C.
 
-Before you change a model, a question or a limit, run `python scripts/measure_settling.py --ask` (about 30 cents) and compare. A change chosen by looking at the check days needs newly marked ones.
+Before you change a model, a question or a limit, run `python scripts/measure_settling.py --ask` (about 30 cents) and compare. It repeats the first table, not the one for the source labels. A change chosen by looking at the check days needs newly marked ones.

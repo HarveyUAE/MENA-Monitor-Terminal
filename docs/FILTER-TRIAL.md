@@ -66,4 +66,4 @@ The first run also scored the model on the 90 known headlines: it kept 52 of the
 
 ## Cost and switches
 
-The trial spends at most about $0.25 a UTC day, and nothing once the site has used 75% of `AI_DAILY_USD`. The second look costs about three cents a day and can't pass five. Set the repository variable `FILTER_SHADOW_DISABLED` to `true` to stop the trial and its review, and `SETTLING_DISABLED` to stop the second look. To go back to rules alone, set `"on": false` in `data/filter-review.json`. To repeat the review, delete that file.
+The trial spends at most about $0.25 a UTC day, and nothing once the site has used 75% of `AI_DAILY_USD`. The second look can't pass one cent a day. It starts with the newest reports, and what it doesn't reach stays as the rules decided. Set the repository variable `FILTER_SHADOW_DISABLED` to `true` to stop the trial and its review, and `SETTLING_DISABLED` to stop the second look. To go back to rules alone, set `"on": false` in `data/filter-review.json`. To repeat the review, delete that file.
