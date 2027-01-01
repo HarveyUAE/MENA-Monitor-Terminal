@@ -175,7 +175,7 @@ def theatres_of(row):
 SHIP = r"\b(?:(?:super)?tankers?|(?:war)?ships?|vessels?|(?<!aircraft )carriers?|freighters?|dhows?|(?<!Fifth )(?<!5th )fleet)\b"
 SHIP_ATTACKED = re.compile(
     rf"(?=.*{SHIP})"
-    r"(?=.*\b(?:hits?|struck|strikes? on|attack\w*|projectiles?|explo\w+|ablaze|on fire|burn\w*|sunk|sinks?|seiz\w*|hijack\w*|boarded|targeted|damaged|incident)\b)", re.I)
+    r"(?=.*\b(?:hits?|struck|strikes? on|attack\w*|projectiles?|explo\w+|ablaze|on fire|fire (?:on|aboard)|burn\w*|sunk|sinks?|seiz\w*|hijack\w*|boarded|target(?:s|ed|ing)|damaged|incident)\b)", re.I)
 ONSHORE_SITE = r"(?:terminal|refinery|port|depot|airport|base|facility|plant|harbou?r|berth)s?\b"
 AT_A_SITE = re.compile(rf"\b{ONSHORE_SITE} (?:(?:was|is|were) )?(?:hit|struck|attacked|targeted|bombed)\b"
                        rf"|\b(?:on|at|in|inside) (?:(?!near\b|off\b)[\w'’-]+ ){{0,4}}{ONSHORE_SITE}", re.I)
@@ -198,6 +198,15 @@ def off_coast(text, terms):
 def in_port(text, terms):
     """"Tanker hit at Jizan": the ship was in the place itself, not in its waters."""
     return re.search(rf"\b(?:at|in|inside) (?:the )?(?:port of )?{terms}(?!(?:['’]s)? (?:\w+ )?(?:waters|coast|anchorage))", text, re.I)
+
+
+# "Tankers hit off Iraq, UAE as Iran steps up attacks": the UAE belongs to the list before it.
+LISTED = re.compile(rf"(?:{'|'.join(t for _, t in STATES.values())})(?: Arabia)? (?:as|after|amid|while|before)\b", re.I)
+
+
+def aimed_at(text, terms):
+    """"Drone attack on Fujairah halts tanker loading": the place was the target, whatever happened to ships there."""
+    return re.search(rf"\b(?:attack\w*|strikes?|struck|hits?) (?:on )?(?:\w+['’]s )?{terms}(?: Arabia)?(?:(?:['’]s)? {ONSHORE_SITE}|(?=$|,| (?:in|halts?|disrupts?|shuts?|stops?|forces?|damages?|kills?|injures?)\b))", text, re.I)
 
 
 def attacks_in(clause):
@@ -224,7 +233,7 @@ def states_named(title):
     struck in Hormuz is no country's."""
     clauses, out = [], {}
     for part in re.split(r"[,;:]\s", title):   # "tankers hit off Iraq, UAE": a word or two, or a place, carries on the clause before it
-        if clauses and (len(part.split()) < 3 and not SHIP_ATTACKED.search(part) or re.match(SEA_PLACE + r"\b", part, re.I) or re.search(r"\bsays?$", part, re.I)):
+        if clauses and (len(part.split()) < 3 and not SHIP_ATTACKED.search(part) or re.match(SEA_PLACE + r"\b", part, re.I) or DISTANCE.match(part) or LISTED.match(part) or re.search(r"\bsays?$", part, re.I)):
             clauses[-1] += ", " + part
         else:
             clauses.append(part)
@@ -237,7 +246,7 @@ def states_named(title):
             for key, (_, terms) in STATES.items():
                 if not re.search(terms, piece, re.I):
                     continue
-                if not at_sea or SHIP_ATTACKED.search(piece) and in_port(piece, terms) or VIOLENCE.search(piece) and not SHIP_ATTACKED.search(piece) and not off_coast(piece, terms):
+                if not at_sea or aimed_at(piece, terms) or SHIP_ATTACKED.search(piece) and in_port(piece, terms) or VIOLENCE.search(piece) and not SHIP_ATTACKED.search(piece) and not off_coast(piece, terms):
                     out[key] = False   # on its soil, which outweighs a ship in another clause
                 elif (SHIP_ATTACKED.search(piece) or VIOLENCE.search(piece)) and off_coast(piece, terms) and near_coast(piece):
                     out.setdefault(key, True)
@@ -259,7 +268,7 @@ def notice_states(title, note):
 
 
 VIOLENCE = re.compile(r"\b(?:kill(?:s|ed|ing)?|dead|dies|wound(?:s|ed)|injur(?:es|ed)|air ?strikes?|strikes?|struck|hits?|shell(?:s|ed|ing)|"
-                      r"raids?|attack(?:s|ed)?|intercept(?:s|ed)?|shot down|downed|clash(?:es)?|explo\w+|blasts?)\b", re.I)
+                      r"raids?|attack(?:s|ed)?|intercept(?:s|ed)?|shot down|downed|fired (?:at|on|towards?)|clash(?:es)?|explo\w+|blasts?)\b", re.I)
 # A toll since the war began, a fear or a plan says nothing of what happened that day.
 NOT_THAT_DAY = re.compile(r"\b(?:toll (?:\w+ ){0,3}(?:pass|reach|top|exceed|near)\w*|(?:pass|reach|top|exceed)\w* \d+,\d{3}|\d+,\d{3} \w+ killed|"
                           r"since (?:the|october|20\d\d)|genocid\w*|fears?|risks?|could|would|should|must|may|weigh\w*|plans?|threat\w*|warns?|ready to|"
