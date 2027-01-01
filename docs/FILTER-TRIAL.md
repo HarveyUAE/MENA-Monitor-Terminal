@@ -6,7 +6,7 @@ Rules in [fetch_feeds.py](../scripts/fetch_feeds.py) decide which reports reach 
 |---|---|
 | 30 December 2026 to 6 January 2027 | **The trial.** [filter_shadow.py](../scripts/filter_shadow.py) asks a model about reports that the rules kept and dropped. Nothing on the site reads the answers |
 | The first run after it ends, in the night to 7 January in Dubai | **The review.** [filter_review.py](../scripts/filter_review.py) decides by the test below and writes `data/filter-review.json` |
-| From then on, only if the review says yes | **The second look.** [settle_filter.py](../scripts/settle_filter.py) asks two readers about dropped reports after every headline run |
+| From then on, only if the review says yes | **The second look.** [settle_filter.py](../scripts/settle_filter.py) asks two readers about dropped reports, about every half hour |
 
 ## What belongs on the wire
 
@@ -66,4 +66,4 @@ The first run also scored the model on the 90 known headlines: it kept 52 of the
 
 ## Cost and switches
 
-The trial spends at most about $0.25 a UTC day, and nothing once the site has used 75% of `AI_DAILY_USD`. The second look costs about three cents a day and can't pass five. Set the repository variable `FILTER_SHADOW_DISABLED` to `true` to stop the trial and its review, and `SETTLING_DISABLED` to stop the second look. To go back to rules alone, set `"on": false` in `data/filter-review.json`. To repeat the review, delete that file.
+The trial spends at most about $0.25 a UTC day, and nothing once the site has used 75% of `AI_DAILY_USD`. The second look stops at about one cent a day. It starts with the newest reports, and what it doesn't reach stays as the rules decided. Set the repository variable `FILTER_SHADOW_DISABLED` to `true` to stop the trial and its review, and `SETTLING_DISABLED` to stop the second look. To go back to rules alone, set `"on": false` in `data/filter-review.json`. To repeat the review, delete that file.

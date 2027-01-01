@@ -21,6 +21,7 @@ on:
       - scripts/settled.py
       - scripts/settle_stories.py
       - scripts/settle_severity.py
+      - scripts/settle_sources.py
       - scripts/settle_filter.py
       - scripts/second_readers.py
       - scripts/incident_sites.py
@@ -122,19 +123,20 @@ jobs:
         run: |
           python scripts/fetch_feeds.py --headlines-only
           python scripts/archive_briefings.py wire
-      - name: Settle doubtful story matches and severities, and look again at dropped reports
+      - name: Settle doubtful story matches, severities and source labels, and look again at dropped reports
         # Two AI readers answer what the rules leave in doubt (docs/SETTLING.md, docs/FILTER-TRIAL.md). The next collection applies it; without answers the rules stand.
         continue-on-error: true
-        timeout-minutes: 5
+        timeout-minutes: 6
         if: vars.SETTLING_DISABLED != 'true'
         env:
           DROPPED_REPORTS: ${{ runner.temp }}/dropped-reports.json
-          AI_BUDGET_SECONDS: "75"  # for each: answers are saved at the end, so all three must finish within the step's limit
+          AI_BUDGET_SECONDS: "75"  # for each: answers are saved at the end, so all four must finish within the step's limit
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: |
           failed=0
           python scripts/settle_stories.py || failed=1
           python scripts/settle_severity.py || failed=1
+          python scripts/settle_sources.py || failed=1
           python scripts/settle_filter.py || failed=1
           exit $failed
       - name: Apply editorial holds and archive older briefs
@@ -254,7 +256,7 @@ jobs:
           git add data/market-quotes.json
           git add -A -- data/financial-records.json 2>/dev/null || true
           git add -A -- data/issuer-coverage.json 2>/dev/null || true
-          for file in data/story-matches.json data/story-severity.json data/story-relevance.json; do if [ -f "$file" ]; then git add "$file"; fi; done
+          for file in data/story-matches.json data/story-severity.json data/story-sources.json data/story-relevance.json; do if [ -f "$file" ]; then git add "$file"; fi; done
           git add data/situation.json data/situation-archive.json data/layers/gps.json
           if [ -f data/feed-stamp.json ]; then git add data/feed-stamp.json; fi
           if [ -f data/alerts.json ]; then git add data/alerts.json; fi

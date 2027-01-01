@@ -73,7 +73,7 @@ Before the first weekly check, the same examiner marked four editions of 28 Dece
 
 In these readings it gave the right answer in 313 of 327 cases with a known one. A second reading of the same stories with the readers, under the stricter test above, found 117 right and got 212 of 234 known cases. It wanted four stories raised to level 5.
 
-The source label got worse. A story that takes in more reports names more newsrooms, and some of those only carry the same agency's text or the same official's words. A third to a half of the labels that it rejects are too cautious instead, and some rejections are its own mistakes. What else it finds wrong is mostly one report of a neighbouring event inside a larger story, and a second card for an event told in other words.
+The source label got worse. A story that takes in more reports names more newsrooms, and some of those only carry the same agency's text or the same official's words. On 2 January the label learned to [count such reports once](SETTLING.md#how-many-newsrooms-report-it), and on 200 other stories the labels that fit went from 176 to 184. Some of what the examiner rejects is its own mistake. What else it finds wrong is mostly one report of a neighbouring event inside a larger story, and a second card for an event told in other words.
 
 ## What follows from it
 

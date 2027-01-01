@@ -20,8 +20,8 @@ from settled import LEVELS, SEVERITY, kinds
 
 ROOT = Path(__file__).resolve().parents[1]
 ABOUT = "Which row of the severity table two AI readers chose for each story. No person checks them. See docs/SETTLING.md."
-QUESTIONS = 60          # new ones in one run
-DAILY_USD = .04
+QUESTIONS = 30          # new ones in one run
+DAILY_USD = .05
 ROWS = {
     "routine": "Everyday news with no effect on security, politics or trade: culture, sport, weather, tourism, local services, an ordinary court case.",
     "words": "Words without action: a statement, accusation, threat, warning, fear, forecast, denial, appeal, condemnation, finding of an inquiry, plan "
@@ -89,8 +89,9 @@ def ask(todo, readers):
 
 def main():
     feed, answers = json.loads((ROOT / "data/feed.json").read_text(encoding="utf-8")), kinds()
-    update(SEVERITY, ABOUT, answers, questions(feed, answers), set(map(wire.report_key, feed["items"])), ask, QUESTIONS, "settle_severity", DAILY_USD, datetime.now(timezone.utc),
-           os.environ.get("OPENAI_API_KEY", "").strip())
+    todo = questions(feed, answers)
+    update(SEVERITY, ABOUT, answers, todo, set(map(wire.report_key, feed["items"])), ask, QUESTIONS, "settle_severity", DAILY_USD, datetime.now(timezone.utc),
+           os.environ.get("OPENAI_API_KEY", "").strip(), urgent=any(q["rules"] == 5 for q in todo))     # a story shown as critical isn't left unread
 
 
 if __name__ == "__main__":

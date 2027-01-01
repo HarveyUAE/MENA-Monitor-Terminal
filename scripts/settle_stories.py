@@ -27,8 +27,8 @@ NEAR = -3.0             # two stories scoring between this and the line are in d
 LOOSE = 1.0             # so is a report that matches the rest of its story by less than this
 LIKELY = .5             # what the first reader has to reach, whichever story it reads first
 UNLIKELY = .2           # below this it tells the two stories apart, so that no third one links them
-QUESTIONS = 90          # new ones in one run
-DAILY_USD = .08
+QUESTIONS = 45          # new ones in one run
+DAILY_USD = .05         # docs/SETTLING.md adds up the limits of all jobs
 
 EVENT = (
     "An event is one occurrence: one attack or one wave of attacks, one statement or decision, one meeting, one vote, one arrest, one price move. "

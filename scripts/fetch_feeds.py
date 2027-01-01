@@ -3212,15 +3212,21 @@ def earlier_tolls(lead, members):
     return [row for n, rows in death_tolls.told(lead, members).items() if n != death_tolls.deaths(lead.get("title")) for row in rows]
 
 
-def mark_roles(lead, members, earlier=()):
+def mark_roles(lead, members, earlier=(), tells=None):
     """Mark each report that does not carry the lead's claim: claimRole "reacts" or "related". Returns the ones that carry it.
-    Reports of one tracked decision (a vote, a rate) carry it whatever their wording, and so do those of the same event's ``earlier`` toll."""
+    Reports of one tracked decision (a vote, a rate) carry it whatever their wording, and so do those of the same event's ``earlier`` toll.
+    ``tells`` holds what two AI readers settled (settle_sources.py)."""
     tracked, earlier = lead.get("development"), {id(row) for row in earlier}
     same = lambda m: tracked and (m.get("development") or {}).get("stage") == tracked["stage"]
     carrying = []
     for m in members:
         m.pop("claimRole", None)
         found = "carries" if m is lead or same(m) or id(m) in earlier else claims.role(lead.get("title", ""), m.get("title", ""))
+        settled_as = ((tells or {}).get(f"{report_key(lead)}-{report_key(m)}") or {}).get("verdict") if m is not lead and not same(m) else None
+        if settled_as == "tells" and not claims.contradicts(lead.get("title", ""), m.get("title", "")):
+            found = "carries"
+        elif settled_as == "other" and found == "carries":
+            found = "related"
         if found == "carries":
             carrying.append(m)
         else:
@@ -3290,7 +3296,7 @@ def claim_contests(rows, previous_items):
     return contests
 
 
-def build_events(clusters, now, limit=MAX_EVENTS, candidates=(), previous_items=(), kinds=None):
+def build_events(clusters, now, limit=MAX_EVENTS, candidates=(), previous_items=(), kinds=None, tells=None):
     """Top clusters by rank = severity x source diversity x freshness of last development x best grade."""
     gn = " (via Google News)"
     events = []
@@ -3319,7 +3325,7 @@ def build_events(clusters, now, limit=MAX_EVENTS, candidates=(), previous_items=
                 lead = tracked
             profile = lead.get("development")
         # Every report stays in the story, but only those that carry its headline's claim can corroborate it.
-        carrying = mark_roles(lead, members, () if lead is first else earlier_tolls(lead, members))
+        carrying = mark_roles(lead, members, () if lead is first else earlier_tolls(lead, members), tells)
         contest = contests.get(lead.get("url"))
         # A paraphrase outside the templates may win the lead. Do not
         # use a known disputed report to certify that new headline.
@@ -3530,7 +3536,7 @@ def build_events(clusters, now, limit=MAX_EVENTS, candidates=(), previous_items=
     return events
 
 
-def enrich(items, now, gaz=None, previous_items=(), dates=None, matches=None, kinds=None):
+def enrich(items, now, gaz=None, previous_items=(), dates=None, matches=None, kinds=None, tells=None):
     """Add countries, entities, severity, sourceType and eventKey to every item, and return the top events[].
     Every field is optional for readers, and nothing already on an item is removed."""
     gaz = gaz or load_gazetteer()
@@ -3556,7 +3562,7 @@ def enrich(items, now, gaz=None, previous_items=(), dates=None, matches=None, ki
     if dates is not None:
         from publisher_dates import mark_undated
         mark_undated([cluster["members"] for cluster in clusters], dates, family)
-    events = build_events(clusters, now, candidates=items, previous_items=previous_items, kinds=kinds)
+    events = build_events(clusters, now, candidates=items, previous_items=previous_items, kinds=kinds, tells=tells)
     for x in items:
         x.pop("_toks", None)
         x.pop("_ts", None)
@@ -3752,7 +3758,8 @@ def refresh_headlines():
     items, guard, coverage_status = protect_digest(previous, candidate, healthy, checked, holds, health)
     try:
         events = enrich(items, now, previous_items=previous.get("items", []), dates=publisher_dates,
-                        matches=settled.matches() if settled.in_use("matches") else {}, kinds=settled.kinds() if settled.in_use("severity") else {})
+                        matches=settled.matches() if settled.in_use("matches") else {}, kinds=settled.kinds() if settled.in_use("severity") else {},
+                        tells=settled.sources())
     except Exception as e:
         print("enrich failed:", repr(e)[:120], file=sys.stderr)
         items, guard, coverage_status = protect_digest(previous, candidate, healthy, checked, holds, health, failed=True)

@@ -2,6 +2,8 @@
 from datetime import datetime, timezone
 from itertools import permutations
 
+import pytest
+
 import fetch_feeds as f
 from digest_quality import independent_sources
 from news_index import confirmation_eligible
@@ -119,3 +121,75 @@ def test_shared_reporting_does_not_issue_a_confirmation_alert():
     after = event(*now)
     prepare(now, [after], [first], [before], "2026-12-27T15:00:00Z")
     assert not any(c["kind"] == "confirmation" for c in after.get("changeLog", []))
+
+
+def origins(*titles, summaries=()):
+    return len(independent_sources([report(f"Outlet {n}", title, (list(summaries) + [""] * 9)[n]) for n, title in enumerate(titles)]))
+
+
+def test_one_agencys_headline_with_a_word_changed_or_cut_is_one_report():
+    for left, right in (("Israeli Forces Kill Four in Gaza, Including Girl", "Israeli forces kill 4 in Gaza, including girl: civil defense"),
+                        ("Sudan declares Ethiopia ‘aggressor state’ as thousands flee border fighting", "Sudan declares Ethiopia an aggressor state as thousands flee border clashes"),
+                        ("Turkey says its Russian S-400 defence systems have left the country", "Turkey says Russian S-400 defence systems have left country")):
+        assert origins(left, right) == 1, left
+
+
+def test_headlines_that_two_newsrooms_wrote_are_two_reports():
+    for left, right in (("Explosions in south Beirut caused by factory chemical reaction, Hezbollah says", "Hezbollah says chemical reaction caused explosions in south Beirut"),
+                        ("Houthi cruise missile, 2 drones and bomb boat intercepted: Saudi-led coalition", "Saudi-led coalition says it intercepted Houthi cruise missile, two drones and explosive boat"),
+                        ("Lebanon death toll from Israeli attacks since March reaches 4,397", "Lebanon death toll from Israeli attacks since March reaches 4,412"),
+                        ("Trump to meet Eisenkot", "Trump to meet Israel's Eisenkot")):      # too short to tell
+        assert origins(left, right) == 2, left
+
+
+def test_an_agencys_text_counts_once_whoever_carries_it():
+    saleh, analysts = "Saleh told AFP they were forced to flee early on Monday.", "But three Israeli analysts have told AFP that the strikes do not mean a new policy."
+    assert origins("Sudanese leave their elderly behind", "Families flee Gedaref without their parents", summaries=(saleh, saleh.replace("Saleh", "Her son"))) == 1
+    assert origins("Strikes go on under new PM", "Eisenkot keeps up the pressure", summaries=(analysts, "")) == 2
+    assert origins("Strikes go on under new PM", "Eisenkot keeps up the pressure", summaries=(analysts, "The prime minister told reporters that he would go on.")) == 2
+    # the excerpt of one is the headline of the other
+    assert origins("'Absolutely a lie': Tehran answers Washington", "Iran denies US claim it provided military aid to Cuba", summaries=("Iran denies US claim it provided military aid to Cuba",)) == 1
+
+
+def test_an_agency_keeps_its_own_report_when_its_copies_are_dropped():
+    from digest_quality import independent_reports
+    title = "UAE orders trial of flydubai co-pilot over crash plan in Israel"
+    kept = independent_reports([report("The New Arab", title), report("Reuters (via Google News)", title, reportingOrigin="Reuters")])
+    assert list(kept) == ["Reuters"] and kept["Reuters"]["source"] == "Reuters (via Google News)"
+
+
+def test_one_newsroom_cannot_back_itself_by_quoting_an_agency():
+    rows = [report("IraqiNews", "Drone strikes hit vehicles in central Iraq", "Two sources close to the group told AFP that three men died.", url="https://example.org/1"),
+            report("IraqiNews", "Five killed as drones target convoy south of Baghdad", "Residents spoke of a second blast.", url="https://example.org/2")]
+    for order in permutations(rows):
+        assert len(independent_sources(list(order))) == 1
+    assert len(independent_sources([*rows, report("Wire", "Blasts heard near Jurf al-Sakhar")])) == 2
+    reuters = dict(rows[1], summary="A third man was wounded, a hospital worker told Reuters.")      # quoting two agencies does not make it two
+    afp = report("AFP", "Strikes on militia cars kill three in Iraq", url="https://example.org/3")
+    for order in permutations([rows[0], reuters]):
+        assert len(independent_sources(list(order))) == 1
+    for order in permutations([*rows, afp]):
+        assert len(independent_sources(list(order))) == 2
+
+
+@pytest.mark.parametrize("left, right", [
+    ("Hamas accepts US proposal for 60-day ceasefire in Gaza Strip", "Israel accepts US proposal for 60-day ceasefire in Gaza Strip"),
+    ("Oil exports from Iraq's southern terminals resume after drone attack", "Oil exports from Iraq's southern terminals halted after drone attack"),
+    ("Airlines resume flights to Tehran after two weeks of strikes", "Airlines cancel flights to Tehran after two weeks of strikes"),
+    ("Syrian army captures strategic town north of Aleppo after days of fighting", "Syrian army loses strategic town north of Aleppo after days of fighting"),
+    ("US strikes hit oil facility on Iran's Kharg Island overnight", "Iran says US strikes hit oil facility on Iran's Kharg Island overnight"),
+    ("Israeli strikes kill dozens in central Gaza overnight, medics say", "Israeli strikes kill 31 in central Gaza overnight, medics say"),
+    ("Israeli strike kills at least four Nepalese UN peacekeepers in Syria", "Israeli fire kills at least four UN peacekeepers in southern Syria")])
+def test_another_party_number_outcome_or_voice_is_another_report(left, right):
+    assert origins(left, right) == origins(right, left) == 2
+
+
+def test_a_text_cut_short_is_the_same_text():
+    text = "Libya's central bank has agreed with lenders on a new way to pay for imports of food, fuel and medicine through letters of credit next year."
+    assert origins("Libya banks agree import plan", "New rules for importers in Libya", summaries=(text, text[:90] + "…")) == 1
+
+
+def test_of_equal_copies_the_best_graded_stands_for_the_text():
+    from digest_quality import independent_reports
+    title = "Lebanon's president calls for global force to replace UN troops"
+    assert list(independent_reports([report("Ahram Online", title, grade="C3"), report("Asharq Al-Awsat", title, grade="B3")])) == ["Asharq Al-Awsat"]

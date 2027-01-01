@@ -1,5 +1,6 @@
 """Article-level constraints and reporting independence for the regional digest."""
 from collections import defaultdict
+from difflib import SequenceMatcher
 from functools import lru_cache
 import re
 import unicodedata
@@ -131,17 +132,21 @@ def copy_signature(row):
 
 
 # What a republisher adds around someone else's headline: a column name before it or a publisher credit after it.
-HEADLINE_FRAME = re.compile(r"^(?:mideast stocks|markets|exclusive|breaking|update \d|analysis|factbox)\s*[:|-]+\s*"
-                            r"|\s+[-|–—]\s+[^-|–—]{2,40}$", re.I)
+HEADLINE_FRAME = re.compile(r"^(?:mideast stocks|markets|exclusive|breaking|update \d|analysis|factbox|report)\s*[:|-]+\s*"
+                            r"|\s+[-|–—]\s+[^-|–—]{2,40}$|:\s*report$", re.I)
+
+
+SPELLINGS = dict(zip("two three four five six seven eight nine ten eleven twelve".split(), map(str, range(2, 13))), turkiye="turkey", govt="government")
 
 
 @lru_cache(maxsize=1024)
 def _copy_signature(title, summary):
-    head = frozenset(words(HEADLINE_FRAME.sub("", title)))
+    order = tuple(SPELLINGS.get(w, w) for w in words(HEADLINE_FRAME.sub("", title)))
+    head = frozenset(order)
     lead = words(summary)[:60]
     # A boilerplate or headline-length excerpt must not disable title matching.
     body = frozenset(zip(lead, lead[1:], lead[2:])) if sum(w not in head for w in lead) >= 12 else frozenset()
-    return head, body, tuple(lead) if len(lead) >= 6 else ()
+    return head, body, tuple(lead) if len(lead) >= 6 else (), order
 
 
 FAMILIES = {"UN Press":"UN News", "AP News":"Associated Press", "BBC":"BBC News", "Reuters World":"Reuters",
@@ -155,19 +160,57 @@ def family(row):
     return FAMILIES.get(name, name)
 
 
+SAME_TEXT = 8       # words in the same order: a headline this long is rarely written twice
+# Words that make another statement of a headline when they replace one of its words.
+NAMES = re.compile(r"(?:iran|tehran|israel|saudi|riyadh|emirat|dubai|qatar|doha|kuwait|bahrain|oman|iraq|baghdad|kurd|syria|damascus|leban|beirut|jordan|amman|egypt|cairo"
+                   r"|sudan|khartoum|ethiopia|libya|tripoli|tunisia|algeria|morocc|turk|ankara|yemen|palestin|houthi|america|russia|moscow|chin|india|pakistan|brit|fr[ae]nc|german"
+                   r"|europe)\w*|uae|irgc|idf|hezbollah|hamas|rsf|gaza|us|un|eu|uk|nato|opec|trump|washington|eisenkot|netanyahu")
+TURNS = re.compile(r"(?:not?|never|without|den(?:y|ie)|reject|refus|accept|agree|approv|oppos|halt|suspend|cancel|resum|reopen|clos|shut|open|rais|ris|rose|cut|fall|fell|gain|drop|slip"
+                   r"|jump|climb|fail|releas|start|beg[iau]n|stop|end|remain|withdr[ae]w|captur|los|lost|win|won|up|down|higher|lower)(?:e|s|es|ed|d|ing|ning|ped|ping|ting|led|ling)?")
+VOICE = re.compile(r"says?|said|claims?|claimed|reports?|reported|confirms?|confirmed|announces?|announced")
+
+
+def changes(left, right):
+    return [place for place in SequenceMatcher(None, left, right, False).get_opcodes() if place[0] != "equal"]
+
+
+@lru_cache(maxsize=4096)
+def says_another(left, right):
+    """Whether what differs between two headlines is a name, a number, an outcome or who says it. Then they are two reports, however alike."""
+    for kind, a, b, c, d in changes(left, right):
+        changed = left[a:b] + right[c:d]
+        named, voiced = any(map(NAMES.fullmatch, changed)), any(map(VOICE.fullmatch, changed))
+        if any(w.isdigit() or TURNS.fullmatch(w) for w in changed) or named and (kind == "replace" or voiced) or voiced and min(a, c) < 4:
+            return True
+    return False
+
+
+def reworded(left, right):
+    """One agency's headline with a word or two changed, added or cut: "Israeli forces kill four in Gaza, including girl" and "Israeli forces
+    kill 4 in Gaza, including girl: civil defense"."""
+    if min(len(left), len(right)) < SAME_TEXT or len(places := changes(left, right)) > 2:
+        return False
+    same = len(left) - sum(b - a for _, a, b, _, _ in places)
+    return same >= max(SAME_TEXT, .75 * max(len(left), len(right))) and not says_another(left, right)
+
+
 def copied(a, b):
     """Compare comparable text. A headline alone cannot demonstrate original reporting."""
-    left, first, excerpt = a
-    right, second, other = b
-    if excerpt and excerpt == other:
+    left, first, excerpt, told = a
+    right, second, other, heard = b
+    shorter = min(len(excerpt), len(other)) - 1     # a feed can cut its text short, and its last word too
+    if excerpt and excerpt == other or shorter >= 12 and excerpt[:shorter] == other[:shorter]:
         return True
-    if first and first == second:
+    if first and first == second or reworded(told, heard):
         return True
-    if any(x.isdigit() for x in left ^ right):
+    # A text that is another outlet's headline: an agency's own, under a new one.
+    if reworded(told, other) or reworded(heard, excerpt):
+        return True
+    if first and second and len(first & second) >= .85 * min(len(first), len(second)):
+        return True
+    if first and second or any(x.isdigit() for x in left ^ right):
         return False
-    if first and second:
-        return len(first & second) >= .85 * min(len(first), len(second))
-    return bool(left and right and len(left & right) >= .85 * len(left | right))
+    return bool(left and right and len(left & right) >= .85 * len(left | right) and (left == right or not says_another(told, heard)))
 
 
 # A report credited only to other coverage cannot independently verify it.
@@ -177,6 +220,17 @@ SECONDARY_CREDIT = re.compile(
 WIRE_REFERENCE = re.compile(
     r"\b(?:according to|citing|told|tells?|(?:witness(?:es)?|officials?|sources?) to) (?:the )?"
     r"(Reuters|AP|AFP|Associated Press)\b|\b(Reuters|AP|AFP|Associated Press) (?:reports?|reveals?|says|reported)\b", re.I)
+
+
+# "A security source told AFP" or "with an AFP journalist witnessing" stands in AFP's own text, whoever publishes it.
+AGENCY_TEXT = re.compile(r"\b(?:told|tells|to|with|by) (?:the |an? )?(Reuters|AFP|Agence France-Presse|AP|Associated Press)\b(?! (?:report|investigation|poll|survey|tally))")
+AGENCIES = {"AP": "Associated Press", "Agence France-Presse": "AFP"}
+
+
+def agency_text(row):
+    """The agency whose text an outlet carries without saying so at the top, or ""."""
+    match = AGENCY_TEXT.search((row.get("summary") or "")[:600])
+    return AGENCIES.get(match[1], match[1]) if match else ""
 
 
 def secondary_report(row):
@@ -196,13 +250,13 @@ def secondary_report(row):
 def independent_reports(rows):
     """One supporting report per distinct origin. Never join two wires through a host.
 
-    Resolve single-text families first. A publisher carrying both Reuters and AP
-    copy adds no third source, but an additional distinct report can count.
+    Resolve the agencies first, then single-text families. A publisher carrying both Reuters
+    and AP copy adds no third source, but an additional distinct report can count.
     Resolve ties consistently across timeline, evidence, ranking and alert order.
     """
     groups = defaultdict(list)
     for row in rows:
-        name = family(row)
+        name = not row.get("reportingOrigin") and agency_text(row) or family(row)
         if name:
             groups[name].append(row)
     if len(groups) < 2:
@@ -210,17 +264,20 @@ def independent_reports(rows):
     signatures = {name: {copy_signature(r) for r in group} for name, group in groups.items()}
 
     def priority(name):
-        explicit = any(r.get("reportingOrigin") for r in groups[name])
-        return len(signatures[name]), not explicit, name.casefold(), name
+        explicit = any(r.get("reportingOrigin") or agency_text(r) for r in groups[name])
+        return not explicit, len(signatures[name]), min(str(r.get("grade") or "Z") for r in groups[name]), name.casefold(), name
 
-    chosen, prior = {}, []
+    chosen, prior, speaking = {}, [], set()
     for name in sorted(groups, key=priority):
-        for row in groups[name]:
+        for row in sorted(groups[name], key=lambda r: (family(r) != name, str(r.get("grade") or "Z"), r.get("url") or "", r.get("title") or "")):
+            if family(row) in speaking and not row.get("reportingOrigin"):
+                continue    # this newsroom already stands for the agency that it quotes: one newsroom, one count
             sig = copy_signature(row)
             if not any(copied(sig, other) for other in prior):
                 chosen[name] = row
-                prior.extend(signatures[name])
+                speaking.add(family(row))
                 break
+        prior.extend(signatures[name])      # a copy's copies are copies too
     return {name: chosen[name] for name in groups if name in chosen}
 
 

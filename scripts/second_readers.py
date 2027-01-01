@@ -4,6 +4,8 @@ first()   OpenAI's small model, asked for probabilities.
 second()  a larger model, asked in words. It may say that the reports do not settle the question.
 
 They cost a few cents a day. A call that fails answers None, and the caller leaves things as they are until the next run.
+Most of the cost is the fixed text of each call, so a job collects its questions for half an hour. Its money is spread over the day, so that the
+evening's stories are read as well as the morning's.
 """
 import json
 import math
@@ -25,20 +27,24 @@ WORKERS, BATCH = 8, 8
 FIRST_SECONDS, SECOND_SECONDS = 20, 60
 SECONDS = 100           # for all calls of one run together, unless AI_BUDGET_SECONDS says otherwise
 KEEP_DAYS = 2           # how long an answer stays after its report has left the feed
+PAUSE = timedelta(minutes=28)   # between two rounds of questions of one job: every second refresh
+AT_ONCE = .25           # the share of a day's money that is there at midnight UTC. The rest comes evenly over the day
 USAGE = Path(__file__).resolve().parents[1] / "data/ai-usage"
 
 
-def update(path, about, answers, todo, live, ask, limit, job, daily_usd, now, key):
+def update(path, about, answers, todo, live, ask, limit, job, daily_usd, now, key, urgent=False):
     """Ask the readers ``ask(questions, readers)`` about the first ``limit`` questions when there is a key and money left, and write the file.
-    ``live`` holds the names of the reports in the feed: answers about others go after a while."""
+    ``live`` holds the names of the reports in the feed: answers about others go after a while. ``urgent`` questions don't wait for the pause."""
     since = (now - timedelta(days=KEEP_DAYS)).isoformat(timespec="seconds")
     answers = {k: row for k, row in answers.items() if str(row.get("at")) >= since or live.issuperset(k.split("-"))}
     folder, new = Path(os.environ.get("AI_USAGE_DIR", "").strip() or USAGE), {}
     print(f"{len(todo)} questions, {len(answers)} answers kept")
     if not key:
         print("OPENAI_API_KEY is not set: the rules decide alone")
-    elif ai_usage.over_limit(now) or ai_usage.spent(folder, now.strftime("%Y-%m-%d"), {job}) >= daily_usd:
-        print("no budget left today: the rules decide alone")
+    elif ai_usage.over_limit(now) or ai_usage.spent(folder, now.strftime("%Y-%m-%d"), {job}) >= so_far(daily_usd, now):
+        print("no budget left for now: the rules decide alone")
+    elif not urgent and max((row.get("at") or "" for row in answers.values()), default="") > (now - PAUSE).isoformat(timespec="seconds"):
+        print("asked a moment ago: these wait for the next round")
     elif todo:
         readers = Readers(key)
         new = {k: {"at": now.isoformat(timespec="seconds"), **row} for k, row in ask(todo[:limit], readers).items()}
@@ -47,6 +53,11 @@ def update(path, about, answers, todo, live, ask, limit, job, daily_usd, now, ke
             print(f"::warning::{readers.why.failed} readings failed ({readers.why.last}). The rules decide until the next run.")
     save(path, about, {**answers, **new})
     return new
+
+
+def so_far(daily_usd, now):
+    """How much of a day's money may be gone by now."""
+    return daily_usd * (AT_ONCE + (1 - AT_ONCE) * (now.hour * 60 + now.minute) / 1440)
 
 
 class Readers:
