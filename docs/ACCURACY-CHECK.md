@@ -1,10 +1,24 @@
-# Marking 50 stories
+# The weekly accuracy check
 
-MENA Monitor groups news reports into stories by computer. Each story gets a severity from 1 to 5 and a label that says who reported it. Nobody checks these before they appear, so this check asks one careful reader to mark the 50 leading stories right or wrong. You need no knowledge of the site. Allow about two minutes a story.
+MENA Monitor groups news reports into stories by computer. Each story gets a severity from 1 to 5 and a label that says who reported it. No person checks them. Once a week an AI examiner marks the 50 leading stories instead, and [`scripts/self_check.py`](../scripts/self_check.py) publishes the result in `data/accuracy.json` and on the method page.
 
-Each row of the sheet is one story. Read its `title`, then every headline under `reports`, and open `link` if you need more. Type only yes or no in the three empty columns, in every row, and say why in `notes` whenever the answer is no.
+The examiner, `gpt-6.2-sol`, settles nothing on the site. It reads up to 12 headlines of each story and the source label, and is not told the severity that the site shows. Ship notices from UKMTO are left out: each is one record in its issuer's words. It answers the three questions below, and then looks for stories that tell one event twice.
 
-## 1. `severity_right`: is the severity right?
+## Who checks the examiner
+
+About a third of what it reads are cases with a known answer, mixed in without a word about them, and other ones each week:
+
+| Planted | How many | What it has to do |
+|---|---|---|
+| A report moved into another event's story | up to 7 | Name that report |
+| A story left whole | 7 | Name no report |
+| One report labelled "Corroborated by 5 newsrooms" | 7 | Call the label too strong |
+| A story listed again under another headline | 10 | Find the repeat |
+| A story with a known severity | 10 | Give that severity |
+
+It has to get 85% of them right, and more than half of each kind. When it does not, the check does not count and runs again the next day. The known answers come from AI readers of another company, as in [SETTLING.md](SETTLING.md).
+
+## 1. Is the severity right?
 
 Severity is how serious the event is for the region's security, politics and trade if the report is true. It is not about how sure you are that it happened.
 
@@ -18,9 +32,7 @@ Severity is how serious the event is for the region's security, politics and tra
 
 If the table names this kind of event, use that number, and answer no when the site shows another. If two rows fit, or none does, either number is right.
 
-## 2. `label_right`: does the source label fit?
-
-The label is in the `evidence` column. Judge it from `reports`, because `outlets` names 12 at most.
+## 2. Does the source label fit?
 
 | Label | It should mean |
 |---|---|
@@ -35,16 +47,31 @@ The label is in the `evidence` column. Judge it from `reports`, because `outlets
 | Disputed, or Unresolved | Sources contradict each other |
 | Corrected notice | The body that issued it has changed it |
 
-The number can be lower than the outlets listed. It leaves out copies of one agency's text, reports that only react to the news, state media such as Anadolu, IRNA, Mehr News and Bahrain News Agency, and partisan media such as Iran International and Middle East Eye. Answer no only if the label claims more than the reports support, or is clearly too cautious.
+The number can be lower than the outlets listed. It leaves out copies of one agency's text, reports that only react to the news, state media such as Anadolu, IRNA, Mehr News and Bahrain News Agency, and partisan media such as Iran International and Middle East Eye. The label is wrong only when it claims more than the reports support, or is clearly too cautious.
 
-## 3. `grouping_right`: are the reports about one event?
+## 3. Are the reports about one event?
 
-Answer yes if every report is about the same event. Updates, replies to it, its effect on markets and a rising death toll all belong to that event. Answer no if any report is about another attack, another place or another day, even on the same subject, and say in `notes` which one doesn't belong.
+Every report should be about the same event. Updates, replies to it, its effect on markets and a rising death toll all belong to that event. Another attack, another place or another day does not, even on the same subject.
 
-A story with one report is a yes, unless it repeats an earlier row. If one event appears in several rows, judge the first as usual, answer no in every later row and name the first in `notes`.
+A story that tells the same event as an earlier one on the list is marked as repeated, and the first of them is judged as usual.
 
 ## The result
 
-The check passes when all 50 stories are marked, at least 45 are right on all three questions, and no story shown at severity 5 has the wrong severity.
+A story is right when nothing is wrong with its severity, its label or its grouping. The target is 45 of 50, with no story wrongly at severity 5. The site has not met it yet.
 
-For whoever runs the check: [accuracy_check.py](../scripts/accuracy_check.py) makes a sheet and scores one. It reads CSV files, so save an Excel copy as CSV first.
+RESULTS
+
+## What follows from it
+
+No one has to read the result for something to happen.
+
+- **The owner's alert** opens for a day when fewer than 22 stories are right or a leading story should not be at severity 5, and when no check has counted for nine days.
+- **Severity goes back to the rules** while the two readers that correct it are right less often than the rules, and returns when they are not.
+- **Grouping goes back to the rules** when more than a third of the stories that the readers joined are mixed. That stays until the code changes.
+
+## What this cannot prove
+
+- The examiner reads headlines. It cannot tell whether a report is true, or whether the site missed a story.
+- It is a model too, from the same company as the two readers, though not the same one. The planted cases show how often it is wrong, not why.
+- It marks 50 stories of one moment in the week. Two readings of the same 50 differed on 4, so a change of a few stories means nothing.
+- A label counts as wrong when several newsrooms only repeat one statement, which headlines do not always show.

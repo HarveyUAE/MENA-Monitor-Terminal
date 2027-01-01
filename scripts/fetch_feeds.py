@@ -3731,7 +3731,8 @@ def refresh_headlines():
                                                    arrivals=arrivals, filtered_summaries=filtered_summaries))) if reachable else []
     items, guard, coverage_status = protect_digest(previous, candidate, healthy, checked, holds, health)
     try:
-        events = enrich(items, now, previous_items=previous.get("items", []), dates=publisher_dates, matches=settled.matches(), kinds=settled.kinds())
+        events = enrich(items, now, previous_items=previous.get("items", []), dates=publisher_dates,
+                        matches=settled.matches() if settled.in_use("matches") else {}, kinds=settled.kinds() if settled.in_use("severity") else {})
     except Exception as e:
         print("enrich failed:", repr(e)[:120], file=sys.stderr)
         items, guard, coverage_status = protect_digest(previous, candidate, healthy, checked, holds, health, failed=True)
