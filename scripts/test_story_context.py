@@ -103,3 +103,4 @@ def test_every_line_from_the_published_data_fits_the_page_and_names_its_source()
     for row in lines:
         assert 30 <= len(row["text"]) <= 420 and row["source"] and row["url"].startswith(("https://", "#scenarios/")), row
         assert not any(bit in row["text"] for bit in ("None", "nan", "  ", "..", "<")), row
+        assert not row["text"].startswith(("Its ", "It ", "They ", "Aqaba is its")), row   # the line stands alone, so it names its subject
