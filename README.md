@@ -290,7 +290,7 @@ Use `python scripts/claim_review_packet.py data/feed.json --retrieve` to prepare
 
 ### Alerts by email for the owner
 
-The alert rules on the site run only in an open page. After each headlines run, `scripts/owner_alerts.py` compares the published data with the last run and adds a comment to the issue "MENA Monitor alerts", which is assigned to the repository's owner, so GitHub emails it. It reports a theatre or country level that rises to 4 or 5, a strait whose status changes and a shared alert rule that is crossed. Close the issue to stop the emails and reopen it to start them again. Readers' addresses are neither asked for nor stored.
+The alert rules on the site run only in an open page. After each headlines run, `scripts/owner_alerts.py` compares the published data with the last run and adds a comment to the issue "MENA Monitor alerts", which is assigned to the repository's owner, so GitHub emails it. It reports a theatre or country level that rises to 4 or 5, a strait whose status changes and a shared alert rule that is crossed. Close the issue to stop the emails and reopen it to start them again; renaming or deleting it starts a new one. Readers' addresses are neither asked for nor stored.
 
 ### Accuracy check before a release
 

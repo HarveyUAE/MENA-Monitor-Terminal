@@ -7,6 +7,8 @@ on:
   workflow_run:
     workflows: [Refresh headlines]   # every quarter of an hour, and the only job that publishes levels, straits and odds
     types: [completed]
+  schedule:
+    - cron: "19 * * * *"   # in case a run above does not set this off; the staleness check also watches only jobs with a schedule
   workflow_dispatch:
 
 permissions:
@@ -22,7 +24,7 @@ env:
 
 jobs:
   alerts:
-    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.head_branch == 'main'
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.head_branch == 'main'
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
@@ -35,12 +37,12 @@ jobs:
           GH_REPO: ${{ github.repository }}
           OWNER: ${{ github.repository_owner }}
         run: |
-          cd "$GITHUB_WORKSPACE"
+          set -o pipefail
           # Only this workflow's own issue counts: anyone can open one with the same title.
           gh api --paginate "repos/$GH_REPO/issues?state=all&creator=github-actions%5Bbot%5D&per_page=100" \
             | jq -s 'add | map(select(.pull_request == null and .user.login == "github-actions[bot]" and .title == env.ISSUE_TITLE)) | first // {}' > "$RUNNER_TEMP/issue.json"
           number=$(jq -r '.number // empty' "$RUNNER_TEMP/issue.json")
-          jq -r '.body // ""' "$RUNNER_TEMP/issue.json" | tr -d '\r' > "$RUNNER_TEMP/previous.md"
+          jq -j '.body // ""' "$RUNNER_TEMP/issue.json" | tr -d '\r' > "$RUNNER_TEMP/previous.md"
           env -u GH_TOKEN python3 scripts/owner_alerts.py "$RUNNER_TEMP/previous.md" "$RUNNER_TEMP/body.md" "$RUNNER_TEMP/comment.md"
           if [ -z "$number" ]; then
             gh api "repos/$GH_REPO/issues" -f title="$ISSUE_TITLE" -F "body=@$RUNNER_TEMP/body.md" -f "assignees[]=$OWNER" --jq .html_url
@@ -50,6 +52,6 @@ jobs:
           if [ -s "$RUNNER_TEMP/comment.md" ] && [ "$(jq -r .state "$RUNNER_TEMP/issue.json")" = open ]; then
             gh api "repos/$GH_REPO/issues/$number/comments" -F "body=@$RUNNER_TEMP/comment.md" --jq .html_url
           fi
-          if ! diff -q <(cat "$RUNNER_TEMP/previous.md") "$RUNNER_TEMP/body.md" > /dev/null; then
+          if ! cmp -s "$RUNNER_TEMP/previous.md" "$RUNNER_TEMP/body.md"; then
             gh api --method PATCH "repos/$GH_REPO/issues/$number" -F "body=@$RUNNER_TEMP/body.md" --silent
           fi

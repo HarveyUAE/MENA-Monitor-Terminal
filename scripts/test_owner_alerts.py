@@ -1,6 +1,6 @@
 import json
 from copy import deepcopy
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 import pytest
 
@@ -19,10 +19,10 @@ def desk(**level):
     states = {key: {"level": level.get(key, 3), "line": f"{key} line"} for key in alerts.STATES if level.get(key, 3)}
     snap = {"levelsMethod": 6, "theatres": theatres, "states": states,
             "chokepoints": {"hormuz": {"ladder": "Restricted", "figure": "17 ships"}, "suez": {"ladder": "Open"}},
-            "kpis": [{"id": "strikes", "value": "33", "asOf": "2027-01-02", "source": "UKMTO"}]}
+            "kpis": [{"id": "strikes", "value": "33", "asOf": "2027-01-02", "source": "UKMTO", "unit": "attack reports/30 days"}]}
     return {"cols": {"snapshot": [["latest", snap]], "alerts": [["config", {"rules": deepcopy(RULES)}]], "profiles": [],
-                     "scenarios": [["iran", {"cases": [{"id": "esc", "prob": 34}]}]],
-                     "scorecards": [["latest", {"countries": [{"id": "EG", "fx": 8}]}]]}}
+                     "scenarios": [["iran", {"asOf": "1 Jan 2027", "cases": [{"id": "esc", "name": "Renewed full-scale war", "prob": 34}, {"id": "base", "prob": 66}]}]],
+                     "scorecards": [["latest", {"asOf": "2026-12-29T12:31:14Z", "countries": [{"id": "EG", "fx": 8}]}]]}}
 
 
 def snap(doc):
@@ -46,7 +46,7 @@ def test_the_first_run_and_an_unchanged_one_send_nothing():
 
 
 def test_only_a_rise_to_4_or_5_is_sent():
-    assert sent(desk(sudan=4)) == ["**Sudan: risk level 4, up from 3.** sudan line [See it on the site](" + alerts.SITE + "#theatres/sudan)"]
+    assert sent(desk(sudan=4)) == ["**Sudan: risk level 4 of 5 (high), up from 3.** sudan line [See it on the site](" + alerts.SITE + "#theatres/sudan)"]
     high, _ = alerts.compare(SEEN, desk(sudan=5), prices(), NOW)
     assert sent(desk(sudan=4), seen=high) == [] and sent(desk(libya=2)) == []
 
@@ -59,7 +59,13 @@ def test_a_country_speaks_for_the_theatre_that_follows_it():
 
 def test_a_country_that_drops_out_is_compared_with_its_last_level():
     seen, _ = alerts.compare(SEEN, desk(QA=0), prices(), NOW)
-    assert seen["levels"]["QA"] == 3 and "Qatar: risk level 4" in sent(desk(QA=4), seen=seen)[0]
+    assert seen["levels"]["QA"] == 3 and "Qatar: risk level 4 of 5 (high), up from 3" in sent(desk(QA=4), seen=seen)[0]
+
+
+def test_a_country_first_rated_high_is_sent():
+    seen, _ = alerts.compare({}, desk(QA=0), prices(), NOW)
+    assert "**Qatar: risk level 5 of 5 (active conflict), not rated before.**" in sent(desk(QA=5), seen=seen)[0]
+    assert sent(desk(QA=3), seen=seen) == []
 
 
 def test_a_new_scale_starts_afresh():
@@ -67,6 +73,27 @@ def test_a_new_scale_starts_afresh():
     snap(doc)["levelsMethod"] = 7
     seen, lines = alerts.compare(SEEN, doc, prices(), NOW)
     assert lines == [] and seen["levels"]["sudan"] == 5 and seen["method"] == 7
+
+
+def test_a_new_scale_settles_for_a_day_and_crosses_no_count():
+    doc, later = desk(sudan=5, iran=5, hormuz=5, redsea=5), desk(sudan=5, iran=5, hormuz=5, redsea=5, libya=5)
+    for d in (doc, later):
+        snap(d).update(levelsMethod=7, levelsMethodAt="2027-01-02T03:00:00Z")
+    seen, lines = alerts.compare(SEEN, doc, prices(), NOW)
+    assert lines == [] and seen["rules"]["lvl5"] == [3, True]
+    assert alerts.compare(seen, later, prices(), NOW)[1] == []
+    assert "Libya" in alerts.compare(seen, later, prices(), NOW + timedelta(hours=19))[1][0]
+    three = desk(sudan=5, iran=5, hormuz=5)
+    snap(three).update(levelsMethod=7, levelsMethodAt="2027-01-02T03:00:00Z")
+    kept, _ = alerts.compare(SEEN, three, prices(), NOW)
+    assert alerts.compare(kept, doc, prices(), NOW)[1] == [], "nor does the count within that day"
+
+
+def test_a_theatre_without_a_level_pauses_the_count():
+    high, _ = alerts.compare(SEEN, desk(sudan=5, iran=5, hormuz=5, redsea=5), prices(), NOW)
+    gap = desk(sudan=5, iran=5, hormuz=5, redsea=0)
+    seen, _ = alerts.compare(high, gap, prices(), NOW)
+    assert seen["rules"]["lvl5"] == [3, True] and seen["levels"]["redsea"] == 5
 
 
 def test_a_strait_is_sent_in_either_direction():
@@ -80,20 +107,27 @@ def test_a_strait_is_sent_in_either_direction():
 
 def test_each_shared_rule_is_sent_once_when_it_is_crossed():
     doc = desk(sudan=5, iran=5, hormuz=5, redsea=5)
-    doc["cols"]["scenarios"][0][1]["cases"][0]["prob"] = 35
+    doc["cols"]["scenarios"][0][1]["cases"] = [{"id": "esc", "name": "Renewed full-scale war", "prob": 35}, {"id": "base", "prob": 65}]
     doc["cols"]["scorecards"][0][1]["countries"][0]["fx"] = 9
     snap(doc)["kpis"][0]["value"] = "41"
     seen, lines = alerts.compare(SEEN, doc, prices(106.25), NOW)
     text = "\n".join(lines)
-    for words in ("Brent above $105: closed at $106.25 on 2027-01-01.** Oil is dear.", "35%: now 35%", "9 or more: now 9 of 10", "above 40: now 41, UKMTO",
+    for words in ("Brent above $105: closed at $106.25 on 1 Jan.** Oil is dear.", "Renewed full-scale war at or above 35%: now 35%", "9 or more: now 9 of 10", "above 40: now 41, UKMTO",
                   "level 5: now the Strait of Hormuz, Iran, Yemen and the Red Sea, Sudan"):
         assert words in text
     assert alerts.compare(seen, doc, prices(106.25), NOW)[1] == []
 
 
 def test_an_old_reading_neither_crosses_nor_clears_a_rule():
-    seen, lines = alerts.compare(SEEN, desk(), prices(110, "2026-12-20"), NOW)
-    assert lines == [] and seen["rules"]["brent105"] == [105, False]
+    doc = desk()
+    snap(doc)["kpis"][0].update(value="45", unit="named ships")
+    doc["cols"]["scenarios"][0][1]["cases"] = [{"id": "esc", "prob": 40}, {"id": "base", "prob": 50}]   # adds up to 90
+    doc["cols"]["scorecards"][0][1].update(asOf="2026-12-01T00:00:00Z", countries=[{"id": "EG", "fx": 10}])
+    seen, lines = alerts.compare(SEEN, doc, prices(110, "2026-12-20"), NOW)
+    assert lines == [] and seen["rules"] == SEEN["rules"]
+    doc["cols"]["scorecards"][0][1].update(asOf="2027-01-01T00:00:00Z", countries=[{"id": "EG", "fx": 10, "dimensionEvidence": {"fx": {"status": "withdrawn"}}}])
+    snap(doc)["kpis"][0].update(value="45+", unit="attack reports/30 days")
+    assert alerts.compare(SEEN, doc, prices(), NOW)[1] == []
 
 
 def test_a_rule_with_a_new_value_only_takes_note():
@@ -106,6 +140,7 @@ def test_a_rule_with_a_new_value_only_takes_note():
 
 
 @pytest.mark.parametrize("raw,clean", [("@someone see <b>this</b> [x](https://evil.example) #12", "at someone see bthis/b x(https evil.example) no. 12"),
+                                       ("HTTPS://evil.example WWW.evil.example &commat;name S&P", "HTTPS evil.example evil.example &amp;commat;name S&amp;P"),
                                        ("Brent is at $105 \n\n today", "Brent is at $105 today"), (None, "")])
 def test_text_from_the_data_cannot_mention_or_link(raw, clean):
     assert alerts.plain(raw) == clean
@@ -117,10 +152,15 @@ def test_the_state_survives_the_issue_and_a_broken_one_starts_again(tmp_path):
     files = [tmp_path / n for n in ("previous", "body", "comment")]
     files[0].write_text(f"{alerts.BODY}\n<!-- seen {json.dumps(SEEN)} -->\n")
     alerts.main(*files, data=tmp_path, now=NOW)
-    assert files[2].read_text().startswith("**Sudan: risk level 4") and "—" not in files[1].read_text()
+    assert files[2].read_text().startswith("**Sudan: risk level 4 of 5") and "—" not in files[1].read_text()
     files[0].write_text(files[1].read_text())
     alerts.main(*files, data=tmp_path, now=NOW)
     assert files[2].read_text() == ""
     files[0].write_text("<!-- seen {broken} -->")
     alerts.main(*files, data=tmp_path, now=NOW)
     assert files[2].read_text() == "" and '"sudan": 4' in files[1].read_text()
+    known = files[1].read_text()
+    files[0].write_text(known)
+    (tmp_path / "desk.json").write_text(json.dumps({"cols": {"snapshot": []}}))
+    alerts.main(*files, data=tmp_path, now=NOW)
+    assert files[1].read_text() == known and files[2].read_text() == "", "data that cannot be read whole changes nothing"
