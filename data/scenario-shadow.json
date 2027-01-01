@@ -2,11 +2,11 @@
  "version": 1,
  "method": 1,
  "mode": "shadow",
- "generatedAt": "2026-12-31T15:17:47Z",
+ "generatedAt": "2027-01-01T09:17:33Z",
  "model": "openai/gpt-6.2-sol",
  "summary": {
-  "agree": 0,
-  "differ": 2,
+  "agree": 2,
+  "differ": 0,
   "unreviewed": 0
  },
  "sets": {
@@ -27,34 +27,16 @@
     "settle": 3
    },
    "proposed": {
-    "base": 55,
-    "esc": 43,
-    "settle": 2
+    "base": 63,
+    "esc": 34,
+    "settle": 3
    },
    "reasons": [],
    "cases": {
     "base": {
-     "prob": 55,
-     "note": "Low estimated Hormuz traffic and continued LNG supply disruption favor stalemate, but the BBC report that Trump discussed resuming major combat operations makes it less likely to hold.",
+     "prob": 63,
+     "note": "IMF PortWatch estimated Hormuz transits in the week to 27 December at 3% of its 2025 average, excluding ships with transponders off. The National reported that Trump played down imminent strikes, slightly favouring stalemate.",
      "refs": [
-      {
-       "title": "Iran warns it is 'locked and loaded', as Trump reportedly weighs major US strikes",
-       "url": "https://www.bbc.co.uk/news/articles/c6zjjnpp0nmko",
-       "publisher": "BBC News",
-       "publishedAt": "2026-12-31T12:33:17Z",
-       "grade": "B2",
-       "origin": "BBC News",
-       "label": "global"
-      },
-      {
-       "title": "Petronet Renews Force Majeure as Qatar LNG Supplies Uncertain",
-       "url": "https://www.bloomberg.com/news/articles/2026-12-31/petronet-renews-force-majeure-as-qatar-lng-supplies-uncertain",
-       "publisher": "Bloomberg",
-       "publishedAt": "2026-12-31T12:12:12Z",
-       "grade": "B2",
-       "origin": "Bloomberg",
-       "label": "global"
-      },
       {
        "title": "Strait of Hormuz: 17 vessel transits in the week to 27 Dec, against 26 the week before and an average of 599 a week in 2025. That is 3% of 2025 average for ships broadcasting their position; PortWatch misses ships with transponders off, so real traffic may be higher",
        "url": "https://portwatch.imf.org/",
@@ -63,70 +45,88 @@
        "grade": "",
        "origin": "IMF PortWatch",
        "label": "estimate"
+      },
+      {
+       "title": "'Nothing imminent': Trump coy about renewed strikes on 'misbehaving' Iran",
+       "url": "https://www.thenationalnews.com/news/mena/2027/01/01/nothing-imminent-trump-coy-about-renewed-strikes-on-misbehaving-iran/",
+       "publisher": "The National",
+       "publishedAt": "2027-01-01T07:52:16Z",
+       "grade": "B3",
+       "origin": "The National",
+       "label": "regional"
       }
      ]
     },
     "esc": {
-     "prob": 43,
-     "note": "Bloomberg reported that Trump was weighing new strikes on Iran, and the BBC reported Iran's warning. This raises the risk of escalation, but neither trigger is established.",
+     "prob": 34,
+     "note": "Trump's remarks, reported by The National, lower the near-term risk but do not rule out later strikes. UKMTO's tanker report off Oman does not establish an Iranian strike on GCC soil.",
      "refs": [
       {
-       "title": "Trump Said to Weigh Iran Strikes, Jobless Claims Muted, More",
-       "url": "https://www.bloomberg.com/news/audio/2026-12-31/trump-said-to-weigh-iran-strikes-jobless-claims-muted-more",
-       "publisher": "Bloomberg",
-       "publishedAt": "2026-12-31T13:51:06Z",
-       "grade": "B2",
-       "origin": "Bloomberg",
-       "label": "global"
+       "title": "'Nothing imminent': Trump coy about renewed strikes on 'misbehaving' Iran",
+       "url": "https://www.thenationalnews.com/news/mena/2027/01/01/nothing-imminent-trump-coy-about-renewed-strikes-on-misbehaving-iran/",
+       "publisher": "The National",
+       "publishedAt": "2027-01-01T07:52:16Z",
+       "grade": "B3",
+       "origin": "The National",
+       "label": "regional"
       },
       {
-       "title": "Iran warns it is 'locked and loaded', as Trump reportedly weighs major US strikes",
-       "url": "https://www.bbc.co.uk/news/articles/c6zjjnpp0nmko",
-       "publisher": "BBC News",
-       "publishedAt": "2026-12-31T12:33:17Z",
-       "grade": "B2",
-       "origin": "BBC News",
-       "label": "global"
+       "title": "UKMTO #283 · Attack · Gulf of Oman",
+       "url": "https://www.ukmto.org/recent-incidents?incident=b7882bde-0c42-4301-89b7-e451e0444d7d",
+       "publisher": "UKMTO",
+       "publishedAt": "2027-01-01T00:07:13Z",
+       "grade": "A1",
+       "origin": "UKMTO",
+       "label": "official"
       }
      ]
     },
     "settle": {
-     "prob": 2,
-     "note": "Bloomberg reported that Petronet renewed its force majeure notice after receiving no word on when Qatar LNG supplies would resume. The reports show no signed framework.",
+     "prob": 3,
+     "note": "Unchanged. Al Jazeera English reported that Iran plans to host regional security talks, not that a framework has been signed to ease the US blockade and restore normal Hormuz traffic.",
      "refs": [
       {
-       "title": "Petronet Renews Force Majeure as Qatar LNG Supplies Uncertain",
-       "url": "https://www.bloomberg.com/news/articles/2026-12-31/petronet-renews-force-majeure-as-qatar-lng-supplies-uncertain",
-       "publisher": "Bloomberg",
-       "publishedAt": "2026-12-31T12:12:12Z",
-       "grade": "B2",
-       "origin": "Bloomberg",
-       "label": "global"
+       "title": "Iran to host foreign ministers of five nations for regional security talks",
+       "url": "https://www.aljazeera.com/news/2027/1/1/iran-to-host-foreign-ministers-of-five-nations-for-regional-security-talks?traffic_source=rss",
+       "publisher": "Al Jazeera English",
+       "publishedAt": "2027-01-01T08:07:19Z",
+       "grade": "B3",
+       "origin": "Al Jazeera English",
+       "label": "regional"
       }
      ]
     }
    },
    "signposts": [],
    "state": {
-    "text": "On 31 December, the BBC reported that Trump had discussed resuming major combat operations against Iran, but the reports establish neither a qualifying escalation nor a signed framework. IMF PortWatch put Hormuz transits in the week to 27 December at an estimated 3% of its 2025 weekly average; its count misses ships with transponders off.",
+    "text": "On 1 January, The National reported that Trump played down imminent US strikes on Iran, and Al Jazeera English reported that Iran planned regional security talks. Separately, UKMTO said that day that a tanker reported an explosion from an unknown projectile north of Sohar, Oman.",
     "refs": [
      {
-      "title": "Iran warns it is 'locked and loaded', as Trump reportedly weighs major US strikes",
-      "url": "https://www.bbc.co.uk/news/articles/c6zjjnpp0nmko",
-      "publisher": "BBC News",
-      "publishedAt": "2026-12-31T12:33:17Z",
-      "grade": "B2",
-      "origin": "BBC News",
-      "label": "global"
+      "title": "'Nothing imminent': Trump coy about renewed strikes on 'misbehaving' Iran",
+      "url": "https://www.thenationalnews.com/news/mena/2027/01/01/nothing-imminent-trump-coy-about-renewed-strikes-on-misbehaving-iran/",
+      "publisher": "The National",
+      "publishedAt": "2027-01-01T07:52:16Z",
+      "grade": "B3",
+      "origin": "The National",
+      "label": "regional"
      },
      {
-      "title": "Strait of Hormuz: 17 vessel transits in the week to 27 Dec, against 26 the week before and an average of 599 a week in 2025. That is 3% of 2025 average for ships broadcasting their position; PortWatch misses ships with transponders off, so real traffic may be higher",
-      "url": "https://portwatch.imf.org/",
-      "publisher": "IMF PortWatch",
-      "publishedAt": "2026-12-27T23:59:59+00:00",
-      "grade": "",
-      "origin": "IMF PortWatch",
-      "label": "estimate"
+      "title": "Iran to host foreign ministers of five nations for regional security talks",
+      "url": "https://www.aljazeera.com/news/2027/1/1/iran-to-host-foreign-ministers-of-five-nations-for-regional-security-talks?traffic_source=rss",
+      "publisher": "Al Jazeera English",
+      "publishedAt": "2027-01-01T08:07:19Z",
+      "grade": "B3",
+      "origin": "Al Jazeera English",
+      "label": "regional"
+     },
+     {
+      "title": "UKMTO #283 · Attack · Gulf of Oman",
+      "url": "https://www.ukmto.org/recent-incidents?incident=b7882bde-0c42-4301-89b7-e451e0444d7d",
+      "publisher": "UKMTO",
+      "publishedAt": "2027-01-01T00:07:13Z",
+      "grade": "A1",
+      "origin": "UKMTO",
+      "label": "official"
      }
     ]
    },
@@ -163,83 +163,74 @@
     }
    },
    "published": {
-    "base": 53,
-    "esc": 45,
-    "settle": 2
-   },
-   "proposed": {
     "base": 48,
     "esc": 50,
     "settle": 2
    },
+   "proposed": {
+    "base": 47,
+    "esc": 52,
+    "settle": 1
+   },
    "reasons": [],
    "cases": {
     "base": {
-     "prob": 48,
-     "note": "Asharq Al-Awsat reported a missile interception targeting Riyadh on 31 December. That fits continued attrition, but the coalition's southern Red Sea mine claim, reported by The Jerusalem Post that day, raises the risk of a wider crisis.",
+     "prob": 47,
+     "note": "Asharq Al-Awsat's 1 January report of a missile interception at Riyadh supports continued attrition, but the coalition's mine claim, reported by The National, shifts some risk toward an export crisis.",
      "refs": [
       {
-       "title": "Saudi Defenses Down Houthi Ballistic Missile Fired at Riyadh",
-       "url": "https://english.aawsat.com/node/5358705",
+       "title": "Coalition Destroys Houthi Drone, Cruise Missile Fired at Riyadh, Booby-trapped Boat in Red Sea",
+       "url": "https://english.aawsat.com/node/5359097",
        "publisher": "Asharq Al-Awsat",
-       "publishedAt": "2026-12-31T05:25:45Z",
+       "publishedAt": "2027-01-01T05:34:30Z",
        "grade": "B3",
        "origin": "Asharq Al-Awsat",
        "label": "regional"
       },
       {
-       "title": "Saudi-led coalition says Yemen's Houthis have begun laying naval mines in southern Red Sea",
-       "url": "https://www.jpost.com/middle-east/article-919967",
-       "publisher": "The Jerusalem Post",
-       "publishedAt": "2026-12-31T14:13:18Z",
+       "title": "Saudi-led coalition says Houthis have positioned naval mines in Red Sea",
+       "url": "https://www.thenationalnews.com/news/mena/2026/12/31/saudi-led-coalition-says-houthis-have-positioned-naval-mines-in-red-sea/",
+       "publisher": "The National",
+       "publishedAt": "2026-12-31T15:21:28Z",
        "grade": "B3",
-       "origin": "The Jerusalem Post",
+       "origin": "The National",
        "label": "regional"
       }
      ]
     },
     "esc": {
-     "prob": 50,
-     "note": "The Jerusalem Post reported the coalition's southern Red Sea mine claim on 31 December. Maritime Executive reported a second tanker hit at Jazan on 30 December. Both raise the risk, but neither establishes a crisis threshold.",
+     "prob": 52,
+     "note": "The coalition's claim of Houthi mines in the southern Red Sea, reported by The National, raises shipping risk. The reports do not establish a qualifying export halt, Aden takeover, or sustained drop in daily commercial transits.",
      "refs": [
       {
-       "title": "Saudi-led coalition says Yemen's Houthis have begun laying naval mines in southern Red Sea",
-       "url": "https://www.jpost.com/middle-east/article-919967",
-       "publisher": "The Jerusalem Post",
-       "publishedAt": "2026-12-31T14:13:18Z",
+       "title": "Saudi-led coalition says Houthis have positioned naval mines in Red Sea",
+       "url": "https://www.thenationalnews.com/news/mena/2026/12/31/saudi-led-coalition-says-houthis-have-positioned-naval-mines-in-red-sea/",
+       "publisher": "The National",
+       "publishedAt": "2026-12-31T15:21:28Z",
        "grade": "B3",
-       "origin": "The Jerusalem Post",
+       "origin": "The National",
        "label": "regional"
       },
       {
-       "title": "Second Tanker Hit at Port of Jazan, Saudi Arabia",
-       "url": "https://maritime-executive.com/article/second-tanker-hit-at-port-of-jazan-saudi-arabia",
-       "publisher": "Maritime Executive",
-       "publishedAt": "2026-12-30T22:28:00Z",
-       "grade": "B3",
-       "origin": "Maritime Executive",
-       "label": "business"
+       "title": "Bab el-Mandeb Strait: 191 vessel transits in the week to 27 Dec, against 200 the week before and an average of 518 a week in 2023. That is 37% of 2023 average for ships broadcasting their position; PortWatch misses ships with transponders off, so real traffic may be higher",
+       "url": "https://portwatch.imf.org/",
+       "publisher": "IMF PortWatch",
+       "publishedAt": "2026-12-27T23:59:59+00:00",
+       "grade": "",
+       "origin": "IMF PortWatch",
+       "label": "estimate"
       }
      ]
     },
     "settle": {
-     "prob": 2,
-     "note": "The Jerusalem Post reported on 30 December that the Houthis vowed to keep striking Saudi targets. Asharq Al-Awsat reported a missile interception targeting Riyadh on 31 December. The reports show no announced truce.",
+     "prob": 1,
+     "note": "The 1 January Riyadh missile interception reported by Asharq Al-Awsat weighs against a truce. The reports do not show a publicly announced halt.",
      "refs": [
       {
-       "title": "'Siege for a siege': Houthis claim four attacks on Saudi infrastructure, vow to continue strikes",
-       "url": "https://www.jpost.com/middle-east/article-919848",
-       "publisher": "The Jerusalem Post",
-       "publishedAt": "2026-12-30T18:19:01Z",
-       "grade": "B3",
-       "origin": "The Jerusalem Post",
-       "label": "regional"
-      },
-      {
-       "title": "Saudi Defenses Down Houthi Ballistic Missile Fired at Riyadh",
-       "url": "https://english.aawsat.com/node/5358705",
+       "title": "Coalition Destroys Houthi Drone, Cruise Missile Fired at Riyadh, Booby-trapped Boat in Red Sea",
+       "url": "https://english.aawsat.com/node/5359097",
        "publisher": "Asharq Al-Awsat",
-       "publishedAt": "2026-12-31T05:25:45Z",
+       "publishedAt": "2027-01-01T05:34:30Z",
        "grade": "B3",
        "origin": "Asharq Al-Awsat",
        "label": "regional"
@@ -249,15 +240,24 @@
    },
    "signposts": [],
    "state": {
-    "text": "On 31 December, The Jerusalem Post reported that the Saudi-led coalition said it had removed 26 mines in the southern Red Sea that it blamed on the Houthis. IMF PortWatch estimated 191 Bab el-Mandeb transits in the week to 27 December, 37% of its 2023 weekly average; it misses ships with transponders off.",
+    "text": "On 1 January, Asharq Al-Awsat reported a coalition interception of a cruise missile fired at Riyadh; on 31 December, The National reported the coalition's claim of Houthi mines in the southern Red Sea. IMF PortWatch estimated 191 Bab el-Mandeb transits in the week to 27 December, down from 200 the prior week; it misses ships with transponders off and gives no daily breakdown.",
     "refs": [
      {
-      "title": "Saudi-led coalition says Yemen's Houthis have begun laying naval mines in southern Red Sea",
-      "url": "https://www.jpost.com/middle-east/article-919967",
-      "publisher": "The Jerusalem Post",
-      "publishedAt": "2026-12-31T14:13:18Z",
+      "title": "Coalition Destroys Houthi Drone, Cruise Missile Fired at Riyadh, Booby-trapped Boat in Red Sea",
+      "url": "https://english.aawsat.com/node/5359097",
+      "publisher": "Asharq Al-Awsat",
+      "publishedAt": "2027-01-01T05:34:30Z",
       "grade": "B3",
-      "origin": "The Jerusalem Post",
+      "origin": "Asharq Al-Awsat",
+      "label": "regional"
+     },
+     {
+      "title": "Saudi-led coalition says Houthis have positioned naval mines in Red Sea",
+      "url": "https://www.thenationalnews.com/news/mena/2026/12/31/saudi-led-coalition-says-houthis-have-positioned-naval-mines-in-red-sea/",
+      "publisher": "The National",
+      "publishedAt": "2026-12-31T15:21:28Z",
+      "grade": "B3",
+      "origin": "The National",
       "label": "regional"
      },
      {
