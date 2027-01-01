@@ -166,3 +166,27 @@ def test_the_state_survives_the_issue_and_a_broken_one_starts_again(tmp_path):
     (tmp_path / "desk.json").write_text(json.dumps({"cols": {"snapshot": []}}))
     alerts.main(*files, data=tmp_path, now=NOW)
     assert files[1].read_text() == known and files[2].read_text() == "", "data that cannot be read whole changes nothing"
+
+
+def test_the_result_of_the_filter_trial_is_sent_once(tmp_path):
+    for name, doc in (("desk", desk()), ("commodities", prices())):
+        (tmp_path / f"{name}.json").write_text(json.dumps(doc))
+    files = [tmp_path / n for n in ("previous", "body", "comment")]
+    review = {"at": "2027-01-06T20:52:00+00:00", "on": True, "broughtBack": 90, "agreed": 86, "aDay": 12.5}
+
+    def run(seen=None):
+        if seen is not None:
+            files[0].write_text(f"{alerts.BODY}\n<!-- seen {json.dumps(seen)} -->\n")
+        alerts.main(*files, data=tmp_path, now=NOW)
+        files[0].write_text(files[1].read_text())
+        return files[2].read_text()
+    assert run(SEEN) == ""                                      # there is no review yet
+    (tmp_path / "filter-review.json").write_text(json.dumps(review))
+    line = run()
+    assert "two AI readers now bring back" in line and "wanted 90 dropped reports back, and a third agreed on 86. About 12.5 a day" in line and run() == ""
+    (tmp_path / "filter-review.json").write_text("{")
+    assert run() == ""                                          # a damaged file is not news, and neither is its return
+    (tmp_path / "filter-review.json").write_text(json.dumps(review))
+    assert run() == ""
+    (tmp_path / "filter-review.json").write_text(json.dumps({**review, "at": "2027-02-01T00:00:00+00:00", "on": False}))
+    assert "the rules stay as they are" in run() and run({}) == ""

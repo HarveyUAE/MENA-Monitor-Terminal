@@ -33,7 +33,7 @@ REVIEWED = {"scen": timedelta(days=2), "score": timedelta(days=7)}   # as on the
 UNITS = {"strikes": "attack reports/30 days"}   # the same figure once counted something else
 BODY = """Alerts for the owner of this site while its pages are closed. Each comment by github-actions is one alert, and GitHub emails it to the person assigned.
 
-It reports a risk level that rises to 4 or 5, a strait whose status changes, and an alert rule on the site that is crossed.
+It reports a risk level that rises to 4 or 5, a strait whose status changes, an alert rule on the site that is crossed, and once the result of the news filter trial.
 
 Close this issue to stop the alerts and reopen it to start them again. It is public, like the rest of this repository.
 """
@@ -177,6 +177,16 @@ def compare(seen, doc, prices, now):
     return {"levels": levels, "method": method, "rules": rules, "straits": straits}, lines
 
 
+def filter_review(review):
+    """The result of the news filter trial (filter_review.py), in two sentences."""
+    wanted, agreed = number(review.get("broughtBack")), number(review.get("agreed"))
+    if review.get("on") not in (True, False) or wanted is None or agreed is None:
+        return ""
+    found = f"Two AI readers wanted {wanted:.0f} dropped reports back, and a third agreed on {agreed:.0f}."
+    return (f"**News filter: two AI readers now bring back reports that the rules drop.** {found} About {plain(review.get('aDay'), 8)} a day were not on the wire."
+            if review["on"] else f"**News filter: the rules stay as they are.** {found} That did not pass the test.")
+
+
 def main(previous, body_out, comment_out, data=DATA, now=None):
     before = Path(previous).read_text(encoding="utf8")
     found = MARKER.search(before)
@@ -191,6 +201,14 @@ def main(previous, body_out, comment_out, data=DATA, now=None):
         Path(body_out).write_text(before, encoding="utf8")
         Path(comment_out).write_text("", encoding="utf8")
         return
+    try:
+        review = read("filter-review")
+    except (OSError, ValueError):
+        review = {}     # there is none until the trial has ended
+    if reviewed := review.get("at") or seen.get("filter"):
+        if seen and seen.get("filter") != reviewed and (line := filter_review(review)):
+            lines.append(line)
+        state["filter"] = reviewed
     Path(body_out).write_text(f"{BODY}\n<!-- seen {json.dumps(state, sort_keys=True)} -->\n", encoding="utf8")
     Path(comment_out).write_text("\n\n".join(lines), encoding="utf8")
     print("\n".join(lines) or "Nothing new to send.")
