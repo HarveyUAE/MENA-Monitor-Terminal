@@ -17,7 +17,7 @@ DROPPED = "Kingdom Holding sells $2 billion in foreign stakes"
 
 class Readers:
     def __init__(self, first, second=lambda text: "keep"):
-        self.why, self.one, self.two, self.asked = Trouble(), first, second, []
+        self.why, self.late, self.one, self.two, self.asked = Trouble(), False, first, second, []
 
     def first(self, texts, questions, task):
         return [None if (p := self.one(text)) is None else {"belongs": p} for text in texts]
@@ -62,6 +62,13 @@ def test_the_readers_are_let_in_when_all_four_hold():
     assert (result["read"], result["broughtBack"], result["agreed"], result["notOnTheWire"], result["aDay"]) == (41, 40, 40, 35, 5.0)
 
 
+def test_the_examiner_also_reads_what_only_the_first_reader_wanted():
+    seen = []
+    says = lambda item: seen.append(item) or truth(item)
+    result = review.review(trial(), CASES, Readers(WANTS, lambda text: "unclear" if "number 1" in text else "keep"), Examiner(says), NOW)
+    assert (result["broughtBack"], result["refused"], result["refusedAlike"]) == (29, 11, 0) and len(seen) == 60
+
+
 @pytest.mark.parametrize("state, says", [
     (trial(), lambda item: "keep"),                                                              # an examiner that wants everything
     (trial(), lambda item: "unclear" if any(f"number {n} " in item for n in range(5)) else truth(item)),    # it agrees with 35 of 40
@@ -86,7 +93,11 @@ def test_it_waits_for_the_end_and_decides_once(tmp_path, monkeypatch, capsys):
     with pytest.raises(SystemExit):
         review.main()
     assert not settled.REVIEW.exists()          # a review with gaps decides nothing
-    readers.why.failed = 0
+    readers.why.failed, readers.late = 0, True
+    with pytest.raises(SystemExit):
+        review.main()                           # and neither does one that ran out of time
+    assert not settled.REVIEW.exists()
+    readers.late = False
     review.main()
     assert json.loads(settled.REVIEW.read_text())["read"] == 41
     monkeypatch.setattr(review, "review", None)

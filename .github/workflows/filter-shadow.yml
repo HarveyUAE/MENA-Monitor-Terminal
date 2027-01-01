@@ -35,6 +35,7 @@ jobs:
           MENA_HELD_NEWS_URLS: ${{ secrets.MENA_HELD_NEWS_URLS }}
         run: python scripts/filter_shadow.py
       - name: Review the trial once it has ended
+        timeout-minutes: 17
         env:
           AI_BUDGET_SECONDS: "300"
           AI_USAGE_DIR: data/ai-usage

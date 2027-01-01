@@ -35,7 +35,7 @@ It only brings reports back. It never takes one off the wire that the rules kept
 
 ## The test that the review applies
 
-The readers answer about every dropped report that the trial flagged or sampled. The examiner of [the weekly accuracy check](ACCURACY-CHECK.md), `gpt-6.2-sol`, then reads what they would bring back, mixed with the 90 headlines in [news-relevance.json](../tests/fixtures/news-relevance.json) whose answer is known. The second look starts only when all four hold:
+The readers answer about every dropped report that the trial flagged or sampled. The examiner of [the weekly accuracy check](ACCURACY-CHECK.md), `gpt-6.2-sol`, then reads what they would bring back, mixed with the closer calls that only the first reader wanted and with the 90 headlines in [news-relevance.json](../tests/fixtures/news-relevance.json) whose answer is known. The second look starts only when all four hold:
 
 1. The examiner is right on at least 80% of the known headlines.
 2. It agrees with at least 90% of what the readers would bring back.
@@ -49,7 +49,8 @@ A rehearsal on the first two days of the trial, on 1 January 2027, passed. Of 20
 ## What this cannot prove
 
 - No person judged any report. The known headlines were labelled before the scope was set, so a few of their labels differ from it.
-- The examiner comes from the same company as the two readers, though it is another model.
+- The examiner comes from the same company as the two readers and gets the same instructions, so they tend to agree. An independent AI reviewer of the rehearsal, from another company, wanted about 41 of the 50.
+- Once the second look is on, nothing measures it again by itself. The weekly check sees the reports it brings back only when they reach the 50 leading stories.
 - The trial asked about 250 dropped reports in a run and judged by headline, so the count a day is the least to expect.
 - The rules also keep reports that fall outside the scope. The review does not change that: they rank low, and a wrong removal would cost more.
 
