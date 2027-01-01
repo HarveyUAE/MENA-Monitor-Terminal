@@ -14,25 +14,31 @@ LEVELS = {"routine": 1, "words": 2, "business": 2, "comment": 2, "accident": 2, 
           "violence_50": 5, "key_target": 4, "grave_step": 4, "critical": 5}
 
 
-def load(path):
-    """{key: answer}. A file that is missing or damaged holds no answers, and so the rules decide. A damaged row is left out: it must not stop
-    the news."""
+def matches(path=MATCHES):
+    """{"<report>-<report>": {"verdict": "same", "different" or "open", "p": ...}}"""
+    return _load(path, lambda key, row: key.count("-") == 1 and row["verdict"] in ("same", "different", "open") and type(row["p"]) in (int, float)
+                 and isinstance(row.get("leaves", ""), str))
+
+
+def kinds(path=SEVERITY):
+    """{"<report>": {"first": a row of the table, "second": another or none}}"""
+    return _load(path, lambda key, row: row["first"] in LEVELS and row.get("second") in (None, *LEVELS))
+
+
+def _load(path, sound):
+    """A file that is missing or damaged holds no answers, and so the rules decide. A damaged row is left out: it must not stop the news."""
     try:
-        rows = json.loads(Path(path).read_text(encoding="utf-8"))["answers"]
-        return {key: row for key, row in rows.items() if sound(key, row)}
+        rows = json.loads(Path(path).read_text(encoding="utf-8"))["answers"].items()
     except (OSError, ValueError, KeyError, AttributeError, TypeError):
         return {}
-
-
-def sound(key, row):
-    """Whether a row reads as one of the two kinds of answer: about a match, or about a severity."""
-    if not isinstance(row, dict) or not isinstance(row.get("at", ""), str):
-        return False
-    if "verdict" in row:
-        return key.count("-") == 1 and row["verdict"] in ("same", "different", "open") and type(row.get("p")) in (int, float) \
-            and isinstance(row.get("leaves", ""), str)
-    return all(isinstance(row.get(reader), (str, type(None))) for reader in ("first", "second")) and row.get("first") in LEVELS \
-        and row.get("second") in (None, *LEVELS)
+    found = {}
+    for key, row in rows:
+        try:
+            if isinstance(row.get("at", ""), str) and sound(key, row):
+                found[key] = row
+        except (KeyError, AttributeError, TypeError):
+            continue
+    return found
 
 
 def save(path, about, answers):
@@ -43,8 +49,8 @@ def save(path, about, answers):
 
 def stories(grouped, names, answers, apart=lambda left, right: False):
     """The rules' stories (lists of report numbers) with the answers about matches applied. ``names`` holds each report's name in the answers,
-    which read {"<report>-<report>": {"verdict": "same", "different" or "open", ...}}. Two stories with reports that the readers tell apart do
-    not join, and neither do two that the rules know to be apart."""
+    as ``matches`` returns them. Two stories with reports that the readers tell apart do not join, and neither do two that the rules know to
+    be apart."""
     where = {}
     for n, name in enumerate(names):
         where.setdefault(name, n)

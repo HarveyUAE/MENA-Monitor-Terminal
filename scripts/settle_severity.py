@@ -16,7 +16,7 @@ from pathlib import Path
 import fetch_feeds as wire
 from second_readers import update
 from settle_stories import telling, told
-from settled import LEVELS, SEVERITY, load
+from settled import LEVELS, SEVERITY, kinds
 
 ROOT = Path(__file__).resolve().parents[1]
 ABOUT = "Which row of the severity table two AI readers chose for each story. No person checks them. See docs/SETTLING.md."
@@ -88,7 +88,7 @@ def ask(todo, readers):
 
 
 def main():
-    feed, answers = json.loads((ROOT / "data/feed.json").read_text(encoding="utf-8")), load(SEVERITY)
+    feed, answers = json.loads((ROOT / "data/feed.json").read_text(encoding="utf-8")), kinds()
     update(SEVERITY, ABOUT, answers, questions(feed, answers), set(map(wire.report_key, feed["items"])), ask, QUESTIONS, "settle_severity", DAILY_USD, datetime.now(timezone.utc),
            os.environ.get("OPENAI_API_KEY", "").strip())
 

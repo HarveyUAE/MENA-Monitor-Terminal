@@ -3348,7 +3348,8 @@ def build_events(clusters, now, limit=MAX_EVENTS, candidates=(), previous_items=
             sev = min(sev, 2)
         elif ROUNDUP_TITLE.search(lead.get("title", "")) and len(members) == 1:
             sev = min(sev, 2)
-        by_rules, sev = sev, settled.severity(sev, (kinds or {}).get(report_key(lead)))
+        read = (kinds or {}).get(report_key(lead)) or {}
+        by_rules, sev = sev, settled.severity(sev, read)
         last = members[-1]["_ts"]
         age_h = max((now - last).total_seconds() / 3600, 0)
         best = min(("ABCDEF".find((m.get("grade") or "C3")[0]) if (m.get("grade") or "C")[0] in "ABCDEF" else 9) for m in carrying)
@@ -3371,7 +3372,7 @@ def build_events(clusters, now, limit=MAX_EVENTS, candidates=(), previous_items=
         if contest or uncertain:
             diversity = min(1, diversity)
         # What three newsrooms report stays in the news even when it is only words ("Trump weighs new strikes"), though below the attacks.
-        prominent = sev == 2 and len(independent) >= 3 and not non_attack_accident
+        prominent = sev == 2 and len(independent) >= 3 and not non_attack_accident and "accident" not in (read.get("first"), read.get("second"))
         weight = max(sev, min(by_rules, 3)) if prominent else sev
         # Reports can add corroboration without moving the event clock. A correction,
         # denial or new consequence advances it through the same detector as the timeline.
@@ -3730,7 +3731,7 @@ def refresh_headlines():
                                                    arrivals=arrivals, filtered_summaries=filtered_summaries))) if reachable else []
     items, guard, coverage_status = protect_digest(previous, candidate, healthy, checked, holds, health)
     try:
-        events = enrich(items, now, previous_items=previous.get("items", []), dates=publisher_dates, matches=settled.load(settled.MATCHES), kinds=settled.load(settled.SEVERITY))
+        events = enrich(items, now, previous_items=previous.get("items", []), dates=publisher_dates, matches=settled.matches(), kinds=settled.kinds())
     except Exception as e:
         print("enrich failed:", repr(e)[:120], file=sys.stderr)
         items, guard, coverage_status = protect_digest(previous, candidate, healthy, checked, holds, health, failed=True)
