@@ -126,10 +126,13 @@ jobs:
         timeout-minutes: 4
         if: vars.SETTLING_DISABLED != 'true'
         env:
+          AI_BUDGET_SECONDS: "90"  # for each: answers are saved at the end, so both must finish within the step's limit
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: |
-          python scripts/settle_stories.py
-          python scripts/settle_severity.py
+          failed=0
+          python scripts/settle_stories.py || failed=1
+          python scripts/settle_severity.py || failed=1
+          exit $failed
       - name: Apply editorial holds and archive older briefs
         # The Claude analysis branch is no longer read: every AI text on the site comes from the
         # Gemini jobs below and in ai-drafts.yml. This step only enforces holds and moves old briefs out.

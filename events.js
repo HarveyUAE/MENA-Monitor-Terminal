@@ -6,7 +6,7 @@
  * Inputs: window.menaSiteJson (shared cached fetch, falls back to fetch), "mena:feed-updated" {items,events},
  *   "mena:watchlist", localStorage menaWatchlist.v1 (read only), window.MenaBriefings.wireHref (optional deep link).
  * Outputs: window.MenaEvents supplies ranked events and briefing links. "mena:event-select" carries an expanded event.
- * Severity is rule-based on the headline (see severity_of in fetch_feeds.py). It is not an analyst judgement. */
+ * Severity comes from rules and two AI readers (docs/SETTLING.md). It is not an analyst judgement. */
 (() => {
   "use strict";
   const MOUNT_ID = "todayEvents";

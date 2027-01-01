@@ -15,12 +15,24 @@ LEVELS = {"routine": 1, "words": 2, "business": 2, "comment": 2, "accident": 2, 
 
 
 def load(path):
-    """{key: answer}. A file that is missing or damaged holds no answers, and so the rules decide."""
+    """{key: answer}. A file that is missing or damaged holds no answers, and so the rules decide. A damaged row is left out: it must not stop
+    the news."""
     try:
         rows = json.loads(Path(path).read_text(encoding="utf-8"))["answers"]
-        return {key: row for key, row in rows.items() if isinstance(row, dict)}
+        return {key: row for key, row in rows.items() if sound(key, row)}
     except (OSError, ValueError, KeyError, AttributeError, TypeError):
         return {}
+
+
+def sound(key, row):
+    """Whether a row reads as one of the two kinds of answer: about a match, or about a severity."""
+    if not isinstance(row, dict) or not isinstance(row.get("at", ""), str):
+        return False
+    if "verdict" in row:
+        return key.count("-") == 1 and row["verdict"] in ("same", "different", "open") and type(row.get("p")) in (int, float) \
+            and isinstance(row.get("leaves", ""), str)
+    return all(isinstance(row.get(reader), (str, type(None))) for reader in ("first", "second")) and row.get("first") in LEVELS \
+        and row.get("second") in (None, *LEVELS)
 
 
 def save(path, about, answers):
@@ -38,12 +50,12 @@ def stories(grouped, names, answers, apart=lambda left, right: False):
         where.setdefault(name, n)
     same, different, leaves = [], set(), set()
     for key, answer in answers.items():
-        a, b = (where.get(name) for name in key.split("-", 1)) if "-" in key else (None, None)
+        a, b = (where.get(name) for name in key.split("-"))
         if a is None or b is None or a == b:
             continue
-        if answer.get("verdict") == "same":
-            same.append((-answer.get("p", 0), min(a, b), max(a, b)))
-        elif answer.get("verdict") == "different":
+        if answer["verdict"] == "same":
+            same.append((-answer["p"], min(a, b), max(a, b)))
+        elif answer["verdict"] == "different":
             different.add(frozenset((a, b)))
             if answer.get("leaves") in (names[a], names[b]):
                 leaves.add((a, b) if answer["leaves"] == names[a] else (b, a))
@@ -64,19 +76,10 @@ def stories(grouped, names, answers, apart=lambda left, right: False):
     return [sorted(story) for story in grouped if story]
 
 
-def level(kind, dead):
-    """The level of one row of the table. A number of dead in the headline outranks the reader's own reading of it."""
-    if str(kind).startswith("violence") and dead:
-        return 5 if dead >= 50 else 4 if dead >= 10 else 3
-    return LEVELS.get(kind)
-
-
-def severity(rules, answer, dead):
+def severity(rules, answer):
     """The middle one of three levels: the rules' and the two readers'. Level 5 needs both readers. Without their answers the rules stand."""
-    first, second = (level((answer or {}).get(reader), dead) for reader in ("first", "second"))
-    if first is None or first == rules and rules < 5:
-        return rules
-    if second is None:
+    first, second = (LEVELS.get((answer or {}).get(reader)) for reader in ("first", "second"))
+    if first is None or first == rules and rules < 5 or second is None:
         return rules
     middle = sorted((rules, first, second))[1]
-    return middle if middle < 5 or first == second == 5 else min(first, second)
+    return 4 if middle == 5 and min(first, second) < 5 else middle

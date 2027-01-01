@@ -115,7 +115,7 @@ The repository declares one Worker with a shared NewsWire Durable Object. The th
 
 The second independent origin adds 25% of the base score. Three, four and five or more origins add 33%, 37% and 40% respectively. Unconfirmed accounts receive 85% of the resulting score. The ranking weights are editorial choices. They do not change the evidence label or represent probabilities. For conflict outside the Gulf and Hormuz theatres, a GCC country must appear in the lead report’s tags or in two independent accounts carrying its claim to confer direct exposure. Other country tags remain searchable.
 
-Today and News lead slots use a rolling 36-hour window from the last development. Legacy events without a development timestamp use their latest report. Today requires severity 3 or above, or words that at least three newsrooms report and that the rules alone put at 3. Older reporting stays available in the News groups and chronological wire.
+Today and News lead slots use a rolling 36-hour window from the last development. Legacy events without a development timestamp use their latest report. Today requires severity 3 or above, or 2 when at least three newsrooms report it and it is no accident. Older reporting stays available in the News groups and chronological wire.
 
 When three or more lead slots cover one theatre, the desk checks the next page for a serious confirmed development from a theatre with fewer than two slots. It must have two independent origins, a step within 12 hours, at least the displaced story’s severity and 85% of its score. The first two slots, confirmed and official stories, severity 5 and the first two hours of an emerging story are protected. This is a preference, not a quota.
 

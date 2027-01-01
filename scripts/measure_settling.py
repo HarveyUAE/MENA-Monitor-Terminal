@@ -11,7 +11,6 @@ import os
 from pathlib import Path
 import sys
 
-import death_tolls
 import fetch_feeds as f
 import fit_same_event
 import settle_severity
@@ -39,7 +38,7 @@ def severity(rows):
     """{"fit" or "check": how many levels are right by rules alone and with the readers, and how many stories reach level 5 wrongly}"""
     found = {}
     for row in rows:
-        level = settled.severity(row["rules"], row, death_tolls.deaths(row["reports"][0]["title"]))
+        level = settled.severity(row["rules"], row)
         count = found.setdefault(row["use"], Counter(stories=0, rules=0, settled=0, rulesWrongAt5=0, settledWrongAt5=0))
         count["stories"] += 1
         for name, given in (("rules", row["rules"]), ("settled", level)):
