@@ -13,6 +13,11 @@ on:
       - worker/**
       - .github/workflows/deploy-worker.yml
   workflow_dispatch:
+    inputs:
+      pause_minutes:
+        description: "Test the backup schedule: how many minutes the worker starts no refresh job and reports itself down (1 to 30). It ends by itself. Leave at 0 for an ordinary deploy, which also ends a test early."
+        type: number
+        default: 0
 
 permissions:
   contents: read
@@ -50,6 +55,17 @@ jobs:
             missing=1
           fi
           exit "$missing"
+      - name: Set how long a test of the backup lasts
+        env:
+          MINUTES: ${{ inputs.pause_minutes || 0 }}
+        run: |
+          until=none
+          case "$MINUTES" in
+            0) ;;
+            [1-9]|[12][0-9]|30) until=$(date -u -d "+$MINUTES minutes" +%Y-%m-%dT%H:%M:%SZ); echo "::warning title=Backup test::The worker starts no refresh job until $until." ;;
+            *) echo "::error::pause_minutes must be a whole number from 0 to 30."; exit 1 ;;
+          esac
+          echo "PAUSE_UNTIL=$until" >> "$GITHUB_ENV"
       - name: Deploy to Cloudflare
         uses: cloudflare/wrangler-action@9acf94ace14e7dc412b076f2c5c20b8ce93c79cd # v3
         with:
@@ -57,7 +73,9 @@ jobs:
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           workingDirectory: worker
           wranglerVersion: "4.177.0"
-          vars: BUILD_REVISION
+          vars: |
+            BUILD_REVISION
+            PAUSE_UNTIL
         env:
           BUILD_REVISION: ${{ github.sha }}
       - name: Confirm the live worker

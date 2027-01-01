@@ -27,6 +27,8 @@ On `/wire`, `sources.reachable` counts direct feeds that responded successfully,
 
 `.github/workflows/backup-schedule.yml` stands in. It asks `/health` whether the Worker still starts the refresh jobs, on its own timer and after every run that GitHub's own schedule starts. If not, it starts what `dispatchRefresh` would have started, asks for the staleness check (which opens the alert and sends the email), and repeats each quarter hour until the Worker is back. After a day in a row it waits for GitHub's schedule to start it again. It needs neither the Worker nor its `GITHUB_TOKEN`. Live headlines from `/wire` and Ask AI do depend on the Worker and are not replaced.
 
+To test it, run **Deploy edge worker** from the Actions tab with `pause_minutes` set, 30 at most. Until then the Worker starts no refresh job and `/health` answers 503, so the backup should take over and the staleness check should raise its alert. Live headlines, Ask the desk and aircraft keep working. The two map layers that need a key stay hidden. The pause ends by itself, and an ordinary deploy ends it early.
+
 ## Automatic deploys
 
 Add two repository secrets on GitHub (**Settings → Secrets and variables → Actions**): `CLOUDFLARE_API_TOKEN` (Cloudflare → My Profile → API Tokens → Create Token → **Edit Cloudflare Workers** template) and `CLOUDFLARE_ACCOUNT_ID` (shown on the right of Workers & Pages). From then on, every change to `worker/` on `main` is tested and deployed by `.github/workflows/deploy-worker.yml`. The workflow checks the deployed commit revision and that the site's origin can access a recent `/wire` result and query `/wire/search`. If either deployment credential is missing, the workflow reports the missing secret. The worker's own secrets stay in Cloudflare.

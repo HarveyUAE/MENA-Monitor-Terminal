@@ -37,6 +37,29 @@ test("health reports configured features and sends CORS", async () => {
   assert.equal(live.revision, "revision");
 });
 
+test("a drill stops the refresh jobs and /health until its time, and then ends by itself", async t => {
+  const start = Date.UTC(2026, 11, 13, 12);
+  let now = start;
+  t.mock.method(Date, "now", () => now);
+  const drill = {...env, BUILD_REVISION: "r", PAUSE_UNTIL: "2026-12-13T12:30:00Z"};
+  const tick = async (minute, e = drill) => {
+    calls.length = 0; now = start + minute * 60000; upstreamReply = () => new Response(null, {status: 204});
+    await worker.scheduled({scheduledTime: now}, e, ctx); await settle();
+    return calls.length;
+  };
+  assert.equal(await tick(0), 0);
+  const down = await get("/health", drill);
+  assert.equal(down.status, 503);
+  assert.deepEqual(await down.json(), {ok: false, paused: true, until: "2026-12-13T12:30:00Z", revision: "r"});
+  assert.equal(await tick(15), 0);
+  assert.ok(await tick(30) > 0, "back on the quarter hour it ends");
+  assert.equal((await get("/health", drill)).status, 200);
+  for (const PAUSE_UNTIL of ["none", "", "2026-12-14T12:00:00Z"]) {
+    assert.ok(await tick(0, {...drill, PAUSE_UNTIL}) > 0, PAUSE_UNTIL);
+    assert.equal((await get("/health", {...drill, PAUSE_UNTIL})).status, 200, PAUSE_UNTIL);
+  }
+});
+
 test("aircraft routes proxy adsb.lol, cap the radius and cache", async () => {
   store.clear(); calls.length = 0;
   upstreamReply = () => new Response(JSON.stringify({ac: [{hex: "abc"}]}));

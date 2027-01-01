@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import {setTimeout as sleep} from "node:timers/promises";
 
-const {WORKER_URL, BUILD_REVISION} = process.env;
+const {WORKER_URL, BUILD_REVISION, PAUSE_UNTIL} = process.env;
 const SITE_ORIGIN = "https://harveyuae.github.io";
 
 assert.ok(WORKER_URL, "WORKER_URL is required");
@@ -15,6 +15,14 @@ async function get(path) {
   assert.ok(result.ok, `${path} returned HTTP ${result.status}`);
   assert.equal(result.headers.get("access-control-allow-origin"), SITE_ORIGIN, `${path} CORS`);
   return result.json();
+}
+
+async function verifyDrill() {
+  const result = await fetch(new URL("/health", WORKER_URL), {headers: {Origin: SITE_ORIGIN}, signal: AbortSignal.timeout(12000)});
+  const health = await result.json();
+  assert.equal(result.status, 503, "/health during a drill");
+  assert.deepEqual([health.paused, health.until, health.revision], [true, PAUSE_UNTIL, BUILD_REVISION]);
+  console.log(`Paused until ${PAUSE_UNTIL}. It ends by itself then.`);
 }
 
 async function verify() {
@@ -42,7 +50,7 @@ async function verify() {
 
 for (let attempt = 1; attempt <= 5; attempt++) {
   try {
-    await verify();
+    await (Date.parse(PAUSE_UNTIL) > Date.now() ? verifyDrill() : verify());
     break;
   } catch (error) {
     if (attempt === 5) throw error;
