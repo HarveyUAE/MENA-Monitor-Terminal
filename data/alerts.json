@@ -1,6 +1,72 @@
 {
- "generated": "2027-01-01T00:01:12Z",
+ "generated": "2027-01-01T00:16:06Z",
  "alerts": [
+  {
+   "key": "1e9923c51f",
+   "eventId": "1e9923c51f",
+   "title": "Israel killed 125 Palestinians in occupied West Bank in 2026: Health Ministry",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "Health Ministry",
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "State media only",
+    "contestChecked": true,
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2027-01-01T00:12:14Z",
+   "updated": "2027-01-01T00:12:14Z",
+   "url": "https://www.aa.com.tr/en/middle-east/israel-killed-125-palestinians-in-occupied-west-bank-in-2026-health-ministry/4177600"
+  },
+  {
+   "key": "8052acc576",
+   "eventId": "8052acc576",
+   "title": "UKMTO #283 · Attack · Gulf of Oman",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "GB",
+    "OM"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 0,
+    "partisanOnly": false,
+    "official": true,
+    "confirmers": [
+     "UKMTO"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Official record"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2027-01-01T00:07:13Z",
+   "updated": "2027-01-01T00:07:13Z",
+   "url": "https://www.ukmto.org/recent-incidents?incident=b7882bde-0c42-4301-89b7-e451e0444d7d"
+  },
   {
    "key": "c7fb1f7136",
    "eventId": "c7fb1f7136",
@@ -162,71 +228,6 @@
    "first": "2026-12-31T23:23:10Z",
    "updated": "2026-12-31T23:23:10Z",
    "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE13TVZCaWk0Qml6LTVsa0dFakY1dXZhRDVEMmFDLXhxLTZHME9aZEtDQWxBWkFXNXJaS1YxV2JLTWZDTG0xWGtEaVNNOFV3TmhyV0dmQQ?oc=5"
-  },
-  {
-   "key": "709bc3ddf4",
-   "eventId": "709bc3ddf4",
-   "title": "Stocks Close Lower on Inflation Fears, Oil Jumps on Iran Risks",
-   "theatre": "iran",
-   "tag": "Markets",
-   "countries": [
-    "IR"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Bloomberg"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-31T22:06:08Z",
-   "updated": "2026-12-31T22:06:08Z",
-   "url": "https://www.bloomberg.com/news/audio/2026-12-31/stocks-close-lower-on-inflation-fears-oil-jumps-on-iran-risks"
-  },
-  {
-   "key": "efd517a739",
-   "eventId": "efd517a739",
-   "title": "Ex-Mossad director: Syria’s President Sharaa is someone Israel can make a deal with",
-   "theatre": "lebanon",
-   "tag": "Markets",
-   "countries": [
-    "IL",
-    "SY"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Times of Israel"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-31T22:01:25Z",
-   "updated": "2026-12-31T22:01:25Z",
-   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQVVZJNzdQa0ZJbEM3MXhNSkhZV1N0cUVaYXhweldUTzVncmZlcWluUW1EVEhrRVpEZndRUjZkUEpFSWN5RFU4eTVuS1Fua0hhMHhXM3c5cHk2dVRkYy1uWnBoQ2cyaUczWm9iTlV0ZjMzN0dGejMzdnQyV0ZvcS1BR3owQURrcXRoeUE2Y0VBUEJlLTRhaV8wa2FRbEk5S0U0TUVEbjZwdkh6M0Q3ek1HZXNLcUZUNDFlT3VSUHN0Y20tYktnZEE?oc=5"
   },
   {
    "key": "a11c940dcc",
