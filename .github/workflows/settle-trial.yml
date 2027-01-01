@@ -1,0 +1,26 @@
+name: Story matching trial
+# Trial branch only, never merged. Asks the AI readers about story pairs whose answer is known.
+on:
+  push:
+    branches: ['claude/settle-trial']
+    paths: ['trial/plan.json']
+permissions:
+  contents: write
+concurrency:
+  group: settle-trial
+jobs:
+  ask:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+      - env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: python trial/bench.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add trial && git commit -m "Trial answers" && git push

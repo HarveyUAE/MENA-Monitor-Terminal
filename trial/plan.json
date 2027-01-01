@@ -1,0 +1,5 @@
+{"questions": "round1.json", "answers": "answers1.json", "usd": 0.45, "steps": [
+ {"name": "dec", "how": "decisions"},
+ {"name": "dec_swap", "how": "decisions", "swap": true},
+ {"name": "luna_medium", "how": "chat", "model": "gpt-6-luna", "effort": "medium"},
+ {"name": "terra_low", "how": "chat", "model": "gpt-6.1-terra", "effort": "low", "flex": true, "first": 400}]}
