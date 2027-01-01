@@ -37,10 +37,13 @@ def test_unmarked_stories_do_not_count_and_half_marked_ones_are_refused():
 def test_sample_takes_leading_stories_once_and_disarms_formulas():
     events = [{"eventId": "a", "title": "Low", "score": 1, "severity": 2},
               {"eventId": "b", "title": "=HYPERLINK(1)", "score": 9, "severity": 5, "evidence": {"label": "Single source"},
-               "sources": ["Example"]}]
-    rows = sample([{"events": events}, {"events": events}])
+               "sources": ["Example"], "items": ["https://a.example/1", "https://a.example/2", "https://a.example/gone"]}]
+    items = [{"url": "https://a.example/1", "source": "Example", "title": "Tanker hit"},
+             {"url": "https://a.example/2", "source": "=Other", "title": "Ship struck"}]
+    rows = sample([{"events": events, "items": items}, {"events": events}])
     assert [row["story"] for row in rows] == ["b", "a"]
     assert rows[0]["title"] == "'=HYPERLINK(1)" and rows[0]["evidence"] == "Single source"
+    assert rows[0]["reports"] == "Example: Tanker hit\n'=Other: Ship struck" and rows[1]["reports"] == ""
     assert len(sample([{"events": events}], 1)) == 1
 
 

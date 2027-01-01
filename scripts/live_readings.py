@@ -19,8 +19,9 @@ NOTICE = re.compile(r"UKMTO #(\d+) · Attack · (?:Strait of Hormuz|Gulf of Oman
 UKMTO = "https://www.ukmto.org/recent-incidents"
 WINDOW = timedelta(days=30)
 UNIT = "attack reports/30 days"
-RULE = {"id": "strikes20", "label": "UKMTO attack reports near Hormuz above 20 in 30 days", "metric": "kpi:strikes", "op": ">", "value": 20,
-        "meaning": "More than 20 official reports of attacks on ships in 30 days would mean escorts are not stopping them; "
+# The id stays as first set: a reader's browser remembers the rule by it. Above 20 it was always on (33 on 1 January 2027).
+RULE = {"id": "strikes20", "label": "UKMTO attack reports near Hormuz above 40 in 30 days", "metric": "kpi:strikes", "op": ">", "value": 40,
+        "meaning": "More than 40 official reports of attacks on ships in 30 days would mean attacks are rising despite escorts; "
                    "expect insurers to tighten cover and transits to fall.",
         "watch": "UKMTO notices, war-risk premiums, weekly transit counts"}
 SERIES = ((re.compile(r"^Brent\b"), "brent"), (re.compile(r"^Egyptian pound\b"), "egp"), (re.compile(r"\(JKM\)"), "jkm"))
