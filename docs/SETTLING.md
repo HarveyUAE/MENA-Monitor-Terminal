@@ -61,7 +61,7 @@ For the source labels, 200 leading stories of 21, 24, 27 and 29 December, which 
 | Too cautious | 8 | 6 |
 | Right on everything | 105 | 112 |
 
-Every label that fitted before still did, and one of the 200 places went to another story. Among all 640 stories of those days, 27 labels changed. An AI reader of another company, also not told which was which, preferred the new one 21 times and the old one 5 times. No story changed its reports, and three low-ranked ones moved by one level of severity. A label that is still wrong is mostly a count that is too high.
+Every label that fitted before still did, and one of the 200 places went to another story. Among all 640 stories of those days, 27 labels changed. An AI reader of another company, also not told which was which, preferred the new one 21 times and the old one 5 times. No story changed its reports, and three moved by one level of severity, one of them a leading story. A label that is still wrong is mostly a count that is too high.
 
 ## What it costs
 
