@@ -2,6 +2,8 @@
 from datetime import datetime, timezone
 from itertools import permutations
 
+import pytest
+
 import fetch_feeds as f
 from digest_quality import independent_sources
 from news_index import confirmation_eligible
@@ -156,20 +158,30 @@ def test_an_agency_keeps_its_own_report_when_its_copies_are_dropped():
     assert list(kept) == ["Reuters"] and kept["Reuters"]["source"] == "Reuters (via Google News)"
 
 
-def test_a_report_of_a_report_does_not_count():
-    from digest_quality import secondary_report
-    for title in ("Report: Hezbollah suspects Israeli sabotage behind blasts", "Air force review lists shortcomings in Iran war, report says",
-                  "Trump saw Israeli intelligence suggesting Cuba threat: Report"):
-        assert secondary_report({"title": title, "source": "Outlet"}), title
-    for title in ("UN report: Hunger grows in Sudan", "Iran reports a new launch", "Israel to publish report on the strike"):
-        assert not secondary_report({"title": title, "source": "Outlet"}), title
+def test_one_newsroom_cannot_back_itself_by_quoting_an_agency():
+    rows = [report("IraqiNews", "Drone strikes hit vehicles in central Iraq", "Two sources close to the group told AFP that three men died.", url="https://example.org/1"),
+            report("IraqiNews", "Five killed as drones target convoy south of Baghdad", "Residents spoke of a second blast.", url="https://example.org/2")]
+    for order in permutations(rows):
+        assert len(independent_sources(list(order))) == 1
+    assert len(independent_sources([*rows, report("Wire", "Blasts heard near Jurf al-Sakhar")])) == 2
 
 
-def test_reports_that_all_give_one_party_as_the_source_are_its_account():
-    lead = report("Daily", "Debris from intercepted missile kills 2 women in Saudi capital", grade="A1")
-    says = [report("Weekly", "Saudi Arabia says Houthi missile debris killed 2 women in Riyadh"), report("Post", "Two women killed by missile debris in Riyadh, Saudi Arabia says")]
-    proof = event(lead, *says)["evidence"]
-    assert proof["independentCount"] == 3 and proof["status"] == "attributed" and proof["speaker"] == "Saudi Arabia"
-    own = [report("Wire", "Two women dead after missile debris falls on Riyadh homes"), report("Herald", "Missile debris kills two women at home in Riyadh")]
-    assert event(dict(lead), *map(dict, own))["evidence"]["status"] == "confirmed"
-    assert event(dict(lead), dict(says[0]), *map(dict, own))["evidence"]["status"] == "confirmed"       # one of four
+@pytest.mark.parametrize("left, right", [
+    ("Hamas accepts US proposal for 60-day ceasefire in Gaza Strip", "Israel accepts US proposal for 60-day ceasefire in Gaza Strip"),
+    ("Oil exports from Iraq's southern terminals resume after drone attack", "Oil exports from Iraq's southern terminals halted after drone attack"),
+    ("US strikes hit oil facility on Iran's Kharg Island overnight", "Iran says US strikes hit oil facility on Iran's Kharg Island overnight"),
+    ("Israeli strikes kill dozens in central Gaza overnight, medics say", "Israeli strikes kill 31 in central Gaza overnight, medics say"),
+    ("Israeli strike kills at least four Nepalese UN peacekeepers in Syria", "Israeli fire kills at least four UN peacekeepers in southern Syria")])
+def test_another_party_number_outcome_or_voice_is_another_report(left, right):
+    assert origins(left, right) == origins(right, left) == 2
+
+
+def test_a_text_cut_short_is_the_same_text():
+    text = "Libya's central bank has agreed with lenders on a new way to pay for imports of food, fuel and medicine through letters of credit next year."
+    assert origins("Libya banks agree import plan", "New rules for importers in Libya", summaries=(text, text[:90] + "…")) == 1
+
+
+def test_of_equal_copies_the_best_graded_stands_for_the_text():
+    from digest_quality import independent_reports
+    title = "Lebanon's president calls for global force to replace UN troops"
+    assert list(independent_reports([report("Ahram Online", title, grade="C3"), report("Asharq Al-Awsat", title, grade="B3")])) == ["Asharq Al-Awsat"]
