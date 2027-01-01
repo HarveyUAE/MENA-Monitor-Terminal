@@ -64,5 +64,9 @@ jobs:
           case "$TURN" in ''|*[!0-9]*) ;; *) turn=$((10#$TURN)) ;; esac
           # A day in a row at most. After that the schedule above has to start it again.
           if [ "$turn" -ge 96 ]; then echo "::warning::Stood in for a day. Waiting for the schedule."; exit 0; fi
+          # Asked for before the wait: the group above holds it until this run ends, also when this run is lost halfway.
+          next() { gh workflow run backup-schedule.yml --repo "$GITHUB_REPOSITORY" --ref main -f turn=$((turn + 1)); }
+          asked=false
+          if next; then asked=true; fi
           sleep $((900 - $(date -u +%s) % 900 + 20))
-          gh workflow run backup-schedule.yml --repo "$GITHUB_REPOSITORY" --ref main -f turn=$((turn + 1))
+          if [ "$asked" = false ]; then next; fi

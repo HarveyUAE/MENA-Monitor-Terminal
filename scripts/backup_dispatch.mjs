@@ -17,6 +17,8 @@ export async function standIn(token, toml, now = Date.now()) {
   const started = await dispatchRefresh({...vars, GITHUB_TOKEN: token}, at);
   // The hourly check says that the Worker is down. It is started at half past only, so ask for it at once as well.
   if (at.getUTCMinutes() !== 30) started.push(...await dispatchRefresh({...vars, REFRESH_WORKFLOWS: "staleness.yml", GITHUB_TOKEN: token}));
+  // The owner's alerts follow a headline run, but GitHub lets nothing follow a run that was started with the token of a run.
+  started.push(...await dispatchRefresh({...vars, REFRESH_WORKFLOWS: "owner-alerts.yml", GITHUB_TOKEN: token}));
   return started;
 }
 

@@ -5,7 +5,7 @@ name: Backup watch
 # Worker should have started the next run, and if that did not happen it starts the backup. So the last run before the Worker stops
 # is the one that starts the backup.
 # The wait is the wait timer of the "backup-watch" environment (Settings > Environments), which holds the job without a runner.
-# Without that timer the check runs at once and proves nothing, so the run says so.
+# Without that timer the check runs at once and proves nothing, and the staleness check raises an alert.
 on:
   workflow_run:
     workflows: [Refresh headlines]

@@ -297,6 +297,35 @@ def test_the_worker_is_checked_for_stopped_refreshes(monkeypatch):
     assert "does not answer" in cs.worker_checks("https://w.example", NOW)[0][0]
 
 
+def test_the_watch_is_checked_for_its_wait_timer(tmp_path, monkeypatch, capsys):
+    path = tmp_path / "watch.json"
+
+    def run(created, minutes=None):
+        began = NOW - timedelta(minutes=created)
+        ended = minutes is not None
+        return {"created_at": began.isoformat(), "updated_at": (began + timedelta(minutes=minutes or 0)).isoformat(), "conclusion": "success" if ended else None}
+
+    def found(*runs):
+        path.write_text(json.dumps(runs))
+        return cs.watch_checks(path, NOW)
+    assert found(run(2), run(17), run(32, 17.5)) == ([], [])           # two waiting, one that waited
+    assert "did not wait" in found(run(2, 0.5))[0][0]                  # no timer, so it ended at once
+    assert "did not wait" in found(run(2), run(17, 0.5), run(32, 17.5))[0][0]
+    assert "limit 90 minutes" in found(run(95, 17.5))[0][0]
+    assert found(run(2)) == ([], [])
+    assert found() == ([], ["Backup watch has not run yet"])
+    path.write_text("")
+    assert cs.watch_checks(path, NOW)[0] == [] and "could not be read" in cs.watch_checks(path, NOW)[1][0]
+    # While the Worker is down it leaves none behind, and that is one problem, not two.
+    found(run(200, 17.5))
+    monkeypatch.setenv("CHECK_WATCH", str(path))
+    monkeypatch.setenv("CHECK_WORKER", "https://w.example")
+    for problems, expected in (([], True), (["Worker /health does not answer"], False)):
+        monkeypatch.setattr(cs, "worker_checks", lambda base, now: (list(problems), []))
+        cs.main(NOW)
+        assert ("Backup watch last ran" in capsys.readouterr().out) is expected
+
+
 def test_a_job_that_keeps_failing_is_reported(tmp_path):
     path = tmp_path / "jobs.json"
 

@@ -311,8 +311,8 @@ ONE_START = timedelta(minutes=16)      # one missed start, for the backup: start
 
 
 def worker_checks(base, now, limit=WORKER_LIMIT):
-    """(problems, notices) for the live Worker. It starts this check as well as the refreshes, so it is the backup, or a run that
-    GitHub's own schedule starts, that finds the Worker stopped or its GitHub token expired."""
+    """(problems, notices) for the live Worker. The Worker starts this check too, so only the backup, or a run that GitHub's own
+    schedule starts, can find it stopped or its GitHub token expired."""
     status, health = worker_answer(base + "/health")
     if not isinstance(health, dict):
         return [f"Worker /health does not answer (status {status}): live headlines and the refresh schedule may be down"], []
@@ -330,6 +330,24 @@ def worker_checks(base, now, limit=WORKER_LIMIT):
     if not isinstance(aircraft, dict) or not isinstance(aircraft.get("ac"), list):
         notices.append(f"Aircraft layers on the map have no data: the Worker's /adsb/mil answers {status}")
     return problems, notices
+
+
+def watch_checks(path, now):
+    """The checks that start the backup after a missed run. They are worth something only while their wait timer holds them, and a
+    check that did not wait passes like any other, so nobody would see it. The workflow writes the list, newest first."""
+    try:
+        runs = json.loads(Path(path).read_text(encoding="utf8"))
+        created = parse_time(runs[0]["created_at"]) if runs else None
+        ended = next((run for run in runs if run["conclusion"] == "success"), None)
+        held = parse_time(ended["updated_at"]) - parse_time(ended["created_at"]) if ended else None
+    except (OSError, ValueError, KeyError, TypeError):
+        return [], ["The runs of Backup watch could not be read, so a missing wait timer would not show"]
+    problems = []
+    if created and now - created > timedelta(minutes=90):
+        problems.append(f"Backup watch last ran at {runs[0]['created_at']} (limit 90 minutes), so the backup could take hours to start")
+    elif held is not None and held < ONE_START:
+        problems.append("Backup watch did not wait, so it cannot start the backup: set a wait timer of 17 minutes on the backup-watch environment")
+    return problems, [] if runs else ["Backup watch has not run yet"]
 
 
 FAILED_IN_A_ROW = 3
@@ -477,6 +495,11 @@ def main(now=None):
     if os.environ.get("CHECK_WORKER"):
         found, notices = worker_checks(os.environ["CHECK_WORKER"].rstrip("/"), now)
         problems += found
+        # A stopped Worker leaves no checks behind, which is no fault of theirs.
+        if os.environ.get("CHECK_WATCH") and not found:
+            watch, more = watch_checks(os.environ["CHECK_WATCH"], now)
+            problems += watch
+            notices += more
         for notice in notices:
             print(f"::warning::{notice}")
     if os.environ.get("CHECK_JOBS"):
@@ -487,7 +510,7 @@ def main(now=None):
     for notice in silent_feeds(data, now):
         print(f"::warning title=Silent news feed::{notice}")
     for problem in problems:
-        print(f"::error::{'' if problem.startswith(('figures disagree', 'Worker ', 'AI writing', 'Failing job')) else 'Stale data: '}{problem}")
+        print(f"::error::{'' if problem.startswith(('figures disagree', 'Worker ', 'Backup watch', 'AI writing', 'Failing job')) else 'Stale data: '}{problem}")
     if not problems:
         print("All published data files are within their freshness limits.")
     report = os.environ.get("STALENESS_REPORT")
