@@ -1,8 +1,210 @@
 {
- "generated": "2027-01-01T09:16:05Z",
+ "generated": "2027-01-01T09:30:56Z",
  "alerts": [
   {
-   "key": "02a881e7f2",
+   "key": "88771a3a10",
+   "eventId": "88771a3a10",
+   "title": "Oil prices rise 7% on the first day of 2027",
+   "theatre": "iran",
+   "tag": "Energy",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "State media only",
+    "contestChecked": true,
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2027-01-01T09:24:20Z",
+   "updated": "2027-01-01T09:24:20Z",
+   "url": "https://en.mehrnews.com/news/250515/Oil-prices-rise-7-on-the-first-day-of-2027"
+  },
+  {
+   "key": "c237f9a7d2",
+   "eventId": "985f43f9bd",
+   "title": "Two more defiant tankers catch fire in Strait of Hormuz",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "State media only",
+    "contestChecked": true,
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-31T15:59:51Z",
+   "updated": "2027-01-01T09:22:41Z",
+   "url": "https://en.irna.ir/news/86364729/Two-more-defiant-tankers-catch-fire-in-Strait-of-Hormuz"
+  },
+  {
+   "key": "5286169fb3",
+   "eventId": "5286169fb3",
+   "title": "Trump Says No New Iran Strike Is ‘Imminent’",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "US",
+    "IL",
+    "OM"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 4,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Ynetnews",
+     "The Defense Post"
+    ],
+    "outlets": 4,
+    "origins": 0,
+    "speaker": "Trump",
+    "independentCount": 4,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to Trump, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-31T20:18:14Z",
+   "updated": "2027-01-01T09:21:00Z",
+   "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNeXVLa1pGN19ad01lR1d2dXFRZHcwelBpcEFrYjk0YS1IbGpEY0JPc256RFlpRlEtVm54STRDLTZqRWUwUDBhTDNmSTRjS0hvZHBUbC1aVjRTb3RZQTd2cHhHNWd0SVJERXRWOWQ5UERCdW5mQlpwaWdORGg2MWw3SHlvaWxvSWM?oc=5"
+  },
+  {
+   "key": "7c7533874c",
+   "eventId": "7c7533874c",
+   "title": "Kuwait’s Zain Group launches Syria operations with $800m investment plan",
+   "theatre": "lebanon",
+   "tag": "Markets",
+   "countries": [
+    "KW",
+    "SY"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The National"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2027-01-01T09:20:20Z",
+   "updated": "2027-01-01T09:20:20Z",
+   "url": "https://www.thenationalnews.com/business/economy/2027/01/01/kuwaits-zain-group-launches-syria-operations-with-800m-investment-plan/"
+  },
+  {
+   "key": "78f0c2a232",
+   "eventId": "78f0c2a232",
+   "title": "Two Indian seafarers among three missing after projectile strikes tanker in Strait of Hormuz",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "IN"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Peninsula"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2027-01-01T05:20:51Z",
+   "updated": "2027-01-01T09:19:35Z",
+   "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPMU9DMnlVRWswYVpBQkt1aHNkdlJkNDlfYWFzWWVPN3RHa3NsRk5TbnVFVnItblAzNGU4WEc2Zjk1MGVGbjRMeFNiUDFNREVlckJmamJObHN3S2hiRFg2SUhSYmtuQ0g3NjdmWFlxeFVwU1BDNnpUcU9ZYk1hUUxQWFVFN2FaMVRBOV9RUHJXekVaNVRBRU16bEQ4V1FEMV9kR1g1eWxiaEd2OThYNF9STkRicGlSNDM4bG1iQWdSMVZrcXZxU3N0d201R3VNV21abEJ0aVJsUQ?oc=5"
+  },
+  {
+   "key": "0ab8303f59",
+   "eventId": "6970dee53a",
+   "title": "Israeli attacks in Gaza kill 14, including two children",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 4,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Asharq Al-Awsat",
+     "Al Jazeera English"
+    ],
+    "outlets": 6,
+    "origins": 0,
+    "independentCount": 4,
+    "provenance": true,
+    "unverifiedFigures": [
+     "deaths"
+    ],
+    "contestChecked": true,
+    "label": "Reported incident · figures not corroborated"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2027-01-01T07:05:50Z",
+   "updated": "2027-01-01T09:15:00Z",
+   "url": "https://www.aljazeera.com/news/2027/1/1/israeli-attacks-in-gaza-kill-13-including-two-children?traffic_source=rss"
+  },
+  {
+   "key": "6dad78e755",
    "eventId": "e102df5a1d",
    "title": "Israeli strikes kill nine in Gaza, Palestinian health officials say",
    "theatre": "levant",
@@ -11,29 +213,30 @@
     "IL",
     "PS"
    ],
-   "severity": 3,
+   "severity": 4,
    "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
+    "status": "attributed",
+    "newsrooms": 2,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Reuters"
+     "Reuters",
+     "The Times of Israel"
     ],
-    "outlets": 2,
+    "outlets": 3,
     "origins": 1,
     "speaker": "Palestinian health officials",
-    "independentCount": 1,
+    "independentCount": 2,
     "provenance": true,
     "contestChecked": true,
-    "label": "One eligible newsroom"
+    "label": "Attributed to Palestinian health officials, not independently confirmed"
    },
    "phase": "developing",
-   "reason": "developing",
+   "reason": "severity",
    "label": "",
-   "first": "2027-01-01T08:07:21Z",
-   "updated": "2027-01-01T08:46:27Z",
-   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQNUg5LWRvZk1tajhWN3FOblNoTExhVkRkUmwzZE5BeWtoajRMSExUTmlFd01uSy1ZX3hHQl9pQXZBQTdVbnlzaWVWRjBjMEQtbnhMMzFTR1JpbmlEOTRNR2tvUjhPR1F6b1lSemhTU2Z6cG5DcTgxZ0pJaUVHTFh6UTBMWW5Ib2tKTXZoaGdqRVNPbXJmU2tzNF9sTUk4a0dqcUhsNkxEcm9wMDBUTWJJV0xrQmdDcUdK?oc=5"
+   "first": "2027-01-01T07:41:31Z",
+   "updated": "2027-01-01T09:09:43Z",
+   "url": "https://www.al-monitor.com/originals/2027/01/israeli-strikes-kill-nine-gaza-palestinian-health-officials-say"
   },
   {
    "key": "f907171cc9",
@@ -169,111 +372,6 @@
    "url": "https://maritime-executive.com/article/saudi-forces-accuse-houthis-of-setting-mines-adrift-in-red-sea"
   },
   {
-   "key": "0ab8303f59",
-   "eventId": "6970dee53a",
-   "title": "Israeli attacks in Gaza kill 13, including two children",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 3,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Asharq Al-Awsat",
-     "Al Jazeera English"
-    ],
-    "outlets": 5,
-    "origins": 0,
-    "independentCount": 3,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 3 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2027-01-01T07:05:50Z",
-   "updated": "2027-01-01T08:36:29Z",
-   "url": "https://www.aljazeera.com/news/2027/1/1/israeli-attacks-in-gaza-kill-13-including-two-children?traffic_source=rss"
-  },
-  {
-   "key": "77bd1f9783",
-   "eventId": "3c6364485b",
-   "title": "Trump Says Nothing Imminent on Iran Amid Worries of New Strikes",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "US",
-    "AE",
-    "IL",
-    "IQ",
-    "OM"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 12,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Bloomberg",
-     "Financial Times"
-    ],
-    "outlets": 14,
-    "origins": 1,
-    "speaker": "Trump",
-    "independentCount": 12,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to Trump, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-31T10:49:32Z",
-   "updated": "2027-01-01T08:26:03Z",
-   "url": "https://www.bloomberg.com/news/articles/2027-01-01/trump-says-nothing-imminent-iran-worries-new-strikes-middle-east"
-  },
-  {
-   "key": "6305cf027d",
-   "eventId": "6305cf027d",
-   "title": "Syria’s pound-only trade rule faces liquidity challenges",
-   "theatre": "lebanon",
-   "tag": "Markets",
-   "countries": [
-    "SY"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Shafaq News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2027-01-01T08:24:28Z",
-   "updated": "2027-01-01T08:24:28Z",
-   "url": "https://shafaq.com/en/Syria/Syria-s-pound-only-trade-rule-faces-liquidity-challenges"
-  },
-  {
    "key": "db0b3efbd9",
    "eventId": "db0b3efbd9",
    "title": "Gaza escalation shows Israeli government continuing genocidal policies under Eisenkot: Hamas",
@@ -373,39 +471,6 @@
    "url": "https://shafaq.com/en/Kurdistan/KRI-car-exports-to-Iran-suspended-for-months"
   },
   {
-   "key": "84c5f706c3",
-   "eventId": "84c5f706c3",
-   "title": "Brent posts biggest annual gain in five years as Iran looms over 2027",
-   "theatre": "iran",
-   "tag": "Energy",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The National"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2027-01-01T07:17:50Z",
-   "updated": "2027-01-01T07:17:50Z",
-   "url": "https://www.thenationalnews.com/business/energy/2027/01/01/brent-posts-biggest-annual-gain-in-five-years-as-iran-looms-over-2027/"
-  },
-  {
    "key": "f5c69806dc",
    "eventId": "61433ceb60",
    "title": "Houthi cruise missile, 2 drones and bomb boat intercepted: Saudi-led coalition",
@@ -439,37 +504,6 @@
    "first": "2026-12-31T10:18:59Z",
    "updated": "2027-01-01T05:34:30Z",
    "url": "https://gulfnews.com/world/gulf/saudi/houthi-cruise-missile-2-drones-and-bomb-boat-intercepted-saudi-led-coalition-1.500802130"
-  },
-  {
-   "key": "78f0c2a232",
-   "eventId": "78f0c2a232",
-   "title": "2 Indian seafarers missing after Liberia-flagged tanker attacked near Strait of Hormuz",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "IN"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "State media only",
-    "contestChecked": true,
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2027-01-01T05:20:51Z",
-   "updated": "2027-01-01T05:20:51Z",
-   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPd3IyMmdnX2NkTmJDVl84dXMyTzNteHR6U1JDTUhzYzNkVFpXOTR3VElSSDdTQWxMb3BrOE9VeDFYdTBTNlJlQV9QRUZaSXNuVlBPV1UwR1NrVWpMd3ZJZ3J2V0ViQXpzci1PWXFUcFk4SkFSVnRYNzU5UmpyWmF5cnI4S0xSVFIyTC1Bai12ZG9GRjhKd3pyNkZPY0k0V29sUkZlcnJqZ21hZzFpZzkxTFUwUkZsclYyeVFCd0VWQVdESXhLQ3NkSFp0MTM?oc=5"
   },
   {
    "key": "aaab7bb391",
