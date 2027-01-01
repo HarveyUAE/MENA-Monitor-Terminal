@@ -82,11 +82,13 @@ async function openDesk(page) {
     }
     const page = await ctx.newPage();
     // The seeded visit is six hours old. The rules for levels changed long before it on the desktop, and after it on the phone.
+    // Kuwait is rated now and has not moved since the visit, so only the visit itself can list a move.
+    const levelsMethodAt = new Date(Date.now() - (mobile ? 1 : 24 * 30) * 3600e3).toISOString(), assessedAt = new Date().toISOString();
     await page.route(/\/data\/desk\.json(?:\?|$)/, r => {
       const desk = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'data/desk.json'), 'utf8'));
       const snapshot = desk.cols.snapshot.find(row => row[0] === 'latest')?.[1];
-      if (snapshot) snapshot.levelsMethodAt = new Date(Date.now() - (mobile ? 1 : 24 * 30) * 3600e3).toISOString();
-      if (mobile) delete snapshot?.states?.KW?.changedAt;   // and nothing has moved since
+      if (snapshot) Object.assign(snapshot, { levelsMethodAt });
+      if (snapshot?.states?.KW) Object.assign(snapshot.states.KW, { assessedAt, changedAt: undefined });
       return r.fulfill({ json: desk });
     });
     const errors = [];
