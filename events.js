@@ -153,7 +153,7 @@
     return at <= now && now - at < 36 * 3600e3;
   }
   function todayRows(feed, limit, now = Date.now()) {
-    const eligible = row => row.digestEligible !== false && Number(row.severity) >= 3 && currentDevelopment(row, now);
+    const eligible = row => row.digestEligible !== false && (Number(row.severity) >= 3 || row.prominent === true) && currentDevelopment(row, now);
     const recent = rowsFrom(feed, eligible, now).rows;
     const distinct = distinctRows(freshLead(gulfFirst(recent), now), limit * 2, { incidents: true });
     return balanceLeads(distinct, limit, now);

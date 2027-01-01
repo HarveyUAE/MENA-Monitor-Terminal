@@ -838,7 +838,7 @@ html[data-settling][data-boot-view] #mainc::before,html[data-settling] .view.an-
 <li><b>Highest criterion met.</b> One criterion is enough; a theatre takes the highest level whose criterion is met.</li>
 <li><b>Evidence.</b> The criterion must rest on dated reporting with at least one source graded B3 or better, or two independent sources. Partisan or state media alone cannot raise a level.</li>
 <li><b>Event severity.</b> Routine, Notable, Significant, Serious and Critical describe one event. Theatre levels describe the broader situation. The last change can predate an unchanged review.</li>
-<li><b>News evidence.</b> Severity estimates consequences if the report is accurate. Explicit claim or allegation wording without casualties caps severity at 3. A state outlet can still report a Serious incident. Signal includes eligible events at 3–5 even when unverified. Automated brief and market summaries require separate source approval.</li>
+<li><b>News evidence.</b> Severity estimates consequences if the report is accurate. Rules suggest it, and two AI models that read the reports separately can correct it. Level 5 needs both. A state outlet can still report a Serious incident. Signal includes eligible events at 3–5 even when unverified. Automated brief and market summaries require separate source approval.</li>
 <li><b>Publisher coverage.</b> “Confirmed by N” counts independent reporting origins after grouping known wire copies and repeated reports. Multiple publishers can repeat one claim. Official records are labelled separately. Social leads do not count.</li>
 <li><b>Inside the theatre.</b> Only events in the area count. A price rise, a statement, good news or a war next door does not raise a level.</li>
 <li><b>Ships off a coast.</b> A ship attacked within 24 nautical miles of a Gulf state or Yemen counts for that country, up to level 4. An attack on a country’s own ship anywhere else does not.</li>
@@ -860,7 +860,7 @@ html[data-settling][data-boot-view] #mainc::before,html[data-settling] .view.an-
     <details class="card dcard"><summary class="ch"><h2>Strait status: open, conditional, restricted, closed</h2></summary><table class="an-table"><tbody><tr><td><b data-ladder="Open">Open</b></td><td>No attacks on ships in the passage itself in 30 days, and standard insurance. Traffic can still be well below its old level when owners avoid the wider route, as at Suez.</td></tr><tr><td><b data-ladder="Conditional">Conditional</b></td><td>Traffic flows with material conditions: escorts, partial rerouting, elevated war-risk premiums or sporadic attacks.</td></tr><tr><td><b data-ladder="Restricted">Restricted</b></td><td>Repeated attacks on ships in the passage, insurers advising essential voyages only, and traffic more than half below normal on the main source. A fall in traffic alone is not enough.</td></tr><tr><td><b data-ladder="Closed">Closed</b></td><td>No regular commercial transits for 7+ days, or a formal closure or blockade enforced.</td></tr></tbody></table><p class="note">Each report behind a status links to its source. Transit counts are compared only with the same source's own baseline. Every page uses these four words, from the same daily review.</p></details>
     <details class="card dcard"><summary class="ch"><h2>Updates, sources and limits</h2></summary><table class="an-table"><tbody>
       <tr><td><b>News and events</b></td><td>Automated collection runs throughout the day. News and Timeline show when their feeds were last checked. Market indicators show the date of the underlying observation.</td></tr>
-      <tr><td><b>Developments</b></td><td>Reports are grouped by event. Government transitions, elections, ceasefire diplomacy and policy-rate decisions also use the jurisdiction, event type and stage. Ranking weighs severity, distinct reporting sources and freshness, counted from both the newest report and the last thing that happened. Sourced consequence paths show indicators to watch and conditional effects.</td></tr>
+      <tr><td><b>Developments</b></td><td>Rules group reports by event. Two AI models settle the doubtful cases, and what stays unclear is shown as separate stories. Government transitions, elections, ceasefire diplomacy and policy-rate decisions also use the jurisdiction, event type and stage. Ranking weighs severity, distinct reporting sources and freshness, counted from both the newest report and the last thing that happened. Sourced consequence paths show indicators to watch and conditional effects.</td></tr>
       <tr><td><b>Assessments</b></td><td>Briefs, scenario probabilities and country scores carry their own assessment dates. AI-assisted analysis links to its supporting reports.</td></tr>
       <tr><td><b>Trends</b></td><td>Arrows compare with the previous available assessment.</td></tr>
       <tr><td><b>Calibration</b></td><td>Probability history is kept so outcomes can be scored later (Brier score) once scenarios resolve.</td></tr>
@@ -1014,7 +1014,7 @@ html[data-settling][data-boot-view] #mainc::before,html[data-settling] .view.an-
 <link rel="preload" href="terminal-flow.js?v=9fe829bb" as="script">
 <link rel="preload" href="english-coverage.js?v=8c613f1a" as="script">
 <link rel="preload" href="changes.js?v=d5a589cc" as="script">
-<link rel="preload" href="events.js?v=dc52dc5c" as="script">
+<link rel="preload" href="events.js?v=b52ba8dd" as="script">
 <link rel="preload" href="implications.js?v=459fe287" as="script">
 <link rel="preload" href="tv.js?v=9ac80b85" as="script">
 <link rel="preload" href="exposure.js?v=477c99e6" as="script">
@@ -1080,7 +1080,7 @@ html[data-settling][data-boot-view] #mainc::before,html[data-settling] .view.an-
 <script src="terminal-flow.js?v=9fe829bb"></script>
 <script src="english-coverage.js?v=8c613f1a"></script>
 <script src="changes.js?v=d5a589cc" defer onerror="this.remove()"></script>
-<script src="events.js?v=dc52dc5c" defer onerror="this.remove()"></script>
+<script src="events.js?v=b52ba8dd" defer onerror="this.remove()"></script>
 <script src="implications.js?v=459fe287" defer onerror="this.remove()"></script>
 <script src="tv.js?v=9ac80b85" defer onerror="this.remove()"></script>
 <script src="exposure.js?v=477c99e6" defer onerror="this.remove()"></script>

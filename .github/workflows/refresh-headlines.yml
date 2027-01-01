@@ -18,6 +18,10 @@ on:
       - scripts/key_events.py
       - scripts/maritime_incidents.py
       - scripts/same_event.py
+      - scripts/settled.py
+      - scripts/settle_stories.py
+      - scripts/settle_severity.py
+      - scripts/second_readers.py
       - scripts/incident_sites.py
       - scripts/news_evidence.py
       - scripts/story_changes.py
@@ -116,6 +120,16 @@ jobs:
         run: |
           python scripts/fetch_feeds.py --headlines-only
           python scripts/archive_briefings.py wire
+      - name: Settle doubtful story matches and severities
+        # Two AI readers answer what the rules leave in doubt (docs/SETTLING.md). The next collection applies it; without answers the rules stand.
+        continue-on-error: true
+        timeout-minutes: 4
+        if: vars.SETTLING_DISABLED != 'true'
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          python scripts/settle_stories.py
+          python scripts/settle_severity.py
       - name: Apply editorial holds and archive older briefs
         # The Claude analysis branch is no longer read: every AI text on the site comes from the
         # Gemini jobs below and in ai-drafts.yml. This step only enforces holds and moves old briefs out.
@@ -233,6 +247,7 @@ jobs:
           git add data/market-quotes.json
           git add -A -- data/financial-records.json 2>/dev/null || true
           git add -A -- data/issuer-coverage.json 2>/dev/null || true
+          for file in data/story-matches.json data/story-severity.json; do if [ -f "$file" ]; then git add "$file"; fi; done
           git add data/situation.json data/situation-archive.json data/layers/gps.json
           if [ -f data/feed-stamp.json ]; then git add data/feed-stamp.json; fi
           if [ -f data/alerts.json ]; then git add data/alerts.json; fi
