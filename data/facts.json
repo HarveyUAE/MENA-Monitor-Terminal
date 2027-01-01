@@ -1,8 +1,28 @@
 {
  "version": 1,
- "generatedAt": "2027-01-01T16:30:36Z",
+ "generatedAt": "2027-01-01T20:30:19Z",
  "model": "openai/gpt-6.1-terra",
  "facts": [
+  {
+   "id": "0c143f0e",
+   "theatre": "levant",
+   "topic": "Gaza strike deaths",
+   "status": "confirmed",
+   "firm": true,
+   "since": "2027-01-01T20:30:19Z",
+   "now": "On 1 January, the BBC reported that medics and witnesses said Israeli attacks killed 18 Palestinians in Gaza. It said attacks had been near daily since Gadi Eisenkot took office as Israeli prime minister.",
+   "before": "",
+   "changedAt": "2027-01-01T20:09:27Z",
+   "refs": [
+    {
+     "title": "Israeli attacks kill 18 Palestinians in Gaza, medics and witnesses say",
+     "url": "https://www.bbc.co.uk/news/articles/cmzxx0gyj8k0o",
+     "publisher": "BBC News",
+     "publishedAt": "2027-01-01T20:09:27Z",
+     "grade": "B2"
+    }
+   ]
+  },
   {
    "id": "2e7755a4",
    "theatre": "levant",
@@ -24,33 +44,13 @@
    ]
   },
   {
-   "id": "0c143f0e",
-   "theatre": "levant",
-   "topic": "Gaza strike deaths",
-   "status": "confirmed",
-   "firm": true,
-   "since": "2027-01-01T16:30:36Z",
-   "now": "On 1 January, The Guardian reported that officials said Israeli strikes in Gaza had killed at least 18 Palestinians, including at least seven members of one family in Gaza City.",
-   "before": "",
-   "changedAt": "2027-01-01T15:56:35Z",
-   "refs": [
-    {
-     "title": "Israeli strikes in Gaza kill at least 18 Palestinians",
-     "url": "https://www.theguardian.com/world/2027/jan/01/israel-gaza-strikes-west-bank",
-     "publisher": "The Guardian",
-     "publishedAt": "2027-01-01T15:56:35Z",
-     "grade": "B3"
-    }
-   ]
-  },
-  {
    "id": "796ba654",
    "theatre": "sudan",
-   "topic": "Sudan Ethiopia border",
+   "topic": "Sudan Ethiopia attack allegations",
    "status": "disputed",
    "firm": true,
    "since": "2026-12-31T01:30:40Z",
-   "now": "On 30 December, Sudan presented the UN with evidence of drone attacks from Ethiopia, Al Jazeera reported. Ethiopia denied an RSF attack came from its territory. Sudan had closed the Galabat crossing by 28 December, Radio Dabanga reported.",
+   "now": "By 30 December, Sudan had presented the UN with evidence of drone attacks from Ethiopia, Al Jazeera reported. Ethiopia had earlier denied that an RSF attack was launched from its territory.",
    "before": "",
    "changedAt": "2026-12-30T21:48:32Z",
    "refs": [
@@ -59,13 +59,6 @@
      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/30/30-12-clip-sudan-accuses-ethiopia-rsf-attacks?traffic_source=rss",
      "publisher": "Al Jazeera English",
      "publishedAt": "2026-12-30T21:48:32Z",
-     "grade": "B3"
-    },
-    {
-     "title": "Sudan recalls ambassador from Ethiopia, closes Galabat border crossing",
-     "url": "https://www.dabangasudan.org/en/all-news/article/sudan-recalls-ambassador-from-ethiopia-closes-galabat-border-crossing",
-     "publisher": "Radio Dabanga",
-     "publishedAt": "2026-12-28T11:36:00Z",
      "grade": "B3"
     },
     {
@@ -84,7 +77,7 @@
    "status": "confirmed",
    "firm": true,
    "since": "2026-12-31T13:30:37Z",
-   "now": "Turkey said its Russian-made S-400 systems had left the country, Al Jazeera reported on 30 December. On 31 December, it reported that Turkey expected to return to the F-35 programme.",
+   "now": "Turkey said its Russian-made S-400 systems had left the country by 30 December. On 31 December, it said it expected to return to the F-35 programme, Al Jazeera reported.",
    "before": "",
    "changedAt": "2026-12-31T11:29:04Z",
    "refs": [
@@ -105,62 +98,82 @@
    ]
   },
   {
-   "id": "4a795086",
-   "theatre": "iran",
-   "topic": "Bandar Abbas strike report",
-   "status": "disputed",
-   "firm": true,
-   "since": "2027-01-01T16:30:36Z",
-   "now": "On 31 December, Iranian media reported a strike on an air base in Bandar Abbas, Iran. CENTCOM officials denied US strikes in Iran that night, The Jerusalem Post reported.",
-   "before": "",
-   "changedAt": "2026-12-31T23:36:00Z",
-   "refs": [
-    {
-     "title": "'No American strikes in Iran tonight,' CENTCOM officials tell 'Post' amid reports of explosions",
-     "url": "https://www.jpost.com/middle-east/iran-news/article-920017",
-     "publisher": "The Jerusalem Post",
-     "publishedAt": "2026-12-31T23:36:00Z",
-     "grade": "B3"
-    }
-   ]
-  },
-  {
    "id": "d90adf85",
    "theatre": "iran",
    "topic": "Conditions for US talks",
-   "status": "claimed",
+   "status": "confirmed",
    "firm": true,
    "since": "2027-01-01T16:30:36Z",
-   "now": "On 28 December, Iran said it would not hold talks with Washington until the naval blockade ended, gCaptain reported.",
+   "now": "On 28 December, Iran said it would not hold talks with the US unless sanctions were lifted and the naval blockade ended, Reuters reported.",
    "before": "",
-   "changedAt": "2026-12-28T15:23:51Z",
+   "changedAt": "2026-12-28T10:45:55Z",
    "refs": [
     {
-     "title": "Iran Says No Talks With Washington Until Naval Blockade Ends",
-     "url": "https://gcaptain.com/iran-says-no-talks-with-washington-until-naval-blockade-ends/",
-     "publisher": "gCaptain",
-     "publishedAt": "2026-12-28T15:23:51Z",
+     "title": "Iran says no talks with US unless sanctions lifted, naval blockade ended",
+     "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQV2NoR0FWcDU3VlM0RDZZTllLRmNYWHJpTnhzWTdOMXF0VlVhWS1IU2JXYXlFUm1kNU0zSnd5aTZ6VlFfTk9WUHBBZkdIeU05OE9GNFdncnY0ME1XTFVaVlRsWlFrYnlQYnZsbkVjMGZmdXFnUnhnWnlybmcwZmFKNjBJUmlXQWRoWE5uSVQ2WTIwOWpZV0h5T0tBTnd4QnBPUFQ5LVhKUmdRN1FXRmUzLTNobUJrc3FmcUROY1VDVkpjODQ?oc=5",
+     "publisher": "Reuters (via Google News)",
+     "publishedAt": "2026-12-28T10:45:55Z",
      "grade": "B3"
     }
    ]
   },
   {
-   "id": "584aaf3f",
-   "theatre": "iran",
-   "topic": "US strike threat",
+   "id": "b2ed8b03",
+   "theatre": "sudan",
+   "topic": "Sudan prison deaths",
    "status": "confirmed",
    "firm": true,
-   "since": "2027-01-01T16:30:36Z",
-   "now": "On 1 January, Bloomberg reported that Trump would not rule out strikes on Iran.",
+   "since": "2026-12-30T06:30:38Z",
+   "now": "By 29 December, at least 69 people had died in a week in an RSF-run prison in Sudan, a doctors’ group said, according to Al Jazeera.",
    "before": "",
-   "changedAt": "2027-01-01T15:02:04Z",
+   "changedAt": "2026-12-29T18:43:30Z",
    "refs": [
     {
-     "title": "New Year Storms Lash CA, Trump Won't Rule Out Iran Strikes, More",
-     "url": "https://www.bloomberg.com/news/audio/2027-01-01/new-year-storms-lash-ca-trump-won-t-rule-out-iran-strikes-more-myd4fshw",
-     "publisher": "Bloomberg",
-     "publishedAt": "2027-01-01T15:02:04Z",
-     "grade": "B2"
+     "title": "At least 69 die in Sudan’s RSF-run prison in a week, doctors group says",
+     "url": "https://www.aljazeera.com/news/2026/12/29/at-least-69-die-in-sudans-rsf-run-prison-in-a-week-doctors-group-says?traffic_source=rss",
+     "publisher": "Al Jazeera English",
+     "publishedAt": "2026-12-29T18:43:30Z",
+     "grade": "B3"
+    }
+   ]
+  },
+  {
+   "id": "b332b641",
+   "theatre": "redsea",
+   "topic": "Strike north of Sanaa",
+   "status": "claimed",
+   "firm": true,
+   "since": "2027-01-01T20:30:19Z",
+   "now": "On 1 January, Yemen’s Houthi-run Al Masirah TV said a Saudi airstrike north of Sanaa had killed 11 people, Reuters reported.",
+   "before": "",
+   "changedAt": "2027-01-01T18:43:06Z",
+   "refs": [
+    {
+     "title": "Yemen's Houthi-run Al Masirah TV says 11 killed in Saudi airstrike north of Sanaa",
+     "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPZEdoN1o0VzVhVWRNbXg3eHhBQzExbGtqcGZ6bFBCZkRDWmZUNGM2YW9DamdIc0FsMDQ2b0NSUXFtVW0zbmVmZ2tESEE4UjYtVW03YjlrUVp6RFF2QXo3ejhtUy1PVWlhVlZCWVlwVk05THlXS1ViSjlIUm9PQkNTLWFYSXdVRjRyUUkwMVZEMDVHYndsMWFtbHlDUzNEajk4WmZnWU5tNDc1RU1jLU4tdzhnT1J4Qnp6NlVUc19IV0pXTm9YSmww?oc=5",
+     "publisher": "Reuters (via Google News)",
+     "publishedAt": "2027-01-01T18:43:06Z",
+     "grade": "B3"
+    }
+   ]
+  },
+  {
+   "id": "3d16fcc0",
+   "theatre": "redsea",
+   "topic": "Mocha strike deaths",
+   "status": "claimed",
+   "firm": true,
+   "since": "2027-01-01T20:30:19Z",
+   "now": "By 28 December, Yemen’s Houthi-run health ministry said a Saudi strike on Mocha had killed 37 people, The Jerusalem Post reported.",
+   "before": "",
+   "changedAt": "2026-12-28T22:59:48Z",
+   "refs": [
+    {
+     "title": "Houthi-run health ministry claims 37 killed in Saudi strike on Yemen's Mocha",
+     "url": "https://www.jpost.com/middle-east/article-919634",
+     "publisher": "The Jerusalem Post",
+     "publishedAt": "2026-12-28T22:59:48Z",
+     "grade": "B3"
     }
    ]
   },
@@ -246,101 +259,21 @@
    ]
   },
   {
-   "id": "b2ed8b03",
+   "id": "bd63517c",
    "theatre": "sudan",
-   "topic": "Sudan prison deaths",
+   "topic": "Galabat crossing closed",
    "status": "confirmed",
    "firm": true,
-   "since": "2026-12-30T06:30:38Z",
-   "now": "By 29 December, at least 69 people had died in a week in an RSF-run prison in Sudan, a doctors’ group said, according to Al Jazeera.",
+   "since": "2027-01-01T20:30:19Z",
+   "now": "By 28 December, Sudan had closed the Galabat border crossing with Ethiopia and recalled its ambassador, Radio Dabanga reported.",
    "before": "",
-   "changedAt": "2026-12-29T18:43:30Z",
+   "changedAt": "2026-12-28T11:36:00Z",
    "refs": [
     {
-     "title": "At least 69 die in Sudan’s RSF-run prison in a week, doctors group says",
-     "url": "https://www.aljazeera.com/news/2026/12/29/at-least-69-die-in-sudans-rsf-run-prison-in-a-week-doctors-group-says?traffic_source=rss",
-     "publisher": "Al Jazeera English",
-     "publishedAt": "2026-12-29T18:43:30Z",
-     "grade": "B3"
-    }
-   ]
-  },
-  {
-   "id": "2b60a24a",
-   "theatre": "redsea",
-   "topic": "Red Sea mine claim",
-   "status": "claimed",
-   "firm": true,
-   "since": "2026-12-31T17:30:39Z",
-   "now": "On 31 December, the Saudi-led coalition said the Houthis had begun positioning naval mines in the southern Red Sea and that 26 explosives had been found and removed, The National reported.",
-   "before": "",
-   "changedAt": "2026-12-31T15:21:28Z",
-   "refs": [
-    {
-     "title": "Saudi-led coalition says Houthis have positioned naval mines in Red Sea",
-     "url": "https://www.thenationalnews.com/news/mena/2026/12/31/saudi-led-coalition-says-houthis-have-positioned-naval-mines-in-red-sea/",
-     "publisher": "The National",
-     "publishedAt": "2026-12-31T15:21:28Z",
-     "grade": "B3"
-    }
-   ]
-  },
-  {
-   "id": "36ade0a7",
-   "theatre": "hormuz",
-   "topic": "Hormuz mine claim",
-   "status": "claimed",
-   "firm": true,
-   "since": "2026-12-31T09:30:40Z",
-   "now": "On 31 December, L’Orient Today reported Iran’s claim that 13 ships had hit mines near Hormuz over the previous two nights.",
-   "before": "",
-   "changedAt": "2026-12-31T08:19:11Z",
-   "refs": [
-    {
-     "title": "Iran says 13 ships hit mines near Hormuz over past two nights",
-     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPbXMzUnhsaURnclB1Z0d6UGpoblNPWDlSM3QycUtFNXNfQlAtOFpSMVVaVy1uVWh6VnlrSHdwNDExMXVqTFVHWTVFNVFYMUdFcUV0ZkhSdmJSWlU2T2RfQUhjSEtjbE12M2R2dkhFNXd3OFVsQzZaUEpVRGRiOWJjdVJuN2FTOE92bmtHNVh4dDBuM1RGdklFeGhwS3BHcXZQdjZiaVAzX05zYjBVY2V6UWJqSmI?oc=5",
-     "publisher": "L'Orient Today (via Google News)",
-     "publishedAt": "2026-12-31T08:19:11Z",
-     "grade": "B3"
-    }
-   ]
-  },
-  {
-   "id": "38b065e1",
-   "theatre": "redsea",
-   "topic": "Second Jazan tanker",
-   "status": "confirmed",
-   "firm": true,
-   "since": "2026-12-31T01:30:40Z",
-   "now": "On 30 December, a second tanker was hit at the port of Jazan, Saudi Arabia, Maritime Executive reported.",
-   "before": "",
-   "changedAt": "2026-12-30T22:28:00Z",
-   "refs": [
-    {
-     "title": "Second Tanker Hit at Port of Jazan, Saudi Arabia",
-     "url": "https://maritime-executive.com/article/second-tanker-hit-at-port-of-jazan-saudi-arabia",
-     "publisher": "Maritime Executive",
-     "publishedAt": "2026-12-30T22:28:00Z",
-     "grade": "B3"
-    }
-   ]
-  },
-  {
-   "id": "4848ae09",
-   "theatre": "hormuz",
-   "topic": "Missing Indian sailors",
-   "status": "confirmed",
-   "firm": true,
-   "since": "2027-01-01T16:30:36Z",
-   "now": "By 1 January, two more Indian crew members were missing after a tanker was struck near the Strait of Hormuz, Arab News reported.",
-   "before": "",
-   "changedAt": "2027-01-01T12:57:59Z",
-   "refs": [
-    {
-     "title": "Two more Indian crew members missing after tanker struck near Strait of Hormuz",
-     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOSnE5c3VvWlBMaEVHX0dEeEd6R3BGQXhHZ2JGMjMzVllnQlpfZlVISklyVklvSEdzSWppV1dyQzNOMzZuTHc5MHhoZ3hmcXAwUXRmNWg3UC1tTmI2WkVNSWRHNlBmOVNCY0RTcW1QY0VyZHlRUmc4YS1keVJqOEtvRUV3MGp5a3ozMlFaaWZVWnExOGFCVi10dmVQTEZRb3NCOGpXVWJBdURIWmw5Tk5FNTdsY2hSSlRr?oc=5",
-     "publisher": "Arab News (via Google News)",
-     "publishedAt": "2027-01-01T12:57:59Z",
+     "title": "Sudan recalls ambassador from Ethiopia, closes Galabat border crossing",
+     "url": "https://www.dabangasudan.org/en/all-news/article/sudan-recalls-ambassador-from-ethiopia-closes-galabat-border-crossing",
+     "publisher": "Radio Dabanga",
+     "publishedAt": "2026-12-28T11:36:00Z",
      "grade": "B3"
     }
    ]
@@ -366,13 +299,93 @@
    ]
   },
   {
+   "id": "36ade0a7",
+   "theatre": "hormuz",
+   "topic": "Hormuz mine claim",
+   "status": "claimed",
+   "firm": true,
+   "since": "2026-12-31T09:30:40Z",
+   "now": "On 31 December, Iran said 13 ships had hit mines near Hormuz over the previous two nights, L’Orient Today reported.",
+   "before": "",
+   "changedAt": "2026-12-31T08:19:11Z",
+   "refs": [
+    {
+     "title": "Iran says 13 ships hit mines near Hormuz over past two nights",
+     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPbXMzUnhsaURnclB1Z0d6UGpoblNPWDlSM3QycUtFNXNfQlAtOFpSMVVaVy1uVWh6VnlrSHdwNDExMXVqTFVHWTVFNVFYMUdFcUV0ZkhSdmJSWlU2T2RfQUhjSEtjbE12M2R2dkhFNXd3OFVsQzZaUEpVRGRiOWJjdVJuN2FTOE92bmtHNVh4dDBuM1RGdklFeGhwS3BHcXZQdjZiaVAzX05zYjBVY2V6UWJqSmI?oc=5",
+     "publisher": "L'Orient Today (via Google News)",
+     "publishedAt": "2026-12-31T08:19:11Z",
+     "grade": "B3"
+    }
+   ]
+  },
+  {
+   "id": "2b60a24a",
+   "theatre": "redsea",
+   "topic": "Red Sea mine claim",
+   "status": "claimed",
+   "firm": true,
+   "since": "2026-12-31T17:30:39Z",
+   "now": "On 31 December, the Saudi-led coalition said the Houthis had begun positioning naval mines in the southern Red Sea and that 26 explosives had been found and removed, The National reported.",
+   "before": "",
+   "changedAt": "2026-12-31T15:21:28Z",
+   "refs": [
+    {
+     "title": "Saudi-led coalition says Houthis have positioned naval mines in Red Sea",
+     "url": "https://www.thenationalnews.com/news/mena/2026/12/31/saudi-led-coalition-says-houthis-have-positioned-naval-mines-in-red-sea/",
+     "publisher": "The National",
+     "publishedAt": "2026-12-31T15:21:28Z",
+     "grade": "B3"
+    }
+   ]
+  },
+  {
+   "id": "4848ae09",
+   "theatre": "hormuz",
+   "topic": "Missing Indian sailors",
+   "status": "confirmed",
+   "firm": true,
+   "since": "2027-01-01T16:30:36Z",
+   "now": "By 1 January, two more Indian crew members were missing after a tanker was struck near the Strait of Hormuz, Arab News reported.",
+   "before": "",
+   "changedAt": "2027-01-01T12:57:59Z",
+   "refs": [
+    {
+     "title": "Two more Indian crew members missing after tanker struck near Strait of Hormuz",
+     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOSnE5c3VvWlBMaEVHX0dEeEd6R3BGQXhHZ2JGMjMzVllnQlpfZlVISklyVklvSEdzSWppV1dyQzNOMzZuTHc5MHhoZ3hmcXAwUXRmNWg3UC1tTmI2WkVNSWRHNlBmOVNCY0RTcW1QY0VyZHlRUmc4YS1keVJqOEtvRUV3MGp5a3ozMlFaaWZVWnExOGFCVi10dmVQTEZRb3NCOGpXVWJBdURIWmw5Tk5FNTdsY2hSSlRr?oc=5",
+     "publisher": "Arab News (via Google News)",
+     "publishedAt": "2027-01-01T12:57:59Z",
+     "grade": "B3"
+    }
+   ]
+  },
+  {
+   "id": "38b065e1",
+   "theatre": "redsea",
+   "topic": "Second Jazan tanker",
+   "status": "confirmed",
+   "firm": true,
+   "since": "2026-12-31T01:30:40Z",
+   "now": "On 30 December, Maritime Executive reported that a second tanker had been hit at the port of Jazan, Saudi Arabia.",
+   "before": "",
+   "changedAt": "2026-12-30T22:28:00Z",
+   "refs": [
+    {
+     "title": "Second Tanker Hit at Port of Jazan, Saudi Arabia",
+     "url": "https://maritime-executive.com/article/second-tanker-hit-at-port-of-jazan-saudi-arabia",
+     "publisher": "Maritime Executive",
+     "publishedAt": "2026-12-30T22:28:00Z",
+     "grade": "B3"
+    }
+   ]
+  },
+  {
    "id": "f58e0557",
    "theatre": "hormuz",
    "topic": "Sohar tanker explosion",
    "status": "confirmed",
    "firm": true,
    "since": "2027-01-01T01:30:36Z",
-   "now": "On 1 January, UKMTO reported that a tanker had reported an explosion from an unknown projectile on its port side, nine nautical miles north of Sohar, Oman.",
+   "now": "On 1 January, UKMTO said a tanker had reported an explosion from an unknown projectile on its port side, nine nautical miles north of Sohar, Oman.",
    "before": "",
    "changedAt": "2027-01-01T00:07:13Z",
    "refs": [
@@ -402,73 +415,6 @@
      "publisher": "UKMTO",
      "publishedAt": "2026-12-30T09:00:18Z",
      "grade": "A1"
-    }
-   ]
-  },
-  {
-   "id": "c6f526f5",
-   "theatre": "iraq",
-   "topic": "Tanker off Al Faw",
-   "status": "confirmed",
-   "firm": true,
-   "since": "2027-01-01T11:51:35Z",
-   "now": "On 29 December, UKMTO reported that a tanker had reported an unknown projectile exploding close to its starboard side, 42 nautical miles south of Al Faw, Iraq.",
-   "before": "",
-   "changedAt": "2026-12-29T11:44:23Z",
-   "refs": [
-    {
-     "title": "UKMTO #277 · Attack · Northern Arabian Gulf",
-     "url": "https://www.ukmto.org/recent-incidents?incident=9ba189c0-a9da-4be2-84b8-1562d21563a1",
-     "publisher": "UKMTO",
-     "publishedAt": "2026-12-29T11:44:23Z",
-     "grade": "A1"
-    }
-   ]
-  },
-  {
-   "id": "966bc142",
-   "theatre": "libya",
-   "topic": "Eastern Libya commander",
-   "status": "confirmed",
-   "firm": true,
-   "since": "2027-01-01T09:30:35Z",
-   "now": "By 29 December, Saddam Haftar had taken the oath as eastern Libya’s new military commander, Al Jazeera reported.",
-   "before": "",
-   "changedAt": "2026-12-29T01:57:06Z",
-   "refs": [
-    {
-     "title": "Eastern Libya’s new military commander Saddam Haftar takes oath",
-     "url": "https://www.aljazeera.com/video/newsfeed/2026/12/29/eastern-libyas-new-military-commander-saddam-haftar-takes-oath?traffic_source=rss",
-     "publisher": "Al Jazeera English",
-     "publishedAt": "2026-12-29T01:57:06Z",
-     "grade": "B3"
-    }
-   ]
-  },
-  {
-   "id": "fa69e7df",
-   "theatre": "libya",
-   "topic": "Libya unity talks",
-   "status": "confirmed",
-   "firm": true,
-   "since": "2026-12-31T21:30:34Z",
-   "now": "On 29 December, Al Jazeera reported that Libya’s unity talks were faltering.",
-   "before": "On 27 December, Boulos told Asharq Al-Awsat that agreement to unify Libya’s institutions was within reach.",
-   "changedAt": "2026-12-29T16:15:34Z",
-   "refs": [
-    {
-     "title": "Rival leaders manoeuvre for power as Libya unity talks falter",
-     "url": "https://www.aljazeera.com/news-analysis/2026/12/29/rival-leaders-manoeuvre-for-power-as-libya-unity-talks-falter?traffic_source=rss",
-     "publisher": "Al Jazeera English",
-     "publishedAt": "2026-12-29T16:15:34Z",
-     "grade": "B3"
-    },
-    {
-     "title": "Boulos to Asharq Al-Awsat: Agreement to Unify Libya’s Institutions ‘Within Reach’",
-     "url": "https://english.aawsat.com/node/5357475",
-     "publisher": "Asharq Al-Awsat",
-     "publishedAt": "2026-12-27T18:27:58Z",
-     "grade": "B3"
     }
    ]
   },
@@ -504,17 +450,64 @@
    "changedAt": "2026-12-26T22:00:00Z",
    "refs": [
     {
+     "title": "THIS MORNING: Two women killed, 24 injured by intercepted missile debris in Riyadh",
+     "url": "https://enterpriseam.com/ksa/2026/12/27/this-morning-two-women-killed-24-injured-by-intercepted-missile-debris-in-riyadh/",
+     "publisher": "EnterpriseAM KSA",
+     "publishedAt": "2026-12-26T22:00:00Z",
+     "grade": "B3"
+    },
+    {
      "title": "Houthi missile debris kills 2 in Saudi capital",
      "url": "https://www.al-monitor.com/originals/2026/12/houthi-missile-debris-kills-2-saudi-capital",
      "publisher": "Al-Monitor",
      "publishedAt": "2026-12-26T20:30:23Z",
      "grade": "B3"
+    }
+   ]
+  },
+  {
+   "id": "966bc142",
+   "theatre": "libya",
+   "topic": "Eastern Libya commander",
+   "status": "confirmed",
+   "firm": true,
+   "since": "2027-01-01T09:30:35Z",
+   "now": "By 29 December, Saddam Haftar had taken the oath as eastern Libya’s new military commander, Al Jazeera reported.",
+   "before": "",
+   "changedAt": "2026-12-29T01:57:06Z",
+   "refs": [
+    {
+     "title": "Eastern Libya’s new military commander Saddam Haftar takes oath",
+     "url": "https://www.aljazeera.com/video/newsfeed/2026/12/29/eastern-libyas-new-military-commander-saddam-haftar-takes-oath?traffic_source=rss",
+     "publisher": "Al Jazeera English",
+     "publishedAt": "2026-12-29T01:57:06Z",
+     "grade": "B3"
+    }
+   ]
+  },
+  {
+   "id": "fa69e7df",
+   "theatre": "libya",
+   "topic": "Libya unity talks",
+   "status": "confirmed",
+   "firm": true,
+   "since": "2026-12-31T21:30:34Z",
+   "now": "By 29 December, Libya’s unity talks were faltering as rival leaders manoeuvred for power, Al Jazeera reported.",
+   "before": "On 27 December, Boulos told Asharq Al-Awsat that an agreement to unify Libya’s institutions was ‘within reach’.",
+   "changedAt": "2026-12-29T16:15:34Z",
+   "refs": [
+    {
+     "title": "Rival leaders manoeuvre for power as Libya unity talks falter",
+     "url": "https://www.aljazeera.com/news-analysis/2026/12/29/rival-leaders-manoeuvre-for-power-as-libya-unity-talks-falter?traffic_source=rss",
+     "publisher": "Al Jazeera English",
+     "publishedAt": "2026-12-29T16:15:34Z",
+     "grade": "B3"
     },
     {
-     "title": "THIS MORNING: Two women killed, 24 injured by intercepted missile debris in Riyadh",
-     "url": "https://enterpriseam.com/ksa/2026/12/27/this-morning-two-women-killed-24-injured-by-intercepted-missile-debris-in-riyadh/",
-     "publisher": "EnterpriseAM KSA",
-     "publishedAt": "2026-12-26T22:00:00Z",
+     "title": "Boulos to Asharq Al-Awsat: Agreement to Unify Libya’s Institutions ‘Within Reach’",
+     "url": "https://english.aawsat.com/node/5357475",
+     "publisher": "Asharq Al-Awsat",
+     "publishedAt": "2026-12-27T18:27:58Z",
      "grade": "B3"
     }
    ]
