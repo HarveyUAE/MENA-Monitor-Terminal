@@ -93,3 +93,37 @@ test("Signal keeps a serious unverified tanker warning but cannot promote reprin
   copies.items = ["A","B"].map(source=>({...copies.items[0],source,reportingOrigin:"Reuters"}));
   assert.deepEqual(S.signal([warning,copies]),[warning]);
 });
+
+test("Signal surfaces diplomatic and macro decisions without changing severity", () => {
+  const item = text => ev(text, "gulf", 1, {ranked:{digestEligible:true,severity:1,evidence:{independentCount:1}}});
+  const good = ["Sudan recalls its ambassador from Ethiopia", "UK withdraws diplomats from Iran", "UAE Central Bank cuts 2027 growth forecast"].map(item);
+  const bad = ["UK denies withdrawing diplomats from Iran", "IMF praises lower inflation", "Central bank likely to cut rates", "US must lift sanctions", "UK embassy shuts for holidays"].map(item);
+  assert.deepEqual(S.signal([...good, ...bad],now), good);
+  assert.ok(good.every(c=>S.severity(c)===1));
+  assert.equal(S.signal(good,now+24*36e5).length,0);
+  good[0].ranked.evidence.partisanOnly=true;
+  good[1].ranked.digestEligible=false;
+  good[2].ranked.evidence.status="disputed";
+  assert.equal(S.signal(good,now).length,0);
+});
+
+test("News lead diversity preserves sources and distinguishes denials", () => {
+  const a=ev("Tanker hit at Jizan refinery","hormuz",4);
+  const b=ev("Tanker struck at Jazan refinery","hormuz",3);
+  assert.ok(S.leadTopic(a));
+  assert.equal(S.leadTopic(a),S.leadTopic(b));
+  const denial=ev("Operator denies tanker hit at Jizan refinery","hormuz",3);
+  assert.equal(S.group([a,denial]).flatMap(g=>g.events).length,2);
+  assert.equal(S.leadTopic(ev("Oil prices jump after attacks","gulf",2)), "oil-prices");
+  assert.equal(S.leadTopic(ev("Oil refinery catches fire","gulf",4)), "");
+});
+
+test("Different ranked events never pool their reporting through headline overlap", () => {
+  for (const titles of [["UAE Central Bank cuts growth forecast to 9.4%", "UAE Central Bank raises growth forecast to 10.4%"],
+                        ["UK withdraws diplomats from Iran", "France withdraws diplomats from Iran"]]) {
+    const rows=titles.map((title,i)=>ev(title,"gulf",3,{ranked:{key:String(i),severity:3}}));
+    const all=S.group(rows).flatMap(g=>g.events);
+    assert.equal(all.length,2);
+    assert.ok(all.every(c=>c.items.length===1));
+  }
+});

@@ -80,11 +80,55 @@
   const origins = event => new Set((event.items || [])
     .filter(x => !isRelay(x) && !["state","partisan","analysis","social","osint"].includes(lower(x.label)))
     .map(x => lower(x.reportingOrigin || x.source).replace(/ \(via google news\)$/, "")).filter(Boolean)).size;
-  function signal(events) {
+  // News-only placement. Never change the risk score, evidence count or source text.
+  function editorial(event, now = Date.now()) {
+    const lead = leadOf(event), title = lower(lead.title), ev = event.ranked?.evidence;
+    const age = (now - Date.parse(lead.t)) / 36e5;
+    if (!(age >= 0 && age < 18) || event.ranked?.digestEligible !== true || !ev ||
+        ev.partisanOnly || !(ev.official || ev.independentCount >= 1) ||
+        /disput|contest|conflict/.test(ev.status || "") || (event.items || []).every(isRelay)) return "";
+    if (/\?|\b(holds? .*meeting|calls for|no|not|never|may|might|could|would|will|likely|expected|unconfirmed|reportedly|rumou?rs?|speculation|must|warns?|proposes?|urges?|plans? to|denies|denied|rejects claims|analysts?|survey|unchanged|years? ago|years? since|anniversary|holidays?|concerns?|praises?|rules out|to lift|to cut|to withdraw|retract\w*)\b/.test(title)) return "";
+    if (/\b(recall(?:s|ed)? (?:its |the |an? )?ambassador|(?:withdraws?|withdrew|withdrawn|pulls? out|evacuates?|evacuated|expels?)\b.{0,34}\b(?:diplomats?|embassy staff|diplomatic staff)|embassy staff .{0,14}(?:withdrawn|evacuated)|severs? diplomatic ties)\b/.test(title)) return "Diplomatic action";
+    if (/\b(central bank|cbuae|monetary authority|finance ministry|minister of finance|treasury|imf|world bank)\b/.test(title) &&
+        /\b(cuts?|raises?|raised|lowers?|trims?|hikes?|approves?|revises?|slashes|downgrades?)\b.{0,38}\b(rates?|outlook|gdp|growth|forecast|inflation|budget|borrowing|debt)\b/.test(title)) return "Economic decision";
+    if (/\b(imposes?|lifts?|adopts?|ratifies|approves?|signs?|suspends?|closes?|reopens?|rejects?|accepts?|agrees? to)\b.{0,40}\b(sanctions|ceasefire|truce|peace deal|treaty|airspace|crossing|budget|trade deal|talks|remittances?)\b/.test(title)) return "Policy decision";
+    if (/\b(mandate (?:ends|expires|extended)|(?:ends|extends|renews) .{0,28}mandate|(?:un|unicef|unhcr|iom)\b.{0,65}\b(?:displaced|displacement|famine))\b/.test(title)) return "Humanitarian and security update";
+    return "";
+  }
+
+  function placement(event, now, base) {
+    const lead = leadOf(event), age = (now - Date.parse(lead.t)) / 36e5;
+    if (!Number.isFinite(age)) return base;
+    const noise = /\b(fake colonel|fake .{0,12}colonel|rapper|shoplifting|influencer|traffic fine|recipes?)\b/i.test(lead.title);
+    return base + (editorial(event, now) ? 4.6 : 0) - (noise ? 4 : 0) -
+      Math.min(2.5, Math.max(0, age - 12) * .105);
+  }
+
+  // Diversify the lead shelf only. Shared topic does not imply a shared incident.
+  function leadTopic(event) {
+    const t = lower(leadOf(event).title);
+    if (/\b(?:unifil|un peacekeeping force)\b/.test(t) && /\b(?:withdraw\w*|mandate|exit|pullout)\b/.test(t)) return "peacekeeping-transition";
+    if (/\b(?:oil|brent|crude)\b/.test(t) && /\b(?:prices?|futures?|surge\w*|rises?|jumps?|falls?|climb\w*|soar\w*)\b/.test(t)) return "oil-prices";
+    const city = t.match(/\b(beirut|damascus|tehran|riyadh|baghdad|doha|dubai|sanaa|cairo|aden)\b/);
+    if (city && /\b(airport|flights?)\b/.test(t) && /\b(blockade|reopen\w*|resum\w*|suspend\w*|cancel\w*|closure|shutdown)\b/.test(t)) return city[1] + "-airport";
+    if (/\b(tanker|ukmto)\b/.test(t)) {
+      const sites = new Set();
+      for (const item of event.matchItems || event.items || []) {
+        const s = lower(item.title + (item.source === "UKMTO" ? " " + item.summary : ""));
+        if (/\b(tanker|ukmto)\b/.test(s) && /\b(hit|attack|struck|projectile)\b/.test(s)) {
+          for (const m of s.matchAll(/\b(j[ia]zan|yanbu|ras tanura|fujairah|ruwais|jubail|salalah|sohar|kharg|ras laffan)\b/g)) sites.add(m[1].replace("jizan","jazan"));
+        }
+      }
+      if (sites.size === 1) return [...sites][0] + "-shipping";
+    }
+    return "";
+  }
+
+  function signal(events, now = Date.now()) {
     return events.filter((event) => {
       const sev = severity(event), items = event.items || [];
       if (event.ranked?.digestEligible === false) return false;
-      if (sev >= 3) return true;
+      if (sev >= 3 || editorial(event, now)) return true;
       if (sev < 2) return false;
       if (event.ranked?.evidence?.partisanOnly || (items.length && items.every(isRelay))) return false;
       return (event.ranked?.evidence?.independentCount ?? origins(event)) >= 2;
@@ -122,7 +166,10 @@
       if (!by.has(s.id)) by.set(s.id, { storyline: s, events: [] });
       const bucket = by.get(s.id).events;
       const title = leadOf(event).title;
-      const twin = bucket.find((other) => Math.abs(time(other) - time(event)) < 24 * 3600e3 && overlap(terms(leadOf(other).title), terms(title)) >= fold);
+      const twin = bucket.find((other) => !(event.ranked?.key && other.ranked?.key && event.ranked.key !== other.ranked.key) &&
+        !root?.MenaWireClusters?.reportConflict?.(leadOf(other).title,title) &&
+        ![leadOf(other).title,title].some(t => /\b(?:denies|denied|denial|false|retracts?|correction|disputes?|not|unconfirmed)\b/i.test(t)) &&
+        Math.abs(time(other) - time(event)) < 24 * 3600e3 && overlap(terms(leadOf(other).title), terms(title)) >= fold);
       if (twin) {
         const keep = severity(event) > severity(twin) ? event : twin, drop = keep === event ? twin : event;
         const merged = { ...keep, items: [...keep.items, ...drop.items], folded: (keep.folded || 0) + 1 + (drop.folded || 0) };
@@ -139,7 +186,7 @@
     return groups.sort((a, b) => rank(a) - rank(b));
   }
 
-  const api = { STORYLINES, UNASSIGNED, ELSEWHERE, assign, explain, severity, signal, group };
+  const api = { STORYLINES, UNASSIGNED, ELSEWHERE, assign, explain, severity, signal, group, editorial, placement, leadTopic };
   if (typeof module === "object" && module.exports) module.exports = api;
   if (root) root.MenaStorylines = api;
 })(typeof window !== "undefined" ? window : null);

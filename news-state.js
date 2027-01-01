@@ -177,7 +177,7 @@
       ? pool : cl.flatMap(c => c.items.filter(x => included.has(x)));
     const updated = c => Math.max(...(c.matchItems || c.items).map(x => Date.parse(x.t) || 0));
     const beforeSignal = cl.length;
-    if (signalOn) cl = SL.signal(cl);
+    if (signalOn) cl = SL.signal(cl, deps.now);
     const hiddenBySignal = signalOn ? beforeSignal - cl.length : 0;
     if (live) cl = cl.slice().sort((a, b) => updated(b) - updated(a));
     // Copies of saved stories the wire has dropped follow the ones it still carries.
@@ -193,11 +193,18 @@
       if (groups) groups = groups.map(g => ({...g, events:g.events.map(c => primary.get(c)).filter(Boolean)})).filter(g => g.events.length);
     }
     const shown = narrow ? cl.slice(0, cap) : cl;
-    const score = c => Number(c.ranked?.score) || SL.severity(c);
+    const scores = new Map();
+    const score = c => {
+      if (!scores.has(c)) {
+        const base = Number(c.ranked?.score) || SL.severity(c);
+        scores.set(c, SL.placement?.(c, deps.now, base) ?? base);
+      }
+      return scores.get(c);
+    };
     const hasUpdate = c => Number(!!deps.visibleEventUpdate(c));
     const rankedLeads = groups ? [...cl].sort((a, b) => score(b) - score(a) || hasUpdate(b) - hasUpdate(a) || Date.parse(b.lead.t) - Date.parse(a.lead.t)) : [];
     // Diversify only the lead slots. Other coverage stays in its storyline.
-    const candidates = [], incidents = [];
+    const candidates = [], incidents = [], deferred = [], topics = new Set();
     for (const candidate of rankedLeads) {
       // Only the lead slots expire. Full stories, search and wire keep the older reporting.
       const row = candidate.ranked || candidate.lead;
@@ -207,10 +214,17 @@
       const incident = { ...candidate.lead, theatre: eventTheatre(candidate), incidentTitles: candidate.items.map(x => x.title) };
       if (incidents.some(other => deps.sameIncident?.(incident, other))) continue;
       incidents.push(incident);
-      candidates.push(candidate);
+      const topic = SL.leadTopic?.(candidate);
+      if (topic && topics.has(topic) && Number(row.severity) < 5) deferred.push(candidate);
+      else {
+        if (topic) topics.add(topic);
+        candidates.push(candidate);
+      }
       if (candidates.length === 10) break;
     }
+    candidates.push(...deferred.slice(0, Math.max(0, 5 - candidates.length)));
     const leadRows = deps.balanceLeads?.(candidates, 5, deps.now) || candidates.slice(0, 5);
+    const nextRows = candidates.filter(c => !leadRows.includes(c)).slice(0, 5);
     const q = state.q.trim();
     const unfiltered = state.theatre === "all" && state.tag === "All" && state.label === "all" && state.country === "all" &&
       !q && !state.hours && !state.multi && !state.hideAgg && !state.primaryOnly &&
@@ -219,7 +233,7 @@
     const stories = n => `${num(n)} ${n === 1 ? "story" : "stories"}`, reports = n => `${num(n)} ${n === 1 ? "report" : "reports"}`;
     const count = {
       text: news.length ? `${stories(cl.length)} from ${reports(L.length)}` : "",
-      title: "Reports about the same development are grouped into one story" + (signalOn ? "; Signal hides lower-severity stories." : "."),
+      title: "Reports about the same development are grouped into one story" + (signalOn ? "; Signal prioritises major events and recent decisions." : "."),
     };
     /* An empty list says why it is empty and offers the one change that fills it. action: what the button does. */
     const nFilters = activeCount({ ...state, triage: "signal" });
@@ -227,13 +241,13 @@
     if (!news.length) empty = "The wire fills at the next refresh. Stories appear here as soon as outlets publish.";
     else if (state.triage === "saved") { empty = "No saved stories match these filters."; emptyAction = nFilters || q ? { key: "saved", label: "Show all saved" } : null; }
     else if (signalOn && hiddenBySignal > 0) {
-      empty = `Signal hides ${stories(hiddenBySignal)} of lower severity that match these filters.`;
+      empty = `Signal hides ${stories(hiddenBySignal)} that match these filters.`;
       emptyAction = { key: "triage-all", label: "Show them" };
     } else if (state.multi) { empty = "No stories carried by several independent outlets match."; emptyAction = { key: "clear", label: "Any evidence" }; }
     else if (state.primaryOnly) { empty = "No stories with a linked primary record match these filters."; emptyAction = { key: "clear", label: "Clear filters" }; }
     else if (state.triage === "unread") { empty = "You have read every story that matches. New reports will show here as unread."; emptyAction = nFilters ? { key: "clear", label: "Clear filters" } : { key: "triage-all", label: "Show all stories" }; }
     else { empty = "No stories match the current filters."; emptyAction = nFilters || q ? { key: "clear", label: "Clear filters" } : null; }
-    return { live, signalOn, pool, L, cl, shown, groups, leadRows, count, empty, emptyAction, hiddenBySignal, theatreRows: allRows, eventTheatre, isConfirmed,
+    return { live, signalOn, pool, L, cl, shown, groups, leadRows, nextRows, count, empty, emptyAction, hiddenBySignal, theatreRows: allRows, eventTheatre, isConfirmed,
       withPublicRow: !!(groups && leadRows.length && unfiltered) };
   }
 
