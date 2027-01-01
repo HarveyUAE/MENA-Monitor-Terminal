@@ -137,13 +137,15 @@ STRIKER = re.compile(r"^[^:;]{2,60}?\b(?:launch\w*|(?:strikes?|struck|attack(?:s
                      r"|shell(?:s|ed)|target(?:s|ed)?|carr(?:y|ies|ied) out|conduct(?:s|ed)?)\b(?!\s+(?:by|in|off|near|at|with|on|amid|(?:a )?mines?)\b))", re.I)
 PARTIES = {"houthi", "militia", "coalition", "guards", "hezbollah", "hamas", "rsf"}
 STRUCK = re.compile(r"\b(?:attack\w*|(?:air)?strik\w*|struck|bomb\w*|raid\w*|shell(?:s|ed|ing)|missiles?|rockets?|drones?|projectiles?|launch\w*|(?<!blasts )(?<!explosions )hit|target\w*|jets"
-                    r"|warplanes|operation|offensive|campaign|retaliat\w*|responsib\w+|blam\w+|behind)\b", re.I)
+                    r"|warplanes|operation|offensive|campaign|barrage|salvo|military action|retaliat\w*|responsib\w+|blam\w+|behind)\b", re.I)
+ALSO_HEARD = re.compile(r"(?:,|\s(?:with|and|-|–))\s+(?:\S+\s+){0,3}(?:explo|blast).*$", re.I)     # "US, Israel strike Iran, explosions heard nationwide"
 NOT_YET = re.compile(r"\b(?:fears?|threat\w*|warn\w*|weigh\w*|tensions?|ahead of|possible|looms?|expected)\b", re.I)
 
 
 def only_heard(headline, text):
     """The headline says who struck, and the text only that something exploded."""
-    claim, who = main_clause(headline), STRIKER.match(main_clause(headline))
+    claim = ALSO_HEARD.sub("", main_clause(headline))
+    who = STRIKER.match(claim)
     if not who or not EXPLOSION.search(text) or EXPLOSION.search(claim) or STRUCK.search(text) and not NOT_YET.search(text):
         return False
     named = lambda words: {"iran" if name == "guards" else name for name in ideas(words)[2] | ideas(words)[0] & PARTIES}

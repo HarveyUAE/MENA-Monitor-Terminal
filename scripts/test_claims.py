@@ -121,6 +121,9 @@ def test_an_explosion_does_not_tell_who_struck():
     for title in ("Blasts hit several Iranian cities, including Tehran", "Explosions reported in Iranian cities after Trump meets with security aides", "Report: Explosions heard in Iran",
                   "Iranian state media reports explosions in Tehran and other cities as US-Iran tensions ratchet up", "Explosions heard in Iran as Trump weighs strikes"):
         assert C.role(lead, title) == "related", title
+    for clause in (", explosions heard nationwide", " with huge explosions heard nationwide", " - blasts heard"):
+        assert C.role("US and Israel launch new strikes against Iran" + clause, "Blasts heard in Tehran, Mashhad and other Iranian cities") == "related", clause
+        assert C.role("US and Israel launch new strikes against Iran" + clause, "Explosions heard across Iran after US military action") == "carries", clause
     for title in ("US, Israel launch fresh strikes on Iran, Axios reporter says", "US-Israel launch fresh strikes on Iran",
                   "Explosions heard across Iran after US and Israel launch airstrikes", "Explosions rock Tehran and Mashhad as Israel says it has begun attacking Iran"):
         assert C.role(lead, title) == "carries", title
