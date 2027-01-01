@@ -570,6 +570,7 @@
           ${model.updates?.length?`<p class="story-attribution">Reviewed update with its supporting sources. Each link opens the report it rests on.</p>`:""}
           ${model.analysis&&model.summary&&model.summary.url!==lead?.url?`<details class="related-summary"><summary>Also reported by ${esc(shownPublisher(model.summary.publisher))}</summary>${summaryBlock(model,lead)}</details>`:""}
           ${evidenceLine?`<p class="report-basis" data-status="${esc(model.evidence?.status||"")}">${esc(evidenceLine)}</p>`:""}
+          ${SR.tollsHtml(model.evidence,h)}
           ${changes}
           ${withdrawn.map(row=>`<p class="event-meta">Previous update no longer shown ${esc(time(row.updateRemovedAt,"minute"))}. ${link(row,esc(shownPublisher(row.source)||"Source"))}</p>`).join("")}
         </section>

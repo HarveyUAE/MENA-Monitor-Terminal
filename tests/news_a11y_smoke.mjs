@@ -19,6 +19,8 @@ const ok = name => { checks++; console.log("PASS", name); };
 
 async function axe(page, label, include) {
   const result = await page.evaluate(async scope => {
+    // Measure what a reader sees, not a colour halfway through a fade: a card's actions and the reader fade in.
+    await Promise.allSettled(document.getAnimations().filter(a => a.playState === "running" && a.effect?.getComputedTiming().endTime < Infinity).map(a => a.finished));
     // The Today map draws each country as a link whose bounding box reaches under the Gulf 60 "Map" pins; the pointer hits the pin,
     // but axe measures boxes, so that one pin is excluded from the target-size rule only (it is 32 px high and has room on both sides).
     window.axe.configure({ rules: [{ id: "target-size", selector: "*:not([data-under-nav] *)" }] });

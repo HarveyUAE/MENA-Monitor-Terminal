@@ -436,6 +436,17 @@
         : '<p class="rd-note">An earlier report challenged this detail. Only one account remains available in this edition.</p>'}</section>`;
   }
 
+  // Shown only when reports of the same time disagree. The headline's count comes first (scripts/death_tolls.py).
+  function tollsHtml(evidence, h) {
+    const tolls = Array.isArray(evidence?.tolls) ? evidence.tolls.filter((t) => Number.isInteger(t?.deaths) && Array.isArray(t.by) && t.by.length) : [];
+    if (tolls.length < 2) return "";
+    const who = (t) => {
+      const names = [...t.by.map((name) => h.shownPublisher(name)), ...(t.more ? [`${t.more} other outlet${t.more === 1 ? "" : "s"}`] : [])];
+      return names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}` : names[0];
+    };
+    return `<p class="rd-why-line">Reported deaths: ${tolls.map((t) => `<strong>${h.esc(t.about ? t.about + " " : "")}${t.deaths.toLocaleString("en")}</strong> (${h.esc(who(t))})`).join("; ")}.</p>`;
+  }
+
   function evidenceHtml(model, h) {
     const { esc } = h;
     const ev = model.evidence;
@@ -665,5 +676,5 @@
     });
   }
 
-  return { milestones, sourceKind, exploreHtml, incidentStories, relatedStories, contextNote, activity, activityHtml, scorecardHtml, currentAssessment, assessmentHtml, regionalHtml, timelineHtml, impactHtml, evidenceHtml, countsHtml, typeMix, panel: panelApi, KIND_LABEL, TYPE_LABEL };
+  return { milestones, sourceKind, exploreHtml, incidentStories, relatedStories, contextNote, activity, activityHtml, scorecardHtml, currentAssessment, assessmentHtml, tollsHtml, regionalHtml, timelineHtml, impactHtml, evidenceHtml, countsHtml, typeMix, panel: panelApi, KIND_LABEL, TYPE_LABEL };
 });

@@ -61,7 +61,9 @@ def test_event_is_not_confirmed_by_disputed_carrier_when_paraphrase_leads():
         assert all(r.get("contested") for r in feed["items"])
 
 
-def test_cross_story_challenge_advances_material_cursor_without_moving_or_copying_the_claim():
+def test_cross_story_challenge_advances_material_cursor_without_moving_or_copying_the_claim(monkeypatch):
+    # The two reports usually share a story (below). This is the edition in which they did not.
+    monkeypatch.setattr(f.same_event, "groups", lambda edition, *_, **__: [[i] for i in range(len(edition.reports))])
     title = "Death toll rises to three in airstrike on Iraq’s Jurf Al-Sakhr"
     before = edition([row(1, title)])
     active = edition([row(1, title), row(2, "Iraq finds no evidence of Jurf al-Sakhar airstrike", hour=2)], before, 5)
@@ -75,6 +77,19 @@ def test_cross_story_challenge_advances_material_cursor_without_moving_or_copyin
         r["approvedUpdate"] = {"kind": "reviewed-claim", "text": r["title"]}
     assert not evidence.scoped_updates(active["items"], active["events"], "")
     assert f.contested_urls(active) == {r["url"] for r in active["items"]}
+
+
+def test_a_strike_and_its_denial_make_one_disputed_story():
+    event, = edition([row(1, "Death toll rises to three in airstrike on Iraq’s Jurf Al-Sakhr"),
+                      row(2, "Iraq finds no evidence of Jurf al-Sakhar airstrike", hour=2)])["events"]
+    assert event["size"] == 2 and event["evidence"]["status"] == "disputed"
+
+
+def test_a_newer_toll_does_not_take_the_dispute_off_a_story():
+    event, = edition([row(1, "Death toll rises to three in airstrike on Iraq’s Jurf Al-Sakhr"),
+                      row(2, "Iraq finds no evidence of Jurf al-Sakhar airstrike", hour=2),
+                      row(3, "Five killed in airstrike on Iraq’s Jurf Al-Sakhr", hour=3)])["events"]
+    assert event["evidence"]["status"] == "disputed"
 
 
 def test_only_direct_numbered_correction_can_supply_the_official_amendment():

@@ -1075,9 +1075,8 @@ class WireIntelligence(unittest.TestCase):
         # The outcome leads, not a headline from before the vote.
         self.assertNotIn("set to vote", israel["title"])
 
-    def test_a_story_split_by_the_order_of_its_reports_is_joined(self):
-        # A story group whose lead headline is about something else opens its own event; its other report
-        # matches the event already open, so the two are one.
+    def test_a_report_joins_its_own_event_whatever_it_was_first_filed_with(self):
+        # The third report was filed with the second, which is about something else. It belongs with the first.
         rows = [
             item("Iran closes schools in more than half of provinces to save energy", "Reuters",
                  "https://a.example/1", "B2", minutes=300, theatre="iran", tag="Energy", story="s1"),
@@ -1087,7 +1086,8 @@ class WireIntelligence(unittest.TestCase):
                  "https://a.example/3", "B3", minutes=90, theatre="iran", tag="Energy", story="s2"),
         ]
         F.enrich(rows, NOW)
-        self.assertEqual(len({r["eventKey"] for r in rows}), 1)
+        self.assertEqual(rows[0]["eventKey"], rows[2]["eventKey"])
+        self.assertNotEqual(rows[0]["eventKey"], rows[1]["eventKey"])
 
     def test_neighbouring_stories_about_one_actor_stay_apart_when_joining(self):
         rows = [
@@ -1115,9 +1115,10 @@ class WireIntelligence(unittest.TestCase):
             item("Saudi air defences destroy two drones launched at Riyadh", "Asharq Al-Awsat",
                  "https://a.example/3", "B3", minutes=100, theatre="redsea", tag="Conflict", story="s1"),
         ]
-        events = F.enrich(rows, NOW)
-        self.assertEqual(len(events), 1)
-        self.assertEqual(events[0]["title"], rows[1]["title"])
+        for row in rows:
+            row.update(eventKey="one", _ts=F.to_utc(row["t"]))
+        event, = F.build_events([{"members": rows, "identity": None}], NOW)
+        self.assertEqual(event["title"], rows[1]["title"])
         for title in ("Stocks Tumble on AI Concerns, Eisenkot Unseats Netanyahu, More",
                       "Eisenkot wins vote to become Israel's new prime minister, and other Mideast news"):
             self.assertTrue(F.ROUNDUP_TITLE.search(title), title)
