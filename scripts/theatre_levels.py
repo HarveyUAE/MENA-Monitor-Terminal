@@ -371,7 +371,7 @@ def strait_floor(state, snapshot):
     return max(chokepoint_floor("hormuz", snapshot) - 1, 0) if state in MEMBERS["gulf"] else 0
 
 
-QUIET = "No material incident on its soil in this week's reports."
+QUIET = "No material incident on its soil or off its coast in this week's reports."
 KEPT = "Kept from the last review that rated it."   # the newest review gave no answer, so nothing is said of this week's reports
 
 
@@ -545,8 +545,7 @@ def build_prompt(evidence, keys=THEATRE_IDS):
         "level. Drones or missiles intercepted over a state's territory "
         "count as strikes on it. A blockade, siege or occupation counts every day the reports show it still in force, "
         "even with no new incident. Level 5 needs reports of fighting or strikes from at least four different days, level 4 from "
-        "at least two, so cite every report that shows it. At level 5 the deaths, or the stop to trade, come on most days too: a week of "
-        "intercepted missiles with one deadly day is level 4. A criterion needs at least one source graded B3 or "
+        "at least two, so cite every report that shows it. A criterion needs at least one source graded B3 or "
         "better, or two independent sources; partisan or state media alone cannot raise a level.\n"
         f"{ESTIMATE_RULE}\n"
         "For each theatre give: level; criterion (one sentence on how the cited reports meet it); refs "

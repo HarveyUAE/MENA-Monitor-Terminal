@@ -176,7 +176,7 @@ const IDS = ["IR", "SA", "AE", "IQ", "KW", "QA", "BH", "OM", "YE"], cards = Obje
 /* ---------- a level the strait holds up, and an alert on it ---------- */
 {
   const held = structuredClone(desk), states = held.cols.snapshot.find(r => r[0] === "latest")[1].states;
-  Object.assign(states.AE, {level:3, own:1, line:"No material incident on its soil in this week's reports. The Strait of Hormuz, on its coast or on its way to sea, is restricted, which sets this minimum."}); Object.assign(states.KW, {level:4, own:4});
+  Object.assign(states.AE, {level:3, own:1, line:"No material incident on its soil or off its coast in this week's reports. The Strait of Hormuz, on its coast or on its way to sea, is restricted, which sets this minimum."}); Object.assign(states.KW, {level:4, own:4});
   const {page, done} = await open({hash:"#overview/uae", give:{"/data/desk.json":held}}); await page.waitForSelector("#gnOwn");
   ok(/Held at 3 by the Strait of Hormuz.*would be 1\./s.test(await page.locator("#gnOwn").innerText()) && !/calm/i.test(await page.locator("#gnOwn").innerText()) && (await page.locator("#gnDetail").innerText()).split("Strait of Hormuz, on its").length === 2, "the UAE says what it would be on its own, and gives the strait's part once");
   ok(/On their own incidents: .*UAE.* 1/.test(await page.locator("#gnLifted").textContent()) && !/Kuwait/.test(await page.locator("#gnLifted").textContent()), "the strip names only the countries the strait holds up");

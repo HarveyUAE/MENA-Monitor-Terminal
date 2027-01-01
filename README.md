@@ -209,7 +209,7 @@ The site uses as little AI as it can. Code collects, sorts and ranks the news, p
 | Tier | Work | Order tried |
 |---|---|---|
 | Routine: small, frequent jobs | One line on why each of the 12 leading stories matters; the insight cards; event assessments; comparing published texts with the fact list; second readings, which go to another company than the writer when one answers | OpenAI: `gpt-6-luna`; then OpenRouter: `openai/gpt-6-luna`, `anthropic/claude-haiku-5.5`; then Gemini: `gemini-3.5-flash-lite`, `gemini-flash-latest` |
-| Strong: a few long judgments | The daily brief, theatre levels, country scores and profiles, chokepoints, scenario odds, the list of facts | OpenAI: `gpt-6.1-terra`, and `gpt-6.2-sol` for scenario odds and the brief's overview; then Gemini: `gemini-helium`, `gemini-flash-latest`; then OpenRouter: `anthropic/claude-sonnet-5.6`, `openai/gpt-6.1-sol` |
+| Strong: a few long judgments | The daily brief, theatre levels, country scores and profiles, chokepoints, scenario odds, the list of facts | OpenAI: `gpt-6.1-terra`, and `gpt-6.2-sol` for scenario odds, the brief's overview and the second reading of a level about to rise; then Gemini: `gemini-helium`, `gemini-flash-latest`; then OpenRouter: `anthropic/claude-sonnet-5.6`, `openai/gpt-6.1-sol` |
 
 Any one key is enough, and a provider without a key is skipped. A finding that a published text is wrong is confirmed by another company's model when both are available. A story's line is written again when its lead, summary, severity, a correction or an official report changes, or after six hours, and comes down after nine. The design follows World Monitor's: rules first, a cheap model for bounded jobs, one shared text for all readers.
 
@@ -240,7 +240,7 @@ The tier and how hard the model thinks depend on the work, set in one table, `TA
 |---|---|
 | Story lines, Situation assessments | `low` |
 | Insight cards, second readings, published texts against the fact list | `medium` |
-| Brief sections, the fact list, theatre levels, country scores and profiles, theatre context, chokepoints, scenario text | `high` |
+| Brief sections, the fact list, theatre levels and their second reading, country scores and profiles, theatre context, chokepoints, scenario text | `high` |
 | The brief's overview and judgments, scenario odds | `high` on OpenAI; `xhigh` on Gemini Helium |
 
 Each job's log has one line per call with the model, effort, time and tokens.
