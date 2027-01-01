@@ -1,5 +1,5 @@
 {
-  "checked": "2027-01-01T21:45:36+00:00",
+  "checked": "2027-01-01T22:45:39+00:00",
   "ok": true,
   "capacityComparison": {
     "through": "2026-12-31",
@@ -35,12 +35,12 @@
     "through": "2026-12-31",
     "prior": 162,
     "current": 209,
-    "checked": "2027-01-01T21:45:36+00:00",
+    "checked": "2027-01-01T22:45:39+00:00",
     "day": {
-      "total": 41,
-      "inbound": 14,
-      "outbound": 27,
-      "to": "2027-01-01T21:31:23+00:00"
+      "total": 42,
+      "inbound": 11,
+      "outbound": 31,
+      "to": "2027-01-01T22:31:20+00:00"
     }
   },
   "oilOut": {
@@ -242,8 +242,8 @@
   ],
   "strategy": {
     "version": 1,
-    "updated": "2027-01-01T21:31:12Z",
-    "built": "2027-01-01T21:45:40.603313+00:00",
+    "updated": "2027-01-01T22:31:12Z",
+    "built": "2027-01-01T22:45:41.820397+00:00",
     "fresh": true,
     "partial": true,
     "profiles": {
@@ -255,7 +255,7 @@
             "question": "Can alternative routes absorb lost exports?",
             "watch": "Check Fujairah loadings separately from Hormuz.",
             "incoming": true,
-            "leads": 3
+            "leads": 2
           },
           {
             "to": "redsea",
@@ -328,7 +328,7 @@
             "name": "Pressure leads to talks",
             "idea": "Economic strain could encourage concessions.",
             "test": "Look for implemented commitments. Talks alone are insufficient.",
-            "leads": 3
+            "leads": 4
           },
           {
             "name": "Pressure hardens resistance",
@@ -349,7 +349,7 @@
             "question": "Could a breakdown in talks affect transit?",
             "watch": "Compare dated policy changes with departures.",
             "incoming": false,
-            "leads": 10
+            "leads": 9
           }
         ],
         "posts": [
@@ -430,7 +430,7 @@
             "question": "Could water diplomacy affect regional backing?",
             "watch": "Look for changes in documented agreements.",
             "incoming": true,
-            "leads": 2
+            "leads": 3
           },
           {
             "to": "redsea",
