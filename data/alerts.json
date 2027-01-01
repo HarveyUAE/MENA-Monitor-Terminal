@@ -1,6 +1,37 @@
 {
- "generated": "2027-01-01T05:16:02Z",
+ "generated": "2027-01-01T05:29:19Z",
  "alerts": [
+  {
+   "key": "78f0c2a232",
+   "eventId": "78f0c2a232",
+   "title": "2 Indian seafarers missing after Liberia-flagged tanker attacked near Strait of Hormuz",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "IN"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "State media only",
+    "contestChecked": true,
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2027-01-01T05:20:51Z",
+   "updated": "2027-01-01T05:20:51Z",
+   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPd3IyMmdnX2NkTmJDVl84dXMyTzNteHR6U1JDTUhzYzNkVFpXOTR3VElSSDdTQWxMb3BrOE9VeDFYdTBTNlJlQV9QRUZaSXNuVlBPV1UwR1NrVWpMd3ZJZ3J2V0ViQXpzci1PWXFUcFk4SkFSVnRYNzU5UmpyWmF5cnI4S0xSVFIyTC1Bai12ZG9GRjhKd3pyNkZPY0k0V29sUkZlcnJqZ21hZzFpZzkxTFUwUkZsclYyeVFCd0VWQVdESXhLQ3NkSFp0MTM?oc=5"
+  },
   {
    "key": "3c6364485b",
    "eventId": "3c6364485b",
@@ -298,7 +329,7 @@
     "contestChecked": true,
     "label": "One eligible newsroom"
    },
-   "phase": "breaking",
+   "phase": "sustained",
    "reason": "severity",
    "label": "Shipping and energy",
    "first": "2027-01-01T03:25:18Z",
