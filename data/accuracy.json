@@ -2,5 +2,312 @@
  "version": 1,
  "about": "Each week an AI model marks the 50 leading stories. No person does. See docs/ACCURACY-CHECK.md.",
  "since": "2027-01-01",
- "checks": []
+ "checks": [
+  {
+   "at": "2027-01-01T19:16:09+00:00",
+   "examiner": "gpt-6.2-sol",
+   "stories": 50,
+   "right": 29,
+   "agreed": {
+    "severity": 38,
+    "label": 42,
+    "grouping": 43
+   },
+   "wrongAtSeverity5": 1,
+   "severityRight": {
+    "rules": 28,
+    "readers": 38
+   },
+   "mixed": [
+    3,
+    26
+   ],
+   "mixedByReaders": [
+    0,
+    6
+   ],
+   "control": {
+    "repeat": [
+     10,
+     10
+    ],
+    "no repeat": [
+     10,
+     10
+    ],
+    "stranger": [
+     5,
+     5
+    ],
+    "whole": [
+     7,
+     7
+    ],
+    "strong label": [
+     7,
+     7
+    ],
+    "fitting label": [
+     7,
+     7
+    ],
+    "severity": [
+     10,
+     11
+    ]
+   },
+   "complete": true,
+   "trusted": true,
+   "passed": false,
+   "use": {
+    "severity": true,
+    "matches": true
+   },
+   "alerts": [
+    "Accuracy check: the AI examiner disagrees with severity 5 for 1 of the leading stories"
+   ],
+   "misses": [
+    {
+     "story": "78f0c2a232",
+     "wrong": [
+      "label"
+     ],
+     "label": "too strong",
+     "why": "The National covers the consular response, not independent confirmation of the strike."
+    },
+    {
+     "story": "f5ab653bad",
+     "wrong": [
+      "grouping"
+     ],
+     "strangers": [
+      "5e4874a9a2"
+     ],
+     "why": "Report 11 covers a separate grenade explosion that killed a supporter."
+    },
+    {
+     "story": "afca6e4e5d",
+     "wrong": [
+      "severity"
+     ],
+     "severity": [
+      5,
+      [
+       2
+      ]
+     ]
+    },
+    {
+     "story": "7ddcd23944",
+     "wrong": [
+      "repeated"
+     ],
+     "same": "78f0c2a232"
+    },
+    {
+     "story": "98dbca7107",
+     "wrong": [
+      "severity",
+      "grouping"
+     ],
+     "severity": [
+      3,
+      [
+       5
+      ]
+     ],
+     "strangers": [
+      "c38e307c14"
+     ],
+     "why": "Report 3 covers gunfire in Quneitra, not the Daraa tank advance."
+    },
+    {
+     "story": "985f43f9bd",
+     "wrong": [
+      "grouping",
+      "repeated"
+     ],
+     "strangers": [
+      "da6aadf8d6"
+     ],
+     "same": "78f0c2a232",
+     "why": "Report 3 covers a different pair of tankers."
+    },
+    {
+     "story": "74905583c3",
+     "wrong": [
+      "repeated"
+     ],
+     "same": "e3acad39bb"
+    },
+    {
+     "story": "27ecaa1c9e",
+     "wrong": [
+      "severity"
+     ],
+     "severity": [
+      3,
+      [
+       4
+      ]
+     ]
+    },
+    {
+     "story": "4e8a1440c4",
+     "wrong": [
+      "severity",
+      "label",
+      "repeated"
+     ],
+     "severity": [
+      3,
+      [
+       2
+      ]
+     ],
+     "label": "too cautious",
+     "same": "d1777d7506",
+     "why": "Two eligible newsrooms report the same CENTCOM statement."
+    },
+    {
+     "story": "15951f4797",
+     "wrong": [
+      "severity",
+      "label"
+     ],
+     "severity": [
+      3,
+      [
+       2
+      ]
+     ],
+     "label": "too cautious",
+     "why": "The Times of Israel and Ynetnews both report the condemnation."
+    },
+    {
+     "story": "91247dfc62",
+     "wrong": [
+      "label"
+     ],
+     "label": "too cautious",
+     "why": "Four separate newsrooms report Gargash’s remarks."
+    },
+    {
+     "story": "a37cd7f81a",
+     "wrong": [
+      "severity"
+     ],
+     "severity": [
+      3,
+      [
+       2
+      ]
+     ]
+    },
+    {
+     "story": "53059112f2",
+     "wrong": [
+      "severity",
+      "label"
+     ],
+     "severity": [
+      2,
+      [
+       3,
+       4
+      ]
+     ],
+     "label": "too strong",
+     "why": "Both outlets appear to carry the same AFP report."
+    },
+    {
+     "story": "85de9d47f1",
+     "wrong": [
+      "severity"
+     ],
+     "severity": [
+      3,
+      [
+       2
+      ]
+     ]
+    },
+    {
+     "story": "fd5c42b997",
+     "wrong": [
+      "label"
+     ],
+     "label": "too strong",
+     "why": "The outlets appear to carry the same AFP report."
+    },
+    {
+     "story": "24bff1e36d",
+     "wrong": [
+      "severity",
+      "label"
+     ],
+     "severity": [
+      2,
+      [
+       3
+      ]
+     ],
+     "label": "too cautious",
+     "why": "Financial Times, Ynetnews, and Haaretz all report the evacuation."
+    },
+    {
+     "story": "d2b664b881",
+     "wrong": [
+      "label"
+     ],
+     "label": "too strong",
+     "why": "The Ajman taxi fare update is a reaction, not independent corroboration."
+    },
+    {
+     "story": "c45bdcbc0e",
+     "wrong": [
+      "severity"
+     ],
+     "severity": [
+      3,
+      [
+       5
+      ]
+     ]
+    },
+    {
+     "story": "1c3ccef865",
+     "wrong": [
+      "severity"
+     ],
+     "severity": [
+      3,
+      [
+       2
+      ]
+     ]
+    },
+    {
+     "story": "77affccc65",
+     "wrong": [
+      "severity"
+     ],
+     "severity": [
+      3,
+      [
+       1,
+       2
+      ]
+     ]
+    },
+    {
+     "story": "d93f6de587",
+     "wrong": [
+      "repeated"
+     ],
+     "same": "3c6364485b"
+    }
+   ]
+  }
+ ]
 }
