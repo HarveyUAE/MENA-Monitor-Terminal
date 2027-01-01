@@ -1,5 +1,5 @@
 {
-  "checked": "2027-01-01T02:51:06+00:00",
+  "checked": "2027-01-01T03:45:37+00:00",
   "ok": true,
   "capacityComparison": {
     "through": "2026-12-31",
@@ -7,8 +7,8 @@
     "rows": [
       {
         "before": 162,
-        "after": 205,
-        "change": 26.5
+        "after": 206,
+        "change": 27.2
       },
       {
         "before": 12,
@@ -26,7 +26,7 @@
         "change": -23.9
       }
     ],
-    "gap": 37.8,
+    "gap": 38.4,
     "oilDays": 12
   },
   "crossings": {
@@ -34,13 +34,13 @@
     "url": "https://hormuz.data-tracking.net/",
     "through": "2026-12-31",
     "prior": 162,
-    "current": 205,
-    "checked": "2027-01-01T02:51:06+00:00",
+    "current": 206,
+    "checked": "2027-01-01T03:45:37+00:00",
     "day": {
-      "total": 52,
-      "inbound": 39,
-      "outbound": 13,
-      "to": "2027-01-01T02:31:17+00:00"
+      "total": 54,
+      "inbound": 40,
+      "outbound": 14,
+      "to": "2027-01-01T03:31:18+00:00"
     }
   },
   "oilOut": {
@@ -55,9 +55,9 @@
   },
   "dryCargo": {
     "through": "2026-12-31",
-    "current": 81,
+    "current": 82,
     "tonsIn": 784778,
-    "tonsOut": 925908
+    "tonsOut": 962902
   },
   "fujairah": {
     "through": "2026-12-31",
@@ -242,8 +242,8 @@
   ],
   "strategy": {
     "version": 1,
-    "updated": "2027-01-01T02:46:11Z",
-    "built": "2027-01-01T02:51:12.136823+00:00",
+    "updated": "2027-01-01T03:42:12Z",
+    "built": "2027-01-01T03:45:41.595252+00:00",
     "fresh": true,
     "partial": true,
     "profiles": {
@@ -273,7 +273,7 @@
             "name": "Fleet disruption",
             "idea": "Persistent repair delays could restrict lift even as traffic recovers.",
             "test": "Check downtime and loaded volumes. A rapid return to service weakens this case.",
-            "leads": 4
+            "leads": 5
           },
           {
             "name": "Different vessel mix",
