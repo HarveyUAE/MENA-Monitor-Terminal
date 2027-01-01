@@ -310,6 +310,9 @@ def test_calm_cannot_rest_on_a_report_of_harm(monkeypatch):
         row.update(title="Bahrain Bourse index closes marginally lower", severity=3)
     out = risk.state_levels(prior, evidence, model, NOW, [], {}, {"chokepoints": {"hormuz": {"ladder": "Open"}}})
     assert out["BH"]["level"] == 1, "a routine story does not stand in its way"
+    for row in evidence["BH"]:
+        row.update(title="Bahrain's cabinet renews condemnation of Iran over tanker attack", severity=4)
+    assert risk.state_levels(prior, evidence, model, NOW, [], {}, {"chokepoints": {"hormuz": {"ladder": "Open"}}})["BH"]["level"] == 1, "nor do words on an attack elsewhere"
 
 
 def test_a_restricted_hormuz_is_a_minimum_for_iran_too():

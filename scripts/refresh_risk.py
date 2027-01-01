@@ -739,8 +739,15 @@ def alarming(row):
     return severity >= 4 or severity == 3 and not routine
 
 
+CONDEMNS = re.compile(r"\b(?:condem\w+|denounc\w+)\b", re.I)
+
+
 def harmful(row):
+    """A report of harm where it is filed. A country that condemns an attack is not where it happened: Qatar lost its rating over
+    words on the tanker Al Shamal, hit in Hormuz."""
     text = f"{row.get('title') or ''}"
+    if CONDEMNS.search(text):
+        return False
     return (row.get("severity") or 0) >= 4 or row.get("severity") == 3 and bool(GRAVE.search(text) or alarm_level(text) > 1)
 
 
