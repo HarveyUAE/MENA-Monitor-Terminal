@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2027-01-01T09:30:35Z",
+ "generatedAt": "2027-01-01T11:51:35Z",
  "model": "openai/gpt-6.1-terra",
  "facts": [
   {
@@ -27,32 +27,32 @@
    "id": "0c143f0e",
    "theatre": "levant",
    "topic": "Gaza strike death counts",
-   "status": "disputed",
+   "status": "confirmed",
    "firm": true,
-   "since": "2027-01-01T09:30:35Z",
-   "now": "On 1 January, outlets gave different Gaza strike tolls: Al Jazeera reported 13 killed, Arab News 10, and Reuters cited Palestinian health officials saying nine. The tallies may cover different incidents.",
+   "since": "2027-01-01T11:51:35Z",
+   "now": "On 1 January, France 24 and AP reported at least 14 killed in Israeli strikes in Gaza. The National cited local health authorities putting the toll at at least 15. The counts may cover different incidents.",
    "before": "",
-   "changedAt": "2027-01-01T08:46:27Z",
+   "changedAt": "2027-01-01T11:43:12Z",
    "refs": [
     {
-     "title": "Israeli strikes kill nine in Gaza, Palestinian health officials say",
-     "url": "https://www.al-monitor.com/originals/2027/01/israeli-strikes-kill-nine-gaza-palestinian-health-officials-say",
-     "publisher": "Al-Monitor",
-     "publishedAt": "2027-01-01T08:46:27Z",
+     "title": "14 killed in Israeli strikes on Gaza",
+     "url": "https://www.france24.com/en/14-killed-in-israeli-strikes-on-gaza",
+     "publisher": "France 24",
+     "publishedAt": "2027-01-01T11:43:12Z",
+     "grade": "B2"
+    },
+    {
+     "title": "Israeli strikes kill at least 15 people in Gaza on New Year's Day",
+     "url": "https://www.thenationalnews.com/news/mena/2027/01/01/israeli-strikes-kill-at-least-15-people-in-gaza-on-new-years-day/",
+     "publisher": "The National",
+     "publishedAt": "2027-01-01T10:45:36Z",
      "grade": "B3"
     },
     {
-     "title": "Israeli attacks in Gaza kill 13, including two children",
-     "url": "https://www.aljazeera.com/news/2027/1/1/israeli-attacks-in-gaza-kill-13-including-two-children?traffic_source=rss",
-     "publisher": "Al Jazeera English",
-     "publishedAt": "2027-01-01T08:36:29Z",
-     "grade": "B3"
-    },
-    {
-     "title": "Israeli strikes in Gaza kill 10 including two children",
-     "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOWlh5Ri0xWkdJZUpzVko4MGUwNzJ1ZjdtTER1dTl6X0hvZjhNbDBDUnlhM285cnZra2lwbnNIRUtacE5fc1hnSjg3ODZ3VUpPQ3duaFNvelNTcjdEX1hsc0VJUVo1SWlmeHRMLUlDSWN2NnJieUx3VVU5NkFMdTYzMmkybVdDS2h0YmdmdGt3LWdYOEY0QjQxYTY2bkpjYTA1?oc=5",
-     "publisher": "Arab News (via Google News)",
-     "publishedAt": "2027-01-01T07:47:06Z",
+     "title": "A stark beginning for Palestinians in Gaza as Israeli strikes kill at least 14",
+     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNaFdfMHk3bGdxRDdoOV9pQ1JwUjZ1TVZnS0dQSkhGbU02Nl9Yd2Y0ejRGTFExbER0QVd3NDJMWVBnYXpxVTdRUzloRlNLRHBIXzBuQWZFd25KRm55RWphX2s4VVU3eU9Vb1pfWDNKSFB1Z0VOY3g0VXlQM0NKVzJhVk5EaVlFcmxwbFpETzJ5bHJCTGx2cDgwMU4tdWNaY2M?oc=5",
+     "publisher": "AP News (via Google News)",
+     "publishedAt": "2027-01-01T10:39:00Z",
      "grade": "B3"
     }
    ]
@@ -92,6 +92,33 @@
    ]
   },
   {
+   "id": "aadf4b79",
+   "theatre": "sudan",
+   "topic": "Gedaref hotel drone strike",
+   "status": "confirmed",
+   "firm": true,
+   "since": "2026-12-31T17:30:39Z",
+   "now": "By 31 December, a drone strike had killed Al Jazeera cameraman Eltayib Hassan at a hotel in Gedaref, Sudan, Al Jazeera reported. Sudan said the drone was launched from Ethiopia, Asharq Al-Awsat reported.",
+   "before": "",
+   "changedAt": "2026-12-31T16:12:15Z",
+   "refs": [
+    {
+     "title": "Al Jazeera staff honour colleague killed in Sudan drone strike",
+     "url": "https://www.aljazeera.com/video/newsfeed/2026/12/31/31-12-clip-al-jazeera-cameraman-killed-sudan-drone-strike?traffic_source=rss",
+     "publisher": "Al Jazeera English",
+     "publishedAt": "2026-12-31T16:12:15Z",
+     "grade": "B3"
+    },
+    {
+     "title": "Sudan Says Drone Launched from Ethiopia Killed Al Jazeera Cameraman",
+     "url": "https://english.aawsat.com/node/5358854",
+     "publisher": "Asharq Al-Awsat",
+     "publishedAt": "2026-12-31T11:44:02Z",
+     "grade": "B3"
+    }
+   ]
+  },
+  {
    "id": "d90adf85",
    "theatre": "iran",
    "topic": "Conditions for US talks",
@@ -118,7 +145,7 @@
    "status": "confirmed",
    "firm": true,
    "since": "2026-12-31T13:30:37Z",
-   "now": "Turkey said on 30 December that its Russian-made S-400 systems had left the country. On 31 December, Ankara said it expected US sanctions to be lifted and Turkey to return to the F-35 programme, Al Jazeera reported.",
+   "now": "Turkey said on 30 December that its Russian-made S-400 systems had left the country. On 31 December, it said it expected US sanctions to be lifted and Turkey to return to the F-35 programme, Al Jazeera reported.",
    "before": "",
    "changedAt": "2026-12-31T11:29:04Z",
    "refs": [
@@ -127,13 +154,6 @@
      "url": "https://www.aljazeera.com/news/2026/12/31/turkiye-expects-return-to-f-35-programme-after-removal-of-s-400s?traffic_source=rss",
      "publisher": "Al Jazeera English",
      "publishedAt": "2026-12-31T11:29:04Z",
-     "grade": "B3"
-    },
-    {
-     "title": "Turkey expects US to start lifting sanctions, restrictions as Russian-made S-400s removed",
-     "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNQ3pzcnhVYWh0QWFrMkd1eURKUk9qdFNiSVBCekpCN3FrRURQZWVuZXZadHJYbFpZWllBamNYWTl1eFFCWk5vWWkweDBjMXkwSjJPeGRnZzBYTENleDJkNXFkLURjVGNKTW5BLVZMTUh4cy0xRjRvMlBaLUtkbEFGcEx5eWtRZUlSMDNTdGJkVWpLTDZ0VmhNTkxsY0FlYnJVdm1JNk9JYThIUlFraEpHLVo3bUVfV01SbkpuNVZRNjNzUzNwUDJWQ0l6dDE5anJtRnJ0aA?oc=5",
-     "publisher": "Reuters (via Google News)",
-     "publishedAt": "2026-12-31T10:46:36Z",
      "grade": "B3"
     },
     {
@@ -152,7 +172,7 @@
    "status": "disputed",
    "firm": true,
    "since": "2026-12-29T20:30:41Z",
-   "now": "By 29 December, Al-Monitor reported that the Houthis said a Saudi airstrike killed 28 in Mocha, Yemen. The Jerusalem Post had cited the Houthi-run health ministry putting the toll at 37.",
+   "now": "By 29 December, the Houthis said a Saudi airstrike killed 28 people in Mocha, Yemen, Al-Monitor reported. The Jerusalem Post had cited the Houthi-run health ministry putting the toll at 37.",
    "before": "",
    "changedAt": "2026-12-29T11:46:28Z",
    "refs": [
@@ -173,6 +193,26 @@
    ]
   },
   {
+   "id": "878e1139",
+   "theatre": "redsea",
+   "topic": "Taiz market deaths",
+   "status": "claimed",
+   "firm": true,
+   "since": "2026-12-28T11:30:38Z",
+   "now": "By 28 December, Yemen’s government said a Houthi missile had killed 18 people at a market in Taiz, The National reported.",
+   "before": "",
+   "changedAt": "2026-12-28T09:09:20Z",
+   "refs": [
+    {
+     "title": "Yemeni government says Houthi missile killed 18 people in Taiz market",
+     "url": "https://www.thenationalnews.com/news/gulf/2026/12/28/houthis-and-yemen-government-forces-trade-blame-over-deadly-market-strike/",
+     "publisher": "The National",
+     "publishedAt": "2026-12-28T09:09:20Z",
+     "grade": "B3"
+    }
+   ]
+  },
+  {
    "id": "2b60a24a",
    "theatre": "redsea",
    "topic": "Red Sea mine claim",
@@ -181,15 +221,8 @@
    "since": "2026-12-31T17:30:39Z",
    "now": "On 31 December, the Saudi-led coalition said the Houthis had begun positioning naval mines in the southern Red Sea and that 26 explosives had been found and removed, The National reported.",
    "before": "",
-   "changedAt": "2026-12-31T16:21:37Z",
+   "changedAt": "2026-12-31T15:21:28Z",
    "refs": [
-    {
-     "title": "Coalition: Houthis Begin Deploying Naval Mines Indiscriminately in Southern Red Sea",
-     "url": "https://english.aawsat.com/node/5358963",
-     "publisher": "Asharq Al-Awsat",
-     "publishedAt": "2026-12-31T16:21:37Z",
-     "grade": "B3"
-    },
     {
      "title": "Saudi-led coalition says Houthis have positioned naval mines in Red Sea",
      "url": "https://www.thenationalnews.com/news/mena/2026/12/31/saudi-led-coalition-says-houthis-have-positioned-naval-mines-in-red-sea/",
@@ -226,7 +259,7 @@
    "status": "confirmed",
    "firm": true,
    "since": "2026-12-31T13:30:37Z",
-   "now": "By 30 December, an Israeli drone strike had hit a bus in Tripoli, northern Lebanon, Al-Monitor reported. Israel said the bus carried Hezbollah weapons; Al Jazeera called it the first Israeli attack in northern Lebanon since June.",
+   "now": "On 30 December, an Israeli drone strike hit a bus in Tripoli, northern Lebanon, Al-Monitor reported. Israel said the bus carried Hezbollah weapons; Al Jazeera called it the first Israeli attack in northern Lebanon since June.",
    "before": "",
    "changedAt": "2026-12-30T21:15:19Z",
    "refs": [
@@ -261,7 +294,7 @@
    "firm": true,
    "since": "2026-12-31T17:30:39Z",
    "now": "On 29 December, L’Orient Today reported that Lebanon was seeking alternatives to the Beirut airport blockade. The National had reported renewed blockades in Beirut on 27 December.",
-   "before": "On 26 December, Al-Monitor reported that supporters would suspend the airport road blockade.",
+   "before": "On 26 December, Al-Monitor reported a planned suspension of the airport road blockade.",
    "changedAt": "2026-12-29T06:54:52Z",
    "refs": [
     {
@@ -304,40 +337,6 @@
      "publisher": "Al Jazeera English",
      "publishedAt": "2027-01-01T06:48:22Z",
      "grade": "B3"
-    },
-    {
-     "title": "Hezbollah protests block major roads in Beirut on New Year’s Eve",
-     "url": "https://www.thenationalnews.com/news/mena/2026/12/31/tense-beirut-keeps-roads-open-on-new-years-eve-despite-sporadic-hezbollah-sit-ins/",
-     "publisher": "The National",
-     "publishedAt": "2026-12-31T12:26:52Z",
-     "grade": "B3"
-    }
-   ]
-  },
-  {
-   "id": "aadf4b79",
-   "theatre": "sudan",
-   "topic": "Gedaref hotel drone strike",
-   "status": "confirmed",
-   "firm": true,
-   "since": "2026-12-31T17:30:39Z",
-   "now": "By 31 December, a drone strike had killed Al Jazeera cameraman Eltayib Hassan at a hotel in Gedaref, Sudan, Al Jazeera reported. Sudan said the drone was launched from Ethiopia, Asharq Al-Awsat reported.",
-   "before": "",
-   "changedAt": "2026-12-31T16:12:15Z",
-   "refs": [
-    {
-     "title": "Al Jazeera staff honour colleague killed in Sudan drone strike",
-     "url": "https://www.aljazeera.com/video/newsfeed/2026/12/31/31-12-clip-al-jazeera-cameraman-killed-sudan-drone-strike?traffic_source=rss",
-     "publisher": "Al Jazeera English",
-     "publishedAt": "2026-12-31T16:12:15Z",
-     "grade": "B3"
-    },
-    {
-     "title": "Sudan Says Drone Launched from Ethiopia Killed Al Jazeera Cameraman",
-     "url": "https://english.aawsat.com/node/5358854",
-     "publisher": "Asharq Al-Awsat",
-     "publishedAt": "2026-12-31T11:44:02Z",
-     "grade": "B3"
     }
    ]
   },
@@ -368,8 +367,8 @@
    "status": "confirmed",
    "firm": true,
    "since": "2026-12-31T21:30:34Z",
-   "now": "On 29 December, Al Jazeera reported that Libya’s unity talks were faltering. Boulos had told Asharq Al-Awsat on 27 December that an agreement to unify institutions was ‘within reach’.",
-   "before": "",
+   "now": "On 29 December, Al Jazeera reported that Libya’s unity talks were faltering.",
+   "before": "On 27 December, Boulos told Asharq Al-Awsat that an agreement to unify institutions was ‘within reach’.",
    "changedAt": "2026-12-29T16:15:34Z",
    "refs": [
     {
@@ -509,22 +508,22 @@
    ]
   },
   {
-   "id": "878e1139",
-   "theatre": "redsea",
-   "topic": "Taiz market deaths",
-   "status": "claimed",
+   "id": "c6f526f5",
+   "theatre": "iraq",
+   "topic": "Tanker off Al Faw",
+   "status": "confirmed",
    "firm": true,
-   "since": "2026-12-28T11:30:38Z",
-   "now": "By 28 December, Yemen’s government said a Houthi missile had killed 18 people at a market in Taiz, The National reported.",
+   "since": "2027-01-01T11:51:35Z",
+   "now": "On 29 December, UKMTO reported that a tanker had reported an unknown projectile exploding close to its starboard side, 42 nautical miles south of Al Faw, Iraq.",
    "before": "",
-   "changedAt": "2026-12-28T09:09:20Z",
+   "changedAt": "2026-12-29T11:44:23Z",
    "refs": [
     {
-     "title": "Yemeni government says Houthi missile killed 18 people in Taiz market",
-     "url": "https://www.thenationalnews.com/news/gulf/2026/12/28/houthis-and-yemen-government-forces-trade-blame-over-deadly-market-strike/",
-     "publisher": "The National",
-     "publishedAt": "2026-12-28T09:09:20Z",
-     "grade": "B3"
+     "title": "UKMTO #277 · Attack · Northern Arabian Gulf",
+     "url": "https://www.ukmto.org/recent-incidents?incident=9ba189c0-a9da-4be2-84b8-1562d21563a1",
+     "publisher": "UKMTO",
+     "publishedAt": "2026-12-29T11:44:23Z",
+     "grade": "A1"
     }
    ]
   },
@@ -545,13 +544,6 @@
      "publisher": "Asharq Al-Awsat",
      "publishedAt": "2026-12-30T16:46:06Z",
      "grade": "B3"
-    },
-    {
-     "title": "Iranian scientist was assassinated by Israel, Tasnim news agency reports",
-     "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPaEV1RkM3YWN3bExZWHBacWJJdTdleThWaWc3dUlmYUQ2Q0dLaUd5ZVA1clhqeE1iRjF5SjRjb0NCUklZRG1Za0hvV0lrd3VwUjktRllucHFtOFl6dW9EWE12U0RkbGtEX0RoMXZFWEZzTlhpTUwzUmhoanBXTzR5SWQycGJkMzROSmdCVGlmXzF1TWh2cmE0Vi1mN2trS0t1LWVnZHJ2TUppZFlqdGt0dGtxWmpkaFpTRGUtWWtUaWg1Zms?oc=5",
-     "publisher": "Reuters (via Google News)",
-     "publishedAt": "2026-12-30T11:51:31Z",
-     "grade": "B3"
     }
    ]
   },
@@ -561,36 +553,23 @@
    "topic": "Riyadh missile debris",
    "status": "confirmed",
    "firm": true,
-   "since": "2026-12-28T19:30:40Z",
-   "now": "By 26 December, debris from an intercepted missile had killed two women and injured 24 people in Riyadh, Saudi Arabia, Khaleej Times reported. It identified the missile as Houthi.",
+   "since": "2027-01-01T11:51:35Z",
+   "now": "By 26 December, debris from an intercepted missile had killed two women and injured 24 people in Riyadh, Saudi Arabia. Khaleej Times identified the missile as Houthi.",
    "before": "",
-   "changedAt": "2026-12-26T14:39:44Z",
+   "changedAt": "2026-12-26T22:00:00Z",
    "refs": [
+    {
+     "title": "THIS MORNING: Two women killed, 24 injured by intercepted missile debris in Riyadh",
+     "url": "https://enterpriseam.com/ksa/2026/12/27/this-morning-two-women-killed-24-injured-by-intercepted-missile-debris-in-riyadh/",
+     "publisher": "EnterpriseAM KSA",
+     "publishedAt": "2026-12-26T22:00:00Z",
+     "grade": "B3"
+    },
     {
      "title": "2 women killed, 24 injured after debris from Houthi missile falls in Saudi Arabia's Riyadh",
      "url": "https://www.khaleejtimes.com/world/gulf/saudi-arabia-riyadh-houthi-missile-debris-dead-injured",
      "publisher": "Khaleej Times",
      "publishedAt": "2026-12-26T14:39:44Z",
-     "grade": "B3"
-    }
-   ]
-  },
-  {
-   "id": "f1add8fa",
-   "theatre": "gulf",
-   "topic": "Kuwait base attack claim",
-   "status": "claimed",
-   "firm": true,
-   "since": "2027-01-01T09:30:35Z",
-   "now": "By 25 December, Kataib Hezbollah had said it attacked a US base in Kuwait over what it called aggression against Iraq, The Jerusalem Post reported.",
-   "before": "",
-   "changedAt": "2026-12-25T20:38:34Z",
-   "refs": [
-    {
-     "title": "Iran-backed Kataib Hezbollah says it attacked US base in Kuwait over 'aggression against Iraq'",
-     "url": "https://www.jpost.com/middle-east/article-919377",
-     "publisher": "The Jerusalem Post",
-     "publishedAt": "2026-12-25T20:38:34Z",
      "grade": "B3"
     }
    ]
