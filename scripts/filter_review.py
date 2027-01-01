@@ -22,6 +22,7 @@ from settle_filter import RULE, ask, text_of
 from second_readers import Readers
 
 KNOWN, AGREED = .8, .9      # the examiner's share of known headlines, and of what the readers bring back
+READ = .95                  # the share of the reports that the readers have to answer about; a model may refuse a few
 LEAST, A_DAY = 20, 3        # reports brought back in all, and those a day that the wire did not have
 BATCH = 30
 
@@ -54,7 +55,7 @@ def review(state, cases, readers, examiner, now):
     known = sum(marks[id(case)] == ("keep" if case["expect"] == "keep" else "leave out") for case in cases)
     agreed, missing = sum(marks[id(row)] == "keep" for row in back), sum("wire" not in row for row in back)
     days = max(1, (min(now, datetime.fromisoformat(state["started"]) + timedelta(days=trial.DAYS)) - datetime.fromisoformat(state["started"])).total_seconds() / 86400)
-    return {"at": now.isoformat(timespec="seconds"), "examiner": EXAMINER, "read": len(answers), "broughtBack": len(back), "agreed": agreed, "notOnTheWire": missing,
+    return {"at": now.isoformat(timespec="seconds"), "examiner": EXAMINER, "asked": len(rows), "read": len(answers), "broughtBack": len(back), "agreed": agreed, "notOnTheWire": missing,
             "refused": len(refused), "refusedAlike": sum(marks[id(row)] != "keep" for row in refused),
             "aDay": round(missing / days, 1), "known": [known, len(cases)],
             "on": known >= KNOWN * len(cases) and len(back) >= LEAST and agreed >= AGREED * len(back) and missing >= A_DAY * days}
@@ -72,7 +73,7 @@ def main():
     readers, examiner = Readers(key), Examiner(key)
     result = review(state, json.loads(trial.LABELLED.read_text(encoding="utf-8")), readers, examiner, now)
     print(json.dumps(result))
-    if readers.why.failed or readers.late or examiner.failed:
+    if readers.why.failed or readers.late or examiner.failed or result["read"] < READ * result["asked"]:
         sys.exit("Not every report was read, so nothing is decided. The next run tries again.")
     write_json(settled.REVIEW, {"version": 1, "about": "Whether two AI readers may bring back reports that the news filter drops. No person decided it. See docs/FILTER-TRIAL.md.",
                                 **result}, indent=1)

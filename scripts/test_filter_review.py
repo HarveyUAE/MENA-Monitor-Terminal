@@ -98,6 +98,11 @@ def test_it_waits_for_the_end_and_decides_once(tmp_path, monkeypatch, capsys):
         review.main()                           # and neither does one that ran out of time
     assert not settled.REVIEW.exists()
     readers.late = False
+    readers.two = lambda text: None if "number 2" in text else "keep"
+    with pytest.raises(SystemExit):
+        review.main()                           # or one with answers left out
+    assert not settled.REVIEW.exists()
+    readers.two = lambda text: "keep"
     review.main()
     assert json.loads(settled.REVIEW.read_text())["read"] == 41
     monkeypatch.setattr(review, "review", None)
