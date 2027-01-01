@@ -1,5 +1,5 @@
 {
-  "checked": "2027-01-01T01:45:55+00:00",
+  "checked": "2027-01-01T02:45:37+00:00",
   "ok": true,
   "capacityComparison": {
     "through": "2026-12-31",
@@ -35,12 +35,12 @@
     "through": "2026-12-31",
     "prior": 162,
     "current": 205,
-    "checked": "2027-01-01T01:45:55+00:00",
+    "checked": "2027-01-01T02:45:37+00:00",
     "day": {
-      "total": 53,
-      "inbound": 40,
+      "total": 52,
+      "inbound": 39,
       "outbound": 13,
-      "to": "2027-01-01T01:31:24+00:00"
+      "to": "2027-01-01T02:31:17+00:00"
     }
   },
   "oilOut": {
@@ -242,8 +242,8 @@
   ],
   "strategy": {
     "version": 1,
-    "updated": "2027-01-01T01:30:56Z",
-    "built": "2027-01-01T01:46:04.685161+00:00",
+    "updated": "2027-01-01T02:31:00Z",
+    "built": "2027-01-01T02:45:42.329316+00:00",
     "fresh": true,
     "partial": true,
     "profiles": {
@@ -384,7 +384,7 @@
             "question": "Could water diplomacy affect regional backing?",
             "watch": "Look for changes in documented agreements.",
             "incoming": false,
-            "leads": 8
+            "leads": 9
           }
         ],
         "posts": []
@@ -415,13 +415,13 @@
             "name": "Regional competition",
             "idea": "Nile disputes and port access may shape external involvement.",
             "test": "Look for documented shifts in support after regional agreements. Timing alone is weak evidence.",
-            "leads": 9
+            "leads": 10
           },
           {
             "name": "Domestic dynamics",
             "idea": "Local alliances and resources could explain changes in fighting.",
             "test": "Compare changes in territorial control with local deals and external support.",
-            "leads": 2
+            "leads": 3
           }
         ],
         "links": [
