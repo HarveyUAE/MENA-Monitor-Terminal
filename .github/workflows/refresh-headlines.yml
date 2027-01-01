@@ -13,9 +13,11 @@ on:
       - scripts/source_recovery.py
       - scripts/claims.py
       - scripts/competing_claims.py
+      - scripts/death_tolls.py
       - scripts/digest_quality.py
       - scripts/key_events.py
       - scripts/maritime_incidents.py
+      - scripts/same_event.py
       - scripts/incident_sites.py
       - scripts/news_evidence.py
       - scripts/story_changes.py

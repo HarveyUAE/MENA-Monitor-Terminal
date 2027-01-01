@@ -472,7 +472,7 @@ def compact_index(doc):
                                      "primaryRecords", "arabicCount", "regionalLinks") if event.get(k) not in (None, "", [])}
         proof = event.get("evidence") or {}
         if proof:
-            row["evidence"] = {k: proof[k] for k in ("label", "status", "independentCount", "official", "partisanOnly", "provenance", "unverifiedFigures", "speaker",
+            row["evidence"] = {k: proof[k] for k in ("label", "status", "independentCount", "official", "partisanOnly", "provenance", "unverifiedFigures", "tolls", "speaker",
                                                       "contestChecked", "contest", "amendment", "withheld")
                                if k in proof}
         rows.append(row)

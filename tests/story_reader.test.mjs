@@ -310,3 +310,10 @@ test("official correction requires the actual numbered notice and its own curren
   lead.url = event.timeline[0].url = "https://www.ukmto.org.example.com/fake";
   assert.equal(resolve(feed,event,lead),null);
 });
+
+test("reports that disagree on the dead are named with their counts, and nothing shows when they agree", () => {
+  const tolls = [{ deaths: 35, by: ["Radio Dabanga"] }, { deaths: 30, about: "more than", by: ["Reuters", "Al Jazeera English", "<b>x</b>"], more: 2 }];
+  assert.equal(SR.tollsHtml({ tolls }, h),
+    '<p class="rd-why-line">Reported deaths: <strong>35</strong> (Radio Dabanga); <strong>more than 30</strong> (Reuters, Al Jazeera English, &lt;b&gt;x&lt;/b&gt; and 2 other outlets).</p>');
+  for (const evidence of [null, {}, { tolls: tolls.slice(0, 1) }, { tolls: [tolls[0], { deaths: "30", by: ["Reuters"] }] }]) assert.equal(SR.tollsHtml(evidence, h), "");
+});

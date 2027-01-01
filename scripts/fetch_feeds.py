@@ -20,8 +20,10 @@ from incident_sites import incident_site, site_conflict
 from atomic_io import write_json  # noqa: E402
 from developments import STAGE_RANK, TITLES, coverage, recognise  # noqa: E402
 import claims  # noqa: E402
+import death_tolls  # noqa: E402
 import key_events  # noqa: E402
 import news_index  # noqa: E402
+import same_event  # noqa: E402
 import source_recovery as recovery  # noqa: E402
 from theatre_merge import retire  # noqa: E402
 from safe_http import (MAX_BODY_BYTES, MAX_DECOMPRESSED_BYTES, FetchError, SafeRedirect, UnsafeURL,  # noqa: E402,F401
@@ -2971,15 +2973,6 @@ def compatible_incidents(left, right):
     return True
 
 
-def _idf_table(items):
-    df = {}
-    for x in items:
-        for tkn in x["_toks"]:
-            df[tkn] = df.get(tkn, 0) + 1
-    n = max(len(items), 1)
-    return {tkn: math.log(1 + n / c) for tkn, c in df.items()}
-
-
 EVENT_SYNONYMS = {
     "vows": "vow", "vowed": "vow",
     "promise": "vow", "promises": "vow", "promised": "vow",
@@ -3003,263 +2996,60 @@ def event_tokens(title):
     return tokens
 
 
+def edition_of(rows):
+    """The reports as ``same_event`` compares them."""
+    return same_event.Edition([same_event.Report(x, title_tokens, event_tokens(x.get("title") or ""), (x.get("_ts") or to_utc(x["t"])).timestamp() / 3600)
+                               for x in rows])
+
+
 def cluster_events(items, window_hours=30):
-    """Assign eventKey to every item. Starts from the existing story groups and merges stories that report the
-    same event in different words: IDF-weighted token overlap, within a time window, in the same theatre or country.
-    A second pass joins clusters that the first pass split only because of the order it met the reports in."""
-    kinetic = re.compile(r"\b" + KINETIC + r"\b", re.I)
+    """Assign eventKey to every item: one key for the reports of one event, however they word it (``same_event``).
+
+    Reports that the collector can already tell apart never share a key: another place, target, outcome or ship notice. Reports of one
+    tracked decision (a vote, a rate) start as one story, and plain reports of its outcome from the same country may join it."""
     for x in items:
         x["_toks"] = event_tokens(x.get("title", ""))
         x["_ts"] = to_utc(x.get("t")) or datetime.now(timezone.utc)
-        x["_kin"] = bool(kinetic.search(x.get("title", "")))
-    idf = _idf_table(items)
-    masses = {x["_toks"]: sum(map(idf.__getitem__, x["_toks"])) for x in items}
-    places = {t for t in idf if GULF_TARGET.fullmatch(t) or CITY_ANCHOR.fullmatch(t)}
-
-    max_gap = timedelta(hours=window_hours)
-
-    def similarity(x, m, strict=False):
-        """How strongly two reports read as one event, or 0.0 when they don't. Strict ignores the actor-and-place
-        bridges, which suit single reports but would let two neighbouring stories about one actor fuse."""
-        if abs(m["_ts"] - x["_ts"]) > max_gap:
-            return 0.0
-        shared = x["_toks"] & m["_toks"]
-        if len(shared) < 2:
-            return 0.0
-        distinctive = shared - GENERIC_TOKENS
-        if len(distinctive) < (2 if strict else 1):
-            return 0.0
-        overlap = sum(map(idf.__getitem__, shared))
-        sim = overlap / (masses[x["_toks"]] + masses[m["_toks"]] - overlap)
-        crew_match = ("crew" in shared and "struck" in shared and len(shared) >= 5
-                      and any(word.startswith("crew-count-") for word in shared)
-                      and bool(set(x.get("countries") or []) & set(m.get("countries") or [])))
-        if (not crew_match and sim < (0.24 if strict else 0.18)) or conflict(x["title"], m["title"]) or not compatible_incidents(x["_toks"], m["_toks"]):
-            return 0.0
-        if crew_match:
-            return max(0.3, sim)
-        same_actor = set(x.get("entities") or []) & set(m.get("entities") or [])
-        same_place = set(x.get("countries") or []) & set(m.get("countries") or [])
-        # The same actor acting in the same country in the same window is one development told in
-        # different words ("Saudi air defences down Houthi drones over Riyadh" and "Coalition intercepts
-        # two Houthi drones launched at Riyadh"), even across theatres.
-        shared_place = not places.isdisjoint(shared)
-        kinetic_bridge = not strict and bool(x["_kin"] and m["_kin"] and same_place and (same_actor or shared_place))
-        topic_bridge = not strict and bool(same_actor and same_place and x.get("tag") and x.get("tag") == m.get("tag"))
-        # A gazetteer match bridges transliterations such as Hizbollah and Hezbollah
-        # only when the headline also shares several distinctive event terms.
-        threshold = 0.24 if same_actor and len(distinctive) >= 3 else 0.3
-        if x["_kin"] or m["_kin"]:
-            # Place, actor and generic action alone can span many different incidents.
-            detail = set(distinctive) - INCIDENT_COMMON
-            if not detail or (len(detail) < 2 and sim < 0.32 and not shared_place):
-                return 0.0
-        if kinetic_bridge:
-            threshold = min(threshold, 0.18)
-        elif topic_bridge:
-            threshold = min(threshold, 0.2)
-        if sim >= threshold and len(distinctive) >= (1 if kinetic_bridge else 2):
-            return sim
-        return 0.0
-
     from strategic_analysis import partition
     for item in items:
         item.pop("bulletinKey", None)
         item.pop("bulletinCredit", None)
     items, bulletins = partition(items)
-    clusters, by_story = [], {}
-    postings = {}
-    for x in sorted(items, key=grade_rank):
-        sid = x.get("story")
-        profile = x.get("development")
-        identity = (profile["type"], profile["subject"]) if profile else None
-        cl = by_story.get(sid) if sid and not profile else None
-        if cl and any(conflict(x["title"], m["title"]) for m in cl["members"]):
-            cl = None
-        if profile:
-            cl = next((c for c in clusters if c["identity"] == identity
-                       and all(abs((m["_ts"] - x["_ts"]).total_seconds()) <= window_hours * 3600
-                               and not location_conflict(x["title"], m["title"])
-                               and not site_conflict(x["title"], m["title"])
-                               and not leader_conflict(x["title"], m["title"])
-                               for m in c["members"])), None)
-        if not profile and cl is None and len(x["_toks"]) >= 3:
-            best, best_sim = None, 0.0
-            # A viable match must share at least two words. Bit masks index the clusters
-            # containing each term and preserve the original deterministic tie order.
-            seen = candidates = 0
-            for token in x["_toks"]:
-                mask = postings.get(token, 0)
-                candidates |= seen & mask
-                seen |= mask
-            while candidates:
-                bit = candidates & -candidates
-                candidates ^= bit
-                c = clusters[bit.bit_length() - 1]
-                if c["identity"] or not compatible_incidents(x["_toks"], c["toks"]):
-                    continue
-                if x.get("theatre") != c["theatre"] and not (set(x.get("countries") or []) & c["countries"]):
-                    continue
-                for m in c["members"]:
-                    sim = similarity(x, m)
-                    if sim > best_sim and not any(conflict(x["title"], other["title"]) for other in c["members"]):
-                        best, best_sim = c, sim
-            cl = best
-        if cl is None:
-            cl = {"members": [], "toks": set(), "theatre": x.get("theatre"), "countries": set(), "identity": identity}
-            cl["_bit"] = 1 << len(clusters)
-            clusters.append(cl)
-        for token in x["_toks"] - cl["toks"]:
-            postings[token] = postings.get(token, 0) | cl["_bit"]
-        cl["members"].append(x)
-        cl["toks"] |= x["_toks"]
-        cl["countries"] |= set(x.get("countries") or [])
-        if sid and not profile:
-            by_story[sid] = cl
-    for c in clusters:
-        del c["_bit"]
-    clusters = _join_split_clusters(clusters, similarity) + bulletins
+    rows = sorted(items, key=lambda m: (m["_ts"], m.get("url", "")))
+    decided = [(profile["type"], profile["subject"]) if (profile := x.get("development")) else None for x in rows]
+    tracked = []
+    for n in sorted((n for n, identity in enumerate(decided) if identity), key=lambda n: grade_rank(rows[n])):
+        x = rows[n]
+        story = next((group for group in tracked if decided[group[0]] == decided[n] and all(
+            abs((rows[m]["_ts"] - x["_ts"]).total_seconds()) <= window_hours * 3600
+            and not location_conflict(x["title"], rows[m]["title"]) and not site_conflict(x["title"], rows[m]["title"])
+            and not leader_conflict(x["title"], rows[m]["title"]) for m in group)), None)
+        if story:
+            story.append(n)
+        else:
+            tracked.append([n])
+
+    def identity_of(story):
+        return next((decided[n] for n in story if decided[n]), None)
+
+    def apart(left, right):
+        ours, theirs = identity_of(left), identity_of(right)
+        if ours and theirs and ours != theirs:
+            return True
+        if bool(ours) != bool(theirs):
+            subject, plain = (ours, right) if ours else (theirs, left)
+            if not any(subject[1] in (rows[n].get("countries") or []) for n in plain):
+                return True
+        return any(conflict(rows[i]["title"], rows[j]["title"]) or not compatible_incidents(rows[i]["_toks"], rows[j]["_toks"])
+                   for i in left for j in right)
+
+    clusters = [{"members": [rows[n] for n in story], "identity": identity_of(story)}
+                for story in same_event.groups(edition_of(rows), apart, tracked)] + bulletins
     for c in clusters:
         first = min(c["members"], key=lambda m: (m["_ts"], m.get("url", "")))
         key = hashlib.sha1(canonical_url(first.get("url", "")).encode()).hexdigest()[:10]
         for m in c["members"]:
             m["eventKey"] = key
-    return clusters
-
-
-SPLIT_JOIN_SHARE = 0.25  # share of a smaller cluster's reports that must match the larger cluster
-
-
-def _join_split_clusters(clusters, similarity):
-    """Join clusters that report one event. The first pass is greedy, so the same story can open two clusters when
-    its later wording arrives first, and a vote tracked as a development never takes in plain reports of its outcome
-    ("Parliament approves Eisenkot's government" and "Eisenkot replaces Netanyahu as prime minister"). Two clusters
-    join when a quarter of either one's multi-word reports match the other, they share a country, and
-    neither is a different tracked development. A one-off roundup that names two stories can't bridge them."""
-    def compatible(a, b):
-        if a["identity"] and b["identity"]:
-            return a["identity"] == b["identity"]
-        tracked = a["identity"] or b["identity"]
-        other = b if tracked is a["identity"] else a
-        return not tracked or tracked[1] in other["countries"]
-
-    # Strict comparison is symmetric. Build a mask of rows that can match a given
-    # report once per snapshot instead of testing every row of a large cluster.
-    strict_index = {}
-    bit_for = {}
-    articles = []
-    for group in clusters:
-        for row in group["members"]:
-            bit = 1 << len(articles)
-            articles.append(row)
-            bit_for[id(row)] = bit
-            for word in row["_toks"] - GENERIC_TOKENS:
-                strict_index[word] = strict_index.get(word, 0) | bit
-    masks = {id(c): sum(bit_for[id(r)] for r in c["members"]) for c in clusters}
-    possible = {}
-
-    def matches(x, a):
-        key = id(x)
-        if key not in possible:
-            seen = mask = 0
-            for word in x["_toks"] - GENERIC_TOKENS:
-                posting = strict_index[word]
-                mask |= seen & posting
-                seen |= posting
-            possible[key] = mask
-        mask = possible[key] & masks[id(a)]
-        while mask:
-            bit = mask & -mask
-            if similarity(x, articles[bit.bit_length() - 1], strict=True):
-                return True
-            mask ^= bit
-        return False
-
-    def covers(a, b):
-        """Whether enough of b's multi-word reports match a report in a."""
-        probes = [x for x in b["members"] if len(x["_toks"]) >= 3]
-        need = max(1, math.ceil(SPLIT_JOIN_SHARE * len(probes)), min(2, len(probes)))
-        for i, x in enumerate(probes):
-            if len(probes) - i < need:
-                break
-            if matches(x, a):
-                need -= 1
-                if not need:
-                    return True
-        return False
-
-    def same_incident(a, b):
-        # Short titles can omit the location described by a longer report in their group.
-        # Never merge on a number alone, or treat matching totals as verification.
-        if a["identity"] or b["identity"]:
-            return False
-        shared = a["toks"] & b["toks"]
-        if facilities.isdisjoint(shared):
-            return False
-        for x in a["members"]:
-            count = casualty_count(x["title"])
-            if count < 10 or not x.get("entities"):
-                continue
-            for y in b["members"]:
-                if (abs((x["_ts"] - y["_ts"]).total_seconds()) <= 12 * 3600
-                        and x.get("theatre") == y.get("theatre")
-                        and set(x["entities"]).intersection(y.get("entities") or [])
-                        and set(x.get("countries") or []).intersection(y.get("countries") or [])
-                        and len(x["_toks"] & y["_toks"]) >= 3
-                        and count == casualty_count(y["title"])):
-                    return True
-        return False
-
-    # Only pairs sharing two distinctive terms can satisfy strict similarity.
-    # The incident exception also admits a shared facility. Recheck affected pairs
-    # after a pass that changed group membership, without revisiting unchanged pairs.
-    facilities = frozenset().union(*INCIDENT_FACETS[1])
-    changed = None
-    while changed is None or changed:
-        clusters.sort(key=lambda c: -len(c["members"]))
-        live = (1 << len(clusters)) - 1
-        targets = [0] * len(clusters)
-        if changed is None:
-            postings = {}
-            for i, group in enumerate(clusters):
-                for token in group["toks"] - GENERIC_TOKENS:
-                    postings[token] = postings.get(token, 0) | (1 << i)
-            for i, big in enumerate(clusters):
-                seen = 0
-                for token in big["toks"] - GENERIC_TOKENS:
-                    mask = postings[token]
-                    targets[i] |= mask if token in facilities else seen & mask
-                    seen |= mask
-        else:
-            # Only a cluster grown in the preceding pass can create a new match.
-            dirty = sum(1 << i for i,c in enumerate(clusters) if id(c) in changed)
-            targets = [live if dirty & (1 << i) else dirty for i in range(len(clusters))]
-        changed = set()
-        for i, big in enumerate(clusters):
-            if not (live & (1 << i)):
-                continue
-            candidates = targets[i] & live & ~((1 << (i+1)) - 1)
-            while candidates:
-                bit = candidates & -candidates
-                candidates ^= bit
-                small = clusters[bit.bit_length() - 1]
-                if len(big["toks"] & small["toks"]) < 2:
-                    continue
-                if not (big["countries"] & small["countries"]) or not compatible(big, small):
-                    continue
-                if (compatible_incidents(big["toks"], small["toks"])
-                        and (covers(big, small) or covers(small, big) or same_incident(big, small))
-                        and not any(conflict(x["title"], y["title"]) for x in big["members"] for y in small["members"])):
-                    masks[id(big)] |= masks[id(small)]
-                    big["members"] += small["members"]
-                    big["toks"] |= small["toks"]
-                    big["countries"] |= small["countries"]
-                    big["identity"] = big["identity"] or small["identity"]
-                    live ^= bit
-                    changed.add(id(big))
-                    break
-        if changed:
-            clusters = [c for pos,c in enumerate(clusters) if live & (1 << pos)]
     return clusters
 
 
@@ -3308,18 +3098,29 @@ LIVE_PAGE_TITLE = re.compile(r"^[^:]{3,40}\b(?:latest|live)\s*:|\b(?:latest|live
 FRESH_LEAD_SIZE, FRESH_LEAD_HOURS = 6, 8
 
 
-def lead_report(members):
-    """The report whose headline stands for the story, with the latest toll when a later report of the same standing gives it in the
-    same words: "Saudi airstrike kills 37 in Mocha" after "Saudi airstrike kills 28 in Mocha"."""
-    lead = best_report(members)
-    deaths = lambda m: claims.stated_counts(m.get("title", "")).get("deaths", 0)
-    words = lambda m: re.sub(r"\d[\d,.]*", "#", m.get("title", "")).casefold().split()
-    if not deaths(lead):
-        return lead
-    sided = lambda m: m.get("label") in {"state", "partisan"}
-    later = [m for m in members if m["_ts"] > lead["_ts"] and deaths(m) > deaths(lead) and words(m) == words(lead)
-             and grade_rank(m)[0] <= grade_rank(lead)[0] and sided(m) <= sided(lead)]
-    return max(later, key=lambda m: m["_ts"], default=lead)
+def toll_standing(row):
+    """How far a report's count can be relied on, lower is better: its grade, then an independent outlet before a state or partisan one."""
+    return grade_rank(row)[0], row.get("label") in {"state", "partisan"}
+
+
+def newsrooms(rows):
+    return len(independent_sources([row for row in rows if independent_report(row)]))
+
+
+def lead_report(members, first=None):
+    """The report whose headline stands for the story (``best_report``), or the one with its newest toll: "18 killed in strike on Taiz"
+    after "11 killed in market strike"."""
+    first = first or best_report(members)
+    return death_tolls.newest(first, members, toll_standing, newsrooms,
+                              lambda row: headline_kind(row) <= headline_kind(first) and not ANALYSIS_TITLE.search(row.get("title", "")))
+
+
+def headline_kind(row):
+    """2: a round-up or live page. 1: a reaction ("Arab Parliament condemns..."). 0: the event itself."""
+    title = row.get("title", "")
+    if ROUNDUP_TITLE.search(title) or LIVE_PAGE_TITLE.search(title):
+        return 2
+    return int(bool(STATEMENT_ONLY.search(title) or claims.reacts(title)))
 
 
 def best_report(members):
@@ -3328,18 +3129,16 @@ def best_report(members):
     A long-running story is led from its latest hours, by the headline most of that reporting agrees with. In every story, a
     headline whose own claim no other newsroom reports gives way to one that several do (``shared_claim``)."""
     title = lambda m: m.get("title", "")
-    # 2: a round-up or live page. 1: a reaction ("Arab Parliament condemns..."). 0: the event itself.
-    plain = lambda m: 2 if ROUNDUP_TITLE.search(title(m)) or LIVE_PAGE_TITLE.search(title(m)) else int(bool(STATEMENT_ONLY.search(title(m)) or claims.reacts(title(m))))
     text = lambda m: not str(m.get("summary") or m.get("snippet") or "").strip()
     rank = lambda m: (grade_rank(m)[0], m.get("label") in {"state", "partisan"}, grade_rank(m)[1:], text(m), m["_ts"])
-    first = min(members, key=lambda m: (plain(m), *rank(m)))
+    first = min(members, key=lambda m: (headline_kind(m), *rank(m)))
     newest = max(m["_ts"] for m in members)
-    peers = lambda lead, rows: [m for m in rows if plain(m) <= plain(lead) and grade_rank(m)[0] == grade_rank(lead)[0]]
+    peers = lambda lead, rows: [m for m in rows if headline_kind(m) <= headline_kind(lead) and grade_rank(m)[0] == grade_rank(lead)[0]]
     if len(members) < FRESH_LEAD_SIZE or newest - first["_ts"] <= timedelta(hours=FRESH_LEAD_HOURS):
         return shared_claim(first, peers(first, members), members, rank)
     grade = grade_rank(first)[0]
     recent = [m for m in members if newest - m["_ts"] <= timedelta(hours=FRESH_LEAD_HOURS)]
-    pool = [m for m in recent if not plain(m) and grade_rank(m)[0] == grade]
+    pool = [m for m in recent if not headline_kind(m) and grade_rank(m)[0] == grade]
     if len(recent) < 3 or not pool:
         return shared_claim(first, peers(first, members), members, rank)
     pool = [m for m in pool if m.get("label") not in {"state", "partisan"}] or pool
@@ -3376,15 +3175,20 @@ def independent_report(row):
     return news_index.newsroom_eligible(row)
 
 
-def mark_roles(lead, members):
+def earlier_tolls(lead, members):
+    """The reports that told this event with a toll since replaced. They still stand behind the event, not behind its new number."""
+    return [row for n, rows in death_tolls.told(lead, members).items() if n != death_tolls.deaths(lead.get("title")) for row in rows]
+
+
+def mark_roles(lead, members, earlier=()):
     """Mark each report that does not carry the lead's claim: claimRole "reacts" or "related". Returns the ones that carry it.
-    Reports of one tracked decision (a vote, a rate) carry it whatever their wording."""
-    tracked = lead.get("development")
+    Reports of one tracked decision (a vote, a rate) carry it whatever their wording, and so do those of the same event's ``earlier`` toll."""
+    tracked, earlier = lead.get("development"), {id(row) for row in earlier}
     same = lambda m: tracked and (m.get("development") or {}).get("stage") == tracked["stage"]
     carrying = []
     for m in members:
         m.pop("claimRole", None)
-        found = "carries" if m is lead or same(m) else claims.role(lead.get("title", ""), m.get("title", ""))
+        found = "carries" if m is lead or same(m) or id(m) in earlier else claims.role(lead.get("title", ""), m.get("title", ""))
         if found == "carries":
             carrying.append(m)
         else:
@@ -3465,7 +3269,9 @@ def build_events(clusters, now, limit=MAX_EVENTS, candidates=(), previous_items=
     for c in clusters:
         members = sorted(c["members"], key=lambda m: m["_ts"])
         eligible_leads = [m for m in members if digest_eligible(m)]
-        lead = lead_report(eligible_leads or members)
+        first = best_report(eligible_leads or members)
+        # A disputed report keeps its headline: a newer toll does not settle whether the strike happened.
+        lead = first if first.get("url") in contests else lead_report(eligible_leads or members, first)
         profile = None
         if c["identity"]:
             # A weakly sourced claim cannot replace credible live coverage on Today.
@@ -3481,7 +3287,7 @@ def build_events(clusters, now, limit=MAX_EVENTS, candidates=(), previous_items=
                 lead = tracked
             profile = lead.get("development")
         # Every report stays in the story, but only those that carry its headline's claim can corroborate it.
-        carrying = mark_roles(lead, members)
+        carrying = mark_roles(lead, members, () if lead is first else earlier_tolls(lead, members))
         contest = contests.get(lead.get("url"))
         # A paraphrase outside the templates may win the lead. Do not
         # use a known disputed report to certify that new headline.
@@ -3647,6 +3453,8 @@ def build_events(clusters, now, limit=MAX_EVENTS, candidates=(), previous_items=
             if evidence["status"] == "confirmed" and (len(independent) < 2 or not eligible_leads
                     or lead.get("label") in {"state", "partisan", "analysis"}):
                 evidence["status"] = "reported"
+        if counts := death_tolls.others(lead, members, toll_standing, newsrooms):
+            evidence["tolls"] = counts
         evidence["contestChecked"] = True
         if contest:
             evidence.update(status="disputed", contest=contest, confirmers=[])
@@ -3708,7 +3516,6 @@ def enrich(items, now, gaz=None, previous_items=(), dates=None):
     for x in items:
         x.pop("_toks", None)
         x.pop("_ts", None)
-        x.pop("_kin", None)
     return events
 
 
