@@ -10,7 +10,7 @@ on:
   workflow_run:
     workflows: [Refresh headlines, Refresh commodities, Refresh open sources, Refresh research publications, Refresh live TV channels,
       Refresh geoeconomic calendar, Refresh official records, Open-model drafts, Deep daily brief, Data staleness check, News comparison,
-      Shadow theatre levels and scenario review]
+      Shadow theatre levels and scenario review, Owner alerts]
     types: [completed]
   workflow_dispatch:
     inputs:

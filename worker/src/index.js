@@ -63,6 +63,12 @@ const UPSTREAM_MS = 12000;
 // the account. Running out would also stop the news collector and the Ask AI count.
 const SEARCH_LIMITS = {perMinute: 10, perDay: 60, rowsPerDay: 2000000}; // the first two are per visitor
 
+// A drill of the backup schedule, set when the worker is deployed: until PAUSE_UNTIL it starts no refresh job, and /health
+// reports it down to anything but a page. Readers keep everything, and it ends by itself. A time more than an hour away is a
+// mistake and is ignored.
+const DRILL_MS = 3600000;
+const paused = (env, now = Date.now()) => { const left = Date.parse(env.PAUSE_UNTIL || "") - now; return left > 0 && left <= DRILL_MS; };
+
 export default {
   async fetch(request, env, ctx) {
     const origin = env.ALLOWED_ORIGIN || "https://harveyuae.github.io";
@@ -82,6 +88,7 @@ export default {
     const path = url.pathname.replace(/\/+$/, "") || "/";
     try {
       if (path === "/health") {
+        if (paused(env) && !reqOrigin) return json({ok: false, paused: true, until: env.PAUSE_UNTIL, revision: env.BUILD_REVISION}, cors, 0, 503);
         const news = env.NEWS_WIRE && await newsHealth(env).catch(() => ({status: "unavailable"}));
         const {dispatch, ...newsStatus} = news || {};
         // Today's question count against the cap, so a drained allowance is visible before readers report it.
@@ -132,7 +139,7 @@ export default {
 
   async scheduled(event, env, ctx) {
     const at = new Date(event.scheduledTime);
-    if (at.getUTCMinutes() % 15 === 0) ctx.waitUntil(dispatchRefresh(env, at));
+    if (at.getUTCMinutes() % 15 === 0 && !paused(env, event.scheduledTime)) ctx.waitUntil(dispatchRefresh(env, at));
     if (env.NEWS_WIRE) {
       ctx.waitUntil(sharedWire(env, true));
       ctx.waitUntil(refreshAircraft(env, ctx));

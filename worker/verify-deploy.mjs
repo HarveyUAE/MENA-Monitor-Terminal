@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import {setTimeout as sleep} from "node:timers/promises";
 
-const {WORKER_URL, BUILD_REVISION} = process.env;
+const {WORKER_URL, BUILD_REVISION, PAUSE_UNTIL} = process.env;
 const SITE_ORIGIN = "https://harveyuae.github.io";
 
 assert.ok(WORKER_URL, "WORKER_URL is required");
@@ -17,11 +17,23 @@ async function get(path) {
   return result.json();
 }
 
+async function verifyDrill() {
+  const result = await fetch(new URL("/health", WORKER_URL), {signal: AbortSignal.timeout(12000)});   // no Origin: as the checks ask
+  const health = await result.json();
+  assert.equal(result.status, 503, "/health during a drill");
+  assert.deepEqual([health.paused, health.until, health.revision], [true, PAUSE_UNTIL, BUILD_REVISION]);
+  await get("/health");   // pages are answered as ever
+  await get("/wire");   // and readers keep the headlines
+  console.log(`Paused until ${PAUSE_UNTIL}. It ends by itself then.`);
+}
+
 async function verify() {
   const health = await get("/health");
   assert.equal(health.ok, true, "Worker health");
   assert.equal(health.revision, BUILD_REVISION, "Live Worker revision");
   assert.equal(health.wire, true, "Worker advertises the live wire");
+  const plain = await fetch(new URL("/health", WORKER_URL), {signal: AbortSignal.timeout(12000)});
+  assert.equal(plain.status, 200, "no test of the backup is left running");
 
   const wire = await get("/wire");
   assert.equal(health.wireMode, "shared");
@@ -42,7 +54,7 @@ async function verify() {
 
 for (let attempt = 1; attempt <= 5; attempt++) {
   try {
-    await verify();
+    await (Date.parse(PAUSE_UNTIL) > Date.now() ? verifyDrill() : verify());
     break;
   } catch (error) {
     if (attempt === 5) throw error;

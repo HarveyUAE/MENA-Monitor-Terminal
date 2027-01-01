@@ -8,7 +8,7 @@ Answer yes or no for each story in the last columns, in any spreadsheet:
   label_right      the site's source label fits who reported it
   grouping_right   every grouped report is about the same event
 A story is right when all three are. The check passes when 50 stories are marked, at least 90% are right and no story shown
-at severity 5 has the wrong severity.
+at severity 5 has the wrong severity. docs/ACCURACY-CHECK.md explains the answers to someone who does not know the site.
 """
 import argparse
 import csv
@@ -21,7 +21,7 @@ STORIES = 50
 RIGHT = 90  # per cent
 CHECKS = ("severity_right", "label_right", "grouping_right")
 SITE = "https://harveyuae.github.io/MENA-Monitor-Terminal/#wires/story/"
-COLUMNS = ("story", "title", "severity", "evidence", "outlets", "link", *CHECKS, "notes")
+COLUMNS = ("story", "title", "severity", "evidence", "outlets", "reports", "link", *CHECKS, "notes")
 
 
 def cell(value):
@@ -30,10 +30,18 @@ def cell(value):
     return "'" + text if text[:1] in "=+-@" else text
 
 
+def grouped(rows):
+    """Every report in the story, one to a line, so that the grouping can be judged without opening each page."""
+    return "\n".join(cell(f"{row.get('source')}: {row.get('title')}") for row in rows)
+
+
 def sample(feeds, limit=STORIES):
     """The highest-ranked stories, each once. With several snapshots, give the newest first."""
     rows, seen = [], set()
     for feed in feeds:
+        reports = {}
+        for item in feed.get("items", []):   # an event's own list stops at 20
+            reports.setdefault(item.get("eventKey"), []).append(item)
         for event in sorted(feed.get("events", []), key=lambda e: e.get("score", 0), reverse=True):
             story = event.get("eventId") or event.get("key")
             if not story or story in seen:
@@ -41,7 +49,8 @@ def sample(feeds, limit=STORIES):
             seen.add(story)
             rows.append({"story": cell(story), "title": cell(event.get("title")), "severity": event.get("severity"),
                          "evidence": cell((event.get("evidence") or {}).get("label")),
-                         "outlets": cell(", ".join(event.get("sources", []))), "link": SITE + str(story)})
+                         "outlets": cell(", ".join(event.get("sources", []))), "reports": grouped(reports.get(event.get("key"), [])),
+                         "link": SITE + str(story)})
             if len(rows) == limit:
                 return rows
     return rows

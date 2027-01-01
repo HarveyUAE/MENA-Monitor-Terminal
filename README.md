@@ -288,9 +288,13 @@ The scheduled headlines refresh accepts explicit desk records in `data/evidence-
 
 Use `python scripts/claim_review_packet.py data/feed.json --retrieve` to prepare work for the highest-ranked missing stories and pull registered structured evidence. The registered U.S. House roll-call adapter records the chamber vote, time, totals and content hash. It does not infer enactment or implementation. Other publisher pages remain link-only unless the available source and reuse permissions support more. The feed collects no full articles. With a configured provider, `--model-review` runs up to five proposals through separately prompted source checks and leaves every result awaiting a desk decision. Its output is for editorial work outside the public data directory.
 
+### Alerts by email for the owner
+
+The alert rules on the site run only in an open page. After each headlines run, `scripts/owner_alerts.py` compares the published data with the last run and adds a comment to the issue "MENA Monitor alerts", which is assigned to the repository's owner, so GitHub emails it. It reports a theatre or country level that rises to 4 or 5, a strait whose status changes and a shared alert rule that is crossed. Close the issue to stop the emails and reopen it to start them again; renaming or deleting it starts a new one. Readers' addresses are neither asked for nor stored.
+
 ### Accuracy check before a release
 
-Nobody reviews the analysis before it is published, so a person marks a sample instead. `python3 scripts/accuracy_check.py sample data/feed.json > check.csv` lists the 50 leading stories. Open it in a spreadsheet and answer yes or no for each: is the severity right, does the source label fit, and are the grouped reports about one event? Then run `python3 scripts/accuracy_check.py score check.csv`. It passes when all 50 are marked, at least 90% are right on all three, and no story shown at severity 5 has the wrong severity.
+Nobody reviews the analysis before it is published, so a person marks a sample instead. `python3 scripts/accuracy_check.py sample data/feed.json > check.csv` lists the 50 leading stories. Open it in a spreadsheet and answer yes or no for each: is the severity right, does the source label fit, and are the grouped reports about one event? [Marking 50 stories](docs/ACCURACY-CHECK.md) explains the answers to someone who does not know the site. Then run `python3 scripts/accuracy_check.py score check.csv`. It passes when all 50 are marked, at least 90% are right on all three, and no story shown at severity 5 has the wrong severity.
 
 ## Calling ChatGPT or Claude from GitHub
 
