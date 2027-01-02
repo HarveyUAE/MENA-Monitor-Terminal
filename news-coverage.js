@@ -76,6 +76,15 @@
     return parts.filter(Boolean).join(" · ");
   }
 
+  const valid = x => typeof x?.lang === "string" && Object.hasOwn(LANGS,x.lang)
+        && typeof x.source === "string" && x.source.trim();
+  function recentOriginals(feed, safeUrl, now) {
+    const regional = feed?.regional;
+    if (feed?.curatedOnly || feed?.coverage?.servedStale || !Array.isArray(regional?.items) || !Array.isArray(regional.health)) return [];
+    return regional.items.filter(x => valid(x) && safeUrl(x.url)
+        && typeof x.title === "string" && x.title.trim() && typeof x.place === "string" && x.place.trim()
+        && typeof x.t === "string" && Date.parse(x.t) >= now - 24*HOUR && Date.parse(x.t) <= now);
+  }
   function create(env, openWire) {
     const { $, esc, TM, topicLabel, getFeed, getClusters, eventTheatre, topicOf } = env;
     const dialog = $("newsCoverage"), pulse = $("newsPulse"), body = $("coverageBody");
@@ -138,7 +147,7 @@
           <td class="${ok(x)?"":"cov-warning"}">${x.error ? `<details><summary>${esc(statusLabel(x))}</summary>${esc(x.error)}</details>` : esc(statusLabel(x))}</td>
           <td data-label="Candidates">${ok(x)?esc(x.candidates ?? "–"):"–"}</td><td data-label="Excluded entries">${esc(excluded(x))}</td><td data-label="Last success · GST">${stamp(Date.parse(x.lastOk))}</td></tr>`).join("")}</tbody></table></div>`}`;
     }
-    function originals() {
+    function originals(requested) {
       const feed = getFeed();
       const regional = !feed?.curatedOnly && !feed?.coverage?.servedStale && feed?.regional;
       if (!Array.isArray(regional?.items) || !Array.isArray(regional.health)) {
@@ -148,12 +157,8 @@
       }
       language.hidden = false;
       const now = Date.now();
-      const valid = x => typeof x?.lang === "string" && Object.hasOwn(LANGS,x.lang)
-        && typeof x.source === "string" && x.source.trim();
-      const items = regional.items.filter(x => valid(x) && env.safeUrl(x.url)
-        && typeof x.title === "string" && x.title.trim() && typeof x.place === "string" && x.place.trim()
-        && typeof x.t === "string" && Date.parse(x.t) >= now - 24*HOUR && Date.parse(x.t) <= now);
-      const selected = language.value || "all";
+      const items = recentOriginals(feed, env.safeUrl, now);
+      const selected = requested || language.value || "all";
       const matches = (x, code=selected) => code === "all" || x.lang === code;
       language.innerHTML = Object.entries({all:"All languages", ...LANGS}).map(([code,name])=>
         `<option value="${code}">\u2066${name}\u2069 · ${items.filter(x=>matches(x,code)).length}</option>`).join("");
@@ -173,14 +178,14 @@
           <a class="original-search" href="${esc(search(x.place))}">Search English wire for ${esc(x.place)} →</a>
         </article>`).join("") : "<p>No qualifying headlines in the last 24 hours.</p>"}`;
     }
-    function show(next) {
+    function show(next, requested) {
       tab = next;
       for (const button of dialog.querySelectorAll("[data-coverage]")) button.setAttribute("aria-pressed",String(button.dataset.coverage===tab));
       period.hidden = tab !== "reports";
       query.hidden = tab !== "sources";
       language.hidden = tab !== "languages";
       if (tab === "reports") reports();
-      else if (tab === "languages") originals();
+      else if (tab === "languages") originals(requested);
       else sources();
       body.scrollTop = 0;
     }
@@ -207,7 +212,30 @@
       close();
       openWire(window.MenaNewsState.parseNewsRoute(a.hash).state);
     });
-    return { refresh };
+    function shortcuts(news) {
+      const feed = getFeed(), now = Date.now();
+      if (!feed || feed.curatedOnly || feed.coverage?.servedStale) return "";
+      const items = recentOriginals(feed, env.safeUrl, now);
+      const buttons = Object.keys(LANGS).map(code => {
+        const count = items.filter(x => x.lang === code).length;
+        return count ? `<button type="button" class="sc-act-btn" data-open-originals="${code}" aria-haspopup="dialog"><bdi>${LANGS[code]}</bdi> (${count})</button>` : "";
+      }).join(" ");
+      const latest = news.reduce((t,x) => {
+        const published = Date.parse(x.t);
+        return topicOf(x.tag) === "Humanitarian" && published <= now && published > t ? published : t;
+      }, 0);
+      const href = window.MenaNewsState.serialiseNewsRoute({tag:"Humanitarian",triage:"all"},{mode:"wire"});
+      const aid = latest ? `<li class="sl-more"><a class="news-link" href="${esc(href)}">Humanitarian wire · Latest ${stamp(latest)} GST →</a></li>` : "";
+      return (buttons.trim() ? `<li class="sl-more"><div>Original headlines · 24h ${buttons}</div></li>` : "") + aid;
+    }
+    function openOriginals(trigger) {
+      const code = trigger.dataset.openOriginals;
+      if (!Object.hasOwn(LANGS, code)) return;
+      asOf = Date.now();
+      show("languages", code);
+      env.showDeskDialog(dialog,$("coverageClose"),trigger);
+    }
+    return { refresh, shortcuts, openOriginals };
   }
-  return { measure, range, statusLabel, backupLabel, create };
+  return { recentOriginals, measure, range, statusLabel, backupLabel, create };
 });

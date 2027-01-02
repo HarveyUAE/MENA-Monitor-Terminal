@@ -127,3 +127,25 @@ test("Different ranked events never pool their reporting through headline overla
     assert.ok(all.every(c=>c.items.length===1));
   }
 });
+
+test("only recent, eligible, independently covered major events earn a bounded placement lift", () => {
+  const evidence = {status:"confirmed", provenance:true, contestChecked:true, partisanOnly:false, independentCount:12};
+  const score = (overrides = {}, changes = {}, label = "national") => S.placement(ev("Major regional development", "iran", 3,
+    {label, ranked:{digestEligible:true, severity:3, newFactAt:iso(1), evidence:{...evidence,...changes}, ...overrides}}), now, 5);
+  assert.ok(score() > 5 && score() < score({newFactAt:iso(0)}));
+  assert.equal(score({newFactAt:iso(0)},{independentCount:200}),7.5);
+  for (const r of [{digestEligible:false},{severity:2},{newFactAt:iso(-1)},{newFactAt:iso(3)},{newFactAt:null}])
+    assert.equal(score(r),5);
+  for (const e of [{independentCount:5},{independentCount:"20"},{status:"contested"},{partisanOnly:true},{provenance:false},{contestChecked:false}])
+    assert.equal(score({}, e),5);
+  assert.equal(score({}, {}, "aggregator"),5);
+});
+
+test("original language shortcuts use only current and usable reports", () => {
+  const { recentOriginals } = createRequire(import.meta.url)("./news-coverage.js");
+  const item = {lang:"ar",source:"Outlet",t:iso(1),place:"Egypt",title:"خبر",url:"https://example.org"};
+  const regional = {health:[],items:[item,...[{t:iso(-1)},{t:iso(25)},{lang:"xx"},{title:""},{url:"bad"}].map(x=>({...item,...x}))]};
+  const select = feed => recentOriginals({regional,...feed}, url => url === item.url, now);
+  assert.deepEqual(select({}),[item]);
+  for (const feed of [{curatedOnly:true},{coverage:{servedStale:true}},{regional:null}]) assert.deepEqual(select(feed),[]);
+});

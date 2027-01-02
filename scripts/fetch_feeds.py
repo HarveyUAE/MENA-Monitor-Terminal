@@ -535,9 +535,15 @@ def report_tag(title, desc):
         return "Humanitarian"
     if judicial_followup(title):
         return "Politics"
+    # Amounts and "West Bank" can outweigh the relief subject in a UN appeal.
+    tag = classify_scored(title, desc, TAGS, "Other")
+    if tag in {"Markets", "Politics", "Other"} and (
+            re.search(r"\b(?:UN|United Nations|OCHA|UNHCR|UNICEF|WFP)\b", title, re.I)
+            and re.search(r"\b(?:seeks?|needs?|requires?|appeals? for|requests?)\s+(?:US)?[$€£]?\s*[\d.,]+\s*(?:million|billion|bn|m)\s+in (?:humanitarian )?aid\b", title, re.I)
+            and not re.search(r"\b(?:military|defen[cs]e|weapons?|arms|bailout|IMF|central bank|loans?)\b", title, re.I)):
+        return "Humanitarian"
     # Commodity words can otherwise route food exports to crude markets
     # and air cargo to the maritime desk.
-    tag = classify_scored(title, desc, TAGS, "Other")
     if tag == "Shipping" and re.search(r"\bgas transit\b", title, re.I):
         return "Energy"
     # "Port blast" in Lebanese headlines is the 2020 Beirut explosion and its trial, not a maritime incident.
