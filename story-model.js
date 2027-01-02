@@ -81,7 +81,7 @@
       let text=null;
       // A gallery can be the only report or the only one left by a filter.
       // A related article's excerpt must not become its caption.
-      const gallery=/^(?:in (?:photos|pictures)|photo gallery)\s*[:|–—-]|[,|:–—-]\s*(?:in (?:photos|pictures)|photo gallery)\s*$/i.test(x.title);
+      const gallery=/^(?:(?:in )?(?:photos|pictures)|photo gallery)\s*[:|–—-]|(?:[,|:–—-]\s*|\(\s*|\[\s*)(?:(?:in )?(?:photos|pictures)|photo gallery)\s*[\])]?[\s.]*$/i.test(x.title);
       if(summary&&!ev?.partisanOnly&&!gallery){
         const matches=row=>{const claim=E.approvedNews(row);
           return claim&&(window.MenaWireClusters?.summaryMatches(x.title,claim.text,row.title)??true)};
