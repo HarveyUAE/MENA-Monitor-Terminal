@@ -1,5 +1,5 @@
 {
-  "checked": "2027-01-02T07:45:38+00:00",
+  "checked": "2027-01-02T07:50:01+00:00",
   "ok": true,
   "capacityComparison": {
     "through": "2027-01-01",
@@ -35,7 +35,7 @@
     "through": "2027-01-01",
     "prior": 164,
     "current": 155,
-    "checked": "2027-01-02T07:45:38+00:00",
+    "checked": "2027-01-02T07:50:01+00:00",
     "day": {
       "total": 23,
       "inbound": 7,
@@ -242,8 +242,8 @@
   ],
   "strategy": {
     "version": 1,
-    "updated": "2027-01-02T07:31:11Z",
-    "built": "2027-01-02T07:45:42.399420+00:00",
+    "updated": "2027-01-02T07:47:10Z",
+    "built": "2027-01-02T07:50:04.113544+00:00",
     "fresh": true,
     "partial": true,
     "profiles": {
@@ -294,7 +294,7 @@
             "question": "Could a breakdown in talks affect transit?",
             "watch": "Compare dated policy changes with departures.",
             "incoming": true,
-            "leads": 5
+            "leads": 6
           },
           {
             "to": "gulf",
@@ -328,7 +328,7 @@
             "name": "Pressure leads to talks",
             "idea": "Economic strain could encourage concessions.",
             "test": "Look for implemented commitments. Talks alone are insufficient.",
-            "leads": 6
+            "leads": 5
           },
           {
             "name": "Pressure hardens resistance",
@@ -340,7 +340,7 @@
             "name": "Prolonged attrition",
             "idea": "Both sides could absorb costs while keeping channels open.",
             "test": "Track persistent restrictions alongside diplomacy. A durable agreement would challenge this.",
-            "leads": 1
+            "leads": 2
           }
         ],
         "links": [
@@ -384,7 +384,7 @@
             "question": "Could water diplomacy affect regional backing?",
             "watch": "Look for changes in documented agreements.",
             "incoming": false,
-            "leads": 2
+            "leads": 3
           }
         ],
         "posts": []
@@ -415,7 +415,7 @@
             "name": "Regional competition",
             "idea": "Nile disputes and port access may shape external involvement.",
             "test": "Look for documented shifts in support after regional agreements. Timing alone is weak evidence.",
-            "leads": 3
+            "leads": 4
           },
           {
             "name": "Domestic dynamics",
