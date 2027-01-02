@@ -1,6 +1,174 @@
 {
- "generated": "2027-01-02T09:16:10Z",
+ "generated": "2027-01-02T09:31:11Z",
  "alerts": [
+  {
+   "key": "1f67a9dd45",
+   "eventId": "1f67a9dd45",
+   "title": "Qatar Announces Interception of Hostile Aerial Attacks",
+   "theatre": "gulf",
+   "tag": "Conflict",
+   "countries": [
+    "QA"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Yemen Online"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2027-01-02T09:34:24Z",
+   "updated": "2027-01-02T09:34:24Z",
+   "url": "https://yemenonline.info/gulf-news/15133"
+  },
+  {
+   "key": "070506a3fc",
+   "eventId": "070506a3fc",
+   "title": "QatarEnergy Suspends Port Operations After Iranian Threat",
+   "theatre": "iran",
+   "tag": "Shipping",
+   "countries": [
+    "IR",
+    "QA",
+    "IL",
+    "US"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Bloomberg",
+     "Doha News"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "speaker": "QatarEnergy",
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to QatarEnergy, not independently confirmed"
+   },
+   "phase": "developing",
+   "reason": "severity",
+   "label": "",
+   "first": "2027-01-02T09:06:58Z",
+   "updated": "2027-01-02T09:25:14Z",
+   "url": "https://www.bloomberg.com/news/articles/2027-01-02/qatarenergy-suspends-port-operations-after-iranian-threat"
+  },
+  {
+   "key": "91149c7920",
+   "eventId": "91149c7920",
+   "title": "F-16 Airstrike Kills Two ISIS Militants In Kirkuk Valley",
+   "theatre": "iraq",
+   "tag": "Conflict",
+   "countries": [
+    "IQ",
+    "SY"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Kurdistan24"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2027-01-02T09:24:18Z",
+   "updated": "2027-01-02T09:24:18Z",
+   "url": "https://www.kurdistan24.net/en/story/964487/f-16-airstrike-kills-two-isis-militants-in-kirkuk-valley"
+  },
+  {
+   "key": "5d9f38da56",
+   "eventId": "5d9f38da56",
+   "title": "Airstrike targets Kirkuk facility, drone crashes in Diyala",
+   "theatre": "iraq",
+   "tag": "Conflict",
+   "countries": [
+    "IQ"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Shafaq News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2027-01-02T09:23:58Z",
+   "updated": "2027-01-02T09:23:58Z",
+   "url": "https://shafaq.com/en/Security/Airstrike-targets-Kirkuk-facility-drone-crashes-in-Diyala"
+  },
+  {
+   "key": "4400eb9fa9",
+   "eventId": "4400eb9fa9",
+   "title": "Iranian red crescent workers search to find victims of strikes in Iran",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "IL",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Associated Press"
+    ],
+    "outlets": 2,
+    "origins": 1,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2027-01-02T09:15:00Z",
+   "updated": "2027-01-02T09:16:00Z",
+   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNUTgzdXU5SWtfdEtKVUxCb2JvdXFfUjlfbGJuSjRZZE9lWGtfZmdHWVJza21LMHI2Z2NPVmRPQTBfOEk3Z2Q5STMyUlFJSV90aDl3aTBpcmdVTnRnU1JVV1U1aEtaU2p0SU5oY3p6dThKWFVYbmlQNDFYbG10OGV4YzZWaWhnRkVDNDNoT284NkR4c0s2MmItazc2VnQweHRiVjh3dEM2ZG1USTRXejhDWDd5aGdEY1JGV3NKM3VfdUE0Um9SMnFr?oc=5"
+  },
   {
    "key": "36355ab039",
    "eventId": "d5948d962d",
@@ -17,19 +185,19 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 3,
+    "newsrooms": 2,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Gulf News",
      "The Times of Israel"
     ],
-    "outlets": 4,
+    "outlets": 3,
     "origins": 0,
-    "independentCount": 3,
+    "independentCount": 2,
     "provenance": true,
     "contestChecked": true,
-    "label": "Corroborated by 3 newsrooms"
+    "label": "Corroborated by 2 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
@@ -105,7 +273,7 @@
    "label": "",
    "first": "2027-01-02T03:34:00Z",
    "updated": "2027-01-02T09:12:25Z",
-   "url": "https://www.al-monitor.com/originals/2027/01/un-watchdog-iaea-says-iran-confirms-attacks-fordow-nuclear-facility"
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPNTMtMThERjdSTVAtVVVUR1EyWVFHNHAzVFBrUjMyNXFCa2RrZlNyWVozWEpDOWVYOWdSamxRdGV2SmphWkEyd2lhcWZ2WHdCYkFTdjhLVmVpVGowbmIzMTBzenhSTnVFazY4N3dtOGtUaFY5QlVEUGlVWjJKdEUxckRfYW4yOW9mVXJ6UjVMZkRoVHBWb2gySnNDc3VIWTNqQUpGbjMtZ2JpLV9u?oc=5"
   },
   {
    "key": "dc7eacae69",
@@ -142,43 +310,9 @@
    "url": "https://www.jpost.com/middle-east/iran-news/article-920102"
   },
   {
-   "key": "9fb5a9b4de",
-   "eventId": "9fb5a9b4de",
-   "title": "U.S. and Israel Reignite Iran War With Massive Wave of Strikes",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "IR",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "OilPrice"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2027-01-02T09:09:29Z",
-   "updated": "2027-01-02T09:09:29Z",
-   "url": "https://oilprice.com/Latest-Energy-News/World-News/US-and-Israel-Reignite-Iran-War-With-Massive-Wave-of-Strikes.html"
-  },
-  {
    "key": "a90788c9b6",
    "eventId": "a90788c9b6",
-   "title": "Panicked residents clog roads out of southern Lebanon and Beirut after fresh US-Israeli attacks on Iran",
+   "title": "Panicked residents clog roads out of southern Lebanon and Beirut after renewed US-Israeli attacks on Iran",
    "theatre": "lebanon",
    "tag": "Conflict",
    "countries": [
@@ -317,37 +451,38 @@
    "url": "https://www.jpost.com/middle-east/article-920103"
   },
   {
-   "key": "28587483df",
-   "eventId": "28587483df",
-   "title": "Iraq hit by wave of deadly attacks as Iran war resumes",
+   "key": "bceadad348",
+   "eventId": "bceadad348",
+   "title": "Iraq hit by wave of deadly attacks",
    "theatre": "iraq",
    "tag": "Conflict",
    "countries": [
-    "IL",
     "IQ",
+    "US",
     "IR",
-    "US"
+    "IL"
    ],
-   "severity": 3,
+   "severity": 4,
    "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
+    "status": "confirmed",
+    "newsrooms": 3,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "The National"
+     "The National",
+     "Shafaq News"
     ],
-    "outlets": 1,
+    "outlets": 4,
     "origins": 0,
-    "independentCount": 1,
+    "independentCount": 3,
     "provenance": true,
     "contestChecked": true,
-    "label": "One eligible newsroom"
+    "label": "Corroborated by 3 newsrooms"
    },
-   "phase": "breaking",
-   "reason": "breaking",
+   "phase": "sustained",
+   "reason": "severity",
    "label": "",
-   "first": "2027-01-02T09:07:10Z",
+   "first": "2027-01-02T07:25:00Z",
    "updated": "2027-01-02T09:07:10Z",
    "url": "https://www.thenationalnews.com/news/mena/2027/01/02/iraq-hit-by-wave-of-deadly-attacks-as-iran-war-resumes/"
   },
@@ -494,9 +629,43 @@
    "url": "https://www.iranintl.com/en/202701025167"
   },
   {
-   "key": "1a02479f7c",
+   "key": "5d1769c5b1",
+   "eventId": "5d1769c5b1",
+   "title": "Photos: Iranians rally against new wave of US and Israeli strikes",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "IR",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Al Jazeera English"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2027-01-02T08:57:50Z",
+   "updated": "2027-01-02T08:57:50Z",
+   "url": "https://www.aljazeera.com/gallery/2027/1/2/photos-tehran-protests-erupt-against-us-and-israeli-strikes-on-iran?traffic_source=rss"
+  },
+  {
+   "key": "3ad923107f",
    "eventId": "9c5e3fde03",
-   "title": "At least five killed in strikes on Iraq’s Popular Mobilization Forces",
+   "title": "Iraq confirms deadly attacks on Popular Mobilization Forces facilities",
    "theatre": "iraq",
    "tag": "Conflict",
    "countries": [
@@ -504,104 +673,28 @@
    ],
    "severity": 4,
    "evidence": {
-    "status": "reported",
-    "newsrooms": 3,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Arab News",
-     "IraqiNews"
-    ],
-    "outlets": 4,
-    "origins": 0,
-    "independentCount": 3,
-    "provenance": true,
-    "unverifiedFigures": [
-     "deaths"
-    ],
-    "contestChecked": true,
-    "label": "Reported incident · figures not corroborated"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2027-01-02T03:08:29Z",
-   "updated": "2027-01-02T08:57:05Z",
-   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQd3dybElOTTFTRkwzbVRDeXBwaTNySERVMEJaYkppWWhRbnhhTUlLMVhUUVpWYU15Qm5OaWtTNXNjM3p4WE1CWHpNUHJibGY1b2hGbFREX0NsMzg2WGZCc2VVaUUyOXNEcjZVWDRTVlhLS05HX2trVV9UZGxZOGo2WkhXMUtsUHNFS3lRSHM1R2pNc21GVnlhaWY1Ulh6a3VDak1oSkgxR1FHMnFQdkxna0NKNA?oc=5"
-  },
-  {
-   "key": "0ce1e0cde2",
-   "eventId": "0ce1e0cde2",
-   "title": "Qatar calls for immediate de-escalation, offers to continue mediation amid Iran conflict",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "IR",
-    "QA",
-    "US",
-    "PK"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
+    "status": "attributed",
     "newsrooms": 2,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Arab Times",
-     "Kurdistan24"
+     "IraqiNews",
+     "Yemen Online"
     ],
     "outlets": 3,
     "origins": 0,
+    "speaker": "Iraq",
     "independentCount": 2,
     "provenance": true,
     "contestChecked": true,
-    "label": "Reported by 2 newsrooms · unconfirmed"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2027-01-02T07:28:00Z",
-   "updated": "2027-01-02T08:52:35Z",
-   "url": "https://www.arabtimesonline.com/news/qatar-calls-for-immediate-de-escalation-offers-to-continue-mediation-amid-iran-conflict/"
-  },
-  {
-   "key": "769e97d178",
-   "eventId": "22384970f5",
-   "title": "US and Israel launch strikes on Iran, Tehran responds with missiles",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "US",
-    "IL",
-    "AE",
-    "KW"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 12,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "France 24",
-     "Bloomberg"
-    ],
-    "outlets": 14,
-    "origins": 2,
-    "independentCount": 12,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 12 newsrooms"
+    "label": "Attributed to Iraq, not independently confirmed"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2027-01-02T02:04:40Z",
-   "updated": "2027-01-02T08:48:47Z",
-   "url": "https://www.france24.com/en/middle-east/20270102-us-and-israel-launch-strikes-on-iran-tehran-responds-with-missiles"
+   "first": "2027-01-02T05:08:31Z",
+   "updated": "2027-01-02T08:57:05Z",
+   "url": "https://www.iraqinews.com/iraq/iraq-confirms-deadly-attacks-on-popular-mobilization-forces-facilities/"
   },
   {
    "key": "25f1b77d75",
@@ -741,76 +834,6 @@
    "url": "https://gulfnews.com/business/aviation/air-india-cancels-33-flights-including-six-dubai-services-diverts-19-as-iran-war-escalates-1.500803268"
   },
   {
-   "key": "bceadad348",
-   "eventId": "bceadad348",
-   "title": "Iraq confirms attacks on US Embassy, Erbil airport",
-   "theatre": "iraq",
-   "tag": "Conflict",
-   "countries": [
-    "IQ",
-    "US",
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Shafaq News",
-     "IraqiNews"
-    ],
-    "outlets": 3,
-    "origins": 0,
-    "speaker": "Iraq",
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to Iraq, not independently confirmed"
-   },
-   "phase": "developing",
-   "reason": "severity",
-   "label": "",
-   "first": "2027-01-02T07:25:00Z",
-   "updated": "2027-01-02T08:37:25Z",
-   "url": "https://shafaq.com/en/Security/Iraq-confirms-attacks-on-US-Embassy-Erbil-airport-5"
-  },
-  {
-   "key": "23687e8ec5",
-   "eventId": "23687e8ec5",
-   "title": "Iranian Missile Waves Toward Israel",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "IR",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Yemen Online"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2027-01-02T08:33:12Z",
-   "updated": "2027-01-02T08:33:12Z",
-   "url": "https://yemenonline.info/middle-east/15127"
-  },
-  {
    "key": "b209dfdee0",
    "eventId": "b209dfdee0",
    "title": "Field Marshal El Burhan says Sudan has evidence attacks on El Gedaref and Blue Nile came from Ethiopia",
@@ -846,41 +869,37 @@
    "url": "https://www.dabangasudan.org/en/all-news/article/field-marshal-el-burhan-says-sudan-has-evidence-attacks-on-el-gedaref-and-blue-nile-came-from-ethiopia"
   },
   {
-   "key": "f7a6803b92",
+   "key": "b368397620",
    "eventId": "f7a6803b92",
-   "title": "New year travel disrupted as airspace closures hit Middle East flights",
+   "title": "Air travel disrupted across Middle East after renewed US-Iran hostilities",
    "theatre": "iran",
    "tag": "Conflict",
    "countries": [
     "IR",
-    "US",
-    "AE",
-    "IL",
-    "IQ"
+    "US"
    ],
    "severity": 3,
    "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
+    "status": "reported",
+    "newsrooms": 1,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "The National",
      "Reuters"
     ],
-    "outlets": 3,
+    "outlets": 2,
     "origins": 1,
-    "independentCount": 2,
+    "independentCount": 1,
     "provenance": true,
     "contestChecked": true,
-    "label": "Corroborated by 2 newsrooms"
+    "label": "One eligible newsroom"
    },
-   "phase": "sustained",
-   "reason": "material",
-   "label": "GCC security",
-   "first": "2027-01-02T03:16:04Z",
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2027-01-02T08:22:45Z",
    "updated": "2027-01-02T08:27:00Z",
-   "url": "https://www.thenationalnews.com/news/uae/2027/01/02/uae-wakes-up-to-further-turmoil-as-strikes-on-iran-resume/"
+   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNR1VEVXhYQ0pFa1E2aDVfa3FCVHVobUZzZl9LMjRYLXYzcXFvcHJtV2RpakZDYW9CR1ZtWUl5X0xaelAwY084UndGMktQQjZ0U3hONm84amI3bGI2Q1ZmXy1tQUxTSExYSDktUmJEdFRHWE1ZczRSaFhMdXBwMjI4OFVUSUZkN01BWlJaaDlhRUpBb2tJRUtNQlZLNlBHNjZRNzliYkdEV0FtdExTMHk0?oc=5"
   },
   {
    "key": "6dd008bf56",
@@ -914,40 +933,6 @@
    "first": "2027-01-02T08:22:10Z",
    "updated": "2027-01-02T08:26:39Z",
    "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQamhVVlE1YmFLZVVvZzVkRmI0TnRnSTBJRXJEN1hXRGZWZFA4Qk4tSkxGXzBQLWhlOVBRb1VmbUo3VHU4TmJWcERtTTlWR2xKTXl5N0RHWnB6UzgtWXIxa2lzRHRRc0ZPblFQWGZrZUlHdDZEdTROc3JfWm45amU4bHFHUGZrUktBTmwxaE5LcVY2MFdtVWgwdlRCZ0Q1R2NuU1BSOA?oc=5"
-  },
-  {
-   "key": "4793e6e680",
-   "eventId": "4793e6e680",
-   "title": "War Resumes: Major U.S.-Israeli Attack on Iran",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "IR",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Yemen Online"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2027-01-02T08:26:11Z",
-   "updated": "2027-01-02T08:26:11Z",
-   "url": "https://yemenonline.info/middle-east/15126"
   },
   {
    "key": "982a1b1c17",
