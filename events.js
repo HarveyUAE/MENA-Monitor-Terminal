@@ -419,11 +419,9 @@
     return car(x) && car(y) && Math.abs(began(a) - began(b)) <= 4 * 3600e3;
   }
   const GUIDE = /\b(?:what|everything) (?:\w+ ){0,4}(?:needs?|have|has) to know\b|\bresidents[\u2019'] update\b/i;   // a list of the day's news, not a development
-  /** The one story an escalation names, as a Today row, while it is still in the wire and not held. */
   function pinned(id, feed = wire, now = Date.now()) {
     return id ? rowsFrom(feed, row => row.eventId === id && row.digestEligible !== false && currentDevelopment(row, now), now).rows.find(row => row.eventId === id) || null : null;
   }
-  /** `lead`: a row to list first, once; retellings of it drop out like any other repeat. */
   function mainRows(rows, limit, now = Date.now(), lead = null) {
     if (lead) rows = [lead, ...rows.filter(row => row.eventId !== lead.eventId)];
     rows = rows.filter(row => !GUIDE.test(row.title || ""));

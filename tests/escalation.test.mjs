@@ -18,11 +18,13 @@ test("the headline says who is striking whom, then which Gulf states were fired 
   assert.equal(strikes(file({reach: ["SA", "AE", "QA", "KW", "BH", "OM"]}), now), first + " Iran has fired at Saudi Arabia, the UAE, Qatar, Kuwait, Bahrain and Oman.");
   assert.equal(strikes(file({reach: ["SA", "AE", "QA", "KW", "BH", "OM"]}), now, 100), first + " Iran has fired at Saudi Arabia, the UAE, Qatar and 3 other Gulf states.");
   assert.equal(strikes(file({attackers: ["IL"], reach: []}), now), "Israel is striking Iran.");
-  assert.equal(strikes(file({lastMet: at(13), reach: []}), now), "The US and Israel struck Iran.");
+  assert.equal(strikes(file({lastMet: at(3.9), reach: []}), now), first);
+  assert.equal(strikes(file({lastMet: at(4), reach: []}), now), "The US and Israel struck Iran.");
 });
 test("no file, an inactive one, a stale one or an unknown side says nothing", () => {
   for (const none of [undefined, null, {}, {version: 1, active: false, checkedAt: at(0), last: file()}, file({checkedAt: at(6.1)}), file({attackers: ["<b>"]})]) assert.equal(strikes(none, now), "");
   assert.equal(escalation(file({checkedAt: at(6.1)}), now), null);
+  assert.equal(escalation(file({checkedAt: at(-48)}), now), null);   // nor one from far ahead of the reader's clock
 });
 test("odds are under review only when set before the strikes, and only for the set named", () => {
   assert.equal(underReview(file(), "iran", "2027-01-01T18:00:00Z", now), true);
@@ -59,7 +61,7 @@ test("Today leads with the strikes, and the strait sentence moves below", () => 
 });
 
 test("the named story is first on Today and in top.json, once, and only while the wire holds it", () => {
-  const event = (id, title, hoursAgo, extra = {}) => ({key: id, eventId: id, title, theatre: "iran", severity: 4, size: 1, first: at(hoursAgo + 1), last: at(hoursAgo),
+  const event = (id, title, hoursAgo, extra = {}) => ({key: "key-" + id, eventId: id, title, theatre: "iran", severity: 4, size: 1, first: at(hoursAgo + 1), last: at(hoursAgo),
     items: ["https://example.org/" + id], evidence: {status: "reported"}, ...extra});
   const feed = events => ({lastSuccessfulCheck: at(0), events, items: events.map(e => ({title: e.title, url: e.items[0], eventKey: e.key, t: e.last, theatre: e.theatre}))});
   const site = modules(), ids = (events, esc) => topStories(feed(events), site, now, esc).rows.map(r => r.id);

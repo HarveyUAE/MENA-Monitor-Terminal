@@ -15,6 +15,8 @@ const now = Date.parse(feed.lastSuccessfulCheck) + 15 * 60e3, DAY = 864e5;
 const browser = await chromium.launch(process.env.CHROMIUM_PATH ? {executablePath: process.env.CHROMIUM_PATH} : {});
 let passed = 0; const ok = (value, message) => { assert.ok(value, message); console.log("PASS " + message); passed++; };
 
+// The checks below are of a day without an escalation, whatever data/escalation.json says today; one block further down turns it on.
+const CALM = {version: 1, checkedAt: new Date(now).toISOString(), active: false};
 async function open({width = 1440, height = 900, touch = false, at = now, block = [], give = {}, hash = "", scheme = "dark"} = {}) {
   const context = await browser.newContext({viewport: {width, height}, isMobile: touch, hasTouch: touch, reducedMotion: "reduce"});
   await context.addInitScript(s => localStorage.setItem("color-scheme", s), scheme);
@@ -23,7 +25,7 @@ async function open({width = 1440, height = 900, touch = false, at = now, block 
   await page.clock.setFixedTime(at);
   await page.route(u => u.origin !== base.origin, r => r.abort());
   for (const name of block) await page.route(u => u.pathname.endsWith(name), r => r.fulfill({status: 503, body: ""}));
-  for (const [name, body] of Object.entries(give)) await page.route(u => u.pathname.endsWith(name), r => r.fulfill({json: body}));
+  for (const [name, body] of Object.entries({"/data/escalation.json": CALM, ...give})) await page.route(u => u.pathname.endsWith(name), r => r.fulfill({json: body}));
   await page.goto(new URL("/" + hash, base).href);
   await page.waitForFunction(() => window.MenaEvents?.ready() && !/^Reading/.test(document.getElementById("gnHead").textContent), null, {timeout: 20000});
   await page.waitForTimeout(700);
@@ -214,6 +216,34 @@ const IDS = ["IR", "SA", "AE", "IQ", "KW", "QA", "BH", "OM", "YE"], cards = Obje
   ({page, done} = await open({give: {"/data/feed.json": hostile}}));
   await page.locator('#gnStates [data-pick="SA"]').hover(); await page.locator('#gnStates [data-pick="SA"]').click(); await page.waitForTimeout(300);
   ok(!await page.evaluate(() => window.hit) && !await page.locator('#gulfNow img[src="x"]').count(), "markup in a headline is shown as text"); await done("hostile text");
+}
+/* ---------- major escalation: on, and no file at all ---------- */
+{
+  let {page, done} = await open({block: ["/data/escalation.json"]});
+  ok(/^(Hormuz|Bab|Suez|The straits)/.test(await page.locator("#gnHead").innerText()), "with no escalation file the straits lead"); await done("no escalation file");
+  ({page, done} = await open());
+  const listed = await page.locator("#gnChanges li[data-event-id]").evaluateAll(els => els.map(el => el.dataset.eventId));
+  const lead = feed.events.find(e => e.eventId === listed.at(-1)); assert.ok(lead && lead.eventId !== lead.key, "a listed story, known by its id and not its key");
+  const calm = await page.locator("#gnHead").innerText(); await done("calm");
+  const iran = col("scenarios", "iran"), at = new Date(now - 36e5).toISOString();
+  const war = {...CALM, active: true, since: new Date(Date.parse(iran.assessedAt || iran.asOf) + 6e4).toISOString(), lastMet: at, set: "iran",
+    attackers: ["US", "IL"], targets: ["IR"], theatres: ["iran"], reach: ["SA", "KW"], leadEventId: lead.eventId};
+  for (const [width, height, touch] of [[1440, 900, false], [390, 844, true]]) {
+    ({page, done} = await open({width, height, touch, give: {"/data/escalation.json": war}}));
+    ok(await page.locator("#gnHead").innerText() === "The US and Israel are striking Iran. Iran has fired at Saudi Arabia and Kuwait.", "the strikes are the headline at " + width);
+    const sub = await page.locator("#gnSub").innerText();
+    ok(sub.startsWith(calm) && !/Suez is open/.test(sub), "the strait sentence opens the line under it");
+    const rows = await page.locator("#gnChanges li[data-event-id]").evaluateAll(els => els.map(el => el.dataset.eventId));
+    ok(rows[0] === lead.eventId && rows.filter(id => id === lead.eventId).length === 1, "the named story is first, once");
+    const odds = await page.locator("#gnNext").innerText();
+    ok(/Under review\./.test(odds) && !/[▲▼]|Arrows|becomes likelier/.test(odds), "the odds are under review, with no arrows");
+    if (touch) ok(await page.locator("#gnSub").evaluate(el => el.getBoundingClientRect().height <= 5.5 * parseFloat(getComputedStyle(el).lineHeight)), "on a phone the line under it is five lines at most");
+    await done("escalation " + width);
+  }
+  ({page, done} = await open({hash: "#scenarios", give: {"/data/escalation.json": war}}));
+  await page.waitForFunction(() => /^Under review/.test(document.getElementById("scTitle").textContent));
+  const view = await page.locator('[data-view="scenarios"]').innerText();
+  ok(!/Latest review ·|Where we are now|likeliest outcome/.test(view), "Scenarios shows no change, latest review or likeliest case"); await done("escalation scenarios");
 }
 await browser.close();
 console.log(`Gulf situation passed ${passed} checks`);

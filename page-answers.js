@@ -18,25 +18,22 @@
     const tied = cases.filter(c => c.prob === first.prob).map(c => c.name); if (tied.length > 1) return `${words(tied)} are equally likely, at ${first.prob}% each.`;
     return `${first.name} is the likeliest outcome at ${first.prob}%${change}.`;
   }
-  /* Major escalation (data/escalation.json). No file, a stale one or an inactive one changes nothing on the site. */
+  /* data/escalation.json: none, stale or inactive changes nothing. */
   const HOUR = 36e5, SIDES = {US:"the US", IL:"Israel", IR:"Iran"}, GCC = {SA:"Saudi Arabia", AE:"the UAE", QA:"Qatar", KW:"Kuwait", BH:"Bahrain", OM:"Oman"};
   const capital = text => text.replace(/^./, c => c.toUpperCase());
-  /** The file while it speaks for now: active and checked within six hours. */
-  const escalation = (file, now = Date.now()) => file?.version === 1 && file.active === true && now - Date.parse(file.checkedAt) < 6 * HOUR && Number.isFinite(Date.parse(file.since)) ? file : null;
-  /** Who is striking whom, and which Gulf states have been fired at. Fixed words only; empty for a side not listed here. */
+  const escalation = (file, now = Date.now()) => file?.version === 1 && file.active === true && Math.abs(now - Date.parse(file.checkedAt)) < 6 * HOUR && Number.isFinite(Date.parse(file.since)) ? file : null;
+  /* The headline, in fixed words only. */
   function strikes(file, now = Date.now(), max = 140) {
     const e = escalation(file, now), by = list(e?.attackers), on = list(e?.targets);
     if (!by.length || !on.length || ![...by, ...on].every(id => SIDES[id])) return "";
-    const target = words(on.map(id => SIDES[id])), recent = now - Date.parse(e.lastMet) <= 12 * HOUR;
+    const target = words(on.map(id => SIDES[id])), recent = now - Date.parse(e.lastMet) < 4 * HOUR;
     const first = `${capital(words(by.map(id => SIDES[id])))} ${recent ? `${by.length > 1 ? "are" : "is"} striking` : "struck"} ${target}.`;
     const hit = [...new Set(list(e.reach))].map(id => GCC[id]).filter(Boolean); if (!hit.length) return first;
     const fired = names => `${first} ${capital(target)} ${on.length > 1 ? "have" : "has"} fired at ${names}.`, full = fired(words(hit)), rest = hit.length - 3;
     return full.length <= max || rest < 1 ? full : fired(`${hit.slice(0, 3).join(", ")} and ${rest} other Gulf ${rest === 1 ? "state" : "states"}`);
   }
-  /** True while a set of odds was last assessed before the strikes it bears on began. */
   const underReview = (file, set, assessedAt, now = Date.now()) => { const e = escalation(file, now); return Boolean(e && e.set === set && Date.parse(e.since) > Date.parse(assessedAt)); };
   const reviewReason = assessedAt => `These estimates were set on ${day(assessedAt)}, before the strikes began.`;
-  /** A set of cases that takes the Iran base case as given. */
   const assumesIran = set => (set?.id === "redsea" && set.resolution?.date === "2027-02-28") || (set?.resolution?.condition?.set === "iran" && set.resolution.condition.outcome === "base") || /\bconditional on the Iran set.s current base case/i.test(set?.method || "");
   /** rows: [{name, level, prev, changedAt}] for the theatres with a current level. rules: when the rules for levels last changed;
       for a week after that, a level that has not moved since says nothing about the days before. */
