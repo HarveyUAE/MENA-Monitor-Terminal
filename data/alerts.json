@@ -1,37 +1,112 @@
 {
- "generated": "2027-01-02T12:24:15Z",
+ "generated": "2027-01-02T12:31:20Z",
  "alerts": [
   {
-   "key": "e1256856f8",
-   "eventId": "e1256856f8",
-   "title": "2 missiles hit US Embassy in Saudi Arabia's capital Riyadh",
-   "theatre": "gulf",
+   "key": "0f130404b4",
+   "eventId": "0f130404b4",
+   "title": "Air spaces shut, flights diverted after US-Israel strikes on Iran",
+   "theatre": "iran",
    "tag": "Conflict",
    "countries": [
-    "SA",
+    "AE",
+    "IL",
+    "IR",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Al-Monitor"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "GCC security",
+   "first": "2027-01-02T12:30:33Z",
+   "updated": "2027-01-02T12:30:33Z",
+   "url": "https://www.al-monitor.com/originals/2027/01/air-spaces-shut-flights-diverted-after-us-israel-strikes-iran"
+  },
+  {
+   "key": "28b6171308",
+   "eventId": "28b6171308",
+   "title": "At least 42 killed and 165 injured in wave of attacks across Iraq",
+   "theatre": "iraq",
+   "tag": "Conflict",
+   "countries": [
+    "IQ",
+    "IL",
+    "IR",
     "US"
    ],
    "severity": 4,
    "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
+    "status": "confirmed",
+    "newsrooms": 7,
+    "partisanOnly": false,
     "official": false,
-    "confirmers": [],
-    "outlets": 1,
+    "confirmers": [
+     "The National",
+     "Yemen Online"
+    ],
+    "outlets": 7,
     "origins": 0,
-    "independentCount": 0,
+    "independentCount": 7,
     "provenance": true,
-    "sourceScope": "State media only",
+    "reactions": 1,
     "contestChecked": true,
-    "label": "Unverified claim · State media only"
+    "label": "Corroborated by 7 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2027-01-02T08:24:38Z",
-   "updated": "2027-01-02T12:21:41Z",
-   "url": "https://www.aa.com.tr/en/middle-east/2-missiles-hit-us-embassy-in-saudi-arabias-capital-riyadh/4179429"
+   "first": "2027-01-02T08:43:54Z",
+   "updated": "2027-01-02T12:29:37Z",
+   "url": "https://www.thenationalnews.com/news/mena/2027/01/02/iraq-hit-by-wave-of-deadly-attacks-as-iran-war-resumes/"
+  },
+  {
+   "key": "e6c787defe",
+   "eventId": "e6c787defe",
+   "title": "Saudi Arabia reports 12 dead, 13 injured as missile debris falls on Riyadh",
+   "theatre": "gulf",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf Business",
+     "Gulf Daily News (Bahrain)"
+    ],
+    "outlets": 3,
+    "origins": 0,
+    "speaker": "Saudi Arabia",
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to Saudi Arabia, not independently confirmed"
+   },
+   "phase": "developing",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2027-01-02T12:21:41Z",
+   "updated": "2027-01-02T12:29:15Z",
+   "url": "https://gulfbusiness.com/en/2027/saudi-arabia/saudi-arabia-reports-12-dead-13-injured-as-missile-debris-falls-on-riyadh/"
   },
   {
    "key": "f96890b09a",
@@ -66,8 +141,113 @@
    "reason": "severity",
    "label": "",
    "first": "2027-01-02T10:59:19Z",
-   "updated": "2027-01-02T12:21:14Z",
+   "updated": "2027-01-02T12:29:08Z",
    "url": "https://www.france24.com/en/israel-and-the-united-states-launched-joint-strikes-against-iran"
+  },
+  {
+   "key": "6e417da7db",
+   "eventId": "6e417da7db",
+   "title": "Drone targets building in Qatar’s Education City, causing damage",
+   "theatre": "gulf",
+   "tag": "Conflict",
+   "countries": [
+    "QA"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Arab Times",
+     "Gulf Daily News (Bahrain)"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Reported by 2 newsrooms · unconfirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2027-01-02T09:51:00Z",
+   "updated": "2027-01-02T12:29:04Z",
+   "url": "https://www.arabtimesonline.com/news/drone-targets-building-in-qatars-education-city-causing-damage/"
+  },
+  {
+   "key": "347e5a71aa",
+   "eventId": "347e5a71aa",
+   "title": "US-Israeli airstrikes provoke missile attacks by Iran on multiple targets",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "IR",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Guardian"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2027-01-02T12:26:24Z",
+   "updated": "2027-01-02T12:26:24Z",
+   "url": "https://www.theguardian.com/world/2027/jan/02/us-israel-airstrikes-missile-attacks-iran-donald-trump"
+  },
+  {
+   "key": "5536332be9",
+   "eventId": "7ff86e8e79",
+   "title": "Fire breaks out in US Embassy in Riyadh following Iranian drone strike",
+   "theatre": "gulf",
+   "tag": "Conflict",
+   "countries": [
+    "US",
+    "SA",
+    "IR",
+    "AE",
+    "QA",
+    "KW"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 4,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Jerusalem Post",
+     "Gulf News"
+    ],
+    "outlets": 7,
+    "origins": 0,
+    "independentCount": 4,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 4 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2027-01-02T08:24:38Z",
+   "updated": "2027-01-02T12:23:45Z",
+   "url": "https://www.jpost.com/middle-east/article-920103"
   },
   {
    "key": "a8c9d61bf5",
@@ -254,8 +434,8 @@
    "theatre": "iran",
    "tag": "Conflict",
    "countries": [
-    "IR",
     "IL",
+    "IR",
     "US",
     "AE",
     "IN"
@@ -263,19 +443,19 @@
    "severity": 3,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 7,
+    "newsrooms": 8,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "France 24",
      "Financial Times"
     ],
-    "outlets": 7,
-    "origins": 0,
-    "independentCount": 7,
+    "outlets": 8,
+    "origins": 1,
+    "independentCount": 8,
     "provenance": true,
     "contestChecked": true,
-    "label": "Corroborated by 7 newsrooms"
+    "label": "Corroborated by 8 newsrooms"
    },
    "phase": "sustained",
    "reason": "material",
@@ -318,6 +498,40 @@
    "first": "2027-01-02T12:09:15Z",
    "updated": "2027-01-02T12:09:15Z",
    "url": "https://shafaq.com/en/Middle-East/Iran-escalates-Gulf-attacks-targets-US-bases"
+  },
+  {
+   "key": "f645c2b198",
+   "eventId": "f645c2b198",
+   "title": "Photos: Aftermath of US-Israeli strikes on Iran",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "IR",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Al Jazeera English"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2027-01-02T12:08:01Z",
+   "updated": "2027-01-02T12:08:01Z",
+   "url": "https://www.aljazeera.com/gallery/2027/1/2/photos-aftermath-of-us-israeli-strikes-on-iran?traffic_source=rss"
   },
   {
    "key": "5f489fd89c",
@@ -390,43 +604,6 @@
    "url": "https://www.kurdistan24.net/en/story/964515/kataib-hezbollah-says-it-has-not-yet-decided-to-join-the-fighting"
   },
   {
-   "key": "28b6171308",
-   "eventId": "28b6171308",
-   "title": "At least 42 killed and 165 injured in wave of attacks across Iraq",
-   "theatre": "iraq",
-   "tag": "Conflict",
-   "countries": [
-    "IQ",
-    "IL",
-    "IR",
-    "US"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 6,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The National",
-     "Yemen Online"
-    ],
-    "outlets": 6,
-    "origins": 0,
-    "independentCount": 6,
-    "provenance": true,
-    "reactions": 1,
-    "contestChecked": true,
-    "label": "Corroborated by 6 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2027-01-02T08:43:54Z",
-   "updated": "2027-01-02T12:02:02Z",
-   "url": "https://www.thenationalnews.com/news/mena/2027/01/02/iraq-hit-by-wave-of-deadly-attacks-as-iran-war-resumes/"
-  },
-  {
    "key": "9612870e6b",
    "eventId": "9612870e6b",
    "title": "UAE, Other Gulf Countries Activate Air Defenses After Iranian Missile Threat",
@@ -492,42 +669,6 @@
    "first": "2027-01-02T12:00:48Z",
    "updated": "2027-01-02T12:00:48Z",
    "url": "https://www.theguardian.com/us-news/2027/jan/02/adam-hamawy-democrat-congress"
-  },
-  {
-   "key": "7ff86e8e79",
-   "eventId": "7ff86e8e79",
-   "title": "Fire breaks out in US Embassy in Riyadh following Iranian drone strike",
-   "theatre": "gulf",
-   "tag": "Conflict",
-   "countries": [
-    "US",
-    "SA",
-    "IR",
-    "QA"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 3,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Jerusalem Post",
-     "Saudi Gazette"
-    ],
-    "outlets": 5,
-    "origins": 0,
-    "independentCount": 3,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 3 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2027-01-02T08:47:04Z",
-   "updated": "2027-01-02T11:58:17Z",
-   "url": "https://www.jpost.com/middle-east/article-920103"
   },
   {
    "key": "e282d8655c",
@@ -596,7 +737,7 @@
    "url": "https://www.ukmto.org/recent-incidents?incident=ac6f56e1-638a-4b60-a0e6-4cdda05cdfce"
   },
   {
-   "key": "1a81469f88",
+   "key": "fb4f331db4",
    "eventId": "4cdf524901",
    "title": "Iran's Fordow nuclear facility attacked, no increase in radiation levels: UN watchdog",
    "theatre": "iran",
@@ -627,7 +768,7 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2027-01-02T08:33:00Z",
+   "first": "2027-01-02T06:36:20Z",
    "updated": "2027-01-02T11:52:00Z",
    "url": "https://www.khaleejtimes.com/world/mena/iran-us-israel-war-fordow-nuclear-facility-attacked"
   },
@@ -664,40 +805,6 @@
    "first": "2027-01-02T11:49:04Z",
    "updated": "2027-01-02T11:49:04Z",
    "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1WZS0xSXRYS1JMemdVSF8xWE9SM3Jod0o5M3Vlb0xnRmZQNWZ4TUUxbmZnb2xFdUNHV2dqMXVobnJRZTltZGU0cS1SZU9CLVByOWxrVg?oc=5"
-  },
-  {
-   "key": "347e5a71aa",
-   "eventId": "347e5a71aa",
-   "title": "US-Israeli airstrikes provoke missile attacks by Iran on multiple targets",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "IR",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Guardian"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2027-01-02T11:47:19Z",
-   "updated": "2027-01-02T11:47:19Z",
-   "url": "https://www.theguardian.com/world/2027/jan/02/us-israel-airstrikes-missile-attacks-iran-donald-trump"
   },
   {
    "key": "d15c15e4c5",
@@ -760,7 +867,6 @@
     "origins": 1,
     "independentCount": 8,
     "provenance": true,
-    "reactions": 1,
     "contestChecked": true,
     "label": "Corroborated by 8 newsrooms"
    },
@@ -917,19 +1023,19 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 3,
+    "newsrooms": 2,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Bloomberg",
      "Argus Media"
     ],
-    "outlets": 3,
+    "outlets": 2,
     "origins": 0,
-    "independentCount": 3,
+    "independentCount": 2,
     "provenance": true,
     "contestChecked": true,
-    "label": "Corroborated by 3 newsrooms"
+    "label": "Corroborated by 2 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
@@ -937,106 +1043,6 @@
    "first": "2027-01-02T08:08:18Z",
    "updated": "2027-01-02T11:16:31Z",
    "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPQVk1eU9lYkVHVDBxMlNPX0NWREFCcnotZ3lBelpXbXFDcjNZYTdJZ3dMNDJMQmhHX2VTR1FSdFZ1OWUyQ21UbkNKX1pxVWk3X0xrNlFHd2t0U2U1WmZyMWtDemxMbXdwQUdrS3R1Q211MTVlV3c5QWNlZUxNbkQ0TTFwT1dmS1NZZklQdFFvNFNpY0FQelRqakdLM1YyWGZIb0pRRXZudVpZVkFxNi1xV3hNbHZQOENjM29Da2ctVEhUenBGWUE?oc=5"
-  },
-  {
-   "key": "80874e67e4",
-   "eventId": "80874e67e4",
-   "title": "Iran threatens to widen attacks to ports and undersea internet cables",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "IL",
-    "US"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Arab Times"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2027-01-02T10:28:15Z",
-   "updated": "2027-01-02T11:14:00Z",
-   "url": "https://www.arabtimesonline.com/news/iran-threatens-to-widen-attacks-to-ports-and-undersea-internet-cables/"
-  },
-  {
-   "key": "19873d7005",
-   "eventId": "bf339ab68a",
-   "title": "Bahrain Announces Interception of Iranian Aerial Attacks",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "BH",
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Yemen Online",
-     "The Peninsula"
-    ],
-    "outlets": 3,
-    "origins": 0,
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Reported by 2 newsrooms · unconfirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2027-01-02T05:59:30Z",
-   "updated": "2027-01-02T11:06:00Z",
-   "url": "https://yemenonline.info/gulf-news/15135"
-  },
-  {
-   "key": "61b68e20a0",
-   "eventId": "61b68e20a0",
-   "title": "Saudi Arabia’s 2027 Borrowing Plan: Diversifying Funding Sources and Hedging Against Interest Rate Volatility",
-   "theatre": "gulf",
-   "tag": "Markets",
-   "countries": [
-    "SA"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Asharq Al-Awsat"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2027-01-02T10:55:16Z",
-   "updated": "2027-01-02T10:55:16Z",
-   "url": "https://english.aawsat.com/node/5359456"
   }
  ]
 }
