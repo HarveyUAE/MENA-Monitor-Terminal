@@ -82,7 +82,9 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
         const note = await heading.evaluate(h => h.nextElementSibling.textContent);
         check(label === 'fresh' ? note.includes(iran.question) : note.includes('different events'),
           `${name}: analysis explains ${title}`);
-        check(!/analyst/i.test(await heading.textContent() + note) && /Automated, no human review/i.test(await panel.textContent()),
+        // Inspect attribution labels throughout the panel without treating publisher prose as a UI label.
+        const labels = await panel.locator("h3, .note, .auto-note, .stance, .tp-tags, .sd small").allTextContents();
+        check(!/analyst/i.test(labels.join(" ")) && /Automated, no human review/i.test(labels.join(" ")),
           `${name}: context distinguishes automated assessment from analyst review`);
       }
       check(errors.length === 0, `${name} ${label}: no page errors ${errors.slice(0, 2).join(' | ')}`);

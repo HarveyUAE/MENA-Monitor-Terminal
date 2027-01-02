@@ -138,8 +138,8 @@
     const SPAN = 48 * 36e5, TICKS = [[99, "Older"], [24, "24h"], [12, "12h"], [6, "6h"], [2, "2h"], [0, "Now"]];
     const at = age => age < SPAN ? 100 - 88 * Math.sqrt(age / SPAN) : 0;   // the left end holds what is older
     const factAt = c => Date.parse(c.ranked?.newFactAt || "") || Math.max(...c.items.map(x => Date.parse(x.t) || 0));
-    function regionMenu(rows, eventTheatre) {
-      const listed = state.triage === "signal" && !headline ? (lastModel?.railSignal || signalRows(rows)) : rows;
+    function regionMenu(rows, eventTheatre, grouped) {
+      const listed = state.triage === "signal" && !headline ? (grouped || signalRows(rows)) : rows;
       const now = Date.now(), lanes = new Map();
       for (const c of listed) { const id = eventTheatre(c); if (id) (lanes.get(id) || lanes.set(id, []).get(id)).push(c); }
       if (state.theatre !== "all" && !lanes.has(state.theatre)) lanes.set(state.theatre, []);
@@ -429,7 +429,7 @@
       if (publicRow) document.dispatchEvent(new Event("mena:news-public"));
       for (const d of feed.querySelectorAll("details")) d.open = opened.has(expansion(d));
       semantics(cl.length > shown.length || !!feed.querySelector(".sl-more"));
-      refreshUnread();
+      refreshUnread(model.railSignal);
     }
 
     /* The title says what the list below holds, whatever the filters; the line under it says how the list was chosen. */
@@ -505,9 +505,9 @@
     /* Counts that follow read state: the storyline headings, the navigation badge, Mark visible read. */
     let badgeMemo = null;
     let undrawn = false; // a repaint was asked for while the page was hidden
-    function refreshUnread() {
+    function refreshUnread(grouped) {
       if (!lastModel) return;
-      regionMenu(lastModel.theatreRows, lastModel.eventTheatre);
+      regionMenu(lastModel.theatreRows, lastModel.eventTheatre, grouped);
       if (lastModel.groups) for (const g of lastModel.groups) {
         const el = feed.querySelector(`[data-sl-unread="${CSS.escape(g.storyline.id)}"]`);
         const remaining = lastModel.leadRows ? g.events.filter(event => !lastModel.leadRows.includes(event) && !lastModel.nextRows?.includes(event)) : g.events;
