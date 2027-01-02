@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Warning review · MENA Monitor</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#091420;color:#e6edf5;font:15px/1.5 system-ui,sans-serif}main{max-width:1230px;margin:auto;padding:clamp(12px,3vw,44px)}
+header{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;border-bottom:1px solid #365066;padding-bottom:14px}header b,small,th,button{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.04em}
+header b{color:#72dfce}a{color:#8edcec;text-underline-offset:3px}h1{font-size:clamp(25px,4vw,38px);letter-spacing:-.04em;margin:22px 0 2px}h2{font-size:21px;margin:12px 0}p{margin:4px 0 14px;color:#b3c5d7}#status,small{color:#f3ca88}
+.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{white-space:nowrap;text-align:left;padding:7px;border-bottom:1px solid #25394a}thead th{color:#a4bccf}th:first-child{position:sticky;left:0;background:#091420;z-index:1}
+button{width:100%;background:#172938;border:1px solid transparent;border-radius:4px;color:#96acbc;padding:6px;cursor:pointer}button:hover,button[aria-pressed=true],button:focus-visible{outline:2px solid #bff5ff}button.high{background:#483421;color:#ffd58f}button.critical{background:#502334;color:#ffc1c5}button.watch{background:#153747;color:#97defc}
+#detail{border-top:2px solid #63d4c4;background:#0f1e2c;margin-top:20px;padding:16px}li{margin:10px 0}ul{padding-left:18px}li span{display:block;color:#a9bfcb;font-size:13px}footer{margin-top:18px;color:#a4bccf;font-size:13px}#detail:empty{display:none}
+</style>
+<main>
+<header><b>MENA MONITOR  /  RESEARCH</b><a href="./">Return to terminal</a></header>
+<h1>Early warning review</h1>
+<p>Experimental signals for further escalation. These levels have limited historical testing. No notifications are sent.</p>
+<div id="status" role="status">Checking coverage…</div>
+<div class="scroll" tabindex="0" aria-label="Theatre warning matrix"><table id="matrix"></table></div>
+<footer>Choose a cell to inspect the evidence. A dash means insufficient evidence. Arrows compare consecutive checks. “Event reports” marks recent related reporting or an active campaign, never advance warning credit. The 30–90 day column measures persistent pressure using up to seven days of headlines.</footer>
+<section id="detail" aria-live="polite"></section>
+</main>
+<script>
+"use strict";
+const names={gulf:"Gulf",hormuz:"Hormuz",iran:"Iran",iraq:"Iraq",lebanon:"Lebanon & Syria",levant:"Levant",libya:"Maghreb",nile:"Nile & Horn",redsea:"Red Sea & Yemen",sudan:"Sudan",turkey:"Turkey"};
+const windows=["6h","24h","72h","7d","30–90d"],rank=["insufficient","watch","high","critical"];
+const info=document.querySelector("#status"),table=document.querySelector("#matrix"),detail=document.querySelector("#detail");
+let choice="iran/24h", last=0;
+function add(parent,tag,text){const el=document.createElement(tag);el.textContent=text;parent.append(el);return el}
+function show(key,h,row,button){
+ choice=key+"/"+h;
+ for(const b of table.querySelectorAll("button"))b.setAttribute("aria-pressed",String(b===button));
+ const v=row.horizons[h],r=v.review;
+ detail.replaceChildren();
+ add(detail,"h2",names[key]+" · "+h+" · "+v.level);
+ add(detail,"p",row.active?"Related event reports are already present. Treat this as a review of further escalation.":"This is a forward-looking assessment. Lack of event reports does not establish calm.");
+ add(detail,"b","Escalation case");
+ add(detail,"p",(r.escalation.join(", ")||"No matched preparations")+". Qualifying source groups: "+v.groups+". Strict reading without weaker reports: "+r.strictLevel+".");
+ add(detail,"b","Restraint and contradictory evidence");
+ add(detail,"p",r.restraintGroups+" source groups indicating restraint. "+(r.conflict?"Statements and preparations conflict. ":"")+v.challenge.join(". "));
+ add(detail,"b","Source sensitivity");
+ add(detail,"p",r.sensitiveTo.length?"Removing a group containing any of these sources drops the alert below High: "+r.sensitiveTo.join(", "):"No single-source dependency detected above the alert threshold, or no alert.");
+ add(detail,"b","Selected reports across all horizons · UTC");
+ const ul=add(detail,"ul","");
+ for(const e of row.evidence){
+  const li=add(ul,"li","");
+  if(/^https:\/\//i.test(e.url)){const a=add(li,"a",e.title);a.href=e.url;a.rel="noopener noreferrer";a.target="_blank"}else li.textContent=e.title;
+  add(li,"span",e.source+" · "+e.t.slice(0,16).replace("T"," ")+" · "+e.cues.join(", ")+(e.eligible?"":" · context only"));
+ }
+}
+function unavailable(){info.textContent="No current assessment. Check the feed and the warning job.";table.replaceChildren();detail.replaceChildren()}
+async function refresh(){
+ try{
+  const res=await fetch("data/early-warning.json",{cache:"no-store",signal:AbortSignal.timeout(15000)});
+  if(!res.ok)throw Error();
+  const data=await res.json(),t=Date.parse(data.at),checked=Date.parse(data.last);
+  if(data.version!==1||!["partial","fresh"].includes(data.status)||!(checked<=t&&last<=t&&t<=Date.now()&&Date.now()-checked<3600000))throw Error();
+  const focus=document.activeElement?.dataset?.cell;
+  const head=document.createElement("thead"),body=document.createElement("tbody"),tr=add(head,"tr","");
+  for(const h of ["Theatre",...windows,"Context"])add(tr,"th",h);
+  let chosen;
+  const keys=Object.keys(names).sort((a,b)=>rank.indexOf(data.theatres[b].horizons["24h"].level)-rank.indexOf(data.theatres[a].horizons["24h"].level));
+  for(const key of keys){
+   const row=data.theatres[key],line=add(body,"tr","");add(line,"th",names[key]).scope="row";
+   for(const h of windows){
+    const v=row.horizons[h];
+    if(!rank.includes(v.level)||!v.review)throw Error();
+    const b=add(add(line,"td",""),"button",(v.level==="insufficient"?"—":v.level)+({rising:" ↑",falling:" ↓"}[v.change]||""));
+    b.dataset.cell=key+"/"+h;b.className=v.level;b.setAttribute("aria-label",names[key]+" "+h+" "+v.level+" "+v.change);
+    b.onclick=()=>show(key,h,row,b);
+    if(b.dataset.cell===choice)chosen=b;
+   }
+   add(line,"td",row.active?"Event reports":"");
+  }
+  table.replaceChildren(head,body);chosen.click();
+  if(focus)Array.from(table.querySelectorAll("button")).find(b=>b.dataset.cell===focus)?.focus({preventScroll:true});
+  info.textContent="Feed checked "+new Date(checked).toISOString().slice(0,16).replace("T"," ")+" UTC · "+data.status+" coverage · shadow only";
+  last=t;
+ }catch{unavailable()}
+}
+refresh();setInterval(refresh,60000);
+</script>
+</html>
