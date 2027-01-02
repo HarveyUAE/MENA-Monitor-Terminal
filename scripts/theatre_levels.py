@@ -321,8 +321,8 @@ def pick(rows, theatre):
     return picked
 
 
-def gather_evidence(feed, archive, situation, holds, now, shipping=None, states=False):
-    """Return {theatre: [rows]} with ids unique across theatres; with `states`, each country in STATES as well. `shipping` is data/portwatch.json: its estimates come first."""
+def evidence_rows(feed, archive, situation, holds, now):
+    """Every report that may serve as evidence, one per link and before any cap, as (row, its theatre fields, its full note)."""
     candidates = []
     undated = {row.get("url") for row in feed.get("items", []) if row.get("undated")}
     for row in list(feed.get("items", [])) + list(archive.get("items", [])):
@@ -351,8 +351,7 @@ def gather_evidence(feed, archive, situation, holds, now, shipping=None, states=
                 "off": False if scope in ("hormuz", "redsea") else None,
             })
 
-    keys = THEATRE_IDS + (STATE_IDS if states else ())
-    buckets, seen, notices = {key: [] for key in keys}, set(), set()
+    seen = set()
     disputed = contested_urls(feed, archive)
     for row in candidates:
         link = moderation_url(row["url"])
@@ -366,16 +365,28 @@ def gather_evidence(feed, archive, situation, holds, now, shipping=None, states=
         if not news_url_allowed(row, holds) or not now - EVIDENCE_WINDOW <= published <= now + timedelta(minutes=5):
             continue
         seen.add(link)
+        full = re.sub(r"\s+", " ", str(row["note"] or "")).strip()
+        yield {"title": title, "url": link, "publisher": publisher, "publishedAt": iso(published),
+               "origin": row["origin"] or publisher.split(" (via ", 1)[0], "grade": row["grade"] or "",
+               "label": row["label"] or "", "story": row["story"], "note": full[:200]}, row, full
+
+
+def current_reports(feed, archive, situation, holds, now):
+    """{link: report} with no cap, to find a cited page that has been updated since it was read."""
+    return {clean["url"]: clean for clean, _, _ in evidence_rows(feed, archive, situation, holds, now)}
+
+
+def gather_evidence(feed, archive, situation, holds, now, shipping=None, states=False):
+    """Return {theatre: [rows]} with ids unique across theatres; with `states`, each country in STATES as well. `shipping` is data/portwatch.json: its estimates come first."""
+    keys = THEATRE_IDS + (STATE_IDS if states else ())
+    buckets, notices = {key: [] for key in keys}, set()
+    for clean, row, full in evidence_rows(feed, archive, situation, holds, now):
+        title = clean["title"]
         # One shipping notice reaches the desk by several routes; it is one report.
         if notice := UKMTO_NOTICE.match(title):
             if notice.group(1) in notices:
                 continue
             notices.add(notice.group(1))
-        full = re.sub(r"\s+", " ", str(row["note"] or "")).strip()
-        note = full[:200]
-        clean = {"title": title, "url": link, "publisher": publisher, "publishedAt": iso(published),
-                 "origin": row["origin"] or publisher.split(" (via ", 1)[0], "grade": row["grade"] or "",
-                 "label": row["label"] or "", "story": row["story"], "note": note}
         home, matched = theatres_of({**clean, "theatre": row["theatre"], "off": row["off"]})
         clean["severity"] = severity({**clean, "severity": row.get("severity")}, home)
         clean["home"] = home
