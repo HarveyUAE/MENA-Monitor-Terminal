@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2027-01-02T10:30:34Z",
+ "generatedAt": "2027-01-02T12:30:35Z",
  "model": "openai/gpt-6.1-terra",
  "facts": [
   {
@@ -9,23 +9,16 @@
    "topic": "US and Israeli strikes",
    "status": "confirmed",
    "firm": true,
-   "since": "2027-01-02T10:30:34Z",
-   "now": "By 2 January, the US and Israel had launched a fresh wave of attacks on Iran, The Guardian reported.",
-   "before": "On 31 December, CENTCOM officials told The Jerusalem Post there were no US strikes in Iran that night.",
-   "changedAt": "2027-01-02T10:17:03Z",
+   "since": "2027-01-02T12:30:35Z",
+   "now": "On 2 January, Iran’s health ministry said joint US-Israeli strikes in Iran had killed at least 97 people and wounded hundreds, The Guardian reported.",
+   "before": "",
+   "changedAt": "2027-01-02T12:21:14Z",
    "refs": [
     {
-     "title": "Trump says ‘50-50’ chance Iran’s supreme leader killed as US and Israel launch wave of attacks – live",
+     "title": "At least 97 people killed and hundreds wounded in joint US-Israel strikes on Iran, health ministry says – live",
      "url": "https://www.theguardian.com/world/live/2027/jan/01/explosions-iran-tehran-cities-us-israel-military-operations",
      "publisher": "The Guardian",
-     "publishedAt": "2027-01-02T10:17:03Z",
-     "grade": "B3"
-    },
-    {
-     "title": "'No American strikes in Iran tonight,' CENTCOM officials tell 'Post' amid reports of explosions",
-     "url": "https://www.jpost.com/middle-east/iran-news/article-920017",
-     "publisher": "The Jerusalem Post",
-     "publishedAt": "2026-12-31T23:36:00Z",
+     "publishedAt": "2027-01-02T12:21:14Z",
      "grade": "B3"
     }
    ]
@@ -33,14 +26,21 @@
   {
    "id": "801d0c5e",
    "theatre": "levant",
-   "topic": "Iran attacks Israel",
+   "topic": "Iranian retaliatory attacks",
    "status": "confirmed",
    "firm": true,
-   "since": "2027-01-02T08:30:35Z",
-   "now": "Iran attacked Israel on 2 January, Gulf News reported.",
+   "since": "2027-01-02T12:30:35Z",
+   "now": "On 2 January, Iran attacked Israel and Gulf countries after US-Israeli strikes on Iran, the Financial Times reported.",
    "before": "",
-   "changedAt": "2027-01-02T02:30:55Z",
+   "changedAt": "2027-01-02T12:10:25Z",
    "refs": [
+    {
+     "title": "US and Israel launch strikes against Iran to reignite Middle East conflict",
+     "url": "https://www.ft.com/content/573a552b-e90b-4888-95d1-1ff81c9b3e56",
+     "publisher": "Financial Times",
+     "publishedAt": "2027-01-02T12:10:25Z",
+     "grade": "B2"
+    },
     {
      "title": "Iran attacks Gulf states and Israel as Jordan shoots down seven missiles",
      "url": "https://gulfnews.com/world/gulf/iran-attacks-gulf-states-and-israel-as-jordan-shoots-down-seven-missiles-1.500802968",
@@ -54,19 +54,19 @@
    "id": "fad7728c",
    "theatre": "iran",
    "topic": "Supreme leader targeted",
-   "status": "claimed",
+   "status": "confirmed",
    "firm": true,
-   "since": "2027-01-02T10:30:34Z",
-   "now": "On 2 January, Trump said there was a ‘50-50’ chance Iran’s supreme leader, Mojtaba Khamenei, had been killed, The Guardian reported. Axios had reported an Israeli assassination attempt, according to Al-Monitor.",
+   "since": "2027-01-02T12:30:35Z",
+   "now": "On 2 January, the Financial Times reported that Iran’s supreme leader, Mojtaba Khamenei, had been targeted. Axios had reported an Israeli assassination attempt, according to Al-Monitor.",
    "before": "",
-   "changedAt": "2027-01-02T10:17:03Z",
+   "changedAt": "2027-01-02T12:10:25Z",
    "refs": [
     {
-     "title": "Trump says ‘50-50’ chance Iran’s supreme leader killed as US and Israel launch wave of attacks – live",
-     "url": "https://www.theguardian.com/world/live/2027/jan/01/explosions-iran-tehran-cities-us-israel-military-operations",
-     "publisher": "The Guardian",
-     "publishedAt": "2027-01-02T10:17:03Z",
-     "grade": "B3"
+     "title": "US and Israel launch strikes against Iran to reignite Middle East conflict",
+     "url": "https://www.ft.com/content/573a552b-e90b-4888-95d1-1ff81c9b3e56",
+     "publisher": "Financial Times",
+     "publishedAt": "2027-01-02T12:10:25Z",
+     "grade": "B2"
     },
     {
      "title": "Israel tried to assassinate Iran supreme leader Mojtaba Khamenei, Axios reports",
@@ -78,69 +78,22 @@
    ]
   },
   {
-   "id": "b36525bd",
-   "theatre": "iran",
-   "topic": "Fordow facility attacked",
+   "id": "00237bd2",
+   "theatre": "iraq",
+   "topic": "Attacks across Iraq",
    "status": "confirmed",
    "firm": true,
-   "since": "2027-01-02T10:30:34Z",
-   "now": "On 2 January, the UN nuclear watchdog said Iran’s Fordow facility had been attacked, with no increase in radiation levels, Khaleej Times reported.",
+   "since": "2027-01-02T12:30:35Z",
+   "now": "By 2 January, attacks across Iraq had killed at least 42 people and injured 165, The National reported.",
    "before": "",
-   "changedAt": "2027-01-02T09:31:22Z",
+   "changedAt": "2027-01-02T09:07:10Z",
    "refs": [
     {
-     "title": "Iran's Fordow nuclear facility attacked, no increase in radiation levels: UN watchdog",
-     "url": "https://www.khaleejtimes.com/world/mena/iran-us-israel-war-fordow-nuclear-facility-attacked",
-     "publisher": "Khaleej Times",
-     "publishedAt": "2027-01-02T09:31:22Z",
+     "title": "At least 42 killed and 165 injured in wave of attacks across Iraq",
+     "url": "https://www.thenationalnews.com/news/mena/2027/01/02/iraq-hit-by-wave-of-deadly-attacks-as-iran-war-resumes/",
+     "publisher": "The National",
+     "publishedAt": "2027-01-02T09:07:10Z",
      "grade": "B3"
-    }
-   ]
-  },
-  {
-   "id": "20f2350d",
-   "theatre": "gulf",
-   "topic": "Qatar port operations suspended",
-   "status": "confirmed",
-   "firm": true,
-   "since": "2027-01-02T10:30:34Z",
-   "now": "On 2 January, QatarEnergy suspended operations at its Ras Laffan and Mesaieed ports in Qatar and told all vessels to leave, Doha News reported.",
-   "before": "",
-   "changedAt": "2027-01-02T09:25:14Z",
-   "refs": [
-    {
-     "title": "QatarEnergy suspends all port operations amid renewed U.S.-Israel war on Iran",
-     "url": "https://dohanews.co/qatarenergy-suspends-all-port-operations-amid-renewed-u-s-israel-war-on-iran/",
-     "publisher": "Doha News",
-     "publishedAt": "2027-01-02T09:25:14Z",
-     "grade": "B3"
-    }
-   ]
-  },
-  {
-   "id": "4c22df7f",
-   "theatre": "hormuz",
-   "topic": "Hormuz transit risks",
-   "status": "confirmed",
-   "firm": true,
-   "since": "2027-01-02T10:30:34Z",
-   "now": "On 2 January, the US suspended security support for ships crossing the Strait of Hormuz, Bloomberg reported. UKMTO warned of military activity and possible navigation interference.",
-   "before": "",
-   "changedAt": "2027-01-02T07:44:37Z",
-   "refs": [
-    {
-     "title": "US Suspends Hormuz Transit Support as Iran Strikes Resume",
-     "url": "https://www.bloomberg.com/news/articles/2027-01-02/us-suspends-hormuz-transit-support-as-iran-conflict-reignites",
-     "publisher": "Bloomberg",
-     "publishedAt": "2027-01-02T07:44:37Z",
-     "grade": "B2"
-    },
-    {
-     "title": "UKMTO · Advisory · Strait of Hormuz",
-     "url": "https://www.ukmto.org/recent-incidents?incident=b683e241-7df9-48dc-8d10-22d5a88b2b05",
-     "publisher": "UKMTO",
-     "publishedAt": "2027-01-02T01:05:56Z",
-     "grade": "A1"
     }
    ]
   },
@@ -165,13 +118,33 @@
    ]
   },
   {
+   "id": "88792901",
+   "theatre": "gulf",
+   "topic": "Kuwait debris deaths",
+   "status": "confirmed",
+   "firm": true,
+   "since": "2027-01-02T12:30:35Z",
+   "now": "On 2 January, falling debris from intercepted Iranian missiles and drones killed three Egyptians in Kuwait, Gulf News reported.",
+   "before": "",
+   "changedAt": "2027-01-02T11:27:12Z",
+   "refs": [
+    {
+     "title": "Three Egyptians killed in Kuwait following Iranian missile and drone attacks",
+     "url": "https://gulfnews.com/world/mena/three-egyptians-killed-in-kuwait-following-iranian-missile-and-drone-attacks-1.500803460",
+     "publisher": "Gulf News",
+     "publishedAt": "2027-01-02T11:27:12Z",
+     "grade": "B3"
+    }
+   ]
+  },
+  {
    "id": "0c143f0e",
    "theatre": "levant",
    "topic": "Gaza attack deaths",
    "status": "confirmed",
    "firm": true,
    "since": "2027-01-02T00:30:35Z",
-   "now": "Israeli attacks killed 20 Palestinians in Gaza, medics and witnesses said, according to the BBC on 1 January.",
+   "now": "By 1 January, Israeli attacks had killed 20 Palestinians in Gaza, medics and witnesses said, according to the BBC.",
    "before": "",
    "changedAt": "2027-01-01T22:20:53Z",
    "refs": [
@@ -200,6 +173,53 @@
      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNdC1kdU5qcXFYMlluQWV1a29NTXhiaGZaTmRuZ214bDRnRENUQnhuTWdrUnFTX2dCcEhFTGplcVJiRXFpeXpVVnF0ckRyanFHaUUtc0hhV043cWZKRGh2Y3Z3MUhwSlluVGVETm1jdC14SGVaZW1TY1dqVjlQMHNMRzQteTYxc2hNNnRaM1VOd0xFck93b092c1k4N3N2OVk?oc=5",
      "publisher": "The Washington Post (via Google News)",
      "publishedAt": "2026-12-29T15:15:56Z",
+     "grade": "B3"
+    }
+   ]
+  },
+  {
+   "id": "796ba654",
+   "theatre": "sudan",
+   "topic": "Ethiopia attack allegations",
+   "status": "disputed",
+   "firm": true,
+   "since": "2027-01-02T10:30:34Z",
+   "now": "By 2 January, Sudan’s army chief said attacks on El Gedaref came from Ethiopia, Radio Dabanga reported. On 27 December, Ethiopia denied an RSF attack was launched from its territory, Al Jazeera reported.",
+   "before": "",
+   "changedAt": "2027-01-02T08:31:22Z",
+   "refs": [
+    {
+     "title": "Field Marshal El Burhan says Sudan has evidence attacks on El Gedaref and Blue Nile came from Ethiopia",
+     "url": "https://www.dabangasudan.org/en/all-news/article/field-marshal-el-burhan-says-sudan-has-evidence-attacks-on-el-gedaref-and-blue-nile-came-from-ethiopia",
+     "publisher": "Radio Dabanga",
+     "publishedAt": "2027-01-02T08:31:22Z",
+     "grade": "B3"
+    },
+    {
+     "title": "Ethiopia insists ‘RSF didn’t launch an attack from Ethiopia’s territory’",
+     "url": "https://www.aljazeera.com/video/newsfeed/2026/12/27/ethiopia-insists-rsf-didnt-launch-an-attack-from-ethiopias?traffic_source=rss",
+     "publisher": "Al Jazeera English",
+     "publishedAt": "2026-12-27T18:04:36Z",
+     "grade": "B3"
+    }
+   ]
+  },
+  {
+   "id": "b2ed8b03",
+   "theatre": "sudan",
+   "topic": "Sudan prison deaths",
+   "status": "confirmed",
+   "firm": true,
+   "since": "2026-12-30T06:30:38Z",
+   "now": "By 29 December, at least 69 people had died in a week in an RSF-run prison in Sudan, a doctors’ group said, according to Al Jazeera.",
+   "before": "",
+   "changedAt": "2026-12-29T18:43:30Z",
+   "refs": [
+    {
+     "title": "At least 69 die in Sudan’s RSF-run prison in a week, doctors group says",
+     "url": "https://www.aljazeera.com/news/2026/12/29/at-least-69-die-in-sudans-rsf-run-prison-in-a-week-doctors-group-says?traffic_source=rss",
+     "publisher": "Al Jazeera English",
+     "publishedAt": "2026-12-29T18:43:30Z",
      "grade": "B3"
     }
    ]
@@ -240,100 +260,6 @@
      "url": "https://www.jpost.com/middle-east/article-919634",
      "publisher": "The Jerusalem Post",
      "publishedAt": "2026-12-28T22:59:48Z",
-     "grade": "B3"
-    }
-   ]
-  },
-  {
-   "id": "b2ed8b03",
-   "theatre": "sudan",
-   "topic": "Sudan prison deaths",
-   "status": "confirmed",
-   "firm": true,
-   "since": "2026-12-30T06:30:38Z",
-   "now": "By 29 December, at least 69 people had died in a week in an RSF-run prison in Sudan, a doctors’ group said, according to Al Jazeera.",
-   "before": "",
-   "changedAt": "2026-12-29T18:43:30Z",
-   "refs": [
-    {
-     "title": "At least 69 die in Sudan’s RSF-run prison in a week, doctors group says",
-     "url": "https://www.aljazeera.com/news/2026/12/29/at-least-69-die-in-sudans-rsf-run-prison-in-a-week-doctors-group-says?traffic_source=rss",
-     "publisher": "Al Jazeera English",
-     "publishedAt": "2026-12-29T18:43:30Z",
-     "grade": "B3"
-    }
-   ]
-  },
-  {
-   "id": "796ba654",
-   "theatre": "sudan",
-   "topic": "Ethiopia attack allegations",
-   "status": "disputed",
-   "firm": true,
-   "since": "2027-01-02T10:30:34Z",
-   "now": "By 2 January, Sudan’s army chief said attacks on El Gedaref came from Ethiopia, Radio Dabanga reported. Ethiopia denied on 27 December that an RSF attack was launched from its territory, Al Jazeera reported.",
-   "before": "",
-   "changedAt": "2027-01-02T08:31:22Z",
-   "refs": [
-    {
-     "title": "Field Marshal El Burhan says Sudan has evidence attacks on El Gedaref and Blue Nile came from Ethiopia",
-     "url": "https://www.dabangasudan.org/en/all-news/article/field-marshal-el-burhan-says-sudan-has-evidence-attacks-on-el-gedaref-and-blue-nile-came-from-ethiopia",
-     "publisher": "Radio Dabanga",
-     "publishedAt": "2027-01-02T08:31:22Z",
-     "grade": "B3"
-    },
-    {
-     "title": "Ethiopia insists ‘RSF didn’t launch an attack from Ethiopia’s territory’",
-     "url": "https://www.aljazeera.com/video/newsfeed/2026/12/27/ethiopia-insists-rsf-didnt-launch-an-attack-from-ethiopias?traffic_source=rss",
-     "publisher": "Al Jazeera English",
-     "publishedAt": "2026-12-27T18:04:36Z",
-     "grade": "B3"
-    }
-   ]
-  },
-  {
-   "id": "bd63517c",
-   "theatre": "sudan",
-   "topic": "Galabat crossing closed",
-   "status": "confirmed",
-   "firm": true,
-   "since": "2027-01-01T20:30:19Z",
-   "now": "By 28 December, Sudan had closed the Galabat border crossing with Ethiopia and recalled its ambassador, Radio Dabanga reported.",
-   "before": "",
-   "changedAt": "2026-12-28T11:36:00Z",
-   "refs": [
-    {
-     "title": "Sudan recalls ambassador from Ethiopia, closes Galabat border crossing",
-     "url": "https://www.dabangasudan.org/en/all-news/article/sudan-recalls-ambassador-from-ethiopia-closes-galabat-border-crossing",
-     "publisher": "Radio Dabanga",
-     "publishedAt": "2026-12-28T11:36:00Z",
-     "grade": "B3"
-    }
-   ]
-  },
-  {
-   "id": "aadf4b79",
-   "theatre": "sudan",
-   "topic": "Sudan cameraman killed",
-   "status": "confirmed",
-   "firm": true,
-   "since": "2026-12-31T17:30:39Z",
-   "now": "By 31 December, a drone strike had killed an Al Jazeera cameraman in Sudan, the broadcaster reported. Sudan said the drone was launched from Ethiopia, Asharq Al-Awsat reported.",
-   "before": "",
-   "changedAt": "2026-12-31T16:12:15Z",
-   "refs": [
-    {
-     "title": "Al Jazeera staff honour colleague killed in Sudan drone strike",
-     "url": "https://www.aljazeera.com/video/newsfeed/2026/12/31/31-12-clip-al-jazeera-cameraman-killed-sudan-drone-strike?traffic_source=rss",
-     "publisher": "Al Jazeera English",
-     "publishedAt": "2026-12-31T16:12:15Z",
-     "grade": "B3"
-    },
-    {
-     "title": "Sudan Says Drone Launched from Ethiopia Killed Al Jazeera Cameraman",
-     "url": "https://english.aawsat.com/node/5358854",
-     "publisher": "Asharq Al-Awsat",
-     "publishedAt": "2026-12-31T11:44:02Z",
      "grade": "B3"
     }
    ]
@@ -394,6 +320,26 @@
      "url": "https://gulfnews.com/world/gulf/qatar/qatar-confirms-drone-attack-on-wadi-aba-saleel-logistics-facility-1.500803249",
      "publisher": "Gulf News",
      "publishedAt": "2027-01-02T08:25:53Z",
+     "grade": "B3"
+    }
+   ]
+  },
+  {
+   "id": "bd63517c",
+   "theatre": "sudan",
+   "topic": "Galabat crossing closed",
+   "status": "confirmed",
+   "firm": true,
+   "since": "2027-01-01T20:30:19Z",
+   "now": "By 28 December, Sudan had closed the Galabat border crossing with Ethiopia and recalled its ambassador, Radio Dabanga reported.",
+   "before": "",
+   "changedAt": "2026-12-28T11:36:00Z",
+   "refs": [
+    {
+     "title": "Sudan recalls ambassador from Ethiopia, closes Galabat border crossing",
+     "url": "https://www.dabangasudan.org/en/all-news/article/sudan-recalls-ambassador-from-ethiopia-closes-galabat-border-crossing",
+     "publisher": "Radio Dabanga",
+     "publishedAt": "2026-12-28T11:36:00Z",
      "grade": "B3"
     }
    ]
@@ -460,6 +406,66 @@
    ]
   },
   {
+   "id": "59684aff",
+   "theatre": "hormuz",
+   "topic": "Mina Al Fahal tanker",
+   "status": "confirmed",
+   "firm": true,
+   "since": "2027-01-02T12:30:35Z",
+   "now": "On 2 January, UKMTO said a tanker reported being hit by two unknown projectiles, causing smoke, 44 nautical miles northwest of Mina Al Fahal, Oman.",
+   "before": "",
+   "changedAt": "2027-01-02T12:15:00Z",
+   "refs": [
+    {
+     "title": "UKMTO #4 · Attack · Gulf of Oman",
+     "url": "https://www.ukmto.org/recent-incidents?incident=d313e7f2-f53e-476b-8953-bfa673a253ae",
+     "publisher": "UKMTO",
+     "publishedAt": "2027-01-02T12:15:00Z",
+     "grade": "A1"
+    }
+   ]
+  },
+  {
+   "id": "4c22df7f",
+   "theatre": "hormuz",
+   "topic": "Hormuz navigation warning",
+   "status": "confirmed",
+   "firm": true,
+   "since": "2027-01-02T12:30:35Z",
+   "now": "On 2 January, UKMTO warned of significant military activity and possible electronic interference affecting navigation in the Strait of Hormuz.",
+   "before": "",
+   "changedAt": "2027-01-02T11:53:59Z",
+   "refs": [
+    {
+     "title": "UKMTO #3 · Advisory · UKMTO VRA",
+     "url": "https://www.ukmto.org/recent-incidents?incident=ac6f56e1-638a-4b60-a0e6-4cdda05cdfce",
+     "publisher": "UKMTO",
+     "publishedAt": "2027-01-02T11:53:59Z",
+     "grade": "A1"
+    }
+   ]
+  },
+  {
+   "id": "f58e0557",
+   "theatre": "hormuz",
+   "topic": "Sohar tanker explosion",
+   "status": "confirmed",
+   "firm": true,
+   "since": "2027-01-01T01:30:36Z",
+   "now": "On 1 January, UKMTO said a tanker reported an explosion from an unknown projectile on its port side, nine nautical miles north of Sohar, Oman.",
+   "before": "",
+   "changedAt": "2027-01-01T00:07:13Z",
+   "refs": [
+    {
+     "title": "UKMTO #283 · Attack · Gulf of Oman",
+     "url": "https://www.ukmto.org/recent-incidents?incident=b7882bde-0c42-4301-89b7-e451e0444d7d",
+     "publisher": "UKMTO",
+     "publishedAt": "2027-01-01T00:07:13Z",
+     "grade": "A1"
+    }
+   ]
+  },
+  {
    "id": "38b065e1",
    "theatre": "redsea",
    "topic": "Second Jazan tanker",
@@ -498,67 +504,7 @@
      "grade": "B3"
     }
    ]
-  },
-  {
-   "id": "f58e0557",
-   "theatre": "hormuz",
-   "topic": "Sohar tanker explosion",
-   "status": "confirmed",
-   "firm": true,
-   "since": "2027-01-01T01:30:36Z",
-   "now": "On 1 January, UKMTO said a tanker had reported an explosion from an unknown projectile on its port side, nine nautical miles north of Sohar, Oman.",
-   "before": "",
-   "changedAt": "2027-01-01T00:07:13Z",
-   "refs": [
-    {
-     "title": "UKMTO #283 · Attack · Gulf of Oman",
-     "url": "https://www.ukmto.org/recent-incidents?incident=b7882bde-0c42-4301-89b7-e451e0444d7d",
-     "publisher": "UKMTO",
-     "publishedAt": "2027-01-01T00:07:13Z",
-     "grade": "A1"
-    }
-   ]
-  },
-  {
-   "id": "fd44ee90",
-   "theatre": "hormuz",
-   "topic": "Fujairah carrier fire",
-   "status": "confirmed",
-   "firm": true,
-   "since": "2026-12-30T17:30:41Z",
-   "now": "On 30 December, UKMTO said a third party reported that a vehicle carrier had been hit by an unknown projectile and caught fire five nautical miles east of Fujairah, UAE.",
-   "before": "",
-   "changedAt": "2026-12-30T09:00:18Z",
-   "refs": [
-    {
-     "title": "UKMTO #281 · Attack · Gulf of Oman",
-     "url": "https://www.ukmto.org/recent-incidents?incident=925fe33c-41ff-46c9-b8c1-16503faf7006",
-     "publisher": "UKMTO",
-     "publishedAt": "2026-12-30T09:00:18Z",
-     "grade": "A1"
-    }
-   ]
   }
  ],
- "conflicts": [
-  {
-   "where": "brief",
-   "key": "sections.2.2",
-   "textAt": "2027-01-02T09:00:34Z",
-   "quote": "10 nautical miles north of Sohar",
-   "kind": "detail",
-   "fact": "f58e0557",
-   "now": "On 1 January, UKMTO said a tanker had reported an explosion from an unknown projectile on its port side, nine nautical miles north of Sohar, Oman.",
-   "since": "2027-01-01T01:30:36Z",
-   "changedAt": "2027-01-01T00:07:13Z",
-   "refs": [
-    {
-     "title": "UKMTO #283 · Attack · Gulf of Oman",
-     "url": "https://www.ukmto.org/recent-incidents?incident=b7882bde-0c42-4301-89b7-e451e0444d7d",
-     "publisher": "UKMTO"
-    }
-   ],
-   "at": "2027-01-02T10:30:34Z"
-  }
- ]
+ "conflicts": []
 }
