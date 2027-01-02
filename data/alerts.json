@@ -1,8 +1,140 @@
 {
- "generated": "2027-01-02T11:20:36Z",
+ "generated": "2027-01-02T11:31:03Z",
  "alerts": [
   {
-   "key": "e61e5d47c0",
+   "key": "fa3cecc1c1",
+   "eventId": "fa3cecc1c1",
+   "title": "3 Egyptians Killed in Attacks on Kuwait",
+   "theatre": "nile",
+   "tag": "Conflict",
+   "countries": [
+    "EG",
+    "KW"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Asharq Al-Awsat",
+     "The Peninsula"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 2 newsrooms"
+   },
+   "phase": "developing",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2027-01-02T11:19:43Z",
+   "updated": "2027-01-02T11:28:21Z",
+   "url": "https://english.aawsat.com/node/5359460"
+  },
+  {
+   "key": "bf3d126839",
+   "eventId": "bf3d126839",
+   "title": "Death in Dubai, explosions across Gulf as Iran attacks seven Arab nations",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "AE",
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Ynetnews"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2027-01-02T11:25:08Z",
+   "updated": "2027-01-02T11:25:08Z",
+   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFByTVRUOGJQSnQtck1QVElRVzBlLUV0RjNVaUs3R1ZjWW5GQzJ1d2JZWnpmU1U0VEFFV0x0T1luMmJtVW52bU52ZHM0enE4N1RLOV9JcThR?oc=5"
+  },
+  {
+   "key": "00192c8394",
+   "eventId": "00192c8394",
+   "title": "Attacks on 25 sites across Iraq kill 28 and wound 120",
+   "theatre": "iraq",
+   "tag": "Conflict",
+   "countries": [
+    "IQ"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Shafaq News",
+     "IraqiNews"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Reported by 2 newsrooms · unconfirmed"
+   },
+   "phase": "developing",
+   "reason": "severity",
+   "label": "",
+   "first": "2027-01-02T11:18:14Z",
+   "updated": "2027-01-02T11:24:41Z",
+   "url": "https://shafaq.com/en/Security/Attacks-on-25-sites-across-Iraq-kill-28-and-wound-120"
+  },
+  {
+   "key": "793c2349fe",
+   "eventId": "793c2349fe",
+   "title": "NOC Chairman Announces Libya’s Highest Oil Production Level Since 2013",
+   "theatre": "libya",
+   "tag": "Energy",
+   "countries": [
+    "LY"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Libya Review"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2027-01-02T11:21:10Z",
+   "updated": "2027-01-02T11:21:10Z",
+   "url": "https://libyareview.com/70702/noc-chairman-announces-libyas-highest-oil-production-level-since-2013/"
+  },
+  {
+   "key": "008275c30d",
    "eventId": "e61e5d47c0",
    "title": "IDF targets Iran’s Natanz uranium enrichment facility in renewed military offensive",
    "theatre": "iran",
@@ -31,7 +163,7 @@
    "phase": "developing",
    "reason": "severity",
    "label": "",
-   "first": "2027-01-02T11:10:13Z",
+   "first": "2027-01-02T11:08:01Z",
    "updated": "2027-01-02T11:16:35Z",
    "url": "https://www.jpost.com/middle-east/iran-news/article-920108"
   },
@@ -49,19 +181,19 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 2,
+    "newsrooms": 3,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Bloomberg",
      "Argus Media"
     ],
-    "outlets": 2,
+    "outlets": 3,
     "origins": 0,
-    "independentCount": 2,
+    "independentCount": 3,
     "provenance": true,
     "contestChecked": true,
-    "label": "Corroborated by 2 newsrooms"
+    "label": "Corroborated by 3 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
@@ -73,7 +205,43 @@
   {
    "key": "134cc759ba",
    "eventId": "134cc759ba",
-   "title": "Israeli Broadcaster Claims Mojtaba Khamenei Has Been Killed",
+   "title": "IDF spokesperson states Israel \"targeted the Iranian Supreme Leader Mojtaba Khamenei\" during strikes",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "IL",
+    "US",
+    "LB"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 4,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Associated Press",
+     "Kurdistan24"
+    ],
+    "outlets": 5,
+    "origins": 1,
+    "independentCount": 4,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 4 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2027-01-02T07:41:22Z",
+   "updated": "2027-01-02T11:16:00Z",
+   "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxPMFM4SnZ6aVNhZWNvZDFPX0phV1lrTks0d3lzT3JSSTUxLU93RnBZdUZVd2t1c05GNldBR1llMkFvXy1nYWRNSUlsSlpnY3hOalNYSmpxX0Q5d0pBem8waWloXzEwWV8tVDI1eWtaNjYxZllTeUhRSFdWZEZYNTZnS2o4N21ZWVRJdENaQWoxYTBjcHJfQk5qUlAtTGFtUXNjRGVMN0tsdzM0WkMyTm9weXExdXVWMFdFODdMalZnNlRJODNpMHJvY1BYeFdIZDY3VU94SkJWaERlaHBvV0ZtT0hxNjBQbjhia29STw?oc=5"
+  },
+  {
+   "key": "80874e67e4",
+   "eventId": "80874e67e4",
+   "title": "Iran threatens to widen attacks to ports and undersea internet cables",
    "theatre": "iran",
    "tag": "Conflict",
    "countries": [
@@ -81,30 +249,28 @@
     "IL",
     "US"
    ],
-   "severity": 5,
+   "severity": 2,
    "evidence": {
-    "status": "claimed",
-    "newsrooms": 2,
+    "status": "reported",
+    "newsrooms": 1,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Kurdistan24",
-     "Egypt Independent"
+     "Arab Times"
     ],
-    "outlets": 3,
+    "outlets": 1,
     "origins": 0,
-    "speaker": "Israeli Broadcaster",
-    "independentCount": 2,
+    "independentCount": 1,
     "provenance": true,
     "contestChecked": true,
-    "label": "Claim, not confirmed"
+    "label": "One eligible newsroom"
    },
-   "phase": "sustained",
-   "reason": "severity",
+   "phase": "developing",
+   "reason": "developing",
    "label": "",
-   "first": "2027-01-02T07:41:22Z",
-   "updated": "2027-01-02T11:07:00Z",
-   "url": "https://www.kurdistan24.net/en/story/964453/israeli-broadcaster-claims-mojtaba-khamenei-has-been-killed"
+   "first": "2027-01-02T10:28:15Z",
+   "updated": "2027-01-02T11:14:00Z",
+   "url": "https://www.arabtimesonline.com/news/iran-threatens-to-widen-attacks-to-ports-and-undersea-internet-cables/"
   },
   {
    "key": "bf339ab68a",
@@ -141,39 +307,6 @@
    "first": "2027-01-02T05:14:00Z",
    "updated": "2027-01-02T11:06:00Z",
    "url": "https://yemenonline.info/gulf-news/15135"
-  },
-  {
-   "key": "e6f312cbdb",
-   "eventId": "e6f312cbdb",
-   "title": "Iraq detects no radiation increase after Fordow strikes",
-   "theatre": "iraq",
-   "tag": "Conflict",
-   "countries": [
-    "IQ",
-    "IR"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Shafaq News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2027-01-02T11:05:45Z",
-   "updated": "2027-01-02T11:05:45Z",
-   "url": "https://shafaq.com/en/society/Iraq-detects-no-radiation-increase-after-Fordow-strikes"
   },
   {
    "key": "6e6314bc4f",
@@ -681,7 +814,7 @@
     "contestChecked": true,
     "label": "Reported by 2 newsrooms · unconfirmed"
    },
-   "phase": "developing",
+   "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2027-01-02T09:23:58Z",
@@ -721,6 +854,43 @@
    "first": "2027-01-02T08:06:10Z",
    "updated": "2027-01-02T09:58:13Z",
    "url": "https://gulfnews.com/world/gulf/qatar/qatar-confirms-drone-attack-on-wadi-aba-saleel-logistics-facility-1.500803249"
+  },
+  {
+   "key": "20ca43b5e9",
+   "eventId": "070506a3fc",
+   "title": "QatarEnergy Suspends Port Operations After Iranian Threat",
+   "theatre": "iran",
+   "tag": "Shipping",
+   "countries": [
+    "QA",
+    "IR",
+    "US",
+    "IL"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Bloomberg",
+     "The National"
+    ],
+    "outlets": 4,
+    "origins": 0,
+    "speaker": "QatarEnergy",
+    "independentCount": 3,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to QatarEnergy, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2027-01-02T08:29:18Z",
+   "updated": "2027-01-02T09:57:22Z",
+   "url": "https://www.bloomberg.com/news/articles/2027-01-02/qatarenergy-suspends-port-operations-after-iranian-threat"
   },
   {
    "key": "9da7163d5b",
@@ -859,180 +1029,6 @@
    "first": "2027-01-02T09:53:18Z",
    "updated": "2027-01-02T09:53:18Z",
    "url": "https://www.newarab.com/news/gulf-states-alert-iran-launches-retaliatory-attacks"
-  },
-  {
-   "key": "4cdf524901",
-   "eventId": "4cdf524901",
-   "title": "UN watchdog IAEA says Iran confirms attacks on Fordow nuclear facility",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "US",
-    "IL"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 4,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters",
-     "Khaleej Times"
-    ],
-    "outlets": 7,
-    "origins": 1,
-    "speaker": "UN watchdog IAEA",
-    "independentCount": 4,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to UN watchdog IAEA, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2027-01-02T06:31:36Z",
-   "updated": "2027-01-02T09:53:06Z",
-   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPNTMtMThERjdSTVAtVVVUR1EyWVFHNHAzVFBrUjMyNXFCa2RrZlNyWVozWEpDOWVYOWdSamxRdGV2SmphWkEyd2lhcWZ2WHdCYkFTdjhLVmVpVGowbmIzMTBzenhSTnVFazY4N3dtOGtUaFY5QlVEUGlVWjJKdEUxckRfYW4yOW9mVXJ6UjVMZkRoVHBWb2gySnNDc3VIWTNqQUpGbjMtZ2JpLV9u?oc=5"
-  },
-  {
-   "key": "6e417da7db",
-   "eventId": "6e417da7db",
-   "title": "Drone targets building in Qatar’s Education City, causing damage",
-   "theatre": "gulf",
-   "tag": "Other",
-   "countries": [
-    "QA"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Arab Times"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "severity",
-   "label": "",
-   "first": "2027-01-02T09:51:00Z",
-   "updated": "2027-01-02T09:51:00Z",
-   "url": "https://www.arabtimesonline.com/news/drone-targets-building-in-qatars-education-city-causing-damage/"
-  },
-  {
-   "key": "d920e48adf",
-   "eventId": "a3fe771256",
-   "title": "Iraq confirms attacks on US Embassy, Erbil airport",
-   "theatre": "iraq",
-   "tag": "Conflict",
-   "countries": [
-    "IQ",
-    "US",
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 3,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Shafaq News",
-     "IraqiNews"
-    ],
-    "outlets": 3,
-    "origins": 0,
-    "speaker": "Iraq",
-    "independentCount": 3,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to Iraq, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2027-01-02T08:18:34Z",
-   "updated": "2027-01-02T09:45:48Z",
-   "url": "https://shafaq.com/en/Security/Iraq-confirms-attacks-on-US-Embassy-Erbil-airport-5"
-  },
-  {
-   "key": "37761875a5",
-   "eventId": "25f1b77d75",
-   "title": "US embassy in Riyadh hit by drones: Western diplomatic sources to AFP - Region - World",
-   "theatre": "gulf",
-   "tag": "Politics",
-   "countries": [
-    "SA",
-    "US"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "News of Bahrain"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2027-01-02T08:47:04Z",
-   "updated": "2027-01-02T09:44:38Z",
-   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNZmc2cVprTFhuN295X054ZnpJUk03OWZ4akotUkRwVnNqaE9wcVozTFhCNEVwUm5yMXlUb3ZoOFBvZjRDcFJFd09udEVJQjRlLVdzT0JQUGFLV1JqSFpUNGFvSzFKOFQ1N013eFR1em1INkNkUEEybFdUQWNxbnE0eTk0LXFaMEVwZWdzbXcxcnZPVUJxM1RveGRuZ1hVdjBGbEl3WmF3UGFCSHl4d2F3TjBn?oc=5"
-  },
-  {
-   "key": "6f14498e25",
-   "eventId": "6f14498e25",
-   "title": "US warns citizens against travel to three Middle Eastern countries amid Iran strikes",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "AE",
-    "IL",
-    "IR",
-    "QA",
-    "SA",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Egypt Independent"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2027-01-02T09:44:02Z",
-   "updated": "2027-01-02T09:44:02Z",
-   "url": "https://www.egyptindependent.com/us-warns-citizens-against-travel-to-three-middle-eastern-countries-amid-iran-strikes/"
   }
  ]
 }
