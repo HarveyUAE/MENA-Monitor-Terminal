@@ -255,6 +255,8 @@ def detect(items, events, previous, now, holds=frozenset(), campaign=CAMPAIGNS[0
         out = {"version": VERSION, "checkedAt": iso(now), "active": False}
         if isinstance(ended, dict):
             out["last"] = {k: v for k, v in ended.items() if k not in ("version", "checkedAt", "active", "last")}
+            if out["last"].get("refs"):
+                out["last"]["refs"] = [r for r in out["last"]["refs"] if news_url_allowed(r, holds)]
         return out
 
     was = was or {}
@@ -320,13 +322,69 @@ def strikes_line(state):
     return f"{who} strikes on Iran since {gulf_date(state['since'])}, reported by {state['newsrooms']} newsrooms."
 
 
+REASON = "large-scale strikes under way"
+UNDER_FIRE = "reported under Iranian fire"
+UNDER_FIRE_LEVEL = 3
+
+
+def _moved(row, shown, now):
+    """Stamp a move once. A level the page already shows keeps the stamp it has."""
+    was = shown.get("level")
+    if was and was != row["level"]:
+        row.update(prev=was, changedAt=iso(now), trend="up" if row["level"] > was else "down")
+    elif shown.get("changedAt"):
+        row.update(prev=shown.get("prev"), changedAt=shown["changedAt"], trend=shown.get("trend", "flat"))
+
+
+def escalate(snap, state, now, shown=None):
+    """Apply an active campaign to a levels snapshot, in place. Returns whether anything changed.
+
+    `shown` is the snapshot the page carries now, when `snap` is a review that is about to replace it.
+    """
+    shown = shown or snap
+    before = json.dumps(snap, sort_keys=True)
+    theatres, states = snap.get("theatres") or {}, snap.get("states")
+    old_theatres, old_states = (json.loads(json.dumps(shown.get(k) or {})) for k in ("theatres", "states"))
+    refs = [{k: r[k] for k in ("title", "url", "publisher", "publishedAt")} for r in state.get("refs") or []]
+    for key in state.get("theatres") or []:
+        row = theatres.get(key)
+        if not isinstance(row, dict):
+            continue
+        met = dict(row.get("lastMet") or {})
+        for step in map(str, range(1, 6)):
+            met[step] = max(met.get(step, ""), state["lastMet"])
+        row.update(level=5, lastMet=met, reasons=[REASON], line=strikes_line(state), refs=refs or row.get("refs") or [])
+        row.pop("basis", None)
+        row.pop("own", None)
+        _moved(row, old_theatres.get(key) or {}, now)
+    if states is not None:
+        line = f"Reported under Iranian fire since {gulf_date(state['since'])}."
+        for key in state.get("reach") or []:
+            row = states.get(key)
+            if row and (row.get("level") or 0) >= UNDER_FIRE_LEVEL and not row.get("underFire"):
+                continue
+            row = states.setdefault(key, {"lastMet": {}, "refs": [], "trend": "flat"})
+            if not row.get("underFire"):
+                row["own"] = row.get("own", row.get("level")) or 1     # its own rating, for when the campaign is over
+                row["assessedAt"] = iso(now)
+            row.update(level=max(row.get("level") or 0, UNDER_FIRE_LEVEL), underFire=True, line=line, reasons=[UNDER_FIRE], refs=[])
+            _moved(row, old_states.get(key) or {}, now)
+        gulf = theatres.get("gulf")
+        lifted = [k for k in state.get("reach") or [] if k in states]
+        if isinstance(gulf, dict) and lifted and (gulf.get("level") or 0) < UNDER_FIRE_LEVEL:
+            gulf.update(level=UNDER_FIRE_LEVEL, drivers=lifted, line=line, reasons=[UNDER_FIRE], refs=[])
+            _moved(gulf, old_theatres.get("gulf") or {}, now)
+    return json.dumps(snap, sort_keys=True) != before
+
+
 def run(data, now, holds):
     data = Path(data)
     feed = load_json(data / "feed.json", {})
     previous = load_json(data / OUTPUT, {})
     checked = parse_time(feed.get("lastSuccessfulCheck"))
-    if not feed.get("items") or feed.get("curatedOnly") or not checked or now - checked > timedelta(minutes=90):
-        print("Escalation check skipped: held or stale evidence.")
+    # Holds do not stop the check: detect() leaves held URLs out, including from what the last file kept.
+    if not feed.get("items") or not checked or now - checked > timedelta(minutes=90):
+        print("Escalation check skipped: stale evidence.")
         return None
     state = detect(feed["items"], feed.get("events"), previous, now, holds)
     write_json(data / OUTPUT, state, separators=(",", ":"), newline=False)

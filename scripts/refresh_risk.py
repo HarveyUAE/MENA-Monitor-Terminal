@@ -9,6 +9,7 @@ from datetime import timedelta
 from pathlib import Path
 from urllib.parse import urlsplit
 
+import escalation
 import facts
 import financial_records as finance
 from news_index import direct_official
@@ -18,7 +19,8 @@ from atomic_io import write_json
 from digest_quality import digest_eligible
 from fetch_feeds import (contested_urls, load_gazetteer, mentions_held, held_news_urls, moderation_url, news_url_allowed,
                          alarm_level, severity_of, sports_feature, tag_geo)
-from scenario_shadow import MATERIAL, MAX_STEP, evidence_for, resolution_rules, review_ref, signpost_direction
+from scenario_shadow import (ESCALATION_STEP, MATERIAL, MAX_STEP, evidence_for, large_move_ok, resolution_rules, review_ref,
+                             signpost_direction)
 from theatre_merge import retire
 from sync_desk import (PROFILE_WITHDRAWN, PUBLISHED_WEIGHTS, SCORE_COUNTRIES, _parse_ts,
                        apply_profile_holds, clear_profile_analysis, record_level_history, stamp_level_changes)
@@ -781,7 +783,7 @@ def second_reading(priors, proposals, evidence, models, now, rescaled=False):
     return found
 
 
-def state_levels(old, evidence, models, now, used, store, snapshot):
+def state_levels(old, evidence, models, now, used, store, snapshot, campaign=None):
     """The countries on the map, rated on the theatre criteria in the same review, so the two can never disagree."""
     text, model = models.complete(levels.build_prompt(evidence, levels.STATE_IDS), max_tokens=24000, task="analysis")
     proposals = levels.read_reply(text, levels.STATE_IDS)
@@ -813,6 +815,11 @@ def state_levels(old, evidence, models, now, used, store, snapshot):
             own = prior.get("own", prior.get("level"))
             if prior.get("level") and at and now - at < timedelta(days=3) and not (harm and own == 1):
                 kept[key] = dict(prior, level=own, own=own, kept=True, line=levels.KEPT if own == 1 else prior.get("line", ""), trend="flat")
+                kept[key].pop("underFire", None)
+            elif campaign and levels.strait_floor(key, snapshot):
+                # Under a campaign a country must not leave the map over a report that fails the evidence rule.
+                kept[key] = dict(level=1, own=1, unconfirmed=True, lastMet=assessed["lastMet"], assessedAt=iso(now),
+                                 line=levels.UNCONFIRMED, reasons=["not yet confirmed"], refs=[], trend="flat")
             continue
         if assessed["reasons"] and assessed["reasons"][0].startswith("held at"):   # today's lesser reports do not describe it
             met, refs = _parse_ts(assessed["lastMet"][str(level)]), []
@@ -840,7 +847,7 @@ def state_levels(old, evidence, models, now, used, store, snapshot):
     return out
 
 
-def regional(snapshot, evidence, models, now, store=None):
+def regional(snapshot, evidence, models, now, store=None, campaign=None):
     """Run the published criteria against the live baseline. Never copy shadow levels."""
     old = snapshot["theatres"]
     # Levels set under an earlier scale are not held or compared: the first review on a new scale starts clean.
@@ -882,7 +889,7 @@ def regional(snapshot, evidence, models, now, store=None):
     asked = any(k in evidence for k in levels.STATE_IDS)
     if asked:
         try:
-            states = state_levels(states, evidence, models, now, used, store or {}, snapshot)
+            states = state_levels(states, evidence, models, now, used, store or {}, snapshot, campaign)
         except DraftError as error:   # the theatres stand on their own; the countries keep their last ratings
             if rescaled or isinstance(error, NoSecondReading):   # none is on the new scale, or a rise waits unread: try the review again
                 raise
@@ -1538,7 +1545,15 @@ def update_scenario_text(scen, reply, rows, now, model):
     return True
 
 
-def scenario_text(rows, buckets, models, now):
+def text_overtaken(key, scen, campaign):
+    """Whether a campaign began after this set's analysis was written."""
+    if not campaign or campaign.get("set") != key:
+        return False
+    written = _parse_ts(scen.get("textAssessedAt"))
+    return not written or _parse_ts(campaign["since"]) > written
+
+
+def scenario_text(rows, buckets, models, now, campaign=None):
     """Rewrite each scenario set's analysis with Gemini. Returns new rows; a set that fails keeps its text."""
     out = deepcopy(rows)
     done = 0
@@ -1547,7 +1562,8 @@ def scenario_text(rows, buckets, models, now):
             continue
         fresh = _parse_ts(scen.get("textAssessedAt"))
         tried = _parse_ts(scen.get("textTriedAt"))
-        if (fresh and now - fresh < SCENARIO_TEXT_INTERVAL and scen.get("textMethod") == ANALYSIS_METHOD) or (tried and now - tried < SCENARIO_TEXT_RETRY):
+        if (fresh and now - fresh < SCENARIO_TEXT_INTERVAL and scen.get("textMethod") == ANALYSIS_METHOD
+                and not text_overtaken(key, scen, campaign)) or (tried and now - tried < SCENARIO_TEXT_RETRY):
             continue
         evidence = [dict(r, id=i) for i, r in enumerate(evidence_for(key, buckets), 1)]
         if not evidence:
@@ -1640,7 +1656,7 @@ def lost_citation(result, made, pool, current=None):
     return "the odds, notes or evidence break the rules"
 
 
-def valid_scenario_changes(before, result, made, pool, current=None):
+def valid_scenario_changes(before, result, made, pool, current=None, step=MAX_STEP):
     """Recheck the review's probability and evidence rules before mutating the published set."""
     after, notes = result["proposed"], result.get("cases")
     if (result.get("reasons") or result.get("published") != before or set(after) != set(before)
@@ -1657,7 +1673,7 @@ def valid_scenario_changes(before, result, made, pool, current=None):
             return False
         delta = abs(after[cid] - old)
         refs = scenario_refs(case.get("refs", []), made, pool, current)
-        if refs is None or delta > MAX_STEP or (case.get("note") and (not refs or not levels.grounded(case["note"], refs))):
+        if refs is None or not large_move_ok(delta, refs, step) or (case.get("note") and (not refs or not levels.grounded(case["note"], refs))):
             return False
         if delta >= MATERIAL and not levels.evidence_ok(refs):
             return False
@@ -1666,7 +1682,7 @@ def valid_scenario_changes(before, result, made, pool, current=None):
     return True
 
 
-def scenarios(rows, review, now, buckets=None, current=None):
+def scenarios(rows, review, now, buckets=None, current=None, campaign=None):
     """Publish the automated scenario review (data/scenario-shadow.json) onto the scenario sets.
 
     Pure: returns a new list of [id, set] rows. A set is updated only when the review is fresh, passed its
@@ -1690,7 +1706,9 @@ def scenarios(rows, review, now, buckets=None, current=None):
         assessed = parse_time(scen.get("assessedAt"))
         if assessed and made <= assessed:
             continue
-        if len(cases) != len(before) or not valid_scenario_changes(before, result, made, pool, current):
+        # The wider step is read from escalation.json, never from the review.
+        step = ESCALATION_STEP if campaign and campaign.get("set") == key else MAX_STEP
+        if len(cases) != len(before) or not valid_scenario_changes(before, result, made, pool, current, step):
             why = ("it was made against other published odds" if result.get("published") != before
                    else lost_citation(result, made, pool, current))
             print(f"::warning::{key}: scenario review not published, {why}")
@@ -1772,7 +1790,10 @@ def scenarios(rows, review, now, buckets=None, current=None):
             scen["stateRefs"] = [review_ref(ref) for ref in state_refs]
         rest = [part for part in re.split(r"(?<=\.)\s+", scen.get("method") or "")
                 if part and "Claude" not in part and not part.startswith("Automated daily review")]
-        scen["method"] = " ".join([SCENARIO_METHOD, *rest])
+        method = SCENARIO_METHOD
+        if step != MAX_STEP:
+            method = method.replace("in a review,", f"in a review ({step} during a large-scale campaign, on three strong sources),")
+        scen["method"] = " ".join([method, *rest])
         scen.update(asOf=f"{now.day} {now:%b %Y}", assessedAt=iso(now),
                     review={"by": str(review.get("model") or "AI model"), "date": day,
                             "status": "Automated, no human review"})
@@ -1800,13 +1821,13 @@ class strongest:
         self.models.gemini_models = self.held
 
 
-def level_interval(snap, store=None):
+def level_interval(snap, store=None, campaign=None):
     """Four hours, or one when only a light model was free last time or the news has reversed a published line."""
     # A line the last review could not renew, for want of reports, would not be renewed by another one either.
     overtaken = any(facts.reversed_since(store or {}, f"theatre:{key}", row["assessedAt"])
                     for key, row in (snap.get("theatres") or {}).items()
                     if isinstance(row, dict) and row.get("assessedAt") and row["assessedAt"] == snap.get("levelsAssessedAt"))
-    return timedelta(hours=1 if overtaken or "lite" in str(snap.get("levelsModel")) else 4)
+    return timedelta(hours=1 if overtaken or "lite" in str(snap.get("levelsModel")) else 2 if campaign else 4)
 
 
 def settle_strait(doc, data, now):
@@ -1833,6 +1854,16 @@ def settle_strait(doc, data, now):
     write_json(data / "desk.json", doc, separators=(",", ":"), newline=False)
 
 
+def settle_escalation(doc, data, campaign, now):
+    """Hold an active campaign's levels on every refresh, with or without a model."""
+    snap = levels.snapshot_of(doc)
+    if not campaign or snap.get("levelsMethod", levels.METHOD) != levels.METHOD:
+        return
+    if escalation.escalate(snap, campaign, now):
+        record_level_history(doc, path=data / "level-history.json", now=now)
+        write_json(data / "desk.json", doc, separators=(",", ":"), newline=False)
+
+
 def refresh(data, models, now, holds):
     def read(name):
         return json.loads((data / (name + ".json")).read_text())
@@ -1851,6 +1882,7 @@ def refresh(data, models, now, holds):
     # that stay up for days do without them.
     shipping = read("portwatch") if (data / "portwatch.json").exists() else {}
     snap = levels.snapshot_of(doc)
+    campaign = escalation.current(data, now)
     store = facts.load(data, now)
     models.background = facts.block(store)
     score = dict(doc["cols"]["scorecards"])["latest"]
@@ -1870,8 +1902,9 @@ def refresh(data, models, now, holds):
     if mentions_held(shadow, holds):   # held since the review was written
         shadow = {}
     # Due when any set's analysis is two days old, except a set that failed within the last six hours.
-    text_due = [b for _, b in scen_rows if isinstance(b, dict)
-                and not (b.get("textMethod") == ANALYSIS_METHOD and _parse_ts(b.get("textAssessedAt")) and now - _parse_ts(b["textAssessedAt"]) < SCENARIO_TEXT_INTERVAL)
+    text_due = [b for k, b in scen_rows if isinstance(b, dict)
+                and not (b.get("textMethod") == ANALYSIS_METHOD and _parse_ts(b.get("textAssessedAt")) and now - _parse_ts(b["textAssessedAt"]) < SCENARIO_TEXT_INTERVAL
+                         and not text_overtaken(k, b, campaign))
                 and not (_parse_ts(b.get("textTriedAt")) and now - _parse_ts(b["textTriedAt"]) < SCENARIO_TEXT_RETRY)]
     text_stamp = None if text_due else iso(now)
     if any(isinstance(body, dict) and "stateRefs" not in body and ((shadow.get("sets") or {}).get(key) or {}).get("state")
@@ -1882,6 +1915,10 @@ def refresh(data, models, now, holds):
     methods = doc.get("reviewMethods") if isinstance(doc.get("reviewMethods"), dict) else {}
     made = _parse_ts(shadow.get("generatedAt"))
     if methods.get("scenarios") != ANALYSIS_METHOD and made and scen_stamp and made > max(scen_stamps):
+        scen_stamp = None
+    # A campaign does not wait for the daily clock: a review made after the odds shown for its set publishes at once.
+    shown = dict(scen_rows).get(campaign["set"]) if campaign else None
+    if made and isinstance(shown, dict) and (at := _parse_ts(shown.get("assessedAt"))) and made > at:
         scen_stamp = None
     failed, model_runs, broken = [], 0, False   # broken: something other than an account failed
     waiting = {kind: at for kind, at in (doc.get("failedReviews") if isinstance(doc.get("failedReviews"), dict) else {}).items()
@@ -1907,7 +1944,7 @@ def refresh(data, models, now, holds):
 
     for kind, baseline, stamp, interval in (
         ("regional", snap, (snap.get("levelsAssessedAt") or snap.get("updated"))
-         if snap.get("levelsMethod") == levels.METHOD else None, level_interval(snap, store)),
+         if snap.get("levelsMethod") == levels.METHOD else None, level_interval(snap, store, campaign)),
         ("countries", score, score.get("asOf"), timedelta(days=5)),
         ("scenarios", None, scen_stamp, SCENARIO_INTERVAL),
         ("profiles", None, prof_stamp, PROFILE_INTERVAL),
@@ -1919,6 +1956,8 @@ def refresh(data, models, now, holds):
         if kind in ("regional", "countries", "context", "chokepoints") and methods.get(kind) != ANALYSIS_METHOD:
             previous = None
         if kind == "regional" and snap.get("levelsAssessedAt") and "states" not in snap:   # the first review with country levels
+            previous = None
+        if kind == "regional" and campaign and previous and _parse_ts(campaign["since"]) > previous:
             previous = None
         if previous and now-interval < previous <= now or (kind == "scenarios" and not scen_rows) \
                 or (kind == "profiles" and (not prof_rows or model_runs)) \
@@ -1937,7 +1976,9 @@ def refresh(data, models, now, holds):
                 for key, rows in evidence.items():
                     evidence[key] = [r for r in rows if not sports_feature(r["title"])]
                 with strongest(models):
-                    new = regional(snap, evidence, models, now, store)
+                    new = regional(snap, evidence, models, now, store, campaign)
+                if campaign:   # before the level history is written, so a held level is not logged as a fall and a rise
+                    escalation.escalate(new, campaign, now, snap)
             elif kind == "countries":
                 selection = {}
                 reports = country_reports(country_feed, archive, now, holds, selection, assessed_at=score.get("asOf"))
@@ -1947,7 +1988,7 @@ def refresh(data, models, now, holds):
             elif kind == "scenario_text":
                 buckets = levels.gather_evidence(feed, archive, read("situation"), holds, now)
                 new = scenario_text(doc["cols"].get("scenarios") or [], {k: [r for r in v if not sports_feature(r["title"])]
-                                                for k, v in buckets.items()}, models, now)
+                                                for k, v in buckets.items()}, models, now, campaign)
             elif kind == "chokepoints":
                 buckets = levels.gather_evidence(feed, archive, read("situation"), holds, now, shipping)
                 new = chokepoints(snap, {k: [r for r in rows if not sports_feature(r["title"])]
@@ -1960,7 +2001,7 @@ def refresh(data, models, now, holds):
             else:
                 buckets = levels.gather_evidence(feed, archive, read("situation"), holds, made, shipping) if made else {}
                 current = levels.current_reports(feed, archive, read("situation"), holds, now) if made else {}
-                new = scenarios(doc["cols"].get("scenarios") or [], shadow, now, buckets, current)
+                new = scenarios(doc["cols"].get("scenarios") or [], shadow, now, buckets, current, campaign)
         except DraftError as error:
             if kind == "scenarios":
                 # The review runs every six hours; until a usable one exists the prior odds stand.
@@ -2000,6 +2041,7 @@ def refresh(data, models, now, holds):
             record_level_history(doc, path=data / "level-history.json", now=now)
         write_json(data / "desk.json", doc, separators=(",", ":"), newline=False)
         print(f"Published {kind} review at {iso(now)}")
+    settle_escalation(doc, data, campaign, now)
     settle_strait(doc, data, now)
     if failed and models.limited:   # a pause until midnight UTC, not a failure
         print("Reviews wait: the daily AI limit is reached: " + ", ".join(failed))
