@@ -176,6 +176,9 @@
     const L = (state.theatre === "all" && state.exp === "all" && !state.lens && !state.confirmedOnly && !state.primaryOnly)
       ? pool : cl.flatMap(c => c.items.filter(x => included.has(x)));
     const updated = c => Math.max(...(c.matchItems || c.items).map(x => Date.parse(x.t) || 0));
+    // Reuse the exact Signal grouping for the rail only if no row was filtered
+    // out. Keep this list before related-story bundling changes card counts.
+    const samePool = cl.length === allRows.length;
     const beforeSignal = cl.length;
     if (signalOn) cl = SL.signal(cl, deps.now);
     const hiddenBySignal = signalOn ? beforeSignal - cl.length : 0;
@@ -184,6 +187,7 @@
     if (state.triage === "saved") cl = cl.slice().sort((a, b) => Number(!!a.kept) - Number(!!b.kept));
     let groups = signalOn ? SL.group(cl) : null;
     if (groups) cl = groups.flatMap(g => g.events);
+    const railSignal = groups && samePool ? cl : null;
     // Group only after applying filters and ranking. Each linked story keeps
     // its own reader and evidence. Never aggregate independent-source counts.
     const bundles = state.triage === "saved" ? null : deps.relatedGroups?.(cl, c => c.items);
@@ -247,7 +251,7 @@
     else if (state.primaryOnly) { empty = "No stories with a linked primary record match these filters."; emptyAction = { key: "clear", label: "Clear filters" }; }
     else if (state.triage === "unread") { empty = "You have read every story that matches. New reports will show here as unread."; emptyAction = nFilters ? { key: "clear", label: "Clear filters" } : { key: "triage-all", label: "Show all stories" }; }
     else { empty = "No stories match the current filters."; emptyAction = nFilters || q ? { key: "clear", label: "Clear filters" } : null; }
-    return { live, signalOn, pool, L, cl, shown, groups, leadRows, nextRows, count, empty, emptyAction, hiddenBySignal, theatreRows: allRows, eventTheatre, isConfirmed,
+    return { live, signalOn, pool, L, cl, shown, groups, leadRows, nextRows, count, empty, emptyAction, hiddenBySignal, theatreRows: allRows, railSignal, eventTheatre, isConfirmed,
       withPublicRow: !!(groups && leadRows.length && unfiltered) };
   }
 

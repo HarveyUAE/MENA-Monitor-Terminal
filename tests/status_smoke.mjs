@@ -31,6 +31,16 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
         scenario.assessedAt = assessed.toISOString();
         scenario.asOf = assessed.toISOString().slice(0, 10);
       }
+      // Bind both analytical states to the test clock. Live context can expire
+      // independently and unrelated reports do not imply disagreement.
+      const iran = new Map(fixture.cols.context).get('theatres').theatres.iran;
+      if (label !== 'stale') {
+        iran.assessedAt = snapshot.toISOString();
+        iran.asOf = iran.assessedAt.slice(0, 10);
+        iran.disagree = [{who:'Test desk A', stance:'hawkish', evidence:'Preparation reported'},
+                         {who:'Test desk B', stance:'dovish', evidence:'Talks reported'}];
+        iran.question = label === 'fresh' ? 'Does current evidence point to further escalation?' : '';
+      }
       const ctx = await browser.newContext({ viewport: vp, isMobile: mobile, hasTouch: mobile });
       await ctx.route(url => url.origin !== new URL(BASE).origin, r => r.abort());
       await ctx.route(/^http:\/\/localhost:8765\//, r => {
@@ -62,11 +72,20 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
         check(!T.stripStale && T.scStale, `${name}: fresh levels do not hide overdue scenarios`);
       } else {
         check(!T.stripStale && !T.scStale, `${name}: nothing is flagged stale on a fresh day`);
-        // Where views differ lives in each theatre's analysis.
+      }
+      if (label !== 'stale') {
         await page.goto(BASE + '#theatres/iran', { waitUntil: 'domcontentloaded' });
-        await page.locator('#theatrePanel .tp-analysis').waitFor();
-        const text = await page.locator('#theatrePanel .tp-analysis').textContent();
-        check(/differ|disagree/i.test(text) && !/analyst/i.test(text), `${name}: the theatre's analysis says where views differ`);
+        const panel = page.locator('#theatrePanel .tp-analysis');
+        const title = label === 'fresh' ? 'Where views differ' : 'What recent reports point to';
+        const heading = panel.getByRole('heading', {name:title,exact:true});
+        await heading.waitFor({timeout:10000});
+        const note = await heading.evaluate(h => h.nextElementSibling.textContent);
+        check(label === 'fresh' ? note.includes(iran.question) : note.includes('different events'),
+          `${name}: analysis explains ${title}`);
+        // Inspect attribution labels throughout the panel without treating publisher prose as a UI label.
+        const labels = await panel.locator("h3, .note, .auto-note, .stance, .tp-tags, .sd small").allTextContents();
+        check(!/analyst/i.test(labels.join(" ")) && /Automated, no human review/i.test(labels.join(" ")),
+          `${name}: context distinguishes automated assessment from analyst review`);
       }
       check(errors.length === 0, `${name} ${label}: no page errors ${errors.slice(0, 2).join(' | ')}`);
       await ctx.close();
