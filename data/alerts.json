@@ -1,6 +1,141 @@
 {
- "generated": "2027-01-02T01:01:15Z",
+ "generated": "2027-01-02T01:17:02Z",
  "alerts": [
+  {
+   "key": "22384970f5",
+   "eventId": "22384970f5",
+   "title": "US report: America used 'Mother of All Bombs' in strikes on Iran",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Ynetnews"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2027-01-02T01:08:18Z",
+   "updated": "2027-01-02T01:08:18Z",
+   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9OcnFpNG1fNlNsMHhYSXU0elV6cDdBREsyVXROZHZmSWxUNWxZdGNFSVZJczZOZHBCaXA3N202WjlDNU5od2hWcFpOamx6OWRRSkZkTA?oc=5"
+  },
+  {
+   "key": "3cc92dd405",
+   "eventId": "3cc92dd405",
+   "title": "UAE issues missile threat alert, gives all-clear minutes later as US and Israel strike Iran",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "AE",
+    "IL",
+    "IR",
+    "US"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf Business",
+     "Khaleej Times"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 2 newsrooms"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2027-01-02T00:51:47Z",
+   "updated": "2027-01-02T01:06:39Z",
+   "url": "https://gulfbusiness.com/en/2027/uae/uae-issues-missile-threat-alert-gives-all-clear-minutes-later-as-us-and-israel-strike-iran/"
+  },
+  {
+   "key": "d137ac2b5e",
+   "eventId": "d137ac2b5e",
+   "title": "Iran's Revolutionary Guard announces strikes on US and Israeli targets",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "IR",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Shafaq News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2027-01-02T01:06:07Z",
+   "updated": "2027-01-02T01:06:07Z",
+   "url": "https://shafaq.com/en/Middle-East/Iran-s-Revolutionary-Guard-announces-strikes-on-US-and-Israeli-targets"
+  },
+  {
+   "key": "a9a29ebb77",
+   "eventId": "a9a29ebb77",
+   "title": "UKMTO · Advisory · Strait of Hormuz",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "GB"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 0,
+    "partisanOnly": false,
+    "official": true,
+    "confirmers": [
+     "UKMTO"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Official record"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2027-01-02T01:05:56Z",
+   "updated": "2027-01-02T01:05:56Z",
+   "url": "https://www.ukmto.org/recent-incidents?incident=b683e241-7df9-48dc-8d10-22d5a88b2b05"
+  },
   {
    "key": "2eacc8f825",
    "eventId": "2eacc8f825",
@@ -13,7 +148,7 @@
     "LB",
     "US"
    ],
-   "severity": 3,
+   "severity": 2,
    "evidence": {
     "status": "reported",
     "newsrooms": 1,
@@ -103,41 +238,6 @@
    "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE02MEQ2UlNCSlhzcVJqME9vS2FvaGpnaDBtdjlIRUxOOWZuVkltb3VtcWxoVHVBX2Y3T0JSOE5EWkhnY25NNHoxblhka0FBMl9kV0U2VEd3?oc=5"
   },
   {
-   "key": "3cc92dd405",
-   "eventId": "3cc92dd405",
-   "title": "UAE issues missile threat alert, gives all-clear minutes later as US and Israel strike Iran",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "AE",
-    "IL",
-    "IR",
-    "US"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf Business"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2027-01-02T00:51:47Z",
-   "updated": "2027-01-02T00:51:47Z",
-   "url": "https://gulfbusiness.com/en/2027/uae/uae-issues-missile-threat-alert-gives-all-clear-minutes-later-as-us-and-israel-strike-iran/"
-  },
-  {
    "key": "c835d18072",
    "eventId": "c835d18072",
    "title": "Two-year-old child killed, four others critically injured in US-Israel strikes, report says",
@@ -211,7 +311,7 @@
     "IR",
     "US"
    ],
-   "severity": 3,
+   "severity": 2,
    "evidence": {
     "status": "reported",
     "newsrooms": 1,
@@ -245,7 +345,7 @@
     "IL",
     "IR"
    ],
-   "severity": 3,
+   "severity": 2,
    "evidence": {
     "status": "reported",
     "newsrooms": 1,
@@ -331,6 +431,38 @@
    "first": "2027-01-02T00:32:42Z",
    "updated": "2027-01-02T00:33:46Z",
    "url": "https://gulfnews.com/uae/uae-intercepts-missiles-issues-emergency-alerts-1.500802913"
+  },
+  {
+   "key": "d9ace2adb8",
+   "eventId": "d9ace2adb8",
+   "title": "UAE lifts missile alert: 'Situation is currently safe'",
+   "theatre": "gulf",
+   "tag": "Conflict",
+   "countries": [
+    "AE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2027-01-02T00:32:42Z",
+   "updated": "2027-01-02T00:32:42Z",
+   "url": "https://gulfnews.com/uae/uae-lifts-missile-alert-situation-is-currently-safe-1.500802913"
   },
   {
    "key": "3fef920839",
@@ -771,39 +903,6 @@
    "url": "https://shafaq.com/en/Security/Iraq-s-embassy-on-alert-as-strikes-hit-Iran"
   },
   {
-   "key": "5b19dcfa0c",
-   "eventId": "5b19dcfa0c",
-   "title": "Libya’s Prosecution Detains Four Syrians Over Migrant Smuggling Case in Tripoli",
-   "theatre": "libya",
-   "tag": "Conflict",
-   "countries": [
-    "LY",
-    "SY"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Libya Review"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2027-01-01T23:11:45Z",
-   "updated": "2027-01-01T23:11:45Z",
-   "url": "https://libyareview.com/70699/libyas-prosecution-detains-four-syrians-over-migrant-smuggling-case-in-tripoli/"
-  },
-  {
    "key": "2e7a6aece7",
    "eventId": "c46e5f6761",
    "title": "Saudi-led coalition says Yemen's Houthis have begun laying naval mines in southern Red Sea",
@@ -816,17 +915,17 @@
    "severity": 4,
    "evidence": {
     "status": "attributed",
-    "newsrooms": 7,
+    "newsrooms": 6,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "The National",
      "Reuters"
     ],
-    "outlets": 11,
+    "outlets": 10,
     "origins": 1,
     "speaker": "Saudi-led coalition",
-    "independentCount": 7,
+    "independentCount": 6,
     "provenance": true,
     "contestChecked": true,
     "label": "Attributed to Saudi-led coalition, not independently confirmed"
@@ -874,7 +973,7 @@
    "url": "https://www.aa.com.tr/en/turkiye/turkiye-condemns-israeli-attacks-on-gaza-in-violation-of-ceasefire/4178317"
   },
   {
-   "key": "7ea2d6c67a",
+   "key": "72d61eeaba",
    "eventId": "e3acad39bb",
    "title": "Israeli strikes in Gaza kill at least 20 Palestinians",
    "theatre": "levant",
@@ -929,112 +1028,9 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2027-01-01T08:10:37Z",
+   "first": "2027-01-01T08:38:00Z",
    "updated": "2027-01-01T22:20:53Z",
-   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNaDR6S2Rmb0p6QVpwajluV0hZRmo0WEh2alcwTzNfTDBlMXpmTWxIcWQyQjZBMWNEc2hPNzR2WFBWUEFxRGlGb2w5b1dsVHQ4LWdYOFBBUlpaZjBRdUJqWFhkelZxWFZ0OXIyVUZrdXB1SEhiOGF3MDdYZ3A1VkdBRGZ0YVEwWkllSkZacFB4MkFBVTVlcm1Rbm5QOEgzS0ZzdFlrSVd1aTRYdw?oc=5"
-  },
-  {
-   "key": "45a404da4f",
-   "eventId": "7ddcd23944",
-   "title": "Tanker reports explosion off Oman as UK issues maritime warning near Strait of Hormuz",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "GB",
-    "OM",
-    "IQ"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 4,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News",
-     "Shafaq News"
-    ],
-    "outlets": 5,
-    "origins": 0,
-    "speaker": "the tanker",
-    "independentCount": 4,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to the tanker, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2027-01-01T03:25:18Z",
-   "updated": "2027-01-01T19:57:14Z",
-   "url": "https://gulfnews.com/world/gulf/oman/tanker-reports-explosion-off-oman-as-uk-issues-maritime-warning-near-strait-of-hormuz-1.500802186"
-  },
-  {
-   "key": "a8ccc77ba4",
-   "eventId": "78f0c2a232",
-   "title": "Two more Indian crew members missing after tanker struck near Strait of Hormuz",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "IN",
-    "AE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 4,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The National",
-     "Arab News"
-    ],
-    "outlets": 4,
-    "origins": 0,
-    "independentCount": 4,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 4 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2027-01-01T09:19:35Z",
-   "updated": "2027-01-01T12:57:59Z",
-   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOSnE5c3VvWlBMaEVHX0dEeEd6R3BGQXhHZ2JGMjMzVllnQlpfZlVISklyVklvSEdzSWppV1dyQzNOMzZuTHc5MHhoZ3hmcXAwUXRmNWg3UC1tTmI2WkVNSWRHNlBmOVNCY0RTcW1QY0VyZHlRUmc4YS1keVJqOEtvRUV3MGp5a3ozMlFaaWZVWnExOGFCVi10dmVQTEZRb3NCOGpXVWJBdURIWmw5Tk5FNTdsY2hSSlRr?oc=5"
-  },
-  {
-   "key": "74905583c3",
-   "eventId": "74905583c3",
-   "title": "New Year attacks kill seven relatives of Al Jazeera reporter in Gaza",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al Jazeera English"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2027-01-01T12:54:02Z",
-   "updated": "2027-01-01T12:54:02Z",
-   "url": "https://www.aljazeera.com/video/newsfeed/2027/1/1/new-year-attacks-kill-seven-relatives-of-al-jazeera-reporter-in-gaza?traffic_source=rss"
+   "url": "https://www.theguardian.com/world/2027/jan/01/israel-gaza-strikes-west-bank"
   }
  ]
 }
