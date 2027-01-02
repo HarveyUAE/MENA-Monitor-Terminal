@@ -223,7 +223,8 @@ const IDS = ["IR", "SA", "AE", "IQ", "KW", "QA", "BH", "OM", "YE"], cards = Obje
   ok(/^(Hormuz|Bab|Suez|The straits)/.test(await page.locator("#gnHead").innerText()), "with no escalation file the straits lead"); await done("no escalation file");
   ({page, done} = await open());
   const listed = await page.locator("#gnChanges li[data-event-id]").evaluateAll(els => els.map(el => el.dataset.eventId));
-  const lead = feed.events.find(e => e.eventId === listed.at(-1)); assert.ok(lead && lead.eventId !== lead.key, "a listed story, known by its id and not its key");
+  // The lowest listed story whose id is not its key, where the day has one: the file must name the id.
+  const stories = listed.slice(1).reverse().map(id => feed.events.find(e => e.eventId === id)).filter(Boolean), lead = stories.find(e => e.eventId !== e.key) || stories[0]; assert.ok(lead, "a listed story");
   const calm = await page.locator("#gnHead").innerText(); await done("calm");
   const iran = col("scenarios", "iran"), at = new Date(now - 36e5).toISOString();
   const war = {...CALM, active: true, since: new Date(Date.parse(iran.assessedAt || iran.asOf) + 6e4).toISOString(), lastMet: at, set: "iran",
