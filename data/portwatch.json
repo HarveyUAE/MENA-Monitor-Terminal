@@ -1,5 +1,5 @@
 {
-  "checked": "2027-01-02T08:45:40+00:00",
+  "checked": "2027-01-02T09:45:57+00:00",
   "ok": true,
   "capacityComparison": {
     "through": "2027-01-01",
@@ -35,12 +35,12 @@
     "through": "2027-01-01",
     "prior": 164,
     "current": 155,
-    "checked": "2027-01-02T08:45:40+00:00",
+    "checked": "2027-01-02T09:45:57+00:00",
     "day": {
-      "total": 23,
-      "inbound": 6,
+      "total": 24,
+      "inbound": 7,
       "outbound": 17,
-      "to": "2027-01-02T08:31:17+00:00"
+      "to": "2027-01-02T09:31:18+00:00"
     }
   },
   "oilOut": {
@@ -242,8 +242,8 @@
   ],
   "strategy": {
     "version": 1,
-    "updated": "2027-01-02T08:31:05Z",
-    "built": "2027-01-02T08:45:42.977203+00:00",
+    "updated": "2027-01-02T09:31:11Z",
+    "built": "2027-01-02T09:46:01.421656+00:00",
     "fresh": true,
     "partial": true,
     "profiles": {
@@ -340,7 +340,7 @@
             "name": "Prolonged attrition",
             "idea": "Both sides could absorb costs while keeping channels open.",
             "test": "Track persistent restrictions alongside diplomacy. A durable agreement would challenge this.",
-            "leads": 2
+            "leads": 1
           }
         ],
         "links": [
@@ -430,7 +430,7 @@
             "question": "Could water diplomacy affect regional backing?",
             "watch": "Look for changes in documented agreements.",
             "incoming": true,
-            "leads": 1
+            "leads": 2
           },
           {
             "to": "redsea",
