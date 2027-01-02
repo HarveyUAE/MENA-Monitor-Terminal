@@ -3218,6 +3218,17 @@ def shared_claim(lead, peers, members, rank):
     return min((m for m in peers if backing.get(id(m), 0) >= max(SHARED_CLAIM, .6 * most)), key=rank)
 
 
+TOLD_AS_FACT = 5
+NAMED_FIRST = re.compile(r"^(?!live|breaking|update|watch|middle east|iran|gulf|war)[A-Z][\w’' -]{1,24}: |: [^:]{3,40}$", re.I)
+
+
+def told_as_fact(rows, who):
+    """How many newsrooms report the event of an attributed headline on their own account: the headline quotes nobody, and the text doesn't name ``who``."""
+    named = re.compile(r"\b(?:" + "|".join(re.escape(w.rstrip("s")) for w in re.findall(r"[\w-]{4,}", who)) + r"|(?!))", re.I)
+    return len(independent_reports([m for m in sorted(rows, key=grade_rank) if independent_report(m) and not (
+        account_of(m) or named.search(claims.main_clause(m.get("title", "")) + " " + str(m.get("summary") or "")) or NAMED_FIRST.search(m.get("title", "")))]))
+
+
 def independent_report(row):
     """Whether a report can count towards corroboration at all."""
     return news_index.newsroom_eligible(row)
@@ -3406,7 +3417,12 @@ def build_events(clusters, now, limit=MAX_EVENTS, candidates=(), previous_items=
         if lead.get("bulletinKey"):
             evidence.update(speaker="JMIC", status="attributed", origins=1,
                             confirmers=["JMIC"] if independent else [])
-        diversity = min(1, len(independent)) if evidence.get("speaker") else len(independent)
+        diversity = len(independent)
+        if evidence.get("speaker"):
+            # Somebody's word counts as one source, and the label says whose it is. An event that five newsrooms also report on their
+            # own account keeps that label ("Attributed to Trump") but ranks by what they report.
+            own = told_as_fact(carrying, evidence["speaker"])
+            diversity = own if own >= TOLD_AS_FACT else min(1, diversity)
         uncertain = disputed_carrier or claims.unverified(lead.get("title"))
         if uncertain:
             for row in members:
@@ -3453,7 +3469,7 @@ def build_events(clusters, now, limit=MAX_EVENTS, candidates=(), previous_items=
         assigned = any(m.get("theatreAssigned", True) for m in members)
         exposure = exposure_of(ranked_countries, theatre, tag_, assigned, lead.get("title", ""))
         # Rate decisions are official and checkable, so a C grade local report is enough for them.
-        if material and not (best <= (2 if material == "rate-decision" else 1) or diversity >= 2):
+        if material and not (best <= (2 if material == "rate-decision" else 1) or (1 if evidence.get("speaker") else diversity) >= 2):
             material = None
         if material:
             score *= MATERIAL_RANK_FACTOR
