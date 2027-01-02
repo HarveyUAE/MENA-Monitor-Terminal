@@ -1,6 +1,42 @@
 {
- "generated": "2027-01-02T11:01:24Z",
+ "generated": "2027-01-02T11:06:34Z",
  "alerts": [
+  {
+   "key": "9fb5a9b4de",
+   "eventId": "bfde317908",
+   "title": "US and Israel launch strikes against Iran as Middle East war reignites",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "IR",
+    "US",
+    "AE"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Financial Times",
+     "France 24"
+    ],
+    "outlets": 3,
+    "origins": 0,
+    "independentCount": 3,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 3 newsrooms"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2027-01-02T09:09:29Z",
+   "updated": "2027-01-02T11:03:28Z",
+   "url": "https://www.ft.com/content/374f9b50-d1ec-422e-ad4b-47c06352010b"
+  },
   {
    "key": "f96890b09a",
    "eventId": "f96890b09a",
@@ -220,7 +256,7 @@
     "JO",
     "US"
    ],
-   "severity": 4,
+   "severity": 2,
    "evidence": {
     "status": "confirmed",
     "newsrooms": 2,
@@ -238,8 +274,8 @@
     "label": "Corroborated by 2 newsrooms"
    },
    "phase": "developing",
-   "reason": "severity",
-   "label": "GCC security",
+   "reason": "developing",
+   "label": "",
    "first": "2027-01-02T09:07:14Z",
    "updated": "2027-01-02T10:45:30Z",
    "url": "https://gulfnews.com/uae/government/gargash-iran-is-deepening-its-own-crisis-with-renewed-attacks-on-uae-arab-states-1.500803300"
@@ -311,40 +347,37 @@
    "url": "https://www.jordannews.jo/Section-111/All/Trump-s-Iran-War-Resumption-Sparks-Early-Clash-with-Democrats-60726"
   },
   {
-   "key": "9fb5a9b4de",
-   "eventId": "bfde317908",
-   "title": "US and Israel launch strikes against Iran as Middle East war reignites",
+   "key": "31747edf34",
+   "eventId": "31747edf34",
+   "title": "Air France halts Middle East flights following new Iran strikes",
    "theatre": "iran",
    "tag": "Conflict",
    "countries": [
-    "IL",
-    "IR",
-    "US",
-    "AE"
+    "FR",
+    "IR"
    ],
    "severity": 3,
    "evidence": {
-    "status": "confirmed",
-    "newsrooms": 3,
+    "status": "reported",
+    "newsrooms": 1,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Financial Times",
-     "France 24"
+     "Reuters"
     ],
-    "outlets": 3,
-    "origins": 0,
-    "independentCount": 3,
+    "outlets": 1,
+    "origins": 1,
+    "independentCount": 1,
     "provenance": true,
     "contestChecked": true,
-    "label": "Corroborated by 3 newsrooms"
+    "label": "One eligible newsroom"
    },
-   "phase": "developing",
-   "reason": "developing",
+   "phase": "breaking",
+   "reason": "breaking",
    "label": "",
-   "first": "2027-01-02T09:09:29Z",
-   "updated": "2027-01-02T10:42:26Z",
-   "url": "https://www.ft.com/content/374f9b50-d1ec-422e-ad4b-47c06352010b"
+   "first": "2027-01-02T10:40:49Z",
+   "updated": "2027-01-02T10:40:49Z",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPM2k0cGhNQWNITVA4UlhoQTZOa3l0YmpmdnNrWmJqZzJkaHNHNXZVdUR4Ykhqd3JtMXlHb3pxa21MYXVSUUdtNTVibWJhaDJsRDJtdWdrMEFhUjFLRUJEVlpEbXpDTEJvSVl3alA2OXlLOHJTRGl6TTBzV3Q1ZEswTHpaOGZZMHo4dWE5djdoRUxXaUFNMUVZXzhLejhJSjRKOWpGR3ZMd0N4RDBiWWdfbWtzOTQ3TG5v?oc=5"
   },
   {
    "key": "8ed4c3fa45",
@@ -423,7 +456,7 @@
     "QA",
     "US"
    ],
-   "severity": 4,
+   "severity": 2,
    "evidence": {
     "status": "claimed",
     "newsrooms": 0,
@@ -440,7 +473,7 @@
     "label": "Unverified claim · State media only"
    },
    "phase": "breaking",
-   "reason": "severity",
+   "reason": "breaking",
    "label": "",
    "first": "2027-01-02T10:23:02Z",
    "updated": "2027-01-02T10:23:02Z",
@@ -512,6 +545,42 @@
    "url": "https://shafaq.com/en/Security/Airstrike-targets-Kirkuk-facility-drone-crashes-in-Diyala"
   },
   {
+   "key": "c15fdae823",
+   "eventId": "c15fdae823",
+   "title": "SOURCES: Iraq presses armed factions to avoid retaliation",
+   "theatre": "iraq",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "IQ",
+    "IR",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Shafaq News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "Unnamed sources",
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2027-01-02T10:19:55Z",
+   "updated": "2027-01-02T10:19:55Z",
+   "url": "https://shafaq.com/en/Iraq/SOURCES-Iraq-presses-armed-factions-to-avoid-retaliation"
+  },
+  {
    "key": "76c5c8d952",
    "eventId": "9c5e3fde03",
    "title": "Death toll from strikes on Iraq’s PMF rises to 10",
@@ -543,6 +612,76 @@
    "first": "2027-01-02T05:51:41Z",
    "updated": "2027-01-02T10:12:38Z",
    "url": "https://www.iraqinews.com/iraq-war/death-toll-from-strikes-on-iraqs-pmf-rises-to-10/"
+  },
+  {
+   "key": "da772346b2",
+   "eventId": "da772346b2",
+   "title": "Israel targets Iranian Supreme Leader in largest attack in its history, military says",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "IR",
+    "LB"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Egypt Independent"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "military",
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2027-01-02T10:12:34Z",
+   "updated": "2027-01-02T10:12:34Z",
+   "url": "https://www.egyptindependent.com/israel-targets-iranian-supreme-leader-in-largest-attack-in-its-history-military-says/"
+  },
+  {
+   "key": "cb180b3de3",
+   "eventId": "cb180b3de3",
+   "title": "Dana Gas suspends production in Iraq’s Kurdistan Region",
+   "theatre": "iraq",
+   "tag": "Energy",
+   "countries": [
+    "IL",
+    "IQ",
+    "IR",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "IraqiNews"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2027-01-02T10:08:52Z",
+   "updated": "2027-01-02T10:08:52Z",
+   "url": "https://www.iraqinews.com/business/dana-gas-suspends-production-in-iraqs-kurdistan-region/"
   },
   {
    "key": "dc7eacae69",
@@ -720,43 +859,6 @@
    "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPNTMtMThERjdSTVAtVVVUR1EyWVFHNHAzVFBrUjMyNXFCa2RrZlNyWVozWEpDOWVYOWdSamxRdGV2SmphWkEyd2lhcWZ2WHdCYkFTdjhLVmVpVGowbmIzMTBzenhSTnVFazY4N3dtOGtUaFY5QlVEUGlVWjJKdEUxckRfYW4yOW9mVXJ6UjVMZkRoVHBWb2gySnNDc3VIWTNqQUpGbjMtZ2JpLV9u?oc=5"
   },
   {
-   "key": "1b0e0c63e9",
-   "eventId": "b9354bc6c8",
-   "title": "US military suspends Hormuz transit support for shipping companies, Bloomberg News reports",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "US",
-    "IR",
-    "IQ",
-    "QA"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 3,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters",
-     "Bloomberg"
-    ],
-    "outlets": 5,
-    "origins": 1,
-    "speaker": "Bloomberg News",
-    "independentCount": 3,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to Bloomberg News, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2027-01-02T08:22:12Z",
-   "updated": "2027-01-02T09:53:04Z",
-   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPU0lKbHh3clJYMEVROUx6alc4TTc2cW5jYTh5MUJNNnRkN0lSeG05SjFrS0x1WWQ5bTNCNzVGMFVhalRwRkxXT3NsaDViSUZTbUdXRlB6U2pOVUIwRExEanFNUmFFdVptUGc5LUpHY0RYTVZqMTVldnp2VnhObTAwMmNaZWpteklSWlljd3pnSk16Zmd6aDFyZHBsVkEyVEl1eHZoa1pMYkMySm9Tdm9nV2dEWGd0Um1EQlRQWm16ZDA4TkJsV2UxNUhNYw?oc=5"
-  },
-  {
    "key": "bf339ab68a",
    "eventId": "bf339ab68a",
    "title": "Bahrain Announces Interception of Iranian Aerial Attacks",
@@ -857,7 +959,7 @@
    "reason": "severity",
    "label": "",
    "first": "2027-01-02T08:18:34Z",
-   "updated": "2027-01-02T09:45:00Z",
+   "updated": "2027-01-02T09:45:48Z",
    "url": "https://shafaq.com/en/Security/Iraq-confirms-attacks-on-US-Embassy-Erbil-airport-5"
   },
   {
@@ -929,109 +1031,6 @@
    "first": "2027-01-02T09:44:02Z",
    "updated": "2027-01-02T09:44:02Z",
    "url": "https://www.egyptindependent.com/us-warns-citizens-against-travel-to-three-middle-eastern-countries-amid-iran-strikes/"
-  },
-  {
-   "key": "28587483df",
-   "eventId": "bceadad348",
-   "title": "Iraq hit by wave of deadly attacks",
-   "theatre": "iraq",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "IQ",
-    "IR",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The National",
-     "OilPrice"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 2 newsrooms"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2027-01-02T09:07:10Z",
-   "updated": "2027-01-02T09:42:39Z",
-   "url": "https://www.thenationalnews.com/news/mena/2027/01/02/iraq-hit-by-wave-of-deadly-attacks-as-iran-war-resumes/"
-  },
-  {
-   "key": "91149c7920",
-   "eventId": "91149c7920",
-   "title": "F-16 Airstrike Kills Two ISIS Militants In Kirkuk Valley",
-   "theatre": "iraq",
-   "tag": "Conflict",
-   "countries": [
-    "IQ",
-    "SY"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Kurdistan24",
-     "Shafaq News"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Reported by 2 newsrooms · unconfirmed"
-   },
-   "phase": "developing",
-   "reason": "severity",
-   "label": "",
-   "first": "2027-01-02T09:24:18Z",
-   "updated": "2027-01-02T09:41:29Z",
-   "url": "https://www.kurdistan24.net/en/story/964487/f-16-airstrike-kills-two-isis-militants-in-kirkuk-valley"
-  },
-  {
-   "key": "4400eb9fa9",
-   "eventId": "4400eb9fa9",
-   "title": "Iranian red crescent workers search to find victims of strikes in Iran",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Associated Press",
-     "Reuters"
-    ],
-    "outlets": 2,
-    "origins": 2,
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 2 newsrooms"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2027-01-02T09:15:00Z",
-   "updated": "2027-01-02T09:38:32Z",
-   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNUTgzdXU5SWtfdEtKVUxCb2JvdXFfUjlfbGJuSjRZZE9lWGtfZmdHWVJza21LMHI2Z2NPVmRPQTBfOEk3Z2Q5STMyUlFJSV90aDl3aTBpcmdVTnRnU1JVV1U1aEtaU2p0SU5oY3p6dThKWFVYbmlQNDFYbG10OGV4YzZWaWhnRkVDNDNoT284NkR4c0s2MmItazc2VnQweHRiVjh3dEM2ZG1USTRXejhDWDd5aGdEY1JGV3NKM3VfdUE0Um9SMnFr?oc=5"
   }
  ]
 }
