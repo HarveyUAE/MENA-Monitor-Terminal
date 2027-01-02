@@ -228,11 +228,180 @@ def adjudicate(rows, horizon):
                 restraint=len(contra), challenge=challenge)
 
 
+# A separate 12-hour evidence screen. Neither a forecast horizon nor a vote
+# in adjudicate(). Never pair headlines solely because their desk tags agree.
+PLACES = {
+    'gulf': ['saudi arabia|saudi|riyadh|jazan|السعودية', 'uae|united arab emirates|dubai|abu dhabi|الإمارات',
+             'kuwait|الكويت', 'qatar|قطر', 'bahrain|البحرين', 'oman|عمان'],
+    'hormuz': ['hormuz|strait of ormuz|هرمز'],
+    'iran': ['iran|tehran|mashhad|isfahan|إيران|ایران|طهران|تهران'],
+    'iraq': ['iraq|baghdad|erbil|العراق|بغداد'],
+    'lebanon': ['lebanon|beirut|لبنان|بيروت', 'syria|damascus|سوريا'],
+    'levant': ['israel|tel aviv|إسرائيل|ישראל', 'gaza|غزة', 'west bank', 'jordan|الأردن'],
+    'libya': ['libya|tripoli|benghazi|ليبيا', 'morocco', 'algeria', 'tunisia'],
+    'nile': ['egypt|cairo|مصر', 'ethiopia', 'somalia', 'eritrea', 'nile|النيل'],
+    'redsea': ['red sea|البحر الأحمر', 'yemen|aden|اليمن', 'suez', 'bab el.mandeb'],
+    'sudan': ['sudan|khartoum|darfur|el fasher|السودان|الخرطوم'],
+    'turkey': ['turkey|türkiye|ankara|istanbul|تركيا'],
+}
+PLACE_MATCH = [(desk, name.split('|')[0], re.compile(r'(?<!\w)(?:' + name + r')(?!\w)'))
+               for desk, names in PLACES.items() for name in names]
+# Deliberation can make a concrete action worth reviewing earlier. It cannot
+# confirm the action, and two deliberations can never qualify together.
+ACTIONS = {
+    'staff withdrawal': r'\b(?:withdraws?|withdrew|withdrawn|pulls? out|pulled out|evacuates?|evacuated)\b.{0,32}\b(?:diplomats?|staff|personnel|embassy)\b|\b(?:staff|diplomats?)\b.{0,25}\b(?:pulled out|evacuated|withdrawn)\b|إجلاء الدبلوماسيين|تخلیه سفارت',
+    'military deployment': r'\b(?:deploys?|deployed|moves?|moved|sends?|sent|mobilises?|mobilizes?)\b.{0,32}\b(?:troops|forces|tanks|missiles|warships|jets)\b|\b(?:troops|tanks|forces)\b.{0,20}\b(?:deployed|mobilized|mobilised|massing)\b|حشد عسكري',
+    'airspace closure': r'\b(?:closes?|closed|shuts?|restricts?)\b.{0,20}\bairspace\b|\bairspace (?:is )?(?:closed|shut|restricted)\b|إغلاق المجال الجوي|بسته شدن حریم هوایی',
+    'shelters opened': r'\bopens? (?:bomb )?shelters\b|فتح الملاجئ',
+    'shipping diversion': r'\b(?:vessels|tankers|shipowners|shipping)\b.{0,20}\b(?:reroute|divert|avoid)\b|\b(?:suspends?|halts?) (?:all )?(?:shipping|transit)\b(?![- ](?:support|aid|assistance|escort|insurance))',
+}
+EXCLUDE_PREP = re.compile(
+    r"\b(?:no|without|denied|denies|refutes?|rumou?rs?|reportedly|would|may|might|could|will|should|"
+    r"proposes?|urges?|plans?|considering|expected|scheduled|possible|simulated|exercise|routine|"
+    r"previously|earlier|last year|last month|last week|yesterday|ago|historic|anniversary|after|following|"
+    r"reopens?|resumes?|reverses?|lifts?|ends?|cancels?|amid fighting|amid attacks|in response to|"
+    r"refuses?|rejects?|opposes?|against|avoids?|averts?|prevents?|rules? out|technical|fault|repairs?|"
+    r"calls? (?:for|to)|prepar(?:e[sd]?|ing) to|ready to|set to|told to|sought to|asked to|delays?|"
+    r"weighs?|hesitates?|mulls?|considers?|considered|discusses?|as missiles strike|amid (?:ongoing )?(?:strikes|war)|"
+    r"parades?|holidays?|annual|rotation|rumors?|false|civilian drill|training|rescue|aid mission|peacekeeping|floods?|hurricane|protests?|pandemic)\b"
+    r"|لا |لم |نفي|ينفي|مناورات|تدريبات|تکذیب|نیست|לא |(?:[a-z]+n['’]t)\b"
+)
+DEBATE = re.compile(r'\b(?:weighs?|weighing|mulling|considers?|considering|authori[sz]es?|approves?|orders?)\b.{0,35}\b(?:air ?strikes?|strikes?|attacks?|invasion|military action)\b')
+ACTORS = {
+    'iraq': r'\b(?:iraq|iraqi army)\b', 'lebanon': r'\b(?:lebanon|lebanese army)\b',
+    'syria': r'\b(?:syria|syrian army)\b', 'libya': r'\blibya\b', 'lna': r'\blna\b',
+    'sudan': r'\b(?:sudan|sudanese army|saf)\b', 'rsf': r'\b(?:rsf|rapid support forces)\b',
+    'yemen': r'\b(?:yemen|yemeni government)\b', 'houthis': r'\bhouthis?\b',
+    'saudi': r'\bsaudi(?: arabia)?\b', 'uae': r'\b(?:uae|emirati|united arab emirates)\b',
+    'qatar': r'\bqatar\b', 'oman': r'\boman\b', 'kuwait': r'\bkuwait\b', 'bahrain': r'\bbahrain\b',
+    'jordan': r'\bjordan\b', 'ethiopia': r'\bethiopia\b', 'somalia': r'\bsomalia\b',
+    'morocco': r'\bmorocco\b', 'algeria': r'\balgeria\b', 'tunisia': r'\btunisia\b',
+    'uk': r'\b(?:u\.?k|britain|british|united kingdom)\b',
+    'us': r'\b(?:u\.?s\.?a?|united states|american|pentagon)\b',
+    'france': r'\b(?:france|french)\b', 'germany': r'\b(?:germany|german)\b',
+    'israel': r'\b(?:idf|israeli|israel)\b', 'iran': r'\b(?:irgc|iranian|iran)\b',
+    'turkey': r'\b(?:turkey|turkish|türkiye)\b', 'egypt': r'\b(?:egypt|egyptian)\b',
+}
+
+
+def preparation_row(raw, row):
+    if row['age'] > 12 or not row['url'] or not raw.get('firstSeenAt') or raw.get('correction'):
+        return
+    line = row['title'].casefold()
+    places = [(k, name) for k, name, pattern in PLACE_MATCH if pattern.search(line)]
+    if len(places) != 1:
+        return
+    desk, place = places[0]
+    if desk not in row['areas']:
+        return
+    # Identify the subject only before the verb. A location after the verb
+    # does not establish who took the action.
+    action = None
+    subject = None
+    allowed = set(row['cues']) & set(forward_cues(line))
+    if allowed & HARD and not EXCLUDE_PREP.search(line) and not EVENT.search(line):
+        for name, pattern in ACTIONS.items():
+            match = re.search(pattern, line)
+            if match:
+                action = name
+                prefix = line[:match.start()]
+                actors = [k for k, p in ACTORS.items() if re.search(p, prefix)]
+                if re.search(r'\b(?:in|near|from|outside|at)\s+\w+\s*$', prefix):
+                    actors = []
+                subject = actors[0] if len(actors) == 1 else None
+                break
+    if not action and allowed & {'decision', 'deliberation'} and DEBATE.search(line) and not re.search(
+            r'\b(?:victims?|survivors?|timeline|chronology|oral history|last night|20\d\d|suspects?|detained|arrests?|trial|charges?|union|wages?|airline|pilots?|pay|workers?|staff strike|labor|labour|industrial|protest|'
+            r'prevent|avert|avoid|stop|block|condemn|oppos\w*|investigat\w*|halt|cancel\w*|reject\w*|'
+            r'probe|inquiry|review|ceasefire|reversal|denial|exercise|training|simulation|drill|'
+            r'prices?|denies|denied|no|after|following|oil|market|stock|podcast)\b', line):
+        action = 'strike discussion'
+    if not action:
+        return
+    assets = set()
+    if action == 'military deployment':
+        if re.search(r'\b(?:from|leaving|back home|out of|away from|returning|withdrawal)\b', line):
+            return
+        assets = set(re.findall(r'\b(?:troops|forces|tanks|missiles|warships|jets)\b', line))
+        if not assets:
+            subject = None
+    origin = norm(raw.get('reportingOrigin'))
+    ids = row['ids'].copy()
+    normalized = re.sub(r'^(?:(?:breaking(?: news)?|live|exclusive|update(?: \d+)?|just in)\b[\s:|–—-]*)+', '', line)
+    ids.add('text:' + norm(normalized))
+    if origin in {'fcdo', 'foreignoffice', 'ukforeignoffice', 'britishforeignoffice',
+                  'foreigncommonwealthdevelopmentoffice', 'foreigncommonwealthanddevelopmentoffice'}:
+        ids.add('authority:fcdo')
+    host = urlsplit(row['url']).hostname.lower().rstrip('.')
+    if host != 'news.google.com':
+        parts = host.split('.')
+        ids.add('host:' + '.'.join(parts[-3:] if parts[-2:-1] in (['co'], ['com'], ['org']) else parts[-2:]))
+    for wire, aliases in [('ap', r'\b(?:associated press|ap)\b'), ('reuters', r'\breuters\b'),
+                          ('afp', r'\b(?:afp|agence france.presse)\b'), ('bloomberg', r'\bbloomberg\b')]:
+        if re.search(aliases, ' '.join([line, row['source'].lower(), str(raw.get('reportingOrigin', '')).lower()])):
+            ids.add('wire:' + wire)
+    # One official announcement relayed by several outlets remains one claim.
+    quoted = re.search(r'\b(?:says?|said|announces?|announced|confirms?|confirmed|statement|spokesman|spokesperson|according to|officials?|ministry|press release|fcdo|foreign office|government announcement)\b', line)
+    if quoted:
+        ids.add('statement:' + place + ':' + action)
+    attributed = bool(isinstance(raw.get('reportingOrigin'), str) and origin and origin not in {'unknown', 'staff', 'agencies', 'other'} and not quoted)
+    # Preserve the actual named locality for same-action matching.
+    locations = {m.group() for k, n, pattern in PLACE_MATCH if k == desk and n == place
+                 for m in pattern.finditer(line)}
+    return dict(row, desk=desk, place=place, locations=locations, action=action, actor=subject, ids=ids,
+                assets=assets, attributed=attributed, origin=(raw.get('reportingOrigin') or '')[:100] if isinstance(raw.get('reportingOrigin'), str) else '')
+
+
+def preparations(rows, check_dependency=True):
+    """Return one strongest pair. The time is bounded by observed evidence,
+    never backdated to an inferred incident or used as a delivery timestamp."""
+    best, chosen = 'insufficient', []
+    order = ['insufficient', 'single', 'convergence', 'multiple', 'corroborated']
+    for place in sorted({r['place'] for r in rows}):
+        local = [r for r in rows if r['place'] == place]
+        groups = components(local)
+        usable = sorted([r for r in local if r['eligible']], key=lambda r: (r['seen'], r['url']))
+        for a in usable:
+            if a['action'] == 'strike discussion':
+                continue
+            if not chosen:
+                best, chosen = 'single', [a]
+            group = next(g for g in groups if g & a['ids'])
+            for b in usable:
+                if group & b['ids']:
+                    continue
+                if b['action'] == 'strike discussion':
+                    state = 'convergence'
+                elif a['action'] != b['action']:
+                    state = 'multiple'
+                elif (a['locations'] == b['locations'] and a['actor'] and a['actor'] == b['actor'] and a['attributed'] and b['attributed']
+                      and a['assets'] == b['assets'] and a['origin'] != b['origin']):
+                    state = 'corroborated'
+                else:
+                    continue
+                if order.index(state) > order.index(best):
+                    best, chosen = state, [a, b]
+    sensitive = []
+    if check_dependency and len(chosen) == 2:
+        same_place = [r for r in rows if r['place'] == chosen[0]['place']]
+        for r in chosen:
+            group = next(g for g in components(same_place) if g & r['ids'])
+            reduced = [other for other in same_place if other['ids'].isdisjoint(group)]
+            without = preparations(reduced, check_dependency=False)
+            if order.index(without['state']) < order.index(best):
+                sensitive.append(r['source'])
+    return dict(state=best, place=chosen[0]['place'] if chosen else None, sensitiveTo=sensitive,
+                actor=chosen[0]['actor'] if best == 'corroborated' else None,
+                evidence=[{k: r[k] for k in ('action', 'title', 'source', 'url', 'seen', 'origin')} for r in chosen])
+
+
 def assess(items, now):
     at = stamp(now)
     if at is None or not isinstance(items, list):
         raise ValueError("Need a dated snapshot and item list")
-    rows = sorted((r for x in items if (r := extract(x, at))),
+    pairs = [(x, r) for x in items if (r := extract(x, at))]
+    leads = [p for x, r in pairs if (p := preparation_row(x, r))]
+    rows = sorted((r for x, r in pairs),
                   key=lambda r: (r["age"], r["source"], r["title"], r["url"]))
     out = {}
     for key in AREAS:
@@ -248,6 +417,7 @@ def assess(items, now):
                 if row not in refs:
                     refs.append(row)
         out[key] = dict(active=independent(events) >= 2, horizons=horizons,
+                        preparations=preparations([p for p in leads if p["desk"] == key]),
                         evidence=[{k: v for k, v in row.items() if k not in ("ids", "areas", "age")} for row in refs])
     return out
 

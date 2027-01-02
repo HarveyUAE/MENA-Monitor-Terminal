@@ -86,3 +86,25 @@ At revision 643ed3a9e811dff2f5b9c68e6642c8b70afac7cb, the 13:16:24 UTC feed was 
 Run python scripts/maritime_baseline.py to reproduce the separate, offline recurrence comparator. Its windowAudit uses outcomes only after scoring. The minimum 16 seconds measures time from the frozen cutoff to the first recorded incident, irrespective of an alarm. Nine of 50 attack windows contained an earlier incident than the target. Fourteen overlapped at least one comparison window. Twelve had no recorded attack in the preceding 24 hours and the recurrence rule necessarily fired in none of them. The inconsistent clock for #228 is excluded from this timing audit. A lack of archived records cannot establish calm. The manifest checksum and identity checks protect the pinned replay against accidental changes. They do not authenticate reports or recover missing revisions.
 
 Rollback can restore the previous reader and generator independently. The reader ignores extra fields and the newer reader tolerates an older payload. No history format or collector changed. Reverting the code does not recall copies of previously published snapshots.
+
+## Preparations · 12-hour evidence screen
+
+Open warning-review.html and select any horizon in a theatre row. Preparations describe the previous 12 hours in that theatre. The horizon buttons still show the original assessment. This screen does not vote in the forecast, trigger mail or change the campaign detector.
+
+| Display | Interpretation |
+|---|---|
+| No match | Insufficient qualifying evidence. Coverage may be incomplete. |
+| One action | At least one concrete preparation without a qualifying pair. |
+| Action + discussion | A concrete preparation and separate reporting on strike deliberations. The latter does not confirm the former. |
+| Distinct actions | Different categories of preparation in the same area from separate reporting groups. |
+| Matched reports | A provisional same-action match with two explicit reporting origins, a named actor, matching place terms and matching deployment assets where applicable. Hidden common sourcing remains possible. |
+
+Only eligible dated reports with first observation times and explicit place evidence enter the screen. It excludes corrections, ambiguous multi-area headlines and suspected reactions or non-military explanations. Overlapping sources, origin or family, wire aliases, publisher domains, normalized text and URLs connect reports transitively within the selected area. Google News redirects are not a common publisher. The strongest pair is shown with the effect of removing each displayed reporting group separately. Evidence timestamps reflect the latest available row clock, not the first instant the group could be verified. Missing source metadata and language coverage limit recall. Deterministic matching can miss synonyms and cannot establish independent eyewitnesses.
+
+### Retrospective checks
+
+Run python scripts/replay_preparations.py for 34 selected partial feed commits from 1 January. The compressed projection retains 107 distinct row versions, snapshot membership and original Git blob IDs. To recheck changed extraction logic, supply --feeds with original blobs named by full commit SHA. The first Action + discussion reading at 18:02 UTC depended on Haaretz. At 18:46:35 UTC the pair survived removing either displayed publisher separately. The initial six-hour High in this replay came at 21:16:33 UTC. The 22:00 UTC reference is approximate. This retrospective example informed development and is not a prediction or evidence of live delivery.
+
+Independent reviewers tested the three archived crises, two Iran comparison windows, five other historical targets, seven positive and two negative reconstructions. Only the Iran escalation yielded a paired lead among these crises. Neither matched reports nor distinct actions occurred in this sample. With the original 99 maritime feeds rehydrated for a 12-hour lookback, all 50 attack windows and 50 inferred controls abstained for their target scopes. The outcome window remains six hours. Overlapping observations, inferred controls, few cases, partial coverage and the absence of positive same-action matches prevent a reliability estimate. Synthetic positives across all 11 theatres test behavior only.
+
+Rollback may restore either reader or generator first. Older payloads show an unavailable preparation check. Existing history, release schedules and collectors are unchanged.

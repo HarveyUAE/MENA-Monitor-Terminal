@@ -17,7 +17,7 @@ button{width:100%;background:#172938;border:1px solid transparent;border-radius:
 <p>Experimental signals for further escalation. These levels have limited historical testing. No notifications are sent.</p>
 <div id="status" role="status">Checking coverage…</div>
 <div class="scroll" tabindex="0" aria-label="Theatre warning matrix"><table id="matrix"></table></div>
-<footer>Choose a cell to inspect the evidence. A dash means insufficient evidence. Arrows compare consecutive checks. “Event reports” marks recent related reporting or an active campaign, never advance warning credit. The 30–90 day column measures persistent pressure using up to seven days of headlines.</footer>
+<footer>Choose a cell to inspect the evidence. Preparations cover the preceding 12 hours for the whole theatre. A pair is a lead for review. It never changes the displayed level. A dash means insufficient evidence. Arrows compare consecutive checks. “Event reports” marks recent related reporting or an active campaign, never advance warning credit. The 30–90 day column measures persistent pressure using up to seven days of headlines.</footer>
 <section id="detail" aria-live="polite"></section>
 </main>
 <script>
@@ -25,6 +25,40 @@ button{width:100%;background:#172938;border:1px solid transparent;border-radius:
 const names={gulf:"Gulf",hormuz:"Hormuz",iran:"Iran",iraq:"Iraq",lebanon:"Lebanon & Syria",levant:"Levant",libya:"Maghreb",nile:"Nile & Horn",redsea:"Red Sea & Yemen",sudan:"Sudan",turkey:"Turkey"};
 const windows=["6h","24h","72h","7d","30–90d"],rank=["insufficient","watch","high","critical"];
 const info=document.querySelector("#status"),table=document.querySelector("#matrix"),detail=document.querySelector("#detail");
+const prepLabels={
+ insufficient:["No match","No qualifying concrete action found. Gaps in coverage can hide preparations."],
+ single:["One action","A concrete action lacks a separate qualifying signal. Repeated coverage alone does not qualify."],
+ convergence:["Action + discussion","Separate reporting groups describe a concrete action and strike deliberations. The discussion does not confirm the action."],
+ multiple:["Distinct actions","Separate reporting groups describe different preparations in the same area. They may have unrelated causes."],
+ corroborated:["Matched reports","Two distinct attributed origins describe a matching actor, action and place. A shared underlying source may still be undisclosed."]
+};
+function prepLabel(p){
+ const key=p?.state;
+ if(!Object.hasOwn(prepLabels,key)||!Array.isArray(p.evidence))return null;
+ const count=key==="single"?1:key==="insufficient"?0:2;
+ if(p.evidence.length!==count||!p.evidence.every(x=>x&&["title","source","action","url","seen"].every(k=>typeof x[k]==="string")&&Number.isFinite(Date.parse(x.seen))))return null;
+ return prepLabels[key];
+}
+function showPrep(p){
+ const label=prepLabel(p);
+ if(!label){add(detail,"p","Preparation evidence unavailable for this snapshot.");return}
+ add(detail,"b","Preparations · past 12 hours · "+label[0]);
+ add(detail,"p",label[1]+(p.evidence.length?" This check is separate from the selected forecast horizon.":""));
+ if(!p.evidence.length)return;
+ if(p.evidence.length===2&&Array.isArray(p.sensitiveTo)){
+  add(detail,"p",p.sensitiveTo.length?"Removing the reporting group for any of these sources weakens this reading: "+p.sensitiveTo.join(", ")+".":"The reading survives removing either displayed reporting group separately. Shared upstream sources may still be unknown.");
+ }
+ const list=add(detail,"ul","");
+ for(const item of p.evidence){
+  const li=add(list,"li","");
+  try{
+   const u=new URL(item.url);
+   if(u.protocol!=="https:"||u.username||u.password)throw Error();
+   const a=add(li,"a",item.title);a.href=u.href;a.target="_blank";a.rel="noopener noreferrer";
+  }catch{li.textContent=item.title}
+  add(li,"span",item.action+" · "+item.source+" · "+(item.origin?"origin "+item.origin:"origin unspecified")+" · evidence timestamp "+new Date(item.seen).toISOString().slice(0,16).replace("T"," ")+" UTC");
+ }
+}
 let context=null;
 let choice="iran/24h", last=0;
 function add(parent,tag,text){const el=document.createElement(tag);el.textContent=text;parent.append(el);return el}
@@ -35,6 +69,7 @@ function show(key,h,row,button){
  detail.replaceChildren();
  add(detail,"h2",names[key]+" · "+h+" · "+v.level);
  add(detail,"p",row.active?"Related event reports are already present. Treat this as a review of further escalation.":"This is a forward-looking assessment. Lack of event reports does not establish calm.");
+ showPrep(row.preparations);
  add(detail,"b","Escalation case");
  add(detail,"p",(r.escalation.join(", ")||"No matched preparations")+". Qualifying source groups: "+v.groups+". Strict reading without weaker reports: "+r.strictLevel+".");
  const d=r.direction;
@@ -95,11 +130,14 @@ async function refresh(){
   }catch{}
   const focus=document.activeElement?.dataset?.cell;
   const head=document.createElement("thead"),body=document.createElement("tbody"),tr=add(head,"tr","");
-  for(const h of ["Theatre",...windows,"Context"])add(tr,"th",h);
+  for(const h of ["Theatre","Preparations",...windows,"Context"])add(tr,"th",h);
   let chosen;
   const keys=Object.keys(names).sort((a,b)=>rank.indexOf(data.theatres[b].horizons["24h"].level)-rank.indexOf(data.theatres[a].horizons["24h"].level));
   for(const key of keys){
    const row=data.theatres[key],line=add(body,"tr","");add(line,"th",names[key]).scope="row";
+   const label=prepLabel(row.preparations);
+   const lead=add(line,"td",label?label[0]:"Unavailable");
+   if(label&&row.preparations.evidence.length===2)lead.style.color="#72dfce";
    for(const h of windows){
     const v=row.horizons[h];
     if(!rank.includes(v.level)||!v.review)throw Error();
