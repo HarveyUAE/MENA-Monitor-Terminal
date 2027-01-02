@@ -1,6 +1,80 @@
 {
- "generated": "2027-01-02T08:59:25Z",
+ "generated": "2027-01-02T09:01:13Z",
  "alerts": [
+  {
+   "key": "6e6314bc4f",
+   "eventId": "6e6314bc4f",
+   "title": "Kuwait says air defences are intercepting Iranian missile attacks",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "KW",
+    "IR",
+    "AE",
+    "IL",
+    "US"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 5,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News",
+     "Arab Times"
+    ],
+    "outlets": 5,
+    "origins": 0,
+    "speaker": "Kuwait",
+    "independentCount": 5,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to Kuwait, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2027-01-02T03:20:00Z",
+   "updated": "2027-01-02T09:05:23Z",
+   "url": "https://gulfnews.com/world/gulf/kuwait/kuwait-says-air-defences-are-intercepting-iranian-missile-attacks-1.500803199"
+  },
+  {
+   "key": "1a02479f7c",
+   "eventId": "9c5e3fde03",
+   "title": "At least five killed in strikes on Iraq’s Popular Mobilization Forces",
+   "theatre": "iraq",
+   "tag": "Conflict",
+   "countries": [
+    "IQ"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Arab News",
+     "IraqiNews"
+    ],
+    "outlets": 4,
+    "origins": 0,
+    "independentCount": 3,
+    "provenance": true,
+    "unverifiedFigures": [
+     "deaths"
+    ],
+    "contestChecked": true,
+    "label": "Reported incident · figures not corroborated"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2027-01-02T03:08:29Z",
+   "updated": "2027-01-02T08:57:05Z",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQd3dybElOTTFTRkwzbVRDeXBwaTNySERVMEJaYkppWWhRbnhhTUlLMVhUUVpWYU15Qm5OaWtTNXNjM3p4WE1CWHpNUHJibGY1b2hGbFREX0NsMzg2WGZCc2VVaUUyOXNEcjZVWDRTVlhLS05HX2trVV9UZGxZOGo2WkhXMUtsUHNFS3lRSHM1R2pNc21GVnlhaWY1Ulh6a3VDak1oSkgxR1FHMnFQdkxna0NKNA?oc=5"
+  },
   {
    "key": "b3f58f9813",
    "eventId": "b3f58f9813",
@@ -76,42 +150,6 @@
    "first": "2027-01-02T07:28:00Z",
    "updated": "2027-01-02T08:52:35Z",
    "url": "https://www.arabtimesonline.com/news/qatar-calls-for-immediate-de-escalation-offers-to-continue-mediation-amid-iran-conflict/"
-  },
-  {
-   "key": "1a02479f7c",
-   "eventId": "9c5e3fde03",
-   "title": "At least five killed in strikes on Iraq’s Popular Mobilization Forces",
-   "theatre": "iraq",
-   "tag": "Conflict",
-   "countries": [
-    "IQ"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 3,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Arab News",
-     "IraqiNews"
-    ],
-    "outlets": 4,
-    "origins": 0,
-    "independentCount": 3,
-    "provenance": true,
-    "unverifiedFigures": [
-     "deaths"
-    ],
-    "contestChecked": true,
-    "label": "Reported incident · figures not corroborated"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2027-01-02T03:08:29Z",
-   "updated": "2027-01-02T08:48:53Z",
-   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQd3dybElOTTFTRkwzbVRDeXBwaTNySERVMEJaYkppWWhRbnhhTUlLMVhUUVpWYU15Qm5OaWtTNXNjM3p4WE1CWHpNUHJibGY1b2hGbFREX0NsMzg2WGZCc2VVaUUyOXNEcjZVWDRTVlhLS05HX2trVV9UZGxZOGo2WkhXMUtsUHNFS3lRSHM1R2pNc21GVnlhaWY1Ulh6a3VDak1oSkgxR1FHMnFQdkxna0NKNA?oc=5"
   },
   {
    "key": "b9354bc6c8",
@@ -283,44 +321,6 @@
    "first": "2027-01-02T07:25:00Z",
    "updated": "2027-01-02T08:37:25Z",
    "url": "https://shafaq.com/en/Security/Iraq-confirms-attacks-on-US-Embassy-Erbil-airport-5"
-  },
-  {
-   "key": "6e6314bc4f",
-   "eventId": "6e6314bc4f",
-   "title": "Kuwait says air defences are intercepting Iranian missile attacks",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "KW",
-    "IR",
-    "AE",
-    "IL",
-    "US"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 4,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News",
-     "Arab Times"
-    ],
-    "outlets": 4,
-    "origins": 0,
-    "speaker": "Kuwait",
-    "independentCount": 4,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to Kuwait, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2027-01-02T03:20:00Z",
-   "updated": "2027-01-02T08:37:02Z",
-   "url": "https://gulfnews.com/world/gulf/kuwait/kuwait-says-air-defences-are-intercepting-iranian-missile-attacks-1.500803199"
   },
   {
    "key": "23687e8ec5",
@@ -874,7 +874,9 @@
    "theatre": "gulf",
    "tag": "Conflict",
    "countries": [
-    "AE"
+    "AE",
+    "IR",
+    "US"
    ],
    "severity": 4,
    "evidence": {
