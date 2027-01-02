@@ -1,6 +1,82 @@
 {
- "generated": "2027-01-02T08:46:46Z",
+ "generated": "2027-01-02T08:59:25Z",
  "alerts": [
+  {
+   "key": "b3f58f9813",
+   "eventId": "b3f58f9813",
+   "title": "Saudi Arabia says it intercepts 5 missiles launched from Iran, reserves right to respond",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "SA",
+    "JO",
+    "AE",
+    "IL",
+    "KW"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 8,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News",
+     "Khaleej Times"
+    ],
+    "outlets": 9,
+    "origins": 1,
+    "speaker": "Saudi Arabia",
+    "independentCount": 8,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to Saudi Arabia, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2027-01-02T02:03:01Z",
+   "updated": "2027-01-02T08:55:43Z",
+   "url": "https://www.khaleejtimes.com/world/mena/saudi-arabia-intercepts-iran-missiles-january-2-2027-iran-israel-us"
+  },
+  {
+   "key": "0ce1e0cde2",
+   "eventId": "0ce1e0cde2",
+   "title": "Qatar calls for immediate de-escalation, offers to continue mediation amid Iran conflict",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "IR",
+    "QA",
+    "US",
+    "PK"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Arab Times",
+     "Kurdistan24"
+    ],
+    "outlets": 3,
+    "origins": 0,
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Reported by 2 newsrooms · unconfirmed"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2027-01-02T07:28:00Z",
+   "updated": "2027-01-02T08:52:35Z",
+   "url": "https://www.arabtimesonline.com/news/qatar-calls-for-immediate-de-escalation-offers-to-continue-mediation-amid-iran-conflict/"
+  },
   {
    "key": "1a02479f7c",
    "eventId": "9c5e3fde03",
@@ -38,43 +114,38 @@
    "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQd3dybElOTTFTRkwzbVRDeXBwaTNySERVMEJaYkppWWhRbnhhTUlLMVhUUVpWYU15Qm5OaWtTNXNjM3p4WE1CWHpNUHJibGY1b2hGbFREX0NsMzg2WGZCc2VVaUUyOXNEcjZVWDRTVlhLS05HX2trVV9UZGxZOGo2WkhXMUtsUHNFS3lRSHM1R2pNc21GVnlhaWY1Ulh6a3VDak1oSkgxR1FHMnFQdkxna0NKNA?oc=5"
   },
   {
-   "key": "b3f58f9813",
-   "eventId": "b3f58f9813",
-   "title": "Saudi Arabia says it intercepts 5 missiles launched from Iran, reserves right to respond",
-   "theatre": "iran",
-   "tag": "Conflict",
+   "key": "b9354bc6c8",
+   "eventId": "b9354bc6c8",
+   "title": "US Suspends Hormuz Transit Support as Iran Strikes Resume",
+   "theatre": "hormuz",
+   "tag": "Shipping",
    "countries": [
-    "IR",
-    "SA",
-    "JO",
-    "AE",
-    "IL",
-    "KW"
+    "US",
+    "IR"
    ],
-   "severity": 4,
+   "severity": 3,
    "evidence": {
-    "status": "attributed",
-    "newsrooms": 7,
+    "status": "confirmed",
+    "newsrooms": 2,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Gulf News",
-     "Khaleej Times"
+     "Bloomberg",
+     "Reuters"
     ],
-    "outlets": 8,
+    "outlets": 4,
     "origins": 1,
-    "speaker": "Saudi Arabia",
-    "independentCount": 7,
+    "independentCount": 2,
     "provenance": true,
     "contestChecked": true,
-    "label": "Attributed to Saudi Arabia, not independently confirmed"
+    "label": "Corroborated by 2 newsrooms"
    },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2027-01-02T02:03:01Z",
-   "updated": "2027-01-02T08:45:10Z",
-   "url": "https://www.khaleejtimes.com/world/mena/saudi-arabia-intercepts-iran-missiles-january-2-2027-iran-israel-us"
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2027-01-02T07:44:37Z",
+   "updated": "2027-01-02T08:46:29Z",
+   "url": "https://www.bloomberg.com/news/articles/2027-01-02/us-suspends-hormuz-transit-support-as-iran-conflict-reignites"
   },
   {
    "key": "f472ea34e6",
@@ -252,39 +323,6 @@
    "url": "https://gulfnews.com/world/gulf/kuwait/kuwait-says-air-defences-are-intercepting-iranian-missile-attacks-1.500803199"
   },
   {
-   "key": "4b01db20c5",
-   "eventId": "4b01db20c5",
-   "title": "Mosque damaged in airstrike in Iraq’s Karbala",
-   "theatre": "iraq",
-   "tag": "Conflict",
-   "countries": [
-    "IQ"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "IraqiNews",
-     "Kurdistan24"
-    ],
-    "outlets": 3,
-    "origins": 0,
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Reported by 2 newsrooms · unconfirmed"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2027-01-02T06:53:55Z",
-   "updated": "2027-01-02T08:36:50Z",
-   "url": "https://www.iraqinews.com/iraq-war/mosque-damaged-in-airstrike-in-iraqs-karbala/"
-  },
-  {
    "key": "23687e8ec5",
    "eventId": "23687e8ec5",
    "title": "Iranian Missile Waves Toward Israel",
@@ -317,40 +355,6 @@
    "first": "2027-01-02T08:33:12Z",
    "updated": "2027-01-02T08:33:12Z",
    "url": "https://yemenonline.info/middle-east/15127"
-  },
-  {
-   "key": "b9354bc6c8",
-   "eventId": "b9354bc6c8",
-   "title": "US Suspends Hormuz Transit Support as Iran Strikes Resume",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "US",
-    "IR"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Bloomberg",
-     "Reuters"
-    ],
-    "outlets": 3,
-    "origins": 1,
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 2 newsrooms"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2027-01-02T07:44:37Z",
-   "updated": "2027-01-02T08:32:03Z",
-   "url": "https://www.bloomberg.com/news/articles/2027-01-02/us-suspends-hormuz-transit-support-as-iran-conflict-reignites"
   },
   {
    "key": "b209dfdee0",
@@ -493,16 +497,13 @@
    "url": "https://www.khaleejtimes.com/world/mena/iran-israel-us-war-resumes-what-trump-irgc-eisenkot-said"
   },
   {
-   "key": "abd0229a9a",
+   "key": "982a1b1c17",
    "eventId": "abd0229a9a",
    "title": "Qatar confirms drone attack on Wadi Aba Saleel logistics facility",
    "theatre": "gulf",
    "tag": "Conflict",
    "countries": [
-    "QA",
-    "IL",
-    "IR",
-    "US"
+    "QA"
    ],
    "severity": 4,
    "evidence": {
@@ -525,7 +526,7 @@
    "phase": "developing",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2027-01-02T08:02:48Z",
+   "first": "2027-01-02T08:06:10Z",
    "updated": "2027-01-02T08:25:53Z",
    "url": "https://gulfnews.com/world/gulf/qatar/qatar-confirms-drone-attack-on-wadi-aba-saleel-logistics-facility-1.500803249"
   },
