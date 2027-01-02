@@ -1,5 +1,5 @@
 {
-  "checked": "2027-01-02T01:45:39+00:00",
+  "checked": "2027-01-02T02:45:36+00:00",
   "ok": true,
   "capacityComparison": {
     "through": "2027-01-01",
@@ -7,26 +7,26 @@
     "rows": [
       {
         "before": 164,
-        "after": 150,
-        "change": -8.5
+        "after": 151,
+        "change": -7.9
       },
       {
         "before": 10,
-        "after": 15,
-        "change": 50.0
+        "after": 16,
+        "change": 60.0
       },
       {
         "before": 1263228,
-        "after": 934229,
-        "change": -26.0
+        "after": 947306,
+        "change": -25.0
       },
       {
         "before": 884260,
-        "after": 435974,
-        "change": -50.7
+        "after": 414446,
+        "change": -53.1
       }
     ],
-    "gap": 17.5,
+    "gap": 17.1,
     "oilDays": 12
   },
   "crossings": {
@@ -34,19 +34,19 @@
     "url": "https://hormuz.data-tracking.net/",
     "through": "2027-01-01",
     "prior": 164,
-    "current": 150,
-    "checked": "2027-01-02T01:45:39+00:00",
+    "current": 151,
+    "checked": "2027-01-02T02:45:36+00:00",
     "day": {
-      "total": 19,
+      "total": 20,
       "inbound": 5,
-      "outbound": 14,
-      "to": "2027-01-02T01:31:19+00:00"
+      "outbound": 15,
+      "to": "2027-01-02T02:31:16+00:00"
     }
   },
   "oilOut": {
     "through": "2027-01-01",
-    "current": 934229,
-    "tankers": 15
+    "current": 947306,
+    "tankers": 16
   },
   "gasOut": {
     "through": "2027-01-01",
@@ -242,8 +242,8 @@
   ],
   "strategy": {
     "version": 1,
-    "updated": "2027-01-02T01:31:15Z",
-    "built": "2027-01-02T01:45:42.242083+00:00",
+    "updated": "2027-01-02T02:31:21Z",
+    "built": "2027-01-02T02:45:42.851007+00:00",
     "fresh": true,
     "partial": true,
     "profiles": {
@@ -328,7 +328,7 @@
             "name": "Pressure leads to talks",
             "idea": "Economic strain could encourage concessions.",
             "test": "Look for implemented commitments. Talks alone are insufficient.",
-            "leads": 5
+            "leads": 6
           },
           {
             "name": "Pressure hardens resistance",
@@ -349,7 +349,7 @@
             "question": "Could a breakdown in talks affect transit?",
             "watch": "Compare dated policy changes with departures.",
             "incoming": false,
-            "leads": 9
+            "leads": 8
           }
         ],
         "posts": [
