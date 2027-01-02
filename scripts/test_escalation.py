@@ -72,6 +72,8 @@ def test_it_ends_two_days_after_the_last_report_and_remembers_it():
     "Truce holds; US and Israel struck Iran for six days",
     "US, Israel struck Iran as truce was being finalised",
     "Ceasefire takes effect; US strikes hit Tehran overnight",
+    "US and Iran agree truce; US strikes hit Tehran overnight",
+    "Ceasefire begins after US strikes hit Tehran",
     "One year on: US and Israel strike Iran",
 ])
 def test_talk_plans_and_other_targets_are_not_strikes(title):
@@ -263,6 +265,13 @@ def test_the_headline_run_checks_and_commits_it():
     "US strikes Iran hours after missile attack on Riyadh embassy",
     "US and Israel strike Iran as truce collapses", "US strikes Iran hours after ceasefire took effect",
     "US strikes Iran despite ceasefire agreed in August", "Israel strikes Iran, breaking truce",
+    "US and Israel strike Iran; Trump says attacks go on until Tehran surrenders",
+    "US and Israel strike Iran, vow to continue until Hormuz reopens",
+    "US strikes Iran until Khamenei surrenders, Trump says", "US strikes Iran as truce nears collapse",
+    "US strikes Iran as ceasefire is declared dead", "US strikes Iran, ending ceasefire agreed in August",
+    "US bombs Iran, tearing up truce agreed in August", "US strikes Iran in violation of ceasefire in force since August",
+    "US strikes Iran; no ceasefire agreed, Trump says", "Israel strikes Iran as Gaza ceasefire holds",
+    "US and Israel strike Iran as Lebanon truce takes effect", "Ceasefire over: US and Israel strike Iran",
 ])
 def test_a_strike_that_breaks_a_truce_still_counts(title):
     campaign_row = escalation.CAMPAIGNS[0]
