@@ -1,5 +1,5 @@
 {
-  "checked": "2027-01-02T02:45:36+00:00",
+  "checked": "2027-01-02T03:45:37+00:00",
   "ok": true,
   "capacityComparison": {
     "through": "2027-01-01",
@@ -35,12 +35,12 @@
     "through": "2027-01-01",
     "prior": 164,
     "current": 151,
-    "checked": "2027-01-02T02:45:36+00:00",
+    "checked": "2027-01-02T03:45:37+00:00",
     "day": {
-      "total": 20,
+      "total": 19,
       "inbound": 5,
-      "outbound": 15,
-      "to": "2027-01-02T02:31:16+00:00"
+      "outbound": 14,
+      "to": "2027-01-02T03:31:16+00:00"
     }
   },
   "oilOut": {
@@ -242,8 +242,8 @@
   ],
   "strategy": {
     "version": 1,
-    "updated": "2027-01-02T02:31:21Z",
-    "built": "2027-01-02T02:45:42.851007+00:00",
+    "updated": "2027-01-02T03:31:17Z",
+    "built": "2027-01-02T03:45:39.059902+00:00",
     "fresh": true,
     "partial": true,
     "profiles": {
@@ -262,7 +262,7 @@
             "question": "Could diversions increase Gulf shipping costs?",
             "watch": "Compare freight quotes and voyage durations.",
             "incoming": true,
-            "leads": 1
+            "leads": 2
           }
         ],
         "posts": []
@@ -294,7 +294,7 @@
             "question": "Could a breakdown in talks affect transit?",
             "watch": "Compare dated policy changes with departures.",
             "incoming": true,
-            "leads": 6
+            "leads": 4
           },
           {
             "to": "gulf",
@@ -328,7 +328,7 @@
             "name": "Pressure leads to talks",
             "idea": "Economic strain could encourage concessions.",
             "test": "Look for implemented commitments. Talks alone are insufficient.",
-            "leads": 6
+            "leads": 7
           },
           {
             "name": "Pressure hardens resistance",
@@ -340,7 +340,7 @@
             "name": "Prolonged attrition",
             "idea": "Both sides could absorb costs while keeping channels open.",
             "test": "Track persistent restrictions alongside diplomacy. A durable agreement would challenge this.",
-            "leads": 3
+            "leads": 2
           }
         ],
         "links": [
@@ -349,7 +349,7 @@
             "question": "Could a breakdown in talks affect transit?",
             "watch": "Compare dated policy changes with departures.",
             "incoming": false,
-            "leads": 8
+            "leads": 7
           }
         ],
         "posts": [
@@ -384,7 +384,7 @@
             "question": "Could water diplomacy affect regional backing?",
             "watch": "Look for changes in documented agreements.",
             "incoming": false,
-            "leads": 5
+            "leads": 4
           }
         ],
         "posts": []
@@ -415,7 +415,7 @@
             "name": "Regional competition",
             "idea": "Nile disputes and port access may shape external involvement.",
             "test": "Look for documented shifts in support after regional agreements. Timing alone is weak evidence.",
-            "leads": 6
+            "leads": 5
           },
           {
             "name": "Domestic dynamics",
