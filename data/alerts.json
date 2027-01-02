@@ -1,6 +1,135 @@
 {
- "generated": "2027-01-01T23:51:22Z",
+ "generated": "2027-01-02T00:01:20Z",
  "alerts": [
+  {
+   "key": "ebe03f68a8",
+   "eventId": "ebe03f68a8",
+   "title": "Strikes on petrochemical plant in western Iran",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "No independent reporting",
+    "contestChecked": true,
+    "label": "Unverified claim · No independent reporting"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2027-01-01T23:57:00Z",
+   "updated": "2027-01-01T23:57:00Z",
+   "url": "https://bsky.app/profile/spectatorindexen.bsky.social/post/3n63fn5itjv2e"
+  },
+  {
+   "key": "71ee3a84ed",
+   "eventId": "71ee3a84ed",
+   "title": "Israeli Home Front Command designates the entire country a red zone, amid anticipation of Iranian attacks.",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "IR"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "No independent reporting",
+    "contestChecked": true,
+    "label": "Unverified claim · No independent reporting"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2027-01-01T23:53:00Z",
+   "updated": "2027-01-01T23:53:00Z",
+   "url": "https://bsky.app/profile/spectatorindexen.bsky.social/post/3n63ffpefjk2i"
+  },
+  {
+   "key": "51df586a6d",
+   "eventId": "51df586a6d",
+   "title": "Trump: US striking Iran over nuclear ambitions, assassination plots, 'increasingly brazen conduct'",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Jerusalem Post"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2027-01-01T23:52:03Z",
+   "updated": "2027-01-01T23:52:03Z",
+   "url": "https://www.jpost.com/middle-east/iran-news/article-920071"
+  },
+  {
+   "key": "d66a4b5478",
+   "eventId": "d66a4b5478",
+   "title": "Flights divert out of Iranian airspace as US and Israel conduct massive wave of airstrikes",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "IR",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "No independent reporting",
+    "contestChecked": true,
+    "label": "Unverified claim · No independent reporting"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2027-01-01T23:51:00Z",
+   "updated": "2027-01-01T23:51:00Z",
+   "url": "https://bsky.app/profile/spectatorindexen.bsky.social/post/3n63fd7dzzn22"
+  },
   {
    "key": "89cfa98299",
    "eventId": "89cfa98299",
@@ -148,8 +277,7 @@
    "tag": "Conflict",
    "countries": [
     "IQ",
-    "SY",
-    "US"
+    "SY"
    ],
    "severity": 3,
    "evidence": {
@@ -768,39 +896,6 @@
    "url": "https://www.theguardian.com/world/2027/jan/01/israel-gaza-strikes-west-bank"
   },
   {
-   "key": "15bc32adba",
-   "eventId": "15bc32adba",
-   "title": "Reports of explosions in Syria and drone crash, 'possibly Iranian'",
-   "theatre": "iran",
-   "tag": "Other",
-   "countries": [
-    "IR",
-    "SY"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Ynetnews"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2027-01-01T21:54:51Z",
-   "updated": "2027-01-01T21:54:51Z",
-   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9GbXJCMlJZNG0tbXltX19hRVpDcUdaMjlUVnlNWjlRTVhfRE4xUHg4NW9uR2JJRWx0U2RoajB1YUNTRzBvT3pJVnZfM2dUeGdiSXNwbQ?oc=5"
-  },
-  {
    "key": "45a404da4f",
    "eventId": "7ddcd23944",
    "title": "Tanker reports explosion off Oman as UK issues maritime warning near Strait of Hormuz",
@@ -938,106 +1033,6 @@
    "first": "2027-01-01T09:19:35Z",
    "updated": "2027-01-01T12:57:59Z",
    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOSnE5c3VvWlBMaEVHX0dEeEd6R3BGQXhHZ2JGMjMzVllnQlpfZlVISklyVklvSEdzSWppV1dyQzNOMzZuTHc5MHhoZ3hmcXAwUXRmNWg3UC1tTmI2WkVNSWRHNlBmOVNCY0RTcW1QY0VyZHlRUmc4YS1keVJqOEtvRUV3MGp5a3ozMlFaaWZVWnExOGFCVi10dmVQTEZRb3NCOGpXVWJBdURIWmw5Tk5FNTdsY2hSSlRr?oc=5"
-  },
-  {
-   "key": "74905583c3",
-   "eventId": "74905583c3",
-   "title": "New Year attacks kill seven relatives of Al Jazeera reporter in Gaza",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al Jazeera English"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2027-01-01T12:54:02Z",
-   "updated": "2027-01-01T12:54:02Z",
-   "url": "https://www.aljazeera.com/video/newsfeed/2027/1/1/new-year-attacks-kill-seven-relatives-of-al-jazeera-reporter-in-gaza?traffic_source=rss"
-  },
-  {
-   "key": "5b275d7e67",
-   "eventId": "985f43f9bd",
-   "title": "Iran reports supertanker explosions near Hormuz",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Shafaq News",
-     "The Peninsula"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "speaker": "Iran",
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to Iran, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2027-01-01T12:18:15Z",
-   "updated": "2027-01-01T12:45:08Z",
-   "url": "https://shafaq.com/en/World/Iran-reports-supertanker-explosions-near-Hormuz"
-  },
-  {
-   "key": "8052acc576",
-   "eventId": "8052acc576",
-   "title": "UKMTO #283 · Attack · Gulf of Oman",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "GB",
-    "OM"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 0,
-    "partisanOnly": false,
-    "official": true,
-    "confirmers": [
-     "UKMTO"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Official record"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2027-01-01T00:07:13Z",
-   "updated": "2027-01-01T00:07:13Z",
-   "url": "https://www.ukmto.org/recent-incidents?incident=b7882bde-0c42-4301-89b7-e451e0444d7d"
   }
  ]
 }
