@@ -1,6 +1,272 @@
 {
- "generated": "2027-01-02T02:01:07Z",
+ "generated": "2027-01-02T02:16:12Z",
  "alerts": [
+  {
+   "key": "077862fac3",
+   "eventId": "077862fac3",
+   "title": "Iran's former nuclear negotiator Saeed Jalili and family killed in US-Israeli strike",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "IR",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "Partisan media only",
+    "contestChecked": true,
+    "label": "Unverified claim · Partisan media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2027-01-02T02:15:29Z",
+   "updated": "2027-01-02T02:15:29Z",
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/irans-former-nuclear-negotiator-saeed-jalili-and-family-killed-us"
+  },
+  {
+   "key": "4a5f305c37",
+   "eventId": "4a5f305c37",
+   "title": "Launches detected from Iran toward Jerusalem and Dead Sea area",
+   "theatre": "iran",
+   "tag": "Other",
+   "countries": [
+    "IR",
+    "IL"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Ynetnews"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2027-01-02T00:25:01Z",
+   "updated": "2027-01-02T02:10:58Z",
+   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE04bmhyQjNGbEtQTmxMMjZLQklOWG1DanllVzdHQ0ktTS1waTkyRzhGb3dFTUZWcmFIc2hrN3dUYjRKU3poV2JBeVVJQnlaTmdmMmx3WQ?oc=5"
+  },
+  {
+   "key": "811990990a",
+   "eventId": "811990990a",
+   "title": "Main highway cut in northwest Iran after bridges destroyed: state TV",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "IL",
+    "US"
+   ],
+   "severity": 1,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2027-01-02T01:30:37Z",
+   "updated": "2027-01-02T02:08:37Z",
+   "url": "https://gulfnews.com/world/mena/iran-state-tv-says-main-highway-cut-in-northwest-iran-after-bridges-destroyed-1.500802935"
+  },
+  {
+   "key": "22384970f5",
+   "eventId": "22384970f5",
+   "title": "US drops ‘Mother of All Bombs’ on Iran for first time in war, US official tells CNN",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "US",
+    "AE",
+    "IL"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News",
+     "Ynetnews"
+    ],
+    "outlets": 4,
+    "origins": 0,
+    "speaker": "US official",
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to US official, not independently confirmed"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2027-01-02T01:08:18Z",
+   "updated": "2027-01-02T02:07:00Z",
+   "url": "https://www.jpost.com/middle-east/article-920077"
+  },
+  {
+   "key": "bd67738e34",
+   "eventId": "bd67738e34",
+   "title": "Missile alerts issued for Abu Dhabi",
+   "theatre": "gulf",
+   "tag": "Conflict",
+   "countries": [
+    "AE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "No independent reporting",
+    "contestChecked": true,
+    "label": "Unverified claim · No independent reporting"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2027-01-02T02:04:00Z",
+   "updated": "2027-01-02T02:04:00Z",
+   "url": "https://bsky.app/profile/spectatorindexen.bsky.social/post/3n63mptu3222v"
+  },
+  {
+   "key": "0aa7c339f2",
+   "eventId": "0aa7c339f2",
+   "title": "Saudi defence ministry says five missiles launched from Iran intercepted",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "SA"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "Saudi defence ministry",
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "Partisan media only",
+    "contestChecked": true,
+    "label": "Unverified claim · Partisan media only"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2027-01-02T02:03:01Z",
+   "updated": "2027-01-02T02:03:01Z",
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/saudi-defence-ministry-says-five-missiles-launched-iran-intercepted"
+  },
+  {
+   "key": "2b5e194603",
+   "eventId": "2b5e194603",
+   "title": "Jordan is intercepting missiles in its airspace",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "JO"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Ahram Online"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2027-01-02T01:01:22Z",
+   "updated": "2027-01-02T02:02:00Z",
+   "url": "https://bsky.app/profile/spectatorindexen.bsky.social/post/3n63mmvtl7m2f"
+  },
+  {
+   "key": "15adc29ce1",
+   "eventId": "15adc29ce1",
+   "title": "IDF chief Zamir on Iran offensive: 'Trust us to ensure your security'",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "IR"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Ynetnews"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2027-01-02T02:01:08Z",
+   "updated": "2027-01-02T02:01:08Z",
+   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5nOWVPNjhpYktKd1ozSUg0TnZIZkV2UkN3b0pMU1NCNm9va0twMTFvUUthN2FEYVFRUVoxQkhvcFVVWlA4Z1lxRjlyUTBqUXJNT2x1cXBn?oc=5"
+  },
   {
    "key": "5d32a775d7",
    "eventId": "5d32a775d7",
@@ -76,7 +342,7 @@
     "AZ",
     "IL"
    ],
-   "severity": 3,
+   "severity": 2,
    "evidence": {
     "status": "reported",
     "newsrooms": 1,
@@ -100,72 +366,6 @@
    "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBYYkJMVXhnX2FrZ0RiSEtPMXNPSnVFTGNIdG1BRXcwaUl5R1lNMUhJek1iN0hrX054MlpESDVGemFhRkJvY0o3Vm9OR2dJSGZnSm1ta3pIemNaUWtTVjRr?oc=5"
   },
   {
-   "key": "23574a5aab",
-   "eventId": "23574a5aab",
-   "title": "US Congressman Ro Khanna says he is seeking to impeach President Trump over strikes on Iran and Cuba",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "US Congressman Ro Khanna",
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "No independent reporting",
-    "contestChecked": true,
-    "label": "Unverified claim · No independent reporting"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2027-01-02T01:52:00Z",
-   "updated": "2027-01-02T01:52:00Z",
-   "url": "https://bsky.app/profile/spectatorindexen.bsky.social/post/3n63m3lxs4t25"
-  },
-  {
-   "key": "3a1672a1d4",
-   "eventId": "3a1672a1d4",
-   "title": "Israel's Prime Minister Gadi Eisenkot says 'Israel together with the United States has launched a joint, massive and targeted operation' aimed at 'significantly degrading the nuclear and military capabilities…",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "US"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "Israel's Prime Minister Gadi Eisenkot",
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "No independent reporting",
-    "contestChecked": true,
-    "label": "Unverified claim · No independent reporting"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2027-01-02T01:51:00Z",
-   "updated": "2027-01-02T01:51:00Z",
-   "url": "https://bsky.app/profile/spectatorindexen.bsky.social/post/3n63lyma4zd25"
-  },
-  {
    "key": "226d05c265",
    "eventId": "226d05c265",
    "title": "People have been killed in attacks on Iraq Popular Mobilisation Forces, it says",
@@ -177,7 +377,7 @@
     "IR",
     "US"
    ],
-   "severity": 3,
+   "severity": 4,
    "evidence": {
     "status": "reported",
     "newsrooms": 1,
@@ -194,7 +394,7 @@
     "label": "One eligible newsroom"
    },
    "phase": "developing",
-   "reason": "developing",
+   "reason": "severity",
    "label": "",
    "first": "2027-01-02T01:13:37Z",
    "updated": "2027-01-02T01:46:29Z",
@@ -267,39 +467,6 @@
    "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxORE1NNXZNVFZfbXJiZ04yQ1F2a0o4T0t0ZW5XVGxUOEVsbm9RZ1ZwdkJGc0dLbFZrSnhFeGpRWURmeWI2SjlfNzFRQVhDR0dpVjVZR3FkQjQ2M1h6OHNJbWctUlBPaUpFTGo0MDRRd05RRXNKMGdFZEFEUVRfTXI0LXljTkNLdnhnVkJLTGVZT3J3dnJEeUpOUHMtRzg2SnIweGJUZF96WQ?oc=5"
   },
   {
-   "key": "4a5f305c37",
-   "eventId": "4a5f305c37",
-   "title": "Launches detected from Iran toward Jerusalem and Dead Sea area",
-   "theatre": "iran",
-   "tag": "Other",
-   "countries": [
-    "IL",
-    "IR"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Ynetnews"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2027-01-02T00:25:01Z",
-   "updated": "2027-01-02T01:40:11Z",
-   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE04bmhyQjNGbEtQTmxMMjZLQklOWG1DanllVzdHQ0ktTS1waTkyRzhGb3dFTUZWcmFIc2hrN3dUYjRKU3poV2JBeVVJQnlaTmdmMmx3WQ?oc=5"
-  },
-  {
    "key": "04a3f72a7a",
    "eventId": "04a3f72a7a",
    "title": "US-Israel-Iran military escalation renews",
@@ -332,43 +499,6 @@
    "first": "2027-01-02T01:39:00Z",
    "updated": "2027-01-02T01:39:00Z",
    "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOR0NxMG9nZTVxeUc3VTgyT2VfUkVrQWxaZ2NjYjNmQm0zYUFCU0dubjZ6WHJrQnBPNHVIMGdvTnhKeFZXR1RocHY3MDllaGNTM2N1RzdFejQ0WjZZN2JDelpCVVJ0emFUNG13YnZBRkx6WEp4b1hGUDZubFVHbWpQN2ZKVlBtQnYxOGZ6am1n?oc=5"
-  },
-  {
-   "key": "22384970f5",
-   "eventId": "22384970f5",
-   "title": "US drops ‘Mother of All Bombs’ on Iran for first time in war, US official tells CNN",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "US",
-    "AE",
-    "IL"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News",
-     "Ynetnews"
-    ],
-    "outlets": 3,
-    "origins": 0,
-    "speaker": "US official",
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to US official, not independently confirmed"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2027-01-02T01:08:18Z",
-   "updated": "2027-01-02T01:34:36Z",
-   "url": "https://www.jpost.com/middle-east/article-920077"
   },
   {
    "key": "e4fe4efd09",
@@ -624,7 +754,7 @@
     "SA",
     "US"
    ],
-   "severity": 4,
+   "severity": 2,
    "evidence": {
     "status": "reported",
     "newsrooms": 1,
@@ -641,7 +771,7 @@
     "label": "One eligible newsroom"
    },
    "phase": "breaking",
-   "reason": "severity",
+   "reason": "breaking",
    "label": "",
    "first": "2027-01-02T00:55:46Z",
    "updated": "2027-01-02T00:55:46Z",
@@ -678,38 +808,6 @@
    "first": "2027-01-02T00:41:18Z",
    "updated": "2027-01-02T00:41:18Z",
    "url": "https://www.middleeasteye.net/live-blog/live-blog-update/two-year-old-child-killed-four-others-critically-injured-us-israel"
-  },
-  {
-   "key": "2ba6ab50eb",
-   "eventId": "2ba6ab50eb",
-   "title": "Iran experiencing 'near-total internet blackout': Netblocks monitor",
-   "theatre": "iran",
-   "tag": "Other",
-   "countries": [
-    "IR"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2027-01-02T00:15:24Z",
-   "updated": "2027-01-02T00:41:14Z",
-   "url": "https://gulfnews.com/world/mena/iran-experiencing-near-total-internet-blackout-netblocks-monitor-1.500802905"
   },
   {
    "key": "52907247c8",
@@ -908,110 +1006,6 @@
    "first": "2027-01-01T14:03:10Z",
    "updated": "2027-01-02T00:16:02Z",
    "url": "https://www.kurdistan24.net/en/story/964331/centcom-reports-redirecting-323-vessels-in-iran-blockade"
-  },
-  {
-   "key": "85d5fe63ad",
-   "eventId": "85d5fe63ad",
-   "title": "Iran Calls Claim It Armed Cuba With Drones an ‘Absolute Lie’",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Defense Post"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "Iran Calls",
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Claim, not confirmed"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2027-01-02T00:15:02Z",
-   "updated": "2027-01-02T00:15:02Z",
-   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOUjExQV83WFA3Tk93YUJrRF95YXhiUnlhdTFuMDZFaEg0YTNaMzF4WklmMURVdEZldzR1RjJ4VmZodFlnTzAtcGJDZXdTUXZzV09hQTJZcTBoV0hfNXFSOXNSdUNHUFd2dFBydFNublV4ZG5VcS1YSUdJU1B4a1FmSExLVzVpdEEzWUJUdHVFbzQ3Ukx3TjUtdkRFNDlndw?oc=5"
-  },
-  {
-   "key": "8534b18e39",
-   "eventId": "8534b18e39",
-   "title": "Syria suspends Damascus flights for 24 hours",
-   "theatre": "lebanon",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "IQ",
-    "IR",
-    "SY",
-    "US"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Shafaq News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "severity",
-   "label": "",
-   "first": "2027-01-02T00:04:28Z",
-   "updated": "2027-01-02T00:04:28Z",
-   "url": "https://shafaq.com/en/Middle-East/Syria-suspends-Damascus-flights-for-24-hours"
-  },
-  {
-   "key": "236410d8ac",
-   "eventId": "236410d8ac",
-   "title": "Yemen's Houthi-run Al Masirah TV says 11 killed in Saudi airstrike north of Sanaa",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters",
-     "The New Arab"
-    ],
-    "outlets": 3,
-    "origins": 1,
-    "speaker": "Yemen's Houthi-run Al Masirah TV",
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to Yemen's Houthi-run Al Masirah TV, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2027-01-01T19:01:02Z",
-   "updated": "2027-01-01T23:46:31Z",
-   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPZEdoN1o0VzVhVWRNbXg3eHhBQzExbGtqcGZ6bFBCZkRDWmZUNGM2YW9DamdIc0FsMDQ2b0NSUXFtVW0zbmVmZ2tESEE4UjYtVW03YjlrUVp6RFF2QXo3ejhtUy1PVWlhVlZCWVlwVk05THlXS1ViSjlIUm9PQkNTLWFYSXdVRjRyUUkwMVZEMDVHYndsMWFtbHlDUzNEajk4WmZnWU5tNDc1RU1jLU4tdzhnT1J4Qnp6NlVUc19IV0pXTm9YSmww?oc=5"
   }
  ]
 }
