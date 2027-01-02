@@ -1,6 +1,318 @@
 {
- "generated": "2027-01-02T10:46:40Z",
+ "generated": "2027-01-02T11:06:34Z",
  "alerts": [
+  {
+   "key": "9fb5a9b4de",
+   "eventId": "bfde317908",
+   "title": "US and Israel launch strikes against Iran as Middle East war reignites",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "IR",
+    "US",
+    "AE"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Financial Times",
+     "France 24"
+    ],
+    "outlets": 3,
+    "origins": 0,
+    "independentCount": 3,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 3 newsrooms"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2027-01-02T09:09:29Z",
+   "updated": "2027-01-02T11:03:28Z",
+   "url": "https://www.ft.com/content/374f9b50-d1ec-422e-ad4b-47c06352010b"
+  },
+  {
+   "key": "f96890b09a",
+   "eventId": "f96890b09a",
+   "title": "Israel and the United States launched joint strikes against Iran",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "FR",
+    "IL",
+    "IR",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "France 24"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2027-01-02T10:59:19Z",
+   "updated": "2027-01-02T10:59:19Z",
+   "url": "https://www.france24.com/en/israel-and-the-united-states-launched-joint-strikes-against-iran"
+  },
+  {
+   "key": "61b68e20a0",
+   "eventId": "61b68e20a0",
+   "title": "Saudi Arabia’s 2027 Borrowing Plan: Diversifying Funding Sources and Hedging Against Interest Rate Volatility",
+   "theatre": "gulf",
+   "tag": "Markets",
+   "countries": [
+    "SA"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Asharq Al-Awsat"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2027-01-02T10:55:16Z",
+   "updated": "2027-01-02T10:55:16Z",
+   "url": "https://english.aawsat.com/node/5359456"
+  },
+  {
+   "key": "2a49da34ce",
+   "eventId": "2a49da34ce",
+   "title": "Turkish airspace not used in US-Israeli attacks on Iran: Defense Ministry sources",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "IR",
+    "TR",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "Defense Ministry sources",
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "State media only",
+    "contestChecked": true,
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2027-01-02T10:55:12Z",
+   "updated": "2027-01-02T10:55:12Z",
+   "url": "https://www.aa.com.tr/en/turkiye/turkish-airspace-not-used-in-us-israeli-attacks-on-iran-defense-ministry-sources/4179761"
+  },
+  {
+   "key": "019e2ff28c",
+   "eventId": "019e2ff28c",
+   "title": "Iranian Army: US bases in Kuwait, Saudi Arabia struck with drones",
+   "theatre": "gulf",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "KW",
+    "SA",
+    "US"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "Iranian Army",
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "State media only",
+    "contestChecked": true,
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2027-01-02T10:50:46Z",
+   "updated": "2027-01-02T10:50:46Z",
+   "url": "https://en.irna.ir/news/86366246/Iranian-Army-US-bases-in-Kuwait-Saudi-Arabia-struck-with-drones"
+  },
+  {
+   "key": "4f1c23a04e",
+   "eventId": "a7ab5cff6e",
+   "title": "UAE condemns 'unprovoked Iranian agression' after missile debris kills one",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "AE",
+    "IR",
+    "IN",
+    "US"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 6,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "France 24",
+     "Asharq Al-Awsat"
+    ],
+    "outlets": 6,
+    "origins": 0,
+    "independentCount": 6,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 6 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2027-01-02T05:57:30Z",
+   "updated": "2027-01-02T10:49:40Z",
+   "url": "https://www.france24.com/en/uae-condemns-unprovoked-iranian-agression-after-missile-debris-kills-one"
+  },
+  {
+   "key": "f62d1a2ca3",
+   "eventId": "f62d1a2ca3",
+   "title": "Belgium voices concern over renewed US-Israel-Iran hostilities, urges diplomacy",
+   "theatre": "iran",
+   "tag": "Other",
+   "countries": [
+    "IL",
+    "IR",
+    "US"
+   ],
+   "severity": 1,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Reuters"
+    ],
+    "outlets": 2,
+    "origins": 1,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2027-01-02T10:01:09Z",
+   "updated": "2027-01-02T10:46:30Z",
+   "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOTU1NZzVtS1o4UUpUejRjeUt4WWo3NkF1MlBLY0NVMTZwZW1FMU0tR2pHNkpfQUJZVXNKLVZfQWsteEF5azJ2eHppOWFLQlFCYjFSTWYxU3FJdjZQUW5uSmhWUklTSHo2M2FTY1JBVnZhN0JXMFZBYkZLcTZGV1htTV9PNS1oY1FQdms0a21uN3BNZGVlWUYzNUs0X2NIVGxKQnFLaWQwdExra0ktYXlkdjZocVRsYXh3QTZDb3REd3VLNGFiWWV6amRlUW1SZ2NTS0Rz?oc=5"
+  },
+  {
+   "key": "4055c895d1",
+   "eventId": "4055c895d1",
+   "title": "Gargash: Iran is deepening its own crisis with renewed attacks on UAE, Arab states",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "AE",
+    "IR",
+    "JO",
+    "US"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News",
+     "Khaleej Times"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 2 newsrooms"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2027-01-02T09:07:14Z",
+   "updated": "2027-01-02T10:45:30Z",
+   "url": "https://gulfnews.com/uae/government/gargash-iran-is-deepening-its-own-crisis-with-renewed-attacks-on-uae-arab-states-1.500803300"
+  },
+  {
+   "key": "47a8a717e0",
+   "eventId": "47a8a717e0",
+   "title": "KRG Condemns Renewed Attacks on Kurdistan Region",
+   "theatre": "iraq",
+   "tag": "Conflict",
+   "countries": [
+    "IQ"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Kurdistan24",
+     "Shafaq News"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Reported by 2 newsrooms · unconfirmed"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2027-01-02T10:19:25Z",
+   "updated": "2027-01-02T10:43:20Z",
+   "url": "https://www.kurdistan24.net/en/story/964500/krg-condemns-renewed-attacks-on-kurdistan-region"
+  },
   {
    "key": "3b3dd1957b",
    "eventId": "3b3dd1957b",
@@ -35,40 +347,37 @@
    "url": "https://www.jordannews.jo/Section-111/All/Trump-s-Iran-War-Resumption-Sparks-Early-Clash-with-Democrats-60726"
   },
   {
-   "key": "9fb5a9b4de",
-   "eventId": "bfde317908",
-   "title": "US and Israel launch strikes against Iran as Middle East war reignites",
+   "key": "31747edf34",
+   "eventId": "31747edf34",
+   "title": "Air France halts Middle East flights following new Iran strikes",
    "theatre": "iran",
    "tag": "Conflict",
    "countries": [
-    "IL",
-    "IR",
-    "US",
-    "AE"
+    "FR",
+    "IR"
    ],
    "severity": 3,
    "evidence": {
-    "status": "confirmed",
-    "newsrooms": 3,
+    "status": "reported",
+    "newsrooms": 1,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Financial Times",
-     "France 24"
+     "Reuters"
     ],
-    "outlets": 3,
-    "origins": 0,
-    "independentCount": 3,
+    "outlets": 1,
+    "origins": 1,
+    "independentCount": 1,
     "provenance": true,
     "contestChecked": true,
-    "label": "Corroborated by 3 newsrooms"
+    "label": "One eligible newsroom"
    },
-   "phase": "developing",
-   "reason": "developing",
+   "phase": "breaking",
+   "reason": "breaking",
    "label": "",
-   "first": "2027-01-02T09:09:29Z",
-   "updated": "2027-01-02T10:42:26Z",
-   "url": "https://www.ft.com/content/374f9b50-d1ec-422e-ad4b-47c06352010b"
+   "first": "2027-01-02T10:40:49Z",
+   "updated": "2027-01-02T10:40:49Z",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPM2k0cGhNQWNITVA4UlhoQTZOa3l0YmpmdnNrWmJqZzJkaHNHNXZVdUR4Ykhqd3JtMXlHb3pxa21MYXVSUUdtNTVibWJhaDJsRDJtdWdrMEFhUjFLRUJEVlpEbXpDTEJvSVl3alA2OXlLOHJTRGl6TTBzV3Q1ZEswTHpaOGZZMHo4dWE5djdoRUxXaUFNMUVZXzhLejhJSjRKOWpGR3ZMd0N4RDBiWWdfbWtzOTQ3TG5v?oc=5"
   },
   {
    "key": "8ed4c3fa45",
@@ -102,42 +411,6 @@
    "first": "2027-01-02T10:07:15Z",
    "updated": "2027-01-02T10:39:57Z",
    "url": "https://www.jordannews.jo/Section-109/News/Jordan-Condemns-Iran-s-Reckless-Attacks-on-Its-Territory-60725"
-  },
-  {
-   "key": "a7ab5cff6e",
-   "eventId": "a7ab5cff6e",
-   "title": "UAE condemns 'unprovoked Iranian agression' after missile debris kills one",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "AE",
-    "IR",
-    "IN",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 4,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "France 24",
-     "The National"
-    ],
-    "outlets": 4,
-    "origins": 0,
-    "independentCount": 4,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 4 newsrooms"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "GCC security",
-   "first": "2027-01-02T09:36:47Z",
-   "updated": "2027-01-02T10:36:45Z",
-   "url": "https://www.france24.com/en/uae-condemns-unprovoked-iranian-agression-after-missile-debris-kills-one"
   },
   {
    "key": "e296db4792",
@@ -183,7 +456,7 @@
     "QA",
     "US"
    ],
-   "severity": 4,
+   "severity": 2,
    "evidence": {
     "status": "claimed",
     "newsrooms": 0,
@@ -200,7 +473,7 @@
     "label": "Unverified claim · State media only"
    },
    "phase": "breaking",
-   "reason": "severity",
+   "reason": "breaking",
    "label": "",
    "first": "2027-01-02T10:23:02Z",
    "updated": "2027-01-02T10:23:02Z",
@@ -272,6 +545,42 @@
    "url": "https://shafaq.com/en/Security/Airstrike-targets-Kirkuk-facility-drone-crashes-in-Diyala"
   },
   {
+   "key": "c15fdae823",
+   "eventId": "c15fdae823",
+   "title": "SOURCES: Iraq presses armed factions to avoid retaliation",
+   "theatre": "iraq",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "IQ",
+    "IR",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Shafaq News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "Unnamed sources",
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2027-01-02T10:19:55Z",
+   "updated": "2027-01-02T10:19:55Z",
+   "url": "https://shafaq.com/en/Iraq/SOURCES-Iraq-presses-armed-factions-to-avoid-retaliation"
+  },
+  {
    "key": "76c5c8d952",
    "eventId": "9c5e3fde03",
    "title": "Death toll from strikes on Iraq’s PMF rises to 10",
@@ -303,6 +612,76 @@
    "first": "2027-01-02T05:51:41Z",
    "updated": "2027-01-02T10:12:38Z",
    "url": "https://www.iraqinews.com/iraq-war/death-toll-from-strikes-on-iraqs-pmf-rises-to-10/"
+  },
+  {
+   "key": "da772346b2",
+   "eventId": "da772346b2",
+   "title": "Israel targets Iranian Supreme Leader in largest attack in its history, military says",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "IR",
+    "LB"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Egypt Independent"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "military",
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2027-01-02T10:12:34Z",
+   "updated": "2027-01-02T10:12:34Z",
+   "url": "https://www.egyptindependent.com/israel-targets-iranian-supreme-leader-in-largest-attack-in-its-history-military-says/"
+  },
+  {
+   "key": "cb180b3de3",
+   "eventId": "cb180b3de3",
+   "title": "Dana Gas suspends production in Iraq’s Kurdistan Region",
+   "theatre": "iraq",
+   "tag": "Energy",
+   "countries": [
+    "IL",
+    "IQ",
+    "IR",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "IraqiNews"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2027-01-02T10:08:52Z",
+   "updated": "2027-01-02T10:08:52Z",
+   "url": "https://www.iraqinews.com/business/dana-gas-suspends-production-in-iraqs-kurdistan-region/"
   },
   {
    "key": "dc7eacae69",
@@ -407,69 +786,41 @@
    "url": "https://www.aa.com.tr/en/middle-east/ben-gurion-airport-in-israel-expected-to-remain-closed-until-wednesday/4179641"
   },
   {
-   "key": "66bce7c4b4",
-   "eventId": "66bce7c4b4",
-   "title": "Abu Dhabi: Indian national injured after air defences intercept drone in Al Samha",
+   "key": "34f080a72f",
+   "eventId": "b0b6bc0672",
+   "title": "Dubai: 1 Indian national dead, 2 injured by debris caused by Iran's attack",
    "theatre": "gulf",
    "tag": "Conflict",
    "countries": [
     "AE",
-    "IN"
+    "IN",
+    "IR",
+    "IL",
+    "US"
    ],
    "severity": 4,
    "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
+    "status": "confirmed",
+    "newsrooms": 6,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Gulf News"
+     "Gulf News",
+     "Gulf Business"
     ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
+    "outlets": 6,
+    "origins": 1,
+    "independentCount": 6,
     "provenance": true,
     "contestChecked": true,
-    "label": "One eligible newsroom"
+    "label": "Corroborated by 6 newsrooms"
    },
-   "phase": "breaking",
+   "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2027-01-02T09:54:26Z",
+   "first": "2027-01-02T05:02:54Z",
    "updated": "2027-01-02T09:54:26Z",
-   "url": "https://gulfnews.com/uae/abu-dhabi/abu-dhabi-indian-national-injured-after-air-defences-intercept-drone-in-al-samha-2-1.500803351"
-  },
-  {
-   "key": "d421dee17f",
-   "eventId": "d421dee17f",
-   "title": "Three unexploded projectiles land in Iraq’s Nineveh",
-   "theatre": "iraq",
-   "tag": "Markets",
-   "countries": [
-    "IQ"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Shafaq News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2027-01-02T09:54:26Z",
-   "updated": "2027-01-02T09:54:26Z",
-   "url": "https://shafaq.com/en/Security/Three-unexploded-projectiles-land-in-Iraq-s-Nineveh"
+   "url": "https://gulfnews.com/uae/1-dead-2-hurt-by-debris-caused-by-irans-attack-1.500803068"
   },
   {
    "key": "9170bcd9de",
@@ -506,43 +857,6 @@
    "first": "2027-01-02T06:29:06Z",
    "updated": "2027-01-02T09:53:06Z",
    "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPNTMtMThERjdSTVAtVVVUR1EyWVFHNHAzVFBrUjMyNXFCa2RrZlNyWVozWEpDOWVYOWdSamxRdGV2SmphWkEyd2lhcWZ2WHdCYkFTdjhLVmVpVGowbmIzMTBzenhSTnVFazY4N3dtOGtUaFY5QlVEUGlVWjJKdEUxckRfYW4yOW9mVXJ6UjVMZkRoVHBWb2gySnNDc3VIWTNqQUpGbjMtZ2JpLV9u?oc=5"
-  },
-  {
-   "key": "1b0e0c63e9",
-   "eventId": "b9354bc6c8",
-   "title": "US military suspends Hormuz transit support for shipping companies, Bloomberg News reports",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "US",
-    "IR",
-    "IQ",
-    "QA"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 3,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters",
-     "Bloomberg"
-    ],
-    "outlets": 5,
-    "origins": 1,
-    "speaker": "Bloomberg News",
-    "independentCount": 3,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to Bloomberg News, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2027-01-02T08:22:12Z",
-   "updated": "2027-01-02T09:53:04Z",
-   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPU0lKbHh3clJYMEVROUx6alc4TTc2cW5jYTh5MUJNNnRkN0lSeG05SjFrS0x1WWQ5bTNCNzVGMFVhalRwRkxXT3NsaDViSUZTbUdXRlB6U2pOVUIwRExEanFNUmFFdVptUGc5LUpHY0RYTVZqMTVldnp2VnhObTAwMmNaZWpteklSWlljd3pnSk16Zmd6aDFyZHBsVkEyVEl1eHZoa1pMYkMySm9Tdm9nV2dEWGd0Um1EQlRQWm16ZDA4TkJsV2UxNUhNYw?oc=5"
   },
   {
    "key": "bf339ab68a",
@@ -645,7 +959,7 @@
    "reason": "severity",
    "label": "",
    "first": "2027-01-02T08:18:34Z",
-   "updated": "2027-01-02T09:45:00Z",
+   "updated": "2027-01-02T09:45:48Z",
    "url": "https://shafaq.com/en/Security/Iraq-confirms-attacks-on-US-Embassy-Erbil-airport-5"
   },
   {
@@ -674,7 +988,7 @@
     "contestChecked": true,
     "label": "One eligible newsroom"
    },
-   "phase": "developing",
+   "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2027-01-02T08:47:04Z",
@@ -717,317 +1031,6 @@
    "first": "2027-01-02T09:44:02Z",
    "updated": "2027-01-02T09:44:02Z",
    "url": "https://www.egyptindependent.com/us-warns-citizens-against-travel-to-three-middle-eastern-countries-amid-iran-strikes/"
-  },
-  {
-   "key": "28587483df",
-   "eventId": "bceadad348",
-   "title": "Iraq hit by wave of deadly attacks",
-   "theatre": "iraq",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "IQ",
-    "IR",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The National",
-     "OilPrice"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 2 newsrooms"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2027-01-02T09:07:10Z",
-   "updated": "2027-01-02T09:42:39Z",
-   "url": "https://www.thenationalnews.com/news/mena/2027/01/02/iraq-hit-by-wave-of-deadly-attacks-as-iran-war-resumes/"
-  },
-  {
-   "key": "91149c7920",
-   "eventId": "91149c7920",
-   "title": "F-16 Airstrike Kills Two ISIS Militants In Kirkuk Valley",
-   "theatre": "iraq",
-   "tag": "Conflict",
-   "countries": [
-    "IQ",
-    "SY"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Kurdistan24",
-     "Shafaq News"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Reported by 2 newsrooms · unconfirmed"
-   },
-   "phase": "developing",
-   "reason": "severity",
-   "label": "",
-   "first": "2027-01-02T09:24:18Z",
-   "updated": "2027-01-02T09:41:29Z",
-   "url": "https://www.kurdistan24.net/en/story/964487/f-16-airstrike-kills-two-isis-militants-in-kirkuk-valley"
-  },
-  {
-   "key": "4400eb9fa9",
-   "eventId": "4400eb9fa9",
-   "title": "Iranian red crescent workers search to find victims of strikes in Iran",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Associated Press",
-     "Reuters"
-    ],
-    "outlets": 2,
-    "origins": 2,
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 2 newsrooms"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2027-01-02T09:15:00Z",
-   "updated": "2027-01-02T09:38:32Z",
-   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNUTgzdXU5SWtfdEtKVUxCb2JvdXFfUjlfbGJuSjRZZE9lWGtfZmdHWVJza21LMHI2Z2NPVmRPQTBfOEk3Z2Q5STMyUlFJSV90aDl3aTBpcmdVTnRnU1JVV1U1aEtaU2p0SU5oY3p6dThKWFVYbmlQNDFYbG10OGV4YzZWaWhnRkVDNDNoT284NkR4c0s2MmItazc2VnQweHRiVjh3dEM2ZG1USTRXejhDWDd5aGdEY1JGV3NKM3VfdUE0Um9SMnFr?oc=5"
-  },
-  {
-   "key": "0136821823",
-   "eventId": "d5948d962d",
-   "title": "Syria suspends Damascus airport flights for 24 hours, closes southern airspace",
-   "theatre": "iraq",
-   "tag": "Conflict",
-   "countries": [
-    "IQ",
-    "SY",
-    "IL",
-    "US"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News",
-     "The Times of Israel"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 2 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2027-01-02T07:25:24Z",
-   "updated": "2027-01-02T09:37:08Z",
-   "url": "https://gulfnews.com/world/mena/syria-suspends-damascus-airport-flights-for-24-hours-closes-southern-airspace-1.500803232"
-  },
-  {
-   "key": "4a5b2ae60c",
-   "eventId": "4a5b2ae60c",
-   "title": "Drone targeting US Embassy in Baghdad shot down",
-   "theatre": "iraq",
-   "tag": "Conflict",
-   "countries": [
-    "IQ",
-    "US",
-    "IL",
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 3,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Shafaq News",
-     "IraqiNews"
-    ],
-    "outlets": 4,
-    "origins": 0,
-    "independentCount": 3,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Reported by 3 newsrooms · unconfirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2027-01-02T06:22:53Z",
-   "updated": "2027-01-02T09:35:25Z",
-   "url": "https://shafaq.com/en/Security/Drone-targeting-US-Embassy-in-Baghdad-shot-down"
-  },
-  {
-   "key": "1f67a9dd45",
-   "eventId": "1f67a9dd45",
-   "title": "Qatar Announces Interception of Hostile Aerial Attacks",
-   "theatre": "gulf",
-   "tag": "Conflict",
-   "countries": [
-    "QA"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Yemen Online"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "severity",
-   "label": "",
-   "first": "2027-01-02T09:34:24Z",
-   "updated": "2027-01-02T09:34:24Z",
-   "url": "https://yemenonline.info/gulf-news/15133"
-  },
-  {
-   "key": "bf1549a0a1",
-   "eventId": "bf1549a0a1",
-   "title": "UAE on alert: BAPS Hindu Mandir in Abu Dhabi closes temporarily amid regional security concerns",
-   "theatre": "gulf",
-   "tag": "Conflict",
-   "countries": [
-    "AE",
-    "IN"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2027-01-02T09:32:47Z",
-   "updated": "2027-01-02T09:32:47Z",
-   "url": "https://gulfnews.com/uae/abu-dhabi/uae-on-alert-baps-hindu-mandir-in-abu-dhabi-closes-temporarily-amid-regional-security-concerns-1.500803327"
-  },
-  {
-   "key": "0d97ff2b50",
-   "eventId": "0d97ff2b50",
-   "title": "Oil Perpetual Futures Soar on Crypto Platform After Iran Strikes",
-   "theatre": "iran",
-   "tag": "Energy",
-   "countries": [
-    "IL",
-    "IR",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Bloomberg"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2027-01-02T09:28:11Z",
-   "updated": "2027-01-02T09:28:11Z",
-   "url": "https://www.bloomberg.com/news/articles/2027-01-02/oil-perpetual-futures-soar-on-crypto-platform-after-iran-strikes"
-  },
-  {
-   "key": "9769cda27f",
-   "eventId": "9769cda27f",
-   "title": "EgyptAir suspends flights to six Arab cities until further notice, activates crisis room",
-   "theatre": "nile",
-   "tag": "Conflict",
-   "countries": [
-    "EG",
-    "IQ",
-    "JO",
-    "KW",
-    "LB",
-    "SY"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Egypt Independent"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2027-01-02T09:27:56Z",
-   "updated": "2027-01-02T09:27:56Z",
-   "url": "https://www.egyptindependent.com/egyptair-suspends-flights-to-six-arab-cities-until-further-notice-activates-crisis-room/"
   }
  ]
 }
