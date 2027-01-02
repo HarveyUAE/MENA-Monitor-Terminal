@@ -1,8 +1,8 @@
 {
- "generated": "2027-01-02T07:31:11Z",
+ "generated": "2027-01-02T07:44:43Z",
  "alerts": [
   {
-   "key": "212fd9cad3",
+   "key": "60ce0a11a2",
    "eventId": "22384970f5",
    "title": "US confirms it dropped ‘Mother of All Bombs’ on Iran for first time in war",
    "theatre": "iran",
@@ -11,7 +11,8 @@
     "IR",
     "US",
     "IL",
-    "AE"
+    "AE",
+    "IN"
    ],
    "severity": 4,
    "evidence": {
@@ -34,8 +35,8 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2027-01-02T01:29:04Z",
-   "updated": "2027-01-02T07:27:53Z",
+   "first": "2027-01-02T01:00:00Z",
+   "updated": "2027-01-02T07:41:02Z",
    "url": "https://www.jpost.com/middle-east/article-920077"
   },
   {
@@ -47,32 +48,170 @@
    "countries": [
     "IQ",
     "IL",
-    "IR",
-    "US"
+    "US",
+    "IR"
    ],
    "severity": 4,
    "evidence": {
     "status": "reported",
-    "newsrooms": 2,
+    "newsrooms": 3,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "IraqiNews",
      "Shafaq News"
     ],
-    "outlets": 2,
+    "outlets": 3,
     "origins": 0,
-    "independentCount": 2,
+    "independentCount": 3,
     "provenance": true,
     "contestChecked": true,
-    "label": "Reported by 2 newsrooms · unconfirmed"
+    "label": "Reported by 3 newsrooms · unconfirmed"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2027-01-02T05:11:14Z",
-   "updated": "2027-01-02T07:25:24Z",
+   "updated": "2027-01-02T07:36:26Z",
    "url": "https://www.iraqinews.com/iraq/iraq-closes-its-airspace-amid-regional-military-escalation/"
+  },
+  {
+   "key": "2b3d8b5abb",
+   "eventId": "2b3d8b5abb",
+   "title": "Iran’s Army: Drone strike hits Al Minhad Airbase in UAE",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "AE",
+    "IL",
+    "IR",
+    "US"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "Iran’s Army",
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "State media only",
+    "contestChecked": true,
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2027-01-02T07:35:55Z",
+   "updated": "2027-01-02T07:35:55Z",
+   "url": "https://en.irna.ir/news/86365953/Iran-s-Army-Drone-strike-hits-Al-Minhad-Airbase-in-UAE"
+  },
+  {
+   "key": "4cdf524901",
+   "eventId": "4cdf524901",
+   "title": "UN watchdog IAEA seeks nuclear safety information from Iran",
+   "theatre": "iran",
+   "tag": "Other",
+   "countries": [
+    "IR"
+   ],
+   "severity": 1,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Reuters",
+     "Ynetnews"
+    ],
+    "outlets": 5,
+    "origins": 1,
+    "independentCount": 3,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 3 newsrooms"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2027-01-02T06:17:46Z",
+   "updated": "2027-01-02T07:35:27Z",
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPNTMtMThERjdSTVAtVVVUR1EyWVFHNHAzVFBrUjMyNXFCa2RrZlNyWVozWEpDOWVYOWdSamxRdGV2SmphWkEyd2lhcWZ2WHdCYkFTdjhLVmVpVGowbmIzMTBzenhSTnVFazY4N3dtOGtUaFY5QlVEUGlVWjJKdEUxckRfYW4yOW9mVXJ6UjVMZkRoVHBWb2gySnNDc3VIWTNqQUpGbjMtZ2JpLV9u?oc=5"
+  },
+  {
+   "key": "d47a74ffa1",
+   "eventId": "17a65475ef",
+   "title": "Burnham urged alternative to Iran strikes in Trump call, No 10 says",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "GB",
+    "IR",
+    "US",
+    "IL"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "BBC News",
+     "The Guardian"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 2 newsrooms"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2027-01-02T06:16:51Z",
+   "updated": "2027-01-02T07:31:51Z",
+   "url": "https://www.bbc.co.uk/news/articles/cv4gg681zw37o?at_medium=RSS&at_campaign=rss"
+  },
+  {
+   "key": "62816f262b",
+   "eventId": "62816f262b",
+   "title": "Iranians Fired 3 Missiles at Cyprus: One Intercepted, Two Fell Into Sea",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "CY",
+    "IR",
+    "GB"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Ynetnews"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2027-01-02T07:01:01Z",
+   "updated": "2027-01-02T07:31:24Z",
+   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9iTFlRWGdqQ3NST0kyelVxWG05ZVYwVDh3VlRJblp4TWxteEtVaHZCX2hyVUVsQzJ0enRtTWlLZ3hpSFVPZUFyX2wwUEZwYXFJQTZuQQ?oc=5"
   },
   {
    "key": "bceadad348",
@@ -104,6 +243,77 @@
    "first": "2027-01-02T07:25:00Z",
    "updated": "2027-01-02T07:25:00Z",
    "url": "https://bsky.app/profile/spectatorindexen.bsky.social/post/3n646p3pqs42a"
+  },
+  {
+   "key": "adc49b1e9b",
+   "eventId": "adc49b1e9b",
+   "title": "Strikes kill 10 in Iraq as Lebanon fears being dragged into Iran war",
+   "theatre": "iraq",
+   "tag": "Conflict",
+   "countries": [
+    "IQ",
+    "IR",
+    "LB"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "Partisan media only",
+    "contestChecked": true,
+    "label": "Unverified claim · Partisan media only"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2027-01-02T07:21:02Z",
+   "updated": "2027-01-02T07:21:02Z",
+   "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE16ekpxdjVCeGlZcEZ0bmZWTThjYnJNX0czcG1BQUJjVGRUT2JPNThkMGZPVVMtaGNMMVdWZVNoRTNJeTRVcG5HUUlEc3hsZFFRU2c?oc=5"
+  },
+  {
+   "key": "6e6314bc4f",
+   "eventId": "6e6314bc4f",
+   "title": "Kuwait says air defences are intercepting Iranian missile attacks",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "KW",
+    "AE",
+    "IL",
+    "US"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News",
+     "Arab Times"
+    ],
+    "outlets": 3,
+    "origins": 0,
+    "speaker": "Kuwait",
+    "independentCount": 3,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to Kuwait, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2027-01-02T03:20:00Z",
+   "updated": "2027-01-02T07:20:47Z",
+   "url": "https://gulfnews.com/world/gulf/kuwait/kuwait-says-air-defences-are-intercepting-iranian-missile-attacks-1.500803199"
   },
   {
    "key": "c4efda2920",
@@ -139,80 +349,6 @@
    "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBvV0tueXNHQ0ZXRThpTVVIckNjdnVYX1pCeUllUGMtbGJpekpQSm9aTm1CWVM4NUJKLWlCaGNLVzI4LWpyNTczVG5PR3Y2WERHLUxqRQ?oc=5"
   },
   {
-   "key": "d47a74ffa1",
-   "eventId": "17a65475ef",
-   "title": "Burnham urged alternative to Iran strikes in Trump call, No 10 says",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "GB",
-    "IR",
-    "US",
-    "IL"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "BBC News",
-     "The Guardian"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 2 newsrooms"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2027-01-02T06:16:51Z",
-   "updated": "2027-01-02T07:20:06Z",
-   "url": "https://www.bbc.co.uk/news/articles/cv4gg681zw37o?at_medium=RSS&at_campaign=rss"
-  },
-  {
-   "key": "be30edd27f",
-   "eventId": "23c495aa71",
-   "title": "US and Israel launch new joint strikes against Iran, in photos",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "IL",
-    "US",
-    "IQ",
-    "AE",
-    "SA"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 24,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Financial Times",
-     "Bloomberg"
-    ],
-    "outlets": 29,
-    "origins": 2,
-    "independentCount": 24,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 24 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2027-01-01T22:04:51Z",
-   "updated": "2027-01-02T07:17:02Z",
-   "url": "https://www.newarab.com/news/us-israel-relaunch-war-iran-large-scale-strikes"
-  },
-  {
    "key": "b3f58f9813",
    "eventId": "b3f58f9813",
    "title": "Saudi Arabia says it intercepts 5 missiles launched from Iran, reserves right to respond",
@@ -229,17 +365,17 @@
    "severity": 4,
    "evidence": {
     "status": "attributed",
-    "newsrooms": 9,
+    "newsrooms": 6,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Gulf News",
      "Khaleej Times"
     ],
-    "outlets": 10,
+    "outlets": 8,
     "origins": 1,
     "speaker": "Saudi Arabia",
-    "independentCount": 9,
+    "independentCount": 6,
     "provenance": true,
     "contestChecked": true,
     "label": "Attributed to Saudi Arabia, not independently confirmed"
@@ -252,36 +388,109 @@
    "url": "https://www.khaleejtimes.com/world/mena/saudi-arabia-intercepts-iran-missiles-january-2-2027-iran-israel-us"
   },
   {
-   "key": "fb0687617c",
-   "eventId": "fb0687617c",
-   "title": "India's Modi urges restraint in the Middle East, warns of risks to energy security, trade",
+   "key": "2b89aad2f4",
+   "eventId": "90cd63b0ef",
+   "title": "UAE Partially Closes Airspace After Iran Conflict Flares Up",
    "theatre": "gulf",
-   "tag": "Energy",
+   "tag": "Conflict",
    "countries": [
-    "IN"
+    "AE",
+    "IR",
+    "US",
+    "IL",
+    "BH",
+    "QA"
    ],
-   "severity": 2,
+   "severity": 4,
    "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
+    "status": "confirmed",
+    "newsrooms": 8,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Reuters"
+     "Bloomberg",
+     "Gulf News"
     ],
-    "outlets": 1,
-    "origins": 1,
-    "independentCount": 1,
+    "outlets": 9,
+    "origins": 0,
+    "independentCount": 8,
     "provenance": true,
     "contestChecked": true,
-    "label": "One eligible newsroom"
+    "label": "Corroborated by 8 newsrooms"
    },
-   "phase": "breaking",
-   "reason": "breaking",
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2027-01-02T02:59:29Z",
+   "updated": "2027-01-02T07:11:00Z",
+   "url": "https://www.bloomberg.com/news/articles/2027-01-02/uae-partially-closes-airspace-as-fresh-iran-conflict-breaks-out"
+  },
+  {
+   "key": "fb0687617c",
+   "eventId": "fb0687617c",
+   "title": "Indian national dies in Dubai: Modi urges restraint amid West Asia attacks as Embassy issues UAE advisory",
+   "theatre": "gulf",
+   "tag": "Conflict",
+   "countries": [
+    "IN",
+    "AE"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News",
+     "Reuters"
+    ],
+    "outlets": 2,
+    "origins": 1,
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 2 newsrooms"
+   },
+   "phase": "developing",
+   "reason": "developing",
    "label": "",
    "first": "2027-01-02T07:07:49Z",
-   "updated": "2027-01-02T07:07:49Z",
-   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQTXBQT050RkxLQkNpTmZJWmZSaTB0dFZyLWxtaFlUcU5WT0ZGMHlYaGxucVVycEdWN04wdXJvemh6SExzMVdQdFpQb1k0WmR3d1JjMEFzVTZTYVc2d2QtdTJzVlI5V29oQmdQdDVEVHVBeGpIb3U0a3gxRVlqekJtNVh5YndaaC1GZ1JHeWJhMGF5WWo1a0ZaRmxnWnY0S05xek1ibzJvM0l2QUVJN1FXMDlHNVZ3aGVHWFJjZU1B?oc=5"
+   "updated": "2027-01-02T07:08:37Z",
+   "url": "https://gulfnews.com/uae/indian-national-dies-in-dubai-modi-urges-restraint-amid-west-asia-attacks-as-india-issues-uae-advisory-1.500803183"
+  },
+  {
+   "key": "c423a8abd5",
+   "eventId": "c423a8abd5",
+   "title": "UAE activates aviation response plans amid regional tensions as flights face delays: GCAA",
+   "theatre": "gulf",
+   "tag": "Other",
+   "countries": [
+    "AE"
+   ],
+   "severity": 1,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Khaleej Times",
+     "Gulf News"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 2 newsrooms"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2027-01-02T07:06:46Z",
+   "updated": "2027-01-02T07:08:06Z",
+   "url": "https://www.khaleejtimes.com/uae/uae-activates-aviation-response-plans-tensions-flights-delays-gcaa"
   },
   {
    "key": "ee4b87fcb6",
@@ -387,39 +596,6 @@
    "first": "2027-01-02T06:40:51Z",
    "updated": "2027-01-02T07:01:25Z",
    "url": "https://gulfnews.com/business/aviation/saudia-cancels-flights-to-dubai-abu-dhabi-and-three-other-gulf-destinations-1.500803148"
-  },
-  {
-   "key": "62816f262b",
-   "eventId": "62816f262b",
-   "title": "Iranians Fired 3 Missiles at Cyprus: One Intercepted, Two Fell Into Sea",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "CY",
-    "IR"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Ynetnews"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2027-01-02T07:01:01Z",
-   "updated": "2027-01-02T07:01:01Z",
-   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9iTFlRWGdqQ3NST0kyelVxWG05ZVYwVDh3VlRJblp4TWxteEtVaHZCX2hyVUVsQzJ0enRtTWlLZ3hpSFVPZUFyX2wwUEZwYXFJQTZuQQ?oc=5"
   },
   {
    "key": "34d8c27c23",
@@ -543,7 +719,7 @@
      "Reuters",
      "Shafaq News"
     ],
-    "outlets": 8,
+    "outlets": 7,
     "origins": 1,
     "independentCount": 4,
     "provenance": true,
@@ -593,6 +769,43 @@
    "url": "https://www.iraqinews.com/iraq-war/mosque-damaged-in-airstrike-in-iraqs-karbala/"
   },
   {
+   "key": "00dd9ac95c",
+   "eventId": "00dd9ac95c",
+   "title": "Iran launches retaliatory attacks after US-Israeli strikes",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "IR",
+    "US",
+    "AE",
+    "JO",
+    "PS"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Shafaq News"
+    ],
+    "outlets": 3,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2027-01-01T23:29:17Z",
+   "updated": "2027-01-02T06:51:46Z",
+   "url": "https://shafaq.com/en/Middle-East/Iran-launches-retaliatory-attacks-after-US-Israeli-strikes"
+  },
+  {
    "key": "32674773e1",
    "eventId": "32674773e1",
    "title": "Trump reveals intelligence behind renewed US offensive against Iran",
@@ -624,39 +837,6 @@
    "first": "2027-01-02T06:10:22Z",
    "updated": "2027-01-02T06:46:58Z",
    "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9JYnBjdzR5d0NkR0xXLVdUNWdSWkhJODlvSXgyYkxPSDBzVDlVZDRHZ2lTZVlyR2lUMGtIVDdsd05uYUpCMmJUMjJtcEdYMDhrc0RSdzhR?oc=5"
-  },
-  {
-   "key": "4cdf524901",
-   "eventId": "4cdf524901",
-   "title": "UN watchdog IAEA seeks nuclear safety information from Iran",
-   "theatre": "iran",
-   "tag": "Other",
-   "countries": [
-    "IR"
-   ],
-   "severity": 1,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 3,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters",
-     "Ynetnews"
-    ],
-    "outlets": 4,
-    "origins": 1,
-    "independentCount": 3,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 3 newsrooms"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2027-01-02T06:17:46Z",
-   "updated": "2027-01-02T06:46:30Z",
-   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPNTMtMThERjdSTVAtVVVUR1EyWVFHNHAzVFBrUjMyNXFCa2RrZlNyWVozWEpDOWVYOWdSamxRdGV2SmphWkEyd2lhcWZ2WHdCYkFTdjhLVmVpVGowbmIzMTBzenhSTnVFazY4N3dtOGtUaFY5QlVEUGlVWjJKdEUxckRfYW4yOW9mVXJ6UjVMZkRoVHBWb2gySnNDc3VIWTNqQUpGbjMtZ2JpLV9u?oc=5"
   },
   {
    "key": "fe3dabca92",
@@ -796,6 +976,39 @@
    "url": "https://www.thenationalnews.com/news/uae/2027/01/02/uae-warns-public-against-sharing-images-of-missile-interceptions-and-falling-debris/"
   },
   {
+   "key": "62e8d3212b",
+   "eventId": "62e8d3212b",
+   "title": "Several locations in Oman struck by projectiles, debris",
+   "theatre": "gulf",
+   "tag": "Conflict",
+   "countries": [
+    "OM"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Oman Observer",
+     "Ynetnews"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Reported by 2 newsrooms · unconfirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2027-01-02T02:19:01Z",
+   "updated": "2027-01-02T06:28:13Z",
+   "url": "https://www.omanobserver.om/article/1201951/oman/several-locations-in-oman-struck-by-projectiles-debris"
+  },
+  {
    "key": "6ec1eab4a9",
    "eventId": "6ec1eab4a9",
    "title": "Reports in Iran: Two Killed in Shiraz, 9 Cities Attacked in Isfahan Province",
@@ -826,209 +1039,6 @@
    "first": "2027-01-02T06:26:34Z",
    "updated": "2027-01-02T06:26:34Z",
    "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBIR1BtQ1BselRHRkd6S241VUtFaUljbzRwREZhX3kza0c1aC1BRUQ2SzFFMmN0MEY0ckFxVzJ0X2taTlhvMzBlRklUREFZMXdxMVZHXw?oc=5"
-  },
-  {
-   "key": "34f080a72f",
-   "eventId": "b0b6bc0672",
-   "title": "Dubai: 1 Indian national dead, 2 injured by debris caused by Iran's attack",
-   "theatre": "gulf",
-   "tag": "Conflict",
-   "countries": [
-    "AE",
-    "IN",
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 6,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News",
-     "Gulf Business"
-    ],
-    "outlets": 8,
-    "origins": 0,
-    "independentCount": 6,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 6 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2027-01-02T05:02:54Z",
-   "updated": "2027-01-02T06:24:10Z",
-   "url": "https://gulfnews.com/uae/1-dead-2-hurt-by-debris-caused-by-irans-attack-1.500803068"
-  },
-  {
-   "key": "4a5b2ae60c",
-   "eventId": "4a5b2ae60c",
-   "title": "Drone targeting US Embassy in Baghdad shot down",
-   "theatre": "iraq",
-   "tag": "Politics",
-   "countries": [
-    "IQ",
-    "US"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Shafaq News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "severity",
-   "label": "",
-   "first": "2027-01-02T06:22:53Z",
-   "updated": "2027-01-02T06:22:53Z",
-   "url": "https://shafaq.com/en/Security/Drone-targeting-US-Embassy-in-Baghdad-shot-down"
-  },
-  {
-   "key": "7599f5f8aa",
-   "eventId": "7599f5f8aa",
-   "title": "Top security body vows to impose war beyond Iran’s borders",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "IR",
-    "US"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "Partisan or state media only",
-    "contestChecked": true,
-    "label": "Unverified claim · Partisan or state media only"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2027-01-02T06:18:42Z",
-   "updated": "2027-01-02T06:20:42Z",
-   "url": "https://en.irna.ir/news/86365746/Top-security-body-vows-to-impose-war-beyond-Iran-s-borders"
-  },
-  {
-   "key": "b7f4b38142",
-   "eventId": "1be931e29f",
-   "title": "Iran Says Fordow Nuclear Facility Hit in US-Israeli Strikes",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "IR",
-    "US"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Arab Times"
-    ],
-    "outlets": 3,
-    "origins": 0,
-    "speaker": "Iran",
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2027-01-02T03:34:00Z",
-   "updated": "2027-01-02T06:17:40Z",
-   "url": "https://www.arabtimesonline.com/news/iran-says-fordow-nuclear-facility-hit-in-us-israeli-strikes/"
-  },
-  {
-   "key": "7c0cb129b8",
-   "eventId": "3b4b92407f",
-   "title": "Iran launches retaliatory attacks after US-Israeli strikes",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "IR",
-    "JO",
-    "US"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Shafaq News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "severity",
-   "label": "",
-   "first": "2027-01-02T06:10:50Z",
-   "updated": "2027-01-02T06:10:50Z",
-   "url": "https://shafaq.com/en/Middle-East/Iran-launches-retaliatory-attacks-after-US-Israeli-strikes"
-  },
-  {
-   "key": "d0bf666a20",
-   "eventId": "d0bf666a20",
-   "title": "Turkish Coast Guard intercepts nearly 10,000 migrants in 2026",
-   "theatre": "turkey",
-   "tag": "Conflict",
-   "countries": [
-    "TR"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Hurriyet Daily News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2027-01-02T06:10:15Z",
-   "updated": "2027-01-02T06:10:15Z",
-   "url": "https://www.hurriyetdailynews.com/turkish-coast-guard-intercepts-nearly-10-000-migrants-in-2026-231298"
   }
  ]
 }
