@@ -1,5 +1,5 @@
 {
-  "checked": "2027-01-02T06:45:37+00:00",
+  "checked": "2027-01-02T07:45:38+00:00",
   "ok": true,
   "capacityComparison": {
     "through": "2027-01-01",
@@ -35,12 +35,12 @@
     "through": "2027-01-01",
     "prior": 164,
     "current": 155,
-    "checked": "2027-01-02T06:45:37+00:00",
+    "checked": "2027-01-02T07:45:38+00:00",
     "day": {
-      "total": 21,
-      "inbound": 6,
-      "outbound": 15,
-      "to": "2027-01-02T06:31:17+00:00"
+      "total": 23,
+      "inbound": 7,
+      "outbound": 16,
+      "to": "2027-01-02T07:31:19+00:00"
     }
   },
   "oilOut": {
@@ -242,8 +242,8 @@
   ],
   "strategy": {
     "version": 1,
-    "updated": "2027-01-02T06:32:29Z",
-    "built": "2027-01-02T06:45:38.656687+00:00",
+    "updated": "2027-01-02T07:31:11Z",
+    "built": "2027-01-02T07:45:42.399420+00:00",
     "fresh": true,
     "partial": true,
     "profiles": {
@@ -328,7 +328,7 @@
             "name": "Pressure leads to talks",
             "idea": "Economic strain could encourage concessions.",
             "test": "Look for implemented commitments. Talks alone are insufficient.",
-            "leads": 7
+            "leads": 6
           },
           {
             "name": "Pressure hardens resistance",
@@ -384,7 +384,7 @@
             "question": "Could water diplomacy affect regional backing?",
             "watch": "Look for changes in documented agreements.",
             "incoming": false,
-            "leads": 4
+            "leads": 2
           }
         ],
         "posts": []
@@ -415,13 +415,13 @@
             "name": "Regional competition",
             "idea": "Nile disputes and port access may shape external involvement.",
             "test": "Look for documented shifts in support after regional agreements. Timing alone is weak evidence.",
-            "leads": 5
+            "leads": 3
           },
           {
             "name": "Domestic dynamics",
             "idea": "Local alliances and resources could explain changes in fighting.",
             "test": "Compare changes in territorial control with local deals and external support.",
-            "leads": 2
+            "leads": 1
           }
         ],
         "links": [
@@ -430,7 +430,7 @@
             "question": "Could water diplomacy affect regional backing?",
             "watch": "Look for changes in documented agreements.",
             "incoming": true,
-            "leads": 3
+            "leads": 1
           },
           {
             "to": "redsea",
