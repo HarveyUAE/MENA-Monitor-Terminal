@@ -68,6 +68,10 @@ def extract(row, at):
         return
     title = " ".join(title.split())[:450]
     line = title.casefold()
+    # Legislation, recollection and advocacy report a different actor or a past decision.
+    if re.search(r"\b(?:moves? to (?:block|prevent|stop)|alternatives?['’”]? to|spent (?:months|weeks|years) preparing|"
+                 r"decided when to|from .?nothing imminent.{0,4}to war|calls? for de.escalation)\b", line):
+        return
     if "stops short of" in line or "in case of" in line or re.search(r"\bif\b", line):
         return
     if REASSURE.search(line):
@@ -78,6 +82,8 @@ def extract(row, at):
         cues = ["event"]
     else:
         cues = [k for k, pattern in PATTERNS.items() if re.search(pattern, line)]
+    if "decision" in cues and re.search(r"expected to (?:stay|remain|reopen|close|shut|resume flights)", line):
+        cues.remove("decision")
     if "diplomacy" in cues and "civil" in cues:
         cues.remove("civil")
     if not cues:

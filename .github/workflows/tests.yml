@@ -11,6 +11,7 @@ on:
       - "*.js"
       - "*.css"
       - "index.html"
+      - "warning-review.html"
       - "tests/**"
       - ".github/workflows/tests.yml"
 
@@ -37,7 +38,7 @@ jobs:
       - name: Python tests
         run: |
           python -m pip install --quiet pytest==8.3.4
-          python -m pytest -q scripts
+          python -m pytest -q scripts tests/test_warning_*.py
       - name: Worker tests
         run: node --test worker/test.mjs storylines.test.mjs tests/*.test.mjs
       - name: Syntax check scripts
@@ -70,6 +71,7 @@ jobs:
         run: |
           python3 -m http.server 8765 >/dev/null 2>&1 &
           for i in $(seq 1 20); do curl -fsS -o /dev/null http://localhost:8765/ && break; sleep 0.5; done
+          node tests/warning_review_browser.mjs
           node tests/injection_smoke.mjs http://localhost:8765/
 
   # Slower, and dependent on a CDN and Chromium. A failure fails the run: four pull requests merged with failing
