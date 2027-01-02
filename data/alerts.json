@@ -1,6 +1,72 @@
 {
- "generated": "2027-01-02T14:01:24Z",
+ "generated": "2027-01-02T14:03:14Z",
  "alerts": [
+  {
+   "key": "d574a2e18f",
+   "eventId": "d574a2e18f",
+   "title": "IRGC Navy orders oil tankers to move away from piers in Persian Gulf, Sea of Oman",
+   "theatre": "hormuz",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "OM"
+   ],
+   "severity": 1,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "Partisan or state media only",
+    "contestChecked": true,
+    "label": "Unverified claim · Partisan or state media only"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2027-01-02T13:36:17Z",
+   "updated": "2027-01-02T14:01:36Z",
+   "url": "https://en.irna.ir/news/86366610/IRGC-Navy-orders-oil-tankers-to-move-away-from-piers-in-Persian"
+  },
+  {
+   "key": "f247b8fef8",
+   "eventId": "d3b0ab1741",
+   "title": "Fate of Iran’s supreme leader remains unclear as Tehran retaliates for US-Israeli attacks – live",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "IR",
+    "US"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Guardian"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2027-01-02T14:01:31Z",
+   "updated": "2027-01-02T14:01:31Z",
+   "url": "https://www.theguardian.com/world/live/2027/jan/01/explosions-iran-tehran-cities-us-israel-military-operations"
+  },
   {
    "key": "f645c2b198",
    "eventId": "f645c2b198",
@@ -35,40 +101,6 @@
    "first": "2027-01-02T12:08:01Z",
    "updated": "2027-01-02T13:53:17Z",
    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPeXpWdWxVak9JRGF3a2Z2Nzd5M2lwVTV3MWZtNEJsWC0tQWZ3eHB5bThZQkdIZ0Z5YlM4TUxsZnhkSUd1UnhqY1hycFlrSk54Wk5HQXZtR1A1c28wWUxwcE9Iemg0YUlUalZoWmF6S1ZTZ2xvTFJkOXVBTU5UdDJ0ZS04NDN1ZjJMX1BzSGtlWGZiOEVhV0xaZFU1RnhVVndxSlHSAacBQVVfeXFMTjZjVzFabmRpWF9HV24xUWZwSDY3Q0NZV0FvNmhOQWR6bnBnYnpwZldpQTM5MDVLVThEaV9MYWF3azBWdmFFdGctTUpWTGI1bWJ3YV8tM3F5VjFyWS04MlN1NXhDX19MUVdkY2dRSnZVanZRaGc4SGlyTW9oZTFZVzRjRmUyTmdUZ0VjWVVHX0dCSFRIMlpFeVF3c01UeGEzVUJWUkVWN1E?oc=5"
-  },
-  {
-   "key": "f247b8fef8",
-   "eventId": "d3b0ab1741",
-   "title": "Fate of Iran’s supreme leader remains unclear as Tehran retaliates for US-Israeli attacks – live",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "IR",
-    "US"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Guardian"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "severity",
-   "label": "",
-   "first": "2027-01-02T13:51:58Z",
-   "updated": "2027-01-02T13:51:58Z",
-   "url": "https://www.theguardian.com/world/live/2027/jan/01/explosions-iran-tehran-cities-us-israel-military-operations"
   },
   {
    "key": "e811476086",
@@ -180,7 +212,7 @@
    "url": "https://english.aawsat.com/node/5359475"
   },
   {
-   "key": "7cf0f53b90",
+   "key": "7a008f1ee6",
    "eventId": "4cdf524901",
    "title": "Iran's Fordow nuclear facility attacked, no increase in radiation levels: UN watchdog",
    "theatre": "iran",
@@ -193,17 +225,17 @@
    "severity": 4,
    "evidence": {
     "status": "attributed",
-    "newsrooms": 6,
+    "newsrooms": 5,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Khaleej Times",
      "The Jerusalem Post"
     ],
-    "outlets": 8,
+    "outlets": 7,
     "origins": 0,
     "speaker": "UN watchdog",
-    "independentCount": 6,
+    "independentCount": 5,
     "provenance": true,
     "contestChecked": true,
     "label": "Attributed to UN watchdog, not independently confirmed"
@@ -211,7 +243,7 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2027-01-02T09:12:25Z",
+   "first": "2027-01-02T09:31:22Z",
    "updated": "2027-01-02T13:44:23Z",
    "url": "https://www.khaleejtimes.com/world/mena/iran-us-israel-war-fordow-nuclear-facility-attacked"
   },
@@ -1023,42 +1055,6 @@
    "first": "2027-01-02T12:45:44Z",
    "updated": "2027-01-02T12:45:44Z",
    "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOZV9BSjkwOG1SWG8zZVExRVg0U0N1Mk1TSGN5cGJGREFnWFBWQzlqclNOUFR0YXNQTUVIQWMtYnBSckJ3a2VqOHNaOEFDN0dEb2J6bFIyMUhWclk0NEl0V3p2bDVxNXhseTFqNTRWSkxRUndtaTg5VVlFVFRQc2VzSDlLN0ZPQjhoZHh0c0lTT0dWSVRVQkd4b0xJMmlYREMxZlpIR2d4OXJXNUE?oc=5"
-  },
-  {
-   "key": "88f73d4e84",
-   "eventId": "88f73d4e84",
-   "title": "Iran's health ministry says US-Israeli strikes killed 97, wounded hundreds",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "IR",
-    "US"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 3,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "France 24",
-     "Ynetnews"
-    ],
-    "outlets": 3,
-    "origins": 0,
-    "speaker": "Iran's health ministry",
-    "independentCount": 3,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to Iran's health ministry, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2027-01-02T11:13:57Z",
-   "updated": "2027-01-02T12:39:50Z",
-   "url": "https://www.france24.com/en/iran-s-health-ministry-says-us-israeli-strikes-killed-97-wounded-hundreds"
   }
  ]
 }
