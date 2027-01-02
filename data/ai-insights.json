@@ -1,80 +1,76 @@
 {
  "version": 1,
- "generatedAt": "2027-01-02T00:31:40Z",
- "expiresAt": "2027-01-02T03:31:40Z",
+ "generatedAt": "2027-01-02T02:31:43Z",
+ "expiresAt": "2027-01-02T05:31:43Z",
  "model": "openai/gpt-6-luna",
  "cards": {
   "watch": {
-   "headline": "Reports of Iran strikes and missiles point to renewed escalation",
+   "headline": "Iran strikes and reported attacks in Iraq raise spillover risk",
    "what": {
-    "text": "On 2 January, Ahram Online reported Iranian missiles fired at Israel after joint US-Israeli strikes on Tehran; The National reported a new bombing campaign.",
+    "text": "The Guardian reported US-Israeli airstrikes on Iran; Reuters said Iraq’s Popular Mobilisation Forces reported people killed in attacks on its sites.",
     "refs": [
      0,
      1
     ]
    },
    "why": {
-    "text": "If the reported exchanges continue, pressure for further military responses could widen regional security risks.",
+    "text": "If attacks on Iranian targets and Iraqi PMF sites continue, security spillover could widen and put pressure on Baghdad to limit escalation.",
     "refs": [
      0,
      1
     ]
    },
    "watch": {
-    "text": "Further Iranian missile activity or another Israeli statement on the campaign’s aims would test whether escalation is continuing.",
+    "text": "Further PMF updates on casualties or affected sites, and any Iraqi government response, would test whether the reported spillover is continuing.",
     "refs": [
-     0,
-     2
+     1,
+     0
     ]
    }
   },
   "markets": {
-   "headline": "Libya’s oil receipts are a sovereign-finance indicator",
+   "headline": "Hormuz activity puts shipping risk in focus",
    "what": {
-    "text": "Arab News reported that Libya earned over $33 billion from oil sales, royalties and taxes in 2026.",
+    "text": "As US-Israeli strikes on Iran were reported, UKMTO said it was aware of significant military activity in the Strait of Hormuz.",
     "refs": [
-     3
+     2,
+     0
     ]
    },
    "why": {
-    "text": "If renewed Iran fighting adds to energy-market uncertainty, scrutiny of Libya’s oil receipts and fiscal buffers could increase; the report does not establish a supply disruption.",
+    "text": "If UKMTO continues to flag activity as strikes persist, vessel operators may take a more cautious approach to Strait transits, potentially disrupting shipping.",
     "refs": [
-     3,
-     1
+     2,
+     0
     ]
    },
    "watch": {
-    "text": "A further Libyan oil-revenue disclosure or budget decision, if reported, would show whether the receipts are reflected in public finances.",
+    "text": "Further UKMTO advisories or incident notices for the Strait would test whether the warning develops into continuing reported disruption.",
     "refs": [
-     3
+     2,
+     0
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNdGFQaWlGUW9lOEk5NDhxOU51RDc0RThxX2NzbDBRSEFlUXJkZDBxd2FKSzlpaW1GVWNfc2h3enRfaUZKNWpJWkJoeEFBcWdQcjBjR01lUHFYRXpYVUR4VUQ0RjF2VGQxZUlwZUU1RHVDUTQyN0F6dnRCSVhubHZUQXBHcHRXSF94S1RVRXZGakxsenAtUmdmV0ticnJRUjY0ZmxxbFMzak5nMlN1ZkFNZVB3?oc=5",
-   "title": "Iran fires missiles at Israel after joint U.S.-Israeli strikes on Tehran - International - World",
-   "publisher": "Ahram Online (via Google News)",
-   "publishedAt": "2027-01-02T00:25:07Z"
+   "url": "https://www.theguardian.com/world/2027/jan/01/iran-explosions-trump",
+   "title": "US and Israel launch airstrikes against Iran as Trump reignites conflict",
+   "publisher": "The Guardian",
+   "publishedAt": "2027-01-02T02:14:50Z"
   },
   {
-   "url": "https://www.thenationalnews.com/news/mena/2027/01/02/iran-war-resumes-as-us-and-israel-launch-new-bombing-campaign/",
-   "title": "Iran war resumes as US and Israel launch new bombing campaign",
-   "publisher": "The National",
-   "publishedAt": "2027-01-02T00:23:23Z"
+   "url": "https://www.al-monitor.com/originals/2027/01/people-have-been-killed-attacks-iraq-popular-mobilisation-forces-it-says",
+   "title": "People have been killed in attacks on Iraq Popular Mobilisation Forces, it says",
+   "publisher": "Al-Monitor",
+   "publishedAt": "2027-01-02T01:46:29Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1pNUcwNmVVVFc2UGZRQTRhM1AxUEwzSENEeC1lX3pvdlh5aWhHMUFXdmY1LVEyRi11d1d0Ni1PSDJ6VFFhRDZmU0pwMzg0S3UxQks3Uw?oc=5",
-   "title": "Eisenkot: Operation's goal - significant long-term damage to Iran's nuclear and military capabilities",
-   "publisher": "Ynetnews (via Google News)",
-   "publishedAt": "2027-01-02T00:21:08Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNS3E1R2JnblBfOEdsLTB2cmNiQlplNDl4YTRSTERYc2lRVXE4elIxVnlweEVRLWpSemluZWwwOWFYQnZrQV9HcXR2LUN2bXJmQWNkamlzUmZ1Z21GdGVyWUhZMElsbkhTMkd4RFlfQ1cxVUhzNlBvTnoxdUJBMVJPMHl2RnQyV1FqZG9ZU1dsMHhUMTZvVF9RNEl1QndpbWtNdzVZb1JTTEM2TFI3dXlFdW0wRTF1dw?oc=5",
-   "title": "Libya earns over $33 billion from oil sales, royalties and taxes in 2026",
-   "publisher": "Arab News (via Google News)",
-   "publishedAt": "2027-01-01T22:01:13Z"
+   "url": "https://www.ukmto.org/recent-incidents?incident=b683e241-7df9-48dc-8d10-22d5a88b2b05",
+   "title": "UKMTO · Advisory · Strait of Hormuz",
+   "publisher": "UKMTO",
+   "publishedAt": "2027-01-02T01:05:56Z"
   }
  ]
 }
