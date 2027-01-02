@@ -48,7 +48,9 @@ try {
     await button(page, 'brief', 'show').press('Enter');
     await page.keyboard.press('Escape');
     await page.locator('dialog.arrange').waitFor({state: 'hidden'});
-    assert.equal(await page.evaluate(() => document.activeElement.dataset.arrange), 'open', 'the focus returns to the link');
+    // The dialog is hidden at once, but its close event, which places the focus, is a later task.
+    await page.waitForFunction(() => document.activeElement.dataset.arrange === 'open', null, {timeout: 5000})
+      .catch(() => assert.fail('the focus returns to the link'));
     const mine = ['deck', 'next', 'prices', 'changes', 'elsewhere', 'sanctions', 'watch'];
     assert.deepEqual(await panels(page), mine);
     assert.match(await page.locator('#todayArrange').innerText(), /Hidden by you: Daily brief\./);

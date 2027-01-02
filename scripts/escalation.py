@@ -56,7 +56,23 @@ NOT_HAPPENED = re.compile(
     r"investigation|probe|one year (?:on|after)|remember\w*|look(?:s|ing)? back|"
     r"first days?|cost\w*|aftermath|fallout|sanction\w*|tariffs?|cyber\w*|war powers|vot(?:e|es|ed|ing)|lawsuit|court)\b", re.I)
 # "Hours before the truce" looks back on a strike. Any other mention of talks or a truce leaves the strike clause to decide.
-LOOK_BACK = re.compile(r"\b(?:before|ahead of) (?:(?:the|a|an) )?(?:[\w’'-]+ ){0,2}?(?:truce|cease-?fire|talks)\b", re.I)
+_TRUCE = r"(?:truce|cease-?fire)"
+LOOK_BACK = re.compile(rf"\b(?:before|ahead of) (?:(?:the|a|an) )?(?:[\w’'-]+ ){{0,2}}?(?:{_TRUCE}|talks)\b|"
+                       rf"\buntil (?:(?:the|a|an) )?(?:[\w’'-]+ ){{0,2}}?{_TRUCE}\b", re.I)
+# A headline that also says the truce is in force retells the strikes that came before it, unless that clause says it broke.
+TRUCE_STANDS = re.compile(rf"\bas (?:(?:the|a|an) )?{_TRUCE} (?:was|is|takes|took|holds)\b|"
+                          rf"\b{_TRUCE}\b(?: [\w’'-]+){{0,2}}? (?:holds|held|tak(?:es|ing) (?:effect|hold)|took (?:effect|hold)|"
+                          rf"(?:in|into) (?:force|effect)|agreed|begins|began|starts)\b|"
+                          rf"\bagree[sd]? (?:to )?(?:(?:a|an|the) )?{_TRUCE}\b", re.I)
+BREACH = re.compile(r"\b(?:break\w*|broke\w*|breach\w*|shatter\w*|violat\w*|end(?:s|ed|ing)?|tear\w*|tore|no|not|"
+                    r"collaps\w*|dead|over|void|abandon\w*)\b", re.I)
+# These say so only when they lead up to the truce: "after the ceasefire took effect", not "ceasefire begins after strikes".
+LATER = re.compile(rf"\b(?:after|despite|since)\b.*\b{_TRUCE}\b", re.I)
+# A vow, or words on the truce a strike broke, added after the strike: its dates and promises are not the strike's.
+TAIL = re.compile(rf"(?:,\s*(?:and )?(?:vows?|vowing|pledg\w+)\b|,(?=[^,;]*\b{_TRUCE}\b)|\s+in (?:violation|breach) of (?=.*\b{_TRUCE}\b)).*$", re.I)
+# Somebody else's truce says nothing about this one.
+OTHER_TRUCE = re.compile(r"\b(?:Gaza|Hamas|Lebanon|Lebanese|Hezbollah|Yemen\w*|Houthis?|Saudi)\b", re.I)
+CLAUSES = re.compile(r"[;,:—–]| - ")
 # Wording that tells a campaign from one limited strike.
 SCALE = re.compile(r"\b(?:waves?|large[- ]scale|major|massive|sweeping|wide[- ]ranging|war|campaign|offensive|"
                    r"(?:multiple|several|dozens of) (?:cities|targets|sites)|cities|across (?:Iran|the country)|"
@@ -93,13 +109,23 @@ def _patterns(campaign):
     )]
 
 
+def looks_back(title):
+    """Whether a headline speaks of strikes from the far side of a truce."""
+    if LOOK_BACK.search(title):
+        return True
+    for clause in CLAUSES.split(title):
+        if TRUCE_STANDS.search(clause) and not (BREACH.search(clause) or LATER.search(clause) or OTHER_TRUCE.search(clause)):
+            return True
+    return False
+
+
 def happened(title, campaign, patterns):
     """The attackers a headline's main clause says struck the target, or an empty set."""
-    if LOOK_BACK.search(title or ""):
+    if looks_back(title or ""):
         return set()
     for part in LEAD_IN.sub("", title or "").split(";"):
         # The strike's own clause: what talks, a truce or a rival did "as" or "after" it says nothing against it.
-        head = SECOND_CLAUSE.sub("", part).strip(" ,;:-")
+        head = TAIL.sub("", SECOND_CLAUSE.sub("", part)).strip(" ,;:-")
         clause = LEAD_IN.sub("", head if len(head.split()) >= 3 else part.strip())
         if "?" in part or NOT_HAPPENED.search(clause) or not any(p.search(clause) for p in patterns):
             continue
