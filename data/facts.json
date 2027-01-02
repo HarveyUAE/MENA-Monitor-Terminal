@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2027-01-02T05:30:34Z",
+ "generatedAt": "2027-01-02T08:30:35Z",
  "model": "openai/gpt-6.1-terra",
  "facts": [
   {
@@ -9,17 +9,17 @@
    "topic": "US and Israeli strikes",
    "status": "confirmed",
    "firm": true,
-   "since": "2027-01-02T05:30:34Z",
-   "now": "By 2 January, the US and Israel had relaunched strikes on Iran, AP reported. Trump said the US was striking over Iran’s nuclear ambitions, assassination plots and conduct, The Jerusalem Post reported.",
-   "before": "",
-   "changedAt": "2027-01-02T05:12:00Z",
+   "since": "2027-01-02T08:30:35Z",
+   "now": "By 2 January, US and Israeli strikes in Iran were continuing, Bloomberg reported. Trump said the US was striking over Iran’s nuclear ambitions, assassination plots and conduct, The Jerusalem Post reported.",
+   "before": "On 31 December, CENTCOM officials told The Jerusalem Post there were no US strikes in Iran that night.",
+   "changedAt": "2027-01-02T08:08:18Z",
    "refs": [
     {
-     "title": "US and Israel relaunch campaign against Iran and target key leaders, as unpopular war escalates anew",
-     "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNejVTRW9YMWZWN19KNVVqRDhQUHZuay0tQmhkaG9Nd2dTeEJuSlhUX0NXbzJRd1N0X2hQSm1qajUtWXg3SkktQkxOYmp0dmdVeGRTYmJKR1VFZ1JiakJjcDJwZ0t1NTh6MEZFODVZMjhOM1BXcWxNUmFqdXI1TXEzd3hJSHJySUJEam5NWXB4ay1tb2c?oc=5",
-     "publisher": "AP News (via Google News)",
-     "publishedAt": "2027-01-02T05:12:00Z",
-     "grade": "B3"
+     "title": "US/Israel Strikes in Iran Continue, Iran Threatens Oil Terminals",
+     "url": "https://www.bloomberg.com/news/audio/2027-01-02/us-israel-strikes-in-iran-continue-iran-threatens-oil-terminals",
+     "publisher": "Bloomberg",
+     "publishedAt": "2027-01-02T08:08:18Z",
+     "grade": "B2"
     },
     {
      "title": "Trump: US striking Iran over nuclear ambitions, assassination plots, 'increasingly brazen conduct'",
@@ -27,65 +27,39 @@
      "publisher": "The Jerusalem Post",
      "publishedAt": "2027-01-01T23:52:03Z",
      "grade": "B3"
+    },
+    {
+     "title": "'No American strikes in Iran tonight,' CENTCOM officials tell 'Post' amid reports of explosions",
+     "url": "https://www.jpost.com/middle-east/iran-news/article-920017",
+     "publisher": "The Jerusalem Post",
+     "publishedAt": "2026-12-31T23:36:00Z",
+     "grade": "B3"
     }
    ]
   },
   {
    "id": "801d0c5e",
    "theatre": "levant",
-   "topic": "Iran fires at Israel",
+   "topic": "Iran attacks Israel",
    "status": "confirmed",
    "firm": true,
-   "since": "2027-01-02T02:30:34Z",
-   "now": "By 2 January, Iran had fired missiles towards Israel in retaliation for US-Israeli strikes on Iran, Al Jazeera reported.",
+   "since": "2027-01-02T08:30:35Z",
+   "now": "On 2 January, Iran attacked Israel, Gulf News reported, following renewed US and Israeli strikes in Iran.",
    "before": "",
-   "changedAt": "2027-01-02T01:29:08Z",
+   "changedAt": "2027-01-02T08:08:18Z",
    "refs": [
     {
-     "title": "Iran fires missiles at Israel in retaliation to US-Israeli strikes",
-     "url": "https://www.aljazeera.com/video/newsfeed/2027/1/2/iran-fires-missiles-at-israel-in-retaliation-to-us-israeli-strikes?traffic_source=rss",
-     "publisher": "Al Jazeera English",
-     "publishedAt": "2027-01-02T01:29:08Z",
-     "grade": "B3"
-    }
-   ]
-  },
-  {
-   "id": "65b6e4c9",
-   "theatre": "gulf",
-   "topic": "Dubai interception debris",
-   "status": "confirmed",
-   "firm": true,
-   "since": "2027-01-02T05:30:34Z",
-   "now": "By 2 January, falling air-defence interception debris had hit a building in Dubai, killing an Indian national and injuring two people, Gulf Business reported.",
-   "before": "",
-   "changedAt": "2027-01-02T05:15:04Z",
-   "refs": [
+     "title": "US/Israel Strikes in Iran Continue, Iran Threatens Oil Terminals",
+     "url": "https://www.bloomberg.com/news/audio/2027-01-02/us-israel-strikes-in-iran-continue-iran-threatens-oil-terminals",
+     "publisher": "Bloomberg",
+     "publishedAt": "2027-01-02T08:08:18Z",
+     "grade": "B2"
+    },
     {
-     "title": "Dubai: Indian national killed, two injured after air defence interception debris hits building",
-     "url": "https://gulfbusiness.com/en/2027/dubai/dubai-indian-national-killed-two-injured-after-air-defence-interception-debris-hits-building/",
-     "publisher": "Gulf Business",
-     "publishedAt": "2027-01-02T05:15:04Z",
-     "grade": "B3"
-    }
-   ]
-  },
-  {
-   "id": "4702d7d0",
-   "theatre": "gulf",
-   "topic": "UAE airspace restrictions",
-   "status": "confirmed",
-   "firm": true,
-   "since": "2027-01-02T05:30:34Z",
-   "now": "On 2 January, Dubai Airports said the UAE had partially and temporarily closed its airspace, affecting some flights, Khaleej Times reported.",
-   "before": "",
-   "changedAt": "2027-01-02T04:10:41Z",
-   "refs": [
-    {
-     "title": "UAE partially, temporarily closes airspace, DXB says as some flights impacted",
-     "url": "https://www.khaleejtimes.com/uae/uae-closes-airspace-partially-temporarily-dxb-sharjah-airport-flights-impacted",
-     "publisher": "Khaleej Times",
-     "publishedAt": "2027-01-02T04:10:41Z",
+     "title": "Iran attacks Gulf states and Israel as Jordan shoots down seven missiles",
+     "url": "https://gulfnews.com/world/gulf/iran-attacks-gulf-states-and-israel-as-jordan-shoots-down-seven-missiles-1.500802968",
+     "publisher": "Gulf News",
+     "publishedAt": "2027-01-02T02:30:55Z",
      "grade": "B3"
     }
    ]
@@ -97,7 +71,7 @@
    "status": "claimed",
    "firm": true,
    "since": "2027-01-02T02:30:34Z",
-   "now": "By 2 January, Fox News and Axios had reported that Israel tried to assassinate Iran’s supreme leader in attacks on Iran, according to Al Jazeera. Reuters identified him as Mojtaba Khamenei.",
+   "now": "On 2 January, Al Jazeera cited Fox News and Axios as saying Israel had tried to assassinate Iran’s supreme leader in its latest attacks on Iran. Al-Monitor identified him as Mojtaba Khamenei.",
    "before": "",
    "changedAt": "2027-01-02T01:30:16Z",
    "refs": [
@@ -120,26 +94,66 @@
   {
    "id": "3613c087",
    "theatre": "iraq",
-   "topic": "Popular Mobilisation Forces attacked",
+   "topic": "Popular Mobilisation Forces strikes",
    "status": "confirmed",
    "firm": true,
-   "since": "2027-01-02T02:30:34Z",
-   "now": "At least five people were killed and nine wounded in strikes on Iraq’s Popular Mobilisation Forces by 2 January, Iraqi security authorities and the PMF said, Reuters reported. The PMF said four sites were hit, including its Baghdad headquarters.",
+   "since": "2027-01-02T08:30:35Z",
+   "now": "By 2 January, strikes on Iraq’s Popular Mobilisation Forces had killed at least 10 people, Reuters reported; Arab News reported at least five deaths.",
    "before": "",
-   "changedAt": "2027-01-02T01:46:29Z",
+   "changedAt": "2027-01-02T03:08:29Z",
    "refs": [
     {
-     "title": "At least five killed in strikes on Iraq's Popular Mobilisation Forces",
-     "url": "https://www.al-monitor.com/originals/2027/01/least-five-killed-strikes-iraqs-popular-mobilisation-forces",
-     "publisher": "Al-Monitor",
-     "publishedAt": "2027-01-02T01:46:29Z",
+     "title": "At least five killed in strikes on Iraq’s Popular Mobilization Forces",
+     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQd3dybElOTTFTRkwzbVRDeXBwaTNySERVMEJaYkppWWhRbnhhTUlLMVhUUVpWYU15Qm5OaWtTNXNjM3p4WE1CWHpNUHJibGY1b2hGbFREX0NsMzg2WGZCc2VVaUUyOXNEcjZVWDRTVlhLS05HX2trVV9UZGxZOGo2WkhXMUtsUHNFS3lRSHM1R2pNc21GVnlhaWY1Ulh6a3VDak1oSkgxR1FHMnFQdkxna0NKNA?oc=5",
+     "publisher": "Arab News (via Google News)",
+     "publishedAt": "2027-01-02T03:08:29Z",
      "grade": "B3"
     },
     {
-     "title": "People have been killed in attacks on Iraq Popular Mobilisation Forces, it says",
-     "url": "https://www.al-monitor.com/originals/2027/01/people-have-been-killed-attacks-iraq-popular-mobilisation-forces-it-says",
-     "publisher": "Al-Monitor",
-     "publishedAt": "2027-01-02T01:46:29Z",
+     "title": "At least 10 killed in strikes on Iraq's Popular Mobilisation Forces",
+     "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQdmE3anJIeE44UDdrUklfcDZfM2dtczhSeE1abVc5SVpxMklNazl4aElnV2Z0ZXcwZ0JGYktLSDJXVEpWV1RBZlEtMGN1TGZBVkt6WFBOb1JrdUpnNEE3TEU3Y1NNQWVTSXJUV2otWFFCeFZRelkyWHdjeXY1aXJleFdQTzNsNC1sVkk1NzA1UHFsT0l5bTloU2NvOWw3akpHSzB1aDZBNEl3MzVCZXh6NHJZdkZtdVpLVTVwMmRrR0ZTcG1Z?oc=5",
+     "publisher": "Reuters (via Google News)",
+     "publishedAt": "2027-01-02T01:45:44Z",
+     "grade": "B3"
+    }
+   ]
+  },
+  {
+   "id": "65b6e4c9",
+   "theatre": "gulf",
+   "topic": "UAE debris death",
+   "status": "confirmed",
+   "firm": true,
+   "since": "2027-01-02T08:30:35Z",
+   "now": "In the UAE, falling debris killed one person by 2 January, L’Orient Today reported. Iran’s IRGC said it had struck the UAE.",
+   "before": "",
+   "changedAt": "2027-01-02T07:12:38Z",
+   "refs": [
+    {
+     "title": "IRGC says it struck Oman, Bahrain, Qatar and the UAE, where falling debris killed one person; 'Iran will not surrender,' Pezeshkian says",
+     "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOVlBkRlJOdmdLMjc0NlFTeGVMS01YeGpMU1JNTVFZeElweWdBNEQzZUpHYW41ck5wdTA3ZThmVHNWSGVveFYzYkVIYXE4M3E3bXpRYW14cW1zR29nZzVYM0tqbHh5ZndndjlCWV9YemJ1blRJckxaRDVKWkM5VWRWQjdKMDhCVWNVdzF4SXM2WEZLYTg3XzNqMHh3YUV2bEh0Si1pcjR3and6SWdyRVJDMFJzM1VpdGo4MWRYMElsd1ZPV3JP?oc=5",
+     "publisher": "L'Orient Today (via Google News)",
+     "publishedAt": "2027-01-02T07:12:38Z",
+     "grade": "B3"
+    }
+   ]
+  },
+  {
+   "id": "c2a44e15",
+   "theatre": "gulf",
+   "topic": "Kuwait missile interceptions",
+   "status": "claimed",
+   "firm": true,
+   "since": "2027-01-02T08:30:35Z",
+   "now": "On 2 January, Kuwait’s military said its air defences were responding to Iranian missile attacks, Gulf News reported.",
+   "before": "",
+   "changedAt": "2027-01-02T07:20:47Z",
+   "refs": [
+    {
+     "title": "Kuwait says air defences are intercepting Iranian missile attacks",
+     "url": "https://gulfnews.com/world/gulf/kuwait/kuwait-says-air-defences-are-intercepting-iranian-missile-attacks-1.500803199",
+     "publisher": "Gulf News",
+     "publishedAt": "2027-01-02T07:20:47Z",
      "grade": "B3"
     }
    ]
@@ -211,7 +225,7 @@
    "status": "disputed",
    "firm": true,
    "since": "2026-12-31T01:30:40Z",
-   "now": "By 30 December, Sudan had told the UN it had evidence of drone attacks from Ethiopia, Al Jazeera reported. On 27 December, Ethiopia denied that an RSF attack was launched from its territory.",
+   "now": "On 30 December, Al Jazeera reported that Sudan had given the UN evidence of drone attacks from Ethiopia. On 27 December, Ethiopia denied that an RSF attack had been launched from its territory.",
    "before": "",
    "changedAt": "2026-12-30T21:48:32Z",
    "refs": [
@@ -233,7 +247,7 @@
   },
   {
    "id": "bd63517c",
-   "theatre": "sudan",
+   "theatre": "nile",
    "topic": "Galabat crossing closed",
    "status": "confirmed",
    "firm": true,
@@ -278,7 +292,7 @@
    "status": "confirmed",
    "firm": true,
    "since": "2026-12-31T17:30:39Z",
-   "now": "By 31 December, an Al Jazeera cameraman had been killed in a drone strike in Sudan, the broadcaster reported. Sudan said the drone was launched from Ethiopia, Asharq Al-Awsat reported.",
+   "now": "By 31 December, an Al Jazeera colleague had been killed in a drone strike in Sudan, the broadcaster reported. Sudan said the drone was launched from Ethiopia, Asharq Al-Awsat reported.",
    "before": "",
    "changedAt": "2026-12-31T16:12:15Z",
    "refs": [
@@ -345,7 +359,7 @@
    "status": "confirmed",
    "firm": true,
    "since": "2026-12-31T01:30:40Z",
-   "now": "On 30 December, Maritime Executive reported that a second tanker had been hit at the port of Jazan, Saudi Arabia. It described the strike as Houthi.",
+   "now": "On 30 December, Maritime Executive reported that a second tanker had been hit near the Jazan refinery on Saudi Arabia’s Red Sea coast. It described the strike as Houthi.",
    "before": "",
    "changedAt": "2026-12-30T22:28:00Z",
    "refs": [
@@ -354,26 +368,6 @@
      "url": "https://maritime-executive.com/article/second-tanker-hit-at-port-of-jazan-saudi-arabia",
      "publisher": "Maritime Executive",
      "publishedAt": "2026-12-30T22:28:00Z",
-     "grade": "B3"
-    }
-   ]
-  },
-  {
-   "id": "36ade0a7",
-   "theatre": "hormuz",
-   "topic": "Hormuz mine claim",
-   "status": "claimed",
-   "firm": true,
-   "since": "2026-12-31T09:30:40Z",
-   "now": "On 31 December, Iran said 13 ships had hit mines near Hormuz over the previous two nights, L’Orient Today reported.",
-   "before": "",
-   "changedAt": "2026-12-31T08:19:11Z",
-   "refs": [
-    {
-     "title": "Iran says 13 ships hit mines near Hormuz over past two nights",
-     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPbXMzUnhsaURnclB1Z0d6UGpoblNPWDlSM3QycUtFNXNfQlAtOFpSMVVaVy1uVWh6VnlrSHdwNDExMXVqTFVHWTVFNVFYMUdFcUV0ZkhSdmJSWlU2T2RfQUhjSEtjbE12M2R2dkhFNXd3OFVsQzZaUEpVRGRiOWJjdVJuN2FTOE92bmtHNVh4dDBuM1RGdklFeGhwS3BHcXZQdjZiaVAzX05zYjBVY2V6UWJqSmI?oc=5",
-     "publisher": "L'Orient Today (via Google News)",
-     "publishedAt": "2026-12-31T08:19:11Z",
      "grade": "B3"
     }
    ]
@@ -413,48 +407,41 @@
    ]
   },
   {
-   "id": "c1183788",
-   "theatre": "lebanon",
-   "topic": "New Year protests",
-   "status": "confirmed",
+   "id": "2b60a24a",
+   "theatre": "redsea",
+   "topic": "Red Sea mine claim",
+   "status": "claimed",
    "firm": true,
-   "since": "2027-01-02T05:30:34Z",
-   "now": "By 1 January, Lebanon said 24 security personnel had been wounded in New Year’s Eve protests in the country, Haaretz reported.",
+   "since": "2026-12-31T17:30:39Z",
+   "now": "On 31 December, the Saudi-led coalition said the Houthis had begun positioning naval mines in the southern Red Sea and that 26 explosives had been found and removed, The National reported.",
    "before": "",
-   "changedAt": "2027-01-01T19:04:41Z",
+   "changedAt": "2026-12-31T15:21:28Z",
    "refs": [
     {
-     "title": "Lebanon says 24 security personnel were wounded in New Year's Eve protests",
-     "url": "https://www.haaretz.com/middle-east-news/lebanonnews/2027-01-01/ty-article/lebanon-says-24-security-personnel-were-wounded-in-new-years-eve-protests/000001a2-d1eb-d304-a5e7-f9efd84e0000",
-     "publisher": "Haaretz",
-     "publishedAt": "2027-01-01T19:04:41Z",
+     "title": "Saudi-led coalition says Houthis have positioned naval mines in Red Sea",
+     "url": "https://www.thenationalnews.com/news/mena/2026/12/31/saudi-led-coalition-says-houthis-have-positioned-naval-mines-in-red-sea/",
+     "publisher": "The National",
+     "publishedAt": "2026-12-31T15:21:28Z",
      "grade": "B3"
     }
    ]
   },
   {
-   "id": "9661247b",
-   "theatre": "turkey",
-   "topic": "S-400 systems removed",
-   "status": "confirmed",
+   "id": "36ade0a7",
+   "theatre": "hormuz",
+   "topic": "Hormuz mine claim",
+   "status": "claimed",
    "firm": true,
-   "since": "2026-12-31T13:30:37Z",
-   "now": "Turkey said its Russian-made S-400 systems had left the country by 30 December. On 31 December, it said it expected to return to the F-35 programme, Al Jazeera reported.",
+   "since": "2026-12-31T09:30:40Z",
+   "now": "On 31 December, Iran said 13 ships had hit mines near Hormuz over the previous two nights, L’Orient Today reported.",
    "before": "",
-   "changedAt": "2026-12-31T11:29:04Z",
+   "changedAt": "2026-12-31T08:19:11Z",
    "refs": [
     {
-     "title": "Turkiye expects return to F-35 programme after removal of S-400s",
-     "url": "https://www.aljazeera.com/news/2026/12/31/turkiye-expects-return-to-f-35-programme-after-removal-of-s-400s?traffic_source=rss",
-     "publisher": "Al Jazeera English",
-     "publishedAt": "2026-12-31T11:29:04Z",
-     "grade": "B3"
-    },
-    {
-     "title": "Turkiye says Russian-made S-400 missile systems have left the country",
-     "url": "https://www.aljazeera.com/news/2026/12/30/turkiye-says-russian-made-s-400-missile-systems-leave-the-country?traffic_source=rss",
-     "publisher": "Al Jazeera English",
-     "publishedAt": "2026-12-30T08:06:36Z",
+     "title": "Iran says 13 ships hit mines near Hormuz over past two nights",
+     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPbXMzUnhsaURnclB1Z0d6UGpoblNPWDlSM3QycUtFNXNfQlAtOFpSMVVaVy1uVWh6VnlrSHdwNDExMXVqTFVHWTVFNVFYMUdFcUV0ZkhSdmJSWlU2T2RfQUhjSEtjbE12M2R2dkhFNXd3OFVsQzZaUEpVRGRiOWJjdVJuN2FTOE92bmtHNVh4dDBuM1RGdklFeGhwS3BHcXZQdjZiaVAzX05zYjBVY2V6UWJqSmI?oc=5",
+     "publisher": "L'Orient Today (via Google News)",
+     "publishedAt": "2026-12-31T08:19:11Z",
      "grade": "B3"
     }
    ]
@@ -500,21 +487,28 @@
    ]
   },
   {
-   "id": "2b60a24a",
-   "theatre": "redsea",
-   "topic": "Red Sea mine claim",
-   "status": "claimed",
+   "id": "9661247b",
+   "theatre": "turkey",
+   "topic": "S-400 systems removed",
+   "status": "confirmed",
    "firm": true,
-   "since": "2026-12-31T17:30:39Z",
-   "now": "On 31 December, the Saudi-led coalition said the Houthis had begun positioning naval mines in the southern Red Sea and that 26 explosives had been found and removed, The National reported.",
+   "since": "2026-12-31T13:30:37Z",
+   "now": "Turkey said its Russian-made S-400 systems had left the country by 30 December. On 31 December, it said it expected to return to the F-35 programme, Al Jazeera reported.",
    "before": "",
-   "changedAt": "2026-12-31T15:21:28Z",
+   "changedAt": "2026-12-31T11:29:04Z",
    "refs": [
     {
-     "title": "Saudi-led coalition says Houthis have positioned naval mines in Red Sea",
-     "url": "https://www.thenationalnews.com/news/mena/2026/12/31/saudi-led-coalition-says-houthis-have-positioned-naval-mines-in-red-sea/",
-     "publisher": "The National",
-     "publishedAt": "2026-12-31T15:21:28Z",
+     "title": "Turkiye expects return to F-35 programme after removal of S-400s",
+     "url": "https://www.aljazeera.com/news/2026/12/31/turkiye-expects-return-to-f-35-programme-after-removal-of-s-400s?traffic_source=rss",
+     "publisher": "Al Jazeera English",
+     "publishedAt": "2026-12-31T11:29:04Z",
+     "grade": "B3"
+    },
+    {
+     "title": "Turkiye says Russian-made S-400 missile systems have left the country",
+     "url": "https://www.aljazeera.com/news/2026/12/30/turkiye-says-russian-made-s-400-missile-systems-leave-the-country?traffic_source=rss",
+     "publisher": "Al Jazeera English",
+     "publishedAt": "2026-12-30T08:06:36Z",
      "grade": "B3"
     }
    ]
@@ -527,7 +521,7 @@
    "firm": true,
    "since": "2026-12-31T21:30:34Z",
    "now": "By 29 December, Libya’s unity talks were faltering as rival leaders manoeuvred for power, Al Jazeera reported.",
-   "before": "On 27 December, Boulos told Asharq Al-Awsat that an agreement to unify Libya’s institutions was within reach.",
+   "before": "On 27 December, Boulos said an agreement to unify Libya’s institutions was within reach, Asharq Al-Awsat reported.",
    "changedAt": "2026-12-29T16:15:34Z",
    "refs": [
     {
@@ -552,7 +546,7 @@
    "where": "brief",
    "key": "sections.2.5",
    "textAt": "2027-01-02T01:00:35Z",
-   "quote": "an unidentified projectile landed in the sea near a tanker 10 nautical miles north of Sohar",
+   "quote": "10 nautical miles north of Sohar",
    "kind": "detail",
    "fact": "f58e0557",
    "now": "On 1 January, UKMTO said a tanker had reported an explosion from an unknown projectile on its port side, nine nautical miles north of Sohar, Oman.",
@@ -565,7 +559,7 @@
      "publisher": "UKMTO"
     }
    ],
-   "at": "2027-01-02T05:30:34Z"
+   "at": "2027-01-02T08:30:35Z"
   }
  ]
 }
