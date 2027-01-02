@@ -74,7 +74,8 @@ const IDS = ["IR", "SA", "AE", "IQ", "KW", "QA", "BH", "OM", "YE"], cards = Obje
   const tip = page.locator("#gnTip");
   for (const id of ["SA", "KW", "OM"]) {
     await page.locator(`#gnStates [data-pick="${id}"]`).hover();
-    ok(await tip.isVisible() && (await tip.locator("header b").innerText()) === (await page.locator(`#gnStates [data-pick="${id}"] span`).innerText()), id + ": pointing at a country names it at once");
+    // The first span is the country name. A change in level adds a second span for the delta.
+    ok(await tip.isVisible() && (await tip.locator("header b").innerText()) === (await page.locator(`#gnStates [data-pick="${id}"] span`).first().innerText()), id + ": pointing at a country names it at once");
   }
   const box = await page.locator("#gnMap").boundingBox(), at = await page.evaluate(() => { const r = document.querySelector('#gnMap .land[data-pick="YE"]').getBoundingClientRect(); for (let x = r.x; x < r.right; x += 6) for (let y = r.y; y < r.bottom; y += 6) if (document.elementFromPoint(x, y)?.closest("[data-hover]")?.dataset.hover === "YE") return [x, y]; });
   await page.mouse.move(...at);
