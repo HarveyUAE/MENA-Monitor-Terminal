@@ -54,6 +54,7 @@ on:
       - scripts/sync_desk.py
       - scripts/refresh_risk.py
       - scripts/escalation.py
+      - scripts/early_warning.py
       - scripts/scenario_shadow.py
       - scripts/financial_records.py
       - scripts/national_releases.py
@@ -154,6 +155,13 @@ jobs:
         env:
           MENA_HELD_NEWS_URLS: ${{ secrets.MENA_HELD_NEWS_URLS }}
         run: python scripts/escalation.py
+      - name: Score experimental warning horizons without modifying the published scenarios
+        id: warning
+        timeout-minutes: 2
+        continue-on-error: true
+        env:
+          MENA_HELD_NEWS_URLS: ${{ secrets.MENA_HELD_NEWS_URLS }}
+        run: python scripts/early_warning.py
       - name: Update Gulf index closes (hourly, public delayed quotes)
         continue-on-error: true
         timeout-minutes: 3
@@ -282,6 +290,10 @@ jobs:
           git add -A -- data/country-week.json 2>/dev/null || true
           git add data/feed.json data/desk.json data/wire-archive.json feed.xml
           if [ -f data/hypotheses.json ]; then git add data/hypotheses.json; fi
+          if [ "${{ steps.warning.outcome }}" != success ]; then
+            echo '{"version":1,"status":"unavailable","theatres":{}}' > data/early-warning.json
+          fi
+          git add data/early-warning.json
           git add data/market-quotes.json
           git add -A -- data/financial-records.json 2>/dev/null || true
           git add -A -- data/issuer-coverage.json 2>/dev/null || true
