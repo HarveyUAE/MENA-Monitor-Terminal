@@ -1,47 +1,175 @@
 {
- "generated": "2027-01-02T00:31:10Z",
+ "generated": "2027-01-02T00:46:45Z",
  "alerts": [
   {
-   "key": "8ffc7f0075",
-   "eventId": "23c495aa71",
-   "title": "US Launches Missile and Drone Strikes in Iran, Trump Says",
+   "key": "f29c72b963",
+   "eventId": "f29c72b963",
+   "title": "Iran says ‘crushing response’ underway as local media report 21 explosions in Tehran",
    "theatre": "iran",
    "tag": "Conflict",
    "countries": [
-    "IR",
-    "US",
     "IL",
-    "SA"
+    "IQ",
+    "IR",
+    "US"
    ],
-   "severity": 5,
+   "severity": 3,
    "evidence": {
-    "status": "attributed",
-    "newsrooms": 17,
+    "status": "reported",
+    "newsrooms": 1,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Bloomberg",
-     "Haaretz"
+     "The Jerusalem Post"
     ],
-    "outlets": 21,
-    "origins": 2,
-    "speaker": "Trump",
-    "independentCount": 17,
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "Iran",
+    "independentCount": 1,
     "provenance": true,
     "contestChecked": true,
-    "label": "Attributed to Trump, not independently confirmed"
+    "label": "One eligible newsroom"
    },
-   "phase": "sustained",
-   "reason": "severity",
+   "phase": "breaking",
+   "reason": "breaking",
    "label": "",
-   "first": "2027-01-01T20:44:00Z",
-   "updated": "2027-01-02T00:26:59Z",
-   "url": "https://www.bloomberg.com/news/articles/2027-01-01/us-israel-launch-major-strikes-against-iran-axios"
+   "first": "2027-01-02T00:41:37Z",
+   "updated": "2027-01-02T00:41:37Z",
+   "url": "https://www.jpost.com/middle-east/iran-news/article-920075"
   },
   {
-   "key": "a7de033e0b",
-   "eventId": "a7de033e0b",
-   "title": "Iran launches missiles towards Israel",
+   "key": "c835d18072",
+   "eventId": "c835d18072",
+   "title": "Two-year-old child killed, four others critically injured in US-Israel strikes, report says",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "Partisan media only",
+    "contestChecked": true,
+    "label": "Unverified claim · Partisan media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2027-01-02T00:41:18Z",
+   "updated": "2027-01-02T00:41:18Z",
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/two-year-old-child-killed-four-others-critically-injured-us-israel"
+  },
+  {
+   "key": "52907247c8",
+   "eventId": "52907247c8",
+   "title": "Eisenkot on Iran offensive: 'Time to create a new reality in the Middle East'",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "IR"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Ynetnews"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2027-01-02T00:37:29Z",
+   "updated": "2027-01-02T00:37:29Z",
+   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE05OGxjV1lmTHVpdnR3TElESzBCMkMyeXRBQ2hLMFhZNnFUcEtfNy1nTjRUVy1jSlJCSlVqcUtFbF9HVU9GV3lqa0J2ZnRVRmptcmhMdm93?oc=5"
+  },
+  {
+   "key": "220e0c2511",
+   "eventId": "220e0c2511",
+   "title": "Explosions heard in Tel Aviv as Eisenkot claims strikes to yield 'long-term gains'",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "Partisan media only",
+    "contestChecked": true,
+    "label": "Unverified claim · Partisan media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2027-01-02T00:35:55Z",
+   "updated": "2027-01-02T00:35:55Z",
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/explosions-heard-tel-aviv-eisenkot-claims-strikes-yield-long-term-gains"
+  },
+  {
+   "key": "5f3a53f364",
+   "eventId": "5f3a53f364",
+   "title": "UAE intercepts missiles, issues emergency alerts",
+   "theatre": "gulf",
+   "tag": "Conflict",
+   "countries": [
+    "AE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News",
+     "Khaleej Times"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 2 newsrooms"
+   },
+   "phase": "developing",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2027-01-02T00:32:42Z",
+   "updated": "2027-01-02T00:33:46Z",
+   "url": "https://gulfnews.com/uae/uae-intercepts-missiles-issues-emergency-alerts-1.500802913"
+  },
+  {
+   "key": "f44ab19402",
+   "eventId": "f44ab19402",
+   "title": "US B-1 bombers flew more than 15 hours in secret to join Iran strikes, official says",
    "theatre": "iran",
    "tag": "Conflict",
    "countries": [
@@ -52,26 +180,59 @@
    "severity": 3,
    "evidence": {
     "status": "reported",
-    "newsrooms": 3,
+    "newsrooms": 1,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Ynetnews",
-     "The Defense Post"
+     "The Jerusalem Post"
     ],
-    "outlets": 5,
+    "outlets": 1,
     "origins": 0,
-    "independentCount": 3,
+    "speaker": "official",
+    "independentCount": 1,
     "provenance": true,
     "contestChecked": true,
-    "label": "Reported by 3 newsrooms · unconfirmed"
+    "label": "One eligible newsroom"
    },
-   "phase": "developing",
-   "reason": "developing",
+   "phase": "breaking",
+   "reason": "breaking",
    "label": "",
-   "first": "2027-01-01T23:20:16Z",
-   "updated": "2027-01-02T00:25:07Z",
-   "url": "https://bsky.app/profile/spectatorindexen.bsky.social/post/3n63gemfk2t27"
+   "first": "2027-01-02T00:30:57Z",
+   "updated": "2027-01-02T00:30:57Z",
+   "url": "https://www.jpost.com/middle-east/iran-news/article-920074"
+  },
+  {
+   "key": "21c8ddc337",
+   "eventId": "21c8ddc337",
+   "title": "Several children martyred in US-Israeli attacks on Iran",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "IR",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "State media only",
+    "contestChecked": true,
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2027-01-02T00:25:24Z",
+   "updated": "2027-01-02T00:25:24Z",
+   "url": "https://en.mehrnews.com/news/250529/Several-children-martyred-in-US-Israeli-attacks-on-Iran"
   },
   {
    "key": "3fef920839",
@@ -173,6 +334,39 @@
    "url": "https://www.middleeasteye.net/live-blog/live-blog-update/iran-experiencing-near-total-internet-blackout-netblocks-says"
   },
   {
+   "key": "85d5fe63ad",
+   "eventId": "85d5fe63ad",
+   "title": "Iran Calls Claim It Armed Cuba With Drones an ‘Absolute Lie’",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Defense Post"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "Iran Calls",
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Claim, not confirmed"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2027-01-02T00:15:02Z",
+   "updated": "2027-01-02T00:15:02Z",
+   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOUjExQV83WFA3Tk93YUJrRF95YXhiUnlhdTFuMDZFaEg0YTNaMzF4WklmMURVdEZldzR1RjJ4VmZodFlnTzAtcGJDZXdTUXZzV09hQTJZcTBoV0hfNXFSOXNSdUNHUFd2dFBydFNublV4ZG5VcS1YSUdJU1B4a1FmSExLVzVpdEEzWUJUdHVFbzQ3Ukx3TjUtdkRFNDlndw?oc=5"
+  },
+  {
    "key": "9c5e3fde03",
    "eventId": "9c5e3fde03",
    "title": "Airstrike hits PMF checkpoints in Iraq",
@@ -221,7 +415,7 @@
     "SY",
     "US"
    ],
-   "severity": 3,
+   "severity": 4,
    "evidence": {
     "status": "reported",
     "newsrooms": 1,
@@ -238,7 +432,7 @@
     "label": "One eligible newsroom"
    },
    "phase": "breaking",
-   "reason": "breaking",
+   "reason": "severity",
    "label": "",
    "first": "2027-01-02T00:04:28Z",
    "updated": "2027-01-02T00:04:28Z",
@@ -450,7 +644,7 @@
    "countries": [
     "IR"
    ],
-   "severity": 3,
+   "severity": 2,
    "evidence": {
     "status": "reported",
     "newsrooms": 1,
@@ -747,104 +941,6 @@
    "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1wOEhRV3NMQk9HVW4xLXRRWmtQVVBSQXg1Q3hCT2FKMWVGNUJ6TldaTlRTY0lxWU4yNk9iY0xOMmVjWHo5NlpoZFdlMGFFS0k3U1BtMw?oc=5"
   },
   {
-   "key": "e32713d7cd",
-   "eventId": "e32713d7cd",
-   "title": "Reports in Iran: Air defense systems activated in Tehran",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Ynetnews"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2027-01-01T22:41:08Z",
-   "updated": "2027-01-01T22:41:08Z",
-   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBVSS1tcWIzbl8ydlpFamRCcXJnbjFaanY3eURpRmJvM3d3czZpTTlDdzdkRHRZdmFuQktpalItYUtxTjlXRlR3WXc1RktOTFo3T2xsUA?oc=5"
-  },
-  {
-   "key": "7e7c507739",
-   "eventId": "7e7c507739",
-   "title": "Saudi report: Explosion in Iran was assassination attempt against senior official",
-   "theatre": "iran",
-   "tag": "Other",
-   "countries": [
-    "IR",
-    "SA"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Ynetnews"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2027-01-01T22:39:00Z",
-   "updated": "2027-01-01T22:39:00Z",
-   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE8yU2NrRU1tSTJDMTZuY1BZMmlMTUIzOGFDRWZ2bUhIS0I1WGVCWm5GcjZGY1JMeFdaVXdhZk9nTm40bFVPRGJDMkFiVWRtNzlsQzVqQw?oc=5"
-  },
-  {
-   "key": "debe8cc48d",
-   "eventId": "debe8cc48d",
-   "title": "Did Iran supply Cuba with drones? What we know about US claims",
-   "theatre": "iran",
-   "tag": "Other",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al Jazeera English"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Claim, not confirmed"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2027-01-01T22:32:50Z",
-   "updated": "2027-01-01T22:32:50Z",
-   "url": "https://www.aljazeera.com/news-analysis/2027/1/1/did-iran-supply-cuba-with-drones-what-we-know-about-us-claims?traffic_source=rss"
-  },
-  {
    "key": "4f715c2f42",
    "eventId": "4f715c2f42",
    "title": "Türkiye condemns Israeli attacks on Gaza in violation of ceasefire",
@@ -880,7 +976,7 @@
    "url": "https://www.aa.com.tr/en/turkiye/turkiye-condemns-israeli-attacks-on-gaza-in-violation-of-ceasefire/4178317"
   },
   {
-   "key": "72d61eeaba",
+   "key": "7ea2d6c67a",
    "eventId": "e3acad39bb",
    "title": "Israeli strikes in Gaza kill at least 20 Palestinians",
    "theatre": "levant",
@@ -892,16 +988,16 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 18,
+    "newsrooms": 16,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "France 24",
      "BBC News"
     ],
-    "outlets": 21,
+    "outlets": 19,
     "origins": 1,
-    "independentCount": 18,
+    "independentCount": 16,
     "provenance": true,
     "tolls": [
      {
@@ -930,117 +1026,14 @@
      }
     ],
     "contestChecked": true,
-    "label": "Corroborated by 18 newsrooms"
+    "label": "Corroborated by 16 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2027-01-01T08:38:00Z",
+   "first": "2027-01-01T08:10:37Z",
    "updated": "2027-01-01T22:20:53Z",
-   "url": "https://www.theguardian.com/world/2027/jan/01/israel-gaza-strikes-west-bank"
-  },
-  {
-   "key": "45a404da4f",
-   "eventId": "7ddcd23944",
-   "title": "Tanker reports explosion off Oman as UK issues maritime warning near Strait of Hormuz",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "GB",
-    "OM",
-    "IQ"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 4,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News",
-     "Shafaq News"
-    ],
-    "outlets": 5,
-    "origins": 0,
-    "speaker": "the tanker",
-    "independentCount": 4,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to the tanker, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2027-01-01T03:25:18Z",
-   "updated": "2027-01-01T19:57:14Z",
-   "url": "https://gulfnews.com/world/gulf/oman/tanker-reports-explosion-off-oman-as-uk-issues-maritime-warning-near-strait-of-hormuz-1.500802186"
-  },
-  {
-   "key": "a8ccc77ba4",
-   "eventId": "78f0c2a232",
-   "title": "Two more Indian crew members missing after tanker struck near Strait of Hormuz",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "IN",
-    "AE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 3,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The National",
-     "Arab News"
-    ],
-    "outlets": 3,
-    "origins": 0,
-    "independentCount": 3,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 3 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2027-01-01T09:19:35Z",
-   "updated": "2027-01-01T12:57:59Z",
-   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOSnE5c3VvWlBMaEVHX0dEeEd6R3BGQXhHZ2JGMjMzVllnQlpfZlVISklyVklvSEdzSWppV1dyQzNOMzZuTHc5MHhoZ3hmcXAwUXRmNWg3UC1tTmI2WkVNSWRHNlBmOVNCY0RTcW1QY0VyZHlRUmc4YS1keVJqOEtvRUV3MGp5a3ozMlFaaWZVWnExOGFCVi10dmVQTEZRb3NCOGpXVWJBdURIWmw5Tk5FNTdsY2hSSlRr?oc=5"
-  },
-  {
-   "key": "74905583c3",
-   "eventId": "74905583c3",
-   "title": "New Year attacks kill seven relatives of Al Jazeera reporter in Gaza",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al Jazeera English"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2027-01-01T12:54:02Z",
-   "updated": "2027-01-01T12:54:02Z",
-   "url": "https://www.aljazeera.com/video/newsfeed/2027/1/1/new-year-attacks-kill-seven-relatives-of-al-jazeera-reporter-in-gaza?traffic_source=rss"
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNaDR6S2Rmb0p6QVpwajluV0hZRmo0WEh2alcwTzNfTDBlMXpmTWxIcWQyQjZBMWNEc2hPNzR2WFBWUEFxRGlGb2w5b1dsVHQ4LWdYOFBBUlpaZjBRdUJqWFhkelZxWFZ0OXIyVUZrdXB1SEhiOGF3MDdYZ3A1VkdBRGZ0YVEwWkllSkZacFB4MkFBVTVlcm1Rbm5QOEgzS0ZzdFlrSVd1aTRYdw?oc=5"
   }
  ]
 }
