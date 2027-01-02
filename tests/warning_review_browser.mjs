@@ -18,6 +18,13 @@ try {
  assert.match(await page.locator("#detail").innerText(),/Official notices/);
  await page.locator("button").last().click();
  assert.match(await page.locator("h2").innerText(),/30–90d/);
+ assert.match(await page.locator("#detail").innerText(),/Forward evidence check unavailable/);
+ for(const v of Object.values(horizons))v.review.direction={level:"insufficient",groups:0,remaining:[],removed:["aviation","<img src=x>"]};
+ await page.evaluate(()=>window.refresh());
+ assert.match(await page.locator("#detail").innerText(),/Forward evidence check · insufficient/);
+ assert.match(await page.locator("#detail").innerText(),/aviation/);
+ assert.equal(await page.locator("#detail img").count(),0);
+ assert.match(await page.locator("h2").innerText(),/watch/);
  extra.forWarning="old";
  await page.evaluate(()=>window.refresh());
  assert.match(await page.locator("#detail").innerText(),/context unavailable/);

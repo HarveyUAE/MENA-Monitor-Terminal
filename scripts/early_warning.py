@@ -33,6 +33,47 @@ PATTERNS = {
 REASSURE = re.compile(r"nothing imminent|\bno\b.{0,28}\b(?:attacks?|strikes?|imminent|invasion)\b|no (?:new |imminent )?(?:attacks?|strikes?|plans?)|stand(?:s|ing)? down|de.escalat|talks resume|ceasefire (?:agreed|holds|in force)|truce (?:agreed|holds)|(?<!won’t )(?<!won't )rules? out|لا هجوم|نفي|وقف إطلاق النار")
 SKIP = re.compile(r"\?|؟|\b(?:false|fake|den(?:y|ies|ied|ials?)|debunk|hoax|untrue|not|never|drills?|exercises?|unfounded|rejects?|disinformation|months? ago|in 20[0-9]{2}|simulat\w*|anniversary|recap|last (?:year|month|week)|years? ago|football|soccer|sports?|film|game|weather|storm|snow|hurricane|earthquake|volcano|fog|wildfire|military medical|humanitarian mission|defend|protect|maintenance|unpaid salaries|strike by (?:workers|railway|staff)|labour dispute|labor dispute)\b|لم |لا يوجد|ليس |ينفي|تدريبات|مناورات|تکذیب")
 EVENT = re.compile(r"\b(?:launch|launched|launches|conducted|carried out|resumed|resumes|resume|began|begins) (?:a |an |the |new |joint |major |fresh |large.scale |military |missile |and drone |drone |wave of )*(?:air ?strikes?|attacks?|offensive|invasion)\b|\b(?:missiles?|drones?) (?:hit|struck|landed in)\b|شن غارات")
+# Avoid pairing a reaction verb with the attack it describes. These reports
+# remain in the primary score. Only the secondary direction check screens them.
+REACTION = re.compile(
+    r"\b(?:after|following|amid|in response to|in the wake of|as)\s+"
+    r"(?P<context>[^,;:!?]{0,65}?\b(?:(?:air ?)?strikes?|attacks?|bombardment|bombings?|"
+    r"war escalates|conflict reignites)\b)"
+)
+UNCERTAIN = re.compile(r"\b(?:fears?|threat\w*|warn\w*|risk\w*|possib\w*|potential|imminent|"
+                       r"expected|may|could|might|will|plans?|prepar\w*|concerns?|ahead of)\b")
+
+
+def forward_cues(line):
+    cues = [k for k, pattern in PATTERNS.items() if re.search(pattern, line)]
+    if 'decision' in cues and re.search(r'\borders? (?:an? )?(?:inquiry|probe|investigation|review)\b', line):
+        cues.remove('decision')
+    if 'maritime' in cues:
+        segments = re.split(r'\b(?:transit|shipping)[- ](?:support|assistance|escorts?|insurance|subsidies|aid)\b', line)
+        if not any(re.search(PATTERNS['maritime'], part) for part in segments):
+            cues.remove('maritime')
+    if not cues:
+        return []
+    if cues == ['aviation'] and re.search(r'\bintercept(?:s|ed)?\b.{0,40}\b(?:missiles?|drones?)\b[,:]', line):
+        return []
+    match = REACTION.search(line)
+    if (not match or UNCERTAIN.search(match['context'])
+            or any(re.search(PATTERNS[k], match['context']) for k in ('decision', 'deliberation'))):
+        return cues
+    # Match intent separately on either side. Never join across the removed clause.
+    parts = (line[:match.start()], line[match.end():])
+    separate = [fragment for part in parts for fragment in re.split(r'[,;:]|\b(?:but|and|while)\b', part)
+                if re.search(r'\b(?:ahead of|in anticipation of|to prepare for|before|in preparation for)\b', fragment)]
+    kept = [k for k in cues if any(re.search(PATTERNS[k], part)
+                                  for part in (parts if k in ('decision', 'deliberation') else separate))]
+    # A response pledge or deployment can still signal further escalation.
+    for k, pattern in [('decision', r'\bvows?\b.{0,25}\b(?:revenge|response|reprisals?)\b'),
+                       ('readiness', r'\b(?:deploy\w*|mobiliz\w*|mobilis\w*|reinforc\w*)\b')]:
+        if k in cues and k not in kept and any(re.search(pattern, part) for part in parts):
+            kept.append(k)
+    return kept
+
+
 RANK = ("insufficient", "watch", "high", "critical")
 # Forward questions use different lookbacks and require different evidence.
 WINDOWS = {"6h": 6, "24h": 24, "72h": 48, "7d": 96, "30–90d": 168}
@@ -226,7 +267,21 @@ def challenge(local, horizon, initial):
             sub = [x for x in window if related.isdisjoint(x["ids"])]
             if RANK.index(adjudicate(sub, horizon)["level"]) < 2:
                 fragile.append(row["source"])
+    alternative = []
+    removed = set()
+    for row in window:
+        if row["cues"][0] not in PATTERNS:
+            alternative.append(row)
+            continue
+        screened = forward_cues(row["title"].casefold())
+        kept = [c for c in row["cues"] if c in screened]
+        removed.update(set(row["cues"]) - set(kept))
+        if kept:
+            alternative.append(dict(row, cues=kept))
+    check = adjudicate(alternative, horizon)
     return {
+        "direction": dict(level=check["level"], groups=check["groups"],
+                          removed=sorted(removed), remaining=check["preparation"]),
         "escalation": sorted({c for r in window for c in r["cues"] if c in PATTERNS}),
         "restraintGroups": independent(contrary),
         "conflict": bool(contrary and signals),

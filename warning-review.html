@@ -37,6 +37,12 @@ function show(key,h,row,button){
  add(detail,"p",row.active?"Related event reports are already present. Treat this as a review of further escalation.":"This is a forward-looking assessment. Lack of event reports does not establish calm.");
  add(detail,"b","Escalation case");
  add(detail,"p",(r.escalation.join(", ")||"No matched preparations")+". Qualifying source groups: "+v.groups+". Strict reading without weaker reports: "+r.strictLevel+".");
+ const d=r.direction;
+ if(d&&rank.includes(d.level)&&Number.isInteger(d.groups)&&Array.isArray(d.removed)&&Array.isArray(d.remaining)){
+  add(detail,"b","Forward evidence check · "+d.level);
+  add(detail,"p","This second reading excludes likely reactions to attacks and changes to transit support. It can miss new preparations. The original reading above is unchanged.");
+  add(detail,"p","Qualifying source groups remaining: "+d.groups+". Remaining qualifying signals: "+(d.remaining.join(", ")||"none")+". Signals discounted in at least one report: "+(d.removed.join(", ")||"none")+".");
+ }else add(detail,"p","Forward evidence check unavailable for this snapshot.");
  add(detail,"b","Restraint and contradictory evidence");
  add(detail,"p",r.restraintGroups+" source groups indicating restraint. "+(r.conflict?"Statements and preparations conflict. ":"")+v.challenge.join(". "));
  add(detail,"b","Source sensitivity");

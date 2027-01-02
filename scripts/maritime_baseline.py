@@ -56,6 +56,29 @@ def summarize(rows):
                 proxyFalseAlarmRate=round(alarms/len(n), 4) if n else None)
 
 
+def audit_windows(rows, events):
+    """Outcome-only diagnostics. Never feed these hindsight fields to known()."""
+    valid = [e for e in events if stamp(e['eventAt']) <= stamp(e['publishedAt']) <= stamp(e['firstSeenAt'])]
+    attacks = [r for r in rows if r['positive']]
+    controls = [r for r in rows if not r['positive']]
+    earlier = 0
+    leads = []
+    onset = []
+    for row in attacks:
+        at = stamp(row['cutoff'])
+        times = {e['recordId']: stamp(e['eventAt']) for e in valid if e['scope'] == row['scope']}
+        first = min(t for t in times.values() if at < t <= at + 6*H)
+        earlier += first < times[row['target']]
+        leads.append(int((first - at).total_seconds()))
+        if not any(at - 24*H <= t <= at for t in times.values()):
+            onset.append(row)
+    overlap = sum(any(c['scope'] == r['scope'] and abs(stamp(c['cutoff']) - stamp(r['cutoff'])) < 6*H
+                      for c in controls) for r in attacks)
+    return dict(excludedClockConflicts=len(events)-len(valid), earlierIncidentWindows=earlier,
+                shortestTimeToFirstSeconds=min(leads, default=None), attackWindowsOverlappingControls=overlap,
+                noRecordedPrior24h=dict(windows=len(onset), alarms=sum(bool(r['prior']) for r in onset)))
+
+
 def run(details=False):
     manifest, snaps = inputs()
     validate(manifest, snaps)
@@ -84,6 +107,7 @@ def run(details=False):
         result[group+'ByScope'] = {
             scope: summarize([r for r in subset if r['scope'] == scope])
             for scope in ('redsea', 'hormuz')}
+    result['windowAudit'] = audit_windows(rows, events)
     if details:
         result['rows'] = rows
     return result
