@@ -1,6 +1,179 @@
 {
- "generated": "2027-01-02T12:46:05Z",
+ "generated": "2027-01-02T12:53:45Z",
  "alerts": [
+  {
+   "key": "f96890b09a",
+   "eventId": "f96890b09a",
+   "title": "Israel and the United States launched joint strikes against Iran",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "IR",
+    "US",
+    "EG",
+    "FR"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 6,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "France 24",
+     "The Guardian"
+    ],
+    "outlets": 6,
+    "origins": 1,
+    "independentCount": 6,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 6 newsrooms"
+   },
+   "phase": "developing",
+   "reason": "severity",
+   "label": "",
+   "first": "2027-01-02T10:59:19Z",
+   "updated": "2027-01-02T12:52:34Z",
+   "url": "https://www.france24.com/en/israel-and-the-united-states-launched-joint-strikes-against-iran"
+  },
+  {
+   "key": "3e527400f4",
+   "eventId": "3e527400f4",
+   "title": "IRGC chief dismisses reports of his death",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "IR"
+   ],
+   "severity": 1,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Shafaq News"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2027-01-02T11:49:00Z",
+   "updated": "2027-01-02T12:48:13Z",
+   "url": "https://shafaq.com/en/World/IRGC-chief-dismisses-reports-of-his-death"
+  },
+  {
+   "key": "1027fbdf15",
+   "eventId": "29a77fb0ed",
+   "title": "Middle East ports order vessels to leave after Iran threats",
+   "theatre": "iran",
+   "tag": "Shipping",
+   "countries": [
+    "IR",
+    "IL",
+    "US"
+   ],
+   "severity": 1,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Reuters"
+    ],
+    "outlets": 2,
+    "origins": 1,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2027-01-02T12:19:43Z",
+   "updated": "2027-01-02T12:46:30Z",
+   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQcmNMM2RZSkg3dlVHRExkZUlFRkdIbWNCclhwMnc5V0s5TnIwR1ZCa2RsNDFEQkhXNnQtSl9FWmhwOWU1UDdQLWhHSTFZSi1zLWpjek5wcFdPa3N1TWdVOTJJRHdLdmZmSU5XdEsyU3hzQjJOZ3E0M1gyS3QwYmdMdmdlejY2TXFaREJGbmU5YjNrclZ6V2R6ZG9YSDlIc0w0MC1EUzFNa2RJcXIxM3hF?oc=5"
+  },
+  {
+   "key": "939eff3ecb",
+   "eventId": "939eff3ecb",
+   "title": "US embassies in Iraq, Bahrain targeted",
+   "theatre": "iraq",
+   "tag": "Other",
+   "countries": [
+    "BH",
+    "IQ",
+    "US"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "Partisan media only",
+    "contestChecked": true,
+    "label": "Unverified claim · Partisan media only"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2027-01-02T12:46:12Z",
+   "updated": "2027-01-02T12:46:12Z",
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/us-embassies-iraq-bahrain-targeted"
+  },
+  {
+   "key": "17a65475ef",
+   "eventId": "17a65475ef",
+   "title": "Burnham urged alternative to Iran strikes in Trump call, No 10 says",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "GB",
+    "IR",
+    "US",
+    "IL"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "BBC News",
+     "The Guardian"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 2 newsrooms"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2027-01-02T12:43:59Z",
+   "updated": "2027-01-02T12:46:06Z",
+   "url": "https://www.bbc.co.uk/news/articles/cv4gg681zw37o?at_medium=RSS&at_campaign=rss"
+  },
   {
    "key": "6e8f55e684",
    "eventId": "6e8f55e684",
@@ -112,43 +285,6 @@
    "url": "https://www.thenationalnews.com/news/mena/2027/01/02/iraq-hit-by-wave-of-deadly-attacks-as-iran-war-resumes/"
   },
   {
-   "key": "f96890b09a",
-   "eventId": "f96890b09a",
-   "title": "Israel and the United States launched joint strikes against Iran",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "IR",
-    "US",
-    "EG",
-    "FR"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 5,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "France 24",
-     "The Guardian"
-    ],
-    "outlets": 5,
-    "origins": 1,
-    "independentCount": 5,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 5 newsrooms"
-   },
-   "phase": "developing",
-   "reason": "severity",
-   "label": "",
-   "first": "2027-01-02T10:59:19Z",
-   "updated": "2027-01-02T12:34:56Z",
-   "url": "https://www.france24.com/en/israel-and-the-united-states-launched-joint-strikes-against-iran"
-  },
-  {
    "key": "4f9ec6f81f",
    "eventId": "e6c787defe",
    "title": "Saudi Arabia: 12 killed, 13 injured by falling missile debris in Riyadh",
@@ -162,19 +298,19 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 5,
+    "newsrooms": 6,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Gulf News",
      "Gulf Business"
     ],
-    "outlets": 5,
+    "outlets": 6,
     "origins": 0,
-    "independentCount": 5,
+    "independentCount": 6,
     "provenance": true,
     "contestChecked": true,
-    "label": "Corroborated by 5 newsrooms"
+    "label": "Corroborated by 6 newsrooms"
    },
    "phase": "developing",
    "reason": "severity",
@@ -215,45 +351,6 @@
    "first": "2027-01-02T12:32:39Z",
    "updated": "2027-01-02T12:32:39Z",
    "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOZV9BSjkwOG1SWG8zZVExRVg0U0N1Mk1TSGN5cGJGREFnWFBWQzlqclNOUFR0YXNQTUVIQWMtYnBSckJ3a2VqOHNaOEFDN0dEb2J6bFIyMUhWclk0NEl0V3p2bDVxNXhseTFqNTRWSkxRUndtaTg5VVlFVFRQc2VzSDlLN0ZPQjhoZHh0c0lTT0dWSVRVQkd4b0xJMmlYREMxZlpIR2d4OXJXNUE?oc=5"
-  },
-  {
-   "key": "4f1c23a04e",
-   "eventId": "a7ab5cff6e",
-   "title": "UAE condemns 'unprovoked Iranian agression' after missile debris kills one",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "AE",
-    "SA",
-    "BH",
-    "KW",
-    "QA"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 6,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "France 24",
-     "Asharq Al-Awsat"
-    ],
-    "outlets": 6,
-    "origins": 0,
-    "independentCount": 6,
-    "provenance": true,
-    "reactions": 3,
-    "contestChecked": true,
-    "label": "Corroborated by 6 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2027-01-02T05:57:30Z",
-   "updated": "2027-01-02T12:32:26Z",
-   "url": "https://www.france24.com/en/uae-condemns-unprovoked-iranian-agression-after-missile-debris-kills-one"
   },
   {
    "key": "0f130404b4",
@@ -538,40 +635,6 @@
    "url": "https://www.ukmto.org/recent-incidents?incident=d313e7f2-f53e-476b-8953-bfa673a253ae"
   },
   {
-   "key": "8961d832ef",
-   "eventId": "8961d832ef",
-   "title": "Pezeshkian condoles martyrdom of Ali Bagheri Kani in US-Israeli attacks",
-   "theatre": "iran",
-   "tag": "Politics",
-   "countries": [
-    "IL",
-    "IR",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "reactions": 1,
-    "sourceScope": "State media only",
-    "contestChecked": true,
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2027-01-02T10:52:49Z",
-   "updated": "2027-01-02T12:13:14Z",
-   "url": "https://en.irna.ir/news/86366414/Pezeshkian-condoles-martyrdom-of-Ali-Bagheri-Kani-in-US-Israeli"
-  },
-  {
    "key": "3ed86a922a",
    "eventId": "3ed86a922a",
    "title": "Middle East war reignites with major US, Israeli strikes, Iran retaliation",
@@ -781,40 +844,6 @@
    "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNSnRwUkRETzlUS1draE01ckNBUWRVOG9sTnBBZ1JndDhzNzRhT2VuckhSUU55R2JvQkR5NG9YUU81bkJRakZmQnV5THprYVZOTlZzUE40cmVNeVZLY2RIQXQzU1dwd3BHamFaQXM0V05sSFlCRHpPZ1JjSzVoRkVLVHRWS1hBMEZSWXlJMzhYN1gxU0hhb090Tmt5RWhyZ1JkckNvYUtIUQ?oc=5"
   },
   {
-   "key": "7cd51ecf19",
-   "eventId": "7cd51ecf19",
-   "title": "Democrat who treated wounded children in Gaza seeks answers on US weapons to Israel",
-   "theatre": "levant",
-   "tag": "Politics",
-   "countries": [
-    "IL",
-    "PS",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Guardian"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2027-01-02T12:00:48Z",
-   "updated": "2027-01-02T12:00:48Z",
-   "url": "https://www.theguardian.com/us-news/2027/jan/02/adam-hamawy-democrat-congress"
-  },
-  {
    "key": "e282d8655c",
    "eventId": "e282d8655c",
    "title": "Trump's new Iran strikes test Democrats' power to rein in his military ambitions",
@@ -987,9 +1016,9 @@
    "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNUnkzZnhHeG82bXRIcFMzcUpzQ3o4Nk0ta0xpNGt0eExyQl9CZjBWZ0Z5N3dFbFFtRXZ2WXB0WllBTnBZYXp1ZkVndmR2OEV5c3ZpOGNSU2cwUUx2YllvZ2pDMG9IU0J0czNzbXQwX0RBUmxUQzI3OFA0YUJiX0Fyd09BWlVacWhkaXZ6STFpckdMVmY2QTdEOUdB?oc=5"
   },
   {
-   "key": "09815e167d",
+   "key": "f713fb1350",
    "eventId": "b3f58f9813",
-   "title": "Saudi Arabia: 9 Ballistic Missiles Launched from Iran Toward Riyadh, Al-Kharj Intercepted and Destroyed",
+   "title": "Saudi Arabia intercepts seven Iranian ballistic missiles targeting Al-Kharj, reserves right to respond",
    "theatre": "iran",
    "tag": "Conflict",
    "countries": [
@@ -999,61 +1028,27 @@
    ],
    "severity": 4,
    "evidence": {
-    "status": "confirmed",
-    "newsrooms": 7,
+    "status": "reported",
+    "newsrooms": 5,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Khaleej Times",
-     "Asharq Al-Awsat"
+     "Saudi Gazette",
+     "Yemen Online"
     ],
-    "outlets": 9,
+    "outlets": 6,
     "origins": 0,
-    "independentCount": 7,
+    "independentCount": 5,
     "provenance": true,
     "contestChecked": true,
-    "label": "Corroborated by 7 newsrooms"
+    "label": "Reported by 5 newsrooms · unconfirmed"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2027-01-02T03:20:10Z",
+   "first": "2027-01-02T06:39:59Z",
    "updated": "2027-01-02T11:41:03Z",
-   "url": "https://english.aawsat.com/node/5359381"
-  },
-  {
-   "key": "dc413a1477",
-   "eventId": "dc413a1477",
-   "title": "Iran Strikes Plunge Middle East Into Fresh Turmoil",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "IR",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Bloomberg"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2027-01-02T11:38:37Z",
-   "updated": "2027-01-02T11:38:37Z",
-   "url": "https://www.bloomberg.com/news/videos/2027-01-02/iran-strikes-plunge-middle-east-into-fresh-turmoil-video"
+   "url": "https://saudigazette.com.sa/article/667389/saudi-arabia/saudi-arabia-intercepts-seven-iranian-ballistic-missiles-reserves-right-to-respond"
   }
  ]
 }
