@@ -1,56 +1,90 @@
 {
  "version": 1,
- "generatedAt": "2027-01-01T20:30:19Z",
+ "generatedAt": "2027-01-02T00:30:35Z",
  "model": "openai/gpt-6.1-terra",
  "facts": [
+  {
+   "id": "1a53c2a1",
+   "theatre": "iran",
+   "topic": "US strikes on Iran",
+   "status": "claimed",
+   "firm": true,
+   "since": "2027-01-02T00:30:35Z",
+   "now": "On 2 January, The Guardian reported that Trump said the US had conducted major strikes on Iran. On 31 December, CENTCOM officials had told The Jerusalem Post there were no US strikes in Iran that night.",
+   "before": "",
+   "changedAt": "2027-01-02T00:10:03Z",
+   "refs": [
+    {
+     "title": "Middle East crisis live: Trump says US conducted major strikes on Iran",
+     "url": "https://www.theguardian.com/world/live/2027/jan/01/explosions-iran-tehran-cities-us-israel-military-operations",
+     "publisher": "The Guardian",
+     "publishedAt": "2027-01-02T00:10:03Z",
+     "grade": "B3"
+    },
+    {
+     "title": "'No American strikes in Iran tonight,' CENTCOM officials tell 'Post' amid reports of explosions",
+     "url": "https://www.jpost.com/middle-east/iran-news/article-920017",
+     "publisher": "The Jerusalem Post",
+     "publishedAt": "2026-12-31T23:36:00Z",
+     "grade": "B3"
+    }
+   ]
+  },
+  {
+   "id": "fad7728c",
+   "theatre": "iran",
+   "topic": "Supreme leader targeted",
+   "status": "claimed",
+   "firm": true,
+   "since": "2027-01-02T00:30:35Z",
+   "now": "On 1 January, The Jerusalem Post cited a source saying joint US-Israeli strikes in Mashhad, Iran, targeted Supreme Leader Mojtaba Khamenei; the outcome was unknown. Reuters cited an Axios report that Israel had tried to assassinate him.",
+   "before": "",
+   "changedAt": "2027-01-01T23:54:11Z",
+   "refs": [
+    {
+     "title": "Joint US-Israeli strikes on Iran's Mashhad target Supreme Leader Mojtaba Khamenei, source says",
+     "url": "https://www.jpost.com/middle-east/iran-news/article-920072",
+     "publisher": "The Jerusalem Post",
+     "publishedAt": "2027-01-01T23:54:11Z",
+     "grade": "B3"
+    },
+    {
+     "title": "Israel tried to assassinate Iran supreme leader Mojtaba Khamenei, Axios reports",
+     "url": "https://www.al-monitor.com/originals/2027/01/israel-tried-assassinate-iran-supreme-leader-mojtaba-khamenei-axios-reports",
+     "publisher": "Al-Monitor",
+     "publishedAt": "2027-01-01T23:46:31Z",
+     "grade": "B3"
+    }
+   ]
+  },
   {
    "id": "0c143f0e",
    "theatre": "levant",
    "topic": "Gaza strike deaths",
    "status": "confirmed",
    "firm": true,
-   "since": "2027-01-01T20:30:19Z",
-   "now": "On 1 January, the BBC reported that medics and witnesses said Israeli attacks killed 18 Palestinians in Gaza. It said attacks had been near daily since Gadi Eisenkot took office as Israeli prime minister.",
+   "since": "2027-01-02T00:30:35Z",
+   "now": "By 1 January, medics and witnesses said Israeli attacks had killed 20 Palestinians in Gaza, the BBC reported. It said attacks had been near daily since Gadi Eisenkot became Israeli prime minister.",
    "before": "",
-   "changedAt": "2027-01-01T20:09:27Z",
+   "changedAt": "2027-01-01T22:20:53Z",
    "refs": [
     {
-     "title": "Israeli attacks kill 18 Palestinians in Gaza, medics and witnesses say",
+     "title": "Israeli attacks kill 20 Palestinians in Gaza, medics and witnesses say",
      "url": "https://www.bbc.co.uk/news/articles/cmzxx0gyj8k0o",
      "publisher": "BBC News",
-     "publishedAt": "2027-01-01T20:09:27Z",
+     "publishedAt": "2027-01-01T22:20:53Z",
      "grade": "B2"
-    }
-   ]
-  },
-  {
-   "id": "2e7755a4",
-   "theatre": "levant",
-   "topic": "Gaza war death toll",
-   "status": "confirmed",
-   "firm": true,
-   "since": "2026-12-29T16:30:41Z",
-   "now": "By 29 December, Gaza’s Health Ministry said the war death toll had passed 75,000, The Washington Post reported.",
-   "before": "",
-   "changedAt": "2026-12-29T15:15:56Z",
-   "refs": [
-    {
-     "title": "Gaza death toll passes 75,000, Health Ministry says",
-     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNdC1kdU5qcXFYMlluQWV1a29NTXhiaGZaTmRuZ214bDRnRENUQnhuTWdrUnFTX2dCcEhFTGplcVJiRXFpeXpVVnF0ckRyanFHaUUtc0hhV043cWZKRGh2Y3Z3MUhwSlluVGVETm1jdC14SGVaZW1TY1dqVjlQMHNMRzQteTYxc2hNNnRaM1VOd0xFck93b092c1k4N3N2OVk?oc=5",
-     "publisher": "The Washington Post (via Google News)",
-     "publishedAt": "2026-12-29T15:15:56Z",
-     "grade": "B3"
     }
    ]
   },
   {
    "id": "796ba654",
    "theatre": "sudan",
-   "topic": "Sudan Ethiopia attack allegations",
+   "topic": "Ethiopia attack allegations",
    "status": "disputed",
    "firm": true,
    "since": "2026-12-31T01:30:40Z",
-   "now": "By 30 December, Sudan had presented the UN with evidence of drone attacks from Ethiopia, Al Jazeera reported. Ethiopia had earlier denied that an RSF attack was launched from its territory.",
+   "now": "By 30 December, Sudan had presented the UN with evidence of drone attacks from Ethiopia, Al Jazeera reported. Ethiopia denied that an RSF attack was launched from its territory.",
    "before": "",
    "changedAt": "2026-12-30T21:48:32Z",
    "refs": [
@@ -98,61 +132,21 @@
    ]
   },
   {
-   "id": "d90adf85",
-   "theatre": "iran",
-   "topic": "Conditions for US talks",
-   "status": "confirmed",
-   "firm": true,
-   "since": "2027-01-01T16:30:36Z",
-   "now": "On 28 December, Iran said it would not hold talks with the US unless sanctions were lifted and the naval blockade ended, Reuters reported.",
-   "before": "",
-   "changedAt": "2026-12-28T10:45:55Z",
-   "refs": [
-    {
-     "title": "Iran says no talks with US unless sanctions lifted, naval blockade ended",
-     "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQV2NoR0FWcDU3VlM0RDZZTllLRmNYWHJpTnhzWTdOMXF0VlVhWS1IU2JXYXlFUm1kNU0zSnd5aTZ6VlFfTk9WUHBBZkdIeU05OE9GNFdncnY0ME1XTFVaVlRsWlFrYnlQYnZsbkVjMGZmdXFnUnhnWnlybmcwZmFKNjBJUmlXQWRoWE5uSVQ2WTIwOWpZV0h5T0tBTnd4QnBPUFQ5LVhKUmdRN1FXRmUzLTNobUJrc3FmcUROY1VDVkpjODQ?oc=5",
-     "publisher": "Reuters (via Google News)",
-     "publishedAt": "2026-12-28T10:45:55Z",
-     "grade": "B3"
-    }
-   ]
-  },
-  {
-   "id": "b2ed8b03",
-   "theatre": "sudan",
-   "topic": "Sudan prison deaths",
-   "status": "confirmed",
-   "firm": true,
-   "since": "2026-12-30T06:30:38Z",
-   "now": "By 29 December, at least 69 people had died in a week in an RSF-run prison in Sudan, a doctors’ group said, according to Al Jazeera.",
-   "before": "",
-   "changedAt": "2026-12-29T18:43:30Z",
-   "refs": [
-    {
-     "title": "At least 69 die in Sudan’s RSF-run prison in a week, doctors group says",
-     "url": "https://www.aljazeera.com/news/2026/12/29/at-least-69-die-in-sudans-rsf-run-prison-in-a-week-doctors-group-says?traffic_source=rss",
-     "publisher": "Al Jazeera English",
-     "publishedAt": "2026-12-29T18:43:30Z",
-     "grade": "B3"
-    }
-   ]
-  },
-  {
    "id": "b332b641",
    "theatre": "redsea",
    "topic": "Strike north of Sanaa",
    "status": "claimed",
    "firm": true,
-   "since": "2027-01-01T20:30:19Z",
-   "now": "On 1 January, Yemen’s Houthi-run Al Masirah TV said a Saudi airstrike north of Sanaa had killed 11 people, Reuters reported.",
+   "since": "2027-01-02T00:30:35Z",
+   "now": "A Saudi airstrike on housing at a cement factory north of Sanaa, Yemen, killed 11 people and wounded 17 on 1 January, Houthi-run Al Masirah TV said, Reuters reported.",
    "before": "",
-   "changedAt": "2027-01-01T18:43:06Z",
+   "changedAt": "2027-01-01T23:46:31Z",
    "refs": [
     {
      "title": "Yemen's Houthi-run Al Masirah TV says 11 killed in Saudi airstrike north of Sanaa",
-     "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPZEdoN1o0VzVhVWRNbXg3eHhBQzExbGtqcGZ6bFBCZkRDWmZUNGM2YW9DamdIc0FsMDQ2b0NSUXFtVW0zbmVmZ2tESEE4UjYtVW03YjlrUVp6RFF2QXo3ejhtUy1PVWlhVlZCWVlwVk05THlXS1ViSjlIUm9PQkNTLWFYSXdVRjRyUUkwMVZEMDVHYndsMWFtbHlDUzNEajk4WmZnWU5tNDc1RU1jLU4tdzhnT1J4Qnp6NlVUc19IV0pXTm9YSmww?oc=5",
-     "publisher": "Reuters (via Google News)",
-     "publishedAt": "2027-01-01T18:43:06Z",
+     "url": "https://www.al-monitor.com/originals/2027/01/yemens-houthi-run-al-masirah-tv-says-11-killed-saudi-airstrike-north-sanaa",
+     "publisher": "Al-Monitor",
+     "publishedAt": "2027-01-01T23:46:31Z",
      "grade": "B3"
     }
    ]
@@ -178,21 +172,48 @@
    ]
   },
   {
-   "id": "cb18fa50",
-   "theatre": "lebanon",
-   "topic": "Beirut New Year clashes",
+   "id": "2e7755a4",
+   "theatre": "levant",
+   "topic": "Gaza war death toll",
    "status": "confirmed",
    "firm": true,
-   "since": "2027-01-01T16:30:36Z",
-   "now": "More than 20 Lebanese troops and security personnel were injured in New Year’s Eve clashes involving Hezbollah in Beirut, authorities said, according to The National on 1 January.",
+   "since": "2026-12-29T16:30:41Z",
+   "now": "By 29 December, Gaza’s Health Ministry said the war death toll had passed 75,000, The Washington Post reported.",
    "before": "",
-   "changedAt": "2027-01-01T14:15:39Z",
+   "changedAt": "2026-12-29T15:15:56Z",
    "refs": [
     {
-     "title": "Lebanese troops injured by 'grenades and gunfire' in New Year's Eve clashes in Beirut",
-     "url": "https://www.thenationalnews.com/news/mena/2027/01/01/lebanese-troops-injured-by-grenades-and-gunfire-in-new-years-eve-clashes-in-beirut/",
-     "publisher": "The National",
-     "publishedAt": "2027-01-01T14:15:39Z",
+     "title": "Gaza death toll passes 75,000, Health Ministry says",
+     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNdC1kdU5qcXFYMlluQWV1a29NTXhiaGZaTmRuZ214bDRnRENUQnhuTWdrUnFTX2dCcEhFTGplcVJiRXFpeXpVVnF0ckRyanFHaUUtc0hhV043cWZKRGh2Y3Z3MUhwSlluVGVETm1jdC14SGVaZW1TY1dqVjlQMHNMRzQteTYxc2hNNnRaM1VOd0xFck93b092c1k4N3N2OVk?oc=5",
+     "publisher": "The Washington Post (via Google News)",
+     "publishedAt": "2026-12-29T15:15:56Z",
+     "grade": "B3"
+    }
+   ]
+  },
+  {
+   "id": "96e05099",
+   "theatre": "iraq",
+   "topic": "Kataib Hezbollah integration talks",
+   "status": "confirmed",
+   "firm": true,
+   "since": "2027-01-02T00:30:35Z",
+   "now": "On 30 December, Asharq Al-Awsat reported a deal in Iraq to integrate Kataib Hezbollah in exchange for guarantees to its leadership. Later that day, it reported Iraq saying crisis talks with the group had made progress.",
+   "before": "",
+   "changedAt": "2026-12-30T17:16:21Z",
+   "refs": [
+    {
+     "title": "Iraq Says Progress Made at Prime Minister’s Crisis Talks with Kataib Hezbollah",
+     "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNVWtaSWdHQUFYVnFvaVBoSDhSTTFLeU94YWthSVlDTkZ3cXQwMzRaUHk1WS12U2x0TkxMNWxtVUJtXy1EMzlFazktRmU5OXBTaXBIYjRsc0p4akJ2WWtQbW1FOEcwaXZFRzIyVXllZmVxTmsxQW9VTjItdmt2SHZmc09ERmtmcVR0Z3J5Z1JZcE1NVC1VTmpRdVl5SGswU1ZmYkd4NVlSWElXLWJPYVh5WFozQkoyNFRqbE5EX19YdU8yZw?oc=5",
+     "publisher": "Asharq Al-Awsat (via Google News)",
+     "publishedAt": "2026-12-30T17:16:21Z",
+     "grade": "B3"
+    },
+    {
+     "title": "Iraq: Deal to Integrate Kataib Hezbollah in Exchange for Guarantees for Its Leadership",
+     "url": "https://english.aawsat.com/node/5358507",
+     "publisher": "Asharq Al-Awsat",
+     "publishedAt": "2026-12-30T13:38:05Z",
      "grade": "B3"
     }
    ]
@@ -223,10 +244,30 @@
      "grade": "B3"
     },
     {
-     "title": "IDF says it struck bus carrying Hezbollah weapons in north Lebanon's Tripoli",
-     "url": "https://www.haaretz.com/middle-east-news/lebanonnews/2026-12-30/ty-article/.premium/idf-says-it-struck-bus-carrying-hezbollah-weapons-in-north-lebanons-tripoli/000001a2-c76d-daf2-affe-d7ed7ba30000",
-     "publisher": "Haaretz",
-     "publishedAt": "2026-12-30T14:58:00Z",
+     "title": "Israel says Hezbollah arms shipment hit in rare strike on Lebanon’s Tripoli",
+     "url": "https://www.al-monitor.com/originals/2026/12/israel-says-hezbollah-arms-shipment-hit-rare-strike-lebanons-tripoli",
+     "publisher": "Al-Monitor",
+     "publishedAt": "2026-12-30T16:07:40Z",
+     "grade": "B3"
+    }
+   ]
+  },
+  {
+   "id": "b2ed8b03",
+   "theatre": "sudan",
+   "topic": "Sudan prison deaths",
+   "status": "confirmed",
+   "firm": true,
+   "since": "2026-12-30T06:30:38Z",
+   "now": "By 29 December, at least 69 people had died in a week in an RSF-run prison in Sudan, a doctors’ group said, according to Al Jazeera.",
+   "before": "",
+   "changedAt": "2026-12-29T18:43:30Z",
+   "refs": [
+    {
+     "title": "At least 69 die in Sudan’s RSF-run prison in a week, doctors group says",
+     "url": "https://www.aljazeera.com/news/2026/12/29/at-least-69-die-in-sudans-rsf-run-prison-in-a-week-doctors-group-says?traffic_source=rss",
+     "publisher": "Al Jazeera English",
+     "publishedAt": "2026-12-29T18:43:30Z",
      "grade": "B3"
     }
    ]
@@ -279,26 +320,6 @@
    ]
   },
   {
-   "id": "fe0381b8",
-   "theatre": "redsea",
-   "topic": "Ras Isa tanker strikes",
-   "status": "confirmed",
-   "firm": true,
-   "since": "2026-12-27T23:16:52Z",
-   "now": "By 27 December, Saudi forces had hit four more tankers at Ras Isa, Yemen, Maritime Executive reported.",
-   "before": "",
-   "changedAt": "2026-12-27T20:35:00Z",
-   "refs": [
-    {
-     "title": "Saudi Forces Hit Four More Tankers at Ras Isa",
-     "url": "https://maritime-executive.com/article/saudi-forces-hit-four-more-tankers-at-ras-isa",
-     "publisher": "Maritime Executive",
-     "publishedAt": "2026-12-27T20:35:00Z",
-     "grade": "B3"
-    }
-   ]
-  },
-  {
    "id": "36ade0a7",
    "theatre": "hormuz",
    "topic": "Hormuz mine claim",
@@ -339,6 +360,73 @@
    ]
   },
   {
+   "id": "fe0381b8",
+   "theatre": "redsea",
+   "topic": "Ras Isa tanker strikes",
+   "status": "confirmed",
+   "firm": true,
+   "since": "2026-12-27T23:16:52Z",
+   "now": "By 27 December, Saudi forces had hit four more tankers at Ras Isa, Yemen, Maritime Executive reported.",
+   "before": "",
+   "changedAt": "2026-12-27T20:35:00Z",
+   "refs": [
+    {
+     "title": "Saudi Forces Hit Four More Tankers at Ras Isa",
+     "url": "https://maritime-executive.com/article/saudi-forces-hit-four-more-tankers-at-ras-isa",
+     "publisher": "Maritime Executive",
+     "publishedAt": "2026-12-27T20:35:00Z",
+     "grade": "B3"
+    }
+   ]
+  },
+  {
+   "id": "38b065e1",
+   "theatre": "redsea",
+   "topic": "Second Jazan tanker",
+   "status": "confirmed",
+   "firm": true,
+   "since": "2026-12-31T01:30:40Z",
+   "now": "On 30 December, Maritime Executive reported that a second tanker had been hit at the port of Jazan, Saudi Arabia. It described the strike as Houthi.",
+   "before": "",
+   "changedAt": "2026-12-30T22:28:00Z",
+   "refs": [
+    {
+     "title": "Second Tanker Hit at Port of Jazan, Saudi Arabia",
+     "url": "https://maritime-executive.com/article/second-tanker-hit-at-port-of-jazan-saudi-arabia",
+     "publisher": "Maritime Executive",
+     "publishedAt": "2026-12-30T22:28:00Z",
+     "grade": "B3"
+    }
+   ]
+  },
+  {
+   "id": "9710356b",
+   "theatre": "gulf",
+   "topic": "Riyadh missile debris",
+   "status": "confirmed",
+   "firm": true,
+   "since": "2027-01-01T11:51:35Z",
+   "now": "By 26 December, debris from an intercepted Houthi missile had killed two women and injured 24 people in Riyadh, Saudi Arabia, EnterpriseAM KSA and Al-Monitor reported.",
+   "before": "",
+   "changedAt": "2026-12-26T22:00:00Z",
+   "refs": [
+    {
+     "title": "THIS MORNING: Two women killed, 24 injured by intercepted missile debris in Riyadh",
+     "url": "https://enterpriseam.com/ksa/2026/12/27/this-morning-two-women-killed-24-injured-by-intercepted-missile-debris-in-riyadh/",
+     "publisher": "EnterpriseAM KSA",
+     "publishedAt": "2026-12-26T22:00:00Z",
+     "grade": "B3"
+    },
+    {
+     "title": "Houthi missile debris kills 2 in Saudi capital",
+     "url": "https://www.al-monitor.com/originals/2026/12/houthi-missile-debris-kills-2-saudi-capital",
+     "publisher": "Al-Monitor",
+     "publishedAt": "2026-12-26T20:30:23Z",
+     "grade": "B3"
+    }
+   ]
+  },
+  {
    "id": "4848ae09",
    "theatre": "hormuz",
    "topic": "Missing Indian sailors",
@@ -359,21 +447,48 @@
    ]
   },
   {
-   "id": "38b065e1",
-   "theatre": "redsea",
-   "topic": "Second Jazan tanker",
+   "id": "cb18fa50",
+   "theatre": "lebanon",
+   "topic": "New Year protest injuries",
    "status": "confirmed",
    "firm": true,
-   "since": "2026-12-31T01:30:40Z",
-   "now": "On 30 December, Maritime Executive reported that a second tanker had been hit at the port of Jazan, Saudi Arabia.",
+   "since": "2027-01-02T00:30:35Z",
+   "now": "In Lebanon, 24 security personnel were wounded in New Year’s Eve protests, authorities said, according to Haaretz on 1 January.",
    "before": "",
-   "changedAt": "2026-12-30T22:28:00Z",
+   "changedAt": "2027-01-01T19:04:41Z",
    "refs": [
     {
-     "title": "Second Tanker Hit at Port of Jazan, Saudi Arabia",
-     "url": "https://maritime-executive.com/article/second-tanker-hit-at-port-of-jazan-saudi-arabia",
-     "publisher": "Maritime Executive",
-     "publishedAt": "2026-12-30T22:28:00Z",
+     "title": "Lebanon says 24 security personnel were wounded in New Year's Eve protests",
+     "url": "https://www.haaretz.com/middle-east-news/lebanonnews/2027-01-01/ty-article/lebanon-says-24-security-personnel-were-wounded-in-new-years-eve-protests/000001a2-d1eb-d304-a5e7-f9efd84e0000",
+     "publisher": "Haaretz",
+     "publishedAt": "2027-01-01T19:04:41Z",
+     "grade": "B3"
+    }
+   ]
+  },
+  {
+   "id": "fa69e7df",
+   "theatre": "libya",
+   "topic": "Libya unity talks",
+   "status": "confirmed",
+   "firm": true,
+   "since": "2026-12-31T21:30:34Z",
+   "now": "On 29 December, Al Jazeera reported that Libya’s unity talks were faltering as rival leaders manoeuvred for power.",
+   "before": "On 27 December, Boulos said an agreement to unify Libya’s institutions was within reach, Asharq Al-Awsat reported.",
+   "changedAt": "2026-12-29T16:15:34Z",
+   "refs": [
+    {
+     "title": "Rival leaders manoeuvre for power as Libya unity talks falter",
+     "url": "https://www.aljazeera.com/news-analysis/2026/12/29/rival-leaders-manoeuvre-for-power-as-libya-unity-talks-falter?traffic_source=rss",
+     "publisher": "Al Jazeera English",
+     "publishedAt": "2026-12-29T16:15:34Z",
+     "grade": "B3"
+    },
+    {
+     "title": "Boulos to Asharq Al-Awsat: Agreement to Unify Libya’s Institutions ‘Within Reach’",
+     "url": "https://english.aawsat.com/node/5357475",
+     "publisher": "Asharq Al-Awsat",
+     "publishedAt": "2026-12-27T18:27:58Z",
      "grade": "B3"
     }
    ]
@@ -417,121 +532,27 @@
      "grade": "A1"
     }
    ]
-  },
-  {
-   "id": "3f4de18a",
-   "theatre": "iran",
-   "topic": "Scientist assassination accusation",
-   "status": "claimed",
-   "firm": true,
-   "since": "2026-12-30T17:30:41Z",
-   "now": "By 30 December, Iranian state media had accused Israel of assassinating a scientist near Tehran, Asharq Al-Awsat reported.",
-   "before": "",
-   "changedAt": "2026-12-30T16:46:06Z",
-   "refs": [
-    {
-     "title": "Israel Behind Assassination of Scientist Near Tehran, Says Iran State Media",
-     "url": "https://english.aawsat.com/node/5358576",
-     "publisher": "Asharq Al-Awsat",
-     "publishedAt": "2026-12-30T16:46:06Z",
-     "grade": "B3"
-    }
-   ]
-  },
-  {
-   "id": "9710356b",
-   "theatre": "gulf",
-   "topic": "Riyadh missile debris",
-   "status": "confirmed",
-   "firm": true,
-   "since": "2027-01-01T11:51:35Z",
-   "now": "By 26 December, debris from an intercepted missile had killed two women and injured 24 people in Riyadh, Saudi Arabia, EnterpriseAM KSA reported. Al-Monitor identified it as a Houthi missile.",
-   "before": "",
-   "changedAt": "2026-12-26T22:00:00Z",
-   "refs": [
-    {
-     "title": "THIS MORNING: Two women killed, 24 injured by intercepted missile debris in Riyadh",
-     "url": "https://enterpriseam.com/ksa/2026/12/27/this-morning-two-women-killed-24-injured-by-intercepted-missile-debris-in-riyadh/",
-     "publisher": "EnterpriseAM KSA",
-     "publishedAt": "2026-12-26T22:00:00Z",
-     "grade": "B3"
-    },
-    {
-     "title": "Houthi missile debris kills 2 in Saudi capital",
-     "url": "https://www.al-monitor.com/originals/2026/12/houthi-missile-debris-kills-2-saudi-capital",
-     "publisher": "Al-Monitor",
-     "publishedAt": "2026-12-26T20:30:23Z",
-     "grade": "B3"
-    }
-   ]
-  },
-  {
-   "id": "966bc142",
-   "theatre": "libya",
-   "topic": "Eastern Libya commander",
-   "status": "confirmed",
-   "firm": true,
-   "since": "2027-01-01T09:30:35Z",
-   "now": "By 29 December, Saddam Haftar had taken the oath as eastern Libya’s new military commander, Al Jazeera reported.",
-   "before": "",
-   "changedAt": "2026-12-29T01:57:06Z",
-   "refs": [
-    {
-     "title": "Eastern Libya’s new military commander Saddam Haftar takes oath",
-     "url": "https://www.aljazeera.com/video/newsfeed/2026/12/29/eastern-libyas-new-military-commander-saddam-haftar-takes-oath?traffic_source=rss",
-     "publisher": "Al Jazeera English",
-     "publishedAt": "2026-12-29T01:57:06Z",
-     "grade": "B3"
-    }
-   ]
-  },
-  {
-   "id": "fa69e7df",
-   "theatre": "libya",
-   "topic": "Libya unity talks",
-   "status": "confirmed",
-   "firm": true,
-   "since": "2026-12-31T21:30:34Z",
-   "now": "By 29 December, Libya’s unity talks were faltering as rival leaders manoeuvred for power, Al Jazeera reported.",
-   "before": "On 27 December, Boulos told Asharq Al-Awsat that an agreement to unify Libya’s institutions was ‘within reach’.",
-   "changedAt": "2026-12-29T16:15:34Z",
-   "refs": [
-    {
-     "title": "Rival leaders manoeuvre for power as Libya unity talks falter",
-     "url": "https://www.aljazeera.com/news-analysis/2026/12/29/rival-leaders-manoeuvre-for-power-as-libya-unity-talks-falter?traffic_source=rss",
-     "publisher": "Al Jazeera English",
-     "publishedAt": "2026-12-29T16:15:34Z",
-     "grade": "B3"
-    },
-    {
-     "title": "Boulos to Asharq Al-Awsat: Agreement to Unify Libya’s Institutions ‘Within Reach’",
-     "url": "https://english.aawsat.com/node/5357475",
-     "publisher": "Asharq Al-Awsat",
-     "publishedAt": "2026-12-27T18:27:58Z",
-     "grade": "B3"
-    }
-   ]
-  },
-  {
-   "id": "47db8164",
-   "theatre": "sudan",
-   "topic": "South Sudan clinics suspended",
-   "status": "confirmed",
-   "firm": true,
-   "since": "2027-01-01T16:30:36Z",
-   "now": "By 29 December, MSF had suspended clinics in South Sudan after attacks on staff, Al Jazeera reported.",
-   "before": "",
-   "changedAt": "2026-12-29T20:01:23Z",
-   "refs": [
-    {
-     "title": "MSF suspends South Sudan clinics after staff attacks",
-     "url": "https://www.aljazeera.com/news/2026/12/29/msf-suspends-south-sudan-clinics-after-staff-attacks?traffic_source=rss",
-     "publisher": "Al Jazeera English",
-     "publishedAt": "2026-12-29T20:01:23Z",
-     "grade": "B3"
-    }
-   ]
   }
  ],
- "conflicts": []
+ "conflicts": [
+  {
+   "where": "theatre:levant",
+   "key": "line",
+   "textAt": "2027-01-01T20:47:19Z",
+   "quote": "killed 18 Palestinians in Gaza",
+   "kind": "detail",
+   "fact": "0c143f0e",
+   "now": "By 1 January, medics and witnesses said Israeli attacks had killed 20 Palestinians in Gaza, the BBC reported. It said attacks had been near daily since Gadi Eisenkot became Israeli prime minister.",
+   "since": "2027-01-02T00:30:35Z",
+   "changedAt": "2027-01-01T22:20:53Z",
+   "refs": [
+    {
+     "title": "Israeli attacks kill 20 Palestinians in Gaza, medics and witnesses say",
+     "url": "https://www.bbc.co.uk/news/articles/cmzxx0gyj8k0o",
+     "publisher": "BBC News"
+    }
+   ],
+   "at": "2027-01-02T00:30:35Z"
+  }
+ ]
 }
