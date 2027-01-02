@@ -1,70 +1,74 @@
 {
  "version": 1,
- "generatedAt": "2027-01-02T02:31:43Z",
- "expiresAt": "2027-01-02T05:31:43Z",
+ "generatedAt": "2027-01-02T04:30:36Z",
+ "expiresAt": "2027-01-02T07:30:36Z",
  "model": "openai/gpt-6-luna",
  "cards": {
   "watch": {
-   "headline": "Iran strikes and reported attacks in Iraq raise spillover risk",
+   "headline": "Lebanon weighs joining as Iran conflict widens",
    "what": {
-    "text": "The Guardian reported US-Israeli airstrikes on Iran; Reuters said Iraq’s Popular Mobilisation Forces reported people killed in attacks on its sites.",
+    "text": "Bloomberg reported US-Israeli attacks on Iran; The Jerusalem Post reported southern Lebanon residents were evacuating as Hezbollah weighed joining the attacks.",
     "refs": [
      0,
-     1
+     2
     ]
    },
    "why": {
-    "text": "If attacks on Iranian targets and Iraqi PMF sites continue, security spillover could widen and put pressure on Baghdad to limit escalation.",
+    "text": "If Hezbollah enters the fighting, the conflict could widen into Lebanon and deepen civilian displacement.",
     "refs": [
-     0,
+     2,
      1
     ]
    },
    "watch": {
-    "text": "Further PMF updates on casualties or affected sites, and any Iraqi government response, would test whether the reported spillover is continuing.",
+    "text": "A Hezbollah statement on joining, or further reported launches toward central Israel, would test whether escalation is widening.",
     "refs": [
-     1,
-     0
+     2,
+     1
     ]
    }
   },
   "markets": {
-   "headline": "Hormuz activity puts shipping risk in focus",
+   "headline": "Hormuz military activity raises shipping-disruption risk",
    "what": {
-    "text": "As US-Israeli strikes on Iran were reported, UKMTO said it was aware of significant military activity in the Strait of Hormuz.",
+    "text": "UKMTO said it was aware of significant military activity in the Strait of Hormuz.",
     "refs": [
-     2,
-     0
+     3
     ]
    },
    "why": {
-    "text": "If UKMTO continues to flag activity as strikes persist, vessel operators may take a more cautious approach to Strait transits, potentially disrupting shipping.",
+    "text": "If activity persists alongside the US-Israeli strikes on Iran reported by Bloomberg, operators may reassess passage, risking shipping delays.",
     "refs": [
-     2,
+     3,
      0
     ]
    },
    "watch": {
-    "text": "Further UKMTO advisories or incident notices for the Strait would test whether the warning develops into continuing reported disruption.",
+    "text": "Further UKMTO advisories or a reported vessel incident in the Strait would test whether the activity is disrupting passage.",
     "refs": [
-     2,
-     0
+     3
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://www.theguardian.com/world/2027/jan/01/iran-explosions-trump",
-   "title": "US and Israel launch airstrikes against Iran as Trump reignites conflict",
-   "publisher": "The Guardian",
-   "publishedAt": "2027-01-02T02:14:50Z"
+   "url": "https://www.bloomberg.com/news/audio/2027-01-02/us-and-israel-attack-iran-us-drops-moab-bomb-on-farsi-island",
+   "title": "US and Israel Attack Iran, US Drops MOAB Bomb on Farsi Island",
+   "publisher": "Bloomberg",
+   "publishedAt": "2027-01-02T04:05:54Z"
   },
   {
-   "url": "https://www.al-monitor.com/originals/2027/01/people-have-been-killed-attacks-iraq-popular-mobilisation-forces-it-says",
-   "title": "People have been killed in attacks on Iraq Popular Mobilisation Forces, it says",
-   "publisher": "Al-Monitor",
-   "publishedAt": "2027-01-02T01:46:29Z"
+   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE52TnJWZWYwazJoQnpqbFpDWGo4U0V5R0k1WGF4Vno4UmVRMHVpbG8yQk5WdFpxeTJnT29HMnJrQlpQSmtCRlhqdE1lQXBtWjVadjN6Zw?oc=5",
+   "title": "Additional Launches Detected Toward Central Israel",
+   "publisher": "Ynetnews (via Google News)",
+   "publishedAt": "2027-01-02T03:19:35Z"
+  },
+  {
+   "url": "https://www.jpost.com/middle-east/article-920082",
+   "title": "Southern Lebanon residents begin evacuating as Hezbollah weighs joining Iran attacks",
+   "publisher": "The Jerusalem Post",
+   "publishedAt": "2027-01-02T02:31:46Z"
   },
   {
    "url": "https://www.ukmto.org/recent-incidents?incident=b683e241-7df9-48dc-8d10-22d5a88b2b05",
