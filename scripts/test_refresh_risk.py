@@ -1027,3 +1027,58 @@ def test_channel_hold_does_not_withdraw_unrelated_legacy_channel_on_recovery():
     assert prof["exposureEvidence"]["redsea"]["status"] == "withdrawn"
     assert prof["exposureEvidence"]["hormuz"]["status"] == "carried"
     assert prof["exposure"]["hormuz"] == "medium — old"
+
+
+def live_page(**change):
+    """A review that cites a live blog, and the reports now: the blog with a new headline and time."""
+    read = dict(title="Live: first strikes", url="https://example.com/live", publisher="Reuters", origin="Reuters",
+                publishedAt=risk.iso(NOW - timedelta(hours=2)), grade="B2", label="")
+    now = read | dict(title="Live: 9 more strikes", publishedAt=risk.iso(NOW), note="Nine dead") | change
+    return read, {now["url"]: now}
+
+
+def test_an_updated_live_page_is_cited_as_it_was_reviewed():
+    read, current = live_page()
+    made = NOW - timedelta(hours=1)
+    assert risk.scenario_refs([read], made, []) is None
+    assert risk.scenario_refs([read], made, [], current) == [read | dict(note="")]
+
+
+def test_a_changed_or_missing_page_is_still_rejected():
+    from fetch_feeds import Holds, moderation_url
+    read, current = live_page()
+    made = NOW - timedelta(hours=1)
+    assert risk.scenario_refs([read], made, [], {}) is None
+    for change in (dict(publisher="AP"), dict(publishedAt=risk.iso(NOW - timedelta(hours=3))),
+                   dict(publishedAt=read["publishedAt"]), dict(grade="C3"), dict(label="state"), dict(origin="AP")):
+        assert risk.scenario_refs([read], made, [], live_page(**change)[1]) is None, change
+    feed = dict(items=[dict(current[read["url"]], source="Reuters", t=risk.iso(NOW))])
+    assert read["url"] in risk.levels.current_reports(feed, {}, {}, set(), NOW)
+    held = Holds({moderation_url(read["url"])})
+    assert risk.scenario_refs([read], made, [], risk.levels.current_reports(feed, {}, {}, held, NOW)) is None
+
+
+def test_an_unchanged_report_cut_by_a_cap_is_still_cited():
+    read, current = live_page()
+    same = current[read["url"]] | dict(title=read["title"], publishedAt=read["publishedAt"])
+    assert risk.scenario_refs([read], NOW, [], {read["url"]: same})[0]["note"] == "Nine dead"
+
+
+def test_the_lookup_of_current_reports_has_no_cap():
+    items = [dict(title=f"Air strikes hit Iran site {n}", url=f"https://example.com/{n}", source="Reuters", grade="B2",
+                  publishedAt=risk.iso(NOW - timedelta(minutes=n))) for n in range(100)]
+    assert len(risk.levels.current_reports(dict(items=items), {}, {}, set(), NOW)) == 100
+
+
+def test_a_live_blog_update_does_not_drop_the_review_of_2_january(capsys):
+    read, current = live_page()
+    rows = [["iran", scenario_set(cases=[dict(id="base", prob=63), dict(id="esc", prob=34), dict(id="settle", prob=3)])]]
+    review = scenario_review()
+    result = review["sets"]["iran"]
+    result.update(published=dict(base=63, esc=34, settle=3), proposed=dict(base=50, esc=48, settle=2),
+                  cases=dict(base=dict(refs=[read]), esc=dict(refs=[read]), settle=dict(refs=[read])), signposts=[], state={})
+    with pytest.raises(risk.DraftError):
+        risk.scenarios(rows, review, NOW, {})
+    assert "::warning::iran: scenario review not published, a cited report is no longer in the feed: Reuters, Live: first strikes" in capsys.readouterr().out
+    out = risk.scenarios(rows, review, NOW, {}, current)
+    assert [c["prob"] for c in out[0][1]["cases"]] == [50, 48, 2]

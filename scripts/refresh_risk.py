@@ -1584,8 +1584,14 @@ def scenario_moves(cases, before, after):
     return "; ".join(moved + kept) + "."
 
 
-def scenario_refs(refs, made, pool):
-    """Validate citations at publication. Older reviews omit the tracker label and reporting origin."""
+def is_tracker(ref):
+    return (ref.get("label") == "estimate" or ref["publisher"] in ("IMF PortWatch", "hormuz.data-tracking.net")
+            or urlsplit(ref["url"]).hostname in ("portwatch.imf.org", "hormuz.data-tracking.net"))
+
+
+def scenario_refs(refs, made, pool, current=None):
+    """Validate citations at publication. Older reviews omit the tracker label and reporting origin. `current` is
+    {link: report}: a live page keeps its link but changes its headline and time, and stands as it was reviewed."""
     if not isinstance(refs, list):
         return None
     checked, seen = [], set()
@@ -1598,12 +1604,18 @@ def scenario_refs(refs, made, pool):
             return None
         if pool is not None:
             found = next((r for r in pool if all(ref[k] == r[k] for k in ("title", "url", "publisher", "publishedAt"))), None)
+            if not found and current is not None and not is_tracker(ref):
+                row, read = current.get(link), parse_time(ref["publishedAt"])
+                if row and all(ref[k] == row[k] for k in ("title", "url", "publisher", "publishedAt")):
+                    found = row   # unchanged, and only cut from the pool by a cap
+                elif row and read and row["publisher"] == ref["publisher"] and parse_time(row["publishedAt"]) > read:
+                    # Nothing from the later version is borrowed but its grading, which must not have changed.
+                    found = {**ref, **{k: row[k] for k in ("grade", "label", "origin")}, "note": ""}
             if not found or any(ref[k] != found.get(k) for k in ("grade", "label", "origin") if k in ref):
                 return None
             ref = found
         when = parse_time(ref["publishedAt"])
-        tracker = (ref.get("label") == "estimate" or ref["publisher"] in ("IMF PortWatch", "hormuz.data-tracking.net")
-                   or urlsplit(ref["url"]).hostname in ("portwatch.imf.org", "hormuz.data-tracking.net"))
+        tracker = is_tracker(ref)
         if not when or when > made or made - when > (timedelta(days=14) if tracker else levels.EVIDENCE_WINDOW):
             return None
         # A tracker can publish several distinct readings on a common page.
@@ -1616,7 +1628,19 @@ def scenario_refs(refs, made, pool):
     return checked
 
 
-def valid_scenario_changes(before, result, made, pool):
+def lost_citation(result, made, pool, current=None):
+    """Why a set's citations fail, naming the first report at fault."""
+    for case in (result.get("cases") or {}).values():
+        refs = case.get("refs", []) if isinstance(case, dict) else []
+        for ref in refs if isinstance(refs, list) else []:
+            if scenario_refs([ref], made, pool, current) is None:
+                gone = scenario_refs([ref], made, None) is not None
+                name = tidy(f"{ref.get('publisher')}, {ref.get('title')}", 200) if isinstance(ref, dict) else "unreadable"
+                return ("a cited report is no longer in the feed: " if gone else "a citation fails its checks: ") + name
+    return "the odds, notes or evidence break the rules"
+
+
+def valid_scenario_changes(before, result, made, pool, current=None):
     """Recheck the review's probability and evidence rules before mutating the published set."""
     after, notes = result["proposed"], result.get("cases")
     if (result.get("reasons") or result.get("published") != before or set(after) != set(before)
@@ -1632,7 +1656,7 @@ def valid_scenario_changes(before, result, made, pool):
         if "prob" in case and (type(case["prob"]) is not int or case["prob"] != after[cid]):
             return False
         delta = abs(after[cid] - old)
-        refs = scenario_refs(case.get("refs", []), made, pool)
+        refs = scenario_refs(case.get("refs", []), made, pool, current)
         if refs is None or delta > MAX_STEP or (case.get("note") and (not refs or not levels.grounded(case["note"], refs))):
             return False
         if delta >= MATERIAL and not levels.evidence_ok(refs):
@@ -1642,7 +1666,7 @@ def valid_scenario_changes(before, result, made, pool):
     return True
 
 
-def scenarios(rows, review, now, buckets=None):
+def scenarios(rows, review, now, buckets=None, current=None):
     """Publish the automated scenario review (data/scenario-shadow.json) onto the scenario sets.
 
     Pure: returns a new list of [id, set] rows. A set is updated only when the review is fresh, passed its
@@ -1666,16 +1690,21 @@ def scenarios(rows, review, now, buckets=None):
         assessed = parse_time(scen.get("assessedAt"))
         if assessed and made <= assessed:
             continue
-        if len(cases) != len(before) or not valid_scenario_changes(before, result, made, pool):
+        if len(cases) != len(before) or not valid_scenario_changes(before, result, made, pool, current):
+            why = ("it was made against other published odds" if result.get("published") != before
+                   else lost_citation(result, made, pool, current))
+            print(f"::warning::{key}: scenario review not published, {why}")
             continue
         notes = result.get("cases") or {}
         try:
             rules = resolution_rules(scen, dict(rows))
-        except DraftError:
+        except DraftError as error:
+            print(f"::warning::{key}: scenario review not published, {error}")
             continue
         if scen.get("resolution"):
             # Older unbound reviews must not change a dated contract, even with matching prior odds.
             if result.get("rules") != rules or day >= (rules.get("date") or "") or scen["resolution"].get("outcome"):
+                print(f"::warning::{key}: scenario review not published, its resolution rules do not match or the question has closed")
                 continue
             if "condition" in rules:
                 scen["resolution"]["condition"] = rules["condition"]
@@ -1714,7 +1743,7 @@ def scenarios(rows, review, now, buckets=None):
             last = parse_time((sign.get("statusEvidence") or {}).get("reviewedAt"))
             if last and last >= made:
                 continue
-            refs = scenario_refs(post.get("refs"), made, pool)
+            refs = scenario_refs(post.get("refs"), made, pool, current)
             if not refs or len(refs) > 3 or not levels.evidence_ok(refs):
                 continue
             # The sign's original link supports its wording. A later assessment can cite other reports.
@@ -1736,7 +1765,7 @@ def scenarios(rows, review, now, buckets=None):
         scen["history"] = [*[h for h in scen.get("history") or [] if h.get("d") != day][-119:],
                            {"d": day, "p": dict(after)}]
         state = result.get("state") if isinstance(result.get("state"), dict) else {}
-        state_refs = scenario_refs(state.get("refs"), made, pool)
+        state_refs = scenario_refs(state.get("refs"), made, pool, current)
         if (isinstance(state.get("text"), str) and state["text"] and state_refs and len(state_refs) <= 3
                 and levels.evidence_ok(state_refs) and levels.grounded(state["text"], state_refs)):
             scen["currentState"] = state["text"]
@@ -1930,7 +1959,8 @@ def refresh(data, models, now, holds):
                               ctx_due if methods.get(kind) == ANALYSIS_METHOD else None)
             else:
                 buckets = levels.gather_evidence(feed, archive, read("situation"), holds, made, shipping) if made else {}
-                new = scenarios(doc["cols"].get("scenarios") or [], shadow, now, buckets)
+                current = levels.current_reports(feed, archive, read("situation"), holds, now) if made else {}
+                new = scenarios(doc["cols"].get("scenarios") or [], shadow, now, buckets, current)
         except DraftError as error:
             if kind == "scenarios":
                 # The review runs every six hours; until a usable one exists the prior odds stand.
