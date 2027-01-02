@@ -1,43 +1,288 @@
 {
- "generated": "2027-01-02T12:01:11Z",
+ "generated": "2027-01-02T12:16:07Z",
  "alerts": [
   {
-   "key": "134cc759ba",
-   "eventId": "134cc759ba",
-   "title": "US and Israel launch strikes against Iran as Middle East war reignites",
+   "key": "8961d832ef",
+   "eventId": "8961d832ef",
+   "title": "Pezeshkian condoles martyrdom of Ali Bagheri Kani in US-Israeli attacks",
+   "theatre": "iran",
+   "tag": "Politics",
+   "countries": [
+    "IL",
+    "IR",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "reactions": 1,
+    "sourceScope": "State media only",
+    "contestChecked": true,
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2027-01-02T10:52:49Z",
+   "updated": "2027-01-02T12:13:14Z",
+   "url": "https://en.irna.ir/news/86366414/Pezeshkian-condoles-martyrdom-of-Ali-Bagheri-Kani-in-US-Israeli"
+  },
+  {
+   "key": "f96890b09a",
+   "eventId": "f96890b09a",
+   "title": "Israel and the United States launched joint strikes against Iran",
    "theatre": "iran",
    "tag": "Conflict",
    "countries": [
-    "IR",
     "IL",
+    "IR",
+    "US",
+    "FR"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 4,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "France 24",
+     "The Guardian"
+    ],
+    "outlets": 4,
+    "origins": 1,
+    "independentCount": 4,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 4 newsrooms"
+   },
+   "phase": "developing",
+   "reason": "severity",
+   "label": "",
+   "first": "2027-01-02T10:59:19Z",
+   "updated": "2027-01-02T12:11:24Z",
+   "url": "https://www.france24.com/en/israel-and-the-united-states-launched-joint-strikes-against-iran"
+  },
+  {
+   "key": "3ed86a922a",
+   "eventId": "3ed86a922a",
+   "title": "Middle East war reignites with major US, Israeli strikes, Iran retaliation",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "IR",
     "US",
     "AE",
-    "IN",
-    "LB"
+    "IN"
    ],
    "severity": 3,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 15,
+    "newsrooms": 6,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Financial Times",
-     "France 24"
+     "France 24",
+     "Financial Times"
     ],
-    "outlets": 18,
-    "origins": 2,
-    "independentCount": 15,
+    "outlets": 6,
+    "origins": 0,
+    "independentCount": 6,
     "provenance": true,
     "contestChecked": true,
-    "label": "Corroborated by 15 newsrooms"
+    "label": "Corroborated by 6 newsrooms"
    },
    "phase": "sustained",
    "reason": "material",
    "label": "GCC security",
-   "first": "2027-01-02T07:41:22Z",
-   "updated": "2027-01-02T12:05:05Z",
-   "url": "https://www.ft.com/content/374f9b50-d1ec-422e-ad4b-47c06352010b"
+   "first": "2027-01-02T08:02:02Z",
+   "updated": "2027-01-02T12:10:25Z",
+   "url": "https://www.france24.com/en/middle-east-war-reignites-with-major-us-israeli-strikes-iran-retaliation"
+  },
+  {
+   "key": "93c84a3838",
+   "eventId": "93c84a3838",
+   "title": "Iran escalates Gulf attacks, targets US bases",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "KW",
+    "SA",
+    "US"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Shafaq News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2027-01-02T12:09:15Z",
+   "updated": "2027-01-02T12:09:15Z",
+   "url": "https://shafaq.com/en/Middle-East/Iran-escalates-Gulf-attacks-targets-US-bases"
+  },
+  {
+   "key": "5f489fd89c",
+   "eventId": "5f489fd89c",
+   "title": "World reacts to renewed US-Israeli attacks on Iran",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "IR",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Al Jazeera English",
+     "The New Arab"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 2 newsrooms"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2027-01-02T11:19:59Z",
+   "updated": "2027-01-02T12:05:36Z",
+   "url": "https://www.aljazeera.com/news/2027/1/2/world-reacts-to-renewed-us-israeli-attacks-on-iran?traffic_source=rss"
+  },
+  {
+   "key": "dacc162718",
+   "eventId": "dacc162718",
+   "title": "Kataib Hezbollah Says It Has Not Yet Decided to Join the Fighting",
+   "theatre": "iraq",
+   "tag": "Politics",
+   "countries": [
+    "IQ",
+    "IR"
+   ],
+   "severity": 1,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Kurdistan24",
+     "Shafaq News"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "speaker": "Kataib Hezbollah",
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to Kataib Hezbollah, not independently confirmed"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2027-01-02T11:23:39Z",
+   "updated": "2027-01-02T12:05:03Z",
+   "url": "https://www.kurdistan24.net/en/story/964515/kataib-hezbollah-says-it-has-not-yet-decided-to-join-the-fighting"
+  },
+  {
+   "key": "28b6171308",
+   "eventId": "28b6171308",
+   "title": "At least 28 killed in wave of deadly attacks on Iraq",
+   "theatre": "iraq",
+   "tag": "Conflict",
+   "countries": [
+    "IQ",
+    "IL",
+    "IR",
+    "US"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 6,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The National",
+     "Shafaq News"
+    ],
+    "outlets": 6,
+    "origins": 0,
+    "independentCount": 6,
+    "provenance": true,
+    "reactions": 1,
+    "contestChecked": true,
+    "label": "Corroborated by 6 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2027-01-02T08:43:54Z",
+   "updated": "2027-01-02T12:02:02Z",
+   "url": "https://www.thenationalnews.com/news/mena/2027/01/02/iraq-hit-by-wave-of-deadly-attacks-as-iran-war-resumes/"
+  },
+  {
+   "key": "7cd51ecf19",
+   "eventId": "7cd51ecf19",
+   "title": "Democrat who treated wounded children in Gaza seeks answers on US weapons to Israel",
+   "theatre": "levant",
+   "tag": "Politics",
+   "countries": [
+    "IL",
+    "PS",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Guardian"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2027-01-02T12:00:48Z",
+   "updated": "2027-01-02T12:00:48Z",
+   "url": "https://www.theguardian.com/us-news/2027/jan/02/adam-hamawy-democrat-congress"
   },
   {
    "key": "7ff86e8e79",
@@ -76,6 +321,40 @@
    "url": "https://www.jpost.com/middle-east/article-920103"
   },
   {
+   "key": "e282d8655c",
+   "eventId": "e282d8655c",
+   "title": "Trump's new Iran strikes test Democrats' power to rein in his military ambitions",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Reuters",
+     "News of Bahrain"
+    ],
+    "outlets": 3,
+    "origins": 1,
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 2 newsrooms"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2027-01-02T11:04:59Z",
+   "updated": "2027-01-02T11:57:26Z",
+   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxObFhUTEhWVE04eXRKYjd6aUhfSkRyblNLUXZTYy05V0tfZ0k3U2lKMEhxYTBrZHplUm1iRmtILXViNFh1QUw2Zm5CaWs2UjhsQlczRHJlVnVibHY3aEdPMTlJaVptMWdtV3RDMzc1UExyUFJYMHFqcXBRLTdyY0M4cGhDZXZYa2hMS19YUE1mLTRvaWNDcmt4WVpUVW4ydmdGbkxzWTREaG5aOVprT0NHRDFPeDdLOVFDN3gwRkJaRGNrZ3c?oc=5"
+  },
+  {
    "key": "1c7271e1f6",
    "eventId": "1c7271e1f6",
    "title": "UKMTO #3 · Advisory · UKMTO VRA",
@@ -108,147 +387,40 @@
    "url": "https://www.ukmto.org/recent-incidents?incident=ac6f56e1-638a-4b60-a0e6-4cdda05cdfce"
   },
   {
-   "key": "e282d8655c",
-   "eventId": "e282d8655c",
-   "title": "Trump's new Iran strikes test Democrats' power to rein in his military ambitions",
+   "key": "1a81469f88",
+   "eventId": "4cdf524901",
+   "title": "Iran's Fordow nuclear facility attacked, no increase in radiation levels: UN watchdog",
    "theatre": "iran",
    "tag": "Conflict",
    "countries": [
     "IR",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters",
-     "News of Bahrain"
-    ],
-    "outlets": 3,
-    "origins": 1,
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 2 newsrooms"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2027-01-02T11:04:59Z",
-   "updated": "2027-01-02T11:53:29Z",
-   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxObFhUTEhWVE04eXRKYjd6aUhfSkRyblNLUXZTYy05V0tfZ0k3U2lKMEhxYTBrZHplUm1iRmtILXViNFh1QUw2Zm5CaWs2UjhsQlczRHJlVnVibHY3aEdPMTlJaVptMWdtV3RDMzc1UExyUFJYMHFqcXBRLTdyY0M4cGhDZXZYa2hMS19YUE1mLTRvaWNDcmt4WVpUVW4ydmdGbkxzWTREaG5aOVprT0NHRDFPeDdLOVFDN3gwRkJaRGNrZ3c?oc=5"
-  },
-  {
-   "key": "2ab3715544",
-   "eventId": "2ab3715544",
-   "title": "At least 97 people killed and hundreds wounded in joint US-Israel strikes on Iran, health ministry says – live",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
     "IL",
-    "IR",
-    "US"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Guardian",
-     "Associated Press"
-    ],
-    "outlets": 2,
-    "origins": 1,
-    "independentCount": 2,
-    "provenance": true,
-    "unverifiedFigures": [
-     "deaths"
-    ],
-    "contestChecked": true,
-    "label": "Reported incident · figures not corroborated"
-   },
-   "phase": "developing",
-   "reason": "severity",
-   "label": "",
-   "first": "2027-01-02T11:31:00Z",
-   "updated": "2027-01-02T11:52:18Z",
-   "url": "https://www.theguardian.com/world/live/2027/jan/01/explosions-iran-tehran-cities-us-israel-military-operations"
-  },
-  {
-   "key": "008275c30d",
-   "eventId": "e61e5d47c0",
-   "title": "IDF targets Iran’s Natanz uranium enrichment facility in renewed military offensive",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 3,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Jerusalem Post",
-     "Ynetnews"
-    ],
-    "outlets": 4,
-    "origins": 0,
-    "independentCount": 3,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 3 newsrooms"
-   },
-   "phase": "developing",
-   "reason": "severity",
-   "label": "",
-   "first": "2027-01-02T11:08:01Z",
-   "updated": "2027-01-02T11:52:00Z",
-   "url": "https://www.jpost.com/middle-east/iran-news/article-920108"
-  },
-  {
-   "key": "28b6171308",
-   "eventId": "28b6171308",
-   "title": "At least 28 killed in wave of deadly attacks on Iraq",
-   "theatre": "iraq",
-   "tag": "Conflict",
-   "countries": [
-    "IQ",
-    "IL",
-    "IR",
     "US"
    ],
    "severity": 4,
    "evidence": {
-    "status": "confirmed",
+    "status": "attributed",
     "newsrooms": 6,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "The National",
-     "Shafaq News"
+     "Khaleej Times",
+     "The Jerusalem Post"
     ],
-    "outlets": 6,
+    "outlets": 8,
     "origins": 0,
+    "speaker": "UN watchdog",
     "independentCount": 6,
     "provenance": true,
-    "reactions": 1,
     "contestChecked": true,
-    "label": "Corroborated by 6 newsrooms"
+    "label": "Attributed to UN watchdog, not independently confirmed"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2027-01-02T08:43:54Z",
-   "updated": "2027-01-02T11:51:44Z",
-   "url": "https://www.thenationalnews.com/news/mena/2027/01/02/iraq-hit-by-wave-of-deadly-attacks-as-iran-war-resumes/"
+   "first": "2027-01-02T08:33:00Z",
+   "updated": "2027-01-02T11:52:00Z",
+   "url": "https://www.khaleejtimes.com/world/mena/iran-us-israel-war-fordow-nuclear-facility-attacked"
   },
   {
    "key": "fd75657e9e",
@@ -283,38 +455,6 @@
    "first": "2027-01-02T11:49:04Z",
    "updated": "2027-01-02T11:49:04Z",
    "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1WZS0xSXRYS1JMemdVSF8xWE9SM3Jod0o5M3Vlb0xnRmZQNWZ4TUUxbmZnb2xFdUNHV2dqMXVobnJRZTltZGU0cS1SZU9CLVByOWxrVg?oc=5"
-  },
-  {
-   "key": "1331718003",
-   "eventId": "1331718003",
-   "title": "There is a high probability that Iranian Revolutionary Guard Commander-in-Chief Ahmad Vahidi was killed overnight, according to Israel's Channel 12.",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "IL"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "No independent reporting",
-    "contestChecked": true,
-    "label": "Unverified claim · No independent reporting"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2027-01-02T10:36:18Z",
-   "updated": "2027-01-02T11:49:00Z",
-   "url": "https://bsky.app/profile/spectatorindexen.bsky.social/post/3n64ngf3iv627"
   },
   {
    "key": "6e6314bc4f",
@@ -439,19 +579,20 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 9,
+    "newsrooms": 8,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Khaleej Times",
      "Asharq Al-Awsat"
     ],
-    "outlets": 11,
+    "outlets": 10,
     "origins": 1,
-    "independentCount": 9,
+    "independentCount": 8,
     "provenance": true,
+    "reactions": 1,
     "contestChecked": true,
-    "label": "Corroborated by 9 newsrooms"
+    "label": "Corroborated by 8 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
@@ -528,74 +669,106 @@
    "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxORE1QQ0NOcUw5M0ctdm9QZlVsb0JKVWlqMUQzOF9rdGVJNlZ0Q1J3b1kySWZ6WFpQbHFENXVXYVB3ZnA3VmxLYkQ4VFBCcFZ4RmVJLVhXSTF2Z0d0VWNsX2hUQzk2N2VBazhDcEtDbHhmN3hyanNtcVBQS01Hd200cTZmZ05MbzYxNlJoYkl5WXdqLV9TOHFycWN2bW0wUzBzRDdSbUFFTGNlaFlPa1N3NG5VOXJGOWViR3o0eV9aNGVlWHMzdU5KQS1tdWU?oc=5"
   },
   {
-   "key": "dacc162718",
-   "eventId": "dacc162718",
-   "title": "Kataib Hezbollah Says It Has Not Yet Decided to Join the Fighting",
-   "theatre": "iraq",
-   "tag": "Conflict",
-   "countries": [
-    "IQ"
-   ],
-   "severity": 1,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Kurdistan24",
-     "Shafaq News"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "speaker": "Kataib Hezbollah",
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to Kataib Hezbollah, not independently confirmed"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2027-01-02T11:23:39Z",
-   "updated": "2027-01-02T11:36:20Z",
-   "url": "https://www.kurdistan24.net/en/story/964515/kataib-hezbollah-says-it-has-not-yet-decided-to-join-the-fighting"
-  },
-  {
-   "key": "1a81469f88",
-   "eventId": "4cdf524901",
-   "title": "Iran's Fordow nuclear facility attacked, no increase in radiation levels: UN watchdog",
+   "key": "a8a1cf93a1",
+   "eventId": "7e8e4b0343",
+   "title": "Israel Launches New Wave of Strikes on Iran",
    "theatre": "iran",
    "tag": "Conflict",
    "countries": [
-    "IR",
-    "US",
-    "IL"
+    "IL",
+    "IR"
    ],
-   "severity": 4,
+   "severity": 3,
    "evidence": {
-    "status": "attributed",
-    "newsrooms": 4,
+    "status": "reported",
+    "newsrooms": 1,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Khaleej Times",
      "Yemen Online"
     ],
-    "outlets": 5,
+    "outlets": 1,
     "origins": 0,
-    "speaker": "UN watchdog",
-    "independentCount": 4,
+    "independentCount": 1,
     "provenance": true,
     "contestChecked": true,
-    "label": "Attributed to UN watchdog, not independently confirmed"
+    "label": "One eligible newsroom"
    },
-   "phase": "sustained",
-   "reason": "severity",
+   "phase": "breaking",
+   "reason": "breaking",
    "label": "",
-   "first": "2027-01-02T08:33:00Z",
-   "updated": "2027-01-02T11:27:37Z",
-   "url": "https://www.khaleejtimes.com/world/mena/iran-us-israel-war-fordow-nuclear-facility-attacked"
+   "first": "2027-01-02T11:34:19Z",
+   "updated": "2027-01-02T11:34:19Z",
+   "url": "https://yemenonline.info/middle-east/15140"
+  },
+  {
+   "key": "5bd696b953",
+   "eventId": "5bd696b953",
+   "title": "Two Iranian missiles intercepted over al-Hasakah and Qamishli",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "IR",
+    "SY",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Shafaq News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2027-01-02T11:30:54Z",
+   "updated": "2027-01-02T11:30:54Z",
+   "url": "https://shafaq.com/en/Syria/Two-Iranian-missiles-intercepted-over-al-Hasakah-and-Qamishli"
+  },
+  {
+   "key": "31318194fa",
+   "eventId": "31318194fa",
+   "title": "Source: Strike on house in al-Kadhimiya kills and wounds Iranians",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IQ",
+    "IR"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Shafaq News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "An unnamed source",
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2027-01-02T11:28:12Z",
+   "updated": "2027-01-02T11:28:12Z",
+   "url": "https://shafaq.com/en/Security/Source-Strike-on-house-in-al-Kadhimiya-kills-and-wounds-Iranians"
   },
   {
    "key": "bf3d126839",
@@ -661,40 +834,6 @@
    "first": "2027-01-02T11:21:10Z",
    "updated": "2027-01-02T11:21:10Z",
    "url": "https://libyareview.com/70702/noc-chairman-announces-libyas-highest-oil-production-level-since-2013/"
-  },
-  {
-   "key": "5f489fd89c",
-   "eventId": "5f489fd89c",
-   "title": "World reacts to renewed US-Israeli attacks on Iran",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "IR",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al Jazeera English"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2027-01-02T11:19:59Z",
-   "updated": "2027-01-02T11:19:59Z",
-   "url": "https://www.aljazeera.com/news/2027/1/2/world-reacts-to-renewed-us-israeli-attacks-on-iran?traffic_source=rss"
   },
   {
    "key": "610691fcfc",
@@ -766,40 +905,71 @@
    "url": "https://www.arabtimesonline.com/news/iran-threatens-to-widen-attacks-to-ports-and-undersea-internet-cables/"
   },
   {
-   "key": "6d34d1055a",
+   "key": "19873d7005",
    "eventId": "bf339ab68a",
    "title": "Bahrain Announces Interception of Iranian Aerial Attacks",
    "theatre": "iran",
    "tag": "Conflict",
    "countries": [
     "BH",
-    "IR",
-    "JO",
-    "SA"
+    "IR"
    ],
    "severity": 4,
    "evidence": {
     "status": "reported",
-    "newsrooms": 4,
+    "newsrooms": 2,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Yemen Online",
-     "Gulf Today"
+     "The Peninsula"
     ],
-    "outlets": 5,
+    "outlets": 3,
     "origins": 0,
-    "independentCount": 4,
+    "independentCount": 2,
     "provenance": true,
     "contestChecked": true,
-    "label": "Reported by 4 newsrooms · unconfirmed"
+    "label": "Reported by 2 newsrooms · unconfirmed"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2027-01-02T05:37:57Z",
+   "first": "2027-01-02T05:59:30Z",
    "updated": "2027-01-02T11:06:00Z",
    "url": "https://yemenonline.info/gulf-news/15135"
+  },
+  {
+   "key": "e6f312cbdb",
+   "eventId": "e6f312cbdb",
+   "title": "Iraq detects no radiation increase after Fordow strikes",
+   "theatre": "iraq",
+   "tag": "Conflict",
+   "countries": [
+    "IQ",
+    "IR"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Shafaq News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2027-01-02T11:05:45Z",
+   "updated": "2027-01-02T11:05:45Z",
+   "url": "https://shafaq.com/en/society/Iraq-detects-no-radiation-increase-after-Fordow-strikes"
   },
   {
    "key": "61b68e20a0",
@@ -868,178 +1038,6 @@
    "first": "2027-01-02T10:36:52Z",
    "updated": "2027-01-02T10:55:12Z",
    "url": "https://www.hurriyetdailynews.com/turkiye-denies-use-of-its-airspace-in-strikes-on-iran-231306"
-  },
-  {
-   "key": "e91cb6b8f9",
-   "eventId": "e91cb6b8f9",
-   "title": "Secretary of Supreme National Security Council say Iran has identified 'all the enemy’s weaknesses'",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Associated Press",
-     "Yemen Online"
-    ],
-    "outlets": 2,
-    "origins": 1,
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 2 newsrooms"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2027-01-02T10:04:32Z",
-   "updated": "2027-01-02T10:54:00Z",
-   "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxNSTRlcG1yOWdCc2dXSHhWN3J6VGJ6UEZrSmdQYUhNdzNaczdEYlhlcGdTdGxpcG8zMlRhWWdsWDRteXFuN2xsQ2NTajduQktPeVN4WHFBLTZIYklKa2ZOb0ZfRFI3S0pFZldVQ2FIQzJHcFI2eTJ5MmxYQVM1Y1EwMC1FOEpraXBoWUUyRlhnQVFYRDFvWGJmZ0xjRjY2V3BHLUgxZXd5VThWb2doN09icjVySUFudENVQWJiT2FtNksybWZBelJIQktaOW5rdldteGkxQ1FlcFRfRmQzQnZITk90Z0hCT1dIemc?oc=5"
-  },
-  {
-   "key": "f3c712afb0",
-   "eventId": "f3c712afb0",
-   "title": "Iran reportedly says Mojtaba Khamenei is alive, conflicting with Israeli assessment",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "IR"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Haaretz",
-     "Ynetnews"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "speaker": "Iran reportedly",
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Reported by 2 newsrooms · unconfirmed"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2027-01-02T10:05:51Z",
-   "updated": "2027-01-02T10:51:27Z",
-   "url": "https://www.haaretz.com/israel-news/israel-security/2027-01-02/ty-article/israel-assesses-irans-supreme-leader-mojtaba-khamenei-was-killed-in-strike/000001a2-d5d6-d607-a7ff-ffdfb3940000"
-  },
-  {
-   "key": "019e2ff28c",
-   "eventId": "019e2ff28c",
-   "title": "Iranian Army: US bases in Kuwait, Saudi Arabia struck with drones",
-   "theatre": "gulf",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "KW",
-    "SA",
-    "US"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "Iranian Army",
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "State media only",
-    "contestChecked": true,
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "breaking",
-   "reason": "severity",
-   "label": "",
-   "first": "2027-01-02T10:50:46Z",
-   "updated": "2027-01-02T10:50:46Z",
-   "url": "https://en.irna.ir/news/86366246/Iranian-Army-US-bases-in-Kuwait-Saudi-Arabia-struck-with-drones"
-  },
-  {
-   "key": "4f1c23a04e",
-   "eventId": "a7ab5cff6e",
-   "title": "UAE condemns 'unprovoked Iranian agression' after missile debris kills one",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "AE",
-    "IR",
-    "IN",
-    "US"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 6,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "France 24",
-     "Asharq Al-Awsat"
-    ],
-    "outlets": 6,
-    "origins": 0,
-    "independentCount": 6,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 6 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2027-01-02T05:57:30Z",
-   "updated": "2027-01-02T10:49:40Z",
-   "url": "https://www.france24.com/en/uae-condemns-unprovoked-iranian-agression-after-missile-debris-kills-one"
-  },
-  {
-   "key": "4a84ed2ac0",
-   "eventId": "4a84ed2ac0",
-   "title": "US Drops Its Biggest Non-Nuclear Bomb in Escalating Iran War",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Bloomberg"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2027-01-02T10:48:30Z",
-   "updated": "2027-01-02T10:48:30Z",
-   "url": "https://www.bloomberg.com/news/articles/2027-01-02/us-drops-its-biggest-non-nuclear-bomb-in-escalating-iran-war"
   }
  ]
 }
