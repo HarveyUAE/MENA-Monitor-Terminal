@@ -372,8 +372,14 @@ def evidence_rows(feed, archive, situation, holds, now):
 
 
 def current_reports(feed, archive, situation, holds, now):
-    """{link: report} with no cap, to find a cited page that has been updated since it was read."""
-    return {clean["url"]: clean for clean, _, _ in evidence_rows(feed, archive, situation, holds, now)}
+    """{link: report} with no cap, to find a cited page that has been updated since it was read. `theatres` are the
+    buckets gather_evidence would put it in."""
+    out = {}
+    for clean, row, _ in evidence_rows(feed, archive, situation, holds, now):
+        home, matched = theatres_of({**clean, "theatre": row["theatre"], "off": row["off"]})
+        grave = severity({**clean, "severity": row.get("severity")}, home) >= 2
+        out[clean["url"]] = {**clean, "theatres": sorted(k for k in matched if k == home or grave)}
+    return out
 
 
 def gather_evidence(feed, archive, situation, holds, now, shipping=None, states=False):

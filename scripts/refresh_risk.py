@@ -12,15 +12,18 @@ from urllib.parse import urlsplit
 import escalation
 import facts
 import financial_records as finance
-from news_index import direct_official
+from news_index import CORRECTION, direct_official
 import theatre_levels as levels
 from ai_drafts import DraftError, Models, NoReply, extract_json, iso, now_utc, parse_time, tidy
 from atomic_io import write_json
 from digest_quality import digest_eligible
 from fetch_feeds import (contested_urls, load_gazetteer, mentions_held, held_news_urls, moderation_url, news_url_allowed,
-                         alarm_level, severity_of, sports_feature, tag_geo)
-from scenario_shadow import (ESCALATION_STEP, MATERIAL, MAX_STEP, evidence_for, large_move_ok, resolution_rules, review_ref,
-                             signpost_direction)
+                         alarm_level, severity_of, sports_feature, tag_geo,
+                         LIVE_COVERAGE_PATH, LIVE_PAGE_TITLE, event_tokens)
+from scenario_shadow import (DEFAULT_THEATRES, ESCALATION_STEP, MATERIAL, MAX_STEP, SET_THEATRES, evidence_for, large_move_ok,
+                             resolution_rules, review_ref, signpost_direction)
+from claims import NEGATED, contradicts
+from digest_quality import LIVE as LIVE_TITLE
 from theatre_merge import retire
 from sync_desk import (PROFILE_WITHDRAWN, PUBLISHED_WEIGHTS, SCORE_COUNTRIES, _parse_ts,
                        apply_profile_holds, clear_profile_analysis, record_level_history, stamp_level_changes)
@@ -1605,6 +1608,34 @@ def is_tracker(ref):
             or urlsplit(ref["url"]).hostname in ("portwatch.imf.org", "hormuz.data-tracking.net"))
 
 
+SAME_WORDS = 0.6     # of the reviewed headline's content words, for a retitled page that is not a live one
+NOBODY = re.compile(r"\b(?:nobody|no ?one|none)\b", re.I)
+
+
+def in_set(current, key):
+    """The current reports, each marked with whether it belongs to the theatres this set reads."""
+    if current is None:
+        return None
+    wanted = set(SET_THEATRES.get(key, DEFAULT_THEATRES))
+    return {link: {**row, "inSet": bool(wanted & set(row["theatres"]))} if "theatres" in row else row
+            for link, row in current.items()}
+
+
+def same_news(read, row):
+    """Whether a retitled page may stand for the one reviewed: a live page, or a headline that keeps most of its words.
+    A correction, retraction or denial never does."""
+    old, new = read["title"], row["title"]
+    if (CORRECTION.search(new) and not CORRECTION.search(old)
+            or any(rx.search(new) and not rx.search(old) for rx in (NEGATED, NOBODY))
+            or contradicts(old, new)):
+        return False
+    if LIVE_COVERAGE_PATH.search(urlsplit(read["url"]).path) or any(
+            rx.search(text) for rx in (LIVE_TITLE, LIVE_PAGE_TITLE) for text in (old, new)):
+        return True
+    words = event_tokens(old)
+    return bool(words) and len(words & event_tokens(new)) >= SAME_WORDS * len(words)
+
+
 def scenario_refs(refs, made, pool, current=None):
     """Validate citations at publication. Older reviews omit the tracker label and reporting origin. `current` is
     {link: report}: a live page keeps its link but changes its headline and time, and stands as it was reviewed."""
@@ -1623,13 +1654,14 @@ def scenario_refs(refs, made, pool, current=None):
             if not found and current is not None and not is_tracker(ref):
                 row, read = current.get(link), parse_time(ref["publishedAt"])
                 if row and all(ref[k] == row[k] for k in ("title", "url", "publisher", "publishedAt")):
-                    found = row   # unchanged, and only cut from the pool by a cap
-                elif row and read and row["publisher"] == ref["publisher"] and parse_time(row["publishedAt"]) > read:
+                    found = row if row.get("inSet", True) else None   # unchanged, and only cut from the pool by a cap
+                elif (row and read and row["publisher"] == ref["publisher"] and parse_time(row["publishedAt"]) >= read
+                      and same_news(ref, row)):
                     # Nothing from the later version is borrowed but its grading, which must not have changed.
                     found = {**ref, **{k: row[k] for k in ("grade", "label", "origin")}, "note": ""}
             if not found or any(ref[k] != found.get(k) for k in ("grade", "label", "origin") if k in ref):
                 return None
-            ref = found
+            ref = {k: v for k, v in found.items() if k not in ("theatres", "inSet")}
         when = parse_time(ref["publishedAt"])
         tracker = is_tracker(ref)
         if not when or when > made or made - when > (timedelta(days=14) if tracker else levels.EVIDENCE_WINDOW):
@@ -1646,13 +1678,20 @@ def scenario_refs(refs, made, pool, current=None):
 
 def lost_citation(result, made, pool, current=None):
     """Why a set's citations fail, naming the first report at fault."""
-    for case in (result.get("cases") or {}).values():
+    cases = result.get("cases")
+    for case in (cases.values() if isinstance(cases, dict) else []):
         refs = case.get("refs", []) if isinstance(case, dict) else []
         for ref in refs if isinstance(refs, list) else []:
             if scenario_refs([ref], made, pool, current) is None:
-                gone = scenario_refs([ref], made, None) is not None
                 name = tidy(f"{ref.get('publisher')}, {ref.get('title')}", 200) if isinstance(ref, dict) else "unreadable"
-                return ("a cited report is no longer in the feed: " if gone else "a citation fails its checks: ") + name
+                if scenario_refs([ref], made, None) is None:
+                    return "a citation fails its checks: " + name
+                row = (current or {}).get(moderation_url(ref["url"]))
+                if not row:
+                    return "a cited report is no longer in the feed: " + name
+                if any(ref.get(k, row.get(k)) != row.get(k) for k in ("title", "publisher", "publishedAt", "grade", "label", "origin")):
+                    return "a cited page was retitled or regraded since the review: " + name
+                return "a cited report is not among this set's reports: " + name
     return "the odds, notes or evidence break the rules"
 
 
@@ -1703,14 +1742,15 @@ def scenarios(rows, review, now, buckets=None, current=None, campaign=None):
         before = {c["id"]: c.get("prob") for c in cases}
         after = result["proposed"]
         pool = evidence_for(key, buckets) if buckets is not None else None
+        mine = in_set(current, key)
         assessed = parse_time(scen.get("assessedAt"))
         if assessed and made <= assessed:
             continue
         # The wider step is read from escalation.json, never from the review.
         step = ESCALATION_STEP if campaign and campaign.get("set") == key else MAX_STEP
-        if len(cases) != len(before) or not valid_scenario_changes(before, result, made, pool, current, step):
+        if len(cases) != len(before) or not valid_scenario_changes(before, result, made, pool, mine, step):
             why = ("it was made against other published odds" if result.get("published") != before
-                   else lost_citation(result, made, pool, current))
+                   else lost_citation(result, made, pool, mine))
             print(f"::warning::{key}: scenario review not published, {why}")
             continue
         notes = result.get("cases") or {}
@@ -1761,7 +1801,7 @@ def scenarios(rows, review, now, buckets=None, current=None, campaign=None):
             last = parse_time((sign.get("statusEvidence") or {}).get("reviewedAt"))
             if last and last >= made:
                 continue
-            refs = scenario_refs(post.get("refs"), made, pool, current)
+            refs = scenario_refs(post.get("refs"), made, pool, mine)
             if not refs or len(refs) > 3 or not levels.evidence_ok(refs):
                 continue
             # The sign's original link supports its wording. A later assessment can cite other reports.
@@ -1783,7 +1823,7 @@ def scenarios(rows, review, now, buckets=None, current=None, campaign=None):
         scen["history"] = [*[h for h in scen.get("history") or [] if h.get("d") != day][-119:],
                            {"d": day, "p": dict(after)}]
         state = result.get("state") if isinstance(result.get("state"), dict) else {}
-        state_refs = scenario_refs(state.get("refs"), made, pool, current)
+        state_refs = scenario_refs(state.get("refs"), made, pool, mine)
         if (isinstance(state.get("text"), str) and state["text"] and state_refs and len(state_refs) <= 3
                 and levels.evidence_ok(state_refs) and levels.grounded(state["text"], state_refs)):
             scen["currentState"] = state["text"]
