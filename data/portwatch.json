@@ -1,5 +1,5 @@
 {
-  "checked": "2027-01-02T07:50:01+00:00",
+  "checked": "2027-01-02T09:45:57+00:00",
   "ok": true,
   "capacityComparison": {
     "through": "2027-01-01",
@@ -35,12 +35,12 @@
     "through": "2027-01-01",
     "prior": 164,
     "current": 155,
-    "checked": "2027-01-02T07:50:01+00:00",
+    "checked": "2027-01-02T09:45:57+00:00",
     "day": {
-      "total": 23,
+      "total": 24,
       "inbound": 7,
-      "outbound": 16,
-      "to": "2027-01-02T07:31:19+00:00"
+      "outbound": 17,
+      "to": "2027-01-02T09:31:18+00:00"
     }
   },
   "oilOut": {
@@ -66,6 +66,13 @@
     "prior": 935183,
     "priorLoadings": 5,
     "ships": [
+      {
+        "name": "NEW COMFORT",
+        "flag": "HK",
+        "barrels": 2184638,
+        "left": "2027-01-02",
+        "to": "FUJAIRAH"
+      },
       {
         "name": "V. GLORY",
         "flag": "MH",
@@ -114,13 +121,6 @@
         "barrels": 765915,
         "left": "2026-12-26",
         "to": "FUJAIRAH UAE"
-      },
-      {
-        "name": "SESTREA",
-        "flag": "LR",
-        "barrels": 1103847,
-        "left": "2026-12-25",
-        "to": "IDBPN"
       }
     ],
     "usual": 1200000,
@@ -242,8 +242,8 @@
   ],
   "strategy": {
     "version": 1,
-    "updated": "2027-01-02T07:47:10Z",
-    "built": "2027-01-02T07:50:04.113544+00:00",
+    "updated": "2027-01-02T09:31:11Z",
+    "built": "2027-01-02T09:46:01.421656+00:00",
     "fresh": true,
     "partial": true,
     "profiles": {
@@ -294,7 +294,7 @@
             "question": "Could a breakdown in talks affect transit?",
             "watch": "Compare dated policy changes with departures.",
             "incoming": true,
-            "leads": 6
+            "leads": 5
           },
           {
             "to": "gulf",
@@ -340,7 +340,7 @@
             "name": "Prolonged attrition",
             "idea": "Both sides could absorb costs while keeping channels open.",
             "test": "Track persistent restrictions alongside diplomacy. A durable agreement would challenge this.",
-            "leads": 2
+            "leads": 1
           }
         ],
         "links": [
@@ -349,7 +349,7 @@
             "question": "Could a breakdown in talks affect transit?",
             "watch": "Compare dated policy changes with departures.",
             "incoming": false,
-            "leads": 7
+            "leads": 9
           }
         ],
         "posts": [
@@ -384,7 +384,7 @@
             "question": "Could water diplomacy affect regional backing?",
             "watch": "Look for changes in documented agreements.",
             "incoming": false,
-            "leads": 3
+            "leads": 4
           }
         ],
         "posts": []
@@ -397,7 +397,7 @@
             "question": "Could fighting interrupt Port Sudan operations?",
             "watch": "Check port notices and confirmed closures.",
             "incoming": true,
-            "leads": 1
+            "leads": 0
           },
           {
             "to": "gulf",
@@ -430,7 +430,7 @@
             "question": "Could water diplomacy affect regional backing?",
             "watch": "Look for changes in documented agreements.",
             "incoming": true,
-            "leads": 1
+            "leads": 2
           },
           {
             "to": "redsea",
