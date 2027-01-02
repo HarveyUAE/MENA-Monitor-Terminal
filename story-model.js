@@ -79,7 +79,10 @@
       const ev=evidence&&E.EVIDENCE_WORD[evidence.status]?{...evidence,tip:E.evidenceTip(evidence),independent:evidence.independentCount}:null;
       const note = !E.siteFeed?.curatedOnly && r && !r.evidence?.contest ? window.MenaStoryReader?.contextNote?.(r, E.safeUrl) : null;
       let text=null;
-      if(summary&&!ev?.partisanOnly){
+      // A gallery can be the only report or the only one left by a filter.
+      // A related article's excerpt must not become its caption.
+      const gallery=/^(?:(?:in )?(?:photos|pictures)|photo gallery)\s*[:|–—-]|(?:[,|:–—-]\s*|\(\s*|\[\s*)(?:(?:in )?(?:photos|pictures)|photo gallery)\s*[\])]?[\s.]*$/i.test(x.title);
+      if(summary&&!ev?.partisanOnly&&!gallery){
         const matches=row=>{const claim=E.approvedNews(row);
           return claim&&(window.MenaWireClusters?.summaryMatches(x.title,claim.text,row.title)??true)};
         const update=!c.splitEvent&&window.MenaNewsEvidence.visibleEventUpdate(c.items,E.feedEvent(x.eventKey),matches,x);
