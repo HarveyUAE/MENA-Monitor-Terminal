@@ -8,10 +8,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>MENA Monitor</title>
 <script>
-/* Start the shared snapshots before blocking UI scripts. The ordinary loader adopts each response once and keeps its
-   normal revalidation policy. The body is read here, because the time limit also ends a download nobody has read yet.
-   75 s: on a very slow line (0.3 Mbit/s) the headline file needs about 60 s beside the scripts, and a stopped download
-   starts again from nothing. */
+/* Read shared bodies early for one-time adoption by the loader. Allow 75s since headlines can take 60s at 0.3 Mbit/s and retries restart from zero. */
 if(!window.claude && /^https?:$/.test(location.protocol) && window.fetch && window.AbortSignal?.timeout){
   window.menaBootRequests=new Map(["data/feed.json","data/desk.json","data/news.json"].map(path=>[
     path,{at:Date.now(),response:fetch(path,{cache:"no-cache",priority:"high",signal:AbortSignal.timeout(75000)})
@@ -1615,9 +1612,7 @@ function marketTiming(x){
   const dates=arr(x.spark).map(point=>Array.isArray(point)?point[0]:point?.date).filter(d=>typeof d==="string"&&/^\d{4}-\d{2}(?:-\d{2})?$/.test(d)).sort();
   return dates.length?"Last chart point "+(dates.at(-1).length===7?fmtP(dates.at(-1)):fmtD(dates.at(-1))):"Observation date unavailable";
 }
-/* What a headline market figure rests on, shown on its face rather than in a tooltip: the day (or month) it was observed,
-   who published it, the reading its change is measured against, and, when it is older than the site's last refresh, that it
-   is the latest available and why. A monthly or weekly series is named as such so an old date does not read as a fault. */
+/* Show observation date, frequency, publisher, comparison and any lag beside each figure. */
 const MK_LAG_WHY={brent:"The market has not settled since",jkm:"The market has not settled since",hormuz:"No newer comparable transit count",strikes:"No newer comparable count",egp:"No newer rate published",irr:"No newer open-market rate reported",warrisk:"No newer quotes reported"};
 const mkShortSource=s=>{let t=String(s||"").split(/[;(]/)[0].trim();if(t.length>30)t=t.replace(/\s+via\s+.*/i,"");return t.length>30?t.slice(0,30).replace(/\s+\S*$/,""):t};
 const transitAverage=x=>x?.id==="hormuz"&&/7[- ]day (?:avg|average)/i.test(x.delta||"");
@@ -1786,9 +1781,7 @@ document.addEventListener("mena:view",()=>{
 function outletName(report){
   return String(report.source||"").replace(/\s*\(via Google News\)\s*$/i,"").trim()||"Source";
 }
-/* Google News redirect links: the headlines job resolves them to the publisher's own page (feed.googleLinks, keyed by
-   article id). The row keeps its Google address as its identity; any link to a resolved redirect is pointed at the
-   publisher as it is hovered, focused or used, wherever it was drawn. */
+/* Keep Google URLs as row IDs. Resolve destinations via feed.googleLinks by article ID on hover, focus or use. */
 const GN_ARTICLE=/^https:\/\/news\.google\.com\/(?:rss\/)?articles\/([A-Za-z0-9_-]+)/;
 const publisherFor=url=>{const m=GN_ARTICLE.exec(String(url||""));const to=m&&siteFeed?.googleLinks?.[m[1]];return to&&safeUrl(to)?String(to):""};
 window.menaPublisherUrl=url=>publisherFor(url)||url;
@@ -2419,9 +2412,7 @@ async function loadMarketFiles(){
 document.addEventListener("mena:view",loadMarketFiles);
 document.addEventListener("mena:prices",renderMarketHead);
 document.addEventListener("mena:market-section",()=>{renderIndices();commodities?.render();renderMarketHead()});
-/* Today's compact market monitor: each index's latest close and its move on the close before it.
-   A close is stale once its exchange has finished more than one later session, counted to now and to the newest close on the board. Stale rows are left out and return once a
-   fresh close arrives; Markets keeps every index with its date. */
+/* Hide closes over one exchange session behind today or the newest close. Markets retains all dated rows. */
 function renderTodayIndices(){
   const box=$("todayIdx");if(!box)return;
   const day=d=>new Date(d+"T12:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"UTC"});
@@ -3101,9 +3092,7 @@ $("riskPlot").addEventListener("click",e=>{const b=e.target.closest("[data-c]");
 /* The headlines card under a country profile follows that country; the menu can still widen it to All countries. */
 let ovCtryFor=null;
 function followProfileCountry(id){if(id===ovCtryFor)return;ovCtryFor=id;if(!CNAME[id])return;ovCtry=id;renderTopNews()}
-/* Official travel advice from four governments, US embassy alerts and US health notices (scripts/travel_advice.py), read when a
-   country or the advice table is opened. It is advice to those governments' own travellers, so it stands beside the risk scores and
-   is never added in. An answer checked over three days ago says so. */
+/* Travel advice is separate from risk scores. Flag checks older than three days. */
 let travelAdvice=null,travelAdviceRead=null;
 const US_ADVICE=["","exercise normal precautions","exercise increased caution","reconsider travel","do not travel"];
 function ukAdvice(status){
@@ -3281,7 +3270,7 @@ function renderAnchors(){if(later("method",renderAnchors))return;window.menaSite
 /* ---------- wires ---------- */
 /* Stored topic names stay stable for the collector and the worker; readers see the plain labels. "Diplomacy" is the old default and reads as Politics. */
 const TOPIC_LABEL={Conflict:"Security",Shipping:"Maritime",Markets:"Macro and markets",Energy:"Energy",Sanctions:"Sanctions",Negotiations:"Negotiations",Politics:"Politics",Humanitarian:"Humanitarian",Other:"Other",Diplomacy:"Politics"};
-/* Evidence in plain words, saying who stands behind it and what is established: Confirmed (with whom), a named party's account (the statement is established, the incident is not), Reported or Claimed. Coverage counts stay in the tooltip and the evidence drawer; the A-F grades stay in the methodology. */
+/* Distinguish confirmed statements from confirmed events. Show coverage in details and grades in methodology. */
 const EVIDENCE_WORD={disputed:"Disputed",confirmed:"Confirmed",attributed:"Attributed",reported:"Reported",claimed:"Claimed"};
 const joinNames=a=>a.length<2?(a[0]||""):a.slice(0,-1).join(", ")+" and "+a[a.length-1];
 const possessiveName=s=>{s=String(s||"").trim();if(!s)return "";if(/['’]s?$/i.test(s))return s;return /s$/i.test(s)?s+"'":s+"'s"};
@@ -3691,9 +3680,7 @@ function theatreAnalysis(id){
   ${rr.length?`<h3 class="sub">Research</h3><ul class="rel">${rr.map(([y,j])=>`<li><button data-rd="t:${j}">${esc(y.title)}</button><div class="mute">${esc(y.org)}</div></li>`).join("")}</ul>`:""}
   ${reviewNoteHtml(c)}`;
 }
-/* Theatre panel: a theatre opens beside the page (wide screens) or in a sheet over it (narrower ones; full screen on phones).
-   Addresses: #overview/theatre/<id>/<news|region|analysis> on Today, #theatres/<id>[/news[/region]] on Theatres.
-   Back closes it and either link can be shared. Theatre links on other pages lead to Theatres. */
+/* Shareable routes include #overview/theatre/<id>/<news|region|analysis> and #theatres/<id>[/news[/region]]. Back closes the panel. */
 const panelWide=matchMedia("(min-width:1200px)");
 const theatreFromLink=href=>{
   const m=/^#theatres\/([a-z]+)(\/news(\/region)?)?$/.exec(href||"");
@@ -4109,9 +4096,7 @@ function loadBriefArchive(){
   }).catch(()=>{}).finally(()=>{briefArchiveDone=true;renderBrief()});
   return briefArchiveRequest;
 }
-/* Visual summary of a brief. Theatres: which theatres the cited reports cover (bar width = share of reports),
-   coloured by each theatre's current level. Odds: when a key judgment quotes scenario odds, the scenario set it
-   quotes, so the figure can be read in context. Both are drawn only from data already on the site. */
+/* Width shows cited report share and colour shows current level. Show quoted odds with their full scenario set. */
 function briefTheatres(b){const byUrl=new Map([...arr(siteFeed?.items),...news].filter(x=>x?.url&&x.theatre).map(x=>[x.url,x.theatre]));
   // A published AI brief records each source's theatre, so its bar reads the same on every load; other briefs
   // place their sources by today's wire.
