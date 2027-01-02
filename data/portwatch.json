@@ -1,5 +1,5 @@
 {
-  "checked": "2027-01-02T04:45:37+00:00",
+  "checked": "2027-01-02T05:45:35+00:00",
   "ok": true,
   "capacityComparison": {
     "through": "2027-01-01",
@@ -7,8 +7,8 @@
     "rows": [
       {
         "before": 164,
-        "after": 151,
-        "change": -7.9
+        "after": 154,
+        "change": -6.1
       },
       {
         "before": 10,
@@ -26,7 +26,7 @@
         "change": -53.1
       }
     ],
-    "gap": 17.1,
+    "gap": 18.9,
     "oilDays": 12
   },
   "crossings": {
@@ -34,13 +34,13 @@
     "url": "https://hormuz.data-tracking.net/",
     "through": "2027-01-01",
     "prior": 164,
-    "current": 151,
-    "checked": "2027-01-02T04:45:37+00:00",
+    "current": 154,
+    "checked": "2027-01-02T05:45:35+00:00",
     "day": {
-      "total": 19,
-      "inbound": 5,
-      "outbound": 14,
-      "to": "2027-01-02T04:31:24+00:00"
+      "total": 22,
+      "inbound": 6,
+      "outbound": 16,
+      "to": "2027-01-02T05:31:20+00:00"
     }
   },
   "oilOut": {
@@ -242,8 +242,8 @@
   ],
   "strategy": {
     "version": 1,
-    "updated": "2027-01-02T04:31:21Z",
-    "built": "2027-01-02T04:45:39.438287+00:00",
+    "updated": "2027-01-02T05:31:11Z",
+    "built": "2027-01-02T05:45:38.032628+00:00",
     "fresh": true,
     "partial": true,
     "profiles": {
@@ -334,7 +334,7 @@
             "name": "Pressure hardens resistance",
             "idea": "Economic costs could reinforce opposition to a deal.",
             "test": "Look for rejected offers. Verified implementation would weaken this view.",
-            "leads": 1
+            "leads": 0
           },
           {
             "name": "Prolonged attrition",
@@ -349,7 +349,7 @@
             "question": "Could a breakdown in talks affect transit?",
             "watch": "Compare dated policy changes with departures.",
             "incoming": false,
-            "leads": 7
+            "leads": 6
           }
         ],
         "posts": [
@@ -430,7 +430,7 @@
             "question": "Could water diplomacy affect regional backing?",
             "watch": "Look for changes in documented agreements.",
             "incoming": true,
-            "leads": 2
+            "leads": 3
           },
           {
             "to": "redsea",
