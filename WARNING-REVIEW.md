@@ -1,0 +1,68 @@
+# Early warning review · 2 January 2027
+
+**Decision — do not merge or deploy.** The candidate is an experiment. No new notifications, external model calls, scenario odds or theatre-level changes. The existing campaign detector remains separate. The branch contains a proposed headline-workflow edit. It has not run in production. Do not dispatch the publication workflow on a branch. It checks out and writes main.
+
+## What the experiment tests
+
+The question is whether incoming headlines justify urgent review of further escalation in a theatre. The output is ordinal. It does not identify a specific actor, target, direction or time of attack. A high score is a call to review the underlying evidence. A watch is a weaker signal. Missing evidence remains insufficient. Do not interpret it as safety.
+
+The 11 keys follow the existing broad theatre scopes. The language patterns are limited. English dominates. Other scripts have partial cues only. Geography uses explicit names and then the assigned tag as fallback. A mention can mean origin, exposure or target. References can cross theatres. Each headline can supply readiness, diplomacy, aviation, maritime, decision or deliberation, civil protection, market or local reporting cues. This consumes existing headlines. It adds no direct aviation, satellite or market collectors.
+
+| Horizon | Maximum lookback | Additional condition to reach High |
+|---|---:|---|
+| 6 hours | 6 h | Recent movement and intent, or the urgent review exception |
+| 24 hours | 24 h | Basic preparations rule or the urgent review exception |
+| 72 hours | 48 h | Intent or at least three tangible categories |
+| 7 days | 96 h | Evidence persists for at least 18 h across UTC days |
+| 30–90 days | 168 h | Persistence, intent and two tangible categories |
+
+The last column in the interface is a strategic pressure indicator. Long-horizon outcomes are unresolved. No fitted event probabilities or reliability claims follow from these lookbacks. A feed shorter than a lookback limits the result.
+
+The basic rule requires different qualifying origins with different categories, at least one observable preparation and another preparation or intent. Qualifying reports have a traceable HTTPS URL, A/B and 1–3 grade and no excluded, secondary, shared, state, partisan or opinion status. Group overlap uses source, attribution, evidence family, URL and title. Duplication and agency laundering remain possible. Quoted intent is weaker than official authorization. The urgent review exception allows a fresh lower-quality decision report to trigger High when separate qualifying groups cover deliberation and protective action. This exception makes the January result fragile.
+
+The competing readings are deterministic checks, not independent intelligence analysts. Each cycle exposes the escalation case, indicators of restraint, contradictions, a strict reading excluding weak evidence and a source-removal test. An active flag means related event coverage or a current campaign detector result. It cannot earn advance-warning credit. Different rules share inputs and can fail together.
+
+## Reproduce offline
+
+From the repository root, with Python 3.11 or newer, run the following.
+
+```sh
+python -m unittest discover -s tests -p 'test_warning*.py'
+python scripts/replay_warnings.py --json
+python scripts/replay_cross_theatre.py
+python tests/test_warning_history.py
+python tests/test_warning_holdout.py
+```
+
+The archive is a compressed, field-reduced projection of ten feed snapshots. Each includes a commit and original blob identifier. The digest checks the joined decompressed projections. Public source links and timing assumptions are in the replay scripts and history tests. Replaying the archive calls the scorer directly. It does not emulate page caches, workflow delays, holds applied after the cutoff, notification delivery or every production moderation step. Older snapshots lack some attribution fields. All snapshots had partial coverage.
+
+For local review only, run the following in an isolated checkout to make an experimental snapshot from current approved feed data. It writes a local file under data. The standalone review page reads that file and refreshes every minute. Use a local static server at the repo root and open /warning-review.html. Stale, missing or degraded data should display as unavailable.
+
+```sh
+python scripts/early_warning.py
+python -m http.server --bind 127.0.0.1 8080
+```
+
+The proposed workflow re-evaluates on each headline run. The history retains up to 960 samples, ordered by theatre and window as declared in the snapshot. Digits 0–3 encode insufficient, watch, high and critical. Review the corresponding Git revision to recover the evidence and coverage for a historical point. A feed older than one hour cannot support current readings.
+
+## Independent challenge and results
+
+Frozen scorer SHA-256 `6f3dc417bb465a320469b99c4b40e5e76378b63d806b9cef0c793032c715093e`. Three independent reviewers tested methodology, archival replay and reconstructed cases. They advised against operational use. Thirty-three focused checks passed. These test code behaviour and fixture integrity. They are not 33 successful predictions.
+
+| Test | Observed 24-hour result |
+|---|---|
+| Primary archive | High in one of three positive episodes. Riyadh and Jazan missed. Neither of two Iran controls reached High. Always warning would miss zero and false-alarm twice. Never warning would miss three and false-alarm zero. |
+| Additional archive probes | None of five selected events reached High. Hormuz and Levant were Watch. Red Sea, Lebanon and Iraq were insufficient. These include ongoing hostilities, a toll and report times. |
+| First reconstructions | April 2024 and June 2025 Iran cases reached High. January 2024 Yemen missed. August control Watch and October abstention. These informed changes. |
+| Four additional reconstructions after freezing | Turkey reached High. Libya, Ethiopia and Sudan missed. Sparse paraphrased inputs with assigned dates and grades. No negative windows in this group. |
+
+The ten partial snapshots supply 5,800 item observations, including repetitions. One future observation was excluded. The 21:48:28 UTC commit on 1 January reached High for 6h and 24h, about 11m32s before a 22:00 UTC proxy. The 18:46 UTC reading was Watch after correcting a denial previously interpreted as intent. Removing Ynetnews reduced High to Watch. The 23:51 UTC snapshot recognised related event reports. Do not claim advance notice reached a user. No pre-event High was seen for Iran at 72 hours or seven days. Exact trigger time is unknown.
+
+Corrections cover drills, old or disputed claims, defensive statements, carrier names, exclusions, time zones, duplicated wires, Arabic negation and a launch already reported. The primary archive contains outcome proxies for two unique theatres, with five further theatres in the supplementary archive and the remaining four in reconstructed probes. Do not pool correlated samples or count absence of local reporting as a negative event.
+
+## Before operational use
+
+1. Register specific event families and windows per theatre, separating retaliation, spillover, new campaigns and escalation during continuing conflict. Preserve an immutable first observation for each revision.
+2. Improve actor, location, statement scope and language attribution. Test with independent local-language review and additional verified non-headline inputs. Inspect every warning that collapses when a weak source is removed.
+3. Accumulate unseen positive and comparable high-tension negative windows. Record observed publication, collection, review and delivery times. Compare with simple baselines and the existing terminal by horizon and theatre. Report missed events, abstentions, false alarms per unit time, and usable warning time. Score calibrated probabilities only after fitting and evaluating on separate periods with sufficient outcomes.
+4. Retest against the full repository, publication workflow and a real browser. Verify stale and unavailable states, moderation, mobile views and delivery in isolation. Obtain a fresh independent readiness review before promotion.
