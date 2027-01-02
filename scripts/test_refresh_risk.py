@@ -168,7 +168,7 @@ def test_scenario_review_publishes_gemini_odds():
     assert rows[0][1]["cases"][0]["prob"] == 46                      # pure: input untouched
     again = risk.scenarios(out, scenario_review(made=NOW + timedelta(minutes=1), published=dict(base=43, esc=41, settle=16),
                                                proposed=dict(base=43, esc=41, settle=16)), NOW + timedelta(minutes=2))
-    assert len(again[0][1]["history"]) == 2 and again[0][1]["changes"][-1]["text"].startswith("No change (43/41/16)")
+    assert len(again[0][1]["history"]) == 2 and again[0][1]["changes"][-1] == scen["changes"][-1], "a quiet second look keeps the day's move"
 
 
 def test_scenario_review_needs_a_fresh_matching_result():
@@ -1050,7 +1050,7 @@ def test_a_changed_or_missing_page_is_still_rejected():
     made = NOW - timedelta(hours=1)
     assert risk.scenario_refs([read], made, [], {}) is None
     for change in (dict(publisher="AP"), dict(publishedAt=risk.iso(NOW - timedelta(hours=3))),
-                   dict(publishedAt=read["publishedAt"]), dict(grade="C3"), dict(label="state"), dict(origin="AP")):
+                   dict(grade="C3"), dict(label="state"), dict(origin="AP")):
         assert risk.scenario_refs([read], made, [], live_page(**change)[1]) is None, change
     feed = dict(items=[dict(current[read["url"]], source="Reuters", t=risk.iso(NOW))])
     assert read["url"] in risk.levels.current_reports(feed, {}, {}, set(), NOW)
@@ -1082,3 +1082,59 @@ def test_a_live_blog_update_does_not_drop_the_review_of_2_january(capsys):
     assert "::warning::iran: scenario review not published, a cited report is no longer in the feed: Reuters, Live: first strikes" in capsys.readouterr().out
     out = risk.scenarios(rows, review, NOW, {}, current)
     assert [c["prob"] for c in out[0][1]["cases"]] == [50, 48, 2]
+
+
+def retitled(old, new, url="https://example.com/story/1", **change):
+    read, current = live_page(url=url, title=new, **change)
+    read.update(url=url, title=old)
+    return risk.scenario_refs([read], NOW - timedelta(hours=1), [], current)
+
+
+def test_a_new_headline_under_the_same_time_is_the_same_page():
+    read, current = live_page(publishedAt=risk.iso(NOW - timedelta(hours=2)))
+    assert risk.scenario_refs([read], NOW - timedelta(hours=1), [], current)
+
+
+def test_a_retitled_page_that_still_tells_the_same_news_is_cited():
+    assert retitled("Iran fires missiles at Saudi Arabia, Kuwait and Israel as UAE issues alerts",
+                    "Iran fires missiles at Saudi Arabia, Kuwait and Israel as Qatar reports attack",
+                    url="https://gulfnews.com/world/1.500802968")
+
+
+@pytest.mark.parametrize("new", ["Correction: nobody was killed", "Correction: 40 killed in strike on Iran was wrong",
+                                 "Army denies 40 killed in strike on Iran", "Nobody killed in strike on Iran, officials say"])
+@pytest.mark.parametrize("url", ["https://example.com/story/1", "https://example.com/live"])
+def test_a_correction_or_denial_is_never_the_same_page(new, url):
+    assert retitled("40 killed in strike on Iran", new, url=url) is None
+
+
+def test_another_story_at_the_same_link_is_rejected_unless_the_page_is_live():
+    assert retitled("40 killed in strike on Iran", "Oil climbs as traders weigh supply") is None
+    assert retitled("40 killed in strike on Iran", "Oil climbs as traders weigh supply", url="https://example.com/liveblog/1")
+
+
+@pytest.mark.parametrize("cases", [["a"], "text", 7])
+def test_a_malformed_set_is_skipped_and_the_other_still_publishes(cases, capsys):
+    rows = [["iran", scenario_set()], ["redsea", scenario_set()]]
+    review = scenario_review()
+    review["sets"]["redsea"] = json.loads(json.dumps(review["sets"]["iran"]))
+    review["sets"]["iran"]["cases"] = cases
+    out = risk.scenarios(rows, review, NOW, None)
+    assert out[0][1] == rows[0][1] and out[1][1]["assessedAt"] == risk.iso(NOW)
+    assert "::warning::iran: scenario review not published" in capsys.readouterr().out
+
+
+def test_an_unchanged_report_must_belong_to_the_sets_theatres():
+    read, current = live_page()
+    same = current[read["url"]] | dict(title=read["title"], publishedAt=read["publishedAt"])
+    for theatres, ok in ((["iran"], True), (["sudan"], False)):
+        mine = risk.in_set({read["url"]: same | dict(theatres=theatres)}, "iran")
+        refs = risk.scenario_refs([read], NOW, [], mine)
+        assert bool(refs) == ok and (not ok or "theatres" not in refs[0])
+    assert "not among this set's reports" in risk.lost_citation(dict(cases=dict(base=dict(refs=[read]))), NOW, [], mine)
+
+
+def test_a_retitled_page_is_not_called_gone():
+    read, current = live_page(grade="C3")
+    why = risk.lost_citation(dict(cases=dict(base=dict(refs=[read]))), NOW, [], current)
+    assert why.startswith("a cited page was retitled or regraded")

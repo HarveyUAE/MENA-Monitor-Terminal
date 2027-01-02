@@ -36,7 +36,7 @@ CRITERIA = (
     "Rising tension, hostile rhetoric or isolated incidents. Trade, energy and markets are not affected.",
     "Repeated incidents or a live political, security or economic crisis inside the theatre. Policy is reacting, but trade, energy and capital flows still work.",
     "Sustained armed violence or repeated strikes inside the theatre, or a blockade, closure or sanctions still in force that are disrupting its own trade, energy flows or payments.",
-    "War on the theatre's own territory or waters: fighting or strikes on most days of the past week that kill people or stop trade on a large scale. One strike, a price rise or a war next door does not count.",
+    "War on the theatre's own territory or waters: fighting or strikes on most days of the past week that kill people or stop trade on a large scale, or a large-scale air or missile campaign against it under way now. One strike, a price rise or a war next door does not count.",
 )
 # What counts as inside each theatre. An event elsewhere, however serious, is not evidence for it.
 SCOPE = {
@@ -372,8 +372,14 @@ def evidence_rows(feed, archive, situation, holds, now):
 
 
 def current_reports(feed, archive, situation, holds, now):
-    """{link: report} with no cap, to find a cited page that has been updated since it was read."""
-    return {clean["url"]: clean for clean, _, _ in evidence_rows(feed, archive, situation, holds, now)}
+    """{link: report} with no cap, to find a cited page that has been updated since it was read. `theatres` are the
+    buckets gather_evidence would put it in."""
+    out = {}
+    for clean, row, _ in evidence_rows(feed, archive, situation, holds, now):
+        home, matched = theatres_of({**clean, "theatre": row["theatre"], "off": row["off"]})
+        grave = severity({**clean, "severity": row.get("severity")}, home) >= 2
+        out[clean["url"]] = {**clean, "theatres": sorted(k for k in matched if k == home or grave)}
+    return out
 
 
 def gather_evidence(feed, archive, situation, holds, now, shipping=None, states=False):
@@ -420,6 +426,9 @@ QUIET = "No material incident on its soil or off its coast in this week's report
 KEPT = "Kept from the last review that rated it."   # the newest review gave no answer, so nothing is said of this week's reports
 
 
+UNCONFIRMED = "Reports of an attack are not yet confirmed."
+
+
 def with_strait(states, snapshot, now, before):
     """Publish the higher of each country's own rating, kept as `own`, and the strait's minimum.
 
@@ -433,9 +442,12 @@ def with_strait(states, snapshot, now, before):
         lifted = any(r.startswith("chokepoint floor") for r in row.get("reasons") or [])
         own, floor = row.get("own") or row.get("level"), strait_floor(key, snapshot)
         row["own"] = own
+        if row.get("underFire") and floor <= row["level"]:   # escalation.py set this level and its words
+            continue
         if floor > own:
             strait = f"The Strait of Hormuz, on its coast or on its way to sea, is {says}, which sets this minimum."
-            row.update(level=floor, refs=[], reasons=[f"chokepoint floor {floor}"], line=f"{KEPT if row.get('kept') else QUIET} {strait}" if own == 1 else strait)
+            quiet = UNCONFIRMED if row.get("unconfirmed") else KEPT if row.get("kept") else QUIET
+            row.update(level=floor, refs=[], reasons=[f"chokepoint floor {floor}"], line=f"{quiet} {strait}" if (own == 1 or row.get("unconfirmed")) and not row.get("underFire") else strait)
         elif lifted:   # the strait no longer sets it, and its own reports come back with the next review
             row.update(level=own, refs=[], reasons=[f"criterion {own} met"], line=(KEPT if row.get("kept") else QUIET) if own == 1 else f"Level {own} on its own incidents. Hormuz no longer sets a higher minimum.")
         # A country first lifted by this rule has not become riskier since its last rating.

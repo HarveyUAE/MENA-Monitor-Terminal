@@ -13,7 +13,8 @@ const check = (ok, msg) => { console.log((ok ? 'PASS ' : 'FAIL ') + msg); if (!o
 const feed = JSON.parse(readFileSync(new URL('../data/feed.json', import.meta.url), 'utf8'));
 const now = Date.parse(feed.lastSuccessfulCheck) + 15 * 60e3;
 const read = name => JSON.parse(readFileSync(new URL('../data/' + name, import.meta.url), 'utf8'));
-const top = topStories(feed, modules(), now);
+let escalation = null; try { escalation = read('escalation.json'); } catch {}   // its lead story is first in both lists
+const top = topStories(feed, modules(), now, escalation);
 const browser = await chromium.launch();
 
 async function open(body, {hash = '', hold = true, late = 0} = {}) {

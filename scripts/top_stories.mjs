@@ -19,9 +19,12 @@ export function modules(read = name => readFileSync(new URL("../" + name, import
   return window;
 }
 
-export function topStories(feed, site = modules(), now = Date.now()) {
+/** `escalation`: data/escalation.json when there is one. Its lead story goes first, as on Today. */
+export function topStories(feed, site = modules(), now = Date.now(), escalation = null) {
   const { MenaEvents: events, MenaStoryCard: card, MenaAnswers: answers } = site;
-  const listed = events.main(events.todayRows(feed, 400, now).filter(row => HOME.has(row.origin || row.theatre) && now - Date.parse(row.newFactAt || row.last) < 864e5), LIMIT, now);
+  const near = row => HOME.has(row.origin || row.theatre) && now - Date.parse(row.newFactAt || row.last) < 864e5;
+  const pin = events.pinned(answers.escalation(escalation, now)?.leadEventId, feed, now);
+  const listed = events.main(events.todayRows(feed, 400, now).filter(near), LIMIT, now, pin && near(pin) ? pin : null);
   const rows = listed.map(row => ({
     id: String(row.eventId || row.key), title: answers.notice(row.title, row.summary?.text || "")?.title || row.title, href: events.coverageHref(row) || "#wires",
     theatre: row.origin || row.theatre || "", first: row.first || row.last, last: row.newFactAt || row.last,
@@ -34,7 +37,9 @@ export function topStories(feed, site = modules(), now = Date.now()) {
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const at = name => new URL("../data/" + name, import.meta.url);
-  const text = JSON.stringify(topStories(JSON.parse(readFileSync(at("feed.json"), "utf8")))) + "\n";
+  let escalation = null;   // not there until the first escalation check has run
+  try { escalation = JSON.parse(readFileSync(at("escalation.json"), "utf8")); } catch {}
+  const text = JSON.stringify(topStories(JSON.parse(readFileSync(at("feed.json"), "utf8")), modules(), Date.now(), escalation)) + "\n";
   writeFileSync(at("top.json.tmp"), text);
   renameSync(at("top.json.tmp"), at("top.json"));
   console.log(`top.json: ${JSON.parse(text).rows.length} rows, ${text.length} bytes`);
