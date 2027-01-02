@@ -149,3 +149,30 @@ test("original language shortcuts use only current and usable reports", () => {
   assert.deepEqual(select({}),[item]);
   for (const feed of [{curatedOnly:true},{coverage:{servedStale:true}},{regional:null}]) assert.deepEqual(select(feed),[]);
 });
+
+test("coverage shortcuts select the requested language and open the unfiltered humanitarian Wire", () => {
+  const require = createRequire(import.meta.url);
+  const NS = require("./news-state.js"), coverage = require("./news-coverage.js");
+  const before = global.window;
+  global.window = {MenaNewsState:NS};
+  try {
+    const nodes = {}, $ = id => nodes[id] ??= {addEventListener(){},querySelectorAll(){return []}};
+    const t = new Date(Date.now() - 60000).toISOString();
+    const items = ["ar","tr"].map(lang => ({lang, t, source:"Publisher", place:"Region", title:"Headline", url:"https://example.org/" + lang}));
+    const feed = {regional:{items,health:[]}};
+    const view = coverage.create({$,getFeed:()=>feed,esc:String,topicOf:x=>x,safeUrl:x=>x,bindDeskDialog(){},showDeskDialog(){}});
+    const news = [{tag:"Humanitarian",t}];
+    assert.match(view.shortcuts(news), /#wires\/wire\?topic=Humanitarian&triage=all/);
+    for (const item of items) {
+      view.openOriginals({dataset:{openOriginals:item.lang}});
+      assert.equal($("coverageLanguage").value,item.lang);
+      assert.ok($("coverageBody").innerHTML.includes(item.url));
+      assert.equal($("coverageBody").innerHTML.split('class="original-title"').length,2);
+    }
+    feed.curatedOnly = true;
+    assert.equal(view.shortcuts(news),"");
+  } finally {
+    if (before === undefined) delete global.window;
+    else global.window = before;
+  }
+});
