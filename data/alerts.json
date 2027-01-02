@@ -1,6 +1,40 @@
 {
- "generated": "2027-01-02T07:44:43Z",
+ "generated": "2027-01-02T07:47:10Z",
  "alerts": [
+  {
+   "key": "1938e79551",
+   "eventId": "1938e79551",
+   "title": "Israeli Broadcaster Claims Mojtaba Khamenei Has Been Killed",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "IR"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Kurdistan24"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "Israeli Broadcaster",
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Claim, not confirmed"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2027-01-02T07:41:22Z",
+   "updated": "2027-01-02T07:41:22Z",
+   "url": "https://www.kurdistan24.net/en/story/964453/israeli-broadcaster-claims-mojtaba-khamenei-has-been-killed"
+  },
   {
    "key": "60ce0a11a2",
    "eventId": "22384970f5",
@@ -144,6 +178,44 @@
    "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPNTMtMThERjdSTVAtVVVUR1EyWVFHNHAzVFBrUjMyNXFCa2RrZlNyWVozWEpDOWVYOWdSamxRdGV2SmphWkEyd2lhcWZ2WHdCYkFTdjhLVmVpVGowbmIzMTBzenhSTnVFazY4N3dtOGtUaFY5QlVEUGlVWjJKdEUxckRfYW4yOW9mVXJ6UjVMZkRoVHBWb2gySnNDc3VIWTNqQUpGbjMtZ2JpLV9u?oc=5"
   },
   {
+   "key": "478e506e6b",
+   "eventId": "478e506e6b",
+   "title": "Saudia cancels flights to Dubai, Abu Dhabi and three other Gulf destinations",
+   "theatre": "gulf",
+   "tag": "Other",
+   "countries": [
+    "AE",
+    "BH",
+    "KW",
+    "QA",
+    "SA",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News",
+     "Saudi Gazette"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 2 newsrooms"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2027-01-02T06:40:51Z",
+   "updated": "2027-01-02T07:33:00Z",
+   "url": "https://gulfnews.com/business/aviation/saudia-cancels-flights-to-dubai-abu-dhabi-and-three-other-gulf-destinations-1.500803148"
+  },
+  {
    "key": "d47a74ffa1",
    "eventId": "17a65475ef",
    "title": "Burnham urged alternative to Iran strikes in Trump call, No 10 says",
@@ -245,15 +317,16 @@
    "url": "https://bsky.app/profile/spectatorindexen.bsky.social/post/3n646p3pqs42a"
   },
   {
-   "key": "adc49b1e9b",
-   "eventId": "adc49b1e9b",
+   "key": "92ef0f3d58",
+   "eventId": "92ef0f3d58",
    "title": "Strikes kill 10 in Iraq as Lebanon fears being dragged into Iran war",
    "theatre": "iraq",
    "tag": "Conflict",
    "countries": [
     "IQ",
     "IR",
-    "LB"
+    "LB",
+    "SY"
    ],
    "severity": 4,
    "evidence": {
@@ -275,7 +348,7 @@
    "label": "",
    "first": "2027-01-02T07:21:02Z",
    "updated": "2027-01-02T07:21:02Z",
-   "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE16ekpxdjVCeGlZcEZ0bmZWTThjYnJNX0czcG1BQUJjVGRUT2JPNThkMGZPVVMtaGNMMVdWZVNoRTNJeTRVcG5HUUlEc3hsZFFRU2c?oc=5"
+   "url": "https://www.iranintl.com/en/202701026091"
   },
   {
    "key": "6e6314bc4f",
@@ -404,19 +477,19 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 8,
+    "newsrooms": 7,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Bloomberg",
      "Gulf News"
     ],
-    "outlets": 9,
+    "outlets": 8,
     "origins": 0,
-    "independentCount": 8,
+    "independentCount": 7,
     "provenance": true,
     "contestChecked": true,
-    "label": "Corroborated by 8 newsrooms"
+    "label": "Corroborated by 7 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
@@ -558,44 +631,6 @@
    "first": "2027-01-02T07:02:18Z",
    "updated": "2027-01-02T07:02:18Z",
    "url": "https://english.aawsat.com/node/5359393"
-  },
-  {
-   "key": "478e506e6b",
-   "eventId": "478e506e6b",
-   "title": "Saudia cancels flights to Dubai, Abu Dhabi and three other Gulf destinations",
-   "theatre": "gulf",
-   "tag": "Conflict",
-   "countries": [
-    "AE",
-    "BH",
-    "KW",
-    "QA",
-    "SA",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News",
-     "Saudi Gazette"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 2 newsrooms"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2027-01-02T06:40:51Z",
-   "updated": "2027-01-02T07:01:25Z",
-   "url": "https://gulfnews.com/business/aviation/saudia-cancels-flights-to-dubai-abu-dhabi-and-three-other-gulf-destinations-1.500803148"
   },
   {
    "key": "34d8c27c23",
@@ -1007,38 +1042,6 @@
    "first": "2027-01-02T02:19:01Z",
    "updated": "2027-01-02T06:28:13Z",
    "url": "https://www.omanobserver.om/article/1201951/oman/several-locations-in-oman-struck-by-projectiles-debris"
-  },
-  {
-   "key": "6ec1eab4a9",
-   "eventId": "6ec1eab4a9",
-   "title": "Reports in Iran: Two Killed in Shiraz, 9 Cities Attacked in Isfahan Province",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Ynetnews"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2027-01-02T06:26:34Z",
-   "updated": "2027-01-02T06:26:34Z",
-   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBIR1BtQ1BselRHRkd6S241VUtFaUljbzRwREZhX3kza0c1aC1BRUQ2SzFFMmN0MEY0ckFxVzJ0X2taTlhvMzBlRklUREFZMXdxMVZHXw?oc=5"
   }
  ]
 }
