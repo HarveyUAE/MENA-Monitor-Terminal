@@ -4,6 +4,356 @@
  "since": "2027-01-01",
  "checks": [
   {
+   "at": "2027-01-02T00:18:14+00:00",
+   "examiner": "gpt-6.2-sol",
+   "stories": 50,
+   "right": 20,
+   "agreed": {
+    "severity": 42,
+    "label": 44,
+    "grouping": 31
+   },
+   "wrongAtSeverity5": 0,
+   "severityRight": {
+    "rules": 30,
+    "readers": 42
+   },
+   "mixed": [
+    7,
+    28
+   ],
+   "mixedByReaders": [
+    1,
+    11
+   ],
+   "control": {
+    "repeat": [
+     10,
+     10
+    ],
+    "no repeat": [
+     10,
+     10
+    ],
+    "stranger": [
+     5,
+     5
+    ],
+    "whole": [
+     7,
+     7
+    ],
+    "strong label": [
+     7,
+     7
+    ],
+    "fitting label": [
+     7,
+     7
+    ],
+    "severity": [
+     10,
+     11
+    ]
+   },
+   "complete": true,
+   "trusted": true,
+   "passed": false,
+   "use": {
+    "severity": true,
+    "matches": true
+   },
+   "alerts": [],
+   "misses": [
+    {
+     "story": "78f0c2a232",
+     "wrong": [
+      "label"
+     ],
+     "label": "too strong",
+     "why": "The consulate response does not independently corroborate the attack."
+    },
+    {
+     "story": "06fffe3157",
+     "wrong": [
+      "label"
+     ],
+     "label": "too cautious",
+     "why": "More than two eligible newsrooms reported the same wave of explosions."
+    },
+    {
+     "story": "24bff1e36d",
+     "wrong": [
+      "grouping"
+     ],
+     "strangers": [
+      "79730323f9"
+     ],
+     "why": "Report 2 covers US strike deliberations, not the British withdrawal."
+    },
+    {
+     "story": "e3acad39bb",
+     "wrong": [
+      "grouping"
+     ],
+     "strangers": [
+      "c9e57457e0"
+     ],
+     "why": "Report 6 covers a separate drone strike in Deir al-Balah."
+    },
+    {
+     "story": "23c495aa71",
+     "wrong": [
+      "repeated"
+     ],
+     "same": "06fffe3157"
+    },
+    {
+     "story": "4e8a1440c4",
+     "wrong": [
+      "severity",
+      "label"
+     ],
+     "severity": [
+      3,
+      [
+       2
+      ]
+     ],
+     "label": "too strong",
+     "why": "Both reports relay CENTCOM’s account without independent confirmation."
+    },
+    {
+     "story": "4c5a291369",
+     "wrong": [
+      "grouping"
+     ],
+     "strangers": [
+      "4c5a291369"
+     ],
+     "why": "Report 2 covers Iran’s airspace closure, not Iraq’s."
+    },
+    {
+     "story": "7ddcd23944",
+     "wrong": [
+      "repeated"
+     ],
+     "same": "78f0c2a232"
+    },
+    {
+     "story": "bbbd1c698a",
+     "wrong": [
+      "repeated"
+     ],
+     "same": "4c5a291369"
+    },
+    {
+     "story": "98dbca7107",
+     "wrong": [
+      "severity",
+      "grouping"
+     ],
+     "severity": [
+      3,
+      [
+       5
+      ]
+     ],
+     "strangers": [
+      "c38e307c14"
+     ],
+     "why": "Report 3 covers gunfire in Quneitra, not the advance into Daraa."
+    },
+    {
+     "story": "a87c85d6a3",
+     "wrong": [
+      "repeated"
+     ],
+     "same": "06fffe3157"
+    },
+    {
+     "story": "17a65475ef",
+     "wrong": [
+      "severity"
+     ],
+     "severity": [
+      3,
+      [
+       2
+      ]
+     ]
+    },
+    {
+     "story": "d5c8021b02",
+     "wrong": [
+      "repeated"
+     ],
+     "same": "7e7c507739"
+    },
+    {
+     "story": "5247960960",
+     "wrong": [
+      "repeated"
+     ],
+     "same": "06fffe3157"
+    },
+    {
+     "story": "985f43f9bd",
+     "wrong": [
+      "repeated"
+     ],
+     "same": "78f0c2a232"
+    },
+    {
+     "story": "acdf28581b",
+     "wrong": [
+      "label"
+     ],
+     "label": "too strong",
+     "why": "The outlets appear to carry the same wire report."
+    },
+    {
+     "story": "980425c013",
+     "wrong": [
+      "label",
+      "grouping"
+     ],
+     "label": "too strong",
+     "strangers": [
+      "d2213fe23a"
+     ],
+     "why": "Wire copies inflate the newsroom count; Cappadocia is a separate event."
+    },
+    {
+     "story": "c46e5f6761",
+     "wrong": [
+      "grouping"
+     ],
+     "strangers": [
+      "066bae3cca",
+      "af058f7ea6",
+      "2fd2136ef6",
+      "081d7d4b4f"
+     ],
+     "why": "Those reports cover interceptions, not the discovery and removal of mines."
+    },
+    {
+     "story": "3c6364485b",
+     "wrong": [
+      "label"
+     ],
+     "label": "too strong",
+     "why": "The other outlets all attribute the story to Bloomberg."
+    },
+    {
+     "story": "730a3dd49b",
+     "wrong": [
+      "repeated"
+     ],
+     "same": "24bff1e36d"
+    },
+    {
+     "story": "8534b18e39",
+     "wrong": [
+      "severity"
+     ],
+     "severity": [
+      3,
+      [
+       4
+      ]
+     ]
+    },
+    {
+     "story": "a9c74558c5",
+     "wrong": [
+      "severity"
+     ],
+     "severity": [
+      3,
+      [
+       2
+      ]
+     ]
+    },
+    {
+     "story": "31971e8a6c",
+     "wrong": [
+      "grouping"
+     ],
+     "strangers": [
+      "daaaff96ae"
+     ],
+     "why": "Report 2 covers a separate airport closure, not the shooting."
+    },
+    {
+     "story": "6abc566150",
+     "wrong": [
+      "repeated"
+     ],
+     "same": "3894a9415d"
+    },
+    {
+     "story": "4ac6d2ec55",
+     "wrong": [
+      "repeated"
+     ],
+     "same": "3894a9415d"
+    },
+    {
+     "story": "da49ceb33f",
+     "wrong": [
+      "severity"
+     ],
+     "severity": [
+      3,
+      [
+       2
+      ]
+     ]
+    },
+    {
+     "story": "0d60487a15",
+     "wrong": [
+      "repeated"
+     ],
+     "same": "3894a9415d"
+    },
+    {
+     "story": "c269261aba",
+     "wrong": [
+      "repeated"
+     ],
+     "same": "06fffe3157"
+    },
+    {
+     "story": "27ecaa1c9e",
+     "wrong": [
+      "severity"
+     ],
+     "severity": [
+      3,
+      [
+       2,
+       4
+      ]
+     ]
+    },
+    {
+     "story": "15bc32adba",
+     "wrong": [
+      "severity"
+     ],
+     "severity": [
+      3,
+      [
+       2
+      ]
+     ]
+    }
+   ]
+  },
+  {
    "at": "2027-01-01T19:16:09+00:00",
    "examiner": "gpt-6.2-sol",
    "stories": 50,
