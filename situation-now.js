@@ -42,15 +42,16 @@
 
   const data = {}, tried = new Set(); let asked = false;
   const read = name => (window.menaSiteJson ? window.menaSiteJson(name, {maxAgeMs:6e4}) : fetch(name).then(r => r.ok ? r.json() : Promise.reject(r.status))).catch(() => null);
-  const FILES = {desk:"data/desk.json", feed:"data/feed.json", geo:"map/shapes.json", flows:"data/portwatch.json", notices:"data/situation.json", oil:"data/hormuz-exposure.json", prices:"data/commodities.json", quotes:"data/market-quotes.json"};
+  const FILES = {desk:"data/desk.json", feed:"data/feed.json", geo:"map/shapes.json", flows:"data/portwatch.json", notices:"data/situation.json", oil:"data/hormuz-exposure.json", prices:"data/commodities.json", quotes:"data/market-quotes.json", escalation:"data/escalation.json"};
   // Fetched when first needed: the detail files when the reader first points at, or opens, a country or strait.
   const LATER = {deck:{bab:"data/bab-exposure.json", freight:"data/shipping.json"}, military:{gps:"data/layers/gps.json"}, energy:{cables:"data/layers/cables.geojson", breakeven:"data/fiscal-breakevens.json"},
     detail:{bypass:"data/bypass-routes.json", bab:"data/bab-exposure.json", week:"data/country-week.json", travel:"data/travel-advice.json", net:"data/connectivity.json", economy:"data/country-indicators.json", breakeven:"data/fiscal-breakevens.json"}}, wanted = new Set();
   const want = group => { if (LATER[group] && !wanted.has(group)) { wanted.add(group); load(LATER[group]); } };
   /** Each file shows as soon as it arrives, so one slow file holds nothing else back. A failed file keeps its last good copy. */
   function load(files = Object.assign({}, FILES, ...[...wanted].map(g => LATER[g]))) {
-    for (const [key, name] of Object.entries(files)) read(name).then(v => { if (v) data[key] = v; tried.add(key); if (key === "desk") asked = true; soon(); });
+    for (const [key, name] of Object.entries(files)) read(name).then(v => { if (v) data[key] = v; tried.add(key); if (key === "desk") asked = true; if (key === "escalation") warChanged(); soon(); });
   }
+  let war = ""; const warChanged = () => { const e = window.MenaAnswers?.escalation(data.escalation), now = e ? `${e.set} ${e.since}` : ""; if (now !== war) { war = now; document.dispatchEvent(new Event("mena:escalation")); } };
   let frame = 0; const soon = () => { frame ||= setTimeout(() => { frame = 0; render(); }, 60); };
   const none = words => window.menaDeskNone?.(words) || words;   // says so when the file has failed or is still loading
   const dated = (what, at) => window.MenaProv?.stale?.(what, at) === "dated" ? "Out of date. " : "";
@@ -101,15 +102,19 @@
   }
   function verdict(all) {
     const hits = attacks(), bad = all.filter(g => g.known && g.tone !== "ok"), fine = all.filter(g => g.known && g.tone === "ok");
-    if (!all.some(g => g.known)) return asked ? {head:"No current assessment of the straits.", sub:"The figures below carry their own dates."} : {head:"Reading the situation…", sub:""};
+    const strikes = window.MenaAnswers?.strikes(data.escalation) || "";
+    if (!all.some(g => g.known)) return strikes ? {head:strikes, sub:asked ? "No current assessment of the straits." : ""} : asked ? {head:"No current assessment of the straits.", sub:"The figures below carry their own dates."} : {head:"Reading the situation…", sub:""};
     const recent = Date.now() - Date.parse(data.flows?.through) < 14 * DAY, says = g => `${g.short} is ${g.says}${g.tone === "bad" && recent && g.share != null ? `, at ${g.share}% of usual tracked ships` : ""}`;
     const head = (bad.length ? bad.map(says).join("; ") : "The straits are open") + "." + (hits.known && hits.total ? ` ${hits.total} ship ${hits.total === 1 ? "attack" : "attacks"} reported by UKMTO in seven days.` : "");
     const top = STATES.map(s => ({...s, v:level(s.id)})).filter(s => s.v?.n === 5), up = top.filter(s => s.v.was).sort((a, b) => a.v.changedAt < b.v.changedAt ? 1 : -1)[0], oil = brentMove();
-    const parts = [];
-    if (top.length) parts.push(`${list(top.map(s => s.name))} ${top.length === 1 ? "is" : "are"} at the highest risk level, 5 of 5${up ? `${top.length === 1 ? ", up" : `; ${up.name} rose`}${top.length === 1 ? ` from ${up.v.was}` : " to it"} on ${day(up.v.changedAt)}` : ""}.`);
-    if (fine.length && bad.length) parts.push(list(fine.map(says)) + ".");
+    const parts = strikes ? [head] : [];
+    // No level sentence while it misses where the strikes fall.
+    const behind = strikes && arr(data.escalation.theatres).some(id => Object.values(OWN).includes(id) && !top.some(s => OWN[s.id] === id));
+    if (top.length && !behind) parts.push(`${list(top.map(s => s.name))} ${top.length === 1 ? "is" : "are"} at the highest risk level, 5 of 5${up ? `${top.length === 1 ? ", up" : `; ${up.name} rose`}${top.length === 1 ? ` from ${up.v.was}` : " to it"} on ${day(up.v.changedAt)}` : ""}.`);
+    const also = strikes ? fine.filter(g => g.id !== "suez") : fine;
+    if (also.length && bad.length) parts.push(list(also.map(says)) + ".");
     if (oil) parts.push(`Brent ${oil.live ? "is" : "closed at"} $${oil.now.toFixed(2)}${oil.live ? "" : ` on ${day(oil.at)}`}, ${oil.move >= 0 ? "up" : "down"} ${Math.abs(oil.move).toFixed(1)}% since the war began.`);
-    return {head, sub:parts.join(" ")};
+    return {head:strikes || head, sub:parts.join(" ")};
   }
   /** The published country score: the six dimensions at the release's own weights, with its past values. */
   function score(id) {
@@ -390,7 +395,7 @@
   /** What the review says of a country. The strait's part is left out where the line above has given it. */
   const told = v => v?.own ? v.line.replace(/ ?The Strait of Hormuz, on its coast.*$/, "") : v?.line;
   function country(s) {
-    const c = card(s.id), v = level(s.id), all = score(s.id), t = threat(s.id); if (!c && !v) return `<p>${none("No current assessment.")}</p>`;
+    const c = card(s.id), v = level(s.id), all = score(s.id), t = threat(s.id), old = t && window.MenaAnswers?.underReview(data.escalation, t.set, col("scenarios", t.set)?.assessedAt || col("scenarios", t.set)?.asOf); if (!c && !v) return `<p>${none("No current assessment.")}</p>`;
     const news = newsOf(s.id, 5), want = arr(c?.up).slice(0, 2), ease = arr(c?.down).slice(0, 2), bar = ([k, label]) => `<li title="${esc(c.why?.[k] || "")}"><span>${label}</span><i class="gn-bar" aria-hidden="true"><i style="inline-size:${c[k] * 10}%;background:var(--lv${Math.min(5, Math.ceil(c[k] / 2))})"></i></i><b>${c[k]}</b></li>`;
     const eco = k => data.economy?.indicators?.[k]?.values?.[s.id], adv = data.travel?.countries?.[s.id]?.us?.level, net = data.net?.countries?.[s.id];
     const glanceAt = [["Position", s.id === "YE" ? s.fixed : ""], [`GDP growth ${data.economy?.year || ""}`, eco("growth") != null ? `${eco("growth") > 0 ? "+" : "−"}${Math.abs(eco("growth"))}% (IMF forecast)` : ""], ["US travel advice", adv ? `Level ${adv} of 4` : ""], ["Internet", net?.share != null ? net.state === "normal" ? "Normal" : `${net.share}% of usual` : ""]].filter(r => r[1]);
@@ -399,7 +404,7 @@
       ${told(v) ? `<p>${esc(told(v))}${v.refs.length ? ` <small>${v.refs.slice(0, 3).filter(r => /^https?:/.test(r.url || "")).map(r => `<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(String(r.publisher || "Source").replace(/ \(via .*\)/, ""))}</a>`).join(", ")}</small>` : ""}</p>` : ""}
       ${v ? `<p class="gn-go"><button type="button" class="btn sm" data-level-alert="level:${s.id}">${v.n < 5 ? "Set an alert if it rises" : "Set an alert if it falls"}</button></p>` : ""}
       ${weekStrip(s.id)}
-      ${t ? `<section class="gn-threat"><h3>The worst case most likely to reach it</h3><p><b>${esc(t.worst.name)}</b><strong>${t.worst.prob}%</strong></p><i class="gn-bar" aria-hidden="true"><i style="inline-size:${t.worst.prob}%;background:var(--bad)"></i></i><p>The chance of this scenario by ${esc(String(col("scenarios", t.set)?.horizon || "").split(/ – | - /).at(-1))}${t.move ? `, ${t.move > 0 ? "up" : "down"} ${Math.abs(t.move)} points since ${day(t.since)}` : ""}. ${esc(reach(s.id, t.set))}</p>${t.trigger ? `<p>Likelier if: ${esc(t.trigger)}.</p>` : ""}${t.likely.id !== t.worst.id ? `<p><small>Likeliest outcome now: ${esc(t.likely.name)}, ${t.likely.prob}%.</small></p>` : ""}</section>` : ""}
+      ${t ? `<section class="gn-threat"><h3>The worst case most likely to reach it</h3><p><b>${esc(t.worst.name)}</b><strong>${t.worst.prob}%</strong></p><i class="gn-bar" aria-hidden="true"><i style="inline-size:${t.worst.prob}%;background:var(--bad)"></i></i><p>The chance of this scenario by ${esc(String(col("scenarios", t.set)?.horizon || "").split(/ – | - /).at(-1))}${t.move && !old ? `, ${t.move > 0 ? "up" : "down"} ${Math.abs(t.move)} points since ${day(t.since)}` : ""}. ${esc(reach(s.id, t.set))}</p>${old ? `<p>Under review. Set before the strikes began.</p>` : ""}${t.trigger && !old ? `<p>Likelier if: ${esc(t.trigger)}.</p>` : ""}${t.likely.id !== t.worst.id && !old ? `<p><small>Likeliest outcome now: ${esc(t.likely.name)}, ${t.likely.prob}%.</small></p>` : ""}</section>` : ""}
       ${reaches(s)}${babReaches(s)}
       <h3>Latest developments</h3>${news.length ? `<ul class="gn-list">${news.map(item).join("")}</ul>` : noNews(s)}
       ${c ? `<h3>Country profile</h3><p><small>Slower-moving strengths and weaknesses, each 1 to 10${all ? `; ${all.now.toFixed(1)} overall` : ""}. Reviewed ${day(col("scorecards", "latest")?.asOf)}.</small></p><ul class="gn-dims">${SCORES.map(bar).join("")}</ul>` : ""}
@@ -509,7 +514,9 @@
       if (!fresh && !listed.length) put("gnChanges", `<li class="empty">${source?.failed?.() ? "The news feed is unavailable right now." : "Loading reports…"}</li>`);
       return;
     }
-    const all = reports(), rows = source.main(all.map(x => x.r), 10).map(r => all.find(x => x.r === r)); listed = rows.map(x => x.r);
+    const all = reports(), lead = source.pinned?.(window.MenaAnswers?.escalation(data.escalation)?.leadEventId);
+    const pin = lead && HOME.has(lead.origin || lead.theatre) && Date.now() - Date.parse(lead.newFactAt || lead.last) < DAY ? {r:lead, e:arr(data.feed?.events).find(e => e.eventId === lead.eventId) || lead} : null;
+    const rows = source.main(all.map(x => x.r), 10, Date.now(), pin?.r).map(r => r === pin?.r ? pin : all.find(x => x.r === r)); listed = rows.map(x => x.r);
     put("gnChanges", rows.map(item).join("") || `<li class="empty">No report in the last 24 hours.</li>`);
     whole();
     el.removeAttribute("aria-busy"); window.MenaChanges?.setAbove?.(listed);
@@ -528,11 +535,13 @@
     const cases = arr(s?.cases).filter(c => Number.isFinite(c.prob)); if (!cases.length) return `<p class="empty">${asked ? none("No scenario set yet.") : "Loading…"}</p>`;
     const past = arr(s.history).filter(h => cases.every(c => Number.isFinite(h.p?.[c.id]))), t = past.map(h => Date.parse(h.d)), t0 = t[0], t1 = t.at(-1), W = 360, H = 96;
     const X = n => (n - t0) / (t1 - t0) * W, peak = Math.max(70, ...past.flatMap(h => cases.map(c => h.p[c.id]))), Y = n => H - n / peak * H, prior = past.filter(h => t1 - Date.parse(h.d) >= 7 * DAY).at(-1);
-    const chart = past.length > 2 ? `<figure><div ${plot("odds", t, cases.map(c => ({name:c.name, v:past.map(h => h.p[c.id])})), n => n + "%")} role="group" aria-label="${title[set]}: probability of each outcome. Arrow keys read each day."><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">${[25, 50].map(n => `<path d="M0 ${Y(n)}H${W}" class="grid"/>`).join("")}${cases.map(c => `<polyline class="t-${tone[c.color] || "none"}" points="${past.map((h, i) => `${X(t[i]).toFixed(1)},${Y(h.p[c.id]).toFixed(1)}`).join(" ")}"/>`).join("")}</svg></div><figcaption><span>${day(past[0].d)}</span><span>${day(past.at(-1).d)}</span></figcaption></figure>` : "";
+    const old = window.MenaAnswers?.underReview(data.escalation, set, s.assessedAt || s.asOf), iran = col("scenarios", "iran");
+    const assumed = set === "redsea" && window.MenaAnswers?.underReview(data.escalation, "iran", iran?.assessedAt || iran?.asOf) && window.MenaAnswers.assumesIran({id:set, ...s});
+    const chart = past.length > 2 ? `<figure${old ? ' class="is-old"' : ""}><div ${plot("odds", t, cases.map(c => ({name:c.name, v:past.map(h => h.p[c.id])})), n => n + "%")} role="group" aria-label="${title[set]}: probability of each outcome. Arrow keys read each day."><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">${[25, 50].map(n => `<path d="M0 ${Y(n)}H${W}" class="grid"/>`).join("")}${cases.map(c => `<polyline class="t-${tone[c.color] || "none"}" points="${past.map((h, i) => `${X(t[i]).toFixed(1)},${Y(h.p[c.id]).toFixed(1)}`).join(" ")}"/>`).join("")}</svg></div><figcaption><span>${day(past[0].d)}</span><span>${day(past.at(-1).d)}</span></figcaption></figure>` : "";
     const worse = cases.filter(c => tone[c.color] === "bad").sort((a, b) => b.prob - a.prob)[0], lead = worse?.raise?.[0];
-    return `<div class="gn-tabs" role="group" aria-label="Scenario set">${["iran", "redsea"].map(id => `<button type="button" data-set="${id}" aria-pressed="${id === set}">${title[id]}</button>`).join("")}</div>${chart}
-      <ul class="gn-out">${cases.map(c => { const d = prior ? c.prob - prior.p[c.id] : 0; return `<li data-hover="set:${set}"><i class="t-${tone[c.color] || "none"}" aria-hidden="true"></i><span>${esc(c.name)}</span><small>${d ? `${d > 0 ? "▲" : "▼"} ${Math.abs(d)}` : ""}</small><b>${c.prob}%</b></li>`; }).join("")}</ul>
-      ${lead ? `<p><b>${esc(worse.name)} becomes likelier if</b> ${esc(/^(An?|The) /.test(lead) ? lead[0].toLowerCase() + lead.slice(1) : lead)}.</p>` : ""}<p><small>${dated("scenarios", s.assessedAt || s.asOf)}Automated estimates to ${esc((s.horizon || "").split(/ – | - /).at(-1))}. ${prior ? `Arrows show the change since ${day(prior.d)}.` : ""}</small></p>`;
+    return `<div class="gn-tabs" role="group" aria-label="Scenario set">${["iran", "redsea"].map(id => `<button type="button" data-set="${id}" aria-pressed="${id === set}">${title[id]}</button>`).join("")}</div>${old ? `<p class="gn-review"><b>Under review.</b> ${esc(window.MenaAnswers.reviewReason(s.assessedAt || s.asOf))}</p>` : assumed ? `<p class="gn-review">Assumes the Iran base case, which is under review.</p>` : ""}${chart}
+      <ul class="gn-out${old ? " is-old" : ""}">${cases.map(c => { const d = prior && !old ? c.prob - prior.p[c.id] : 0; return `<li data-hover="set:${set}"><i class="t-${tone[c.color] || "none"}" aria-hidden="true"></i><span>${esc(c.name)}</span><small>${d ? `${d > 0 ? "▲" : "▼"} ${Math.abs(d)}` : ""}</small><b>${c.prob}%</b></li>`; }).join("")}</ul>
+      ${lead && !old ? `<p><b>${esc(worse.name)} becomes likelier if</b> ${esc(/^(An?|The) /.test(lead) ? lead[0].toLowerCase() + lead.slice(1) : lead)}.</p>` : ""}<p><small>${dated("scenarios", s.assessedAt || s.asOf)}Automated estimates to ${esc((s.horizon || "").split(/ – | - /).at(-1))}. ${prior && !old ? `Arrows show the change since ${day(prior.d)}.` : ""}</small></p>`;
   }
   /** Replace a panel when its content changed. The keyboard stays on the same story, country or button. */
   const SAME = ["data-event-id", "data-pick", "data-maplens", "data-day", "data-set", "data-reach", "data-plot", "href"];
@@ -559,7 +568,7 @@
     return {id, name:s.name, oil:Number.isFinite(total) ? total : 0, way:id === "OM" ? "Not needed" : roundOf(s), rank:["none", "almost none"].includes(s.route) ? 0 : id === "IR" ? 1 : s.route ? 2 : 3,
       ports:fresh && usual ? Math.round(ports.reduce((n, r) => n + r.current, 0) / usual * 100) : null, detail:ports.map(r => `${portName(r)} ${r.current}, usually ${r.usual}`).join("; "), through:fresh ? day(t) : ""};
   }
-  window.MenaGulfNow = {render, trust, exposure, attacks, gates, verdict, level, threat, listed:() => listed, strikeAt, pick:id => pick(id)};
+  window.MenaGulfNow = {render, escalation:() => data.escalation, trust, exposure, attacks, gates, verdict, level, threat, listed:() => listed, strikeAt, pick:id => pick(id)};
   // The strip of four panels can stand below, among the panels the reader arranges (today-arrange.js). It answers there as it does here.
   const home = $("gulfNow"), strip = $("gnDeck");
   const both = (type, answer, options) => { home?.addEventListener(type, answer, options); strip?.addEventListener(type, e => { if (!home.contains(strip)) answer(e); }, options); };

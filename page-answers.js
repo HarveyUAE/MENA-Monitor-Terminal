@@ -18,6 +18,23 @@
     const tied = cases.filter(c => c.prob === first.prob).map(c => c.name); if (tied.length > 1) return `${words(tied)} are equally likely, at ${first.prob}% each.`;
     return `${first.name} is the likeliest outcome at ${first.prob}%${change}.`;
   }
+  /* data/escalation.json: none, stale or inactive changes nothing. */
+  const HOUR = 36e5, SIDES = {US:"the US", IL:"Israel", IR:"Iran"}, GCC = {SA:"Saudi Arabia", AE:"the UAE", QA:"Qatar", KW:"Kuwait", BH:"Bahrain", OM:"Oman"};
+  const capital = text => text.replace(/^./, c => c.toUpperCase());
+  const escalation = (file, now = Date.now()) => file?.version === 1 && file.active === true && Math.abs(now - Date.parse(file.checkedAt)) < 6 * HOUR && Number.isFinite(Date.parse(file.since)) ? file : null;
+  /* The headline, in fixed words only. */
+  function strikes(file, now = Date.now(), max = 140) {
+    const e = escalation(file, now), by = list(e?.attackers), on = list(e?.targets);
+    if (!by.length || !on.length || ![...by, ...on].every(id => SIDES[id])) return "";
+    const target = words(on.map(id => SIDES[id])), recent = now - Date.parse(e.lastMet) < 4 * HOUR;
+    const first = `${capital(words(by.map(id => SIDES[id])))} ${recent ? `${by.length > 1 ? "are" : "is"} striking` : "struck"} ${target}.`;
+    const hit = [...new Set(list(e.reach))].map(id => GCC[id]).filter(Boolean); if (!hit.length) return first;
+    const fired = names => `${first} ${capital(target)} ${on.length > 1 ? "have" : "has"} fired at ${names}.`, full = fired(words(hit)), rest = hit.length - 3;
+    return full.length <= max || rest < 1 ? full : fired(`${hit.slice(0, 3).join(", ")} and ${rest} other Gulf ${rest === 1 ? "state" : "states"}`);
+  }
+  const underReview = (file, set, assessedAt, now = Date.now()) => { const e = escalation(file, now); return Boolean(e && e.set === set && Date.parse(e.since) > Date.parse(assessedAt)); };
+  const reviewReason = assessedAt => `These estimates were set on ${day(assessedAt)}, before the strikes began.`;
+  const assumesIran = set => (set?.id === "redsea" && set.resolution?.date === "2027-02-28") || (set?.resolution?.condition?.set === "iran" && set.resolution.condition.outcome === "base") || /\bconditional on the Iran set.s current base case/i.test(set?.method || "");
   /** rows: [{name, level, prev, changedAt}] for the theatres with a current level. rules: when the rules for levels last changed;
       for a week after that, a level that has not moved since says nothing about the days before. */
   function theatres(rows, now = Date.now(), rules = "") {
@@ -235,5 +252,5 @@
   }
   /** count: updates that match; following: whether anything is followed at all. */
   const watching = (count, following) => !following ? "Follow a country, a strait or a word to collect its news here." : count ? `${count} ${count === 1 ? "update" : "updates"} in the past 72 hours ${count === 1 ? "matches" : "match"} what you follow.` : "Nothing in the past 72 hours matches what you follow.";
-  root.MenaAnswers = {alerts, watching, map, economies, growth, research, calm, warning, freshness, news, wire, saved, timeline, sources, notice, exposure, scores, weakest, scenarios, since, theatres, levels, markets, price, indices, leaders, commodities, above, calendar, fiscal, dubai, hormuz, strait, finance, straits, words, day};
+  root.MenaAnswers = {escalation, strikes, underReview, reviewReason, assumesIran, alerts, watching, map, economies, growth, research, calm, warning, freshness, news, wire, saved, timeline, sources, notice, exposure, scores, weakest, scenarios, since, theatres, levels, markets, price, indices, leaders, commodities, above, calendar, fiscal, dubai, hormuz, strait, finance, straits, words, day};
 })(typeof window === "undefined" ? globalThis : window);

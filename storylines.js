@@ -100,7 +100,17 @@
     const lead = leadOf(event), age = (now - Date.parse(lead.t)) / 36e5;
     if (!Number.isFinite(age)) return base;
     const noise = /\b(fake colonel|fake .{0,12}colonel|rapper|shoplifting|influencer|traffic fine|recipes?)\b/i.test(lead.title);
-    return base + (editorial(event, now) ? 4.6 : 0) - (noise ? 4 : 0) -
+    // Reward breadth only while new facts are arriving. Never count reprints
+    // or combine this credit with the existing editorial priority.
+    const r = event.ranked, ev = r?.evidence;
+    const elapsed = (now - Date.parse(r?.newFactAt)) / 36e5;
+    const active = age >= 0 && age < 12 && elapsed >= 0 && elapsed < 3 &&
+      r?.digestEligible === true && severity(event) >= 3 && ev?.status === "confirmed" &&
+      ev.provenance === true && ev.contestChecked === true && ev.partisanOnly === false &&
+      Number.isInteger(ev.independentCount) && ev.independentCount >= 6 &&
+      (event.items || []).some(x => !isRelay(x));
+    const breadth = active ? Math.min(2.5, Math.log2(ev.independentCount / 4)) * (1 - elapsed / 3) : 0;
+    return base + (editorial(event, now) ? 4.6 : breadth) - (noise ? 4 : 0) -
       Math.min(2.5, Math.max(0, age - 12) * .105);
   }
 

@@ -512,7 +512,7 @@ def test_every_model_step_has_a_budget_below_its_limit():
             assert budget <= (int(limit[1]) * 60 if limit else job) - 45, (path.name, step[:60])
             seen, total = seen + 1, total + budget
         assert total <= job - 180, path.name
-    assert seen == 8  # Includes the independent daily theatre readings.
+    assert seen == 9  # Includes the independent daily theatre readings and the campaign review.
 
 
 def test_a_reply_cut_off_at_the_limit_is_not_used(monkeypatch):

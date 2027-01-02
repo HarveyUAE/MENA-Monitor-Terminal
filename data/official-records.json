@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2027-01-01T22:56:19Z",
+ "generatedAt": "2027-01-02T08:45:41Z",
  "sanctions": {
   "days": 45,
   "lists": {
@@ -9,7 +9,7 @@
     "name": "US sanctions list (SDN)",
     "url": "https://ofac.treasury.gov/recent-actions",
     "ok": true,
-    "checkedAt": "2027-01-01T22:56:19Z",
+    "checkedAt": "2027-01-02T08:45:41Z",
     "total": 19821,
     "regional": 6190,
     "publishedAt": "2026-12-18T00:00:00Z"
@@ -19,7 +19,7 @@
     "name": "US consolidated list (non-SDN)",
     "url": "https://ofac.treasury.gov/recent-actions",
     "ok": true,
-    "checkedAt": "2027-01-01T22:56:19Z",
+    "checkedAt": "2027-01-02T08:45:41Z",
     "total": 1068,
     "regional": 56,
     "publishedAt": "2026-11-04T00:00:00Z"
@@ -29,7 +29,7 @@
     "name": "UK sanctions list",
     "url": "https://www.gov.uk/government/publications/the-uk-sanctions-list",
     "ok": true,
-    "checkedAt": "2027-01-01T22:56:19Z",
+    "checkedAt": "2027-01-02T08:45:41Z",
     "total": 6478,
     "regional": 1668,
     "publishedAt": "2026-12-30T00:00:00Z"
@@ -39,10 +39,10 @@
     "name": "UN Security Council list",
     "url": "https://main.un.org/securitycouncil/en/content/un-sc-consolidated-list",
     "ok": true,
-    "checkedAt": "2027-01-01T22:56:19Z",
+    "checkedAt": "2027-01-02T08:45:41Z",
     "total": 1008,
     "regional": 442,
-    "publishedAt": "2027-01-01T00:00:07Z"
+    "publishedAt": "2027-01-02T00:00:03Z"
    },
    "eu-oj": {
     "by": "EU",
@@ -50,7 +50,7 @@
     "url": "https://www.sanctionsmap.eu/",
     "additionsOnly": true,
     "ok": false,
-    "checkedAt": "2027-01-01T22:56:19Z",
+    "checkedAt": "2027-01-02T08:45:41Z",
     "laws": 20,
     "unread": [
      {
@@ -882,47 +882,6 @@
       "type": "individual"
      }
     ]
-   },
-   {
-    "list": "SDN",
-    "date": "2026-11-18",
-    "op": "listed",
-    "subject": "Counter-terrorism",
-    "count": 6,
-    "types": {
-     "individual": 3,
-     "entity": 3
-    },
-    "countries": {
-     "LB": 5,
-     "TR": 1
-    },
-    "names": [
-     {
-      "name": "Khechen Hassan",
-      "type": "individual"
-     },
-     {
-      "name": "Khechen Ibrahim",
-      "type": "individual"
-     },
-     {
-      "name": "Gold Global Company",
-      "type": "entity"
-     },
-     {
-      "name": "Sankari Gold Kuyumculuk Ticaret Limited Sirketi",
-      "type": "entity"
-     },
-     {
-      "name": "Wa Ta'awanu Association",
-      "type": "entity"
-     },
-     {
-      "name": "Chouman Afif Abdel Rida",
-      "type": "individual"
-     }
-    ]
    }
   ]
  },
@@ -930,23 +889,10 @@
   "name": "US National Geospatial-Intelligence Agency",
   "url": "https://msi.nga.mil/NavWarnings",
   "ok": true,
-  "checkedAt": "2027-01-01T22:56:19Z",
+  "checkedAt": "2027-01-02T08:45:41Z",
   "asOf": "2026-12-31T19:15:00Z",
   "read": 389,
   "items": [
-   {
-    "id": "HYDROPAC 3879/2026",
-    "area": "arabian",
-    "areaName": "Arabian Sea",
-    "kind": "threat",
-    "issuedAt": "2026-12-30T08:10:00Z",
-    "until": "2027-01-02T08:13:00Z",
-    "at": [
-     9.017,
-     50.583
-    ],
-    "text": "INDIAN OCEAN.\nSOMALIA.\n1. VESSEL ATTACKED IN 09-01.00N 050-35.00E\n   AT 291100Z DEC. VESSELS ARE ADVISED TO\n   KEEP CLEAR OF THIS POSITION AND TO\n   EXERCISE EXTREME CAUTION.\n2. CANCEL THIS MSG 020813Z JAN 27."
-   },
    {
     "id": "HYDROPAC 3837/2026",
     "area": "hormuz",

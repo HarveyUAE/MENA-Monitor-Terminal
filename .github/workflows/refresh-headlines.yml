@@ -53,6 +53,8 @@ on:
       - scripts/archive_briefings.py
       - scripts/sync_desk.py
       - scripts/refresh_risk.py
+      - scripts/escalation.py
+      - scripts/scenario_shadow.py
       - scripts/financial_records.py
       - scripts/national_releases.py
       - scripts/lebanon_releases.py
@@ -145,6 +147,13 @@ jobs:
         env:
           MENA_HELD_NEWS_URLS: ${{ secrets.MENA_HELD_NEWS_URLS }}
         run: python scripts/sync_desk.py --holds-only
+      - name: Check by rule for a large-scale campaign (no model)
+        # Writes data/escalation.json. Without it, or with it inactive, everything below behaves as usual.
+        continue-on-error: true
+        timeout-minutes: 2
+        env:
+          MENA_HELD_NEWS_URLS: ${{ secrets.MENA_HELD_NEWS_URLS }}
+        run: python scripts/escalation.py
       - name: Update Gulf index closes (hourly, public delayed quotes)
         continue-on-error: true
         timeout-minutes: 3
@@ -165,6 +174,26 @@ jobs:
           MENA_HELD_NEWS_URLS: ${{ secrets.MENA_HELD_NEWS_URLS }}
         run: |
           timeout 150s python scripts/financial_records.py || rm -f data/financial-records.json
+      - name: Re-weigh the scenarios at once during a large-scale campaign
+        # Exits quietly otherwise. refresh_risk.py below publishes the result in the same run.
+        continue-on-error: true
+        timeout-minutes: 5
+        env:
+          AI_BUDGET_SECONDS: "220"
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_ROUTINE_MODELS: ${{ vars.OPENAI_ROUTINE_MODELS }}
+          OPENAI_ANALYSIS_MODELS: ${{ vars.OPENAI_ANALYSIS_MODELS }}
+          OPENAI_JUDGMENT_MODELS: ${{ vars.OPENAI_JUDGMENT_MODELS }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          AI_ROUTINE_MODELS: ${{ vars.AI_ROUTINE_MODELS }}
+          AI_STRONG_MODELS: ${{ vars.AI_STRONG_MODELS }}
+          AI_PROVIDERS: ${{ vars.AI_PROVIDERS }}
+          GEMINI_ROUTINE_MODELS: ${{ vars.GEMINI_ROUTINE_MODELS }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          GEMINI_MODELS: ${{ vars.GEMINI_MODELS }}
+          MENA_HELD_NEWS_URLS: ${{ secrets.MENA_HELD_NEWS_URLS }}
+        run: python scripts/scenario_shadow.py --escalation
       - name: Review regional levels, country scores and scenarios when due
         id: risk
         timeout-minutes: 12
@@ -262,6 +291,8 @@ jobs:
           if [ -f data/alerts.json ]; then git add data/alerts.json; fi
           if [ -f data/hormuz-memory.json ]; then git add data/hormuz-memory.json; fi
           if [ -f data/ai-modes.json ]; then git add data/ai-modes.json; fi
+          if [ -f data/escalation.json ]; then git add data/escalation.json; fi
+          if [ -f data/scenario-shadow.json ]; then git add data/scenario-shadow.json; fi
           if [ -d data/ai-usage ]; then git add data/ai-usage; fi
           git rm -q --ignore-unmatch data/story-notes.json   # the AI lines it cached are gone
           if [ -f data/news.json ]; then git add data/news.json; fi

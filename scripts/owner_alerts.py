@@ -187,6 +187,16 @@ def filter_review(review):
             if review["on"] else f"**News filter: the rules stay as they are.** {found} That did not pass the test.")
 
 
+def campaign_alert(seen, state):
+    """(since of the campaign last told, a line when a new one has started)."""
+    told = seen.get("escalation")
+    since = state.get("since") if state.get("active") is True else None
+    if not since or since == told or not parse(since):
+        return told, ""
+    return since, (f"**A large-scale campaign against Iran is under way, first reported {day(parse(since))}.** "
+                   f"{number(state.get('newsrooms')) or 0:.0f} newsrooms report it. [See it on the site]({SITE})")
+
+
 def main(previous, body_out, comment_out, data=DATA, now=None):
     before = Path(previous).read_text(encoding="utf8")
     found = MARKER.search(before)
@@ -201,6 +211,15 @@ def main(previous, body_out, comment_out, data=DATA, now=None):
         Path(body_out).write_text(before, encoding="utf8")
         Path(comment_out).write_text("", encoding="utf8")
         return
+    try:
+        campaign = read("escalation")
+    except (OSError, ValueError):
+        campaign = {}
+    told, line = campaign_alert(seen, campaign if isinstance(campaign, dict) else {})
+    if told:
+        state["escalation"] = told
+    if seen and line:   # the first run only takes note
+        lines.insert(0, line)
     try:
         review = read("filter-review")
     except (OSError, ValueError):

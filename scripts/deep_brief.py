@@ -22,6 +22,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import ai_drafts as drafts
+import escalation
 import facts
 from ai_drafts import (CONFIDENCE, DUBAI, GULF_CHANNELS, loose_figures, without_dates, NUMBERS, REGION_WORDS, STARTERS, DraftError, Models, NoReply,
                        drop_repeats, extract_json, fact_words, iso, leaks_ids, load_json,
@@ -732,13 +733,16 @@ def scenario_bands(desk):
     return out
 
 
-def due(current, now, force, bands=None, scenario_rows=None, reversed_=False):
+def due(current, now, force, bands=None, scenario_rows=None, reversed_=False, since=None):
     if force:
         return True
     made, local = parse_time(current.get("generatedAt")), now.astimezone(DUBAI)
     brief = current.get("brief") or {}
     if made and timedelta(0) <= now - made < RETRY:
         return False
+    # A large-scale campaign began after this brief was written (escalation.py).
+    if since and made and parse_time(since) > made:
+        return True
     if brief.get("depth") != "deep":
         return True
     if brief.get("date") != local.date().isoformat():
@@ -776,7 +780,8 @@ def write_brief(data_dir, models, now, holds, force=False):
     path = data_dir / "ai-brief.json"
     desk, current, store = load_json(data_dir / "desk.json", {}), load_json(path, {}), facts.load(data_dir, now)
     overtaken = facts.reversed_since(store, "brief", current.get("generatedAt"))
-    if not due(current, now, force, scenario_bands(desk), (desk.get("cols") or {}).get("scenarios"), overtaken):
+    since = (escalation.current(data_dir, now) or {}).get("since")
+    if not due(current, now, force, scenario_bands(desk), (desk.get("cols") or {}).get("scenarios"), overtaken, since):
         return "fresh"
     models.background = facts.block(store)
     feed = load_json(data_dir / "feed.json", {})

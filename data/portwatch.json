@@ -1,71 +1,92 @@
 {
-  "checked": "2027-01-01T23:45:37+00:00",
+  "checked": "2027-01-02T10:45:38+00:00",
   "ok": true,
   "capacityComparison": {
-    "through": "2026-12-31",
-    "prior": "2026-12-24",
+    "through": "2027-01-01",
+    "prior": "2026-12-25",
     "rows": [
       {
-        "before": 162,
-        "after": 209,
-        "change": 29.0
+        "before": 164,
+        "after": 156,
+        "change": -4.9
       },
       {
-        "before": 12,
-        "after": 14,
-        "change": 16.7
+        "before": 10,
+        "after": 16,
+        "change": 60.0
       },
       {
-        "before": 1174409,
-        "after": 1042246,
-        "change": -11.3
+        "before": 1263228,
+        "after": 947306,
+        "change": -25.0
       },
       {
-        "before": 685072,
-        "after": 521123,
-        "change": -23.9
+        "before": 884260,
+        "after": 414446,
+        "change": -53.1
       }
     ],
-    "gap": 40.3,
+    "gap": 20.1,
     "oilDays": 12
   },
   "crossings": {
     "source": "hormuz.data-tracking.net",
     "url": "https://hormuz.data-tracking.net/",
-    "through": "2026-12-31",
-    "prior": 162,
-    "current": 209,
-    "checked": "2027-01-01T23:45:37+00:00",
+    "through": "2027-01-01",
+    "prior": 164,
+    "current": 156,
+    "checked": "2027-01-02T10:45:38+00:00",
     "day": {
-      "total": 45,
-      "inbound": 11,
-      "outbound": 34,
-      "to": "2027-01-01T23:31:20+00:00"
+      "total": 27,
+      "inbound": 7,
+      "outbound": 20,
+      "to": "2027-01-02T10:31:16+00:00"
     }
   },
   "oilOut": {
-    "through": "2026-12-31",
-    "current": 1042246,
-    "tankers": 14
+    "through": "2027-01-01",
+    "current": 947306,
+    "tankers": 16
   },
   "gasOut": {
-    "through": "2026-12-31",
+    "through": "2027-01-01",
     "current": 113701,
     "ships": 3
   },
   "dryCargo": {
-    "through": "2026-12-31",
-    "current": 84,
-    "tonsIn": 784778,
-    "tonsOut": 962902
+    "through": "2027-01-01",
+    "current": 67,
+    "tonsIn": 656088,
+    "tonsOut": 787089
   },
   "fujairah": {
-    "through": "2026-12-31",
-    "current": 1339735,
+    "through": "2027-01-01",
+    "current": 1340234,
     "loadings": 6,
-    "prior": 1404475,
-    "priorLoadings": 7,
+    "prior": 935183,
+    "priorLoadings": 5,
     "ships": [
+      {
+        "name": "NEW COMFORT",
+        "flag": "HK",
+        "barrels": 2184638,
+        "left": "2027-01-02",
+        "to": "FUJAIRAH"
+      },
+      {
+        "name": "V. GLORY",
+        "flag": "MH",
+        "barrels": 2085373,
+        "left": "2027-01-02",
+        "to": "AEFJR"
+      },
+      {
+        "name": "JIAOLONG",
+        "flag": "LR",
+        "barrels": 1107343,
+        "left": "2026-12-31",
+        "to": "INMUN"
+      },
       {
         "name": "ODIN STAR",
         "flag": "MH",
@@ -100,38 +121,17 @@
         "barrels": 765915,
         "left": "2026-12-26",
         "to": "FUJAIRAH UAE"
-      },
-      {
-        "name": "SESTREA",
-        "flag": "LR",
-        "barrels": 1103847,
-        "left": "2026-12-25",
-        "to": "IDBPN"
-      },
-      {
-        "name": "LONG SAIL",
-        "flag": "MH",
-        "barrels": 1043460,
-        "left": "2026-12-24",
-        "to": "VNTHO"
-      },
-      {
-        "name": "ACHILLEAS",
-        "flag": "GR",
-        "barrels": 1099418,
-        "left": "2026-12-23",
-        "to": "NO SAUDI ISRAEL US C"
       }
     ],
     "usual": 1200000,
     "atSea": {
-      "current": 387680,
-      "transfers": 4
+      "current": 342255,
+      "transfers": 3
     }
   },
   "babCrossings": {
-    "through": "2026-12-31",
-    "current": 280
+    "through": "2027-01-01",
+    "current": 298
   },
   "ports": {
     "through": "2026-12-25",
@@ -242,8 +242,8 @@
   ],
   "strategy": {
     "version": 1,
-    "updated": "2027-01-01T23:38:34Z",
-    "built": "2027-01-01T23:45:39.716407+00:00",
+    "updated": "2027-01-02T10:31:19Z",
+    "built": "2027-01-02T10:45:43.187432+00:00",
     "fresh": true,
     "partial": true,
     "profiles": {
@@ -255,14 +255,14 @@
             "question": "Can alternative routes absorb lost exports?",
             "watch": "Check Fujairah loadings separately from Hormuz.",
             "incoming": true,
-            "leads": 2
+            "leads": 1
           },
           {
             "to": "redsea",
             "question": "Could diversions increase Gulf shipping costs?",
             "watch": "Compare freight quotes and voyage durations.",
             "incoming": true,
-            "leads": 2
+            "leads": 1
           }
         ],
         "posts": []
@@ -273,13 +273,13 @@
             "name": "Fleet disruption",
             "idea": "Persistent repair delays could restrict lift even as traffic recovers.",
             "test": "Check downtime and loaded volumes. A rapid return to service weakens this case.",
-            "leads": 3
+            "leads": 4
           },
           {
             "name": "Different vessel mix",
             "idea": "More small product carriers could explain the same gap.",
             "test": "Compare vessel classes. Falling capacity within each class would challenge this.",
-            "leads": 0
+            "leads": 1
           },
           {
             "name": "Tracking gaps",
@@ -294,7 +294,7 @@
             "question": "Could a breakdown in talks affect transit?",
             "watch": "Compare dated policy changes with departures.",
             "incoming": true,
-            "leads": 7
+            "leads": 5
           },
           {
             "to": "gulf",
@@ -334,13 +334,13 @@
             "name": "Pressure hardens resistance",
             "idea": "Economic costs could reinforce opposition to a deal.",
             "test": "Look for rejected offers. Verified implementation would weaken this view.",
-            "leads": 1
+            "leads": 2
           },
           {
             "name": "Prolonged attrition",
             "idea": "Both sides could absorb costs while keeping channels open.",
             "test": "Track persistent restrictions alongside diplomacy. A durable agreement would challenge this.",
-            "leads": 3
+            "leads": 1
           }
         ],
         "links": [
@@ -384,7 +384,7 @@
             "question": "Could water diplomacy affect regional backing?",
             "watch": "Look for changes in documented agreements.",
             "incoming": false,
-            "leads": 6
+            "leads": 4
           }
         ],
         "posts": []
@@ -397,7 +397,7 @@
             "question": "Could fighting interrupt Port Sudan operations?",
             "watch": "Check port notices and confirmed closures.",
             "incoming": true,
-            "leads": 1
+            "leads": 0
           },
           {
             "to": "gulf",
@@ -415,13 +415,13 @@
             "name": "Regional competition",
             "idea": "Nile disputes and port access may shape external involvement.",
             "test": "Look for documented shifts in support after regional agreements. Timing alone is weak evidence.",
-            "leads": 7
+            "leads": 4
           },
           {
             "name": "Domestic dynamics",
             "idea": "Local alliances and resources could explain changes in fighting.",
             "test": "Compare changes in territorial control with local deals and external support.",
-            "leads": 2
+            "leads": 1
           }
         ],
         "links": [
@@ -430,7 +430,7 @@
             "question": "Could water diplomacy affect regional backing?",
             "watch": "Look for changes in documented agreements.",
             "incoming": true,
-            "leads": 3
+            "leads": 1
           },
           {
             "to": "redsea",

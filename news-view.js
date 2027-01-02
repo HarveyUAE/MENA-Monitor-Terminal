@@ -388,7 +388,8 @@
         }).join(" ");
         const history = queries && env.askWorker() && !env.getFeed()?.curatedOnly
           ? '<li class="sl-more"><details class="related-reports"><summary>Earlier coverage · Search seven days</summary><p>Search by headline keywords. Results may include other events.</p>' + queries + '</details></li>' : "";
-        body = lead + history + more + groups.map(slBody).join("") + publicRow;
+        const shortcuts = model.withPublicRow && NS.same(state, NS.defaultState()) ? coverage.shortcuts(news) : "";
+        body = lead + history + more + shortcuts + groups.map(slBody).join("") + publicRow;
       }
       else if (saved) {
         const first = shown.findIndex(c => c.kept);
@@ -602,6 +603,8 @@
       if (feed.getBoundingClientRect().top < 50) feed.scrollIntoView({ block: "start" });
     });
     feed.addEventListener("click", e => {
+      const original = e.target.closest("[data-open-originals]");
+      if (original) return coverage.openOriginals(original);
       const historyButton = e.target.closest("[data-archive-query]");
       if (historyButton) {
         if (env.askWorker() && !env.getFeed()?.curatedOnly) env.searchHistory(historyButton.dataset.archiveQuery);
