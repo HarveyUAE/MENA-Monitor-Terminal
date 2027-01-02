@@ -1,74 +1,87 @@
 {
  "version": 1,
- "generatedAt": "2027-01-02T04:30:36Z",
- "expiresAt": "2027-01-02T07:30:36Z",
+ "generatedAt": "2027-01-02T06:30:50Z",
+ "expiresAt": "2027-01-02T09:30:50Z",
  "model": "openai/gpt-6-luna",
  "cards": {
   "watch": {
-   "headline": "Lebanon weighs joining as Iran conflict widens",
+   "headline": "Iran retaliation and Saudi interception point to wider Gulf security pressure",
    "what": {
-    "text": "Bloomberg reported US-Israeli attacks on Iran; The Jerusalem Post reported southern Lebanon residents were evacuating as Hezbollah weighed joining the attacks.",
+    "text": "In 2 January reports, Shafaq News said Iran launched retaliatory attacks after US-Israeli strikes; separately, Middle East Eye reported Saudi Arabia’s defence ministry said it intercepted two missiles over Al-Kharj.",
     "refs": [
-     0,
-     2
+     1,
+     0
     ]
    },
    "why": {
-    "text": "If Hezbollah enters the fighting, the conflict could widen into Lebanon and deepen civilian displacement.",
+    "text": "If cross-border missile activity persists, states could sustain higher air-defence alert and airlines could face further disruption; Gulf News reported Emirates suspended Dubai check-in and cancelled flights.",
     "refs": [
-     2,
-     1
+     0,
+     3
     ]
    },
    "watch": {
-    "text": "A Hezbollah statement on joining, or further reported launches toward central Israel, would test whether escalation is widening.",
+    "text": "Further Saudi defence ministry interception notices and airline operating updates would test whether the security and aviation pressure persists.",
     "refs": [
-     2,
-     1
+     0,
+     3
     ]
    }
   },
   "markets": {
-   "headline": "Hormuz military activity raises shipping-disruption risk",
+   "headline": "Iran oil-port threats put Gulf tanker access in focus",
    "what": {
-    "text": "UKMTO said it was aware of significant military activity in the Strait of Hormuz.",
+    "text": "IraqiNews reported Iran announced a ban on oil tankers docking at Gulf oil terminals; separately, Ynetnews reported Iran threatened all Gulf oil ports.",
     "refs": [
-     3
+     2,
+     4
     ]
    },
    "why": {
-    "text": "If activity persists alongside the US-Israeli strikes on Iran reported by Bloomberg, operators may reassess passage, risking shipping delays.",
+    "text": "If carriers respond to the reported restrictions, tanker access and Gulf oil trade could be disrupted, raising shipping and energy-market uncertainty.",
     "refs": [
-     3,
-     0
+     2,
+     4
     ]
    },
    "watch": {
-    "text": "Further UKMTO advisories or a reported vessel incident in the Strait would test whether the activity is disrupting passage.",
+    "text": "Further UKMTO advisories on Strait of Hormuz activity would test whether shipping-security concerns persist.",
     "refs": [
-     3
+     5
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://www.bloomberg.com/news/audio/2027-01-02/us-and-israel-attack-iran-us-drops-moab-bomb-on-farsi-island",
-   "title": "US and Israel Attack Iran, US Drops MOAB Bomb on Farsi Island",
-   "publisher": "Bloomberg",
-   "publishedAt": "2027-01-02T04:05:54Z"
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/saudi-defence-ministry-says-two-missiles-intercepted-over-al-kharj",
+   "title": "Saudi defence ministry says two missiles intercepted over Al-Kharj province",
+   "publisher": "Middle East Eye",
+   "publishedAt": "2027-01-02T06:15:02Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE52TnJWZWYwazJoQnpqbFpDWGo4U0V5R0k1WGF4Vno4UmVRMHVpbG8yQk5WdFpxeTJnT29HMnJrQlpQSmtCRlhqdE1lQXBtWjVadjN6Zw?oc=5",
-   "title": "Additional Launches Detected Toward Central Israel",
+   "url": "https://shafaq.com/en/Middle-East/Iran-launches-retaliatory-attacks-after-US-Israeli-strikes",
+   "title": "Iran launches retaliatory attacks after US-Israeli strikes",
+   "publisher": "Shafaq News",
+   "publishedAt": "2027-01-02T06:10:50Z"
+  },
+  {
+   "url": "https://www.iraqinews.com/business/iran-announces-ban-on-oil-tankers-docking-at-gulf-oil-terminals/",
+   "title": "Iran announces ban on oil tankers docking at Gulf oil terminals",
+   "publisher": "IraqiNews",
+   "publishedAt": "2027-01-02T06:01:51Z"
+  },
+  {
+   "url": "https://gulfnews.com/business/aviation/emirates-suspends-dubai-check-in-cancels-23-flights-as-iran-war-escalates-full-list-1.500803107",
+   "title": "Emirates suspends Dubai check-in, cancels 23 flights as Iran war escalates – full list",
+   "publisher": "Gulf News",
+   "publishedAt": "2027-01-02T06:00:56Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9UQ0s2aEVaYy1YSDcwZ2JYWmhWRG0tUUJoQ204aEF1ZFV2eFBGQXpVSGlyU2E3QlFWUHdhOWtVMkhldUg3OGtsT2dpanhBWmlaV2JpLQ?oc=5",
+   "title": "Iran threatens all oil ports in the Gulf: 'Whoever allows docking will be a legitimate target'",
    "publisher": "Ynetnews (via Google News)",
-   "publishedAt": "2027-01-02T03:19:35Z"
-  },
-  {
-   "url": "https://www.jpost.com/middle-east/article-920082",
-   "title": "Southern Lebanon residents begin evacuating as Hezbollah weighs joining Iran attacks",
-   "publisher": "The Jerusalem Post",
-   "publishedAt": "2027-01-02T02:31:46Z"
+   "publishedAt": "2027-01-02T05:07:03Z"
   },
   {
    "url": "https://www.ukmto.org/recent-incidents?incident=b683e241-7df9-48dc-8d10-22d5a88b2b05",
