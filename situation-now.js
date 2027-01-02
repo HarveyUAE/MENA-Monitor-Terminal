@@ -108,9 +108,8 @@
     const head = (bad.length ? bad.map(says).join("; ") : "The straits are open") + "." + (hits.known && hits.total ? ` ${hits.total} ship ${hits.total === 1 ? "attack" : "attacks"} reported by UKMTO in seven days.` : "");
     const top = STATES.map(s => ({...s, v:level(s.id)})).filter(s => s.v?.n === 5), up = top.filter(s => s.v.was).sort((a, b) => a.v.changedAt < b.v.changedAt ? 1 : -1)[0], oil = brentMove();
     const parts = strikes ? [head] : [];
-    // No level sentence while it misses where the strikes fall.
-    const behind = strikes && arr(data.escalation.theatres).some(id => Object.values(OWN).includes(id) && !top.some(s => OWN[s.id] === id));
-    if (top.length && !behind) parts.push(`${list(top.map(s => s.name))} ${top.length === 1 ? "is" : "are"} at the highest risk level, 5 of 5${up ? `${top.length === 1 ? ", up" : `; ${up.name} rose`}${top.length === 1 ? ` from ${up.v.was}` : " to it"} on ${day(up.v.changedAt)}` : ""}.`);
+    // The panel below has the levels. During an escalation the line stays short without them.
+    if (top.length && !strikes) parts.push(`${list(top.map(s => s.name))} ${top.length === 1 ? "is" : "are"} at the highest risk level, 5 of 5${up ? `${top.length === 1 ? ", up" : `; ${up.name} rose`}${top.length === 1 ? ` from ${up.v.was}` : " to it"} on ${day(up.v.changedAt)}` : ""}.`);
     const also = strikes ? fine.filter(g => g.id !== "suez") : fine;
     if (also.length && bad.length) parts.push(list(also.map(says)) + ".");
     if (oil) parts.push(`Brent ${oil.live ? "is" : "closed at"} $${oil.now.toFixed(2)}${oil.live ? "" : ` on ${day(oil.at)}`}, ${oil.move >= 0 ? "up" : "down"} ${Math.abs(oil.move).toFixed(1)}% since the war began.`);
