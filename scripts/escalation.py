@@ -56,7 +56,12 @@ NOT_HAPPENED = re.compile(
     r"investigation|probe|one year (?:on|after)|remember\w*|look(?:s|ing)? back|"
     r"first days?|cost\w*|aftermath|fallout|sanction\w*|tariffs?|cyber\w*|war powers|vot(?:e|es|ed|ing)|lawsuit|court)\b", re.I)
 # "Hours before the truce" looks back on a strike. Any other mention of talks or a truce leaves the strike clause to decide.
-LOOK_BACK = re.compile(r"\b(?:before|ahead of) (?:(?:the|a|an) )?(?:[\w’'-]+ ){0,2}?(?:truce|cease-?fire|talks)\b", re.I)
+LOOK_BACK = re.compile(r"\b(?:before|ahead of) (?:(?:the|a|an) )?(?:[\w’'-]+ ){0,2}?(?:truce|cease-?fire|talks)\b|\buntil\b|"
+                       r"\bas (?:(?:the|a|an) )?(?:truce|cease-?fire) (?:was|is|takes|took|holds|nears)\b", re.I)
+# A headline that also says the truce is in force retells the strikes that came before it, unless it calls them a breach of it.
+TRUCE_STANDS = re.compile(r"\b(?:truce|cease-?fire)\b(?: [\w’'-]+){0,2}? (?:holds|held|tak(?:es|ing) (?:effect|hold)|took (?:effect|hold)|"
+                          r"(?:in|into) (?:force|effect)|agreed)\b", re.I)
+BREACH = re.compile(r"\b(?:after|despite|since|break\w*|broke\w*|breach\w*|shatter\w*|violat\w*)\b", re.I)
 # Wording that tells a campaign from one limited strike.
 SCALE = re.compile(r"\b(?:waves?|large[- ]scale|major|massive|sweeping|wide[- ]ranging|war|campaign|offensive|"
                    r"(?:multiple|several|dozens of) (?:cities|targets|sites)|cities|across (?:Iran|the country)|"
@@ -93,9 +98,16 @@ def _patterns(campaign):
     )]
 
 
+def looks_back(title):
+    """Whether a headline speaks of strikes from the far side of a truce."""
+    if LOOK_BACK.search(title):
+        return True
+    return any(not BREACH.search(re.split(r"[;,:—–]| - ", title[:stands.start()])[-1]) for stands in TRUCE_STANDS.finditer(title))
+
+
 def happened(title, campaign, patterns):
     """The attackers a headline's main clause says struck the target, or an empty set."""
-    if LOOK_BACK.search(title or ""):
+    if looks_back(title or ""):
         return set()
     for part in LEAD_IN.sub("", title or "").split(";"):
         # The strike's own clause: what talks, a truce or a rival did "as" or "after" it says nothing against it.
