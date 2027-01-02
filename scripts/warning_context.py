@@ -26,6 +26,13 @@ AREAS = {
 PROTECTION = re.compile(r"shelter.in.place|take cover|remain (?:indoors|in their homes)|ordered departure|evacuat", re.I)
 
 
+def asserted(pattern, text):
+    if not text or re.search(r"\b(?:lifted|terminated|expired|cancelled|canceled|rescinded|withdrawn|ended|drill)\b", text, re.I):
+        return False
+    return any(pattern.search(part) and not re.search(r"\b(?:no|not|never|exercise only)\b", part, re.I)
+               for part in re.split(r"[.!?;\n]", text))
+
+
 def recent(value, now, hours):
     t = stamp(value)
     return bool(t and 0 <= (now - t).total_seconds() <= hours * 3600)
@@ -63,8 +70,8 @@ def collect(travel, situation, gps, at, old, allowed):
             for a in alerts.get("items", []):
                 url = a.get("url", "")
                 if (a.get("kind") != "Security alert" or not valid_link(url, code.lower()+".usembassy.gov")
-                        or re.search(r"\b(?:lifted|expired|cancelled|canceled|rescinded|withdrawn|ended|exercise|drill|no|not)\b", (a.get("text") or ""), re.I)
-                        or url in observed or not allowed(url) or not PROTECTION.search((a.get("text") or ""))):
+                        or url in observed or not allowed(url)
+                        or not asserted(PROTECTION, a.get("text")) or re.search(r"\bexercise\b", a["text"], re.I)):
                     continue
                 try:
                     date = datetime.strptime(a["date"], "%Y-%m-%d").date()
@@ -79,6 +86,7 @@ def collect(travel, situation, gps, at, old, allowed):
     maritime = bool(not situation.get("curatedOnly") and src.get("status") == "ok" and
                     all(recent(v, at, 1) for v in (src.get("checkedAt"), src.get("lastSuccessAt"), situation.get("checkedAt"))))
     if maritime:
+        cutoff = min(stamp(src["checkedAt"]), stamp(src["lastSuccessAt"]), stamp(situation["checkedAt"]))
         for e in situation.get("events", []):
             if not e.get("evidenceVersion") or not recent(e.get("firstSeenAt"), at, 24) or not recent(e.get("updatedAt"), at, 24):
                 continue
@@ -89,13 +97,13 @@ def collect(travel, situation, gps, at, old, allowed):
                         or not key or key in observed or not valid_link(url, "www.ukmto.org") or not allowed(url)
                         or not all(recent(r.get(f), at, 24) for f in ("publishedAt", "firstSeenAt"))):
                     continue
-                if any(stamp(t) > stamp(src["checkedAt"]) for t in (r["publishedAt"], r["firstSeenAt"],
+                if any(stamp(t) > cutoff for t in (r["publishedAt"], r["firstSeenAt"],
                             e["firstSeenAt"], e["updatedAt"])):
                     continue
                 observed.add(key)
                 protective = (r.get("noticeFacts", {}).get("type") == "Advisory" and
-                              bool(re.search("exercise (?:extreme )?caution|elevated electronic interference|remain vigilant",
-                                             r.get("excerpt", ""), re.I)))
+                              asserted(re.compile("exercise (?:extreme )?caution|elevated electronic interference|remain vigilant", re.I),
+                                       r.get("excerpt")))
                 records[name].append(dict(kind="maritime", protective=protective, label=r["title"][:140], url=url,
                                           checked=src["checkedAt"], revision=e["evidenceVersion"], id=key))
     coverage = {"embassies": sorted(fresh), "maritime": maritime}

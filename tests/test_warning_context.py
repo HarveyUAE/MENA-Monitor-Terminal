@@ -107,3 +107,18 @@ class Context(unittest.TestCase):
         self.warning['theatres']['iran']['horizons']['24h'].update(
             groups=1, preparation=['decision','readiness'])
         self.assertNotEqual(self.context()['theatres']['iran']['cases'][0]['reading'], 'supporting cues')
+
+    def test_protective_scope(self):
+        for text, count in [('Shelter in place. Do not leave your home.', 1),
+                            ('Shelter-in-place order terminated', 0)]:
+            self.notice['text'] = text
+            with self.subTest(text=text):
+                self.assertEqual(len(self.context()['theatres']['gulf']['notices']), count)
+
+    def test_maritime_negation(self):
+        self.report.update(noticeFacts={'type':'Advisory'}, excerpt='No elevated electronic interference has been observed.')
+        self.assertFalse(self.context()['theatres']['hormuz']['notices'][0]['protective'])
+
+    def test_last_success_cutoff(self):
+        self.uk['lastSuccessAt']='2027-01-02T11:54:00Z'
+        self.assertFalse(self.context()['theatres']['hormuz']['notices'])
