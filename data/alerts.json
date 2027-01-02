@@ -1,16 +1,16 @@
 {
- "generated": "2027-01-02T00:46:45Z",
+ "generated": "2027-01-02T01:01:15Z",
  "alerts": [
   {
-   "key": "f29c72b963",
-   "eventId": "f29c72b963",
-   "title": "Iran says ‘crushing response’ underway as local media report 21 explosions in Tehran",
-   "theatre": "iran",
+   "key": "2eacc8f825",
+   "eventId": "2eacc8f825",
+   "title": "Israel says any attack from Lebanon will be met with 'severe response'",
+   "theatre": "lebanon",
    "tag": "Conflict",
    "countries": [
     "IL",
-    "IQ",
     "IR",
+    "LB",
     "US"
    ],
    "severity": 3,
@@ -20,11 +20,11 @@
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "The Jerusalem Post"
+     "Naharnet"
     ],
     "outlets": 1,
     "origins": 0,
-    "speaker": "Iran",
+    "speaker": "Israel",
     "independentCount": 1,
     "provenance": true,
     "contestChecked": true,
@@ -33,9 +33,109 @@
    "phase": "breaking",
    "reason": "breaking",
    "label": "",
-   "first": "2027-01-02T00:41:37Z",
-   "updated": "2027-01-02T00:41:37Z",
-   "url": "https://www.jpost.com/middle-east/iran-news/article-920075"
+   "first": "2027-01-02T01:00:33Z",
+   "updated": "2027-01-02T01:00:33Z",
+   "url": "https://www.naharnet.com/stories/en/324774-israel-says-any-attack-from-lebanon-will-be-met-with-severe-response"
+  },
+  {
+   "key": "2455cf8e55",
+   "eventId": "2455cf8e55",
+   "title": "UK advises against all but essential travel to Israel: Foreign Office",
+   "theatre": "levant",
+   "tag": "Other",
+   "countries": [
+    "GB",
+    "IL"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "Partisan or state media only",
+    "contestChecked": true,
+    "label": "Unverified claim · Partisan or state media only"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2027-01-01T23:59:53Z",
+   "updated": "2027-01-02T00:58:34Z",
+   "url": "https://www.aa.com.tr/en/world/uk-advises-against-all-but-essential-travel-to-israel-foreign-office-/4178627"
+  },
+  {
+   "key": "d08e139437",
+   "eventId": "d08e139437",
+   "title": "Democrats threaten to end Trump's Iran war 'as early as next week'",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Ynetnews"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2027-01-02T00:55:27Z",
+   "updated": "2027-01-02T00:55:27Z",
+   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE02MEQ2UlNCSlhzcVJqME9vS2FvaGpnaDBtdjlIRUxOOWZuVkltb3VtcWxoVHVBX2Y3T0JSOE5EWkhnY25NNHoxblhka0FBMl9kV0U2VEd3?oc=5"
+  },
+  {
+   "key": "3cc92dd405",
+   "eventId": "3cc92dd405",
+   "title": "UAE issues missile threat alert, gives all-clear minutes later as US and Israel strike Iran",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "AE",
+    "IL",
+    "IR",
+    "US"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf Business"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2027-01-02T00:51:47Z",
+   "updated": "2027-01-02T00:51:47Z",
+   "url": "https://gulfbusiness.com/en/2027/uae/uae-issues-missile-threat-alert-gives-all-clear-minutes-later-as-us-and-israel-strike-iran/"
   },
   {
    "key": "c835d18072",
@@ -68,6 +168,72 @@
    "first": "2027-01-02T00:41:18Z",
    "updated": "2027-01-02T00:41:18Z",
    "url": "https://www.middleeasteye.net/live-blog/live-blog-update/two-year-old-child-killed-four-others-critically-injured-us-israel"
+  },
+  {
+   "key": "2ba6ab50eb",
+   "eventId": "2ba6ab50eb",
+   "title": "Iran experiencing 'near-total internet blackout': Netblocks monitor",
+   "theatre": "iran",
+   "tag": "Other",
+   "countries": [
+    "IR"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2027-01-02T00:15:24Z",
+   "updated": "2027-01-02T00:41:14Z",
+   "url": "https://gulfnews.com/world/mena/iran-experiencing-near-total-internet-blackout-netblocks-monitor-1.500802905"
+  },
+  {
+   "key": "f6234a1c50",
+   "eventId": "f6234a1c50",
+   "title": "Democrats Say They Will Try to Curb Trump’s Escalation in Iran",
+   "theatre": "iran",
+   "tag": "Politics",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Bloomberg"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "Democrats",
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2027-01-02T00:38:57Z",
+   "updated": "2027-01-02T00:38:57Z",
+   "url": "https://www.bloomberg.com/news/articles/2027-01-02/democrats-says-they-will-try-to-curb-trump-s-escalation-in-iran"
   },
   {
    "key": "52907247c8",
@@ -167,74 +333,6 @@
    "url": "https://gulfnews.com/uae/uae-intercepts-missiles-issues-emergency-alerts-1.500802913"
   },
   {
-   "key": "f44ab19402",
-   "eventId": "f44ab19402",
-   "title": "US B-1 bombers flew more than 15 hours in secret to join Iran strikes, official says",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "IR",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Jerusalem Post"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "official",
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2027-01-02T00:30:57Z",
-   "updated": "2027-01-02T00:30:57Z",
-   "url": "https://www.jpost.com/middle-east/iran-news/article-920074"
-  },
-  {
-   "key": "21c8ddc337",
-   "eventId": "21c8ddc337",
-   "title": "Several children martyred in US-Israeli attacks on Iran",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "IR",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "State media only",
-    "contestChecked": true,
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2027-01-02T00:25:24Z",
-   "updated": "2027-01-02T00:25:24Z",
-   "url": "https://en.mehrnews.com/news/250529/Several-children-martyred-in-US-Israeli-attacks-on-Iran"
-  },
-  {
    "key": "3fef920839",
    "eventId": "3fef920839",
    "title": "US and Israel carry out 'aggressive strike' in Hamadan, report says",
@@ -300,71 +398,6 @@
    "first": "2027-01-01T14:03:10Z",
    "updated": "2027-01-02T00:16:02Z",
    "url": "https://www.kurdistan24.net/en/story/964331/centcom-reports-redirecting-323-vessels-in-iran-blockade"
-  },
-  {
-   "key": "2ba6ab50eb",
-   "eventId": "2ba6ab50eb",
-   "title": "Iran experiencing 'near-total internet blackout', Netblocks says",
-   "theatre": "iran",
-   "tag": "Other",
-   "countries": [
-    "IR"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "Netblocks",
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "Partisan media only",
-    "contestChecked": true,
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2027-01-02T00:15:24Z",
-   "updated": "2027-01-02T00:15:24Z",
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/iran-experiencing-near-total-internet-blackout-netblocks-says"
-  },
-  {
-   "key": "85d5fe63ad",
-   "eventId": "85d5fe63ad",
-   "title": "Iran Calls Claim It Armed Cuba With Drones an ‘Absolute Lie’",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Defense Post"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "Iran Calls",
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Claim, not confirmed"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2027-01-02T00:15:02Z",
-   "updated": "2027-01-02T00:15:02Z",
-   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOUjExQV83WFA3Tk93YUJrRF95YXhiUnlhdTFuMDZFaEg0YTNaMzF4WklmMURVdEZldzR1RjJ4VmZodFlnTzAtcGJDZXdTUXZzV09hQTJZcTBoV0hfNXFSOXNSdUNHUFd2dFBydFNublV4ZG5VcS1YSUdJU1B4a1FmSExLVzVpdEEzWUJUdHVFbzQ3Ukx3TjUtdkRFNDlndw?oc=5"
   },
   {
    "key": "9c5e3fde03",
@@ -437,107 +470,6 @@
    "first": "2027-01-02T00:04:28Z",
    "updated": "2027-01-02T00:04:28Z",
    "url": "https://shafaq.com/en/Middle-East/Syria-suspends-Damascus-flights-for-24-hours"
-  },
-  {
-   "key": "08400d213e",
-   "eventId": "08400d213e",
-   "title": "Iran targets Israel in retaliation for renewed attacks",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "IR",
-    "US",
-    "PS"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "State media only",
-    "contestChecked": true,
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2027-01-01T23:29:17Z",
-   "updated": "2027-01-02T00:03:26Z",
-   "url": "https://en.mehrnews.com/news/250526/Iran-targets-Israel-in-retaliation-for-renewed-attacks"
-  },
-  {
-   "key": "e62df7b507",
-   "eventId": "4c5a291369",
-   "title": "Iraq bars aircraft from its airspace after strikes on Iran",
-   "theatre": "iraq",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "IL",
-    "IQ",
-    "US"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Shafaq News"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "developing",
-   "reason": "severity",
-   "label": "",
-   "first": "2027-01-01T23:28:26Z",
-   "updated": "2027-01-02T00:03:00Z",
-   "url": "https://shafaq.com/en/society/Iraq-bars-aircraft-from-its-airspace-after-strikes-on-Iran"
-  },
-  {
-   "key": "2455cf8e55",
-   "eventId": "2455cf8e55",
-   "title": "UK advises against all but essential travel to Israel: Foreign Office",
-   "theatre": "levant",
-   "tag": "Other",
-   "countries": [
-    "GB",
-    "IL"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "State media only",
-    "contestChecked": true,
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2027-01-01T23:59:53Z",
-   "updated": "2027-01-01T23:59:53Z",
-   "url": "https://www.aa.com.tr/en/world/uk-advises-against-all-but-essential-travel-to-israel-foreign-office-/4178627"
   },
   {
    "key": "ebe03f68a8",
@@ -891,7 +823,7 @@
      "The National",
      "Reuters"
     ],
-    "outlets": 12,
+    "outlets": 11,
     "origins": 1,
     "speaker": "Saudi-led coalition",
     "independentCount": 7,
@@ -905,40 +837,6 @@
    "first": "2026-12-31T03:46:53Z",
    "updated": "2027-01-01T23:10:34Z",
    "url": "https://www.jpost.com/middle-east/article-919967"
-  },
-  {
-   "key": "c269261aba",
-   "eventId": "c269261aba",
-   "title": "American Report: Israel and US Jointly Attacked Series of Targets in Iran",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "IR",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Ynetnews"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2027-01-01T22:56:01Z",
-   "updated": "2027-01-01T22:56:01Z",
-   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1wOEhRV3NMQk9HVW4xLXRRWmtQVVBSQXg1Q3hCT2FKMWVGNUJ6TldaTlRTY0lxWU4yNk9iY0xOMmVjWHo5NlpoZFdlMGFFS0k3U1BtMw?oc=5"
   },
   {
    "key": "4f715c2f42",
@@ -1034,6 +932,109 @@
    "first": "2027-01-01T08:10:37Z",
    "updated": "2027-01-01T22:20:53Z",
    "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNaDR6S2Rmb0p6QVpwajluV0hZRmo0WEh2alcwTzNfTDBlMXpmTWxIcWQyQjZBMWNEc2hPNzR2WFBWUEFxRGlGb2w5b1dsVHQ4LWdYOFBBUlpaZjBRdUJqWFhkelZxWFZ0OXIyVUZrdXB1SEhiOGF3MDdYZ3A1VkdBRGZ0YVEwWkllSkZacFB4MkFBVTVlcm1Rbm5QOEgzS0ZzdFlrSVd1aTRYdw?oc=5"
+  },
+  {
+   "key": "45a404da4f",
+   "eventId": "7ddcd23944",
+   "title": "Tanker reports explosion off Oman as UK issues maritime warning near Strait of Hormuz",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "GB",
+    "OM",
+    "IQ"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 4,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News",
+     "Shafaq News"
+    ],
+    "outlets": 5,
+    "origins": 0,
+    "speaker": "the tanker",
+    "independentCount": 4,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to the tanker, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2027-01-01T03:25:18Z",
+   "updated": "2027-01-01T19:57:14Z",
+   "url": "https://gulfnews.com/world/gulf/oman/tanker-reports-explosion-off-oman-as-uk-issues-maritime-warning-near-strait-of-hormuz-1.500802186"
+  },
+  {
+   "key": "a8ccc77ba4",
+   "eventId": "78f0c2a232",
+   "title": "Two more Indian crew members missing after tanker struck near Strait of Hormuz",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "IN",
+    "AE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 4,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The National",
+     "Arab News"
+    ],
+    "outlets": 4,
+    "origins": 0,
+    "independentCount": 4,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 4 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2027-01-01T09:19:35Z",
+   "updated": "2027-01-01T12:57:59Z",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOSnE5c3VvWlBMaEVHX0dEeEd6R3BGQXhHZ2JGMjMzVllnQlpfZlVISklyVklvSEdzSWppV1dyQzNOMzZuTHc5MHhoZ3hmcXAwUXRmNWg3UC1tTmI2WkVNSWRHNlBmOVNCY0RTcW1QY0VyZHlRUmc4YS1keVJqOEtvRUV3MGp5a3ozMlFaaWZVWnExOGFCVi10dmVQTEZRb3NCOGpXVWJBdURIWmw5Tk5FNTdsY2hSSlRr?oc=5"
+  },
+  {
+   "key": "74905583c3",
+   "eventId": "74905583c3",
+   "title": "New Year attacks kill seven relatives of Al Jazeera reporter in Gaza",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Al Jazeera English"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2027-01-01T12:54:02Z",
+   "updated": "2027-01-01T12:54:02Z",
+   "url": "https://www.aljazeera.com/video/newsfeed/2027/1/1/new-year-attacks-kill-seven-relatives-of-al-jazeera-reporter-in-gaza?traffic_source=rss"
   }
  ]
 }
