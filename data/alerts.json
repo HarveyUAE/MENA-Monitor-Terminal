@@ -1,6 +1,104 @@
 {
- "generated": "2027-01-02T01:55:07Z",
+ "generated": "2027-01-02T02:01:07Z",
  "alerts": [
+  {
+   "key": "5d32a775d7",
+   "eventId": "5d32a775d7",
+   "title": "Iran has launched an attack on sites in the UAE",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "AE",
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "No independent reporting",
+    "contestChecked": true,
+    "label": "Unverified claim · No independent reporting"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2027-01-02T01:57:00Z",
+   "updated": "2027-01-02T01:57:00Z",
+   "url": "https://bsky.app/profile/spectatorindexen.bsky.social/post/3n63meb7e7w27"
+  },
+  {
+   "key": "9ddfeef96e",
+   "eventId": "9ddfeef96e",
+   "title": "The home of the Speaker of Iran's Parliament, Mohammad Bagher Ghalibaf, was struck, according to NY Times.",
+   "theatre": "iran",
+   "tag": "Politics",
+   "countries": [
+    "IR"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "NY Times",
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "No independent reporting",
+    "contestChecked": true,
+    "label": "Unverified claim · No independent reporting"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2027-01-02T01:55:00Z",
+   "updated": "2027-01-02T01:55:00Z",
+   "url": "https://bsky.app/profile/spectatorindexen.bsky.social/post/3n63mb2guop2i"
+  },
+  {
+   "key": "2c8c2bc7ab",
+   "eventId": "2c8c2bc7ab",
+   "title": "Israel warns against travel to UAE, Armenia, Azerbaijan and Turkmenistan",
+   "theatre": "levant",
+   "tag": "Other",
+   "countries": [
+    "AE",
+    "AZ",
+    "IL"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Ynetnews"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2027-01-02T01:54:21Z",
+   "updated": "2027-01-02T01:54:21Z",
+   "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBYYkJMVXhnX2FrZ0RiSEtPMXNPSnVFTGNIdG1BRXcwaUl5R1lNMUhJek1iN0hrX054MlpESDVGemFhRkJvY0o3Vm9OR2dJSGZnSm1ta3pIemNaUWtTVjRr?oc=5"
+  },
   {
    "key": "23574a5aab",
    "eventId": "23574a5aab",
@@ -134,42 +232,6 @@
    "url": "https://www.middleeasteye.net/live-blog/live-blog-update/irgc-launches-first-wave-missiles-and-drones-wont-allow-enemy-escape"
   },
   {
-   "key": "10a465e811",
-   "eventId": "10a465e811",
-   "title": "Trump says US struck Iran in missile, aerial and drone attack",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "US",
-    "IL"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 5,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters",
-     "Shafaq News"
-    ],
-    "outlets": 8,
-    "origins": 1,
-    "speaker": "Trump",
-    "independentCount": 5,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to Trump, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2027-01-01T23:14:50Z",
-   "updated": "2027-01-02T01:41:00Z",
-   "url": "https://www.al-monitor.com/originals/2027/01/trump-says-us-struck-iran-missile-aerial-and-drone-attack"
-  },
-  {
    "key": "812c466c7d",
    "eventId": "812c466c7d",
    "title": "Saudi Arabia urges return to diplomacy as US, Israel strike Iran",
@@ -272,39 +334,6 @@
    "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOR0NxMG9nZTVxeUc3VTgyT2VfUkVrQWxaZ2NjYjNmQm0zYUFCU0dubjZ6WHJrQnBPNHVIMGdvTnhKeFZXR1RocHY3MDllaGNTM2N1RzdFejQ0WjZZN2JDelpCVVJ0emFUNG13YnZBRkx6WEp4b1hGUDZubFVHbWpQN2ZKVlBtQnYxOGZ6am1n?oc=5"
   },
   {
-   "key": "863e21ac23",
-   "eventId": "863e21ac23",
-   "title": "US-Israeli strikes have targeted sites across 15 different Iranian provinces.",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "IR",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "No independent reporting",
-    "contestChecked": true,
-    "label": "Unverified claim · No independent reporting"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2027-01-02T01:31:00Z",
-   "updated": "2027-01-02T01:31:00Z",
-   "url": "https://bsky.app/profile/spectatorindexen.bsky.social/post/3n63kwi35ai2w"
-  },
-  {
    "key": "22384970f5",
    "eventId": "22384970f5",
    "title": "US drops ‘Mother of All Bombs’ on Iran for first time in war, US official tells CNN",
@@ -312,7 +341,9 @@
    "tag": "Conflict",
    "countries": [
     "IR",
-    "US"
+    "US",
+    "AE",
+    "IL"
    ],
    "severity": 3,
    "evidence": {
@@ -321,10 +352,10 @@
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "The Jerusalem Post",
+     "Gulf News",
      "Ynetnews"
     ],
-    "outlets": 2,
+    "outlets": 3,
     "origins": 0,
     "speaker": "US official",
     "independentCount": 2,
@@ -336,42 +367,8 @@
    "reason": "developing",
    "label": "",
    "first": "2027-01-02T01:08:18Z",
-   "updated": "2027-01-02T01:29:04Z",
+   "updated": "2027-01-02T01:34:36Z",
    "url": "https://www.jpost.com/middle-east/article-920077"
-  },
-  {
-   "key": "67013771d2",
-   "eventId": "67013771d2",
-   "title": "Fox News reports that hundreds of US and Israel military planes are involved in the attack on Iran.",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "IR",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "Fox News",
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "No independent reporting",
-    "contestChecked": true,
-    "label": "Unverified claim · No independent reporting"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2027-01-02T01:24:00Z",
-   "updated": "2027-01-02T01:24:00Z",
-   "url": "https://bsky.app/profile/spectatorindexen.bsky.social/post/3n63kisaagn2f"
   },
   {
    "key": "e4fe4efd09",
@@ -407,6 +404,74 @@
    "first": "2027-01-02T00:38:57Z",
    "updated": "2027-01-02T01:17:50Z",
    "url": "https://www.bloomberg.com/news/articles/2027-01-02/democrats-says-they-will-try-to-curb-trump-s-escalation-in-iran"
+  },
+  {
+   "key": "d137ac2b5e",
+   "eventId": "d137ac2b5e",
+   "title": "Iran's Revolutionary Guard announces strikes on US and Israeli targets",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "IR",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Shafaq News"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2027-01-02T01:06:07Z",
+   "updated": "2027-01-02T01:16:06Z",
+   "url": "https://shafaq.com/en/Middle-East/Iran-s-Revolutionary-Guard-announces-strikes-on-US-and-Israeli-targets"
+  },
+  {
+   "key": "84be43b03a",
+   "eventId": "84be43b03a",
+   "title": "Why Trump struck Iran again: US cites five security threats",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "AE",
+    "IR",
+    "US"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2027-01-02T01:06:59Z",
+   "updated": "2027-01-02T01:06:59Z",
+   "url": "https://gulfnews.com/world/mena/why-trump-struck-iran-again-us-cites-five-security-threats-1.500802928"
   },
   {
    "key": "5592e346c0",
@@ -546,38 +611,6 @@
    "first": "2027-01-02T01:00:33Z",
    "updated": "2027-01-02T01:00:33Z",
    "url": "https://www.naharnet.com/stories/en/324774-israel-says-any-attack-from-lebanon-will-be-met-with-severe-response"
-  },
-  {
-   "key": "2455cf8e55",
-   "eventId": "2455cf8e55",
-   "title": "UK advises against all but essential travel to Israel: Foreign Office",
-   "theatre": "levant",
-   "tag": "Other",
-   "countries": [
-    "GB",
-    "IL"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "Partisan or state media only",
-    "contestChecked": true,
-    "label": "Unverified claim · Partisan or state media only"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2027-01-01T23:59:53Z",
-   "updated": "2027-01-02T00:58:34Z",
-   "url": "https://www.aa.com.tr/en/world/uk-advises-against-all-but-essential-travel-to-israel-foreign-office-/4178627"
   },
   {
    "key": "0dc9d41dd4",
@@ -775,6 +808,41 @@
    "url": "https://gulfnews.com/uae/uae-lifts-missile-alert-situation-is-currently-safe-1.500802913"
   },
   {
+   "key": "f44ab19402",
+   "eventId": "f44ab19402",
+   "title": "US B-1 bombers flew more than 15 hours in secret to join Iran strikes, official says",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "IR",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Jerusalem Post"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "official",
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2027-01-02T00:30:57Z",
+   "updated": "2027-01-02T00:30:57Z",
+   "url": "https://www.jpost.com/middle-east/iran-news/article-920074"
+  },
+  {
    "key": "3fef920839",
    "eventId": "3fef920839",
    "title": "US and Israel carry out 'aggressive strike' in Hamadan, report says",
@@ -875,40 +943,6 @@
    "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOUjExQV83WFA3Tk93YUJrRF95YXhiUnlhdTFuMDZFaEg0YTNaMzF4WklmMURVdEZldzR1RjJ4VmZodFlnTzAtcGJDZXdTUXZzV09hQTJZcTBoV0hfNXFSOXNSdUNHUFd2dFBydFNublV4ZG5VcS1YSUdJU1B4a1FmSExLVzVpdEEzWUJUdHVFbzQ3Ukx3TjUtdkRFNDlndw?oc=5"
   },
   {
-   "key": "243cdf4d5e",
-   "eventId": "243cdf4d5e",
-   "title": "Israel, US strike Iran; Khamenei and IRGC chief reportedly targeted as Tehran retaliates",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "IR",
-    "US"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Ynetnews"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2027-01-02T00:13:43Z",
-   "updated": "2027-01-02T00:13:43Z",
-   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE0zSG9qeUFsME1NcUhrX1ozUGhuRWxyMnAtaU5vbkFDOU1pS01zRGctNVJnLWx4YTFPUENHYVhoNVEwaVpnTExmcURHTXhfbzJNZk92bU93?oc=5"
-  },
-  {
    "key": "8534b18e39",
    "eventId": "8534b18e39",
    "title": "Syria suspends Damascus flights for 24 hours",
@@ -943,39 +977,6 @@
    "first": "2027-01-02T00:04:28Z",
    "updated": "2027-01-02T00:04:28Z",
    "url": "https://shafaq.com/en/Middle-East/Syria-suspends-Damascus-flights-for-24-hours"
-  },
-  {
-   "key": "3894a9415d",
-   "eventId": "3894a9415d",
-   "title": "Iran begins retaliatory response to US-Israeli aggression",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "IR",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "State media only",
-    "contestChecked": true,
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2027-01-02T00:03:26Z",
-   "updated": "2027-01-02T00:03:26Z",
-   "url": "https://en.mehrnews.com/news/250527/Iran-begins-retaliatory-response-to-US-Israeli-aggression"
   },
   {
    "key": "236410d8ac",
