@@ -1,16 +1,291 @@
 {
- "generated": "2027-01-02T03:16:09Z",
+ "generated": "2027-01-02T03:31:17Z",
  "alerts": [
+  {
+   "key": "077862fac3",
+   "eventId": "077862fac3",
+   "title": "Latest developments: US-Israel strike Iran",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "IR",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Al-Monitor",
+     "Arab News"
+    ],
+    "outlets": 4,
+    "origins": 0,
+    "independentCount": 3,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 3 newsrooms"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2027-01-02T02:15:29Z",
+   "updated": "2027-01-02T03:30:26Z",
+   "url": "https://www.al-monitor.com/originals/2027/01/latest-developments-us-israel-strike-iran"
+  },
+  {
+   "key": "f26949e609",
+   "eventId": "f26949e609",
+   "title": "Israel tried to assassinate Iran supreme leader Mojtaba Khamenei, Axios reports",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "IL",
+    "US"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 4,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Reuters",
+     "Al Jazeera English"
+    ],
+    "outlets": 6,
+    "origins": 2,
+    "speaker": "Axios",
+    "independentCount": 4,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to Axios, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2027-01-01T23:19:46Z",
+   "updated": "2027-01-02T03:30:15Z",
+   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOZE5uOS1JR3pEdTFNUlpHUEZsWTY3ejBteW1YYzJCUkdwMTZySFlORU1iSEw4U2VXS2c3WHFWTmZETGVtQzI2WkpON2Y4NVdtRy1mNnoxT1lJbjNuSU41WXVKbUhhRGkwdEdLRTZnbGhHX0tidkc4dTBQSm92YWpabEhKUEVwbVMxSXdXUHpxLUx1eEJhZDdiZHFLaHNndTYzZk43QVZJWldfUGswRGZKbW9kNjdWXzZseXRFYzMwRGRoMkJZbWM3YQ?oc=5"
+  },
+  {
+   "key": "2e49a0b771",
+   "eventId": "2e49a0b771",
+   "title": "'They will be utterly ruined': Iran's security threatens US, Israeli interests",
+   "theatre": "iran",
+   "tag": "Other",
+   "countries": [
+    "IL",
+    "IR",
+    "US"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "Partisan media only",
+    "contestChecked": true,
+    "label": "Unverified claim · Partisan media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2027-01-02T03:27:45Z",
+   "updated": "2027-01-02T03:27:45Z",
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/they-will-be-utterly-ruined-irans-security-threatens-us-israeli"
+  },
+  {
+   "key": "6e6314bc4f",
+   "eventId": "6e6314bc4f",
+   "title": "Kuwait’s Military Air Defence Currently Intercepting Iranian Missile Attacks",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "KW"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Arab Times"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2027-01-02T03:20:00Z",
+   "updated": "2027-01-02T03:20:00Z",
+   "url": "https://www.arabtimesonline.com/news/kuwaits-military-air-defence-currently-intercepting-iranian-missile-attacks/"
+  },
+  {
+   "key": "90f7654796",
+   "eventId": "90f7654796",
+   "title": "Trump says '50-50, maybe 70-30' chance Iran's supreme leader and IRGC chief killed",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "Trump",
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "Partisan media only",
+    "contestChecked": true,
+    "label": "Unverified claim · Partisan media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2027-01-02T03:19:05Z",
+   "updated": "2027-01-02T03:19:05Z",
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/trump-says-50-50-maybe-70-30-chance-irans-supreme-leader-and-irgc-chief"
+  },
+  {
+   "key": "34a468e0c0",
+   "eventId": "34a468e0c0",
+   "title": "UAE wakes up to further turmoil as strikes on Iran resume",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "AE",
+    "IL",
+    "IR",
+    "US"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The National"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2027-01-02T03:16:04Z",
+   "updated": "2027-01-02T03:16:04Z",
+   "url": "https://www.thenationalnews.com/news/uae/2027/01/02/uae-wakes-up-to-further-turmoil-as-strikes-on-iran-resume/"
+  },
+  {
+   "key": "1be931e29f",
+   "eventId": "1be931e29f",
+   "title": "Iran: Fordow nuclear facility attacked",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Ynetnews"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2027-01-02T03:12:51Z",
+   "updated": "2027-01-02T03:12:51Z",
+   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBMRks2WU1IQUQxaGlrb2F5QXBHTFVtOEFlVzY1dFVkalE5a2tXWmJYY3ZaQmk5c2lEeTZGUXNtTkZvclZEZVhncDRCZVY5ZU5iOHhnTg?oc=5"
+  },
+  {
+   "key": "2b89aad2f4",
+   "eventId": "90cd63b0ef",
+   "title": "Emirates temporarily suspends check-in for all flights departing Dubai",
+   "theatre": "gulf",
+   "tag": "Other",
+   "countries": [
+    "AE",
+    "BH",
+    "IR",
+    "QA",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News",
+     "Khaleej Times"
+    ],
+    "outlets": 3,
+    "origins": 0,
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 2 newsrooms"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2027-01-02T02:59:29Z",
+   "updated": "2027-01-02T03:08:57Z",
+   "url": "https://gulfnews.com/business/aviation/emirates-temporarily-suspends-check-in-for-all-flights-departing-dubai-1.500802983"
+  },
   {
    "key": "22384970f5",
    "eventId": "22384970f5",
-   "title": "US drops ‘Mother of All Bombs’ on Iran for first time in war, US official tells CNN",
+   "title": "US confirms it dropped ‘Mother of All Bombs’ on Iran for first time in war",
    "theatre": "iran",
    "tag": "Conflict",
    "countries": [
     "IR",
     "US",
-    "AE"
+    "AE",
+    "IL"
    ],
    "severity": 4,
    "evidence": {
@@ -24,11 +299,11 @@
     ],
     "outlets": 6,
     "origins": 0,
-    "speaker": "US official",
+    "speaker": "US",
     "independentCount": 4,
     "provenance": true,
     "contestChecked": true,
-    "label": "Attributed to US official, not independently confirmed"
+    "label": "Attributed to US, not independently confirmed"
    },
    "phase": "sustained",
    "reason": "severity",
@@ -140,42 +415,6 @@
    "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1lQ3hzZEd4dWZDT0szRzg5bDlEVFkzcjF3a3ViZE5EMm5lWkdfNmhMcUkxRF8yaEM4bEd6akhpOUtyVWt4cFdVUTFjYTV4MmJ4TGNkSW5oTjFZRldwQUpHMWVJSTAwNHVrZVlHaUZ3?oc=5"
   },
   {
-   "key": "077862fac3",
-   "eventId": "077862fac3",
-   "title": "Iran ex-nuclear negotiator Saeed Jalili killed in US-Israel strikes: state media",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "IR",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Arab News",
-     "Ynetnews"
-    ],
-    "outlets": 3,
-    "origins": 0,
-    "speaker": "state media",
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to state media, not independently confirmed"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2027-01-02T02:15:29Z",
-   "updated": "2027-01-02T02:45:00Z",
-   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQQktKWmRrRDRMUlFyekpQWWhYcmZhbEY4Zk1XVkZPcEZMM2lrYWlqUUJsMHYzcWdSZmNTQUJwTWQxNXRhelVlZl9LZ0pLNmVpRjYwMVZRWmlxOThQeWo5dU1ubkNCb0ZEa1MtVzNYb2J5d2Y0T2hubk9lemVNS0Z2YjFLZFJFQ0Q5RGZjWkpQSGJMRXhRbnJTQmVreTU0OTJXRVcyU3JYLTh6QmhLZENJWHV0clVRLWo5MmVIYkFJWnBRZw?oc=5"
-  },
-  {
    "key": "e74ad97641",
    "eventId": "e74ad97641",
    "title": "Southern Lebanon residents begin evacuating as Hezbollah weighs joining Iran attacks",
@@ -207,72 +446,6 @@
    "first": "2027-01-02T02:31:46Z",
    "updated": "2027-01-02T02:31:46Z",
    "url": "https://www.jpost.com/middle-east/article-920082"
-  },
-  {
-   "key": "34b8f756c7",
-   "eventId": "34b8f756c7",
-   "title": "Explosions heard across Iran, including central Isfahan city: state TV",
-   "theatre": "iran",
-   "tag": "Other",
-   "countries": [
-    "IR"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2027-01-02T02:31:15Z",
-   "updated": "2027-01-02T02:31:15Z",
-   "url": "https://gulfnews.com/world/americas/explosions-heard-across-iran-state-tv-1.500802879"
-  },
-  {
-   "key": "dcab46b132",
-   "eventId": "dcab46b132",
-   "title": "Iran missile fire forces Tel Aviv residents underground",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "IR",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al-Monitor"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2027-01-02T02:30:37Z",
-   "updated": "2027-01-02T02:30:37Z",
-   "url": "https://www.al-monitor.com/originals/2027/01/iran-missile-fire-forces-tel-aviv-residents-underground"
   },
   {
    "key": "251a509e7b",
@@ -481,40 +654,6 @@
    "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5LemdtTjNQejVrU1YxaVlrSThEWXQ2U2U1NUNlNGRHZE1lQmtpUnVNdHBaSFN2VGFySHNteERlZWpKTURUV01adTVwQTd6bTZZZkVSSw?oc=5"
   },
   {
-   "key": "811990990a",
-   "eventId": "811990990a",
-   "title": "Main highway cut in northwest Iran after bridges destroyed: state TV",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "IL",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2027-01-02T01:30:37Z",
-   "updated": "2027-01-02T02:08:37Z",
-   "url": "https://gulfnews.com/world/mena/iran-state-tv-says-main-highway-cut-in-northwest-iran-after-bridges-destroyed-1.500802935"
-  },
-  {
    "key": "9c5e3fde03",
    "eventId": "9c5e3fde03",
    "title": "At least five killed in strikes on Iraq's Popular Mobilisation Forces",
@@ -688,6 +827,40 @@
    "url": "https://bsky.app/profile/spectatorindexen.bsky.social/post/3n63meb7e7w27"
   },
   {
+   "key": "50c0567a60",
+   "eventId": "50c0567a60",
+   "title": "Israeli Prime Minister Gadi Eisenkot says the US concluded that diplomacy",
+   "theatre": "levant",
+   "tag": "Politics",
+   "countries": [
+    "IL",
+    "US"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Al Arabiya English"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "Israeli Prime Minister Gadi Eisenkot",
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2027-01-02T01:55:29Z",
+   "updated": "2027-01-02T01:55:29Z",
+   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPU0FKY3JSa3RqYWhJQTZNdHpJMmJ6Ujk1cjJaT0V6YTFBSHFVNklvQ0RIajBzSFZOMF8wc084QnJLZk5fTHZhSklaT1lmSzNRSUFFMjY2QWNlVXdlYnIyX3kwNlN0MjhwSFpGVEl4M1RQamVtZjktZm1kakhlaU8tSV9GdFk5M3MtWVhfb0UwVllNUE9mbmtjSGg4dzRwc09IXzBzNE5BU0ZSZzdxd0huLUV1aDlySGJvLTFTbHF6YnJlRFZP0gHKAUFVX3lxTE4xUTJpLXpJU21IOU5GQmQwRE40WTNfcmtydVZDdEpUMERMR0xHM3JVTkJodHNmUENwSFMyY0cwNFg5OTk5ZWZfTkw1WDNJdmtMTEJOUUMyUVVOOWJiWDBoMlZpcjR2bVJtT1Q5aFF0Y0Z3czR4LTdQZnYyYlpqX3dyQVh5Ujh3YkhkSmxvdkU5SHQ4RURNWmRyOHU3Sko4N21TUFlHZTFjLUd4VXdlMEwwVmlqRVprRURVZUxaMUQzR0V1YWhfeEcwaGc?oc=5"
+  },
+  {
    "key": "9ddfeef96e",
    "eventId": "9ddfeef96e",
    "title": "The home of the Speaker of Iran's Parliament, Mohammad Bagher Ghalibaf, was struck, according to NY Times.",
@@ -754,38 +927,6 @@
    "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBYYkJMVXhnX2FrZ0RiSEtPMXNPSnVFTGNIdG1BRXcwaUl5R1lNMUhJek1iN0hrX054MlpESDVGemFhRkJvY0o3Vm9OR2dJSGZnSm1ta3pIemNaUWtTVjRr?oc=5"
   },
   {
-   "key": "06053e6122",
-   "eventId": "06053e6122",
-   "title": "Iran's Mojtaba Khamenei and Revolutionary Guards Commander-in-Chief Ahmad Vahidi struck in a bunker in Mashhad, according to NY times.",
-   "theatre": "iran",
-   "tag": "Other",
-   "countries": [
-    "IR"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "NY times",
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "No independent reporting",
-    "contestChecked": true,
-    "label": "Unverified claim · No independent reporting"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2027-01-02T01:54:00Z",
-   "updated": "2027-01-02T01:54:00Z",
-   "url": "https://bsky.app/profile/spectatorindexen.bsky.social/post/3n63m6vwbwb2a"
-  },
-  {
    "key": "af23a3ff45",
    "eventId": "af23a3ff45",
    "title": "IRGC launches 'first wave' of missiles and drones: 'Won't allow enemy to escape unscathed'",
@@ -815,77 +956,6 @@
    "first": "2027-01-02T01:42:42Z",
    "updated": "2027-01-02T01:42:42Z",
    "url": "https://www.middleeasteye.net/live-blog/live-blog-update/irgc-launches-first-wave-missiles-and-drones-wont-allow-enemy-escape"
-  },
-  {
-   "key": "812c466c7d",
-   "eventId": "812c466c7d",
-   "title": "Saudi Arabia urges return to diplomacy as US, Israel strike Iran",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "IR",
-    "SA",
-    "US"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "News of Bahrain"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2027-01-02T01:40:35Z",
-   "updated": "2027-01-02T01:40:35Z",
-   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxORE1NNXZNVFZfbXJiZ04yQ1F2a0o4T0t0ZW5XVGxUOEVsbm9RZ1ZwdkJGc0dLbFZrSnhFeGpRWURmeWI2SjlfNzFRQVhDR0dpVjVZR3FkQjQ2M1h6OHNJbWctUlBPaUpFTGo0MDRRd05RRXNKMGdFZEFEUVRfTXI0LXljTkNLdnhnVkJLTGVZT3J3dnJEeUpOUHMtRzg2SnIweGJUZF96WQ?oc=5"
-  },
-  {
-   "key": "10a465e811",
-   "eventId": "10a465e811",
-   "title": "Trump says US struck Iran in missile, aerial and drone attack",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "US",
-    "IL"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 3,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters",
-     "Shafaq News"
-    ],
-    "outlets": 5,
-    "origins": 1,
-    "speaker": "Trump",
-    "independentCount": 3,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to Trump, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2027-01-01T23:14:50Z",
-   "updated": "2027-01-02T00:55:43Z",
-   "url": "https://www.al-monitor.com/originals/2027/01/trump-says-us-struck-iran-missile-aerial-and-drone-attack"
   },
   {
    "key": "d9ace2adb8",
@@ -953,77 +1023,6 @@
    "first": "2027-01-01T14:03:10Z",
    "updated": "2027-01-02T00:16:02Z",
    "url": "https://www.kurdistan24.net/en/story/964331/centcom-reports-redirecting-323-vessels-in-iran-blockade"
-  },
-  {
-   "key": "8534b18e39",
-   "eventId": "8534b18e39",
-   "title": "Syria suspends Damascus flights for 24 hours",
-   "theatre": "lebanon",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "IQ",
-    "IR",
-    "SY",
-    "US"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Shafaq News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2027-01-02T00:04:28Z",
-   "updated": "2027-01-02T00:04:28Z",
-   "url": "https://shafaq.com/en/Middle-East/Syria-suspends-Damascus-flights-for-24-hours"
-  },
-  {
-   "key": "236410d8ac",
-   "eventId": "236410d8ac",
-   "title": "Yemen's Houthi-run Al Masirah TV says 11 killed in Saudi airstrike north of Sanaa",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters",
-     "The New Arab"
-    ],
-    "outlets": 3,
-    "origins": 1,
-    "speaker": "Yemen's Houthi-run Al Masirah TV",
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to Yemen's Houthi-run Al Masirah TV, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2027-01-01T19:01:02Z",
-   "updated": "2027-01-01T23:46:31Z",
-   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPZEdoN1o0VzVhVWRNbXg3eHhBQzExbGtqcGZ6bFBCZkRDWmZUNGM2YW9DamdIc0FsMDQ2b0NSUXFtVW0zbmVmZ2tESEE4UjYtVW03YjlrUVp6RFF2QXo3ejhtUy1PVWlhVlZCWVlwVk05THlXS1ViSjlIUm9PQkNTLWFYSXdVRjRyUUkwMVZEMDVHYndsMWFtbHlDUzNEajk4WmZnWU5tNDc1RU1jLU4tdzhnT1J4Qnp6NlVUc19IV0pXTm9YSmww?oc=5"
   }
  ]
 }
