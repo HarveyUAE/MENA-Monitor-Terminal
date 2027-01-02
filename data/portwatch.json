@@ -1,5 +1,5 @@
 {
-  "checked": "2027-01-02T09:45:57+00:00",
+  "checked": "2027-01-02T10:45:38+00:00",
   "ok": true,
   "capacityComparison": {
     "through": "2027-01-01",
@@ -7,8 +7,8 @@
     "rows": [
       {
         "before": 164,
-        "after": 155,
-        "change": -5.5
+        "after": 156,
+        "change": -4.9
       },
       {
         "before": 10,
@@ -26,7 +26,7 @@
         "change": -53.1
       }
     ],
-    "gap": 19.5,
+    "gap": 20.1,
     "oilDays": 12
   },
   "crossings": {
@@ -34,13 +34,13 @@
     "url": "https://hormuz.data-tracking.net/",
     "through": "2027-01-01",
     "prior": 164,
-    "current": 155,
-    "checked": "2027-01-02T09:45:57+00:00",
+    "current": 156,
+    "checked": "2027-01-02T10:45:38+00:00",
     "day": {
-      "total": 24,
+      "total": 27,
       "inbound": 7,
-      "outbound": 17,
-      "to": "2027-01-02T09:31:18+00:00"
+      "outbound": 20,
+      "to": "2027-01-02T10:31:16+00:00"
     }
   },
   "oilOut": {
@@ -55,7 +55,7 @@
   },
   "dryCargo": {
     "through": "2027-01-01",
-    "current": 66,
+    "current": 67,
     "tonsIn": 656088,
     "tonsOut": 787089
   },
@@ -242,8 +242,8 @@
   ],
   "strategy": {
     "version": 1,
-    "updated": "2027-01-02T09:31:11Z",
-    "built": "2027-01-02T09:46:01.421656+00:00",
+    "updated": "2027-01-02T10:31:19Z",
+    "built": "2027-01-02T10:45:43.187432+00:00",
     "fresh": true,
     "partial": true,
     "profiles": {
@@ -334,7 +334,7 @@
             "name": "Pressure hardens resistance",
             "idea": "Economic costs could reinforce opposition to a deal.",
             "test": "Look for rejected offers. Verified implementation would weaken this view.",
-            "leads": 0
+            "leads": 2
           },
           {
             "name": "Prolonged attrition",
@@ -430,7 +430,7 @@
             "question": "Could water diplomacy affect regional backing?",
             "watch": "Look for changes in documented agreements.",
             "incoming": true,
-            "leads": 2
+            "leads": 1
           },
           {
             "to": "redsea",
