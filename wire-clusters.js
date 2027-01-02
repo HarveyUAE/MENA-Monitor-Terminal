@@ -393,7 +393,21 @@
     const host=officialHosts.get(row?.source);
     return Boolean(host&&row.label==="official"&&String(row.url||"").startsWith("https://"+host+"/"));
   }
-  const api={create,headlineKey,sameHeadline,incidentSite,leaderGroup,mixedLeaders,locationConflict,reportConflict,summaryMatches,directOfficial};
+  // Exact input strings only. Never cache a story, review state, clock or URL.
+  // Bypass oversized inputs and cap retention across editions.
+  function memoComparison(compare) {
+    const answers = new Map();
+    return (...args) => {
+      if (args.some(x => typeof x !== "string" || x.length > 1600)) return compare(...args);
+      const key = JSON.stringify(args);
+      if (answers.has(key)) return answers.get(key);
+      const result = compare(...args);
+      if (answers.size >= 1024) answers.clear();
+      answers.set(key, result);
+      return result;
+    };
+  }
+  const api={create,headlineKey,sameHeadline,incidentSite,leaderGroup,mixedLeaders,locationConflict,reportConflict:memoComparison(reportConflict),summaryMatches:memoComparison(summaryMatches),directOfficial};
   if(typeof module==="object"&&module.exports)module.exports=api;
   if(root)root.MenaWireClusters=api;
 })(typeof window!=="undefined"?window:null);

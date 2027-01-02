@@ -139,7 +139,7 @@
     const at = age => age < SPAN ? 100 - 88 * Math.sqrt(age / SPAN) : 0;   // the left end holds what is older
     const factAt = c => Date.parse(c.ranked?.newFactAt || "") || Math.max(...c.items.map(x => Date.parse(x.t) || 0));
     function regionMenu(rows, eventTheatre) {
-      const listed = state.triage === "signal" && !headline ? signalRows(rows) : rows;
+      const listed = state.triage === "signal" && !headline ? (lastModel?.railSignal || signalRows(rows)) : rows;
       const now = Date.now(), lanes = new Map();
       for (const c of listed) { const id = eventTheatre(c); if (id) (lanes.get(id) || lanes.set(id, []).get(id)).push(c); }
       if (state.theatre !== "all" && !lanes.has(state.theatre)) lanes.set(state.theatre, []);
@@ -433,8 +433,9 @@
     }
 
     /* The title says what the list below holds, whatever the filters; the line under it says how the list was chosen. */
+    const clock = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Dubai" });
     function showTitle(model, live, saved) {
-      const A = window.MenaAnswers, clock = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Dubai" });
+      const A = window.MenaAnswers;
       const rows = model.cl.map(c => ({ place: env.theatreName(model.eventTheatre(c)), confirmed: model.isConfirmed(c), serious: (Number(c.ranked?.severity) || window.MenaStorylines?.severity(c) || 0) >= 4, kept: !!c.kept,
         at: Math.max(...(c.matchItems || c.items).map(x => Date.parse(x.t) || 0)) }));
       const place = state.theatre === "all" ? "" : env.theatreName(state.theatre), narrowed = !!(facetCount(state) || state.q.trim() || state.triage === "unread");
