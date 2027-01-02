@@ -13,7 +13,7 @@ from pathlib import Path
 
 from ai_drafts import iso, load_json, now_utc, parse_time
 from atomic_io import write_json
-from claims import main_clause
+from claims import SECOND_CLAUSE
 from digest_quality import independent_sources, retrospective_feature
 from fetch_feeds import contested_urls, held_news_urls, independent_report, moderation_url, news_url_allowed, sports_feature
 from theatre_levels import KEPT, MEMBERS, STATES, held_level, strait_floor
@@ -51,33 +51,17 @@ NOT_HAPPENED = re.compile(
     r"how|why|what|who|when|where|analysis|explainer|opinion|editorial|review|recap|timeline|history|anniversary|lessons?|"
     r"last (?:year|month|week|spring|summer|autumn|winter|january|february|march|april|may|june|july|august|september|october|november|december)|"
     r"(?:in|since) (?:january|february|march|april|june|july|august|september|october|november|december|20[0-2][0-6])|ago|since|"
-    r"(?:hours?|days?|weeks?|months?) (?:before|after)|(?:in|during) (?:a |his |its |the )?(?:[\w-]+ )?(?:speech|address|remarks|interview)|"
+    r"(?:in|during) (?:a |his |its |the )?(?:[\w-]+ )?(?:speech|address|remarks|interview)|"
     r"(?:economic|diplomatic|propaganda|pressure|legal|information|media) (?:campaign|offensive|war|operation)|war ?games?|simulation|"
     r"investigation|probe|one year (?:on|after)|remember\w*|look(?:s|ing)? back|"
     r"first days?|cost\w*|aftermath|fallout|sanction\w*|tariffs?|cyber\w*|war powers|vot(?:e|es|ed|ing)|lawsuit|court)\b", re.I)
-# A report that looks back from a truce or from talks retells a strike; one that says they broke down reports a new one.
-CALM = re.compile(r"\b(?:truce|cease-?fire|armistice|peace (?:talks|deal)|talks)\b", re.I)
-BROKEN = re.compile(r"\b(?:fail\w*|collaps\w*|br(?:eaks?|oke|oken|eaking)|shatter\w*|violat\w*|derail\w*|stall\w*|despite|amid|during|"
-                    r"resum\w*|reignit\w*|relaunch\w*|renew\w*)\b", re.I)
+# "Hours before the truce" looks back on a strike. Any other mention of talks or a truce leaves the strike clause to decide.
+LOOK_BACK = re.compile(r"\b(?:before|ahead of) (?:(?:the|a|an) )?(?:[\w’'-]+ ){0,2}?(?:truce|cease-?fire|talks)\b", re.I)
 # Wording that tells a campaign from one limited strike.
 SCALE = re.compile(r"\b(?:waves?|large[- ]scale|major|massive|sweeping|wide[- ]ranging|war|campaign|offensive|"
                    r"(?:multiple|several|dozens of) (?:cities|targets|sites)|cities|across (?:Iran|the country)|"
                    r"(?:re)?launch(?:es|ed)? (?:[\w-]+ ){0,3}?(?:air ?)?strikes)\b", re.I)
 SCALE_ROOMS = 3
-# A halt reported as done, between these sides. A proposal, an appeal or a refusal is not one.
-HALT = re.compile(
-    r"\b(?:cease-?fire|truce)\b.{0,60}?\b(?:agreed|declared|announced|reached|takes? (?:effect|hold)|took (?:effect|hold)|in effect|"
-    r"(?:comes?|came) into (?:effect|force)|begins|began)\b|"
-    r"\b(?:agrees?|agreed|declares?|declared|announces?|announced|reach(?:es|ed)?) (?:to |on )?(?:an? )?(?:[\w-]+ ){0,3}?(?:cease-?fire|truce)\b|"
-    r"\b(?:halts?|halted|stops|stopped|ends|ended|suspends?|suspended|pauses|paused) (?:(?:all|the|their|its) )?(?:[\w’'-]+ ){0,2}?"
-    r"(?:strikes|attacks|war|bombing|campaign|hostilities|fighting)\b|"
-    r"\b(?:strikes|attacks|bombing|fighting|hostilities)\b(?: (?:on|against) \w+)? (?:are |have been |were )?(?:halted|stopped|suspended|paused|ended)\b", re.I)
-NOT_DONE = re.compile(
-    r"\?|\b(?:would|could|may|might|will|shall|should|if|whether|unless|until|propos\w*|urg\w*|call(?:s|ed|ing)? (?:for|on)|seek\w*|push\w*|"
-    r"want\w*|offer\w*|demand\w*|appeal\w*|hop(?:e|es|ed|ing)|consider\w*|draft|plan\w*|condition\w*|mull\w*|weigh\w*|talks on|"
-    r"reject\w*|refus\w*|den(?:y|ies|ied|ial)|not|no|never|without|fail\w*|collaps\w*|broke\w*|breach\w*|violat\w*|rumou?r\w*|false|"
-    r"vows?|anniversary|ago|last (?:year|month|june|march)|20[0-2][0-6])\b", re.I)
-OTHER_WAR = re.compile(r"\b(?:Gaza|Hamas|Lebanon|Hezbollah|Yemen\w*|Houthis?|Ukraine|Russia\w*|Sudan|Syria)\b", re.I)
 # "Iran war live:", "BREAKING NEWS:" and the like say nothing by themselves.
 LEAD_IN = re.compile(r"^(?:[^:;]{0,40}?\b(?:live|latest|breaking|updates?|war|crisis|conflict|news)\b[^:;]{0,20}:\s*)+", re.I)
 
@@ -111,34 +95,16 @@ def _patterns(campaign):
 
 def happened(title, campaign, patterns):
     """The attackers a headline's main clause says struck the target, or an empty set."""
-    if CALM.search(title or "") and not BROKEN.search(title):
+    if LOOK_BACK.search(title or ""):
         return set()
-    clause = LEAD_IN.sub("", main_clause(LEAD_IN.sub("", title or "")))
-    if NOT_HAPPENED.search(clause) or not any(p.search(clause) for p in patterns):
-        return set()
-    return {code for code, terms in campaign["attackers"].items() if re.search(terms, clause)}
-
-
-def tells_of_campaign(title):
-    """Whether a headline itself reports a campaign strike, or Iranian fire on a Gulf state."""
-    return any(happened(title, c, _patterns(c)) for c in CAMPAIGNS) or bool(states_under_fire(title))
-
-
-def halt_report(title, campaign):
-    """Whether a headline reports, as done, a halt between the campaign's sides."""
-    text = LEAD_IN.sub("", title or "")
-    return bool(HALT.search(text) and not NOT_DONE.search(text) and not OTHER_WAR.search(text)
-                and re.search(campaign["places"] + r"|Iran", text)
-                and any(re.search(terms, text) for terms in campaign["attackers"].values()))
-
-
-def halted_at(rows):
-    """When two newsrooms, one of them B3 or better, had reported a halt, or None. `rows` are halt reports, oldest first."""
-    for end, _ in rows:
-        window = [r for w, r in rows if end - CAMPAIGN_WINDOW <= w <= end]
-        if rooms(window) >= 2 and strong_rooms(window):
-            return end
-    return None
+    for part in LEAD_IN.sub("", title or "").split(";"):
+        # The strike's own clause: what talks, a truce or a rival did "as" or "after" it says nothing against it.
+        head = SECOND_CLAUSE.sub("", part).strip(" ,;:-")
+        clause = LEAD_IN.sub("", head if len(head.split()) >= 3 else part.strip())
+        if "?" in part or NOT_HAPPENED.search(clause) or not any(p.search(clause) for p in patterns):
+            continue
+        return {code for code, terms in campaign["attackers"].items() if re.search(terms, clause)}
+    return set()
 
 
 # --- reach: which Gulf states Iran has fired on
@@ -341,13 +307,6 @@ def detect(items, events, previous, now, holds=frozenset(), campaign=CAMPAIGNS[0
     # Reports age out of the feed, so what was counted before is kept.
     strike_days = sorted(set(was.get("strikeDays") or []) | reported_days(counted))
     us_days = sorted(set(was.get("usStrikeDays") or []) | reported_days([(w, r) for w, r in counted if "US" in attackers[r["url"]]]))
-    # A halt newer than the last strike stands until a strike is reported after it.
-    latest = max([newest, *(w for w, _ in counted)])
-    halted = halted_at([(w, r) for w, r in usable
-                        if w > latest and independent_report(r) and halt_report(r["title"], campaign)])
-    stood = parse_time(was.get("halted"))
-    if stood and not any(w > stood for w, _ in counted):
-        halted = stood
     who = set(was.get("attackers") or []).union(*(attackers[r["url"]] for _, r in counted))
     voices = {}
     for when, row in usable:
@@ -360,7 +319,7 @@ def detect(items, events, previous, now, holds=frozenset(), campaign=CAMPAIGNS[0
         if rooms(rows) >= 2 or any(STRONG_GRADE.match(r.get("grade") or "") and r.get("label") != "aggregator"
                                    and authorities_word(r["title"], r.get("summary"), state) for r in rows):
             reach.add(state)
-    out = {
+    return {
         "version": VERSION, "checkedAt": iso(now), "active": True,
         "since": iso(since), "lastMet": iso(newest),
         "set": campaign["set"],
@@ -373,9 +332,6 @@ def detect(items, events, previous, now, holds=frozenset(), campaign=CAMPAIGNS[0
         "leadEventId": lead_event(events, counted),
         "refs": references(counted) or [r for r in was.get("refs") or [] if news_url_allowed(r, holds)],
     }
-    if halted:
-        out["halted"] = iso(halted)
-    return out
 
 
 def read_active(data, now=None):
@@ -410,8 +366,7 @@ NAMES = {"US": "US", "IL": "Israeli"}
 
 def strikes_line(state):
     who = " and ".join(NAMES[k] for k in state.get("attackers") or [] if k in NAMES) or "Large-scale"
-    halt = " A halt has since been reported." if state.get("halted") else ""
-    return f"{who} strikes on Iran since {gulf_date(state['since'])}, reported by {state['newsrooms']} newsrooms.{halt}"
+    return f"{who} strikes on Iran since {gulf_date(state['since'])}, reported by {state['newsrooms']} newsrooms."
 
 
 REASON = "large-scale strikes under way"

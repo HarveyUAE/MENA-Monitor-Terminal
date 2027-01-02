@@ -89,6 +89,9 @@ def evidence_for(key, buckets):
                 seen.add(row["id"])
                 picked.append(row)
     picked.sort(key=lambda r: r["publishedAt"], reverse=True)
+    # Publication refuses a link cited twice, so one page is offered once.
+    links = set()
+    picked = [r for r in picked if is_estimate(r) or not (r.get("url") in links or links.add(r.get("url")))]
     # The trackers' figures are few and must not push out a report, nor be pushed out by the newest ones.
     return [r for r in picked if is_estimate(r)] + [r for r in picked if not is_estimate(r)][:PER_SET]
 
@@ -108,13 +111,24 @@ def review_ref(row):
             if key in row}
 
 
+# A side or a Gulf state, named with a word of armed force, in a report's headline or note.
+SIDES = re.compile("|".join([r"\b(?:Iran(?:ian)?|Tehran|IRGC|U\.S\.|US|United States|American|Israel(?:i)?|IDF|GCC|Gulf states?)\b",
+                             *(PLACES[k][1] for k in escalation.GULF)]))
+FORCE = re.compile(r"\b(?:air ?strikes?|strikes?|struck|attack(?:s|ed)?|missiles?|drones?|interceptions?|bomb(?:s|ed|ing)?|debris)\b", re.I)
+
+
+def about_fighting(row):
+    text = f"{row.get('title') or ''} {row.get('note') or ''}"
+    return bool(SIDES.search(text) and FORCE.search(text))
+
+
 def large_move_ok(delta, rows, step=MAX_STEP):
     """No move passes the step, and one past the everyday MAX_STEP needs independent sources graded B3 or better."""
     if delta <= MAX_STEP:
         return True
-    # The wider move rests on reports that themselves tell of the campaign or of fire on a Gulf state.
+    # The wider move rests on reports that are themselves about the fighting.
     good = [{"source": r["origin"], "title": r.get("title") or "", "summary": r.get("note")}
-            for r in rows if strong(r) and escalation.tells_of_campaign(r.get("title") or "")]
+            for r in rows if strong(r) and about_fighting(r)]
     return delta <= step and len({name.casefold() for name in independent_sources(good)}) >= ESCALATION_SOURCES
 
 
@@ -181,10 +195,9 @@ def campaign_facts(campaign):
     names = {"US": "US", "IL": "Israeli"}
     who = " and ".join(names[k] for k in campaign.get("attackers") or [] if k in names)
     reached = ", ".join(PLACES[k][0] for k in campaign.get("reach") or [] if k in PLACES)
-    halt = " A halt in the fighting has since been reported." if campaign.get("halted") else ""
     return (f"A large-scale campaign is under way. {who} strikes on Iran began on {campaign['since'][:10]} (UTC). Strikes have "
             f"been reported on {campaign.get('days', 1)} Gulf day(s), and reports naming the US as attacker on "
-            f"{campaign.get('usDays', 0)}. These are days of reporting and do not by themselves prove consecutive US strikes.{halt} "
+            f"{campaign.get('usDays', 0)}. These are days of reporting and do not by themselves prove consecutive US strikes. "
             f"Iranian fire has been reported at: {reached or 'no Gulf state yet'}.\n"
             "Give the chance that each case's threshold is met by the resolution date. A threshold is not met until its own "
             "words are met.\n")
@@ -195,8 +208,9 @@ def build_prompt(key, scenario, rows, sets=None, campaign=None, step=None):
               "published": c.get("prob")} for c in scenario["cases"]]
     posts = [{k: p[k] for k in ("case", "n", "text", "published", "direction")} for p in signposts_of(scenario)]
     reports = [{k: r[k] for k in ("id", "publisher", "publishedAt", "grade", "label", "title", "note")} for r in rows]
-    limit = (f"No case may move more than {ESCALATION_STEP} points, and a move over {MAX_STEP} points needs at least "
-             f"{ESCALATION_SOURCES} independent sources graded B3 or better."
+    limit = (f"No case may move more than {ESCALATION_STEP} points. A move over {MAX_STEP} points must cite at least "
+             f"{ESCALATION_SOURCES} reports from different publishers, each graded B3 or better and naming Iran, the US, Israel "
+             "or a Gulf state together with a strike, attack, missile, drone, interception, bomb or debris."
              if campaign and step != MAX_STEP else f"No case may move more than {MAX_STEP} points.")
     return (
         f"Review the scenario set '{tidy(scenario.get('title'), 160)}'.\n"

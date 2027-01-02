@@ -250,7 +250,13 @@ def test_the_headline_run_checks_and_commits_it():
         assert part in text
 
 
-@pytest.mark.parametrize("title", ["US and Israel strike Iran after talks fail", "US and Israel strike Iran, shattering ceasefire"])
+@pytest.mark.parametrize("title", [
+    "US and Israel strike Iran after talks fail", "US and Israel strike Iran, shattering ceasefire",
+    "US and Israel strike Iran as ceasefire talks continue in Muscat", "Israel strikes Tehran as Qatar pushes for ceasefire",
+    "US bombs Iran, ending five-month ceasefire", "US strikes Iran; Trump rejects ceasefire",
+    "US and Israel launch new wave of strikes on Iran after Tehran rejects talks",
+    "US strikes Iran hours after missile attack on Riyadh embassy",
+])
 def test_a_strike_that_breaks_a_truce_still_counts(title):
     campaign_row = escalation.CAMPAIGNS[0]
     assert escalation.happened(title, campaign_row, escalation._patterns(campaign_row))
@@ -265,25 +271,6 @@ def test_the_lead_story_is_named_by_its_lasting_id():
 
 def test_one_limited_strike_is_not_a_campaign():
     assert not escalation.detect(rows(8, title="US strikes Iran radar site"), [], None, NOW)["active"]
-
-
-def halts(count, title="US and Iran agree ceasefire", at=NOW + timedelta(hours=1), grade="B2"):
-    return [dict(r, url=r["url"] + "/halt", title=f"{title}, {n} sources say", t=risk.iso(at + timedelta(minutes=n)), grade=grade)
-            for n, r in enumerate(rows(count))]
-
-
-def test_a_reported_halt_is_recorded_until_a_newer_strike():
-    strikes, later = rows(8), NOW + timedelta(hours=2)
-    first = escalation.detect(strikes, [], None, NOW)
-    assert "halted" not in escalation.detect(strikes + halts(1), [], first, later), "one newsroom is not enough"
-    assert "halted" not in escalation.detect(strikes + halts(2, grade="C3"), [], first, later)
-    for title in ("US urged to agree ceasefire with Iran", "Iran rejects US ceasefire offer", "Trump says Iran ceasefire could be agreed"):
-        assert "halted" not in escalation.detect(strikes + halts(3, title), [], first, later), title
-    state = escalation.detect(strikes + halts(2), [], first, later)
-    assert state["halted"] and state["active"] and state["lastMet"] == first["lastMet"]
-    assert escalation.detect([], [], state, later)["halted"] == state["halted"], "kept when the reports leave the feed"
-    newer = dict(strikes[0], url="https://example.org/new", title="US bombs Iran again", t=risk.iso(later))
-    assert "halted" not in escalation.detect(strikes + halts(2) + [newer], [], state, later)
 
 
 def test_a_day_of_strikes_needs_two_newsrooms():
@@ -372,9 +359,24 @@ def test_a_move_taken_back_the_same_day_is_said_plainly():
 
 
 def test_the_wide_step_rests_on_reports_of_the_campaign():
-    other = [dict(r, title="UAE reopens airspace after closure") for r in refs("Reuters", "AFP", "BBC")]
-    assert not ss.large_move_ok(40, other, ss.ESCALATION_STEP)
+    for title, note in (("UAE reopens airspace", "Flights resumed after a partial closure."),
+                        ("Brent climbs as market opens", "Oil rose sharply in Asian trading."),
+                        ("Syria suspends Damascus flights", "Airport closed for 24 hours for safety.")):
+        other = [dict(r, title=title, note=note) for r in refs("Reuters", "AFP", "BBC")]
+        assert not ss.large_move_ok(40, other, ss.ESCALATION_STEP), title
 
+
+@pytest.mark.parametrize("title", [
+    "US/Israel Strikes in Iran Continue", "Children among the dead as US-Israeli strikes hit Iranian homes",
+    "GCC condemns Iranian attacks", "One killed, 12 injured by debris from air defence interception in Dubai",
+])
+def test_reports_about_the_fighting_count_towards_a_wide_step(title):
+    assert all(ss.about_fighting(r) for r in [{"title": title}, {"title": "Latest", "note": title}])
+
+
+def test_one_page_is_offered_once():
+    row = {"id": 1, "url": "https://example.com/a", "publishedAt": "2027-01-02T00:00:00Z", "publisher": "Reuters", "label": "", "grade": "B2"}
+    assert len(ss.evidence_for("iran", {"iran": [row, dict(row, id=2)]})) == 1
 
 @pytest.mark.parametrize("new", ["Khamenei survives US-Israeli strike on Tehran", "US and Israel halt strikes on Iran"])
 def test_a_live_page_that_turns_round_is_not_the_same_news(new):
