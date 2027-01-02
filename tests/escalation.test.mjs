@@ -55,8 +55,8 @@ test("Today leads with the strikes, and the strait sentence moves below", () => 
   const plain = verdict({}), war = verdict({escalation: live({reach: []})});
   assert.equal(war.head, first);
   assert.ok(war.sub.startsWith(plain.head));
-  assert.match(war.sub, /Iran and Yemen are at the highest risk level/);
-  assert.doesNotMatch(verdict({escalation: live()}, {iran: 4, YE: 5}).sub, /highest risk level/);
+  assert.match(plain.sub, /at the highest risk level/);
+  assert.doesNotMatch(war.sub, /highest risk level/);   // the panel below has the levels
   for (const off of [{version: 1, active: false, checkedAt: new Date().toISOString()}, live({checkedAt: "2026-01-01T00:00:00Z"}), undefined]) assert.equal(JSON.stringify(verdict({escalation: off})), JSON.stringify(plain));
 });
 

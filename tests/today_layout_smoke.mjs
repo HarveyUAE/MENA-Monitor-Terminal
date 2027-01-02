@@ -34,8 +34,8 @@ try {
     // A first visit starts quiet: no unread or alert marks.
     assert.equal(await page.locator("[data-nav-badge]:visible, #todayAlertPill:visible, #jumpChanges b:not(:empty)").count(), 0, name + ": a first visit shows no badges");
     const tall = await page.evaluate(() => document.documentElement.scrollHeight);
-    const war = await page.evaluate(() => Boolean(window.MenaAnswers?.escalation(window.MenaGulfNow?.escalation())));   // its heading may take one more line
-    assert.ok(tall < (mobile ? 4000 : war ? 3040 : 3000), name + ": the page stays short, " + tall + "px");
+    const war = await page.evaluate(() => Boolean(window.MenaAnswers?.escalation(window.MenaGulfNow?.escalation())));   // its heading takes one more line, and more levels and odds have moved
+    assert.ok(tall < (mobile ? 4000 : war ? 3100 : 3000), name + ": the page stays short, " + tall + "px");
     await page.locator("#jumpChanges").click();
     await page.waitForFunction(() => { const r = document.querySelector("#lwChanges").getBoundingClientRect(); return r.top >= 0 && r.top < innerHeight / 2; });
     await page.evaluate(() => scrollTo(0, 0));
