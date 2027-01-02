@@ -39,6 +39,9 @@ Close this issue to stop the alerts and reopen it to start them again. It is pub
 """
 
 
+GULF_TIME = timezone(timedelta(hours=4))     # the site dates a day of fighting by the Gulf's clock
+
+
 def parse(value):
     try:
         at = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
@@ -193,7 +196,7 @@ def campaign_alert(seen, state):
     since = state.get("since") if state.get("active") is True else None
     if not since or since == told or not parse(since):
         return told, ""
-    return since, (f"**A large-scale campaign against Iran is under way, first reported {day(parse(since))}.** "
+    return since, (f"**A large-scale campaign against Iran is under way, first reported {day(parse(since).astimezone(GULF_TIME))}.** "
                    f"{number(state.get('newsrooms')) or 0:.0f} newsrooms report it. [See it on the site]({SITE})")
 
 
