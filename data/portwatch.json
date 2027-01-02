@@ -1,5 +1,5 @@
 {
-  "checked": "2027-01-02T05:45:35+00:00",
+  "checked": "2027-01-02T06:45:37+00:00",
   "ok": true,
   "capacityComparison": {
     "through": "2027-01-01",
@@ -7,8 +7,8 @@
     "rows": [
       {
         "before": 164,
-        "after": 154,
-        "change": -6.1
+        "after": 155,
+        "change": -5.5
       },
       {
         "before": 10,
@@ -26,7 +26,7 @@
         "change": -53.1
       }
     ],
-    "gap": 18.9,
+    "gap": 19.5,
     "oilDays": 12
   },
   "crossings": {
@@ -34,13 +34,13 @@
     "url": "https://hormuz.data-tracking.net/",
     "through": "2027-01-01",
     "prior": 164,
-    "current": 154,
-    "checked": "2027-01-02T05:45:35+00:00",
+    "current": 155,
+    "checked": "2027-01-02T06:45:37+00:00",
     "day": {
-      "total": 22,
+      "total": 21,
       "inbound": 6,
-      "outbound": 16,
-      "to": "2027-01-02T05:31:20+00:00"
+      "outbound": 15,
+      "to": "2027-01-02T06:31:17+00:00"
     }
   },
   "oilOut": {
@@ -66,6 +66,13 @@
     "prior": 935183,
     "priorLoadings": 5,
     "ships": [
+      {
+        "name": "V. GLORY",
+        "flag": "MH",
+        "barrels": 2085373,
+        "left": "2027-01-02",
+        "to": "AEFJR"
+      },
       {
         "name": "JIAOLONG",
         "flag": "LR",
@@ -114,13 +121,6 @@
         "barrels": 1103847,
         "left": "2026-12-25",
         "to": "IDBPN"
-      },
-      {
-        "name": "LONG SAIL",
-        "flag": "MH",
-        "barrels": 1043460,
-        "left": "2026-12-24",
-        "to": "VNTHO"
       }
     ],
     "usual": 1200000,
@@ -242,8 +242,8 @@
   ],
   "strategy": {
     "version": 1,
-    "updated": "2027-01-02T05:31:11Z",
-    "built": "2027-01-02T05:45:38.032628+00:00",
+    "updated": "2027-01-02T06:32:29Z",
+    "built": "2027-01-02T06:45:38.656687+00:00",
     "fresh": true,
     "partial": true,
     "profiles": {
@@ -262,7 +262,7 @@
             "question": "Could diversions increase Gulf shipping costs?",
             "watch": "Compare freight quotes and voyage durations.",
             "incoming": true,
-            "leads": 2
+            "leads": 1
           }
         ],
         "posts": []
@@ -273,13 +273,13 @@
             "name": "Fleet disruption",
             "idea": "Persistent repair delays could restrict lift even as traffic recovers.",
             "test": "Check downtime and loaded volumes. A rapid return to service weakens this case.",
-            "leads": 3
+            "leads": 4
           },
           {
             "name": "Different vessel mix",
             "idea": "More small product carriers could explain the same gap.",
             "test": "Compare vessel classes. Falling capacity within each class would challenge this.",
-            "leads": 0
+            "leads": 1
           },
           {
             "name": "Tracking gaps",
@@ -294,7 +294,7 @@
             "question": "Could a breakdown in talks affect transit?",
             "watch": "Compare dated policy changes with departures.",
             "incoming": true,
-            "leads": 4
+            "leads": 5
           },
           {
             "to": "gulf",
@@ -328,7 +328,7 @@
             "name": "Pressure leads to talks",
             "idea": "Economic strain could encourage concessions.",
             "test": "Look for implemented commitments. Talks alone are insufficient.",
-            "leads": 9
+            "leads": 7
           },
           {
             "name": "Pressure hardens resistance",
@@ -349,7 +349,7 @@
             "question": "Could a breakdown in talks affect transit?",
             "watch": "Compare dated policy changes with departures.",
             "incoming": false,
-            "leads": 6
+            "leads": 7
           }
         ],
         "posts": [
@@ -421,7 +421,7 @@
             "name": "Domestic dynamics",
             "idea": "Local alliances and resources could explain changes in fighting.",
             "test": "Compare changes in territorial control with local deals and external support.",
-            "leads": 1
+            "leads": 2
           }
         ],
         "links": [
