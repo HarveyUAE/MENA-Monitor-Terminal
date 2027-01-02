@@ -112,7 +112,9 @@ def large_move_ok(delta, rows, step=MAX_STEP):
     """No move passes the step, and one past the everyday MAX_STEP needs independent sources graded B3 or better."""
     if delta <= MAX_STEP:
         return True
-    good = [{"source": r["origin"], "title": r.get("title") or "", "summary": r.get("note")} for r in rows if strong(r)]
+    # The wider move rests on reports that themselves tell of the campaign or of fire on a Gulf state.
+    good = [{"source": r["origin"], "title": r.get("title") or "", "summary": r.get("note")}
+            for r in rows if strong(r) and escalation.tells_of_campaign(r.get("title") or "")]
     return delta <= step and len({name.casefold() for name in independent_sources(good)}) >= ESCALATION_SOURCES
 
 
@@ -179,20 +181,23 @@ def campaign_facts(campaign):
     names = {"US": "US", "IL": "Israeli"}
     who = " and ".join(names[k] for k in campaign.get("attackers") or [] if k in names)
     reached = ", ".join(PLACES[k][0] for k in campaign.get("reach") or [] if k in PLACES)
-    return (f"A large-scale campaign is under way. {who} strikes on Iran began on {campaign['since'][:10]} (UTC); strikes have "
-            f"been reported on {campaign.get('days', 1)} day(s) so far. Iranian fire has been reported at: {reached or 'no Gulf state yet'}.\n"
+    halt = " A halt in the fighting has since been reported." if campaign.get("halted") else ""
+    return (f"A large-scale campaign is under way. {who} strikes on Iran began on {campaign['since'][:10]} (UTC). Strikes have "
+            f"been reported on {campaign.get('days', 1)} Gulf day(s), and reports naming the US as attacker on "
+            f"{campaign.get('usDays', 0)}. These are days of reporting and do not by themselves prove consecutive US strikes.{halt} "
+            f"Iranian fire has been reported at: {reached or 'no Gulf state yet'}.\n"
             "Give the chance that each case's threshold is met by the resolution date. A threshold is not met until its own "
             "words are met.\n")
 
 
-def build_prompt(key, scenario, rows, sets=None, campaign=None):
+def build_prompt(key, scenario, rows, sets=None, campaign=None, step=None):
     cases = [{"id": c["id"], "name": c.get("name"), "threshold": tidy(c.get("threshold"), 300),
               "published": c.get("prob")} for c in scenario["cases"]]
     posts = [{k: p[k] for k in ("case", "n", "text", "published", "direction")} for p in signposts_of(scenario)]
     reports = [{k: r[k] for k in ("id", "publisher", "publishedAt", "grade", "label", "title", "note")} for r in rows]
     limit = (f"No case may move more than {ESCALATION_STEP} points, and a move over {MAX_STEP} points needs at least "
              f"{ESCALATION_SOURCES} independent sources graded B3 or better."
-             if campaign else f"No case may move more than {MAX_STEP} points.")
+             if campaign and step != MAX_STEP else f"No case may move more than {MAX_STEP} points.")
     return (
         f"Review the scenario set '{tidy(scenario.get('title'), 160)}'.\n"
         f"Question: {tidy(scenario.get('question'), 300)}\n"
@@ -241,7 +246,7 @@ def run(models, now, data_dir=ROOT / "data", force=False, dry_run=False, holds=f
             summary["unreviewed"] += 1
             continue
         active = campaign if campaign and campaign.get("set") == key else None
-        step = ESCALATION_STEP if active else MAX_STEP
+        step = ESCALATION_STEP if active and scenario.get("campaignReview") != active["since"] else MAX_STEP
         rows = evidence_for(key, buckets)
         rows_by_id = {row["id"]: row for row in rows}
         if not any(not is_estimate(row) for row in rows):
@@ -250,7 +255,7 @@ def run(models, now, data_dir=ROOT / "data", force=False, dry_run=False, holds=f
         else:
             proposal, unanswered = {}, None
             try:
-                text, model = models.complete(build_prompt(key, scenario, rows, sets, active), max_tokens=16000, task="judgment")
+                text, model = models.complete(build_prompt(key, scenario, rows, sets, active, step), max_tokens=16000, task="judgment")
                 used.append(model)
                 proposal = extract_json(text)
             except NoReply as error:   # keep the sets already reviewed; this one keeps its published odds
@@ -261,6 +266,8 @@ def run(models, now, data_dir=ROOT / "data", force=False, dry_run=False, holds=f
             if unanswered:
                 result["reasons"] = ["no reply from the model"]
                 print(f"::warning::{key}: no reply. {str(unanswered)[:200]}")
+        if active:
+            result["campaign"] = active["since"]     # what publication records once the wide step is used
         result["title"] = tidy(scenario.get("title"), 160)
         result["names"] = {case["id"]: tidy(case.get("name"), 80) for case in scenario["cases"]}
         results[key] = result
@@ -279,8 +286,22 @@ def run(models, now, data_dir=ROOT / "data", force=False, dry_run=False, holds=f
     if dry_run:
         print(json.dumps(output, ensure_ascii=False, indent=1))
         return "dry run"
+    if campaign:
+        output.update(escalationSince=campaign["since"], escalationAttempts=attempts(current, sets, campaign) + 1)
     write_json(path, output)
     return "written"
+
+
+ESCALATION_PATIENCE = 3   # unpublished tries in a row before the hourly retry gives way to every ESCALATION_EVERY
+
+
+def attempts(current, sets, campaign):
+    """How many reviews in a row this campaign has had without one of them publishing."""
+    if current.get("escalationSince") != campaign["since"]:
+        return 0
+    made = parse_time(current.get("generatedAt"))
+    assessed = parse_time((sets.get(campaign["set"]) or {}).get("assessedAt"))
+    return 0 if made and assessed and assessed >= made else current.get("escalationAttempts") or 0
 
 
 def escalation_due(data_dir, now):
@@ -294,16 +315,25 @@ def escalation_due(data_dir, now):
     tried = parse_time(current.get("escalationTriedAt"))
     if tried and now - tried < ESCALATION_RETRY:   # a run that wrote no review waits an hour as well
         return False
+    sets = published_sets(load_json(Path(data_dir) / "desk.json", {}))
+    if attempts(current, sets, campaign) >= ESCALATION_PATIENCE:
+        last = max(filter(None, (made, tried)), default=None)
+        return not last or now - last >= ESCALATION_EVERY
     if not made or since > made or now - made >= ESCALATION_EVERY:
         return True
-    shown = published_sets(load_json(Path(data_dir) / "desk.json", {})).get(campaign["set"]) or {}
+    shown = sets.get(campaign["set"]) or {}
     assessed = parse_time(shown.get("assessedAt"))
     return (not assessed or since > assessed) and now - made >= ESCALATION_RETRY
 
 
 def note_try(data_dir, now):
     path = Path(data_dir) / OUTPUT
-    write_json(path, {**load_json(path, {}), "escalationTriedAt": iso(now)})
+    current = load_json(path, {})
+    campaign = escalation.current(data_dir, now)
+    if campaign:
+        sets = published_sets(load_json(Path(data_dir) / "desk.json", {}))
+        current.update(escalationAttempts=attempts(current, sets, campaign) + 1, escalationSince=campaign["since"])
+    write_json(path, {**current, "escalationTriedAt": iso(now)})
 
 
 def withdraw_held(data_dir, holds):

@@ -168,7 +168,7 @@ def test_scenario_review_publishes_gemini_odds():
     assert rows[0][1]["cases"][0]["prob"] == 46                      # pure: input untouched
     again = risk.scenarios(out, scenario_review(made=NOW + timedelta(minutes=1), published=dict(base=43, esc=41, settle=16),
                                                proposed=dict(base=43, esc=41, settle=16)), NOW + timedelta(minutes=2))
-    assert len(again[0][1]["history"]) == 2 and again[0][1]["changes"][-1]["text"].startswith("No change (43/41/16)")
+    assert len(again[0][1]["history"]) == 2 and again[0][1]["changes"][-1] == scen["changes"][-1], "a quiet second look keeps the day's move"
 
 
 def test_scenario_review_needs_a_fresh_matching_result():

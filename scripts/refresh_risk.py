@@ -1610,6 +1610,29 @@ def is_tracker(ref):
 
 SAME_WORDS = 0.6     # of the reviewed headline's content words, for a retitled page that is not a live one
 NOBODY = re.compile(r"\b(?:nobody|no ?one|none)\b", re.I)
+# Pairs a later headline under the same address must not swap.
+DIED = re.compile(r"\b(?:killed|dead|dies|died|slain|assassinat\w*)\b", re.I)
+LIVED = re.compile(r"\b(?:surviv\w*|alive|unhurt|unharmed)\b", re.I)
+STRUCK = re.compile(r"\b(?:launch\w*|strikes?|struck|attack\w*|bomb\w*|hits?|fires?)\b", re.I)
+STOPPED = re.compile(r"\b(?:halt\w*|ends?|ended|stops?|stopped|suspend\w*|paus\w*|cease-?fire|truce)\b", re.I)
+_COUNT = r"(\d[\d,]*|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)"
+TOLL = re.compile(rf"\b{_COUNT}\s+(?:[\w-]+\s+){{0,2}}?(?:killed|dead|die[sd]?)\b|\b(?:kill(?:s|ed|ing)?|death toll[^\d]{{0,20}}?)\s+(?:at least\s+|to\s+)?{_COUNT}\b", re.I)
+_WORDS = "one two three four five six seven eight nine ten eleven twelve".split()
+
+
+def toll(title):
+    """The largest number of dead a headline gives, or None."""
+    found = [(a or b).lower().replace(",", "") for a, b in TOLL.findall(title)]
+    return max((_WORDS.index(n) + 1 if n in _WORDS else int(n) for n in found), default=None)
+
+
+def reversed_by(old, new):
+    """Whether the new headline turns the old one round: dead to alive, fighting to halt, or a lower death toll."""
+    turned = any(one.search(old) and not one.search(new) and other.search(new) and not other.search(old)
+                 for one, other in ((DIED, LIVED), (LIVED, DIED)))
+    halted = bool(STOPPED.search(new)) != bool(STOPPED.search(old)) and bool(STRUCK.search(old) and (STRUCK.search(new) or STOPPED.search(new)))
+    before, after = toll(old), toll(new)
+    return turned or halted or (before is not None and after is not None and after < before)
 
 
 def in_set(current, key):
@@ -1627,7 +1650,7 @@ def same_news(read, row):
     old, new = read["title"], row["title"]
     if (CORRECTION.search(new) and not CORRECTION.search(old)
             or any(rx.search(new) and not rx.search(old) for rx in (NEGATED, NOBODY))
-            or contradicts(old, new)):
+            or contradicts(old, new) or reversed_by(old, new)):
         return False
     if LIVE_COVERAGE_PATH.search(urlsplit(read["url"]).path) or any(
             rx.search(text) for rx in (LIVE_TITLE, LIVE_PAGE_TITLE) for text in (old, new)):
@@ -1747,7 +1770,9 @@ def scenarios(rows, review, now, buckets=None, current=None, campaign=None):
         if assessed and made <= assessed:
             continue
         # The wider step is read from escalation.json, never from the review.
-        step = ESCALATION_STEP if campaign and campaign.get("set") == key else MAX_STEP
+        # It is allowed once per campaign: a review published under it is recorded on the set.
+        under = campaign["since"] if campaign and campaign.get("set") == key else None
+        step = ESCALATION_STEP if under and scen.get("campaignReview") != under else MAX_STEP
         if len(cases) != len(before) or not valid_scenario_changes(before, result, made, pool, mine, step):
             why = ("it was made against other published odds" if result.get("published") != before
                    else lost_citation(result, made, pool, mine))
@@ -1766,8 +1791,14 @@ def scenarios(rows, review, now, buckets=None, current=None, campaign=None):
                 continue
             if "condition" in rules:
                 scen["resolution"]["condition"] = rules["condition"]
+        # A second review on one day is measured from where the day began, so it cannot erase the day's move.
+        earlier = next((c for c in scen.get("changes") or [] if c.get("d") == day), None)
+        past = [h for h in scen.get("history") or [] if str(h.get("d")) < day]
+        start = before
+        if (earlier or any(h.get("d") == day for h in scen.get("history") or [])) and past and set(past[-1].get("p") or {}) == set(before):
+            start = past[-1]["p"]
         for case in cases:
-            new, old = after[case["id"]], before[case["id"]]
+            new, old = after[case["id"]], start[case["id"]]
             case["trend"] = "up" if new > old else "down" if new < old else "flat"
             case["prob"] = new
             note = (notes.get(case["id"]) or {}).get("note")
@@ -1810,16 +1841,27 @@ def scenarios(rows, review, now, buckets=None, current=None, campaign=None):
             sign["statusEvidence"] = {"reviewedAt": iso(made), "refs": [
                 {k: ref[k] for k in ("title", "publisher", "url", "publishedAt", "grade") if k in ref}
                 for ref in refs[:3]]}
-        order = sorted(cases, key=lambda c: (after[c["id"]] == before[c["id"]], -abs(after[c["id"]]-before[c["id"]])))
+        order = sorted(cases, key=lambda c: (after[c["id"]] == start[c["id"]], -abs(after[c["id"]]-start[c["id"]])))
         reasons = [notes[c["id"]]["note"] for c in order if (notes.get(c["id"]) or {}).get("note")][:2]
         refs = [r["url"] for c in order for r in (notes.get(c["id"]) or {}).get("refs") or []]
-        moves = [{"id": cid, "before": before[cid], "after": after[cid],
-                  "note": (notes.get(cid) or {}).get("note") or "",
-                  "src": list(dict.fromkeys(r["url"] for r in (notes.get(cid) or {}).get("refs") or []))}
-                 for cid in before if before[cid] != after[cid]]
-        text = " ".join([scenario_moves(cases, before, after), *reasons])
-        scen["changes"] = [*[c for c in scen.get("changes") or [] if c.get("d") != day][-59:],
-                           {"d": day, "text": text, "src": list(dict.fromkeys(refs)), "moves": moves}]
+        told = {m.get("id"): m for m in (earlier or {}).get("moves") or []}
+        moves = [{"id": cid, "before": start[cid], "after": after[cid],
+                  "note": (notes.get(cid) or {}).get("note") or (told.get(cid) or {}).get("note") or "",
+                  "src": list(dict.fromkeys([r["url"] for r in (notes.get(cid) or {}).get("refs") or []]
+                                            or (told.get(cid) or {}).get("src") or []))}
+                 for cid in start if start[cid] != after[cid]]
+        text = " ".join([scenario_moves(cases, start, after), *reasons])
+        src = list(dict.fromkeys(refs))
+        if earlier and after == before:      # nothing moved this time: the day's reasons and sources stand
+            entry = earlier
+        else:
+            if earlier and earlier.get("moves") and not moves:
+                text = " ".join([f"Back where the day began ({'/'.join(str(after[c['id']]) for c in cases)}): "
+                                 "the earlier move today is reversed.", *reasons])
+            entry = {"d": day, "text": text, "src": src, "moves": moves}
+        scen["changes"] = [*[c for c in scen.get("changes") or [] if c.get("d") != day][-59:], entry]
+        if under and result.get("campaign") == under:
+            scen["campaignReview"] = under
         scen["history"] = [*[h for h in scen.get("history") or [] if h.get("d") != day][-119:],
                            {"d": day, "p": dict(after)}]
         state = result.get("state") if isinstance(result.get("state"), dict) else {}
@@ -1895,11 +1937,11 @@ def settle_strait(doc, data, now):
 
 
 def settle_escalation(doc, data, campaign, now):
-    """Hold an active campaign's levels on every refresh, with or without a model."""
+    """Hold an active campaign's levels on every refresh, with or without a model, and release them when it is over."""
     snap = levels.snapshot_of(doc)
-    if not campaign or snap.get("levelsMethod", levels.METHOD) != levels.METHOD:
+    if snap.get("levelsMethod", levels.METHOD) != levels.METHOD:
         return
-    if escalation.escalate(snap, campaign, now):
+    if escalation.escalate(snap, campaign, now) if campaign else escalation.release(snap, now):
         record_level_history(doc, path=data / "level-history.json", now=now)
         write_json(data / "desk.json", doc, separators=(",", ":"), newline=False)
 

@@ -16,7 +16,7 @@ from atomic_io import write_json
 from claims import main_clause
 from digest_quality import independent_sources, retrospective_feature
 from fetch_feeds import contested_urls, held_news_urls, independent_report, moderation_url, news_url_allowed, sports_feature
-from theatre_levels import STATES
+from theatre_levels import KEPT, MEMBERS, STATES, held_level, strait_floor
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = "escalation.json"
@@ -39,7 +39,9 @@ CAMPAIGNS = (dict(
 ),)
 
 # "Iran-backed militias" and a tanker under the blockade are not Iran itself.
-NOT_THE_LAND = r"(?![- ](?:backed|linked|aligned|flagged|supported|bound|made)\b)(?!(?:ian)? (?:oil )?(?:tankers?|vessels?|ships?|boats?|drones?)\b)"
+NOT_THE_LAND = (r"(?![- ](?:backed|linked|aligned|flagged|supported|bound|made)\b)"
+                r"(?!(?:ian)?(?:['’]s)? (?:(?:oil|navy|naval|cargo|missile|fast|attack|shadow) )?"
+                r"(?:tankers?|vessels?|ships?|boats?|speedboats?|minelayers?|drones?|embass(?:y|ies)|consulates?|prox(?:y|ies)|network|fleet)\b)")
 # A plan, a threat, a denial, a question, a look back or a comment says nothing of a strike that happened.
 NOT_HAPPENED = re.compile(
     r"\?|\b(?:would|could|may|might|will|shall|should|can|if|whether|unless|plan\w*|weigh\w*|consider\w*|mull\w*|threat\w*|warn\w*|"
@@ -49,7 +51,33 @@ NOT_HAPPENED = re.compile(
     r"how|why|what|who|when|where|analysis|explainer|opinion|editorial|review|recap|timeline|history|anniversary|lessons?|"
     r"last (?:year|month|week|spring|summer|autumn|winter|january|february|march|april|may|june|july|august|september|october|november|december)|"
     r"(?:in|since) (?:january|february|march|april|june|july|august|september|october|november|december|20[0-2][0-6])|ago|since|"
+    r"(?:hours?|days?|weeks?|months?) (?:before|after)|(?:in|during) (?:a |his |its |the )?(?:[\w-]+ )?(?:speech|address|remarks|interview)|"
+    r"(?:economic|diplomatic|propaganda|pressure|legal|information|media) (?:campaign|offensive|war|operation)|war ?games?|simulation|"
+    r"investigation|probe|one year (?:on|after)|remember\w*|look(?:s|ing)? back|"
     r"first days?|cost\w*|aftermath|fallout|sanction\w*|tariffs?|cyber\w*|war powers|vot(?:e|es|ed|ing)|lawsuit|court)\b", re.I)
+# A report that looks back from a truce or from talks retells a strike; one that says they broke down reports a new one.
+CALM = re.compile(r"\b(?:truce|cease-?fire|armistice|peace (?:talks|deal)|talks)\b", re.I)
+BROKEN = re.compile(r"\b(?:fail\w*|collaps\w*|br(?:eaks?|oke|oken|eaking)|shatter\w*|violat\w*|derail\w*|stall\w*|despite|amid|during|"
+                    r"resum\w*|reignit\w*|relaunch\w*|renew\w*)\b", re.I)
+# Wording that tells a campaign from one limited strike.
+SCALE = re.compile(r"\b(?:waves?|large[- ]scale|major|massive|sweeping|wide[- ]ranging|war|campaign|offensive|"
+                   r"(?:multiple|several|dozens of) (?:cities|targets|sites)|cities|across (?:Iran|the country)|"
+                   r"(?:re)?launch(?:es|ed)? (?:[\w-]+ ){0,3}?(?:air ?)?strikes)\b", re.I)
+SCALE_ROOMS = 3
+# A halt reported as done, between these sides. A proposal, an appeal or a refusal is not one.
+HALT = re.compile(
+    r"\b(?:cease-?fire|truce)\b.{0,60}?\b(?:agreed|declared|announced|reached|takes? (?:effect|hold)|took (?:effect|hold)|in effect|"
+    r"(?:comes?|came) into (?:effect|force)|begins|began)\b|"
+    r"\b(?:agrees?|agreed|declares?|declared|announces?|announced|reach(?:es|ed)?) (?:to |on )?(?:an? )?(?:[\w-]+ ){0,3}?(?:cease-?fire|truce)\b|"
+    r"\b(?:halts?|halted|stops|stopped|ends|ended|suspends?|suspended|pauses|paused) (?:(?:all|the|their|its) )?(?:[\w’'-]+ ){0,2}?"
+    r"(?:strikes|attacks|war|bombing|campaign|hostilities|fighting)\b|"
+    r"\b(?:strikes|attacks|bombing|fighting|hostilities)\b(?: (?:on|against) \w+)? (?:are |have been |were )?(?:halted|stopped|suspended|paused|ended)\b", re.I)
+NOT_DONE = re.compile(
+    r"\?|\b(?:would|could|may|might|will|shall|should|if|whether|unless|until|propos\w*|urg\w*|call(?:s|ed|ing)? (?:for|on)|seek\w*|push\w*|"
+    r"want\w*|offer\w*|demand\w*|appeal\w*|hop(?:e|es|ed|ing)|consider\w*|draft|plan\w*|condition\w*|mull\w*|weigh\w*|talks on|"
+    r"reject\w*|refus\w*|den(?:y|ies|ied|ial)|not|no|never|without|fail\w*|collaps\w*|broke\w*|breach\w*|violat\w*|rumou?r\w*|false|"
+    r"vows?|anniversary|ago|last (?:year|month|june|march)|20[0-2][0-6])\b", re.I)
+OTHER_WAR = re.compile(r"\b(?:Gaza|Hamas|Lebanon|Hezbollah|Yemen\w*|Houthis?|Ukraine|Russia\w*|Sudan|Syria)\b", re.I)
 # "Iran war live:", "BREAKING NEWS:" and the like say nothing by themselves.
 LEAD_IN = re.compile(r"^(?:[^:;]{0,40}?\b(?:live|latest|breaking|updates?|war|crisis|conflict|news)\b[^:;]{0,20}:\s*)+", re.I)
 
@@ -83,10 +111,34 @@ def _patterns(campaign):
 
 def happened(title, campaign, patterns):
     """The attackers a headline's main clause says struck the target, or an empty set."""
+    if CALM.search(title or "") and not BROKEN.search(title):
+        return set()
     clause = LEAD_IN.sub("", main_clause(LEAD_IN.sub("", title or "")))
     if NOT_HAPPENED.search(clause) or not any(p.search(clause) for p in patterns):
         return set()
     return {code for code, terms in campaign["attackers"].items() if re.search(terms, clause)}
+
+
+def tells_of_campaign(title):
+    """Whether a headline itself reports a campaign strike, or Iranian fire on a Gulf state."""
+    return any(happened(title, c, _patterns(c)) for c in CAMPAIGNS) or bool(states_under_fire(title))
+
+
+def halt_report(title, campaign):
+    """Whether a headline reports, as done, a halt between the campaign's sides."""
+    text = LEAD_IN.sub("", title or "")
+    return bool(HALT.search(text) and not NOT_DONE.search(text) and not OTHER_WAR.search(text)
+                and re.search(campaign["places"] + r"|Iran", text)
+                and any(re.search(terms, text) for terms in campaign["attackers"].values()))
+
+
+def halted_at(rows):
+    """When two newsrooms, one of them B3 or better, had reported a halt, or None. `rows` are halt reports, oldest first."""
+    for end, _ in rows:
+        window = [r for w, r in rows if end - CAMPAIGN_WINDOW <= w <= end]
+        if rooms(window) >= 2 and strong_rooms(window):
+            return end
+    return None
 
 
 # --- reach: which Gulf states Iran has fired on
@@ -94,6 +146,9 @@ def happened(title, campaign, patterns):
 FIRE = r"(?:(?:ballistic |cruise )?missiles?|drones?|UAVs?|projectiles?|attacks?|strikes?|barrages?|salvos?|debris|shrapnel|aggression|interceptions?)"
 IRAN = re.compile(r"\b(?:Iran(?:ian|['’]s)?(?![- ](?:backed|linked|aligned|flagged|supported)\b)|Tehran|IRGC|Revolutionary Guards?)(?![a-z])")
 HOUTHI = re.compile(r"\b(?:Houthis?|Yemen\w*|Ansar ?Allah)\b", re.I)
+IRAQI = re.compile(r"\b(?:Iraqi (?:militia\w*|armed (?:groups?|factions?))|from Iraq|Kata['’]?ib|Hashd|PMF|Popular Mobili[sz]ation|"
+                   r"Islamic Resistance in Iraq)\b", re.I)
+AFLOAT = re.compile(r"\b(?:tankers?|ships?|vessels?|boats?|carriers?|freighters?)\b", re.I)
 ON_IRAN = re.compile(r"\b(?:strikes?|attacks?|war|campaign|offensive|operation) (?:on|against) Iran\w*", re.I)
 NOT_FIRED = re.compile(
     r"\?|\b(?:would|could|may|might|will|should|if|whether|plan\w*|threat\w*|warns?|warned|warning (?:of|against)|vows?|fears?|possible|prepar\w*|ready|"
@@ -109,11 +164,15 @@ def _fire_patterns(terms):
     places = "|".join(STATES[k][1] for k in STATES)
     listed = rf"(?:(?:the )?(?:{places}|Israel|Jordan|Iraq)(?: Arabia)?(?:, | and |, and ))*"
     word = r"(?!(?:Iran\w*|from|as|after|amid|while|before|says?)\b)[\w’'-]+"
+    # "Responds to" and "counters" tell of fire only when a missile, drone or attack on the state itself is the object.
+    answered = (rf"(?:(?!claims?\b|reports?\b)[\w’'-]+ ){{0,3}}?{FIRE}\b"
+                rf"(?!(?: [\w’'-]+){{0,2}}? (?:on|against|targeting) (?!its\b|the (?:country|kingdom)\b|{state}))")
     at = rf"(?:{word} ){{0,3}}?{listed}{state}\b"
     return [re.compile(p, re.I) for p in (
         # Kuwait's army intercepts missiles; Qatar says it is countering attacks
-        rf"{state}(?:['’]s)?:?(?:[- ][\w’'-]+){{0,5}}? (?:intercept\w*|downs|downed|shoots? down|shot down|repel\w*|counter\w*|engag\w+|destroy\w*|confront\w*|thwart\w*|deals? with|dealt with|responds? to|responding to)\b"
+        rf"{state}(?:['’]s)?:?(?:[- ][\w’'-]+){{0,5}}? (?:intercept\w*|downs|downed|shoots? down|shot down|repel\w*|engag\w+(?! (?:Iran|Tehran|with|in)\b)|destroy\w*|confront\w*|thwart\w*|deals? with|dealt with)\b"
         rf"(?=.*\b{FIRE}\b|.*\btargets?\b)",
+        rf"{state}(?:['’]s)?:?(?:[- ][\w’'-]+){{0,5}}? (?:counter\w*|responds? to|responding to) {answered}",
         # Bahrain confirms Iran attacks; condemns Iranian attacks on its territory
         rf"{state}(?: [\w’'-]+){{0,2}}? (?:confirms?|reports?) (?:\w+ )?(?:Iran\w*|Tehran)(?:['’]s)? (?:\w+ )?{FIRE}",
         rf"{state}(?: [\w’'-]+){{0,6}}? Iran\w*(?:['’]s)? (?:\w+ )?{FIRE} (?:on|against|targeting) its\b",
@@ -137,10 +196,13 @@ STATE_FIRE = {key: _fire_patterns(STATES[key][1]) for key in GULF}
 def states_under_fire(title, summary=""):
     """The Gulf states a report says Iranian fire reached. Houthi fire is another war."""
     # "attacks on Iran" names the target of the other side, not who is firing.
-    if HOUTHI.search(title) or not IRAN.search(ON_IRAN.sub(" ", title + " " + (summary or ""))):
+    text = title + " " + (summary or "")
+    if HOUTHI.search(text) or IRAQI.search(text) or not IRAN.search(ON_IRAN.sub(" ", text)):
         return set()
     parts = [p for p in LEAD_IN.sub("", title).split(";") if not NOT_FIRED.search(p)]
-    return {key for key, patterns in STATE_FIRE.items() if any(p.search(part) for p in patterns for part in parts)}
+    return {key for key, patterns in STATE_FIRE.items()
+            if any(p.search(part) for p in patterns for part in parts
+                   if not (AFLOAT.search(part) and re.search(rf"\boff (?:the coast of )?(?:the )?(?:{STATES[key][1]})", part, re.I)))}
 
 
 def authorities_word(title, summary, state):
@@ -178,7 +240,8 @@ def started_at(counted):
         if len(window) < CAMPAIGN_ROOMS:
             continue
         rows = [r for _, r in window]
-        if rooms(rows) >= CAMPAIGN_ROOMS and strong_rooms(rows) >= CAMPAIGN_STRONG:
+        wide = [r for r in rows if SCALE.search(f"{r['title']} {r.get('summary') or ''}")]
+        if rooms(rows) >= CAMPAIGN_ROOMS and strong_rooms(rows) >= CAMPAIGN_STRONG and rooms(wide) >= SCALE_ROOMS:
             for when, row in window:
                 if any(when <= w <= when + SINCE_ECHO and o["source"] != row["source"] for w, o in window):
                     return when
@@ -205,7 +268,7 @@ def lead_event(events, counted):
         if rows:
             rank = (rooms(rows), strong_rooms(rows), event.get("severity") or 0, event.get("last") or "", event["key"])
             if best is None or rank > best[0]:
-                best = (rank, event["key"])
+                best = (rank, event.get("eventId") or event["key"])
     return best[1] if best else None
 
 
@@ -225,6 +288,20 @@ def references(counted):
     return out
 
 
+def reported_days(counted):
+    """The Gulf days on which two independent newsrooms published a strike report."""
+    days = {}
+    for when, row in counted:
+        days.setdefault(when.astimezone(GULF_TIME).date().isoformat(), []).append(row)
+    return {day for day, rows in days.items() if rooms(rows) >= 2}
+
+
+def _ahead(value, now):
+    """Whether a stored time lies further ahead than a clock can be out."""
+    at = parse_time(value)
+    return bool(at and at > now + timedelta(minutes=5))
+
+
 def detect(items, events, previous, now, holds=frozenset(), campaign=CAMPAIGNS[0]):
     """The whole rule. Pure: feed rows and the previous file in, the new file out."""
     previous = previous if isinstance(previous, dict) else {}
@@ -239,7 +316,7 @@ def detect(items, events, previous, now, holds=frozenset(), campaign=CAMPAIGNS[0
 
     was = previous if previous.get("active") else None
     last = was and parse_time(was.get("lastMet"))
-    if was and not (last and now - last <= ACTIVE_FOR):
+    if was and not (last and timedelta(minutes=-5) <= now - last <= ACTIVE_FOR and not _ahead(was.get("since"), now)):
         was = None
     since = parse_time(was.get("since")) if was else None
     if not since:
@@ -262,8 +339,15 @@ def detect(items, events, previous, now, holds=frozenset(), campaign=CAMPAIGNS[0
 
     was = was or {}
     # Reports age out of the feed, so what was counted before is kept.
-    # By the Gulf's date: one night of strikes is one day there, and two in UTC.
-    strike_days = sorted(set(was.get("strikeDays") or []) | {w.astimezone(GULF_TIME).date().isoformat() for w, _ in counted})
+    strike_days = sorted(set(was.get("strikeDays") or []) | reported_days(counted))
+    us_days = sorted(set(was.get("usStrikeDays") or []) | reported_days([(w, r) for w, r in counted if "US" in attackers[r["url"]]]))
+    # A halt newer than the last strike stands until a strike is reported after it.
+    latest = max([newest, *(w for w, _ in counted)])
+    halted = halted_at([(w, r) for w, r in usable
+                        if w > latest and independent_report(r) and halt_report(r["title"], campaign)])
+    stood = parse_time(was.get("halted"))
+    if stood and not any(w > stood for w, _ in counted):
+        halted = stood
     who = set(was.get("attackers") or []).union(*(attackers[r["url"]] for _, r in counted))
     voices = {}
     for when, row in usable:
@@ -276,26 +360,31 @@ def detect(items, events, previous, now, holds=frozenset(), campaign=CAMPAIGNS[0
         if rooms(rows) >= 2 or any(STRONG_GRADE.match(r.get("grade") or "") and r.get("label") != "aggregator"
                                    and authorities_word(r["title"], r.get("summary"), state) for r in rows):
             reach.add(state)
-    return {
+    out = {
         "version": VERSION, "checkedAt": iso(now), "active": True,
         "since": iso(since), "lastMet": iso(newest),
         "set": campaign["set"],
         "attackers": [k for k in campaign["attackers"] if k in who], "targets": [campaign["target"]],
         "theatres": list(campaign["theatres"]),
         "days": len(strike_days), "strikeDays": strike_days,
+        "usDays": len(us_days), "usStrikeDays": us_days,
         "newsrooms": max(rooms([r for _, r in counted]), was.get("newsrooms") or 0),
         "reach": [k for k in GULF if k in reach],
         "leadEventId": lead_event(events, counted),
         "refs": references(counted) or [r for r in was.get("refs") or [] if news_url_allowed(r, holds)],
     }
+    if halted:
+        out["halted"] = iso(halted)
+    return out
 
 
-def read_active(data):
+def read_active(data, now=None):
     """The published state while it is active, or None. A missing or unreadable file changes nothing."""
     try:
         state = json.loads((Path(data) / OUTPUT).read_text(encoding="utf-8"))
         ok = (state.get("version") == VERSION and state.get("active") is True
-              and parse_time(state.get("since")) and parse_time(state.get("lastMet")))
+              and parse_time(state.get("since")) and parse_time(state.get("lastMet"))
+              and not any(_ahead(state.get(k), now or now_utc()) for k in ("since", "lastMet", "checkedAt")))
     except (OSError, ValueError, AttributeError):
         return None
     return state if ok else None
@@ -303,7 +392,7 @@ def read_active(data):
 
 def current(data, now):
     """read_active, and only while the file is fresh and the campaign is inside its 48 hours."""
-    state = read_active(data)
+    state = read_active(data, now)
     if not state:
         return None
     checked = parse_time(state.get("checkedAt"))
@@ -321,7 +410,8 @@ NAMES = {"US": "US", "IL": "Israeli"}
 
 def strikes_line(state):
     who = " and ".join(NAMES[k] for k in state.get("attackers") or [] if k in NAMES) or "Large-scale"
-    return f"{who} strikes on Iran since {gulf_date(state['since'])}, reported by {state['newsrooms']} newsrooms."
+    halt = " A halt has since been reported." if state.get("halted") else ""
+    return f"{who} strikes on Iran since {gulf_date(state['since'])}, reported by {state['newsrooms']} newsrooms.{halt}"
 
 
 REASON = "large-scale strikes under way"
@@ -363,20 +453,56 @@ def escalate(snap, state, now, shown=None):
         line = f"Reported under Iranian fire since {gulf_date(state['since'])}."
         for key in state.get("reach") or []:
             row = states.get(key)
+            added = not row
             if row and (row.get("level") or 0) >= UNDER_FIRE_LEVEL and not row.get("underFire"):
                 continue
             row = states.setdefault(key, {"lastMet": {}, "refs": [], "trend": "flat"})
             if not row.get("underFire"):
                 row["own"] = row.get("own", row.get("level")) or 1     # its own rating, for when the campaign is over
                 row["assessedAt"] = iso(now)
+                if added:
+                    row["added"] = True     # no review had rated it
             row.update(level=max(row.get("level") or 0, UNDER_FIRE_LEVEL), underFire=True, line=line, reasons=[UNDER_FIRE], refs=[])
             _moved(row, old_states.get(key) or {}, now)
         gulf = theatres.get("gulf")
         lifted = [k for k in state.get("reach") or [] if k in states]
         if isinstance(gulf, dict) and lifted and (gulf.get("level") or 0) < UNDER_FIRE_LEVEL:
+            gulf.setdefault("liftedFrom", gulf.get("level") or 0)
             gulf.update(level=UNDER_FIRE_LEVEL, drivers=lifted, line=line, reasons=[UNDER_FIRE], refs=[])
             _moved(gulf, old_theatres.get("gulf") or {}, now)
     return json.dumps(snap, sort_keys=True) != before
+
+
+def release(snap, now):
+    """Take back what a campaign put on the Gulf states once it is over. Returns whether anything changed."""
+    states = snap.get("states") or {}
+    freed = [k for k, row in states.items() if isinstance(row, dict) and row.get("underFire")]
+    for key in freed:
+        row = states[key]
+        floor, was = strait_floor(key, snap), row.get("level")
+        added = row.pop("added", False)
+        if added and not floor:
+            del states[key]
+            continue
+        own = max(row.get("own") or 1, floor if added else 1)
+        row.pop("underFire")
+        level = max(own, floor)
+        line = f"{KEPT} Level {own} on its own incidents." if own > 1 else KEPT
+        row.update(own=own, level=level, kept=True, refs=[], line="Not rated by a review yet." if added else line,
+                   reasons=["reports of fire have lapsed"])
+        _moved(row, {"level": was}, now)
+    gulf = (snap.get("theatres") or {}).get("gulf")
+    drivers = set((gulf or {}).get("drivers") or [])
+    if freed and isinstance(gulf, dict) and (gulf.get("reasons") == [UNDER_FIRE] or drivers and drivers <= set(freed)):
+        tops = {k: states[k]["level"] for k in MEMBERS["gulf"] if (states.get(k) or {}).get("level")}
+        was = gulf.get("level")
+        level = max([*tops.values(), gulf.pop("liftedFrom", 0), held_level(gulf.get("lastMet"), now)]) or was
+        leading = [k for k, n in tops.items() if n == level]
+        gulf.pop("own", None)
+        gulf.update(level=level, drivers=leading, refs=[], line=states[leading[0]]["line"] if leading else KEPT,
+                    reasons=[f"highest of its countries: {', '.join(leading)}"] if leading else [f"criterion {level} met"])
+        _moved(gulf, {"level": was}, now)
+    return bool(freed)
 
 
 def run(data, now, holds):

@@ -13,7 +13,7 @@ import refresh_risk as risk
 import scenario_shadow as ss
 import theatre_levels as levels
 from test_publish_snapshot import commit, git, publish, published, repos  # noqa: F401
-from test_refresh_risk import scenario_review, scenario_set
+from test_refresh_risk import NOW as ODDS_NOW, scenario_review, scenario_set
 from test_state_levels import rows as rows_for
 
 FIXTURES = Path(__file__).parent / "fixtures"
@@ -60,15 +60,26 @@ def test_it_ends_two_days_after_the_last_report_and_remembers_it():
     "US strikes Iran-backed militias in Iraq",
     "US forces strike Iranian tanker off Oman",
     "Iran strikes Israel",
+    "US strikes Iranian navy vessel in Hormuz",
+    "Israel strikes Iranian embassy in Damascus",
+    "US strikes Iranian proxies in Iraq",
+    "US hits Iranian oil network",
+    "Netanyahu attacks Iran in UN speech",
+    "US renews economic campaign against Iran",
+    "US bombed Iran before truce talks, Araghchi tells UN",
+    "US and Israel struck Iran hours before truce took hold",
+    "One year on: US and Israel strike Iran",
 ])
 def test_talk_plans_and_other_targets_are_not_strikes(title):
     campaign = escalation.CAMPAIGNS[0]
     assert not escalation.happened(title, campaign, escalation._patterns(campaign))
 
 
-def rows(count, hours=1.0, title="US and Israel strike Iran", grade="B2"):
+def rows(count, hours=1.0, title="US and Israel launch strikes on Iran", grade="B2"):
     names = ["Reuters", "AFP", "Associated Press", "BBC", "Al Jazeera", "CNN", "Bloomberg", "The National", "Arab News", "France 24"]
-    return [{"title": f"{title}, {name} says", "url": f"https://example.org/{n}", "source": name, "grade": grade, "label": "global",
+    tails = ["officials confirm", "in early morning raid", "as tensions soar", "wounding four sailors", "sending crude higher",
+             "Pentagon announces", "markets slide", "says defence ministry", "witnesses report smoke", "residents flee"]
+    return [{"title": f"{title}, {tails[n]}", "url": f"https://example.org/{n}", "source": name, "grade": grade, "label": "global",
              "t": risk.iso(NOW - timedelta(hours=hours) + timedelta(minutes=n))} for n, name in enumerate(names[:count])]
 
 
@@ -237,3 +248,170 @@ def test_the_headline_run_checks_and_commits_it():
     text = (ROOT / ".github/workflows/refresh-headlines.yml").read_text()
     for part in ("scripts/escalation.py", "scenario_shadow.py --escalation", "data/escalation.json", "data/scenario-shadow.json"):
         assert part in text
+
+
+@pytest.mark.parametrize("title", ["US and Israel strike Iran after talks fail", "US and Israel strike Iran, shattering ceasefire"])
+def test_a_strike_that_breaks_a_truce_still_counts(title):
+    campaign_row = escalation.CAMPAIGNS[0]
+    assert escalation.happened(title, campaign_row, escalation._patterns(campaign_row))
+
+
+def test_the_lead_story_is_named_by_its_lasting_id():
+    told = rows(8)
+    events = [{"key": "k1", "eventId": "e1", "items": [r["url"] for r in told]}]
+    assert escalation.detect(told, events, None, NOW)["leadEventId"] == "e1"
+    assert escalation.detect(told, [dict(events[0], eventId=None)], None, NOW)["leadEventId"] == "k1"
+
+
+def test_one_limited_strike_is_not_a_campaign():
+    assert not escalation.detect(rows(8, title="US strikes Iran radar site"), [], None, NOW)["active"]
+
+
+def halts(count, title="US and Iran agree ceasefire", at=NOW + timedelta(hours=1), grade="B2"):
+    return [dict(r, url=r["url"] + "/halt", title=f"{title}, {n} sources say", t=risk.iso(at + timedelta(minutes=n)), grade=grade)
+            for n, r in enumerate(rows(count))]
+
+
+def test_a_reported_halt_is_recorded_until_a_newer_strike():
+    strikes, later = rows(8), NOW + timedelta(hours=2)
+    first = escalation.detect(strikes, [], None, NOW)
+    assert "halted" not in escalation.detect(strikes + halts(1), [], first, later), "one newsroom is not enough"
+    assert "halted" not in escalation.detect(strikes + halts(2, grade="C3"), [], first, later)
+    for title in ("US urged to agree ceasefire with Iran", "Iran rejects US ceasefire offer", "Trump says Iran ceasefire could be agreed"):
+        assert "halted" not in escalation.detect(strikes + halts(3, title), [], first, later), title
+    state = escalation.detect(strikes + halts(2), [], first, later)
+    assert state["halted"] and state["active"] and state["lastMet"] == first["lastMet"]
+    assert escalation.detect([], [], state, later)["halted"] == state["halted"], "kept when the reports leave the feed"
+    newer = dict(strikes[0], url="https://example.org/new", title="US bombs Iran again", t=risk.iso(later))
+    assert "halted" not in escalation.detect(strikes + halts(2) + [newer], [], state, later)
+
+
+def test_a_day_of_strikes_needs_two_newsrooms():
+    first = escalation.detect(rows(8), [], None, NOW)
+    next_day = NOW + timedelta(hours=24)
+    one = [dict(rows(1)[0], url="https://example.org/d2", title="Israel strikes Iran", t=risk.iso(next_day))]
+    assert escalation.detect(one, [], first, next_day)["days"] == 1
+    two = one + [dict(rows(2)[1], url="https://example.org/d3", title="Israel bombs Iran overnight", t=risk.iso(next_day))]
+    state = escalation.detect(two, [], first, next_day)
+    assert (state["days"], state["usDays"]) == (2, 1)
+    assert "do not by themselves prove consecutive US strikes" in ss.campaign_facts(campaign(days=2, usDays=1))
+
+
+def test_times_ahead_of_the_clock_are_refused(tmp_path):
+    for key in ("since", "lastMet", "checkedAt"):
+        (tmp_path / "escalation.json").write_text(json.dumps(campaign(**{key: risk.iso(NOW + timedelta(minutes=6))})))
+        assert escalation.read_active(tmp_path, NOW) is None, key
+
+
+@pytest.mark.parametrize("title, summary", [
+    ("Saudi Arabia intercepts ballistic missile over Jazan", "The Houthis, allied with Iran, claimed the attack."),
+    ("Kuwait army says drones from Iraq hit border posts as Iran war widens", ""),
+    ("Kuwait's foreign ministry responds to Iranian attack on Israel", ""),
+    ("UAE foreign ministry counters Iranian claims of missile strikes", ""),
+    ("UAE defence ministry says tanker hit by drone off Fujairah; Iran blamed", ""),
+])
+def test_other_fire_does_not_reach_a_gulf_state(title, summary):
+    assert not escalation.states_under_fire(title, summary)
+
+
+def test_fire_on_its_own_soil_still_counts():
+    assert escalation.states_under_fire("UAE air defences respond to Iranian missile and drone attacks") == {"AE"}
+    assert escalation.states_under_fire("Saudi Arabia intercepts Iranian missiles") == {"SA"}
+
+
+def test_the_states_are_released_when_it_is_over(tmp_path):
+    doc = {"cols": {"snapshot": [["latest", {"levelsMethod": levels.METHOD, "theatres": {"iran": {"level": 4}, "gulf": {"level": 2}},
+                                             "states": {"SA": {"level": 2, "own": 2}}}]]}}
+    risk.settle_escalation(doc, tmp_path, campaign(), NOW)
+    snap = levels.snapshot_of(doc)
+    assert snap["states"]["SA"]["underFire"] and snap["theatres"]["gulf"]["level"] == 3
+    end = NOW + timedelta(days=3)
+    risk.settle_escalation(doc, tmp_path, None, end)
+    sa = snap["states"]["SA"]
+    assert (sa["level"], sa["prev"], sa["changedAt"], "underFire" in sa) == (2, 3, risk.iso(end), False)
+    assert "BH" not in snap["states"], "never rated by a review"
+    assert snap["theatres"]["gulf"]["level"] == 2
+    before = json.dumps(doc)
+    risk.settle_escalation(doc, tmp_path, None, end + timedelta(hours=1))
+    assert json.dumps(doc) == before
+
+
+def wide_review(made, proposed, published=None):
+    review = scenario_review(made=made, proposed=proposed, published=published)
+    entry = review["sets"]["iran"]
+    entry["cases"] = {cid: dict(refs=refs("Reuters", "AFP", "BBC"), note="Reuters reports US strikes on Iran.")
+                      for cid in ("base", "esc", "settle")}
+    entry["state"] = entry["signposts"] = None
+    entry["campaign"] = campaign()["since"]
+    return review
+
+
+def test_the_wide_step_is_used_once_and_a_second_look_keeps_the_day():
+    first = risk.scenarios([["iran", scenario_set()]], wide_review(NOW - timedelta(hours=1), dict(base=14, esc=77, settle=9)),
+                           NOW, campaign=campaign())
+    scen = first[0][1]
+    assert scen["campaignReview"] == campaign()["since"]
+    odds = dict(base=14, esc=77, settle=9)
+    with pytest.raises(risk.DraftError):
+        risk.scenarios(first, wide_review(NOW + timedelta(minutes=1), dict(base=46, esc=38, settle=16), odds),
+                       NOW + timedelta(minutes=2), campaign=campaign())
+    quiet = risk.scenarios(first, wide_review(NOW + timedelta(minutes=1), odds, odds), NOW + timedelta(minutes=2), campaign=campaign())
+    assert quiet[0][1]["changes"][-1] == scen["changes"][-1]
+    step = dict(base=20, esc=71, settle=9)
+    moved = risk.scenarios(first, wide_review(NOW + timedelta(minutes=1), step, odds), NOW + timedelta(minutes=2), campaign=campaign())
+    entry = moved[0][1]["changes"][-1]
+    assert {m["id"]: (m["before"], m["after"]) for m in entry["moves"]} == {"base": (46, 20), "esc": (38, 71), "settle": (16, 9)}
+
+
+def test_a_move_taken_back_the_same_day_is_said_plainly():
+    first = risk.scenarios([["iran", scenario_set()]], scenario_review(), ODDS_NOW)
+    back = scenario_review(made=ODDS_NOW + timedelta(minutes=1), published=dict(base=43, esc=41, settle=16),
+                           proposed=dict(base=46, esc=38, settle=16))
+    scen = risk.scenarios(first, back, ODDS_NOW + timedelta(minutes=2))[0][1]
+    assert scen["changes"][-1]["text"].startswith("Back where the day began (46/38/16)") and scen["cases"][0]["trend"] == "flat"
+
+
+def test_the_wide_step_rests_on_reports_of_the_campaign():
+    other = [dict(r, title="UAE reopens airspace after closure") for r in refs("Reuters", "AFP", "BBC")]
+    assert not ss.large_move_ok(40, other, ss.ESCALATION_STEP)
+
+
+@pytest.mark.parametrize("new", ["Khamenei survives US-Israeli strike on Tehran", "US and Israel halt strikes on Iran"])
+def test_a_live_page_that_turns_round_is_not_the_same_news(new):
+    old = "Khamenei killed in US-Israeli strike on Tehran" if "Khamenei" in new else "US and Israel launch strikes on Iran"
+    page = "https://example.com/news/liveblog/x"
+    assert not risk.same_news({"title": old, "url": page}, {"title": new, "url": page})
+
+
+def test_a_toll_may_rise_but_not_fall_under_one_address():
+    page = "https://example.com/news/liveblog/x"
+    read = lambda title: {"title": title, "url": page}
+    assert risk.same_news(read("Iranian missile kills 2 in Dubai"), read("Iranian missile kills 5 in Dubai"))
+    assert not risk.same_news(read("Iranian missile kills 12 in Dubai"), read("Iranian missile kills one in Dubai"))
+
+
+def test_after_three_unpublished_tries_the_retry_slows(tmp_path):
+    (tmp_path / "desk.json").write_text(json.dumps({"cols": {"scenarios": [["iran", {"assessedAt": "2027-01-01T06:00:00Z", "cases": [{}]}]]}}))
+    at = NOW
+    for n in range(3):
+        (tmp_path / "escalation.json").write_text(json.dumps(campaign(checkedAt=risk.iso(at), lastMet=risk.iso(at))))
+        assert ss.escalation_due(tmp_path, at), n
+        ss.note_try(tmp_path, at)
+        at += timedelta(minutes=61)
+    (tmp_path / "escalation.json").write_text(json.dumps(campaign(checkedAt=risk.iso(at), lastMet=risk.iso(at))))
+    assert not ss.escalation_due(tmp_path, at)
+    later = at + timedelta(hours=6)
+    (tmp_path / "escalation.json").write_text(json.dumps(campaign(checkedAt=risk.iso(later), lastMet=risk.iso(later))))
+    assert ss.escalation_due(tmp_path, later)
+
+
+def test_a_call_count_conflict_keeps_the_published_copy(repos):  # noqa: F811
+    origin, job, other = repos
+    for repo, text in ((other, "theirs\n"), (job, "ours\n")):
+        (repo / "data" / "ai-usage").mkdir(exist_ok=True)
+        (repo / "data" / "ai-usage" / "facts.json").write_text(text)
+    commit(other)
+    git(other, "push", "-q", "origin", "main")
+    commit(job, feed="new\n")
+    assert publish(job) == 0
+    assert (published(origin, "feed"), published(origin, "ai-usage/facts")) == ("new", "theirs")

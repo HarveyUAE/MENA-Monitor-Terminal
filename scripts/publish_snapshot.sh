@@ -5,7 +5,7 @@ set -euo pipefail
 # Two jobs write data/ai-brief.json, and a conflict there must not discard everything else a job collected.
 # AI_BRIEF_CONFLICT=main keeps the published brief (the headline job only corrects its odds, and does so again on
 # its next run); =mine keeps this job's newer brief.
-# data/scenario-shadow.json has two writers too, and main's copy is always kept.
+# data/scenario-shadow.json and the call counts in data/ai-usage/ have two writers too, and main's copy is always kept.
 settle_brief() {
   local conflicts file
   conflicts="$(git diff --name-only --diff-filter=U)"
@@ -13,7 +13,7 @@ settle_brief() {
   for file in $conflicts; do
     case "$file" in
       data/ai-brief.json) test -n "${AI_BRIEF_CONFLICT:-}" || return 1 ;;
-      data/scenario-shadow.json) ;;
+      data/scenario-shadow.json|data/ai-usage/*.json) ;;
       *) return 1 ;;
     esac
   done
