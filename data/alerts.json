@@ -1,6 +1,76 @@
 {
- "generated": "2027-01-02T10:01:12Z",
+ "generated": "2027-01-02T10:16:07Z",
  "alerts": [
+  {
+   "key": "3ad923107f",
+   "eventId": "9c5e3fde03",
+   "title": "Iraq confirms deadly attacks on Popular Mobilization Forces facilities",
+   "theatre": "iraq",
+   "tag": "Conflict",
+   "countries": [
+    "IQ"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "IraqiNews",
+     "Yemen Online"
+    ],
+    "outlets": 3,
+    "origins": 0,
+    "speaker": "Iraq",
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to Iraq, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2027-01-02T05:08:31Z",
+   "updated": "2027-01-02T10:12:38Z",
+   "url": "https://www.iraqinews.com/iraq/iraq-confirms-deadly-attacks-on-popular-mobilization-forces-facilities/"
+  },
+  {
+   "key": "dc7eacae69",
+   "eventId": "dc7eacae69",
+   "title": "Trump posts graphic of reported explosions and strikes, spanning 159 locations across Iran",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "US",
+    "IL",
+    "IQ"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 4,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Jerusalem Post",
+     "Gulf News"
+    ],
+    "outlets": 4,
+    "origins": 0,
+    "independentCount": 4,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 4 newsrooms"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2027-01-02T09:06:22Z",
+   "updated": "2027-01-02T09:59:45Z",
+   "url": "https://www.jpost.com/middle-east/iran-news/article-920102"
+  },
   {
    "key": "982a1b1c17",
    "eventId": "abd0229a9a",
@@ -28,7 +98,7 @@
     "contestChecked": true,
     "label": "Attributed to Qatar, not independently confirmed"
    },
-   "phase": "developing",
+   "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
    "first": "2027-01-02T08:06:10Z",
@@ -71,42 +141,6 @@
    "url": "https://www.iraqinews.com/arab-world-news/trump-rejects-further-negotiations-with-iran/"
   },
   {
-   "key": "cf13ed202d",
-   "eventId": "cf13ed202d",
-   "title": "Israel confirms Khamenei was targeted in major offensive against Iran",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "IR",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Ynetnews",
-     "Rudaw"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "speaker": "Israel",
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to Israel, not independently confirmed"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2027-01-02T09:18:07Z",
-   "updated": "2027-01-02T09:56:56Z",
-   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE8wOFlNbE84c0IzM1RCczFhbS1wdDBVM29ub2Jrc3V6SjNrX2o1OW5hMFFlNmRfRktkQkhEbUhFbDB6RlpJdlMwR3M1YUJPZ1AyblQ4c2NB?oc=5"
-  },
-  {
    "key": "cb2adef275",
    "eventId": "cb2adef275",
    "title": "Ben Gurion Airport in Israel expected to remain closed until Wednesday",
@@ -137,6 +171,39 @@
    "first": "2027-01-02T09:56:15Z",
    "updated": "2027-01-02T09:56:15Z",
    "url": "https://www.aa.com.tr/en/middle-east/ben-gurion-airport-in-israel-expected-to-remain-closed-until-wednesday/4179641"
+  },
+  {
+   "key": "66bce7c4b4",
+   "eventId": "66bce7c4b4",
+   "title": "Abu Dhabi: Indian national injured after air defences intercept drone in Al Samha",
+   "theatre": "gulf",
+   "tag": "Conflict",
+   "countries": [
+    "AE",
+    "IN"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2027-01-02T09:54:26Z",
+   "updated": "2027-01-02T09:54:26Z",
+   "url": "https://gulfnews.com/uae/abu-dhabi/abu-dhabi-indian-national-injured-after-air-defences-intercept-drone-in-al-samha-2-1.500803351"
   },
   {
    "key": "d421dee17f",
@@ -184,17 +251,17 @@
    "severity": 4,
    "evidence": {
     "status": "attributed",
-    "newsrooms": 3,
+    "newsrooms": 4,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Reuters",
      "Khaleej Times"
     ],
-    "outlets": 7,
+    "outlets": 8,
     "origins": 1,
     "speaker": "UN watchdog IAEA",
-    "independentCount": 3,
+    "independentCount": 4,
     "provenance": true,
     "contestChecked": true,
     "label": "Attributed to UN watchdog IAEA, not independently confirmed"
@@ -380,41 +447,6 @@
    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNZmc2cVprTFhuN295X054ZnpJUk03OWZ4akotUkRwVnNqaE9wcVozTFhCNEVwUm5yMXlUb3ZoOFBvZjRDcFJFd09udEVJQjRlLVdzT0JQUGFLV1JqSFpUNGFvSzFKOFQ1N013eFR1em1INkNkUEEybFdUQWNxbnE0eTk0LXFaMEVwZWdzbXcxcnZPVUJxM1RveGRuZ1hVdjBGbEl3WmF3UGFCSHl4d2F3TjBn?oc=5"
   },
   {
-   "key": "6bb98533e6",
-   "eventId": "6bb98533e6",
-   "title": "Lebanon president warns country cannot be drawn into new ‘confrontation’",
-   "theatre": "lebanon",
-   "tag": "Politics",
-   "countries": [
-    "LB",
-    "IL",
-    "IR",
-    "US"
-   ],
-   "severity": 1,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al Jazeera English"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2027-01-02T08:10:14Z",
-   "updated": "2027-01-02T09:43:48Z",
-   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNNjV5emN6aklkS0ZKUFhVU1BFN1VocUNvc0dZckRHOVVqT2RieVNGak56V3o2MkxxcjNRS1BsVTBMX0F1OVcyWjM0OFpTakdmUllXbUlVUzJFSFFDTFlIeVNXSlJXWjFEV0xwZ2hTNmMxVHhpU1pNNU9iLXZNNjdkWmU2OXk2VVA0WkdtQXlLTWxfTVhaWnRSTDBFbHNETlczWUpucVhzbW9nNkxFYktiZS1HNlAzZw?oc=5"
-  },
-  {
    "key": "28587483df",
    "eventId": "bceadad348",
    "title": "Iraq hit by wave of deadly attacks",
@@ -485,16 +517,15 @@
    "url": "https://www.kurdistan24.net/en/story/964487/f-16-airstrike-kills-two-isis-militants-in-kirkuk-valley"
   },
   {
-   "key": "dc7eacae69",
-   "eventId": "dc7eacae69",
-   "title": "Trump posts graphic of reported explosions and strikes, spanning 159 locations across Iran",
+   "key": "a7ab5cff6e",
+   "eventId": "a7ab5cff6e",
+   "title": "UAE condemns renewed Iranian attacks on the country and its Gulf neighbours",
    "theatre": "iran",
    "tag": "Conflict",
    "countries": [
+    "AE",
     "IR",
-    "US",
-    "IL",
-    "IQ"
+    "IN"
    ],
    "severity": 3,
    "evidence": {
@@ -503,8 +534,8 @@
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "The Jerusalem Post",
-     "Shafaq News"
+     "The National",
+     "Gulf News"
     ],
     "outlets": 2,
     "origins": 0,
@@ -515,10 +546,10 @@
    },
    "phase": "developing",
    "reason": "developing",
-   "label": "",
-   "first": "2027-01-02T09:06:22Z",
-   "updated": "2027-01-02T09:38:22Z",
-   "url": "https://www.jpost.com/middle-east/iran-news/article-920102"
+   "label": "GCC security",
+   "first": "2027-01-02T09:36:47Z",
+   "updated": "2027-01-02T09:40:30Z",
+   "url": "https://www.thenationalnews.com/news/uae/2027/01/02/gargash-condemns-renewed-iranian-attacks-on-uae-and-gulf-neighbours/"
   },
   {
    "key": "9fb5a9b4de",
@@ -591,41 +622,6 @@
    "first": "2027-01-02T05:11:14Z",
    "updated": "2027-01-02T09:37:08Z",
    "url": "https://gulfnews.com/world/mena/syria-suspends-damascus-airport-flights-for-24-hours-closes-southern-airspace-1.500803232"
-  },
-  {
-   "key": "4055c895d1",
-   "eventId": "4055c895d1",
-   "title": "Gargash: Iran is deepening its own crisis with renewed attacks on UAE, Arab states",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "AE",
-    "IR",
-    "JO"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "reactions": 1,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "developing",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2027-01-02T09:07:14Z",
-   "updated": "2027-01-02T09:36:47Z",
-   "url": "https://gulfnews.com/uae/government/gargash-iran-is-deepening-its-own-crisis-with-renewed-attacks-on-uae-arab-states-1.500803300"
   },
   {
    "key": "1f67a9dd45",
@@ -727,7 +723,7 @@
    "url": "https://www.bloomberg.com/news/articles/2027-01-02/oil-perpetual-futures-soar-on-crypto-platform-after-iran-strikes"
   },
   {
-   "key": "070506a3fc",
+   "key": "20ca43b5e9",
    "eventId": "070506a3fc",
    "title": "QatarEnergy Suspends Port Operations After Iranian Threat",
    "theatre": "iran",
@@ -735,23 +731,23 @@
    "countries": [
     "IR",
     "QA",
-    "IL",
-    "US"
+    "US",
+    "IL"
    ],
    "severity": 4,
    "evidence": {
     "status": "attributed",
-    "newsrooms": 2,
+    "newsrooms": 3,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Bloomberg",
-     "Doha News"
+     "The National"
     ],
-    "outlets": 2,
+    "outlets": 3,
     "origins": 0,
     "speaker": "QatarEnergy",
-    "independentCount": 2,
+    "independentCount": 3,
     "provenance": true,
     "contestChecked": true,
     "label": "Attributed to QatarEnergy, not independently confirmed"
@@ -759,7 +755,7 @@
    "phase": "developing",
    "reason": "severity",
    "label": "",
-   "first": "2027-01-02T09:06:58Z",
+   "first": "2027-01-02T08:29:18Z",
    "updated": "2027-01-02T09:25:14Z",
    "url": "https://www.bloomberg.com/news/articles/2027-01-02/qatarenergy-suspends-port-operations-after-iranian-threat"
   },
@@ -1001,41 +997,38 @@
    "url": "https://www.jpost.com/middle-east/article-920103"
   },
   {
-   "key": "34f080a72f",
-   "eventId": "b0b6bc0672",
-   "title": "Dubai: 1 Indian national dead, 2 injured by debris caused by Iran's attack",
-   "theatre": "gulf",
+   "key": "4055c895d1",
+   "eventId": "4055c895d1",
+   "title": "Gargash: Iran is deepening its own crisis with renewed attacks on UAE, Arab states",
+   "theatre": "iran",
    "tag": "Conflict",
    "countries": [
     "AE",
-    "IN",
     "IR",
-    "IL",
-    "US"
+    "JO"
    ],
    "severity": 4,
    "evidence": {
-    "status": "confirmed",
-    "newsrooms": 7,
+    "status": "reported",
+    "newsrooms": 1,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Gulf News",
-     "Gulf Business"
+     "Gulf News"
     ],
-    "outlets": 7,
-    "origins": 1,
-    "independentCount": 7,
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
     "provenance": true,
     "contestChecked": true,
-    "label": "Corroborated by 7 newsrooms"
+    "label": "One eligible newsroom"
    },
-   "phase": "sustained",
+   "phase": "breaking",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2027-01-02T05:02:54Z",
-   "updated": "2027-01-02T09:06:17Z",
-   "url": "https://gulfnews.com/uae/1-dead-2-hurt-by-debris-caused-by-irans-attack-1.500803068"
+   "first": "2027-01-02T09:07:14Z",
+   "updated": "2027-01-02T09:07:14Z",
+   "url": "https://gulfnews.com/uae/government/gargash-iran-is-deepening-its-own-crisis-with-renewed-attacks-on-uae-arab-states-1.500803300"
   }
  ]
 }
