@@ -2,7 +2,7 @@
  "version": 1,
  "method": 1,
  "mode": "shadow",
- "generatedAt": "2027-01-02T03:15:49Z",
+ "generatedAt": "2027-01-02T10:22:12Z",
  "model": "openai/gpt-6.2-sol",
  "summary": {
   "agree": 1,
@@ -22,38 +22,56 @@
     "precedence": "Resolve in order: (1) Renewed full-scale war if its threshold is met at any point before 28 Feb 2027; otherwise (2) Negotiated de-escalation if a signed framework is in force on 28 Feb; otherwise (3) Armed stalemate if the blockade or Hormuz restrictions persist on 28 Feb; otherwise (4) Other (e.g. informal easing without a signed framework), which scores zero for every case."
    },
    "published": {
-    "base": 63,
-    "esc": 34,
-    "settle": 3
-   },
-   "proposed": {
     "base": 50,
     "esc": 48,
     "settle": 2
    },
+   "proposed": {
+    "base": 5,
+    "esc": 94,
+    "settle": 1
+   },
    "reasons": [],
    "cases": {
     "base": {
-     "prob": 50,
-     "note": "The Guardian’s 2 January report of US strikes in Iran cuts these odds. UKMTO flagged military activity in Hormuz that day. IMF PortWatch estimated transits in the week to 27 December at 3% of the 2025 average, counting only ships broadcasting.",
+     "prob": 5,
+     "note": "Bloomberg reports the US paused Hormuz transit support. PortWatch estimated 17 transits by ships broadcasting their positions in the week to 27 Dec. Restrictions could persist, but qualifying escalation would take precedence.",
      "refs": [
       {
-       "title": "Middle East crisis live: Iran’s supreme leader Mojtaba Khamenei reportedly targeted; Trump says US conducting major strikes",
+       "title": "US Suspends Hormuz Transit Support as Iran Strikes Resume",
+       "url": "https://www.bloomberg.com/news/articles/2027-01-02/us-suspends-hormuz-transit-support-as-iran-conflict-reignites",
+       "publisher": "Bloomberg",
+       "publishedAt": "2027-01-02T07:44:37Z",
+       "grade": "B2",
+       "origin": "Bloomberg",
+       "label": "global"
+      },
+      {
+       "title": "Trump says ‘50-50’ chance Iran’s supreme leader killed as US and Israel launch wave of attacks – live",
        "url": "https://www.theguardian.com/world/live/2027/jan/01/explosions-iran-tehran-cities-us-israel-military-operations",
        "publisher": "The Guardian",
-       "publishedAt": "2027-01-02T03:00:24Z",
+       "publishedAt": "2027-01-02T10:17:03Z",
        "grade": "B3",
        "origin": "The Guardian",
        "label": "global"
       },
       {
-       "title": "UKMTO · Advisory · Strait of Hormuz",
-       "url": "https://www.ukmto.org/recent-incidents?incident=b683e241-7df9-48dc-8d10-22d5a88b2b05",
-       "publisher": "UKMTO",
-       "publishedAt": "2027-01-02T01:05:56Z",
-       "grade": "A1",
-       "origin": "UKMTO",
-       "label": "official"
+       "title": "Burnham urged alternative to Iran strikes in Trump call, No 10 says",
+       "url": "https://www.bbc.co.uk/news/articles/cv4gg681zw37o",
+       "publisher": "BBC News",
+       "publishedAt": "2027-01-02T09:57:02Z",
+       "grade": "B2",
+       "origin": "BBC News",
+       "label": "global"
+      },
+      {
+       "title": "UAE strongly condemns unprovoked Iranian aggression after one killed, 13 injured",
+       "url": "https://gulfnews.com/uae/abu-dhabi/uae-condemns-iranian-aggression-after-one-killed-13-injured-warns-of-response-1.500803334",
+       "publisher": "Gulf News",
+       "publishedAt": "2027-01-02T09:40:30Z",
+       "grade": "B3",
+       "origin": "Gulf News",
+       "label": "regional"
       },
       {
        "title": "Strait of Hormuz: 17 vessel transits in the week to 27 Dec, against 26 the week before and an average of 599 a week in 2025. That is 3% of 2025 average for ships broadcasting their position; PortWatch misses ships with transponders off, so real traffic may be higher",
@@ -67,23 +85,41 @@
      ]
     },
     "esc": {
-     "prob": 48,
-     "note": "The Guardian reported fresh US strikes in Iran by 2 January. Gulf News reported Iranian missiles fired at Saudi Arabia and Kuwait that day, but did not establish significant damage.",
+     "prob": 94,
+     "note": "The Guardian reports renewed US and Israeli strikes in Iran. Gulf News reports Iranian missile fire at the UAE. Both raise the chance of escalation, but the reports do not yet establish either trigger.",
      "refs": [
       {
-       "title": "Middle East crisis live: Iran’s supreme leader Mojtaba Khamenei reportedly targeted; Trump says US conducting major strikes",
+       "title": "Trump says ‘50-50’ chance Iran’s supreme leader killed as US and Israel launch wave of attacks – live",
        "url": "https://www.theguardian.com/world/live/2027/jan/01/explosions-iran-tehran-cities-us-israel-military-operations",
        "publisher": "The Guardian",
-       "publishedAt": "2027-01-02T03:00:24Z",
+       "publishedAt": "2027-01-02T10:17:03Z",
        "grade": "B3",
        "origin": "The Guardian",
        "label": "global"
       },
       {
-       "title": "Iran fires missiles at Saudi Arabia, Kuwait and Israel as UAE issues alerts",
-       "url": "https://gulfnews.com/world/gulf/iran-fires-missiles-at-saudi-arabia-kuwait-and-israel-as-uae-issues-alerts-1.500802968",
+       "title": "Burnham urged alternative to Iran strikes in Trump call, No 10 says",
+       "url": "https://www.bbc.co.uk/news/articles/cv4gg681zw37o",
+       "publisher": "BBC News",
+       "publishedAt": "2027-01-02T09:57:02Z",
+       "grade": "B2",
+       "origin": "BBC News",
+       "label": "global"
+      },
+      {
+       "title": "UAE strongly condemns unprovoked Iranian aggression after one killed, 13 injured",
+       "url": "https://gulfnews.com/uae/abu-dhabi/uae-condemns-iranian-aggression-after-one-killed-13-injured-warns-of-response-1.500803334",
        "publisher": "Gulf News",
-       "publishedAt": "2027-01-02T02:30:55Z",
+       "publishedAt": "2027-01-02T09:40:30Z",
+       "grade": "B3",
+       "origin": "Gulf News",
+       "label": "regional"
+      },
+      {
+       "title": "Qatar confirms drone attack on Wadi Aba Saleel logistics facility",
+       "url": "https://gulfnews.com/world/gulf/qatar/qatar-confirms-drone-attack-on-wadi-aba-saleel-logistics-facility-1.500803249",
+       "publisher": "Gulf News",
+       "publishedAt": "2027-01-02T08:25:53Z",
        "grade": "B3",
        "origin": "Gulf News",
        "label": "regional"
@@ -91,35 +127,35 @@
      ]
     },
     "settle": {
-     "prob": 2,
-     "note": "On 2 January, Gulf News cited CNN on a Saudi push for talks, but The Guardian reported fresh US strikes in Iran. The reports show no signed framework or return to normal Hormuz traffic.",
+     "prob": 1,
+     "note": "Bloomberg reports a pause in US transit support in Hormuz and a QatarEnergy port shutdown. Neither points to a return to normal commerce, and no signed framework is reported.",
      "refs": [
       {
-       "title": "Saudi crown prince urged Trump not to strike Iran: Report",
-       "url": "https://gulfnews.com/world/mena/saudi-crown-prince-urged-trump-not-to-strike-iran-report-1.500802925",
-       "publisher": "Gulf News",
-       "publishedAt": "2027-01-02T00:55:46Z",
-       "grade": "B3",
-       "origin": "Gulf News",
-       "label": "regional"
-      },
-      {
-       "title": "Middle East crisis live: Iran’s supreme leader Mojtaba Khamenei reportedly targeted; Trump says US conducting major strikes",
-       "url": "https://www.theguardian.com/world/live/2027/jan/01/explosions-iran-tehran-cities-us-israel-military-operations",
-       "publisher": "The Guardian",
-       "publishedAt": "2027-01-02T03:00:24Z",
-       "grade": "B3",
-       "origin": "The Guardian",
+       "title": "US Suspends Hormuz Transit Support as Iran Strikes Resume",
+       "url": "https://www.bloomberg.com/news/articles/2027-01-02/us-suspends-hormuz-transit-support-as-iran-conflict-reignites",
+       "publisher": "Bloomberg",
+       "publishedAt": "2027-01-02T07:44:37Z",
+       "grade": "B2",
+       "origin": "Bloomberg",
        "label": "global"
       },
       {
-       "title": "UKMTO · Advisory · Strait of Hormuz",
-       "url": "https://www.ukmto.org/recent-incidents?incident=b683e241-7df9-48dc-8d10-22d5a88b2b05",
-       "publisher": "UKMTO",
-       "publishedAt": "2027-01-02T01:05:56Z",
-       "grade": "A1",
-       "origin": "UKMTO",
-       "label": "official"
+       "title": "QatarEnergy Suspends Port Operations After Iranian Threat",
+       "url": "https://www.bloomberg.com/news/articles/2027-01-02/qatarenergy-suspends-port-operations-after-iranian-threat",
+       "publisher": "Bloomberg",
+       "publishedAt": "2027-01-02T09:06:58Z",
+       "grade": "B2",
+       "origin": "Bloomberg",
+       "label": "global"
+      },
+      {
+       "title": "Trump says ‘50-50’ chance Iran’s supreme leader killed as US and Israel launch wave of attacks – live",
+       "url": "https://www.theguardian.com/world/live/2027/jan/01/explosions-iran-tehran-cities-us-israel-military-operations",
+       "publisher": "The Guardian",
+       "publishedAt": "2027-01-02T10:17:03Z",
+       "grade": "B3",
+       "origin": "The Guardian",
+       "label": "global"
       }
      ]
     }
@@ -130,15 +166,24 @@
      "n": 2,
      "text": "On 1 January, Bloomberg reported Trump saying nothing was imminent on Iran.",
      "published": "seen",
-     "direction": "weakens",
-     "priorDirection": "supports",
+     "direction": "unclear",
+     "priorDirection": "weakens",
      "proposed": "seen",
      "refs": [
       {
-       "title": "Middle East crisis live: Iran’s supreme leader Mojtaba Khamenei reportedly targeted; Trump says US conducting major strikes",
+       "title": "US Suspends Hormuz Transit Support as Iran Strikes Resume",
+       "url": "https://www.bloomberg.com/news/articles/2027-01-02/us-suspends-hormuz-transit-support-as-iran-conflict-reignites",
+       "publisher": "Bloomberg",
+       "publishedAt": "2027-01-02T07:44:37Z",
+       "grade": "B2",
+       "origin": "Bloomberg",
+       "label": "global"
+      },
+      {
+       "title": "Trump says ‘50-50’ chance Iran’s supreme leader killed as US and Israel launch wave of attacks – live",
        "url": "https://www.theguardian.com/world/live/2027/jan/01/explosions-iran-tehran-cities-us-israel-military-operations",
        "publisher": "The Guardian",
-       "publishedAt": "2027-01-02T03:00:24Z",
+       "publishedAt": "2027-01-02T10:17:03Z",
        "grade": "B3",
        "origin": "The Guardian",
        "label": "global"
@@ -150,54 +195,93 @@
      "n": 2,
      "text": "On 1 January, Bloomberg reported Trump saying nothing was imminent on Iran; that does not rule out later strikes.",
      "published": "seen",
-     "direction": "supports",
+     "direction": "unclear",
+     "priorDirection": "supports",
+     "proposed": "seen",
+     "refs": [
+      {
+       "title": "US Suspends Hormuz Transit Support as Iran Strikes Resume",
+       "url": "https://www.bloomberg.com/news/articles/2027-01-02/us-suspends-hormuz-transit-support-as-iran-conflict-reignites",
+       "publisher": "Bloomberg",
+       "publishedAt": "2027-01-02T07:44:37Z",
+       "grade": "B2",
+       "origin": "Bloomberg",
+       "label": "global"
+      },
+      {
+       "title": "Trump says ‘50-50’ chance Iran’s supreme leader killed as US and Israel launch wave of attacks – live",
+       "url": "https://www.theguardian.com/world/live/2027/jan/01/explosions-iran-tehran-cities-us-israel-military-operations",
+       "publisher": "The Guardian",
+       "publishedAt": "2027-01-02T10:17:03Z",
+       "grade": "B3",
+       "origin": "The Guardian",
+       "label": "global"
+      }
+     ]
+    },
+    {
+     "case": "esc",
+     "n": 3,
+     "text": "On 31 December, The Jerusalem Post quoted CENTCOM officials saying there would be no US strikes in Iran that night.",
+     "published": "seen",
+     "direction": "unclear",
      "priorDirection": "weakens",
      "proposed": "seen",
      "refs": [
       {
-       "title": "Middle East crisis live: Iran’s supreme leader Mojtaba Khamenei reportedly targeted; Trump says US conducting major strikes",
-       "url": "https://www.theguardian.com/world/live/2027/jan/01/explosions-iran-tehran-cities-us-israel-military-operations",
-       "publisher": "The Guardian",
-       "publishedAt": "2027-01-02T03:00:24Z",
-       "grade": "B3",
-       "origin": "The Guardian",
+       "title": "US Suspends Hormuz Transit Support as Iran Strikes Resume",
+       "url": "https://www.bloomberg.com/news/articles/2027-01-02/us-suspends-hormuz-transit-support-as-iran-conflict-reignites",
+       "publisher": "Bloomberg",
+       "publishedAt": "2027-01-02T07:44:37Z",
+       "grade": "B2",
+       "origin": "Bloomberg",
+       "label": "global"
+      },
+      {
+       "title": "Burnham urged alternative to Iran strikes in Trump call, No 10 says",
+       "url": "https://www.bbc.co.uk/news/articles/cv4gg681zw37o",
+       "publisher": "BBC News",
+       "publishedAt": "2027-01-02T09:57:02Z",
+       "grade": "B2",
+       "origin": "BBC News",
        "label": "global"
       }
      ]
     }
    ],
    "state": {
-    "text": "By 2 January, The Guardian and Gulf News reported renewed US and Israeli strikes on Iran; in the UAE that day, Gulf News reported missile interceptions and a subsequent all-clear. The reports do not establish a qualifying run of US strikes or significant damage from Iranian strikes on Gulf states.",
+    "text": "On 2 January, Bloomberg reported renewed US strikes on Iran, and Gulf News reported Iranian missile interceptions in the UAE, where one person was killed and 13 were injured. The reports do not yet establish a qualifying run of consecutive US strike days or significant damage from Iranian strikes on GCC soil.",
     "refs": [
      {
-      "title": "Middle East crisis live: Iran’s supreme leader Mojtaba Khamenei reportedly targeted; Trump says US conducting major strikes",
-      "url": "https://www.theguardian.com/world/live/2027/jan/01/explosions-iran-tehran-cities-us-israel-military-operations",
-      "publisher": "The Guardian",
-      "publishedAt": "2027-01-02T03:00:24Z",
-      "grade": "B3",
-      "origin": "The Guardian",
+      "title": "US Suspends Hormuz Transit Support as Iran Strikes Resume",
+      "url": "https://www.bloomberg.com/news/articles/2027-01-02/us-suspends-hormuz-transit-support-as-iran-conflict-reignites",
+      "publisher": "Bloomberg",
+      "publishedAt": "2027-01-02T07:44:37Z",
+      "grade": "B2",
+      "origin": "Bloomberg",
       "label": "global"
      },
      {
-      "title": "UAE issues missile alert as US, Israel launch fresh strikes on Iran",
-      "url": "https://gulfnews.com/uae/uae-issues-missile-alert-as-us-israel-launch-fresh-strikes-on-iran-1.500802948",
-      "publisher": "Gulf News",
-      "publishedAt": "2027-01-02T01:50:01Z",
-      "grade": "B3",
-      "origin": "Gulf News",
-      "label": "regional"
+      "title": "Burnham urged alternative to Iran strikes in Trump call, No 10 says",
+      "url": "https://www.bbc.co.uk/news/articles/cv4gg681zw37o",
+      "publisher": "BBC News",
+      "publishedAt": "2027-01-02T09:57:02Z",
+      "grade": "B2",
+      "origin": "BBC News",
+      "label": "global"
      },
      {
-      "title": "UAE intercepts missiles, issues emergency alerts",
-      "url": "https://gulfnews.com/uae/uae-intercepts-missiles-issues-emergency-alerts-1.500802913",
+      "title": "UAE strongly condemns unprovoked Iranian aggression after one killed, 13 injured",
+      "url": "https://gulfnews.com/uae/abu-dhabi/uae-condemns-iranian-aggression-after-one-killed-13-injured-warns-of-response-1.500803334",
       "publisher": "Gulf News",
-      "publishedAt": "2027-01-02T00:32:42Z",
+      "publishedAt": "2027-01-02T09:40:30Z",
       "grade": "B3",
       "origin": "Gulf News",
       "label": "regional"
      }
     ]
    },
+   "campaign": "2027-01-01T22:04:51Z",
    "title": "US–Iran war: the next three months",
    "names": {
     "base": "Armed stalemate",
@@ -231,8 +315,8 @@
     }
    },
    "published": {
-    "base": 47,
-    "esc": 52,
+    "base": 50,
+    "esc": 49,
     "settle": 1
    },
    "proposed": {
@@ -244,31 +328,31 @@
    "cases": {
     "base": {
      "prob": 50,
-     "note": "On 1 January, Asharq Al-Awsat reported that the coalition stopped a booby-trapped boat in the Red Sea. That and the coalition’s reported mine removals slightly favor contained attrition.",
+     "note": "Maritime Executive reported cross-border strikes, and Reuters reported Al Masirah TV’s claim of a Saudi airstrike north of Sanaa. Both are consistent with contained attrition.",
      "refs": [
       {
-       "title": "Coalition Destroys Houthi Drone, Cruise Missile Fired at Riyadh, Booby-trapped Boat in Red Sea",
-       "url": "https://english.aawsat.com/node/5359097",
-       "publisher": "Asharq Al-Awsat",
-       "publishedAt": "2027-01-01T05:34:30Z",
+       "title": "Saudi Forces Accuse Houthis of Setting Mines Adrift in Red Sea",
+       "url": "https://maritime-executive.com/article/saudi-forces-accuse-houthis-of-setting-mines-adrift-in-red-sea",
+       "publisher": "Maritime Executive",
+       "publishedAt": "2027-01-01T01:15:00Z",
        "grade": "B3",
-       "origin": "Asharq Al-Awsat",
-       "label": "regional"
+       "origin": "Maritime Executive",
+       "label": "business"
       },
       {
-       "title": "Saudi-led coalition says Houthis have positioned naval mines in Red Sea",
-       "url": "https://www.thenationalnews.com/news/mena/2026/12/31/saudi-led-coalition-says-houthis-have-positioned-naval-mines-in-red-sea/",
-       "publisher": "The National",
-       "publishedAt": "2026-12-31T15:21:28Z",
+       "title": "Yemen's Houthi-run Al Masirah TV says 11 killed in Saudi airstrike north of Sanaa",
+       "url": "https://www.al-monitor.com/originals/2027/01/yemens-houthi-run-al-masirah-tv-says-11-killed-saudi-airstrike-north-sanaa",
+       "publisher": "Al-Monitor",
+       "publishedAt": "2027-01-01T23:46:31Z",
        "grade": "B3",
-       "origin": "The National",
+       "origin": "Reuters",
        "label": "regional"
       }
      ]
     },
     "esc": {
      "prob": 49,
-     "note": "Reported mine removals trim the risk. IMF PortWatch estimated 191 Bab el-Mandeb transits in the week to 27 December, below its 2023 weekly average of 518. It misses ships not broadcasting; weekly totals cannot show daily lows.",
+     "note": "The coalition’s mine claim signals risk. Weekly tracker estimates do not establish the required daily transit pattern, and the fighting reported in Taiz does not show a shift in control of Aden. No qualifying export halt is reported.",
      "refs": [
       {
        "title": "Saudi-led coalition says Houthis have positioned naval mines in Red Sea",
@@ -287,13 +371,40 @@
        "grade": "",
        "origin": "IMF PortWatch",
        "label": "estimate"
+      },
+      {
+       "title": "Bab el-Mandeb, by a second tracker: 298 crossings in the week to 1 Jan",
+       "url": "https://hormuz.data-tracking.net/",
+       "publisher": "hormuz.data-tracking.net",
+       "publishedAt": "2027-01-01T23:59:59+00:00",
+       "grade": "",
+       "origin": "hormuz.data-tracking.net",
+       "label": "estimate"
+      },
+      {
+       "title": "Houthi Offensive on Taiz Meets Fierce Resistance and Counterstrikes",
+       "url": "https://english.aawsat.com/node/5359257",
+       "publisher": "Asharq Al-Awsat",
+       "publishedAt": "2027-01-01T16:27:41Z",
+       "grade": "B3",
+       "origin": "Asharq Al-Awsat",
+       "label": "regional"
       }
      ]
     },
     "settle": {
      "prob": 1,
-     "note": "The reports still point to cross-border hostilities and contain no announcement of a Saudi–Houthi truce or halt.",
+     "note": "Maritime Executive reported cross-border exchanges, and Reuters carried Al Masirah TV’s claim of a Saudi airstrike. Neither report announces a truce or halt.",
      "refs": [
+      {
+       "title": "Saudi Forces Accuse Houthis of Setting Mines Adrift in Red Sea",
+       "url": "https://maritime-executive.com/article/saudi-forces-accuse-houthis-of-setting-mines-adrift-in-red-sea",
+       "publisher": "Maritime Executive",
+       "publishedAt": "2027-01-01T01:15:00Z",
+       "grade": "B3",
+       "origin": "Maritime Executive",
+       "label": "business"
+      },
       {
        "title": "Yemen's Houthi-run Al Masirah TV says 11 killed in Saudi airstrike north of Sanaa",
        "url": "https://www.al-monitor.com/originals/2027/01/yemens-houthi-run-al-masirah-tv-says-11-killed-saudi-airstrike-north-sanaa",
@@ -302,22 +413,13 @@
        "grade": "B3",
        "origin": "Reuters",
        "label": "regional"
-      },
-      {
-       "title": "Coalition Destroys Houthi Drone, Cruise Missile Fired at Riyadh, Booby-trapped Boat in Red Sea",
-       "url": "https://english.aawsat.com/node/5359097",
-       "publisher": "Asharq Al-Awsat",
-       "publishedAt": "2027-01-01T05:34:30Z",
-       "grade": "B3",
-       "origin": "Asharq Al-Awsat",
-       "label": "regional"
       }
      ]
     }
    },
    "signposts": [],
    "state": {
-    "text": "On 31 December, The National reported the Saudi-led coalition’s claim that the Houthis had begun positioning mines in the southern Red Sea. On 1 January, Reuters reported Houthi-run Al Masirah TV’s claim that a Saudi airstrike hit factory housing north of Sanaa, Yemen.",
+    "text": "On 31 December, The National reported the Saudi-led coalition’s claim that the Houthis were positioning mines in the southern Red Sea. IMF PortWatch estimated 191 Bab el-Mandeb transits in the week to 27 December, below its 2023 weekly average of 518; it misses ships with transponders off.",
     "refs": [
      {
       "title": "Saudi-led coalition says Houthis have positioned naval mines in Red Sea",
@@ -329,13 +431,13 @@
       "label": "regional"
      },
      {
-      "title": "Yemen's Houthi-run Al Masirah TV says 11 killed in Saudi airstrike north of Sanaa",
-      "url": "https://www.al-monitor.com/originals/2027/01/yemens-houthi-run-al-masirah-tv-says-11-killed-saudi-airstrike-north-sanaa",
-      "publisher": "Al-Monitor",
-      "publishedAt": "2027-01-01T23:46:31Z",
-      "grade": "B3",
-      "origin": "Reuters",
-      "label": "regional"
+      "title": "Bab el-Mandeb Strait: 191 vessel transits in the week to 27 Dec, against 200 the week before and an average of 518 a week in 2023. That is 37% of 2023 average for ships broadcasting their position; PortWatch misses ships with transponders off, so real traffic may be higher",
+      "url": "https://portwatch.imf.org/",
+      "publisher": "IMF PortWatch",
+      "publishedAt": "2026-12-27T23:59:59+00:00",
+      "grade": "",
+      "origin": "IMF PortWatch",
+      "label": "estimate"
      }
     ]
    },
@@ -346,5 +448,7 @@
     "settle": "Saudi–Houthi truce"
    }
   }
- }
+ },
+ "escalationSince": "2027-01-01T22:04:51Z",
+ "escalationAttempts": 1
 }

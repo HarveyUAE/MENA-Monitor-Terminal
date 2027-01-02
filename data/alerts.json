@@ -1,10 +1,10 @@
 {
- "generated": "2027-01-02T10:16:07Z",
+ "generated": "2027-01-02T10:21:22Z",
  "alerts": [
   {
-   "key": "3ad923107f",
+   "key": "a91ba9bde4",
    "eventId": "9c5e3fde03",
-   "title": "Iraq confirms deadly attacks on Popular Mobilization Forces facilities",
+   "title": "PMF: 12 killed in strikes across Iraq",
    "theatre": "iraq",
    "tag": "Conflict",
    "countries": [
@@ -12,28 +12,27 @@
    ],
    "severity": 4,
    "evidence": {
-    "status": "attributed",
-    "newsrooms": 2,
+    "status": "reported",
+    "newsrooms": 5,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "IraqiNews",
-     "Yemen Online"
+     "Shafaq News",
+     "Kurdistan24"
     ],
-    "outlets": 3,
+    "outlets": 6,
     "origins": 0,
-    "speaker": "Iraq",
-    "independentCount": 2,
+    "independentCount": 5,
     "provenance": true,
     "contestChecked": true,
-    "label": "Attributed to Iraq, not independently confirmed"
+    "label": "Reported by 5 newsrooms · unconfirmed"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2027-01-02T05:08:31Z",
+   "first": "2027-01-02T05:24:08Z",
    "updated": "2027-01-02T10:12:38Z",
-   "url": "https://www.iraqinews.com/iraq/iraq-confirms-deadly-attacks-on-popular-mobilization-forces-facilities/"
+   "url": "https://shafaq.com/en/Security/PMF-10-killed-in-strikes-across-Iraq"
   },
   {
    "key": "dc7eacae69",
@@ -587,17 +586,16 @@
    "url": "https://www.ft.com/content/374f9b50-d1ec-422e-ad4b-47c06352010b"
   },
   {
-   "key": "36355ab039",
+   "key": "095bae5aa9",
    "eventId": "d5948d962d",
    "title": "Syria suspends Damascus airport flights for 24 hours, closes southern airspace",
    "theatre": "iraq",
    "tag": "Conflict",
    "countries": [
     "IQ",
-    "IL",
     "SY",
-    "US",
-    "IR"
+    "IL",
+    "US"
    ],
    "severity": 4,
    "evidence": {
@@ -619,9 +617,45 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2027-01-02T05:11:14Z",
+   "first": "2027-01-02T05:34:09Z",
    "updated": "2027-01-02T09:37:08Z",
    "url": "https://gulfnews.com/world/mena/syria-suspends-damascus-airport-flights-for-24-hours-closes-southern-airspace-1.500803232"
+  },
+  {
+   "key": "4a5b2ae60c",
+   "eventId": "4a5b2ae60c",
+   "title": "Drone targeting US Embassy in Baghdad shot down",
+   "theatre": "iraq",
+   "tag": "Conflict",
+   "countries": [
+    "IQ",
+    "US",
+    "IL",
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Shafaq News",
+     "IraqiNews"
+    ],
+    "outlets": 4,
+    "origins": 0,
+    "independentCount": 3,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Reported by 3 newsrooms · unconfirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2027-01-02T06:22:53Z",
+   "updated": "2027-01-02T09:35:25Z",
+   "url": "https://shafaq.com/en/Security/Drone-targeting-US-Embassy-in-Baghdad-shot-down"
   },
   {
    "key": "1f67a9dd45",
@@ -721,6 +755,43 @@
    "first": "2027-01-02T09:28:11Z",
    "updated": "2027-01-02T09:28:11Z",
    "url": "https://www.bloomberg.com/news/articles/2027-01-02/oil-perpetual-futures-soar-on-crypto-platform-after-iran-strikes"
+  },
+  {
+   "key": "9769cda27f",
+   "eventId": "9769cda27f",
+   "title": "EgyptAir suspends flights to six Arab cities until further notice, activates crisis room",
+   "theatre": "nile",
+   "tag": "Conflict",
+   "countries": [
+    "EG",
+    "IQ",
+    "JO",
+    "KW",
+    "LB",
+    "SY"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Egypt Independent"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2027-01-02T09:27:56Z",
+   "updated": "2027-01-02T09:27:56Z",
+   "url": "https://www.egyptindependent.com/egyptair-suspends-flights-to-six-arab-cities-until-further-notice-activates-crisis-room/"
   },
   {
    "key": "20ca43b5e9",
@@ -963,72 +1034,6 @@
    "first": "2027-01-02T08:58:00Z",
    "updated": "2027-01-02T09:08:56Z",
    "url": "https://www.arabtimesonline.com/news/us-israeli-strikes-hit-copper-titanium-and-petrochemical-facilities-in-iran/"
-  },
-  {
-   "key": "7bcbe7d849",
-   "eventId": "7bcbe7d849",
-   "title": "Fire breaks out in US Embassy in Riyadh following Iranian strike - report",
-   "theatre": "iran",
-   "tag": "Politics",
-   "countries": [
-    "IR",
-    "SA",
-    "US"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 0,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "No independent reporting"
-   },
-   "phase": "breaking",
-   "reason": "severity",
-   "label": "",
-   "first": "2027-01-02T09:07:48Z",
-   "updated": "2027-01-02T09:07:48Z",
-   "url": "https://www.jpost.com/middle-east/article-920103"
-  },
-  {
-   "key": "4055c895d1",
-   "eventId": "4055c895d1",
-   "title": "Gargash: Iran is deepening its own crisis with renewed attacks on UAE, Arab states",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "AE",
-    "IR",
-    "JO"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2027-01-02T09:07:14Z",
-   "updated": "2027-01-02T09:07:14Z",
-   "url": "https://gulfnews.com/uae/government/gargash-iran-is-deepening-its-own-crisis-with-renewed-attacks-on-uae-arab-states-1.500803300"
   }
  ]
 }
