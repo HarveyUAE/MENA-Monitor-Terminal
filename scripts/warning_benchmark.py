@@ -23,6 +23,7 @@ from datetime import timedelta
 import gzip
 import hashlib
 import json
+import re
 from pathlib import Path
 
 if __package__:
@@ -31,12 +32,16 @@ else:
     from early_warning import assess, stamp
 
 ROOT = Path(__file__).resolve().parent / 'fixtures'
+LABEL_DIGEST = 'd796f535973a108edebc67a44fa704a77a1551efd50e9c9e3ee16b42d432e080'
 DIGEST = '7a4cf6e75755f660d7dd2ced875264c1e304b6fc9e326e03c2b288049c847d49'
 H = timedelta(hours=1)
 
 
 def inputs():
-    manifest = json.loads((ROOT / 'ukmto_cases.json').read_text())
+    labels = (ROOT / 'ukmto_cases.json').read_bytes()
+    if hashlib.sha256(labels).hexdigest() != LABEL_DIGEST:
+        raise ValueError('Label fixture hash mismatch')
+    manifest = json.loads(labels)
     raw = gzip.decompress(base64.b64decode((ROOT / 'ukmto_signals.json.gz.b64').read_bytes()))
     if hashlib.sha256(raw).hexdigest() != DIGEST:
         raise ValueError('Signal fixture hash mismatch')
@@ -44,15 +49,25 @@ def inputs():
 
 
 def validate(m, snaps):
+    ids = set()
+    for record in m['events']:
+        key = record.get('recordId') or ''
+        if (not re.fullmatch(r'ukmto:[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}', key)
+                or key in ids or record.get('url') != 'https://www.ukmto.org/recent-incidents#' + key[6:]):
+            raise ValueError('Invalid or duplicate UKMTO identity')
+        ids.add(key)
     used, controls = set(), []
     for ix, ps, ns in m['pairs']:
         ev = m['events'][ix]
         event = stamp(ev['eventAt'])
         scope = ev['scope']
         p, n = (stamp(snaps[k]['at']) for k in (ps, ns))
-        if (ev['precision'] != 'minute' or ' · Attack · ' not in ev['title']
-                or not p < event <= p+6*H or not event <= stamp(ev['publishedAt'])
-                or not event <= stamp(ev['firstSeenAt']) or (scope, event) in used):
+        published, seen = stamp(ev.get('publishedAt')), stamp(ev.get('firstSeenAt'))
+        if (not (event and published and seen and event <= published <= seen)
+                or not re.fullmatch(r'UKMTO(?: #\d+)? · Attack · .+', ev.get('title') or '')
+                or ev['precision'] != 'minute'
+                or not p < event <= p+6*H
+                or (scope, event) in used):
             raise ValueError('Invalid event window')
         used.add((scope, event))
         offset = ((p-n).total_seconds()/3600 + 12) % 24

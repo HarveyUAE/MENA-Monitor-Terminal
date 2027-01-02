@@ -43,3 +43,11 @@ class BaselineChecks(unittest.TestCase):
         self.assertEqual((out['holdout']['hits'], out['holdout']['proxyFalseAlarms']), (18, 14))
         self.assertEqual(out['holdoutMatched']['attacks'], 13)
         self.assertIsNone(out['holdoutByScope']['redsea']['proxyFalseAlarmRate'])
+
+    def test_first_incident_and_window_overlap(self):
+        audit = run()['windowAudit']
+        self.assertEqual(audit['earlierIncidentWindows'], 9)
+        self.assertEqual(audit['shortestTimeToFirstSeconds'], 16)
+        self.assertEqual(audit['attackWindowsOverlappingControls'], 14)
+        self.assertEqual(audit['excludedClockConflicts'], 1)
+        self.assertEqual(audit['noRecordedPrior24h'], dict(windows=12, alarms=0))
