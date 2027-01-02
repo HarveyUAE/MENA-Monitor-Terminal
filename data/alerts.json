@@ -1,15 +1,262 @@
 {
- "generated": "2027-01-02T11:31:03Z",
+ "generated": "2027-01-02T11:46:33Z",
  "alerts": [
   {
-   "key": "fa3cecc1c1",
-   "eventId": "fa3cecc1c1",
-   "title": "3 Egyptians Killed in Attacks on Kuwait",
-   "theatre": "nile",
+   "key": "b3f58f9813",
+   "eventId": "b3f58f9813",
+   "title": "Saudi Arabia: 9 Ballistic Missiles Launched from Iran Toward Riyadh, Al-Kharj Intercepted and Destroyed",
+   "theatre": "iran",
    "tag": "Conflict",
    "countries": [
+    "IR",
+    "SA"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 9,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Khaleej Times",
+     "Asharq Al-Awsat"
+    ],
+    "outlets": 10,
+    "origins": 1,
+    "independentCount": 9,
+    "provenance": true,
+    "reactions": 1,
+    "contestChecked": true,
+    "label": "Corroborated by 9 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2027-01-02T02:03:01Z",
+   "updated": "2027-01-02T11:41:03Z",
+   "url": "https://english.aawsat.com/node/5359381"
+  },
+  {
+   "key": "a973e7f87e",
+   "eventId": "a973e7f87e",
+   "title": "At least 28 killed in wave of deadly attacks on Iraq",
+   "theatre": "iraq",
+   "tag": "Conflict",
+   "countries": [
+    "IQ",
+    "IL",
+    "IR",
+    "US"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The National",
+     "Shafaq News"
+    ],
+    "outlets": 3,
+    "origins": 0,
+    "independentCount": 3,
+    "provenance": true,
+    "reactions": 1,
+    "contestChecked": true,
+    "label": "Corroborated by 3 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2027-01-02T09:07:10Z",
+   "updated": "2027-01-02T11:39:54Z",
+   "url": "https://www.thenationalnews.com/news/mena/2027/01/02/iraq-hit-by-wave-of-deadly-attacks-as-iran-war-resumes/"
+  },
+  {
+   "key": "008275c30d",
+   "eventId": "e61e5d47c0",
+   "title": "IDF targets Iran’s Natanz uranium enrichment facility in renewed military offensive",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Jerusalem Post",
+     "Ynetnews"
+    ],
+    "outlets": 3,
+    "origins": 0,
+    "independentCount": 3,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 3 newsrooms"
+   },
+   "phase": "developing",
+   "reason": "severity",
+   "label": "",
+   "first": "2027-01-02T11:08:01Z",
+   "updated": "2027-01-02T11:39:46Z",
+   "url": "https://www.jpost.com/middle-east/iran-news/article-920108"
+  },
+  {
+   "key": "dc413a1477",
+   "eventId": "dc413a1477",
+   "title": "Iran Strikes Plunge Middle East Into Fresh Turmoil",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "IR",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Bloomberg"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2027-01-02T11:38:37Z",
+   "updated": "2027-01-02T11:38:37Z",
+   "url": "https://www.bloomberg.com/news/videos/2027-01-02/iran-strikes-plunge-middle-east-into-fresh-turmoil-video"
+  },
+  {
+   "key": "5f5e89c110",
+   "eventId": "5f5e89c110",
+   "title": "Arab League condemns Iranian attacks on Arab states - Foreign Affairs - Egypt",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "EG"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Ahram Online"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2027-01-02T10:46:15Z",
+   "updated": "2027-01-02T11:37:26Z",
+   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxORE1QQ0NOcUw5M0ctdm9QZlVsb0JKVWlqMUQzOF9rdGVJNlZ0Q1J3b1kySWZ6WFpQbHFENXVXYVB3ZnA3VmxLYkQ4VFBCcFZ4RmVJLVhXSTF2Z0d0VWNsX2hUQzk2N2VBazhDcEtDbHhmN3hyanNtcVBQS01Hd200cTZmZ05MbzYxNlJoYkl5WXdqLV9TOHFycWN2bW0wUzBzRDdSbUFFTGNlaFlPa1N3NG5VOXJGOWViR3o0eV9aNGVlWHMzdU5KQS1tdWU?oc=5"
+  },
+  {
+   "key": "dacc162718",
+   "eventId": "dacc162718",
+   "title": "Kataib Hezbollah Says It Has Not Yet Decided to Join the Fighting",
+   "theatre": "iraq",
+   "tag": "Conflict",
+   "countries": [
+    "IQ"
+   ],
+   "severity": 1,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Kurdistan24",
+     "Shafaq News"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "speaker": "Kataib Hezbollah",
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to Kataib Hezbollah, not independently confirmed"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2027-01-02T11:23:39Z",
+   "updated": "2027-01-02T11:36:20Z",
+   "url": "https://www.kurdistan24.net/en/story/964515/kataib-hezbollah-says-it-has-not-yet-decided-to-join-the-fighting"
+  },
+  {
+   "key": "6e6314bc4f",
+   "eventId": "6e6314bc4f",
+   "title": "Kuwait says air defences are intercepting Iranian missile attacks",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "KW",
+    "IR",
     "EG",
-    "KW"
+    "AE",
+    "IL",
+    "US"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 4,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News",
+     "Arab Times"
+    ],
+    "outlets": 4,
+    "origins": 0,
+    "speaker": "Kuwait",
+    "independentCount": 4,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to Kuwait, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2027-01-02T03:20:00Z",
+   "updated": "2027-01-02T11:28:21Z",
+   "url": "https://gulfnews.com/world/gulf/kuwait/kuwait-says-air-defences-are-intercepting-iranian-missile-attacks-1.500803199"
+  },
+  {
+   "key": "5e42713efa",
+   "eventId": "4cdf524901",
+   "title": "UN watchdog IAEA seeks nuclear safety information from Iran",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "US",
+    "IL"
    ],
    "severity": 4,
    "evidence": {
@@ -18,22 +265,22 @@
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Asharq Al-Awsat",
-     "The Peninsula"
+     "Reuters",
+     "Gulf Daily News (Bahrain)"
     ],
-    "outlets": 2,
-    "origins": 0,
+    "outlets": 3,
+    "origins": 1,
     "independentCount": 2,
     "provenance": true,
     "contestChecked": true,
     "label": "Corroborated by 2 newsrooms"
    },
-   "phase": "developing",
+   "phase": "sustained",
    "reason": "severity",
-   "label": "GCC security",
-   "first": "2027-01-02T11:19:43Z",
-   "updated": "2027-01-02T11:28:21Z",
-   "url": "https://english.aawsat.com/node/5359460"
+   "label": "",
+   "first": "2027-01-02T06:46:30Z",
+   "updated": "2027-01-02T11:27:37Z",
+   "url": "https://www.al-monitor.com/originals/2027/01/un-watchdog-iaea-seeks-nuclear-safety-information-iran"
   },
   {
    "key": "bf3d126839",
@@ -69,39 +316,6 @@
    "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFByTVRUOGJQSnQtck1QVElRVzBlLUV0RjNVaUs3R1ZjWW5GQzJ1d2JZWnpmU1U0VEFFV0x0T1luMmJtVW52bU52ZHM0enE4N1RLOV9JcThR?oc=5"
   },
   {
-   "key": "00192c8394",
-   "eventId": "00192c8394",
-   "title": "Attacks on 25 sites across Iraq kill 28 and wound 120",
-   "theatre": "iraq",
-   "tag": "Conflict",
-   "countries": [
-    "IQ"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Shafaq News",
-     "IraqiNews"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Reported by 2 newsrooms · unconfirmed"
-   },
-   "phase": "developing",
-   "reason": "severity",
-   "label": "",
-   "first": "2027-01-02T11:18:14Z",
-   "updated": "2027-01-02T11:24:41Z",
-   "url": "https://shafaq.com/en/Security/Attacks-on-25-sites-across-Iraq-kill-28-and-wound-120"
-  },
-  {
    "key": "793c2349fe",
    "eventId": "793c2349fe",
    "title": "NOC Chairman Announces Libya’s Highest Oil Production Level Since 2013",
@@ -134,38 +348,38 @@
    "url": "https://libyareview.com/70702/noc-chairman-announces-libyas-highest-oil-production-level-since-2013/"
   },
   {
-   "key": "008275c30d",
-   "eventId": "e61e5d47c0",
-   "title": "IDF targets Iran’s Natanz uranium enrichment facility in renewed military offensive",
+   "key": "5f489fd89c",
+   "eventId": "5f489fd89c",
+   "title": "World reacts to renewed US-Israeli attacks on Iran",
    "theatre": "iran",
    "tag": "Conflict",
    "countries": [
     "IL",
-    "IR"
+    "IR",
+    "US"
    ],
-   "severity": 4,
+   "severity": 3,
    "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
+    "status": "reported",
+    "newsrooms": 1,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "The Jerusalem Post",
-     "Ynetnews"
+     "Al Jazeera English"
     ],
-    "outlets": 2,
+    "outlets": 1,
     "origins": 0,
-    "independentCount": 2,
+    "independentCount": 1,
     "provenance": true,
     "contestChecked": true,
-    "label": "Corroborated by 2 newsrooms"
+    "label": "One eligible newsroom"
    },
-   "phase": "developing",
-   "reason": "severity",
+   "phase": "breaking",
+   "reason": "breaking",
    "label": "",
-   "first": "2027-01-02T11:08:01Z",
-   "updated": "2027-01-02T11:16:35Z",
-   "url": "https://www.jpost.com/middle-east/iran-news/article-920108"
+   "first": "2027-01-02T11:19:59Z",
+   "updated": "2027-01-02T11:19:59Z",
+   "url": "https://www.aljazeera.com/news/2027/1/2/world-reacts-to-renewed-us-israeli-attacks-on-iran?traffic_source=rss"
   },
   {
    "key": "610691fcfc",
@@ -201,42 +415,6 @@
    "first": "2027-01-02T08:08:18Z",
    "updated": "2027-01-02T11:16:31Z",
    "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPQVk1eU9lYkVHVDBxMlNPX0NWREFCcnotZ3lBelpXbXFDcjNZYTdJZ3dMNDJMQmhHX2VTR1FSdFZ1OWUyQ21UbkNKX1pxVWk3X0xrNlFHd2t0U2U1WmZyMWtDemxMbXdwQUdrS3R1Q211MTVlV3c5QWNlZUxNbkQ0TTFwT1dmS1NZZklQdFFvNFNpY0FQelRqakdLM1YyWGZIb0pRRXZudVpZVkFxNi1xV3hNbHZQOENjM29Da2ctVEhUenBGWUE?oc=5"
-  },
-  {
-   "key": "134cc759ba",
-   "eventId": "134cc759ba",
-   "title": "IDF spokesperson states Israel \"targeted the Iranian Supreme Leader Mojtaba Khamenei\" during strikes",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "IL",
-    "US",
-    "LB"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 4,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Associated Press",
-     "Kurdistan24"
-    ],
-    "outlets": 5,
-    "origins": 1,
-    "independentCount": 4,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 4 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2027-01-02T07:41:22Z",
-   "updated": "2027-01-02T11:16:00Z",
-   "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxPMFM4SnZ6aVNhZWNvZDFPX0phV1lrTks0d3lzT3JSSTUxLU93RnBZdUZVd2t1c05GNldBR1llMkFvXy1nYWRNSUlsSlpnY3hOalNYSmpxX0Q5d0pBem8waWloXzEwWV8tVDI1eWtaNjYxZllTeUhRSFdWZEZYNTZnS2o4N21ZWVRJdENaQWoxYTBjcHJfQk5qUlAtTGFtUXNjRGVMN0tsdzM0WkMyTm9weXExdXVWMFdFODdMalZnNlRJODNpMHJvY1BYeFdIZDY3VU94SkJWaERlaHBvV0ZtT0hxNjBQbjhia29STw?oc=5"
   },
   {
    "key": "80874e67e4",
@@ -309,45 +487,6 @@
    "url": "https://yemenonline.info/gulf-news/15135"
   },
   {
-   "key": "6e6314bc4f",
-   "eventId": "6e6314bc4f",
-   "title": "Kuwait says air defences are intercepting Iranian missile attacks",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "KW",
-    "IR",
-    "AE",
-    "EG",
-    "IL",
-    "US"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 6,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News",
-     "Arab Times"
-    ],
-    "outlets": 6,
-    "origins": 0,
-    "speaker": "Kuwait",
-    "independentCount": 6,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to Kuwait, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2027-01-02T03:20:00Z",
-   "updated": "2027-01-02T11:05:00Z",
-   "url": "https://gulfnews.com/world/gulf/kuwait/kuwait-says-air-defences-are-intercepting-iranian-missile-attacks-1.500803199"
-  },
-  {
    "key": "e282d8655c",
    "eventId": "e282d8655c",
    "title": "Trump's new Iran strikes test Democrats' power to rein in his military ambitions",
@@ -379,41 +518,6 @@
    "first": "2027-01-02T11:04:59Z",
    "updated": "2027-01-02T11:04:59Z",
    "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxObFhUTEhWVE04eXRKYjd6aUhfSkRyblNLUXZTYy05V0tfZ0k3U2lKMEhxYTBrZHplUm1iRmtILXViNFh1QUw2Zm5CaWs2UjhsQlczRHJlVnVibHY3aEdPMTlJaVptMWdtV3RDMzc1UExyUFJYMHFqcXBRLTdyY0M4cGhDZXZYa2hMS19YUE1mLTRvaWNDcmt4WVpUVW4ydmdGbkxzWTREaG5aOVprT0NHRDFPeDdLOVFDN3gwRkJaRGNrZ3c?oc=5"
-  },
-  {
-   "key": "d15c15e4c5",
-   "eventId": "d15c15e4c5",
-   "title": "Reaction to renewed US and Israeli strikes on Iran",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "IR",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters",
-     "Al Arabiya English"
-    ],
-    "outlets": 2,
-    "origins": 1,
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 2 newsrooms"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2027-01-02T09:33:00Z",
-   "updated": "2027-01-02T11:01:43Z",
-   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNUnkzZnhHeG82bXRIcFMzcUpzQ3o4Nk0ta0xpNGt0eExyQl9CZjBWZ0Z5N3dFbFFtRXZ2WXB0WllBTnBZYXp1ZkVndmR2OEV5c3ZpOGNSU2cwUUx2YllvZ2pDMG9IU0J0czNzbXQwX0RBUmxUQzI3OFA0YUJiX0Fyd09BWlVacWhkaXZ6STFpckdMVmY2QTdEOUdB?oc=5"
   },
   {
    "key": "61b68e20a0",
@@ -822,6 +926,38 @@
    "url": "https://shafaq.com/en/Security/Airstrike-targets-Kirkuk-facility-drone-crashes-in-Diyala"
   },
   {
+   "key": "5098a6a475",
+   "eventId": "5098a6a475",
+   "title": "Casualties reported in attacks on Popular Mobilization Forces (PMF) sites in Iraq",
+   "theatre": "iraq",
+   "tag": "Conflict",
+   "countries": [
+    "IQ"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Yemen Online"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2027-01-02T08:48:53Z",
+   "updated": "2027-01-02T10:12:38Z",
+   "url": "https://yemenonline.info/middle-east/15129"
+  },
+  {
    "key": "982a1b1c17",
    "eventId": "abd0229a9a",
    "title": "Qatar confirms drone attack on Wadi Aba Saleel logistics facility",
@@ -891,144 +1027,6 @@
    "first": "2027-01-02T08:29:18Z",
    "updated": "2027-01-02T09:57:22Z",
    "url": "https://www.bloomberg.com/news/articles/2027-01-02/qatarenergy-suspends-port-operations-after-iranian-threat"
-  },
-  {
-   "key": "9da7163d5b",
-   "eventId": "17a65475ef",
-   "title": "Burnham urged alternative to Iran strikes in Trump call, No 10 says",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "GB",
-    "IR",
-    "US",
-    "IL"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "BBC News",
-     "The Guardian"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 2 newsrooms"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2027-01-02T09:56:52Z",
-   "updated": "2027-01-02T09:57:02Z",
-   "url": "https://www.bbc.co.uk/news/articles/cv4gg681zw37o?at_medium=RSS&at_campaign=rss"
-  },
-  {
-   "key": "cb2adef275",
-   "eventId": "cb2adef275",
-   "title": "Ben Gurion Airport in Israel expected to remain closed until Wednesday",
-   "theatre": "levant",
-   "tag": "Other",
-   "countries": [
-    "AE",
-    "IL"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "State media only",
-    "contestChecked": true,
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2027-01-02T09:56:15Z",
-   "updated": "2027-01-02T09:56:15Z",
-   "url": "https://www.aa.com.tr/en/middle-east/ben-gurion-airport-in-israel-expected-to-remain-closed-until-wednesday/4179641"
-  },
-  {
-   "key": "34f080a72f",
-   "eventId": "b0b6bc0672",
-   "title": "Dubai: 1 Indian national dead, 2 injured by debris caused by Iran's attack",
-   "theatre": "gulf",
-   "tag": "Conflict",
-   "countries": [
-    "AE",
-    "IN",
-    "IR",
-    "IL",
-    "US"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 6,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News",
-     "Gulf Business"
-    ],
-    "outlets": 7,
-    "origins": 1,
-    "independentCount": 6,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 6 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2027-01-02T05:02:54Z",
-   "updated": "2027-01-02T09:54:26Z",
-   "url": "https://gulfnews.com/uae/1-dead-2-hurt-by-debris-caused-by-irans-attack-1.500803068"
-  },
-  {
-   "key": "306f265df5",
-   "eventId": "306f265df5",
-   "title": "Gulf states on alert as Iran launches retaliatory attacks",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "AE",
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The New Arab"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "severity",
-   "label": "",
-   "first": "2027-01-02T09:53:18Z",
-   "updated": "2027-01-02T09:53:18Z",
-   "url": "https://www.newarab.com/news/gulf-states-alert-iran-launches-retaliatory-attacks"
   }
  ]
 }
