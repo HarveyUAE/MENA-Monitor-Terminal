@@ -3,6 +3,8 @@ import json
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+import pytest
+
 import claims as C
 import digest_quality as D
 import fetch_feeds as F
@@ -113,6 +115,25 @@ def test_the_summary_slot_never_shows_a_condemnation_of_the_event():
     assert "k" not in S.build(feed, {}, fetch=closed, now=NOW, limit=0)["stories"]
     items[1]["snippet"] = "Iraq's Kataib Hezbollah on Friday claimed a drone attack on a US base in Kuwait, calling it retaliation for a strike on its fighters."
     assert S.build(feed, {}, fetch=closed, now=NOW, limit=0)["stories"]["k"]["publisher"] == "The National"
+
+
+def test_somebodys_word_ranks_by_the_newsrooms_that_report_the_event_themselves():
+    """On 2 January the strikes on Iran stood in 20th place, "Attributed to Trump", while eight newsrooms reported them on their own account."""
+    said = ("US Launches Missile and Drone Strikes in Iran, Trump Says", "Reuters", "wire", "A1")
+    own = [("US and Israel launch airstrikes against Iran as Trump issues new threat", "The Guardian", "multi", "B2"), ("US, Israel Resume Major Strikes on Iran in Joint Operation", "The Defense Post", "multi", "C3"),
+           ("US launches major new strikes on Iran", "News of Bahrain", "multi", "C3"), ("US struck Iran, threatens its energy sector", "Shafaq News", "multi", "C3"),
+           ("US, Israel relaunch war on Iran with large-scale strikes", "The New Arab", "multi", "C3")]
+    quoting = [(f"Trump says US struck Iran in {how} attack", source, "multi", "B2") for how, source in
+               (("missile", "BBC News"), ("drone", "Al Jazeera English"), ("aerial", "CNN"), ("overnight", "France 24"), ("massive", "DW"))]
+    alone, five, four, quoted = (event(reports)[0] for reports in ([said, own[0]], [said, *own], [said, *own[:4]], [said, *quoting]))
+    assert all(N.evidence_label(e["evidence"]) == "Attributed to Trump, not independently confirmed" for e in (five, four, quoted))
+    assert five["score"] > 1.2 * alone["score"] and four["score"] == pytest.approx(alone["score"], rel=.1) and quoted["score"] == pytest.approx(alone["score"], rel=.1)
+    oil = [("Drone attack halts oil output at Saudi refinery, Trump says", "The Defense Post", "multi", "C3"), *((title, source, "multi", "C3") for title, source in (
+           ("Drone attack halts oil output at Saudi refinery on Friday", "News of Bahrain"), ("Drone attack halts oil production at refinery in Saudi Arabia", "Shafaq News"),
+           ("Saudi refinery halts oil output after drone attack", "The New Arab"), ("Oil output halted at Saudi refinery by drone attack", "Gulf Daily News"),
+           ("Attack by drone halts oil output at a Saudi refinery", "Jordan News"), ("Drone attack stops oil output at Saudi refinery", "Zawya")))]
+    few, many = (F.build_events([{"identity": None, "members": [{**row, "countries": ["SA"]} for row in rows(reports)]}], NOW)[0] for reports in (oil[:3], oil))
+    assert many["score"] > 1.2 * few["score"] and many.get("material") == few.get("material") is None        # only the rank follows them
 
 
 def test_an_explosion_does_not_tell_who_struck():

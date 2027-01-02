@@ -28,7 +28,7 @@ Words that three newsrooms report, such as a threat of new strikes, stay in the 
 
 ## How many newsrooms report it?
 
-The source label counts the newsrooms that report the headline's own news, in two steps.
+The source label counts the newsrooms that report the headline's own news, in two steps. A headline that gives somebody's word keeps a label that says whose it is, and ranks as one source. When at least five newsrooms also report the event on their own account, it ranks by them, under the same label. A story that sources contest always ranks as one source.
 
 1. **Which reports tell that news?** A story also holds reactions, consequences and neighbouring news. The rules compare the words of two headlines, so "Britain evacuates embassy staff" did not count for "UK withdraws diplomats", and a search for sailors did count for "Two more crew members missing". Explosions heard in a city do not confirm a headline that says who struck it. Where a report does not plainly repeat the headline, the first reader is asked, and where it disagrees with the rules, the second. Only both of them together can overrule the rules, and never to count a report that denies the headline. At most ten reports of a story are asked about: with more, it is well supported either way.
 2. **Which of these are one text?** Rules decide, without AI. An agency's report counts once, whoever carries it: under the same words, under the agency's headline with a word or two changed or cut, or when the text says "told AFP". Another name, number, outcome or speaker in the headline makes it another report. Of equal copies, the best graded stands for the text.
