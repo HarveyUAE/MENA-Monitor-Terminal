@@ -1,6 +1,285 @@
 {
- "generated": "2027-01-02T05:31:11Z",
+ "generated": "2027-01-02T05:47:12Z",
  "alerts": [
+  {
+   "key": "4d16d1b921",
+   "eventId": "4d16d1b921",
+   "title": "IRGC bans oil tankers from docking at Gulf, Gulf of Oman terminals",
+   "theatre": "hormuz",
+   "tag": "Conflict",
+   "countries": [
+    "IR"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "Partisan media only",
+    "contestChecked": true,
+    "label": "Unverified claim · Partisan media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2027-01-02T05:43:16Z",
+   "updated": "2027-01-02T05:43:16Z",
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/irgc-bans-oil-tankers-docking-gulf-gulf-oman-terminals"
+  },
+  {
+   "key": "88f3f03435",
+   "eventId": "88f3f03435",
+   "title": "Qatar Armed Forces Continue Countering Aerial Attacks Targeting Country",
+   "theatre": "gulf",
+   "tag": "Conflict",
+   "countries": [
+    "QA"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Arab Times",
+     "Gulf Daily News (Bahrain)"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Reported by 2 newsrooms · unconfirmed"
+   },
+   "phase": "developing",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2027-01-02T05:08:00Z",
+   "updated": "2027-01-02T05:37:48Z",
+   "url": "https://www.arabtimesonline.com/news/qatar-armed-forces-continue-countering-aerial-attacks-targeting-country/"
+  },
+  {
+   "key": "c7101e3243",
+   "eventId": "c7101e3243",
+   "title": "Iran attacks Gulf states and Israel as Jordan shoots down seven missiles",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "IR",
+    "JO"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2027-01-02T05:36:29Z",
+   "updated": "2027-01-02T05:36:29Z",
+   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQYnZiTWpVWXBNYy1HUWFxaElheGpETDlveWlIdXpGNWFfak5pLWg0M0dXMkRxaTdXdGhVc0hIVXBXZGZRRll1QW9kQ3N4VVlBU2J4V0JxRC1XZ0J4U0VFMElXUFpncnk0ZFdPNXdIMGlBYzY0QjJ4YjJtaXRrR003LWZlSk9leE9MWHJjMUN2OUh1Ul9jS29UandYQzVFTnktOU9mRURULTM4ZmRDWnJvZVZXSkxEM0HSAcoBQVVfeXFMUGZ6ZXBlMnlvX21OY2wtQnlSUm1VY2dIQkM4U2xRa2E4dzBPeHVQRmI0R1dyeGUxSGx0TklxR2hFbENpc0w3OGJLcDNOdkxQRXl4ZUE3MWdyLUZsU3BRUk5WQ0EyeG41cWRlMElOOVVYb0F2WHdObTFSaVNucW15alhXa3doanF1Y3JCM3I5VGJRUkoxR2xBcFhRcE9LOG1xbnhvQUp3YkU5UnVEMmt4R2tkUkdlT3l5Mnh2ZVdoY1E1TFFDekJxTVZ2dw?oc=5"
+  },
+  {
+   "key": "b442fb5368",
+   "eventId": "22384970f5",
+   "title": "US confirms it dropped ‘Mother of All Bombs’ on Iran for first time in war",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "US",
+    "IL",
+    "AE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 10,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Bloomberg",
+     "France 24"
+    ],
+    "outlets": 11,
+    "origins": 1,
+    "speaker": "US",
+    "independentCount": 10,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to US, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2027-01-01T23:52:03Z",
+   "updated": "2027-01-02T05:35:38Z",
+   "url": "https://www.jpost.com/middle-east/article-920077"
+  },
+  {
+   "key": "9c5e3fde03",
+   "eventId": "9c5e3fde03",
+   "title": "At least five killed in strikes on Iraq's Popular Mobilisation Forces",
+   "theatre": "iraq",
+   "tag": "Conflict",
+   "countries": [
+    "IQ",
+    "IL",
+    "IR",
+    "US",
+    "SY"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Reuters",
+     "Shafaq News"
+    ],
+    "outlets": 5,
+    "origins": 1,
+    "independentCount": 3,
+    "provenance": true,
+    "unverifiedFigures": [
+     "deaths"
+    ],
+    "contestChecked": true,
+    "label": "Reported incident · figures not corroborated"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2027-01-01T23:44:45Z",
+   "updated": "2027-01-02T05:34:09Z",
+   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQdmE3anJIeE44UDdrUklfcDZfM2dtczhSeE1abVc5SVpxMklNazl4aElnV2Z0ZXcwZ0JGYktLSDJXVEpWV1RBZlEtMGN1TGZBVkt6WFBOb1JrdUpnNEE3TEU3Y1NNQWVTSXJUV2otWFFCeFZRelkyWHdjeXY1aXJleFdQTzNsNC1sVkk1NzA1UHFsT0l5bTloU2NvOWw3akpHSzB1aDZBNEl3MzVCZXh6NHJZdkZtdVpLVTVwMmRrR0ZTcG1Z?oc=5"
+  },
+  {
+   "key": "0aa7c339f2",
+   "eventId": "0aa7c339f2",
+   "title": "Iran fires missiles at Saudi Arabia, Kuwait and Israel as Qatar reports attack",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "SA",
+    "AE",
+    "IL",
+    "KW",
+    "QA"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2027-01-02T02:03:01Z",
+   "updated": "2027-01-02T05:34:00Z",
+   "url": "https://gulfnews.com/world/gulf/iran-fires-missiles-at-saudi-arabia-kuwait-and-israel-as-qatar-reports-attack-1.500802968"
+  },
+  {
+   "key": "ab7bb4ac7b",
+   "eventId": "ab7bb4ac7b",
+   "title": "Israeli military begins new wave of strikes against Iranian sites",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "IR"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "No independent reporting",
+    "contestChecked": true,
+    "label": "Unverified claim · No independent reporting"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2027-01-02T05:32:00Z",
+   "updated": "2027-01-02T05:32:00Z",
+   "url": "https://bsky.app/profile/spectatorindexen.bsky.social/post/3n63yehu6df2e"
+  },
+  {
+   "key": "34f080a72f",
+   "eventId": "b0b6bc0672",
+   "title": "Dubai: 1 Indian national dead, 2 injured by debris caused by Iran's attack",
+   "theatre": "gulf",
+   "tag": "Conflict",
+   "countries": [
+    "AE",
+    "IN",
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News",
+     "Gulf Business"
+    ],
+    "outlets": 5,
+    "origins": 0,
+    "independentCount": 3,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 3 newsrooms"
+   },
+   "phase": "developing",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2027-01-02T05:02:54Z",
+   "updated": "2027-01-02T05:31:00Z",
+   "url": "https://gulfnews.com/uae/1-dead-2-hurt-by-debris-caused-by-irans-attack-1.500803068"
+  },
   {
    "key": "eef3fd859b",
    "eventId": "eef3fd859b",
@@ -36,38 +315,40 @@
    "url": "https://bsky.app/profile/spectatorindexen.bsky.social/post/3n63wwwkqki2m"
   },
   {
-   "key": "8af266366d",
-   "eventId": "8af266366d",
-   "title": "Iran threatens to strike Gulf oil terminals as US-Israeli attacks intensify",
+   "key": "d432fd4766",
+   "eventId": "d432fd4766",
+   "title": "IDF: We Have Begun Wave of Strikes Against Iran's Ballistic Missile Array and Defense Systems",
    "theatre": "iran",
    "tag": "Conflict",
    "countries": [
     "IL",
     "IR",
-    "US"
+    "AE"
    ],
-   "severity": 2,
+   "severity": 3,
    "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
+    "status": "attributed",
+    "newsrooms": 2,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Rudaw"
+     "Arab Times",
+     "Ynetnews"
     ],
-    "outlets": 1,
+    "outlets": 2,
     "origins": 0,
-    "independentCount": 1,
+    "speaker": "IDF",
+    "independentCount": 2,
     "provenance": true,
     "contestChecked": true,
-    "label": "One eligible newsroom"
+    "label": "Attributed to IDF, not independently confirmed"
    },
-   "phase": "breaking",
-   "reason": "breaking",
+   "phase": "developing",
+   "reason": "developing",
    "label": "",
-   "first": "2027-01-02T05:26:48Z",
-   "updated": "2027-01-02T05:26:48Z",
-   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOTy1weVJqT0JPbndKNWtnTE5fSUpOVk9YVDBybGxpby1JMDdRMmYyX1IyalJMV29XaFBpeklyeXM0clRVRE8xNnozN05Ba2ZnWmIyLTVmbEtmR1FnNFFnUFpMNFdxcVNWNG5nUENRZFk1SG0yaDZkNFRTYlZLQ2MxbVZOLTFMWElZcnBLVHNMRmJ1QWVWcG1wbXZwVzVEYlhsSmc5V2Jxdnp1UXI1LXlMWndiODI5cUdhXzdwZmZ0X0s3c3M?oc=5"
+   "first": "2027-01-02T05:02:36Z",
+   "updated": "2027-01-02T05:28:00Z",
+   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5fd2thMHR6UVhnRnlHUk5nS213UVVQcVVZWk5YdjN1b0J3dVBQNGt6S3ZfVzhqZjdEQks5akY3SHR1XzNTMXI5bmhkLXQ4d3dqM0FaSA?oc=5"
   },
   {
    "key": "628f692e79",
@@ -172,84 +453,6 @@
    "url": "https://www.jpost.com/middle-east/iran-news/article-920087"
   },
   {
-   "key": "9c5e3fde03",
-   "eventId": "9c5e3fde03",
-   "title": "At least five killed in strikes on Iraq's Popular Mobilisation Forces",
-   "theatre": "iraq",
-   "tag": "Conflict",
-   "countries": [
-    "IQ",
-    "IL",
-    "IR",
-    "US",
-    "SY"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 3,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters",
-     "Shafaq News"
-    ],
-    "outlets": 5,
-    "origins": 1,
-    "independentCount": 3,
-    "provenance": true,
-    "unverifiedFigures": [
-     "deaths"
-    ],
-    "contestChecked": true,
-    "label": "Reported incident · figures not corroborated"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2027-01-01T23:44:45Z",
-   "updated": "2027-01-02T05:24:08Z",
-   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQdmE3anJIeE44UDdrUklfcDZfM2dtczhSeE1abVc5SVpxMklNazl4aElnV2Z0ZXcwZ0JGYktLSDJXVEpWV1RBZlEtMGN1TGZBVkt6WFBOb1JrdUpnNEE3TEU3Y1NNQWVTSXJUV2otWFFCeFZRelkyWHdjeXY1aXJleFdQTzNsNC1sVkk1NzA1UHFsT0l5bTloU2NvOWw3akpHSzB1aDZBNEl3MzVCZXh6NHJZdkZtdVpLVTVwMmRrR0ZTcG1Z?oc=5"
-  },
-  {
-   "key": "34f080a72f",
-   "eventId": "b0b6bc0672",
-   "title": "Dubai: 1 Indian national dead, 2 injured by debris caused by Iran's attack",
-   "theatre": "gulf",
-   "tag": "Conflict",
-   "countries": [
-    "AE",
-    "IN",
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News",
-     "Gulf Business"
-    ],
-    "outlets": 3,
-    "origins": 0,
-    "independentCount": 2,
-    "provenance": true,
-    "unverifiedFigures": [
-     "deaths"
-    ],
-    "contestChecked": true,
-    "label": "Reported incident · figures not corroborated"
-   },
-   "phase": "developing",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2027-01-02T05:02:54Z",
-   "updated": "2027-01-02T05:22:06Z",
-   "url": "https://gulfnews.com/uae/1-dead-2-hurt-by-debris-caused-by-irans-attack-1.500803068"
-  },
-  {
    "key": "1704c5cb4f",
    "eventId": "1704c5cb4f",
    "title": "Iran calls for emergency UN Security Council meeting over US-Israeli strikes",
@@ -313,6 +516,38 @@
    "first": "2027-01-02T05:19:52Z",
    "updated": "2027-01-02T05:19:52Z",
    "url": "https://www.bloomberg.com/news/audio/2027-01-02/new-wave-of-attacks-on-iran-iranian-leadership-targeted-more"
+  },
+  {
+   "key": "51e9c53981",
+   "eventId": "51e9c53981",
+   "title": "IRGC pounds US, Zionist bases launching attacks on Iran",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "State media only",
+    "contestChecked": true,
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2027-01-02T05:17:21Z",
+   "updated": "2027-01-02T05:17:21Z",
+   "url": "https://en.irna.ir/news/86365732/IRGC-pounds-US-Zionist-bases-launching-attacks-on-Iran"
   },
   {
    "key": "8b8df62e06",
@@ -385,41 +620,38 @@
    "url": "https://gulfnews.com/world/mena/us-israeli-strikes-hit-shiraz-university-research-centre-iranian-media-1.500803072"
   },
   {
-   "key": "b442fb5368",
-   "eventId": "22384970f5",
-   "title": "US confirms it dropped ‘Mother of All Bombs’ on Iran for first time in war",
+   "key": "bf339ab68a",
+   "eventId": "bf339ab68a",
+   "title": "Bahrain says it intercepted Iranian aerial attack | Gulf Times",
    "theatre": "iran",
    "tag": "Conflict",
    "countries": [
-    "IR",
-    "US",
-    "AE",
-    "IL"
+    "BH",
+    "IR"
    ],
    "severity": 4,
    "evidence": {
-    "status": "attributed",
-    "newsrooms": 10,
+    "status": "reported",
+    "newsrooms": 1,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Bloomberg",
-     "France 24"
+     "Gulf Times"
     ],
-    "outlets": 11,
-    "origins": 1,
-    "speaker": "US",
-    "independentCount": 10,
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "Bahrain",
+    "independentCount": 1,
     "provenance": true,
     "contestChecked": true,
-    "label": "Attributed to US, not independently confirmed"
+    "label": "One eligible newsroom"
    },
-   "phase": "sustained",
+   "phase": "breaking",
    "reason": "severity",
    "label": "",
-   "first": "2027-01-01T23:52:03Z",
-   "updated": "2027-01-02T05:15:45Z",
-   "url": "https://www.jpost.com/middle-east/article-920077"
+   "first": "2027-01-02T05:14:00Z",
+   "updated": "2027-01-02T05:14:00Z",
+   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNNzdWMms5LXJpQ1BjSGt3ZXFqY0Zxb0RIMmpGSzJhdzZ4cTUzdHdRSU9tT0N1WG5CWGEtdUhfMlVrRHBjSjc5c2VQOHRJNlNyOEc1eGhPS3k2a00wY1RRbEhHOUlnaFZpd1JNUlpCendxQVZfLWZpS2Z6RklsOXRqdzhMbkxIRWFITTdjaDJETHMwTW1lY2c4aWM2WHJBQUnSAaQBQVVfeXFMTUM5ZTNibWlZeGhnN1dhcTZJUGRJaW9HeEZzRGRIZzBUTDI4bUV4SzUtaUdGN2xGbFF0RVpyOUdFeDUtMjBkb1l3enRjLTg2NXdrM0pfOWctdUJIWUg3V1VielhJSXRaT25FclZXSWNTZUVCV3dyVllSR1o4TDlhZXZIMjFrTE1rTnBVZmNka3NNMG5XMzRWS0pSVTZ6YmhIOVhmcE0?oc=5"
   },
   {
    "key": "009c8f5549",
@@ -523,70 +755,6 @@
    "url": "https://bsky.app/profile/spectatorindexen.bsky.social/post/3n63x2yn57l25"
   },
   {
-   "key": "88f3f03435",
-   "eventId": "88f3f03435",
-   "title": "Qatar Armed Forces Continue Countering Aerial Attacks Targeting Country",
-   "theatre": "gulf",
-   "tag": "Conflict",
-   "countries": [
-    "QA"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Arab Times"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "severity",
-   "label": "",
-   "first": "2027-01-02T05:08:00Z",
-   "updated": "2027-01-02T05:08:00Z",
-   "url": "https://www.arabtimesonline.com/news/qatar-armed-forces-continue-countering-aerial-attacks-targeting-country/"
-  },
-  {
-   "key": "8c6b36ab10",
-   "eventId": "8c6b36ab10",
-   "title": "Iran threatens all oil ports in the Gulf: 'Whoever allows docking will be a legitimate target'",
-   "theatre": "iran",
-   "tag": "Shipping",
-   "countries": [
-    "IR"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Ynetnews"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2027-01-02T05:07:03Z",
-   "updated": "2027-01-02T05:07:03Z",
-   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9UQ0s2aEVaYy1YSDcwZ2JYWmhWRG0tUUJoQ204aEF1ZFV2eFBGQXpVSGlyU2E3QlFWUHdhOWtVMkhldUg3OGtsT2dpanhBWmlaV2JpLQ?oc=5"
-  },
-  {
    "key": "69065e7d4b",
    "eventId": "69065e7d4b",
    "title": "Israeli air force is carrying out a new wave of strikes on Iran",
@@ -653,72 +821,6 @@
    "first": "2027-01-02T03:12:51Z",
    "updated": "2027-01-02T05:03:00Z",
    "url": "https://www.arabtimesonline.com/news/iran-says-fordow-nuclear-facility-hit-in-us-israeli-strikes/"
-  },
-  {
-   "key": "d432fd4766",
-   "eventId": "d432fd4766",
-   "title": "IDF: We Have Begun Wave of Strikes Against Iran's Ballistic Missile Array and Defense Systems",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "IR"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Ynetnews"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "IDF",
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2027-01-02T05:02:36Z",
-   "updated": "2027-01-02T05:02:36Z",
-   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5fd2thMHR6UVhnRnlHUk5nS213UVVQcVVZWk5YdjN1b0J3dVBQNGt6S3ZfVzhqZjdEQks5akY3SHR1XzNTMXI5bmhkLXQ4d3dqM0FaSA?oc=5"
-  },
-  {
-   "key": "e87046e792",
-   "eventId": "e87046e792",
-   "title": "Loud blast in Bahrain amid Iranian attack",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "BH",
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "No independent reporting",
-    "contestChecked": true,
-    "label": "Unverified claim · No independent reporting"
-   },
-   "phase": "breaking",
-   "reason": "severity",
-   "label": "",
-   "first": "2027-01-02T05:00:00Z",
-   "updated": "2027-01-02T05:00:00Z",
-   "url": "https://bsky.app/profile/spectatorindexen.bsky.social/post/3n63wkplzkj2o"
   },
   {
    "key": "c345bec324",
@@ -788,42 +890,6 @@
    "first": "2027-01-02T04:57:29Z",
    "updated": "2027-01-02T04:57:29Z",
    "url": "https://www.thenationalnews.com/business/energy/2027/01/02/oil-prices-expected-to-surge-further-after-latest-strikes-on-iran/"
-  },
-  {
-   "key": "3f57b3eac6",
-   "eventId": "ad623d79d9",
-   "title": "Iran’s deputy secretary of the Supreme National Security Council, Ali Bagheri Kani, killed in US-Israeli attacks: report",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "IL",
-    "US",
-    "GB"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 3,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News",
-     "Arab Times"
-    ],
-    "outlets": 4,
-    "origins": 0,
-    "independentCount": 3,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 3 newsrooms"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2027-01-02T03:41:00Z",
-   "updated": "2027-01-02T04:43:06Z",
-   "url": "https://gulfnews.com/world/mena/irans-deputy-secretary-of-the-supreme-national-security-council-ali-bagheri-kani-killed-in-us-israeli-attacks-1.500803049"
   },
   {
    "key": "c19737a714",
@@ -961,70 +1027,6 @@
    "first": "2027-01-02T04:26:58Z",
    "updated": "2027-01-02T04:26:58Z",
    "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPaGpXZmlheEV0VWFmZjBKR25fSTAxYTlmRmVpZFZnX3VxN1pQUTRMWjMzcV90ckRnZnY2djNjM1AzVG5uTVNOdVpoUVpUekpWT0dZdXd5UC05VHN6SFVWN2s4OG9TRjcxaU11UzFXNzduaVVQT1ZaTlNCdUlybVZCZHctbmcwWjc2LUJXX0dsR2ZLaWxnbHNDcnBwUHYzeGc2YmFtRERtcmRJUERUMlE?oc=5"
-  },
-  {
-   "key": "28a6c933c1",
-   "eventId": "28a6c933c1",
-   "title": "Red Cross: 27 of 31 Iranian provinces struck so far",
-   "theatre": "iran",
-   "tag": "Other",
-   "countries": [
-    "IR"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Ynetnews"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2027-01-02T04:17:49Z",
-   "updated": "2027-01-02T04:17:49Z",
-   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE81bmVJYkhNY3FsNjA3bkRyaWY5RVVWMG9kcm5vb3BfYW85Y1RDWDdncDRsdkh6NXdVRkZPZTh3YlM1dHphM2tkU3czM3hzaGpYdnEzbg?oc=5"
-  },
-  {
-   "key": "eb2a0486a5",
-   "eventId": "eb2a0486a5",
-   "title": "Former Iranian foreign minister reportedly killed as Tehran vows devastating retaliation",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Ynetnews"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2027-01-02T04:14:18Z",
-   "updated": "2027-01-02T04:14:18Z",
-   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBJQ2QzWUZpRXgxMkJWQUNiOThLdXNiUXRtUnhHUVNaTVlfSnlXeE5HUXBpYmdKS1RQUEY5WlQ2VkdtQXNZLUdVUURhOEdwTWNMWUthY2tR?oc=5"
   }
  ]
 }
