@@ -25,6 +25,26 @@ try {
  assert.match(await page.locator("#detail").innerText(),/aviation/);
  assert.equal(await page.locator("#detail img").count(),0);
  assert.match(await page.locator("h2").innerText(),/watch/);
+ assert.match(await page.locator("#detail").innerText(),/Preparation evidence unavailable/);
+ const report={action:"staff withdrawal",source:"Desk",url:"https://example.org/one",title:"Report",seen:now};
+ const prep={state:"convergence",sensitiveTo:["Desk"],evidence:[report,{...report,action:"strike discussion",url:"javascript:alert(1)",title:"<img src=x>"}]};
+ for(const row of Object.values(data.theatres))row.preparations=prep;
+ await page.evaluate(()=>window.refresh());
+ assert.equal(await page.locator("#matrix td").filter({hasText:"Action + discussion"}).count(),11);
+ assert.match(await page.locator("#detail").innerText(),/discussion does not confirm/);
+ assert.equal(await page.locator("#detail img").count(),0);
+ assert.equal(await page.locator("#detail a").count(),1);
+ assert.match(await page.locator("#detail").innerText(),/weakens this reading: Desk/);
+ for(const b of await page.locator("#matrix button").all()){
+   await b.click();
+   assert.match(await page.locator("#detail").innerText(),/Preparations · past 12 hours/);
+ }
+ prep.state="corroborated";
+ await page.evaluate(()=>window.refresh());
+ assert.match(await page.locator("#detail").innerText(),/Two distinct attributed origins/);
+ prep.evidence=[];
+ await page.evaluate(()=>window.refresh());
+ assert.match(await page.locator("#detail").innerText(),/Preparation evidence unavailable/);
  extra.forWarning="old";
  await page.evaluate(()=>window.refresh());
  assert.match(await page.locator("#detail").innerText(),/context unavailable/);
