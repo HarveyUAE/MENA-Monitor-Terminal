@@ -11,7 +11,8 @@ import sys
 from datetime import timedelta, timezone
 from pathlib import Path
 
-from ai_drafts import iso, load_json, now_utc, parse_time, write_json
+from ai_drafts import iso, load_json, now_utc, parse_time
+from atomic_io import write_json
 from claims import main_clause
 from digest_quality import independent_sources, retrospective_feature
 from fetch_feeds import contested_urls, held_news_urls, independent_report, moderation_url, news_url_allowed, sports_feature
