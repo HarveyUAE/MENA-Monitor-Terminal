@@ -1,5 +1,5 @@
 {
-  "checked": "2027-01-02T03:45:37+00:00",
+  "checked": "2027-01-02T04:45:37+00:00",
   "ok": true,
   "capacityComparison": {
     "through": "2027-01-01",
@@ -35,12 +35,12 @@
     "through": "2027-01-01",
     "prior": 164,
     "current": 151,
-    "checked": "2027-01-02T03:45:37+00:00",
+    "checked": "2027-01-02T04:45:37+00:00",
     "day": {
       "total": 19,
       "inbound": 5,
       "outbound": 14,
-      "to": "2027-01-02T03:31:16+00:00"
+      "to": "2027-01-02T04:31:24+00:00"
     }
   },
   "oilOut": {
@@ -242,8 +242,8 @@
   ],
   "strategy": {
     "version": 1,
-    "updated": "2027-01-02T03:31:17Z",
-    "built": "2027-01-02T03:45:39.059902+00:00",
+    "updated": "2027-01-02T04:31:21Z",
+    "built": "2027-01-02T04:45:39.438287+00:00",
     "fresh": true,
     "partial": true,
     "profiles": {
@@ -255,7 +255,7 @@
             "question": "Can alternative routes absorb lost exports?",
             "watch": "Check Fujairah loadings separately from Hormuz.",
             "incoming": true,
-            "leads": 2
+            "leads": 1
           },
           {
             "to": "redsea",
@@ -328,7 +328,7 @@
             "name": "Pressure leads to talks",
             "idea": "Economic strain could encourage concessions.",
             "test": "Look for implemented commitments. Talks alone are insufficient.",
-            "leads": 7
+            "leads": 9
           },
           {
             "name": "Pressure hardens resistance",
@@ -340,7 +340,7 @@
             "name": "Prolonged attrition",
             "idea": "Both sides could absorb costs while keeping channels open.",
             "test": "Track persistent restrictions alongside diplomacy. A durable agreement would challenge this.",
-            "leads": 2
+            "leads": 1
           }
         ],
         "links": [
