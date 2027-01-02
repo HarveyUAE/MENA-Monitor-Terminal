@@ -1,10 +1,10 @@
 {
- "generated": "2027-01-02T01:17:02Z",
+ "generated": "2027-01-02T01:31:15Z",
  "alerts": [
   {
    "key": "22384970f5",
    "eventId": "22384970f5",
-   "title": "US report: America used 'Mother of All Bombs' in strikes on Iran",
+   "title": "US drops ‘Mother of All Bombs’ on Iran for first time in war, US official tells CNN",
    "theatre": "iran",
    "tag": "Conflict",
    "countries": [
@@ -13,72 +13,74 @@
    ],
    "severity": 3,
    "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Ynetnews"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2027-01-02T01:08:18Z",
-   "updated": "2027-01-02T01:08:18Z",
-   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9OcnFpNG1fNlNsMHhYSXU0elV6cDdBREsyVXROZHZmSWxUNWxZdGNFSVZJczZOZHBCaXA3N202WjlDNU5od2hWcFpOamx6OWRRSkZkTA?oc=5"
-  },
-  {
-   "key": "3cc92dd405",
-   "eventId": "3cc92dd405",
-   "title": "UAE issues missile threat alert, gives all-clear minutes later as US and Israel strike Iran",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "AE",
-    "IL",
-    "IR",
-    "US"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "confirmed",
+    "status": "attributed",
     "newsrooms": 2,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Gulf Business",
-     "Khaleej Times"
+     "The Jerusalem Post",
+     "Ynetnews"
     ],
     "outlets": 2,
     "origins": 0,
+    "speaker": "US official",
     "independentCount": 2,
     "provenance": true,
     "contestChecked": true,
-    "label": "Corroborated by 2 newsrooms"
+    "label": "Attributed to US official, not independently confirmed"
    },
    "phase": "developing",
    "reason": "developing",
    "label": "",
-   "first": "2027-01-02T00:51:47Z",
-   "updated": "2027-01-02T01:06:39Z",
-   "url": "https://gulfbusiness.com/en/2027/uae/uae-issues-missile-threat-alert-gives-all-clear-minutes-later-as-us-and-israel-strike-iran/"
+   "first": "2027-01-02T01:08:18Z",
+   "updated": "2027-01-02T01:29:04Z",
+   "url": "https://www.jpost.com/middle-east/article-920077"
   },
   {
-   "key": "d137ac2b5e",
-   "eventId": "d137ac2b5e",
-   "title": "Iran's Revolutionary Guard announces strikes on US and Israeli targets",
+   "key": "67013771d2",
+   "eventId": "67013771d2",
+   "title": "Fox News reports that hundreds of US and Israel military planes are involved in the attack on Iran.",
    "theatre": "iran",
    "tag": "Conflict",
    "countries": [
     "IL",
     "IR",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "Fox News",
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "No independent reporting",
+    "contestChecked": true,
+    "label": "Unverified claim · No independent reporting"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2027-01-02T01:24:00Z",
+   "updated": "2027-01-02T01:24:00Z",
+   "url": "https://bsky.app/profile/spectatorindexen.bsky.social/post/3n63kisaagn2f"
+  },
+  {
+   "key": "9c5e3fde03",
+   "eventId": "9c5e3fde03",
+   "title": "Airstrike hits PMF checkpoints in Iraq",
+   "theatre": "iraq",
+   "tag": "Conflict",
+   "countries": [
+    "IQ",
+    "IL",
+    "IR",
+    "SY",
     "US"
    ],
    "severity": 3,
@@ -90,19 +92,124 @@
     "confirmers": [
      "Shafaq News"
     ],
-    "outlets": 1,
+    "outlets": 2,
     "origins": 0,
     "independentCount": 1,
     "provenance": true,
     "contestChecked": true,
     "label": "One eligible newsroom"
    },
-   "phase": "breaking",
-   "reason": "breaking",
+   "phase": "developing",
+   "reason": "developing",
    "label": "",
-   "first": "2027-01-02T01:06:07Z",
-   "updated": "2027-01-02T01:06:07Z",
-   "url": "https://shafaq.com/en/Middle-East/Iran-s-Revolutionary-Guard-announces-strikes-on-US-and-Israeli-targets"
+   "first": "2027-01-01T23:44:45Z",
+   "updated": "2027-01-02T01:18:48Z",
+   "url": "https://shafaq.com/en/Security/Airstrike-hits-PMF-checkpoints-in-Iraq"
+  },
+  {
+   "key": "e4fe4efd09",
+   "eventId": "e4fe4efd09",
+   "title": "Democrats Say They’ll Try to Curb Trump’s Escalation in Iran",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Bloomberg",
+     "Ynetnews"
+    ],
+    "outlets": 3,
+    "origins": 0,
+    "speaker": "Democrats",
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to Democrats, not independently confirmed"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2027-01-02T00:38:57Z",
+   "updated": "2027-01-02T01:17:50Z",
+   "url": "https://www.bloomberg.com/news/articles/2027-01-02/democrats-says-they-will-try-to-curb-trump-s-escalation-in-iran"
+  },
+  {
+   "key": "226d05c265",
+   "eventId": "226d05c265",
+   "title": "3 Popular Mobilization Forces bases, place of worship targeted in attacks across Iraq",
+   "theatre": "iraq",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "IQ",
+    "IR",
+    "US"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "State media only",
+    "contestChecked": true,
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2027-01-02T01:13:37Z",
+   "updated": "2027-01-02T01:13:37Z",
+   "url": "https://www.aa.com.tr/en/middle-east/3-popular-mobilization-forces-bases-place-of-worship-targeted-in-attacks-across-iraq/4178756"
+  },
+  {
+   "key": "5592e346c0",
+   "eventId": "5592e346c0",
+   "title": "UAE intercepts missiles, issues emergency alerts",
+   "theatre": "gulf",
+   "tag": "Conflict",
+   "countries": [
+    "AE",
+    "IL",
+    "IR",
+    "US"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News",
+     "Khaleej Times"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 2 newsrooms"
+   },
+   "phase": "developing",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2027-01-02T00:32:42Z",
+   "updated": "2027-01-02T01:06:39Z",
+   "url": "https://gulfnews.com/uae/uae-intercepts-missiles-issues-emergency-alerts-1.500802913"
   },
   {
    "key": "a9a29ebb77",
@@ -135,6 +242,41 @@
    "first": "2027-01-02T01:05:56Z",
    "updated": "2027-01-02T01:05:56Z",
    "url": "https://www.ukmto.org/recent-incidents?incident=b683e241-7df9-48dc-8d10-22d5a88b2b05"
+  },
+  {
+   "key": "c05c9b5871",
+   "eventId": "c05c9b5871",
+   "title": "Eisenkot says Iran strikes target nuclear capacity, seek long-term change",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "IR"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Arab News",
+     "Ynetnews"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "speaker": "Eisenkot",
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to Eisenkot, not independently confirmed"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2027-01-02T00:29:14Z",
+   "updated": "2027-01-02T01:01:15Z",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxONkxQdzlJQ2hTZ2JrbXR5YU0wYnh3MU9xUUc2RHU3MDN5ZTRWVjV6STBsdXQxNVRhRHRLUnRCMVZOM1JtcUUyeW55eU12aElSY3JxaG9pbUE1RmltWjFudzBoNUpDNWpWbHVrWDhqdWNJWmJ3LVdDWXB4dkNXeWRBQ2pMQUdwQzlMVVFpVm94VXFRNHgxUmkwcHh0aEFHVk03d1pqNHZtVE9VMi1oSnNZOWREZE9pNGUz?oc=5"
   },
   {
    "key": "2eacc8f825",
@@ -205,39 +347,6 @@
    "url": "https://www.aa.com.tr/en/world/uk-advises-against-all-but-essential-travel-to-israel-foreign-office-/4178627"
   },
   {
-   "key": "d08e139437",
-   "eventId": "d08e139437",
-   "title": "Democrats threaten to end Trump's Iran war 'as early as next week'",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Ynetnews"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2027-01-02T00:55:27Z",
-   "updated": "2027-01-02T00:55:27Z",
-   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE02MEQ2UlNCSlhzcVJqME9vS2FvaGpnaDBtdjlIRUxOOWZuVkltb3VtcWxoVHVBX2Y3T0JSOE5EWkhnY25NNHoxblhka0FBMl9kV0U2VEd3?oc=5"
-  },
-  {
    "key": "c835d18072",
    "eventId": "c835d18072",
    "title": "Two-year-old child killed, four others critically injured in US-Israel strikes, report says",
@@ -300,40 +409,6 @@
    "first": "2027-01-02T00:15:24Z",
    "updated": "2027-01-02T00:41:14Z",
    "url": "https://gulfnews.com/world/mena/iran-experiencing-near-total-internet-blackout-netblocks-monitor-1.500802905"
-  },
-  {
-   "key": "f6234a1c50",
-   "eventId": "f6234a1c50",
-   "title": "Democrats Say They Will Try to Curb Trump’s Escalation in Iran",
-   "theatre": "iran",
-   "tag": "Politics",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Bloomberg"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "Democrats",
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2027-01-02T00:38:57Z",
-   "updated": "2027-01-02T00:38:57Z",
-   "url": "https://www.bloomberg.com/news/articles/2027-01-02/democrats-says-they-will-try-to-curb-trump-s-escalation-in-iran"
   },
   {
    "key": "52907247c8",
@@ -400,39 +475,6 @@
    "url": "https://www.middleeasteye.net/live-blog/live-blog-update/explosions-heard-tel-aviv-eisenkot-claims-strikes-yield-long-term-gains"
   },
   {
-   "key": "5f3a53f364",
-   "eventId": "5f3a53f364",
-   "title": "UAE intercepts missiles, issues emergency alerts",
-   "theatre": "gulf",
-   "tag": "Conflict",
-   "countries": [
-    "AE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News",
-     "Khaleej Times"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 2 newsrooms"
-   },
-   "phase": "developing",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2027-01-02T00:32:42Z",
-   "updated": "2027-01-02T00:33:46Z",
-   "url": "https://gulfnews.com/uae/uae-intercepts-missiles-issues-emergency-alerts-1.500802913"
-  },
-  {
    "key": "d9ace2adb8",
    "eventId": "d9ace2adb8",
    "title": "UAE lifts missile alert: 'Situation is currently safe'",
@@ -463,6 +505,40 @@
    "first": "2027-01-02T00:32:42Z",
    "updated": "2027-01-02T00:32:42Z",
    "url": "https://gulfnews.com/uae/uae-lifts-missile-alert-situation-is-currently-safe-1.500802913"
+  },
+  {
+   "key": "d7f364073d",
+   "eventId": "d7f364073d",
+   "title": "Democrats denounce latest US attack on Iran: ‘a pathetic exercise in political distraction’",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "IR",
+    "US"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Guardian"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2027-01-02T00:30:16Z",
+   "updated": "2027-01-02T00:30:16Z",
+   "url": "https://www.theguardian.com/world/2027/jan/01/iran-attack-democrats-reaction"
   },
   {
    "key": "3fef920839",
@@ -532,42 +608,6 @@
    "url": "https://www.kurdistan24.net/en/story/964331/centcom-reports-redirecting-323-vessels-in-iran-blockade"
   },
   {
-   "key": "9c5e3fde03",
-   "eventId": "9c5e3fde03",
-   "title": "Airstrike hits PMF checkpoints in Iraq",
-   "theatre": "iraq",
-   "tag": "Conflict",
-   "countries": [
-    "IQ",
-    "IL",
-    "IR",
-    "SY",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Shafaq News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2027-01-01T23:44:45Z",
-   "updated": "2027-01-02T00:09:04Z",
-   "url": "https://shafaq.com/en/Security/Airstrike-hits-PMF-checkpoints-in-Iraq"
-  },
-  {
    "key": "8534b18e39",
    "eventId": "8534b18e39",
    "title": "Syria suspends Damascus flights for 24 hours",
@@ -633,71 +673,6 @@
    "first": "2027-01-01T23:57:00Z",
    "updated": "2027-01-01T23:57:00Z",
    "url": "https://bsky.app/profile/spectatorindexen.bsky.social/post/3n63fn5itjv2e"
-  },
-  {
-   "key": "71ee3a84ed",
-   "eventId": "71ee3a84ed",
-   "title": "Israeli Home Front Command designates the entire country a red zone, amid anticipation of Iranian attacks.",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "IR"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "No independent reporting",
-    "contestChecked": true,
-    "label": "Unverified claim · No independent reporting"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2027-01-01T23:53:00Z",
-   "updated": "2027-01-01T23:53:00Z",
-   "url": "https://bsky.app/profile/spectatorindexen.bsky.social/post/3n63ffpefjk2i"
-  },
-  {
-   "key": "d66a4b5478",
-   "eventId": "d66a4b5478",
-   "title": "Flights divert out of Iranian airspace as US and Israel conduct massive wave of airstrikes",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "IR",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "No independent reporting",
-    "contestChecked": true,
-    "label": "Unverified claim · No independent reporting"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2027-01-01T23:51:00Z",
-   "updated": "2027-01-01T23:51:00Z",
-   "url": "https://bsky.app/profile/spectatorindexen.bsky.social/post/3n63fd7dzzn22"
   },
   {
    "key": "a9c74558c5",
@@ -870,39 +845,6 @@
    "url": "https://www.jpost.com/middle-east/iran-news/article-920069"
   },
   {
-   "key": "da49ceb33f",
-   "eventId": "da49ceb33f",
-   "title": "Iraq's embassy on alert as strikes hit Iran",
-   "theatre": "iraq",
-   "tag": "Politics",
-   "countries": [
-    "IQ",
-    "IR"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Shafaq News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2027-01-01T23:24:18Z",
-   "updated": "2027-01-01T23:24:18Z",
-   "url": "https://shafaq.com/en/Security/Iraq-s-embassy-on-alert-as-strikes-hit-Iran"
-  },
-  {
    "key": "2e7a6aece7",
    "eventId": "c46e5f6761",
    "title": "Saudi-led coalition says Yemen's Houthis have begun laying naval mines in southern Red Sea",
@@ -1009,8 +951,8 @@
      {
       "deaths": 18,
       "by": [
-       "The New York Times",
        "France 24",
+       "The New York Times",
        "Khaleej Times"
       ],
       "more": 2
@@ -1031,6 +973,76 @@
    "first": "2027-01-01T08:38:00Z",
    "updated": "2027-01-01T22:20:53Z",
    "url": "https://www.theguardian.com/world/2027/jan/01/israel-gaza-strikes-west-bank"
+  },
+  {
+   "key": "45a404da4f",
+   "eventId": "7ddcd23944",
+   "title": "Tanker reports explosion off Oman as UK issues maritime warning near Strait of Hormuz",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "GB",
+    "OM",
+    "IQ"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 4,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News",
+     "Shafaq News"
+    ],
+    "outlets": 5,
+    "origins": 0,
+    "speaker": "the tanker",
+    "independentCount": 4,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to the tanker, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2027-01-01T03:25:18Z",
+   "updated": "2027-01-01T19:57:14Z",
+   "url": "https://gulfnews.com/world/gulf/oman/tanker-reports-explosion-off-oman-as-uk-issues-maritime-warning-near-strait-of-hormuz-1.500802186"
+  },
+  {
+   "key": "bd3057525f",
+   "eventId": "bd3057525f",
+   "title": "Saudi air defenses intercept Houthi cruise missile and drones launched toward Riyadh and western regions",
+   "theatre": "gulf",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Saudi Gazette",
+     "Jordan News"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Reported by 2 newsrooms · unconfirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-31T22:00:19Z",
+   "updated": "2027-01-01T16:00:00Z",
+   "url": "https://saudigazette.com.sa/article/667367/saudi-arabia/saudi-air-defenses-intercept-houthi-cruise-missile-and-drones-launched-toward-riyadh-and-western-regions"
   }
  ]
 }
