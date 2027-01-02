@@ -262,7 +262,8 @@ def detect(items, events, previous, now, holds=frozenset(), campaign=CAMPAIGNS[0
 
     was = was or {}
     # Reports age out of the feed, so what was counted before is kept.
-    strike_days = sorted(set(was.get("strikeDays") or []) | {iso(w)[:10] for w, _ in counted})
+    # By the Gulf's date: one night of strikes is one day there, and two in UTC.
+    strike_days = sorted(set(was.get("strikeDays") or []) | {w.astimezone(GULF_TIME).date().isoformat() for w, _ in counted})
     who = set(was.get("attackers") or []).union(*(attackers[r["url"]] for _, r in counted))
     voices = {}
     for when, row in usable:
