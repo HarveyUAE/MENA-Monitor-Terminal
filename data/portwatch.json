@@ -1,5 +1,5 @@
 {
-  "checked": "2027-01-02T10:45:38+00:00",
+  "checked": "2027-01-02T11:45:36+00:00",
   "ok": true,
   "capacityComparison": {
     "through": "2027-01-01",
@@ -35,12 +35,12 @@
     "through": "2027-01-01",
     "prior": 164,
     "current": 156,
-    "checked": "2027-01-02T10:45:38+00:00",
+    "checked": "2027-01-02T11:45:36+00:00",
     "day": {
       "total": 27,
       "inbound": 7,
       "outbound": 20,
-      "to": "2027-01-02T10:31:16+00:00"
+      "to": "2027-01-02T11:31:23+00:00"
     }
   },
   "oilOut": {
@@ -242,8 +242,8 @@
   ],
   "strategy": {
     "version": 1,
-    "updated": "2027-01-02T10:31:19Z",
-    "built": "2027-01-02T10:45:43.187432+00:00",
+    "updated": "2027-01-02T11:31:03Z",
+    "built": "2027-01-02T11:45:40.222652+00:00",
     "fresh": true,
     "partial": true,
     "profiles": {
@@ -273,13 +273,13 @@
             "name": "Fleet disruption",
             "idea": "Persistent repair delays could restrict lift even as traffic recovers.",
             "test": "Check downtime and loaded volumes. A rapid return to service weakens this case.",
-            "leads": 4
+            "leads": 3
           },
           {
             "name": "Different vessel mix",
             "idea": "More small product carriers could explain the same gap.",
             "test": "Compare vessel classes. Falling capacity within each class would challenge this.",
-            "leads": 1
+            "leads": 0
           },
           {
             "name": "Tracking gaps",
@@ -294,7 +294,7 @@
             "question": "Could a breakdown in talks affect transit?",
             "watch": "Compare dated policy changes with departures.",
             "incoming": true,
-            "leads": 5
+            "leads": 4
           },
           {
             "to": "gulf",
@@ -308,7 +308,7 @@
             "question": "Could delays at Basra affect Gulf shipments?",
             "watch": "Check loading delays before inferring a transit problem.",
             "incoming": true,
-            "leads": 0
+            "leads": 1
           }
         ],
         "posts": [
@@ -334,7 +334,7 @@
             "name": "Pressure hardens resistance",
             "idea": "Economic costs could reinforce opposition to a deal.",
             "test": "Look for rejected offers. Verified implementation would weaken this view.",
-            "leads": 2
+            "leads": 3
           },
           {
             "name": "Prolonged attrition",
@@ -349,7 +349,7 @@
             "question": "Could a breakdown in talks affect transit?",
             "watch": "Compare dated policy changes with departures.",
             "incoming": false,
-            "leads": 9
+            "leads": 10
           }
         ],
         "posts": [
@@ -384,7 +384,7 @@
             "question": "Could water diplomacy affect regional backing?",
             "watch": "Look for changes in documented agreements.",
             "incoming": false,
-            "leads": 4
+            "leads": 3
           }
         ],
         "posts": []
@@ -415,13 +415,13 @@
             "name": "Regional competition",
             "idea": "Nile disputes and port access may shape external involvement.",
             "test": "Look for documented shifts in support after regional agreements. Timing alone is weak evidence.",
-            "leads": 4
+            "leads": 3
           },
           {
             "name": "Domestic dynamics",
             "idea": "Local alliances and resources could explain changes in fighting.",
             "test": "Compare changes in territorial control with local deals and external support.",
-            "leads": 1
+            "leads": 0
           }
         ],
         "links": [
