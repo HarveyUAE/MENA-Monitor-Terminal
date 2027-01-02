@@ -1,86 +1,80 @@
 {
  "version": 1,
- "generatedAt": "2027-01-01T22:30:37Z",
- "expiresAt": "2027-01-02T01:30:37Z",
+ "generatedAt": "2027-01-02T00:31:40Z",
+ "expiresAt": "2027-01-02T03:31:40Z",
  "model": "openai/gpt-6-luna",
  "cards": {
   "watch": {
-   "headline": "Iran tensions rise, but US signals remain mixed",
+   "headline": "Reports of Iran strikes and missiles point to renewed escalation",
    "what": {
-    "text": "The New Arab reports the UK withdrew diplomatic staff from Iran amid fears of renewed US-Israeli strikes; Bloomberg reports Trump said nothing was imminent.",
+    "text": "On 2 January, Ahram Online reported Iranian missiles fired at Israel after joint US-Israeli strikes on Tehran; The National reported a new bombing campaign.",
     "refs": [
      0,
      1
     ]
    },
    "why": {
-    "text": "If the withdrawal and strike fears persist despite Trump’s reassurance, regional governments could face greater pressure to clarify their posture and keep crisis channels open.",
+    "text": "If the reported exchanges continue, pressure for further military responses could widen regional security risks.",
     "refs": [
      0,
      1
     ]
    },
    "watch": {
-    "text": "Any further UK embassy-staff notice or US statement on Iran would test whether concern is sustained or the withdrawal remains a precaution.",
+    "text": "Further Iranian missile activity or another Israeli statement on the campaign’s aims would test whether escalation is continuing.",
     "refs": [
      0,
-     1
+     2
     ]
    }
   },
   "markets": {
-   "headline": "Tanker reports off Oman put Gulf of Oman shipping in focus",
+   "headline": "Libya’s oil receipts are a sovereign-finance indicator",
    "what": {
-    "text": "Arab News reports that UKMTO reported two tanker incidents off Oman’s Sohar.",
+    "text": "Arab News reported that Libya earned over $33 billion from oil sales, royalties and taxes in 2026.",
     "refs": [
      3
     ]
    },
    "why": {
-    "text": "If further notices confirm disruption near Sohar, operators could become more cautious about Gulf of Oman transits, adding friction to shipping activity.",
+    "text": "If renewed Iran fighting adds to energy-market uncertainty, scrutiny of Libya’s oil receipts and fiscal buffers could increase; the report does not establish a supply disruption.",
     "refs": [
-     3
+     3,
+     1
     ]
    },
    "watch": {
-    "text": "Further UKMTO incident notices or updates on the tanker reports would test whether the events are isolated or continuing.",
+    "text": "A further Libyan oil-revenue disclosure or budget decision, if reported, would show whether the receipts are reflected in public finances.",
     "refs": [
-     2,
-     4
+     3
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://www.newarab.com/news/uk-pulls-iran-embassy-staff-amid-fears-us-israeli-attack",
-   "title": "UK pulls Iran embassy staff amid fears of US-Israeli attack",
-   "publisher": "The New Arab",
-   "publishedAt": "2027-01-01T22:04:51Z"
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNdGFQaWlGUW9lOEk5NDhxOU51RDc0RThxX2NzbDBRSEFlUXJkZDBxd2FKSzlpaW1GVWNfc2h3enRfaUZKNWpJWkJoeEFBcWdQcjBjR01lUHFYRXpYVUR4VUQ0RjF2VGQxZUlwZUU1RHVDUTQyN0F6dnRCSVhubHZUQXBHcHRXSF94S1RVRXZGakxsenAtUmdmV0ticnJRUjY0ZmxxbFMzak5nMlN1ZkFNZVB3?oc=5",
+   "title": "Iran fires missiles at Israel after joint U.S.-Israeli strikes on Tehran - International - World",
+   "publisher": "Ahram Online (via Google News)",
+   "publishedAt": "2027-01-02T00:25:07Z"
   },
   {
-   "url": "https://www.bloomberg.com/news/audio/2027-01-01/trump-nothing-imminent-on-iran-uk-evacuates-diplomats-more",
-   "title": "Trump: Nothing Imminent on Iran, UK Evacuates Diplomats, More",
-   "publisher": "Bloomberg",
-   "publishedAt": "2027-01-01T22:01:52Z"
+   "url": "https://www.thenationalnews.com/news/mena/2027/01/02/iran-war-resumes-as-us-and-israel-launch-new-bombing-campaign/",
+   "title": "Iran war resumes as US and Israel launch new bombing campaign",
+   "publisher": "The National",
+   "publishedAt": "2027-01-02T00:23:23Z"
   },
   {
-   "url": "https://www.ukmto.org/recent-incidents?incident=a536892e-897b-4c81-b10c-9f8317a5f540",
-   "title": "UKMTO #2 · Attack · Strait of Hormuz",
-   "publisher": "UKMTO",
-   "publishedAt": "2027-01-01T19:44:09Z"
+   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1pNUcwNmVVVFc2UGZRQTRhM1AxUEwzSENEeC1lX3pvdlh5aWhHMUFXdmY1LVEyRi11d1d0Ni1PSDJ6VFFhRDZmU0pwMzg0S3UxQks3Uw?oc=5",
+   "title": "Eisenkot: Operation's goal - significant long-term damage to Iran's nuclear and military capabilities",
+   "publisher": "Ynetnews (via Google News)",
+   "publishedAt": "2027-01-02T00:21:08Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNUEtpNHhzTGkxVkNqMXVRS1J0ckRHQ0NpWk1zdmstNERZNmdNdl9ReDBKNjQ5TVRlc2lKUEdQZlE1VVl1US1FWFROeHltREdYUUgtMXFyODM2bWRyVUthdUQ1dFpzMGxmdDNDLVlhcHR6cnd6OUp2N2pmdlNtdUFBa1YzWnllbHVDNXV2emMzUUtpb1B0WENpbWwxdGF6Y2NHdnl3?oc=5",
-   "title": "Two tanker incidents reported off Oman’s Sohar, UKMTO says",
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNS3E1R2JnblBfOEdsLTB2cmNiQlplNDl4YTRSTERYc2lRVXE4elIxVnlweEVRLWpSemluZWwwOWFYQnZrQV9HcXR2LUN2bXJmQWNkamlzUmZ1Z21GdGVyWUhZMElsbkhTMkd4RFlfQ1cxVUhzNlBvTnoxdUJBMVJPMHl2RnQyV1FqZG9ZU1dsMHhUMTZvVF9RNEl1QndpbWtNdzVZb1JTTEM2TFI3dXlFdW0wRTF1dw?oc=5",
+   "title": "Libya earns over $33 billion from oil sales, royalties and taxes in 2026",
    "publisher": "Arab News (via Google News)",
-   "publishedAt": "2027-01-01T19:08:58Z"
-  },
-  {
-   "url": "https://www.ukmto.org/recent-incidents?incident=92689a29-f379-4da5-9095-285a7d1f984a",
-   "title": "UKMTO #1 · Suspicious Activity · Gulf of Oman",
-   "publisher": "UKMTO",
-   "publishedAt": "2027-01-01T18:32:14Z"
+   "publishedAt": "2027-01-01T22:01:13Z"
   }
  ]
 }
