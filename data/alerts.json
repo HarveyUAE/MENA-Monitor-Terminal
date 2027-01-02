@@ -1,6 +1,207 @@
 {
- "generated": "2027-01-02T07:47:10Z",
+ "generated": "2027-01-02T07:57:13Z",
  "alerts": [
+  {
+   "key": "4b01db20c5",
+   "eventId": "4b01db20c5",
+   "title": "Mosque damaged in airstrike in Iraq’s Karbala",
+   "theatre": "iraq",
+   "tag": "Conflict",
+   "countries": [
+    "IQ"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "IraqiNews"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2027-01-02T06:53:55Z",
+   "updated": "2027-01-02T07:53:00Z",
+   "url": "https://www.iraqinews.com/iraq-war/mosque-damaged-in-airstrike-in-iraqs-karbala/"
+  },
+  {
+   "key": "0d4527a253",
+   "eventId": "0d4527a253",
+   "title": "Israel says it is going to intensify strikes on Iran's missile capabilities",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "IR"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "Israel",
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "No independent reporting",
+    "contestChecked": true,
+    "label": "Unverified claim · No independent reporting"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2027-01-02T07:52:00Z",
+   "updated": "2027-01-02T07:52:00Z",
+   "url": "https://bsky.app/profile/spectatorindexen.bsky.social/post/3n64a7bngff2a"
+  },
+  {
+   "key": "d5948d962d",
+   "eventId": "d5948d962d",
+   "title": "Iraq closes its airspace amid regional military escalation",
+   "theatre": "iraq",
+   "tag": "Conflict",
+   "countries": [
+    "IQ",
+    "IL",
+    "US",
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 5,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "IraqiNews",
+     "Kurdistan24"
+    ],
+    "outlets": 6,
+    "origins": 0,
+    "independentCount": 5,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Reported by 5 newsrooms · unconfirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2027-01-02T01:18:48Z",
+   "updated": "2027-01-02T07:49:00Z",
+   "url": "https://www.iraqinews.com/iraq/iraq-closes-its-airspace-amid-regional-military-escalation/"
+  },
+  {
+   "key": "a923235230",
+   "eventId": "a923235230",
+   "title": "Iranian report: At least 8 killed in Mashhad strikes",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Ynetnews"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2027-01-02T07:47:54Z",
+   "updated": "2027-01-02T07:47:54Z",
+   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1lUVcyelpRaGdwYV9qMV82UTUtd2paWW1wT2t6TmhYaTl1LUxfdmpLbTVjVEtmOFZ6RTlVMjVDWGk3YXJrcnNaMzJ5NjhpLUp2emZQbQ?oc=5"
+  },
+  {
+   "key": "fb2b786029",
+   "eventId": "fb2b786029",
+   "title": "IRGC expands assassination plots against US officials, Trump family, White House claims",
+   "theatre": "iran",
+   "tag": "Politics",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Jerusalem Post",
+     "Ynetnews"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "speaker": "White House",
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Claim, not confirmed"
+   },
+   "phase": "developing",
+   "reason": "severity",
+   "label": "",
+   "first": "2027-01-02T06:19:03Z",
+   "updated": "2027-01-02T07:46:34Z",
+   "url": "https://www.jpost.com/middle-east/iran-news/article-920093"
+  },
+  {
+   "key": "34d8c27c23",
+   "eventId": "34d8c27c23",
+   "title": "Analysis-With strikes on Cuba and Iran Trump looks past risks to his legacy",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Reuters"
+    ],
+    "outlets": 2,
+    "origins": 1,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2027-01-02T07:15:44Z",
+   "updated": "2027-01-02T07:46:27Z",
+   "url": "https://www.al-monitor.com/originals/2027/01/analysis-strikes-cuba-and-iran-trump-looks-past-risks-his-legacy"
+  },
   {
    "key": "1938e79551",
    "eventId": "1938e79551",
@@ -34,80 +235,6 @@
    "first": "2027-01-02T07:41:22Z",
    "updated": "2027-01-02T07:41:22Z",
    "url": "https://www.kurdistan24.net/en/story/964453/israeli-broadcaster-claims-mojtaba-khamenei-has-been-killed"
-  },
-  {
-   "key": "60ce0a11a2",
-   "eventId": "22384970f5",
-   "title": "US confirms it dropped ‘Mother of All Bombs’ on Iran for first time in war",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "US",
-    "IL",
-    "AE",
-    "IN"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 13,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Bloomberg",
-     "France 24"
-    ],
-    "outlets": 14,
-    "origins": 2,
-    "speaker": "US",
-    "independentCount": 13,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to US, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2027-01-02T01:00:00Z",
-   "updated": "2027-01-02T07:41:02Z",
-   "url": "https://www.jpost.com/middle-east/article-920077"
-  },
-  {
-   "key": "36355ab039",
-   "eventId": "36355ab039",
-   "title": "Iraq closes its airspace amid regional military escalation",
-   "theatre": "iraq",
-   "tag": "Conflict",
-   "countries": [
-    "IQ",
-    "IL",
-    "US",
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 3,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "IraqiNews",
-     "Shafaq News"
-    ],
-    "outlets": 3,
-    "origins": 0,
-    "independentCount": 3,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Reported by 3 newsrooms · unconfirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2027-01-02T05:11:14Z",
-   "updated": "2027-01-02T07:36:26Z",
-   "url": "https://www.iraqinews.com/iraq/iraq-closes-its-airspace-amid-regional-military-escalation/"
   },
   {
    "key": "2b3d8b5abb",
@@ -194,19 +321,19 @@
    "severity": 3,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 2,
+    "newsrooms": 3,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Gulf News",
      "Saudi Gazette"
     ],
-    "outlets": 2,
+    "outlets": 3,
     "origins": 0,
-    "independentCount": 2,
+    "independentCount": 3,
     "provenance": true,
     "contestChecked": true,
-    "label": "Corroborated by 2 newsrooms"
+    "label": "Corroborated by 3 newsrooms"
    },
    "phase": "developing",
    "reason": "developing",
@@ -317,16 +444,53 @@
    "url": "https://bsky.app/profile/spectatorindexen.bsky.social/post/3n646p3pqs42a"
   },
   {
+   "key": "60ce0a11a2",
+   "eventId": "22384970f5",
+   "title": "US confirms it dropped ‘Mother of All Bombs’ on Iran for first time in war",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "US",
+    "IL",
+    "AE",
+    "IQ"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 12,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Bloomberg",
+     "France 24"
+    ],
+    "outlets": 13,
+    "origins": 2,
+    "speaker": "US",
+    "independentCount": 12,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to US, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2027-01-02T01:00:00Z",
+   "updated": "2027-01-02T07:22:50Z",
+   "url": "https://www.jpost.com/middle-east/article-920077"
+  },
+  {
    "key": "92ef0f3d58",
    "eventId": "92ef0f3d58",
-   "title": "Strikes kill 10 in Iraq as Lebanon fears being dragged into Iran war",
+   "title": "Strikes kill 13 in Iraq as Lebanon fears being dragged into Iran war",
    "theatre": "iraq",
    "tag": "Conflict",
    "countries": [
     "IQ",
     "IR",
-    "LB",
-    "SY"
+    "LB"
    ],
    "severity": 4,
    "evidence": {
@@ -461,40 +625,75 @@
    "url": "https://www.khaleejtimes.com/world/mena/saudi-arabia-intercepts-iran-missiles-january-2-2027-iran-israel-us"
   },
   {
-   "key": "2b89aad2f4",
+   "key": "2d5c6abd9e",
+   "eventId": "2d5c6abd9e",
+   "title": "Reports of Strike in Oman: 'Sites Hit by Falling Debris and Shrapnel'",
+   "theatre": "gulf",
+   "tag": "Conflict",
+   "countries": [
+    "OM",
+    "AE",
+    "BH",
+    "IR",
+    "QA"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "L'Orient Today",
+     "Ynetnews"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 2 newsrooms"
+   },
+   "phase": "developing",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2027-01-02T06:28:13Z",
+   "updated": "2027-01-02T07:12:38Z",
+   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFA1QnRVeHZpSU1Hd3VLeTc3QXRjMmstN3I3Q2NrZ0lYeGt0SWZtd2lrMWx2S1dtdnFXSlB0SF81US0zWjRFRm5odGNsN1E3X3R3clhkYQ?oc=5"
+  },
+  {
+   "key": "f1e9b1aac5",
    "eventId": "90cd63b0ef",
    "title": "UAE Partially Closes Airspace After Iran Conflict Flares Up",
    "theatre": "gulf",
    "tag": "Conflict",
    "countries": [
     "AE",
-    "IR",
-    "US",
     "IL",
-    "BH",
-    "QA"
+    "IR",
+    "US"
    ],
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 7,
+    "newsrooms": 6,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Bloomberg",
      "Gulf News"
     ],
-    "outlets": 8,
+    "outlets": 6,
     "origins": 0,
-    "independentCount": 7,
+    "independentCount": 6,
     "provenance": true,
     "contestChecked": true,
-    "label": "Corroborated by 7 newsrooms"
+    "label": "Corroborated by 6 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2027-01-02T02:59:29Z",
+   "first": "2027-01-02T03:52:01Z",
    "updated": "2027-01-02T07:11:00Z",
    "url": "https://www.bloomberg.com/news/articles/2027-01-02/uae-partially-closes-airspace-as-fresh-iran-conflict-breaks-out"
   },
@@ -633,39 +832,6 @@
    "url": "https://english.aawsat.com/node/5359393"
   },
   {
-   "key": "34d8c27c23",
-   "eventId": "34d8c27c23",
-   "title": "With strikes on Cuba and Iran Trump looks past risks to his legacy",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters"
-    ],
-    "outlets": 1,
-    "origins": 1,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2027-01-02T06:59:43Z",
-   "updated": "2027-01-02T06:59:43Z",
-   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQdzZIemdQR0c3TGhkcmlCV1EyVVhRX2QzeTJDakVyaThjVXZHSE11RjZLcFZ6bWZ1VkFMamNEV2U0WUYzZHhaNjFqYkljM2lHXzN1NXlBSmp5MDc4M2M3WEtVNW1vbWdVbFN5MHRZMWkyVVg1NWhQUGJhaHJMVzBBcTlRM1ItZDFHUXZxUElnNXFZS2QzWW9rNjJpRzRGZmVSNC04?oc=5"
-  },
-  {
    "key": "afa9bca2a5",
    "eventId": "afa9bca2a5",
    "title": "Trump, Israeli PM secretly agreed on Iran strikes at Mar-a-Lago - Axios",
@@ -733,7 +899,7 @@
    "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBXN0FiOVRQb3B5S2dxR1pXcXQ1Zy1qRnJPRS1SQ0VzdnhQSFFUQ3lYQUJMaUJTNEVHd1N1cVBmZnhMUXNqUXVDZVN6V1lQMFk3RmlzSA?oc=5"
   },
   {
-   "key": "91e9e66619",
+   "key": "572b011dc0",
    "eventId": "9c5e3fde03",
    "title": "At least five killed in strikes on Iraq's Popular Mobilisation Forces",
    "theatre": "iraq",
@@ -752,7 +918,7 @@
     "official": false,
     "confirmers": [
      "Reuters",
-     "Shafaq News"
+     "IraqiNews"
     ],
     "outlets": 7,
     "origins": 1,
@@ -767,41 +933,9 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2027-01-02T00:09:04Z",
+   "first": "2027-01-02T01:45:44Z",
    "updated": "2027-01-02T06:55:34Z",
    "url": "https://www.al-monitor.com/originals/2027/01/least-five-killed-strikes-iraqs-popular-mobilisation-forces"
-  },
-  {
-   "key": "4b01db20c5",
-   "eventId": "4b01db20c5",
-   "title": "Mosque damaged in airstrike in Iraq’s Karbala",
-   "theatre": "iraq",
-   "tag": "Conflict",
-   "countries": [
-    "IQ"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "IraqiNews"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2027-01-02T06:53:55Z",
-   "updated": "2027-01-02T06:53:55Z",
-   "url": "https://www.iraqinews.com/iraq-war/mosque-damaged-in-airstrike-in-iraqs-karbala/"
   },
   {
    "key": "00dd9ac95c",
@@ -870,7 +1004,7 @@
    "reason": "developing",
    "label": "",
    "first": "2027-01-02T06:10:22Z",
-   "updated": "2027-01-02T06:46:58Z",
+   "updated": "2027-01-02T06:46:11Z",
    "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9JYnBjdzR5d0NkR0xXLVdUNWdSWkhJODlvSXgyYkxPSDBzVDlVZDRHZ2lTZVlyR2lUMGtIVDdsd05uYUpCMmJUMjJtcEdYMDhrc0RSdzhR?oc=5"
   },
   {
@@ -904,144 +1038,6 @@
    "first": "2027-01-02T06:44:25Z",
    "updated": "2027-01-02T06:44:25Z",
    "url": "https://www.middleeasteye.net/live-blog/live-blog-update/fars-province-deputy-governor-says-13-killed-us-israeli-attacks"
-  },
-  {
-   "key": "069bc157e6",
-   "eventId": "069bc157e6",
-   "title": "Schools Closed Across Iran and Exams Canceled Following US and Israeli Attacks",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "IR",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "Iran’s Education Ministry",
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "Partisan media only",
-    "contestChecked": true,
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2027-01-02T06:42:13Z",
-   "updated": "2027-01-02T06:42:13Z",
-   "url": "https://iranwire.com/en/news/162293-schools-closed-across-iran-and-exams-canceled-following-us-and-israeli-attacks/"
-  },
-  {
-   "key": "a756960778",
-   "eventId": "a756960778",
-   "title": "US-Israel-Iran war escalates: Full list of UAE flight cancellations, airport disruptions and travel warnings",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "AE",
-    "IL",
-    "IR",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News",
-     "Khaleej Times"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 2 newsrooms"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2027-01-02T05:48:45Z",
-   "updated": "2027-01-02T06:30:22Z",
-   "url": "https://gulfnews.com/business/aviation/us-israel-iran-war-escalates-full-list-of-uae-flight-cancellations-airport-disruptions-and-travel-warnings-1.500803093"
-  },
-  {
-   "key": "baa37029cd",
-   "eventId": "baa37029cd",
-   "title": "UAE warns public against sharing images of missile interceptions and falling debris",
-   "theatre": "gulf",
-   "tag": "Conflict",
-   "countries": [
-    "AE",
-    "IR",
-    "US"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The National",
-     "Gulf News"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 2 newsrooms"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2027-01-02T06:17:14Z",
-   "updated": "2027-01-02T06:30:00Z",
-   "url": "https://www.thenationalnews.com/news/uae/2027/01/02/uae-warns-public-against-sharing-images-of-missile-interceptions-and-falling-debris/"
-  },
-  {
-   "key": "62e8d3212b",
-   "eventId": "62e8d3212b",
-   "title": "Several locations in Oman struck by projectiles, debris",
-   "theatre": "gulf",
-   "tag": "Conflict",
-   "countries": [
-    "OM"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Oman Observer",
-     "Ynetnews"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Reported by 2 newsrooms · unconfirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2027-01-02T02:19:01Z",
-   "updated": "2027-01-02T06:28:13Z",
-   "url": "https://www.omanobserver.om/article/1201951/oman/several-locations-in-oman-struck-by-projectiles-debris"
   }
  ]
 }
