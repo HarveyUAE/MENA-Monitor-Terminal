@@ -1,10 +1,45 @@
 {
- "generated": "2027-01-02T10:21:22Z",
+ "generated": "2027-01-02T10:31:19Z",
  "alerts": [
   {
-   "key": "a91ba9bde4",
-   "eventId": "9c5e3fde03",
-   "title": "PMF: 12 killed in strikes across Iraq",
+   "key": "d17437b9d1",
+   "eventId": "d17437b9d1",
+   "title": "Pakistan, Qatar make fresh contacts to revive US-Iran direct talks after renewed strikes: Sources",
+   "theatre": "iran",
+   "tag": "Negotiations",
+   "countries": [
+    "IR",
+    "PK",
+    "QA",
+    "US"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "Unnamed sources",
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "State media only",
+    "contestChecked": true,
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2027-01-02T10:23:02Z",
+   "updated": "2027-01-02T10:23:02Z",
+   "url": "https://www.aa.com.tr/en/asia-pacific/pakistan-qatar-make-fresh-contacts-to-revive-us-iran-direct-talks-after-renewed-strikes-sources/4179705"
+  },
+  {
+   "key": "5d9f38da56",
+   "eventId": "5d9f38da56",
+   "title": "Airstrike targets Kirkuk facility, drone crashes in Diyala",
    "theatre": "iraq",
    "tag": "Conflict",
    "countries": [
@@ -13,26 +48,96 @@
    "severity": 4,
    "evidence": {
     "status": "reported",
-    "newsrooms": 5,
+    "newsrooms": 2,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Shafaq News",
-     "Kurdistan24"
+     "IraqiNews"
     ],
-    "outlets": 6,
+    "outlets": 2,
     "origins": 0,
-    "independentCount": 5,
+    "independentCount": 2,
     "provenance": true,
     "contestChecked": true,
-    "label": "Reported by 5 newsrooms · unconfirmed"
+    "label": "Reported by 2 newsrooms · unconfirmed"
+   },
+   "phase": "developing",
+   "reason": "severity",
+   "label": "",
+   "first": "2027-01-02T09:23:58Z",
+   "updated": "2027-01-02T10:21:05Z",
+   "url": "https://shafaq.com/en/Security/Airstrike-targets-Kirkuk-facility-drone-crashes-in-Diyala"
+  },
+  {
+   "key": "888e6f0408",
+   "eventId": "9c5e3fde03",
+   "title": "PMF Says 10 Members Killed, 10 Wounded in Strikes Across Iraq",
+   "theatre": "iraq",
+   "tag": "Conflict",
+   "countries": [
+    "IQ"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 4,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Kurdistan24",
+     "IraqiNews"
+    ],
+    "outlets": 5,
+    "origins": 0,
+    "speaker": "PMF",
+    "independentCount": 4,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to PMF, not independently confirmed"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2027-01-02T05:24:08Z",
+   "first": "2027-01-02T05:45:10Z",
    "updated": "2027-01-02T10:12:38Z",
-   "url": "https://shafaq.com/en/Security/PMF-10-killed-in-strikes-across-Iraq"
+   "url": "https://www.kurdistan24.net/en/story/964426/pmf-says-10-members-killed-10-wounded-in-strikes-across-iraq"
+  },
+  {
+   "key": "a7ab5cff6e",
+   "eventId": "a7ab5cff6e",
+   "title": "UAE condemns renewed Iranian attacks on the country and its Gulf neighbours",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "AE",
+    "IR",
+    "IN",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The National",
+     "Gulf News"
+    ],
+    "outlets": 3,
+    "origins": 0,
+    "independentCount": 3,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 3 newsrooms"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "GCC security",
+   "first": "2027-01-02T09:36:47Z",
+   "updated": "2027-01-02T10:08:58Z",
+   "url": "https://www.thenationalnews.com/news/uae/2027/01/02/gargash-condemns-renewed-iranian-attacks-on-uae-and-gulf-neighbours/"
   },
   {
    "key": "dc7eacae69",
@@ -103,41 +208,6 @@
    "first": "2027-01-02T08:06:10Z",
    "updated": "2027-01-02T09:58:13Z",
    "url": "https://gulfnews.com/world/gulf/qatar/qatar-confirms-drone-attack-on-wadi-aba-saleel-logistics-facility-1.500803249"
-  },
-  {
-   "key": "4fc2d39284",
-   "eventId": "4fc2d39284",
-   "title": "Trump rejects further negotiations with Iran",
-   "theatre": "iran",
-   "tag": "Negotiations",
-   "countries": [
-    "IL",
-    "IQ",
-    "IR",
-    "US"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "IraqiNews"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2027-01-02T09:57:37Z",
-   "updated": "2027-01-02T09:57:37Z",
-   "url": "https://www.iraqinews.com/arab-world-news/trump-rejects-further-negotiations-with-iran/"
   },
   {
    "key": "cb2adef275",
@@ -377,7 +447,7 @@
    "url": "https://www.arabtimesonline.com/news/drone-targets-building-in-qatars-education-city-causing-damage/"
   },
   {
-   "key": "a3fe771256",
+   "key": "d920e48adf",
    "eventId": "a3fe771256",
    "title": "Iraq confirms attacks on US Embassy, Erbil airport",
    "theatre": "iraq",
@@ -397,7 +467,7 @@
      "Shafaq News",
      "IraqiNews"
     ],
-    "outlets": 4,
+    "outlets": 3,
     "origins": 0,
     "speaker": "Iraq",
     "independentCount": 3,
@@ -408,7 +478,7 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2027-01-02T07:25:00Z",
+   "first": "2027-01-02T08:18:34Z",
    "updated": "2027-01-02T09:45:00Z",
    "url": "https://shafaq.com/en/Security/Iraq-confirms-attacks-on-US-Embassy-Erbil-airport-5"
   },
@@ -444,6 +514,43 @@
    "first": "2027-01-02T08:47:04Z",
    "updated": "2027-01-02T09:44:38Z",
    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNZmc2cVprTFhuN295X054ZnpJUk03OWZ4akotUkRwVnNqaE9wcVozTFhCNEVwUm5yMXlUb3ZoOFBvZjRDcFJFd09udEVJQjRlLVdzT0JQUGFLV1JqSFpUNGFvSzFKOFQ1N013eFR1em1INkNkUEEybFdUQWNxbnE0eTk0LXFaMEVwZWdzbXcxcnZPVUJxM1RveGRuZ1hVdjBGbEl3WmF3UGFCSHl4d2F3TjBn?oc=5"
+  },
+  {
+   "key": "6f14498e25",
+   "eventId": "6f14498e25",
+   "title": "US warns citizens against travel to three Middle Eastern countries amid Iran strikes",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "AE",
+    "IL",
+    "IR",
+    "QA",
+    "SA",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Egypt Independent"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2027-01-02T09:44:02Z",
+   "updated": "2027-01-02T09:44:02Z",
+   "url": "https://www.egyptindependent.com/us-warns-citizens-against-travel-to-three-middle-eastern-countries-amid-iran-strikes/"
   },
   {
    "key": "28587483df",
@@ -514,41 +621,6 @@
    "first": "2027-01-02T09:24:18Z",
    "updated": "2027-01-02T09:41:29Z",
    "url": "https://www.kurdistan24.net/en/story/964487/f-16-airstrike-kills-two-isis-militants-in-kirkuk-valley"
-  },
-  {
-   "key": "a7ab5cff6e",
-   "eventId": "a7ab5cff6e",
-   "title": "UAE condemns renewed Iranian attacks on the country and its Gulf neighbours",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "AE",
-    "IR",
-    "IN"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The National",
-     "Gulf News"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 2 newsrooms"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "GCC security",
-   "first": "2027-01-02T09:36:47Z",
-   "updated": "2027-01-02T09:40:30Z",
-   "url": "https://www.thenationalnews.com/news/uae/2027/01/02/gargash-condemns-renewed-iranian-attacks-on-uae-and-gulf-neighbours/"
   },
   {
    "key": "9fb5a9b4de",
@@ -823,44 +895,12 @@
     "contestChecked": true,
     "label": "Attributed to QatarEnergy, not independently confirmed"
    },
-   "phase": "developing",
+   "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2027-01-02T08:29:18Z",
    "updated": "2027-01-02T09:25:14Z",
    "url": "https://www.bloomberg.com/news/articles/2027-01-02/qatarenergy-suspends-port-operations-after-iranian-threat"
-  },
-  {
-   "key": "5d9f38da56",
-   "eventId": "5d9f38da56",
-   "title": "Airstrike targets Kirkuk facility, drone crashes in Diyala",
-   "theatre": "iraq",
-   "tag": "Conflict",
-   "countries": [
-    "IQ"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Shafaq News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "severity",
-   "label": "",
-   "first": "2027-01-02T09:23:58Z",
-   "updated": "2027-01-02T09:23:58Z",
-   "url": "https://shafaq.com/en/Security/Airstrike-targets-Kirkuk-facility-drone-crashes-in-Diyala"
   },
   {
    "key": "4400eb9fa9",
@@ -978,17 +1018,17 @@
    "severity": 4,
    "evidence": {
     "status": "attributed",
-    "newsrooms": 8,
+    "newsrooms": 9,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Khaleej Times",
      "Asharq Al-Awsat"
     ],
-    "outlets": 10,
+    "outlets": 11,
     "origins": 1,
     "speaker": "Saudi Arabia",
-    "independentCount": 8,
+    "independentCount": 9,
     "provenance": true,
     "contestChecked": true,
     "label": "Attributed to Saudi Arabia, not independently confirmed"
@@ -999,41 +1039,6 @@
    "first": "2027-01-02T02:03:01Z",
    "updated": "2027-01-02T09:09:01Z",
    "url": "https://www.khaleejtimes.com/world/mena/saudi-arabia-intercepts-iran-missiles-january-2-2027-iran-israel-us"
-  },
-  {
-   "key": "614b071a1e",
-   "eventId": "614b071a1e",
-   "title": "US-Israeli strikes hit copper, titanium and petrochemical facilities in Iran",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "IR",
-    "US"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Arab Times",
-     "Ynetnews"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Reported by 2 newsrooms · unconfirmed"
-   },
-   "phase": "developing",
-   "reason": "severity",
-   "label": "",
-   "first": "2027-01-02T08:58:00Z",
-   "updated": "2027-01-02T09:08:56Z",
-   "url": "https://www.arabtimesonline.com/news/us-israeli-strikes-hit-copper-titanium-and-petrochemical-facilities-in-iran/"
   }
  ]
 }
