@@ -419,7 +419,13 @@
     return car(x) && car(y) && Math.abs(began(a) - began(b)) <= 4 * 3600e3;
   }
   const GUIDE = /\b(?:what|everything) (?:\w+ ){0,4}(?:needs?|have|has) to know\b|\bresidents[\u2019'] update\b/i;   // a list of the day's news, not a development
-  function mainRows(rows, limit, now = Date.now()) {
+  /** The one story an escalation names, as a Today row, while it is still in the wire and not held. */
+  function pinned(id, feed = wire, now = Date.now()) {
+    return id ? rowsFrom(feed, row => row.eventId === id && row.digestEligible !== false && currentDevelopment(row, now), now).rows.find(row => row.eventId === id) || null : null;
+  }
+  /** `lead`: a row to list first, once; retellings of it drop out like any other repeat. */
+  function mainRows(rows, limit, now = Date.now(), lead = null) {
+    if (lead) rows = [lead, ...rows.filter(row => row.eventId !== lead.eventId)];
     rows = rows.filter(row => !GUIDE.test(row.title || ""));
     const linked = (a, b) => (a.relatedEvents || []).includes(b.eventId) || (b.relatedEvents || []).includes(a.eventId);
     const apart = (a, b) => { const x = incidentMarks(a.title).places, y = incidentMarks(b.title).places; return x.size && y.size && ![...x].some(place => y.has(place)); };
@@ -638,7 +644,7 @@
     }, REFRESH_MS);
   }
 
-  window.MenaEvents = { render, rowsFrom, todayRows, currentDevelopment, balanceLeads, today: limit => todayRows(wire, limit), main: mainRows, alike, distinctRows, sameIncident, relatedGroups, gulfFirst, freshLead, coverageHref, leadReport, leadUrl,
+  window.MenaEvents = { render, rowsFrom, todayRows, currentDevelopment, balanceLeads, today: limit => todayRows(wire, limit), main: mainRows, pinned, alike, distinctRows, sameIncident, relatedGroups, gulfFirst, freshLead, coverageHref, leadReport, leadUrl,
     latest: () => events.slice(), inTheatre: id => inTheatre(id).slice(), ready: () => loaded || failed, failed: () => failed, version: 1 };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start, { once: true });
   else start();
