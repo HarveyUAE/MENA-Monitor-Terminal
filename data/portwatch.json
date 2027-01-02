@@ -1,5 +1,5 @@
 {
-  "checked": "2027-01-02T11:45:36+00:00",
+  "checked": "2027-01-02T12:45:38+00:00",
   "ok": true,
   "capacityComparison": {
     "through": "2027-01-01",
@@ -7,8 +7,8 @@
     "rows": [
       {
         "before": 164,
-        "after": 156,
-        "change": -4.9
+        "after": 157,
+        "change": -4.3
       },
       {
         "before": 10,
@@ -26,7 +26,7 @@
         "change": -53.1
       }
     ],
-    "gap": 20.1,
+    "gap": 20.7,
     "oilDays": 12
   },
   "crossings": {
@@ -34,13 +34,13 @@
     "url": "https://hormuz.data-tracking.net/",
     "through": "2027-01-01",
     "prior": 164,
-    "current": 156,
-    "checked": "2027-01-02T11:45:36+00:00",
+    "current": 157,
+    "checked": "2027-01-02T12:45:38+00:00",
     "day": {
-      "total": 27,
-      "inbound": 7,
-      "outbound": 20,
-      "to": "2027-01-02T11:31:23+00:00"
+      "total": 28,
+      "inbound": 6,
+      "outbound": 22,
+      "to": "2027-01-02T12:31:16+00:00"
     }
   },
   "oilOut": {
@@ -55,9 +55,9 @@
   },
   "dryCargo": {
     "through": "2027-01-01",
-    "current": 67,
+    "current": 68,
     "tonsIn": 656088,
-    "tonsOut": 787089
+    "tonsOut": 844346
   },
   "fujairah": {
     "through": "2027-01-01",
@@ -71,7 +71,7 @@
         "flag": "HK",
         "barrels": 2184638,
         "left": "2027-01-02",
-        "to": "FUJAIRAH"
+        "to": "KIIRE.JAPAN"
       },
       {
         "name": "V. GLORY",
@@ -242,8 +242,8 @@
   ],
   "strategy": {
     "version": 1,
-    "updated": "2027-01-02T11:31:03Z",
-    "built": "2027-01-02T11:45:40.222652+00:00",
+    "updated": "2027-01-02T12:31:20Z",
+    "built": "2027-01-02T12:45:40.001824+00:00",
     "fresh": true,
     "partial": true,
     "profiles": {
@@ -349,7 +349,7 @@
             "question": "Could a breakdown in talks affect transit?",
             "watch": "Compare dated policy changes with departures.",
             "incoming": false,
-            "leads": 10
+            "leads": 11
           }
         ],
         "posts": [
