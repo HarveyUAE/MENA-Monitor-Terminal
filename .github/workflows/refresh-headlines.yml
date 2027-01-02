@@ -55,6 +55,7 @@ on:
       - scripts/refresh_risk.py
       - scripts/escalation.py
       - scripts/early_warning.py
+      - scripts/warning_context.py
       - scripts/scenario_shadow.py
       - scripts/financial_records.py
       - scripts/national_releases.py
@@ -276,6 +277,14 @@ jobs:
           GEMINI_MODELS: ${{ vars.GEMINI_MODELS }}
           MENA_HELD_NEWS_URLS: ${{ secrets.MENA_HELD_NEWS_URLS }}
         run: python scripts/hypothesis_engine.py
+      - name: Cross-check warning context against official records
+        id: warning_context
+        if: steps.warning.outcome == 'success'
+        timeout-minutes: 1
+        continue-on-error: true
+        env:
+          MENA_HELD_NEWS_URLS: ${{ secrets.MENA_HELD_NEWS_URLS }}
+        run: python scripts/warning_context.py
       - name: Publish headlines and desk data
         env:
           MENA_HELD_NEWS_URLS: ${{ secrets.MENA_HELD_NEWS_URLS }}
@@ -293,7 +302,10 @@ jobs:
           if [ "${{ steps.warning.outcome }}" != success ]; then
             echo '{"version":1,"status":"unavailable","theatres":{}}' > data/early-warning.json
           fi
-          git add data/early-warning.json
+          if [ "${{ steps.warning_context.outcome }}" != success ]; then
+            echo '{"status":"unavailable"}' > data/warning-context.json
+          fi
+          git add data/early-warning.json data/warning-context.json
           git add data/market-quotes.json
           git add -A -- data/financial-records.json 2>/dev/null || true
           git add -A -- data/issuer-coverage.json 2>/dev/null || true

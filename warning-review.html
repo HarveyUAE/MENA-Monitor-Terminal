@@ -25,6 +25,7 @@ button{width:100%;background:#172938;border:1px solid transparent;border-radius:
 const names={gulf:"Gulf",hormuz:"Hormuz",iran:"Iran",iraq:"Iraq",lebanon:"Lebanon & Syria",levant:"Levant",libya:"Maghreb",nile:"Nile & Horn",redsea:"Red Sea & Yemen",sudan:"Sudan",turkey:"Turkey"};
 const windows=["6h","24h","72h","7d","30–90d"],rank=["insufficient","watch","high","critical"];
 const info=document.querySelector("#status"),table=document.querySelector("#matrix"),detail=document.querySelector("#detail");
+let context=null;
 let choice="iran/24h", last=0;
 function add(parent,tag,text){const el=document.createElement(tag);el.textContent=text;parent.append(el);return el}
 function show(key,h,row,button){
@@ -40,6 +41,26 @@ function show(key,h,row,button){
  add(detail,"p",r.restraintGroups+" source groups indicating restraint. "+(r.conflict?"Statements and preparations conflict. ":"")+v.challenge.join(". "));
  add(detail,"b","Source sensitivity");
  add(detail,"p",r.sensitiveTo.length?"Removing a group containing any of these sources drops the alert below High: "+r.sensitiveTo.join(", "):"No single-source dependency detected above the alert threshold, or no alert.");
+ const panel=context?.theatres?.[key];
+ if(panel){
+  add(detail,"h3","Competing explanations · 24 hours");
+  add(detail,"p",panel.actors+". Actors to examine, attribution unverified. These readings reuse the same news and do not add votes to the score.");
+  for(const [i,c] of panel.cases.entries()){
+   const old=panel.previous[i];
+   add(detail,"b",c.case+" · "+(old&&old!==c.reading?old+" → ":"")+c.reading);
+   add(detail,"p",c.test);
+  }
+  add(detail,"h3","Official notices and coverage");
+  const cov=context.coverage;
+  add(detail,"p","Embassy checks: "+(panel.covered.join(", ")||"none current here")+". UKMTO collection: "+(cov.maritime?"current":"unavailable")+". Regional GPS sample: "+(cov.aviation?cov.aviation.areas+" areas covered":"unavailable")+". Coverage alone does not indicate safety or military activity.");
+  const refs=add(detail,"ul","");
+  for(const n of panel.notices){
+   const li=add(refs,"li","");
+   if(/^https:\/\//i.test(n.url)){const a=add(li,"a",n.label);a.href=n.url;a.rel="noopener noreferrer";a.target="_blank"}else li.textContent=n.label;
+   add(li,"span",n.kind+" · checked "+n.checked+" · context only");
+  }
+  if(!panel.notices.length)add(detail,"p","No matching current notices available for this theatre.");
+ }else add(detail,"p","Matching official context unavailable for this snapshot.");
  add(detail,"b","Selected reports across all horizons · UTC");
  const ul=add(detail,"ul","");
  for(const e of row.evidence){
@@ -49,12 +70,23 @@ function show(key,h,row,button){
  }
 }
 function unavailable(){info.textContent="No current assessment. Check the feed and the warning job.";table.replaceChildren();detail.replaceChildren()}
+function keysValid(rows){
+ return rows&&Object.keys(names).every(k=>["cases","previous","notices","covered"].every(f=>Array.isArray(rows[k]?.[f]))&&
+  rows[k].cases.every(x=>x&&typeof x.case==="string")&&rows[k].notices.every(x=>x&&typeof x.url==="string"));
+}
 async function refresh(){
  try{
   const res=await fetch("data/early-warning.json",{cache:"no-store",signal:AbortSignal.timeout(15000)});
   if(!res.ok)throw Error();
   const data=await res.json(),t=Date.parse(data.at),checked=Date.parse(data.last);
   if(data.version!==1||!["partial","fresh"].includes(data.status)||!(checked<=t&&last<=t&&t<=Date.now()&&Date.now()-checked<3600000))throw Error();
+  context=null;
+  try{
+   const r=await fetch("data/warning-context.json",{cache:"no-store",signal:AbortSignal.timeout(5000)});
+   const extra=r.ok?await r.json():null;
+   if(extra?.version===1&&extra.forWarning===data.at&&Date.parse(extra.at)<=Date.now()&&Date.parse(extra.at)>=t&&extra.coverage&&
+     keysValid(extra.theatres))context=extra;
+  }catch{}
   const focus=document.activeElement?.dataset?.cell;
   const head=document.createElement("thead"),body=document.createElement("tbody"),tr=add(head,"tr","");
   for(const h of ["Theatre",...windows,"Context"])add(tr,"th",h);
